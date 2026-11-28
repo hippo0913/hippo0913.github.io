@@ -1,7 +1,7 @@
 ---
 title: Google Antigravity（AGY）工程化实战 · 目录
 date: 2026-11-28 17:20:00
-updated: 2026-11-28 17:45:00
+updated: 2026-11-28 19:20:00
 tags:
   - Antigravity
   - 工程化实战
@@ -9,7 +9,7 @@ categories:
   - Antigravity 实战
 series: antigravity-advanced
 series_index: 0
-description: Google Antigravity（AGY）本机与项目级工程化实战连载目录：覆盖 agyr 启动器与会话隔离、五色标题与失焦通知、MCP 懒加载与 Chrome 会话标签组、项目级 .agent/ 隔离与确定性 Hooks。
+description: Google Antigravity（AGY）本机与项目级工程化实战连载目录：覆盖 agyr 启动器与会话隔离、五色标题与失焦通知、MCP 懒加载与 Chrome 会话标签组、项目级 .agent/ 隔离与确定性 Hooks、跨机备份与新机一键初始化。
 cover: /img/antigravity/adv-series-cover.jpg
 ---
 
@@ -29,13 +29,14 @@ cover: /img/antigravity/adv-series-cover.jpg
 
 ## 连载路线
 
-先按问题域拆成 3 篇专题实战，每篇都附脱敏后的可运行脚本与踩坑复盘：
+先按问题域拆成 4 篇专题实战，每篇都附脱敏后的可运行脚本与踩坑复盘：
 
 {% mermaid %}
 flowchart LR
-    IDX["#0 工程化实战目录"] --> P1["#1 启动器、会话隔离与终端状态通知<br/>agyr / agy-pick / agy-project / title.sh"]
+    IDX["#0 工程化实战目录"] --> P1["#1 启动器、会话隔离与终端状态通知<br/>agyr / agy-pick / agy-project / title"]
     P1 --> P2["#2 MCP 懒加载代理与 Chrome 会话标签组<br/>lazy stdio proxy / MV3 扩展"]
-    P2 --> P3["#3 项目级 .agent/ 隔离、双协议 Hooks 与本地只读插件<br/>AST 拦截 / K3s DB & Redis MCP"]
+    P2 --> P3["#3 项目级 .agent/ 隔离、双协议 Hooks 与只读插件<br/>AST 拦截 / K3s DB & Redis MCP"]
+    P3 --> P4["#4 本机备份、跨平台改造与新机一键初始化<br/>sync.py / init.sh / systemd timer"]
 {% endmermaid %}
 
 ---
@@ -47,6 +48,7 @@ flowchart LR
 | 01 | [改造 `agy` 启动体验：`agyr` 启动器、目录级会话隔离与终端五色通知](/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/) | SSH 复用本机 Keyring、防跨仓库误开会话、免硬编码自动派生 Project、`systemd` 托管远程控制、五色标题栏与失焦桌面提醒、`agy-powerline` 双行状态栏 | ✅ 已发布 |
 | 02 | [MCP 懒加载代理与 Chrome 会话标签组：按需拉起浏览器、容器与标签归组实战](/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/) | 解决“每开会话就弹 Chrome / 起 Jira 容器”的资源浪费；调 `GetConversation` + 自写 MV3 扩展按 AGY 会话标题自动归组标签页 | ✅ 已发布 |
 | 03 | [项目级 `.agent/` 隔离、双协议 Hooks 与只读 DB/Redis 插件实战](/2026/11/28/antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp/) | 多工具目录解耦、静态 AST/heredoc 防逃逸拦截、`--protocol agy` 复用仓库统一脚本、K3s 本地只读 PG/Redis 插件凭据脱敏 | ✅ 已发布 |
+| 04 | [本机 AGY 环境备份、跨平台改造与新机一键初始化实战](/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/) | 从 1.4 GB 目录筛出 1.1 MB 白名单备份、`__HOME__`/`__NODE__` 与 `strip_keys` 多机合并、防泄密门禁、跨 macOS/Windows 脚本改造、Chrome 扩展固定 ID 与 `init.sh` 一键初始化 | ✅ 已发布 |
 
 ---
 
@@ -60,4 +62,4 @@ flowchart LR
 
 ---
 
-*更新记录：2026-11-28 完成目录与全部 3 篇工程化实战连载（#1 启动器与通知、#2 MCP 懒加载与标签组、#3 项目级防线与只读插件）。*
+*更新记录：2026-11-28 完成目录与全部 4 篇工程化实战连载（#1 启动器与通知、#2 MCP 懒加载与标签组、#3 项目级防线与只读插件、#4 本机备份与跨平台初始化）。*

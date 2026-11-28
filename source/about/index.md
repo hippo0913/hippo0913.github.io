@@ -25,7 +25,7 @@ date: 2026-03-11 13:27:23
 
 ### [Google Antigravity（AGY）工程化实战](/2026/11/28/antigravity/antigravity-advanced-series-index/)
 
-不讲官方说明书，专门记录把 `agy` CLI 落到日常多仓库、SSH、重型 MCP 与团队协作环境里的工程化脚本、配置取舍与踩坑复盘。连载中。
+不讲官方说明书，专门记录把 `agy` CLI 落到日常多仓库、SSH、重型 MCP、团队协作与跨机备份环境里的工程化脚本、配置取舍与踩坑复盘。已完结，共 4 篇。
 
 ### [Claude Code 从入门到上手](/2026/03/12/ai-tools/claude-code-series-index/)
 
