@@ -33,8 +33,6 @@ Antigravity 比较省心的一点在于，它的四个形态底下是同一套 A
 
 ![Google Antigravity（AGY）四层结构总览](/img/antigravity/01-ecosystem-architecture.png)
 
-*点击图片可放大查看*
-
 具体到每天怎么选这四个入口，其实分工很明确：
 
 | 入口 | 它干嘛的 | 什么时候用它 |
