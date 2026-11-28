@@ -68,7 +68,7 @@ disable_top_img: false
 default_top_img: https://picsum.photos/1920/600?random=2
 
 # The banner image of index page
-index_img: https://picsum.photos/1920/1080?random=1
+index_img: false
 
 # The banner image of archive page
 archive_img:
