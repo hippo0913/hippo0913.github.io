@@ -1,7 +1,7 @@
 ---
 title: Google Antigravity（AGY）工程化实战 · 目录
 date: 2026-11-28 17:20:00
-updated: 2026-11-28 17:20:00
+updated: 2026-11-28 17:45:00
 tags:
   - Antigravity
   - 工程化实战
@@ -45,8 +45,8 @@ flowchart LR
 | # | 文章 | 解决的具体问题 | 状态 |
 | :-: | :--- | :--- | :-: |
 | 01 | [改造 `agy` 启动体验：`agyr` 启动器、目录级会话隔离与终端五色通知](/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/) | SSH 复用本机 Keyring、防跨仓库误开会话、免硬编码自动派生 Project、`systemd` 托管远程控制、五色标题栏与失焦桌面提醒、`agy-powerline` 双行状态栏 | ✅ 已发布 |
-| 02 | MCP 懒加载代理与 Chrome 会话标签组 | 解决“每开会话就弹 Chrome / 起 Jira 容器”的资源浪费；调 `GetConversation` + 自写 MV3 扩展按 AGY 会话标题自动归组标签页 | 🚧 计划中 |
-| 03 | 项目级 `.agent/` 隔离、双协议 Hooks 与只读 DB/Redis 插件 | 多工具目录解耦、静态 AST/heredoc 防逃逸拦截、`--protocol agy` 复用仓库统一脚本、K3s 本地只读 PG/Redis 插件凭据脱敏 | 🚧 计划中 |
+| 02 | [MCP 懒加载代理与 Chrome 会话标签组：按需拉起浏览器、容器与标签归组实战](/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/) | 解决“每开会话就弹 Chrome / 起 Jira 容器”的资源浪费；调 `GetConversation` + 自写 MV3 扩展按 AGY 会话标题自动归组标签页 | ✅ 已发布 |
+| 03 | [项目级 `.agent/` 隔离、双协议 Hooks 与只读 DB/Redis 插件实战](/2026/11/28/antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp/) | 多工具目录解耦、静态 AST/heredoc 防逃逸拦截、`--protocol agy` 复用仓库统一脚本、K3s 本地只读 PG/Redis 插件凭据脱敏 | ✅ 已发布 |
 
 ---
 
@@ -60,4 +60,4 @@ flowchart LR
 
 ---
 
-*更新记录：2026-11-28 开坑，发布目录与实战第 1 篇。*
+*更新记录：2026-11-28 完成目录与全部 3 篇工程化实战连载（#1 启动器与通知、#2 MCP 懒加载与标签组、#3 项目级防线与只读插件）。*

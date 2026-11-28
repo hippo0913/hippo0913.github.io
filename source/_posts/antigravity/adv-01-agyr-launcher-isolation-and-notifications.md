@@ -634,4 +634,4 @@ fi
 ## 系列导航
 
 - 目录：[Google Antigravity（AGY）工程化实战 · 目录](/2026/11/28/antigravity/antigravity-advanced-series-index/)
-- 下一篇：`#2 MCP 懒加载代理与 Chrome 会话标签组`（待更新）
+- 下一篇：[MCP 懒加载代理与 Chrome 会话标签组：按需拉起浏览器、容器与标签归组实战](/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/)
