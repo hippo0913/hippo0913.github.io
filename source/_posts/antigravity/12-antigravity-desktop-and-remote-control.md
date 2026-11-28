@@ -277,4 +277,4 @@ agy conversations clean --older-than 30d --keep-recent 10 --yes
 
 - 目录：[Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)
 - 上一篇：[Sidecars 与定时任务：`/schedule`、`/automation` 与 `sidecar.json`](/2026/11/28/antigravity/11-sidecars-schedule-and-automations/)
-- 下一篇：`#13 Antigravity IDE、主流编辑器扩展与浏览器自动化`（待更新）
+- 下一篇：[Antigravity IDE、主流编辑器扩展与浏览器自动化](/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/)

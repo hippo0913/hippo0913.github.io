@@ -1,7 +1,7 @@
 ---
 title: Google Antigravity（AGY）实战笔记 · 目录
 date: 2026-11-28 16:00:00
-updated: 2026-11-28 19:35:00
+updated: 2026-11-28 20:05:00
 tags:
   - Antigravity
   - Gemini
@@ -101,14 +101,14 @@ flowchart TD
 | # | 文章 | 对齐官网模块与主要内容 | 状态 |
 | :-: | :--- | :--- | :-: |
 | 12 | [Antigravity 2.0 桌面端与 Remote Control 远程控制](/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/) | Antigravity App + Remote Control：侧边栏与辅助面板、并行会话管理、移动端与浏览器远程接管本地会话 | ✅ 已发布 |
-| 13 | Antigravity IDE、主流编辑器扩展与浏览器自动化 | `ide/*` / `ide/extensions` / `ide/browser`：Tab/Inline/Agent 三模态、VS Code/JetBrains/Zed/Xcode 扩展、内置浏览器与 Chrome DevTools MCP | 🚧 计划中 |
+| 13 | [Antigravity IDE、主流编辑器扩展与浏览器自动化](/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/) | `ide/*` / `ide/extensions` / `ide/browser`：Tab/Inline/Agent 三模态、VS Code/JetBrains/Zed/Xcode 扩展、内置浏览器与 Chrome DevTools MCP | ✅ 已发布 |
 
 ### 五、安全隔离与二次开发
 
 | # | 文章 | 对齐官网模块与主要内容 | 状态 |
 | :-: | :--- | :--- | :-: |
-| 14 | 权限引擎、OS 终端沙盒与企业策略治理 | `permissions` / `sandbox` + Enterprise：`Deny > Ask > Allow` 规则树、Linux/macOS/Windows 沙盒、Gemini Enterprise 与 `admin_settings.json` | 🚧 计划中 |
-| 15 | Python SDK 二次开发与 Claude Code 完整迁移对照 | Antigravity SDK + `getting-started` 迁移：`google-antigravity` 异步流式读取 `thoughts`/`tool_calls`、从 Claude Code 无痛迁移清单 | 🚧 计划中 |
+| 14 | [权限引擎、OS 终端沙盒与企业策略治理](/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/) | `permissions` / `sandbox` + Enterprise：`Deny > Ask > Allow` 规则树、Linux/macOS/Windows 沙盒、Gemini Enterprise 与 `admin_settings.json` | ✅ 已发布 |
+| 15 | [Python SDK 二次开发与 Claude Code 完整迁移对照](/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/) | Antigravity SDK + `getting-started` 迁移：`google-antigravity` 异步流式读取 `thoughts`/`tool_calls`、从 Claude Code 无痛迁移清单 | ✅ 已发布 |
 
 ---
 
@@ -123,4 +123,4 @@ flowchart TD
 
 ---
 
-*更新记录：2026-11-28 开坑发布目录与 #1、#2；对齐 Antigravity 官网手册扩展为 15 篇单层路线，完成第 1 批（#3~#5）、第 2 批（#6~#9）与第 3 批（#10~#12 多 Agent、Sidecars 与远程控制）。*
+*更新记录：2026-11-28 开坑发布目录与 #1、#2；对齐 Antigravity 官网手册扩展为 15 篇单层路线，现已全部完结（#1~#15 全部已发布）。*
