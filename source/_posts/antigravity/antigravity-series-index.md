@@ -1,7 +1,7 @@
 ---
 title: Google Antigravity（AGY）实战笔记 · 目录
 date: 2026-11-28 16:00:00
-updated: 2026-11-28 19:05:00
+updated: 2026-11-28 19:35:00
 tags:
   - Antigravity
   - Gemini
@@ -93,14 +93,14 @@ flowchart TD
 
 | # | 文章 | 对齐官网模块与主要内容 | 状态 |
 | :-: | :--- | :--- | :-: |
-| 10 | 多 Agent 编排：Subagents、`/swarm` 与 Python Workflows | `subagents` / `/swarm` / `run_workflow`：三种编排模式取舍、`inherit`/`branch`/`share` 工作区隔离、扇出脚本实战 | 🚧 计划中 |
-| 11 | Sidecars 与定时任务：`/schedule`、`/automation` 与 `sidecar.json` | `sidecars` / `/schedule` / `/automation`：Cron 与一次性定时器、后台常驻服务配置与生命周期管理 | 🚧 计划中 |
+| 10 | [多 Agent 编排：Subagents、`/swarm` 与 Python Workflows](/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/) | `subagents` / `/swarm` / `run_workflow`：三种编排模式取舍、`inherit`/`branch`/`share` 工作区隔离、扇出脚本实战 | ✅ 已发布 |
+| 11 | [Sidecars 与定时任务：`/schedule`、`/automation` 与 `sidecar.json`](/2026/11/28/antigravity/11-sidecars-schedule-and-automations/) | `sidecars` / `/schedule` / `/automation`：Cron 与一次性定时器、后台常驻服务配置与生命周期管理 | ✅ 已发布 |
 
 ### 四、多端界面与浏览器集成
 
 | # | 文章 | 对齐官网模块与主要内容 | 状态 |
 | :-: | :--- | :--- | :-: |
-| 12 | Antigravity 2.0 桌面端与 Remote Control 远程控制 | Antigravity App + Remote Control：侧边栏与辅助面板、并行会话管理、移动端与浏览器远程接管本地会话 | 🚧 计划中 |
+| 12 | [Antigravity 2.0 桌面端与 Remote Control 远程控制](/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/) | Antigravity App + Remote Control：侧边栏与辅助面板、并行会话管理、移动端与浏览器远程接管本地会话 | ✅ 已发布 |
 | 13 | Antigravity IDE、主流编辑器扩展与浏览器自动化 | `ide/*` / `ide/extensions` / `ide/browser`：Tab/Inline/Agent 三模态、VS Code/JetBrains/Zed/Xcode 扩展、内置浏览器与 Chrome DevTools MCP | 🚧 计划中 |
 
 ### 五、安全隔离与二次开发
@@ -123,4 +123,4 @@ flowchart TD
 
 ---
 
-*更新记录：2026-11-28 开坑发布目录与 #1、#2；对齐 Antigravity 官网手册扩展为 15 篇单层路线，完成第 1 批（#3~#5）与第 2 批（#6~#9 定制化与扩展体系）。*
+*更新记录：2026-11-28 开坑发布目录与 #1、#2；对齐 Antigravity 官网手册扩展为 15 篇单层路线，完成第 1 批（#3~#5）、第 2 批（#6~#9）与第 3 批（#10~#12 多 Agent、Sidecars 与远程控制）。*

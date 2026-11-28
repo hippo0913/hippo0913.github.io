@@ -329,4 +329,4 @@ flowchart TD
 
 - 目录：[Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)
 - 上一篇：[MCP 与 MCP Apps：外部工具接入与 `ui://` 内嵌界面](/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/)
-- 下一篇：`#10 多 Agent 编排：Subagents、/swarm 与 Python Workflows`（待更新）
+- 下一篇：[多 Agent 编排：Subagents、`/swarm` 与 Python Workflows](/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/)
