@@ -11,12 +11,17 @@ date: 2026-03-11 13:27:23
 
 这里记录我使用技术工具的真实经验——踩过的坑、总结的方法、实际的工作流。所有内容都来自真实使用，不是纸上谈兵。
 
-目前聚焦两个方向：
+目前聚焦三个方向：
 
-- **AI 辅助编程**：以 Claude Code 为主线，从入门文档精读到实战经验
+- **Google Antigravity（AGY）**：从架构全景、CLI 实战到定制化扩展与多 Agent 编排
+- **AI 辅助编程（Claude Code）**：从入门文档精读到实战经验
 - **Linux 工具**：开发环境搭建和日常配置
 
 ## 系列导航
+
+### [Google Antigravity（AGY）深度实战指南](/2026/11/28/antigravity/antigravity-series-index/)
+
+以 `agy` CLI 为主线，覆盖 Antigravity 2.0、IDE、Python SDK、定制化六件套与多 Agent 编排，配有架构图、流程图与实测截图。连载中。
 
 ### [Claude Code 从入门到上手](/2026/03/12/ai-tools/claude-code-series-index/)
 
