@@ -1064,6 +1064,7 @@ css_prefix: true
 inject:
   head:
     - <link rel="stylesheet" href="/css/widescreen.css">
+    - <link rel="stylesheet" href="/css/table-polish.css">
   bottom:
     # - <script src="xxxx"></script>
 

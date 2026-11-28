@@ -1,0 +1,32 @@
+/* 表格根因级排版优化（零硬编码宽度） */
+
+/* 1. 仅在内容真正溢出时显示横向滚动条（替换 Butterfly 默认 scroll） */
+#article-container .table-wrap {
+  overflow-x: auto;
+}
+
+/* 2. 表头按词组保护，不在 CJK 汉字间随意劈字，空格与标点仍可自然换行 */
+#article-container .table-wrap th {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 3. 第一列：用 keep-all 修正 CJK min-content，短维度词不被压碎劈字；
+      不强制 width: 1%，宽屏下带空格的短语（如 Antigravity 2.0）自然单行展示，窄屏仍可在空格/标点折行 */
+#article-container .table-wrap td:first-child {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* 4. 数据列：允许超长 URL / 代码路径在必要时安全断行，消除对其他列的反向挤压
+      在 Chromium 119+ 叠加 auto-phrase 渐进增强中文词组断行 */
+#article-container .table-wrap td:not(:first-child) {
+  word-break: normal;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
+}
+
+/* 5. 确保 .note 提示框与上方表格/代码块之间保持呼吸感，不紧贴 */
+#article-container .note {
+  margin-top: 16px;
+}
