@@ -18,15 +18,20 @@
   overflow-wrap: break-word;
 }
 
-/* 4. 数据列：允许超长 URL / 代码路径在必要时安全断行，消除对其他列的反向挤压
+/* 4. 居中对齐列（Markdown :-: 语义上用于序号/状态/标记）：保持单行，不拆成“已发/布” */
+#article-container .table-wrap td[align="center"] {
+  white-space: nowrap;
+}
+
+/* 5. 其他数据列：允许超长 URL / 代码路径在必要时安全断行，消除对其他列的反向挤压
       在 Chromium 119+ 叠加 auto-phrase 渐进增强中文词组断行 */
-#article-container .table-wrap td:not(:first-child) {
+#article-container .table-wrap td:not(:first-child):not([align="center"]) {
   word-break: normal;
   word-break: auto-phrase;
   overflow-wrap: anywhere;
 }
 
-/* 5. 确保 .note 提示框与上方表格/代码块之间保持呼吸感，不紧贴 */
+/* 6. 确保 .note 提示框与上方表格/代码块之间保持呼吸感，不紧贴 */
 #article-container .note {
   margin-top: 16px;
 }
