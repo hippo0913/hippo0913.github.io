@@ -19,9 +19,9 @@ date: 2026-03-11 13:27:23
 
 ## 系列导航
 
-### [Google Antigravity（AGY）深度实战指南](/2026/11/28/antigravity/antigravity-series-index/)
+### [Google Antigravity（AGY）实战笔记](/2026/11/28/antigravity/antigravity-series-index/)
 
-以 `agy` CLI 为主线，覆盖 Antigravity 2.0、IDE、Python SDK、定制化六件套与多 Agent 编排，配有架构图、流程图与实测截图。连载中。
+以 `agy` CLI 为主，记录 Antigravity 2.0、IDE、Python SDK、定制化扩展与多 Agent 编排的实测经验，配有架构图、流程图和终端截图。连载中。
 
 ### [Claude Code 从入门到上手](/2026/03/12/ai-tools/claude-code-series-index/)
 
