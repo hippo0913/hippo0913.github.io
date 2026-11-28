@@ -241,4 +241,4 @@ agy agents          # 看自定义 Agent 列表
 ## 系列导航
 
 - 目录：[Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)
-- 下一篇：`#2 agy CLI 日常工作流与高频命令`（待更新）
+- 下一篇：[agy CLI 日常工作流与高频命令](/2026/11/28/antigravity/02-agy-cli-daily-workflow/)

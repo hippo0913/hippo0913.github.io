@@ -1,7 +1,7 @@
 ---
 title: Google Antigravity（AGY）实战笔记 · 目录
 date: 2026-11-28 16:00:00
-updated: 2026-11-28 16:15:00
+updated: 2026-11-28 17:15:00
 tags:
   - Antigravity
   - Gemini
@@ -59,7 +59,7 @@ flowchart TD
 | # | 文章 | 主要内容 | 状态 |
 | :-: | :--- | :--- | :-: |
 | 01 | [上手 Google Antigravity（AGY）：四个入口、目录结构与核心机制](/2026/11/28/antigravity/01-antigravity-overview-and-architecture/) | 四个产品形态怎么选、`/plan` 工作流、定制化目录与取舍、沙盒权限判定、`agy` 实测命令与 Claude Code 对照表 | ✅ 已发布 |
-| 02 | `agy` CLI 日常工作流与高频命令 | 登录与 `settings.json`、`@`/`!`/斜杠命令、`--mode` 与 `--effort` 组合用法 | 🚧 计划中 |
+| 02 | [`agy` CLI 日常工作流与高频命令](/2026/11/28/antigravity/02-agy-cli-daily-workflow/) | 登录与 `settings.json`、`@`/`!`/斜杠命令、`--mode` 与 `--effort` 组合、`-p` 无头模式与踩坑记录 | ✅ 已发布 |
 | 03 | Rules：`AGENTS.md` / `GEMINI.md` 与上下文预算 | 目录向上发现规则、24 KB 单文件上限、20,000 Token 预算与降级机制、写法避坑 | 🚧 计划中 |
 | 04 | Skills：按需加载的流程包 | 渐进式加载原理、`SKILL.md` + `scripts/` + `references/` 目录规范、自定义 Skill 实战 | 🚧 计划中 |
 | 05 | Hooks：用 `hooks.json` 做强制拦截与参数改写 | 6 个生命周期事件、`PreToolUse` 拦截与 `overwrite`、`Stop` 钩子与 `continuationActive` 防死循环 | 🚧 计划中 |
@@ -81,4 +81,4 @@ flowchart TD
 
 ---
 
-*更新记录：2026-11-28 开坑，发布目录与第 1 篇。*
+*更新记录：2026-11-28 开坑，发布目录、第 1 篇与第 2 篇。*
