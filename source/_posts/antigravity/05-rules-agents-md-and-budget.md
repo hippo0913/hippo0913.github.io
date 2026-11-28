@@ -257,4 +257,4 @@ wc -l -c ~/.gemini/config/AGENTS.md ./AGENTS.md ./.agents/rules/*.md 2>/dev/null
 
 - 目录：[Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)
 - 上一篇：[核心工作流命令：`/plan`、`/learn`、`/goal`、`/grill-me` 与 `/boost`](/2026/11/28/antigravity/04-core-workflow-slash-commands/)
-- 下一篇：`#6 Skills：SKILL.md 渐进加载与自定义流程包`（待更新）
+- 下一篇：[Skills：`SKILL.md` 渐进加载与自定义流程包](/2026/11/28/antigravity/06-skills-progressive-disclosure-and-runbooks/)

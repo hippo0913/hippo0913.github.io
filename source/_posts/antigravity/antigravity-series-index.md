@@ -1,7 +1,7 @@
 ---
 title: Google Antigravity（AGY）实战笔记 · 目录
 date: 2026-11-28 16:00:00
-updated: 2026-11-28 18:25:00
+updated: 2026-11-28 19:05:00
 tags:
   - Antigravity
   - Gemini
@@ -84,10 +84,10 @@ flowchart TD
 | # | 文章 | 对齐官网模块与主要内容 | 状态 |
 | :-: | :--- | :--- | :-: |
 | 05 | [Rules：`AGENTS.md` / `GEMINI.md` 分层发现与上下文预算](/2026/11/28/antigravity/05-rules-agents-md-and-budget/) | `rules`：向上遍历到 Git 根、`.agents/rules/`、24 KB 单文件上限、20,000 Token 预算与降级机制、写法避坑 | ✅ 已发布 |
-| 06 | Skills：`SKILL.md` 渐进加载与自定义流程包 | `skills`：渐进式披露原理、`SKILL.md` + `scripts/` + `references/` 目录规范、从零封装项目 Skill | 🚧 计划中 |
-| 07 | Hooks：用 `hooks.json` 做生命周期拦截与参数改写 | `hooks`：生命周期事件、`PreToolUse` 阻断与 `overwrite` 改写、`Stop` 钩子与 `continuationActive` 防死循环 | 🚧 计划中 |
-| 08 | MCP 与 MCP Apps：外部工具接入与 `ui://` 内嵌界面 | `mcp` + MCP Apps：Stdio / Streamable HTTP、`mcp_config.json` 配置、工具懒加载与 `ui://` 交互式内嵌视图 | 🚧 计划中 |
-| 09 | Plugins 与团队共享：`plugin.json`、Marketplace 与配置继承 | `plugins` + `json_configs`：`plugin.json` 清单、`agy plugin install`、`skills.json`/`plugins.json` 继承过滤与外部导入 | 🚧 计划中 |
+| 06 | [Skills：`SKILL.md` 渐进加载与自定义流程包](/2026/11/28/antigravity/06-skills-progressive-disclosure-and-runbooks/) | `skills`：渐进式披露原理、`SKILL.md` + `scripts/` + `references/` 目录规范、从零封装项目 Skill | ✅ 已发布 |
+| 07 | [Hooks：用 `hooks.json` 做生命周期拦截与参数改写](/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/) | `hooks`：生命周期事件、`PreToolUse` 阻断与 `overwrite` 改写、`Stop` 钩子与 `continuationActive` 防死循环 | ✅ 已发布 |
+| 08 | [MCP 与 MCP Apps：外部工具接入与 `ui://` 内嵌界面](/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/) | `mcp` + MCP Apps：Stdio / Streamable HTTP、`mcp_config.json` 配置、工具懒加载与 `ui://` 交互式内嵌视图 | ✅ 已发布 |
+| 09 | [Plugins 与团队共享：`plugin.json`、Marketplace 与配置继承](/2026/11/28/antigravity/09-plugins-marketplace-and-team-sharing/) | `plugins` + `json_configs`：`plugin.json` 清单、`agy plugin install`、`skills.json`/`plugins.json` 继承过滤与外部导入 | ✅ 已发布 |
 
 ### 三、多 Agent 与后台自动化
 
@@ -123,4 +123,4 @@ flowchart TD
 
 ---
 
-*更新记录：2026-11-28 开坑发布目录与 #1、#2；对齐 Antigravity 官网手册扩展为 15 篇单层路线，并发布第 1 批（#3、#4、#5）。*
+*更新记录：2026-11-28 开坑发布目录与 #1、#2；对齐 Antigravity 官网手册扩展为 15 篇单层路线，完成第 1 批（#3~#5）与第 2 批（#6~#9 定制化与扩展体系）。*
