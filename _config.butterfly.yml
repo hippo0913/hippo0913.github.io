@@ -1066,7 +1066,7 @@ inject:
     - <link rel="stylesheet" href="/css/widescreen.css">
     - <link rel="stylesheet" href="/css/table-polish.css">
   bottom:
-    # - <script src="xxxx"></script>
+    - <script defer src="/js/toc-sync.js"></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work
