@@ -1,7 +1,7 @@
 ---
 title: Google Antigravity（AGY）实战笔记 · 目录
 date: 2026-11-28 16:00:00
-updated: 2026-11-28 17:15:00
+updated: 2026-11-28 18:25:00
 tags:
   - Antigravity
   - Gemini
@@ -9,13 +9,13 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 0
-description: Google Antigravity（AGY）独立连载目录：以 agy CLI 为主，覆盖 2.0 桌面端、IDE、Python SDK、Rules/Skills/Hooks/MCP/Plugins 定制化、沙盒权限与多 Agent 编排。
+description: Google Antigravity（AGY）15 篇单层实战连载目录：完整对齐官网手册模块，以 agy CLI 为主线，覆盖模型与上下文预算、核心斜杠命令、Rules/Skills/Hooks/MCP/Plugins 定制化、多 Agent 与 Sidecars、桌面端/IDE/浏览器、安全沙盒及 Python SDK。
 cover: /img/antigravity/series-cover.jpg
 ---
 
 这是一个单独开的 **Google Antigravity（AGY）** 系列，和站里之前的 Claude Code 系列完全分开。
 
-平时主力用 `agy` CLI，也会配合 Antigravity 2.0 桌面端、IDE 和 Python SDK。这个系列记录我的实际配置、常用工作流、定制化写法（Rules、Skills、Hooks、MCP、Plugins）以及踩过的坑，尽量每篇配上架构图、流程图和本机实测截图，方便随时翻查。
+平时主力用 `agy` CLI，也会配合 Antigravity 2.0 桌面端、IDE 和 Python SDK。整个系列采用**单层 15 篇结构**，按 `antigravity.google/docs/` 官网手册的 5 大模块逐一对齐，每篇结合本机实测输出、配置写法和踩过的坑，尽量配上架构图、流程图或真实终端图，方便平时当中文手册随时翻查。
 
 <!-- more -->
 
@@ -23,62 +23,104 @@ cover: /img/antigravity/series-cover.jpg
 
 ## 连载路线
 
-整个系列计划写 10 篇，从上手和机制讲起，中间重点拆解定制化扩展和安全沙盒，最后补上多 Agent 编排、桌面端/IDE 和 Python SDK：
+15 篇拆成 5 个阶段：先打通上手、CLI、模型上下文与内置工作流命令，中间集中拆解 5 大定制化扩展，再往下展开多 Agent 自动化、多端与浏览器集成，最后落到权限沙盒和 Python SDK：
 
 {% mermaid %}
 flowchart TD
-    S0["#0 系列目录（当前页）"] --> S1["#1 上手 AGY：四个入口、目录结构与核心机制"]
+    S0["#0 系列目录（当前页）"] --> S1["#1 上手 AGY：四个入口与目录结构"]
     S1 --> S2["#2 agy CLI 日常工作流与高频命令"]
+    S2 --> S3["#3 模型选择、Thinking Levels 与上下文管理"]
+    S3 --> S4["#4 核心工作流命令：/plan /learn /goal /grill-me /boost"]
 
-    subgraph CUSTOM["定制化扩展"]
-        S3["#3 Rules：AGENTS.md 与上下文预算"]
-        S4["#4 Skills：按需加载的流程包"]
-        S5["#5 Hooks：hooks.json 拦截与改写"]
-        S6["#6 MCP 与 Plugins 团队共享"]
+    subgraph CUSTOM["定制化与扩展体系"]
+        S5["#5 Rules：AGENTS.md / GEMINI.md 与预算"]
+        S6["#6 Skills：SKILL.md 渐进加载"]
+        S7["#7 Hooks：hooks.json 拦截与改写"]
+        S8["#8 MCP 与 MCP Apps"]
+        S9["#9 Plugins 与团队配置共享"]
     end
 
-    S2 --> S3
-    S2 --> S4
-    S2 --> S5
-    S3 --> S6
-    S4 --> S6
+    S4 --> S5
     S5 --> S6
+    S6 --> S7
+    S7 --> S8
+    S8 --> S9
 
-    S6 --> S7["#7 Sandbox 与权限规则配置"]
-    S7 --> S8["#8 多 Agent：Subagents / Swarm / Workflows"]
+    subgraph AUTO["多 Agent 与后台自动化"]
+        S10["#10 Subagents / Swarm / Python Workflows"]
+        S11["#11 Sidecars 与 /schedule 定时任务"]
+    end
 
-    S1 --> S9["#9 Antigravity 2.0、IDE 与 Sidecars 定时任务"]
-    S8 --> S10["#10 Python SDK 与 Claude Code 迁移对照"]
+    subgraph SURFACE["多端与浏览器"]
+        S12["#12 Antigravity 2.0 与 Remote Control"]
+        S13["#13 IDE、主流编辑器扩展与浏览器自动化"]
+    end
+
     S9 --> S10
+    S10 --> S11
+    S1 --> S12
+    S12 --> S13
+
+    S11 --> S14["#14 权限引擎、终端沙盒与企业策略治理"]
+    S13 --> S14
+    S14 --> S15["#15 Python SDK 与 Claude Code 完整迁移对照"]
 {% endmermaid %}
 
 ---
 
 ## 文章目录
 
-| # | 文章 | 主要内容 | 状态 |
+### 一、上手与核心机制
+
+| # | 文章 | 对齐官网模块与主要内容 | 状态 |
 | :-: | :--- | :--- | :-: |
-| 01 | [上手 Google Antigravity（AGY）：四个入口、目录结构与核心机制](/2026/11/28/antigravity/01-antigravity-overview-and-architecture/) | 四个产品形态怎么选、`/plan` 工作流、定制化目录与取舍、沙盒权限判定、`agy` 实测命令与 Claude Code 对照表 | ✅ 已发布 |
-| 02 | [`agy` CLI 日常工作流与高频命令](/2026/11/28/antigravity/02-agy-cli-daily-workflow/) | 登录与 `settings.json`、`@`/`!`/斜杠命令、`--mode` 与 `--effort` 组合、`-p` 无头模式与踩坑记录 | ✅ 已发布 |
-| 03 | Rules：`AGENTS.md` / `GEMINI.md` 与上下文预算 | 目录向上发现规则、24 KB 单文件上限、20,000 Token 预算与降级机制、写法避坑 | 🚧 计划中 |
-| 04 | Skills：按需加载的流程包 | 渐进式加载原理、`SKILL.md` + `scripts/` + `references/` 目录规范、自定义 Skill 实战 | 🚧 计划中 |
-| 05 | Hooks：用 `hooks.json` 做强制拦截与参数改写 | 6 个生命周期事件、`PreToolUse` 拦截与 `overwrite`、`Stop` 钩子与 `continuationActive` 防死循环 | 🚧 计划中 |
-| 06 | MCP 与 Plugins：接入外部工具与团队共享 | Stdio / Streamable HTTP、`plugin.json`、`skills.json`/`plugins.json` 继承过滤、兼容导入外部扩展 | 🚧 计划中 |
-| 07 | Sandbox 与权限规则配置 | `Deny > Ask > Allow` 规则树、Linux Namespace / macOS Seatbelt 沙盒、四种安全预设 | 🚧 计划中 |
-| 08 | 多 Agent 编排：Subagents、`/swarm` 与 Workflows | 三种方式怎么选、`inherit`/`branch`/`share` 工作区隔离、`/swarm` 协作、Python `run_workflow` | 🚧 计划中 |
-| 09 | Antigravity 2.0、IDE 与 Sidecars 定时任务 | 桌面端辅助面板、IDE 三种交互模式、Sidecars 与 Cron 定时自动化 | 🚧 计划中 |
-| 10 | Python SDK 与 Claude Code 迁移对照 | `google-antigravity` 异步流式读取 `thoughts` / `tool_calls`、Claude Code 迁移清单 | 🚧 计划中 |
+| 01 | [上手 Google Antigravity（AGY）：四个入口、目录结构与核心机制](/2026/11/28/antigravity/01-antigravity-overview-and-architecture/) | `overview` / `getting-started`：四个产品形态选型、`/plan` 工作流、目录结构、沙盒判定与 Claude Code 对照 | ✅ 已发布 |
+| 02 | [`agy` CLI 日常工作流与高频命令](/2026/11/28/antigravity/02-agy-cli-daily-workflow/) | `cli/reference` / `cli/best-practices`：认证与 `settings.json`、`@`/`!`、模式与档位、`-p` 无头模式与 JSON Schema | ✅ 已发布 |
+| 03 | [模型选择、Thinking Levels 与上下文 Token 管理](/2026/11/28/antigravity/03-models-thinking-and-context-budget/) | `models` / `learn/context-and-tokens`：`agy models`、思考深度档位、Orchestrator 多模型、`/context` 与 `/compact`、MCP 懒加载 | ✅ 已发布 |
+| 04 | [核心工作流命令：`/plan`、`/learn`、`/goal`、`/grill-me` 与 `/boost`](/2026/11/28/antigravity/04-core-workflow-slash-commands/) | `commands/*` / `commands/learn`：高价值斜杠命令触发边界、`/learn` 自动沉淀规则与 Skill、长时任务与深度审查实战 | ✅ 已发布 |
+
+### 二、定制化与扩展体系
+
+| # | 文章 | 对齐官网模块与主要内容 | 状态 |
+| :-: | :--- | :--- | :-: |
+| 05 | [Rules：`AGENTS.md` / `GEMINI.md` 分层发现与上下文预算](/2026/11/28/antigravity/05-rules-agents-md-and-budget/) | `rules`：向上遍历到 Git 根、`.agents/rules/`、24 KB 单文件上限、20,000 Token 预算与降级机制、写法避坑 | ✅ 已发布 |
+| 06 | Skills：`SKILL.md` 渐进加载与自定义流程包 | `skills`：渐进式披露原理、`SKILL.md` + `scripts/` + `references/` 目录规范、从零封装项目 Skill | 🚧 计划中 |
+| 07 | Hooks：用 `hooks.json` 做生命周期拦截与参数改写 | `hooks`：生命周期事件、`PreToolUse` 阻断与 `overwrite` 改写、`Stop` 钩子与 `continuationActive` 防死循环 | 🚧 计划中 |
+| 08 | MCP 与 MCP Apps：外部工具接入与 `ui://` 内嵌界面 | `mcp` + MCP Apps：Stdio / Streamable HTTP、`mcp_config.json` 配置、工具懒加载与 `ui://` 交互式内嵌视图 | 🚧 计划中 |
+| 09 | Plugins 与团队共享：`plugin.json`、Marketplace 与配置继承 | `plugins` + `json_configs`：`plugin.json` 清单、`agy plugin install`、`skills.json`/`plugins.json` 继承过滤与外部导入 | 🚧 计划中 |
+
+### 三、多 Agent 与后台自动化
+
+| # | 文章 | 对齐官网模块与主要内容 | 状态 |
+| :-: | :--- | :--- | :-: |
+| 10 | 多 Agent 编排：Subagents、`/swarm` 与 Python Workflows | `subagents` / `/swarm` / `run_workflow`：三种编排模式取舍、`inherit`/`branch`/`share` 工作区隔离、扇出脚本实战 | 🚧 计划中 |
+| 11 | Sidecars 与定时任务：`/schedule`、`/automation` 与 `sidecar.json` | `sidecars` / `/schedule` / `/automation`：Cron 与一次性定时器、后台常驻服务配置与生命周期管理 | 🚧 计划中 |
+
+### 四、多端界面与浏览器集成
+
+| # | 文章 | 对齐官网模块与主要内容 | 状态 |
+| :-: | :--- | :--- | :-: |
+| 12 | Antigravity 2.0 桌面端与 Remote Control 远程控制 | Antigravity App + Remote Control：侧边栏与辅助面板、并行会话管理、移动端与浏览器远程接管本地会话 | 🚧 计划中 |
+| 13 | Antigravity IDE、主流编辑器扩展与浏览器自动化 | `ide/*` / `ide/extensions` / `ide/browser`：Tab/Inline/Agent 三模态、VS Code/JetBrains/Zed/Xcode 扩展、内置浏览器与 Chrome DevTools MCP | 🚧 计划中 |
+
+### 五、安全隔离与二次开发
+
+| # | 文章 | 对齐官网模块与主要内容 | 状态 |
+| :-: | :--- | :--- | :-: |
+| 14 | 权限引擎、OS 终端沙盒与企业策略治理 | `permissions` / `sandbox` + Enterprise：`Deny > Ask > Allow` 规则树、Linux/macOS/Windows 沙盒、Gemini Enterprise 与 `admin_settings.json` | 🚧 计划中 |
+| 15 | Python SDK 二次开发与 Claude Code 完整迁移对照 | Antigravity SDK + `getting-started` 迁移：`google-antigravity` 异步流式读取 `thoughts`/`tool_calls`、从 Claude Code 无痛迁移清单 | 🚧 计划中 |
 
 ---
 
 ## 怎么读比较省时间
 
-- **刚装好 `agy`**：看 `#1` → `#2` → `#3`，足够应付 80% 日常开发。
-- **想接进团队项目**：重点看 `#3`（Rules）、`#5`（Hooks）、`#6`（Plugins/共享配置）和 `#7`（权限沙盒）。
-- **从 Claude Code 转过来**：直接翻 `#1` 的对照表，再挑 `#5`、`#6` 看差异就行。
+- **刚装好 `agy`**：先看 `#1` → `#2` → `#3` → `#4`，日常交互、省 Token 和核心命令都能用顺。
+- **想接进团队仓库**：重点看 `#5`（Rules）、`#6`（Skills）、`#7`（Hooks）、`#9`（Plugins 共享）和 `#14`（权限与沙盒）。
+- **做前端 / 全栈自动化**：看 `#8`（MCP Apps）、`#10`（多 Agent）和 `#13`（浏览器自动化）。
+- **从 Claude Code 转过来**：先翻 `#1` 的概念对照表，再重点看 `#5`、`#7`、`#9` 和 `#15` 迁移清单。
 
 👉 第一篇：[上手 Google Antigravity（AGY）：四个入口、目录结构与核心机制](/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
 
 ---
 
-*更新记录：2026-11-28 开坑，发布目录、第 1 篇与第 2 篇。*
+*更新记录：2026-11-28 开坑发布目录与 #1、#2；对齐 Antigravity 官网手册扩展为 15 篇单层路线，并发布第 1 批（#3、#4、#5）。*

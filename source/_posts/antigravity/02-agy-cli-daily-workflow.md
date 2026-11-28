@@ -269,4 +269,4 @@ git diff origin/main...HEAD | agy -p "审查 stdin 中的代码改动，列出�
 
 - 目录：[Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)
 - 上一篇：[上手 Google Antigravity（AGY）：四个入口、目录结构与核心机制](/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
-- 下一篇：`#3 Rules：AGENTS.md / GEMINI.md 与上下文预算`（待更新）
+- 下一篇：[模型选择、Thinking Levels 与上下文 Token 管理](/2026/11/28/antigravity/03-models-thinking-and-context-budget/)
