@@ -7,7 +7,7 @@ tags:
   - 工作流与入门
 categories: [AI 工具系列]
 series: claude-code
-series_index: 7
+series_index: 6
 description: Claude Code 最佳实践官方文档精读，围绕 Context Window 管理这条主线，覆盖验证驱动开发、环境配置（CLAUDE.md、Skills、Hooks、MCP、Plugins）、会话管理、非交互模式与并行会话，以及避免常见失败模式的实战经验。
 cover: /img/covers/claude-workflow.webp
 source_url: https://code.claude.com/docs/zh-CN/best-practices
@@ -351,7 +351,11 @@ Claude 犯错 -> 我纠正 -> 它又犯错 -> 我再纠正 -> context 全是错�
 
 ---
 
-**下一篇**：[精读官方文档：常见工作流程](/2026/03/25/ai-tools/official-docs/common-workflows/)，调试、测试、PR 的分步配方。
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：Claude Code 如何工作](/2026/03/25/ai-tools/official-docs/how-claude-code-works/)
+- 下一篇：[精读官方文档：常见工作流程](/2026/03/25/ai-tools/official-docs/common-workflows/)
 
 ---
 

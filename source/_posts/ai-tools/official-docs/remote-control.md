@@ -7,7 +7,7 @@ tags:
   - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
-series_index: 21
+series_index: 19
 description: Remote Control 让你用手机或浏览器继续电脑上正在跑的 Claude Code 会话。会话仍在本地执行，远程设备只是一个「遥控器」。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/remote-control
@@ -210,7 +210,13 @@ Claude Code 提供了多种在离开终端时继续工作的方式，按需选�
 
 Remote Control 让你用手机或浏览器「遥控」本地 Claude Code 会话，会话始终在本地执行，完整保留你的文件系统、MCP 配置和项目设置。推荐服务器模式用于长期任务，交互模式用于边用边控。
 
-**系列导航**：返回 [Claude Code 官方文档精读系列索引](/2026/03/12/ai-tools/claude-code-series-index/)
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：Claude Code 网页版](/2026/03/11/ai-tools/official-docs/claude-code-on-the-web/)
+- 下一篇：[精读官方文档：Claude Code GitHub Actions](/2026/03/09/ai-tools/official-docs/github-actions/)
 
 ---
 

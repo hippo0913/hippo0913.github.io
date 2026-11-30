@@ -7,7 +7,7 @@ tags:
   - 多 Agent 编排
 categories: [AI 工具系列]
 series: claude-code
-series_index: 34
+series_index: 32
 description: 2026 年被称为"Agent Harness 元年"。Harness 是包裹在 AI 模型外面的脚手架，把一个只会聊天的 LLM 变成能持续可靠地完成复杂编码任务的工作系统。本文深入解读 Anthropic 官方的 Harness 设计哲学和实战案例。
 cover: /img/covers/claude-extensions.webp
 ---

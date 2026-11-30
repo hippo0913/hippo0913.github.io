@@ -7,7 +7,7 @@ tags:
   - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
-series_index: 19
+series_index: 17
 description: Claude Code 通过专用 JetBrains 插件实现 IDE 深度集成，提供交互式差异查看、选择上下文共享、诊断信息同步。本文详解安装配置、远程开发注意事项和安全风险。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/jetbrains
@@ -188,7 +188,13 @@ JetBrains 插件的核心价值是 **Diff 查看器集成** 和 **自动上下�
 
 几点提醒：从内置终端启动是关键，ESC 键冲突记得修复，远程开发装对位置，auto-edit 模式谨慎使用。
 
-**下一篇**：[精读官方文档：VS Code](/2026/03/14/ai-tools/official-docs/vs-code/)
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：在 Chrome 中使用 Claude Code（测试版）](/2026/03/25/ai-tools/official-docs/browser-control/)
+- 下一篇：[精读官方文档：Claude Code 网页版](/2026/03/11/ai-tools/official-docs/claude-code-on-the-web/)
 
 ---
 

@@ -7,7 +7,7 @@ tags:
   - 工作流与入门
 categories: [AI 工具系列]
 series: claude-code
-series_index: 8
+series_index: 7
 description: 精读 Claude Code 官方文档「常见工作流程」，覆盖理解新代码库、Plan Mode、Thinking Mode、Git Worktrees 并行开发、自定义斜杠命令等 12 种日常开发场景的实战指南。
 cover: /img/covers/claude-workflow.webp
 source_url: https://code.claude.com/docs/zh-CN/common-workflows
@@ -348,7 +348,13 @@ Common Workflows 是 Claude Code 使用频率最高的文档之一。17 种工�
 4. **Unix 管道集成**：把 Claude 塞进 CI 脚本，实现自动审查
 5. **定时任务**：四种方式按需选，从云端到会话内轮询全覆盖
 
-**下一篇**：[精读官方文档：Subagents 子代理](/2026/03/19/ai-tools/official-docs/sub-agents/) —— 让专门的 AI 做专门的事。
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：Claude Code 最佳实践](/2026/03/24/ai-tools/official-docs/best-practices/)
+- 下一篇：[精读官方文档：Claude 如何记住你的项目](/2026/03/22/ai-tools/official-docs/memory/)
 
 ---
 

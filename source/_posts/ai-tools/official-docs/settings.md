@@ -7,7 +7,7 @@ tags:
   - Skills 与 Plugins
 categories: [AI 工具系列]
 series: claude-code
-series_index: 14
+series_index: 13
 description: Claude Code 的设置系统通过五层优先级实现企业管控、团队协作和个人定制的平衡。本文精读配置作用域、权限规则、沙箱隔离、插件系统等核心机制。
 cover: /img/covers/claude-core.webp
 source_url: https://code.claude.com/docs/zh-CN/settings
@@ -371,7 +371,13 @@ Claude Code 的设置系统通过五层优先级实现了"企业管控 + 团队�
 2. **善用 `$schema`**：一行配置换来编辑器自动完成，性价比极高
 3. **权限评估顺序**：deny 先于 ask 先于 allow，第一个匹配的规则获胜
 
-下一篇将精读 **Hooks** 相关内容，教你如何在工具执行前后自动运行自定义脚本。
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：通过 MCP 将 Claude Code 连接到工具](/2026/03/18/ai-tools/official-docs/mcp/)
+- 下一篇：[精读官方文档：Desktop 快速开始](/2026/03/15/ai-tools/official-docs/desktop-quickstart/)
 
 ---
 

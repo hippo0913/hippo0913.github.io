@@ -201,7 +201,13 @@ Claude Code 的核心定位是**代理式编码工具**——你描述需求，�
 - **可集成**：GitHub Actions、Slack、Chrome、Agent SDK 等 9 种工作流
 - **企业就绪**：支持自托管部署，有安全合规能力
 
-**下一篇**：[精读官方文档：快速开始](/2026/03/28/ai-tools/official-docs/claude-quickstart/)，带你 5 分钟装好并跑通第一个真实任务。
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[如何用好 Claude Code：我的最优实践总结](/2026/03/12/ai-tools/claude-code-best-practice/)
+- 下一篇：[精读官方文档：快速开始](/2026/03/28/ai-tools/official-docs/claude-quickstart/)
 
 ---
 

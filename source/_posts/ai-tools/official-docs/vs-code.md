@@ -7,7 +7,7 @@ tags:
   - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
-series_index: 17
+series_index: 15
 description: VS Code 扩展是 Claude Code 的推荐图形界面，支持 inline diffs、@-mentions 引用文件、Plan 模式审批计划、checkpoints 回滚、内置 IDE MCP 服务器等功能。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/vs-code
@@ -366,7 +366,13 @@ A: 扩展的本地存储在 `~/.vscode/globalStorage/anthropic.claude-code`，�
 
 VS Code 扩展是 Claude Code 的推荐使用方式：可视化 diff 让改动一目了然，Plan 模式让 AI 辅助编程更可控，@-mentions 让上下文传递更精准。记住几个核心快捷键：`Cmd+Esc` 切换焦点、`Option+K` 插入文件引用、`Cmd+Shift+Esc` 开新标签页。CLI 和扩展互为补充——高级功能用 CLI，日常编码用扩展。
 
-**系列导航**：返回 [Claude Code 官方文档精读系列索引](/2026/03/12/ai-tools/claude-code-series-index/)
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：Desktop 快速开始](/2026/03/15/ai-tools/official-docs/desktop-quickstart/)
+- 下一篇：[精读官方文档：在 Chrome 中使用 Claude Code（测试版）](/2026/03/25/ai-tools/official-docs/browser-control/)
 
 ---
 

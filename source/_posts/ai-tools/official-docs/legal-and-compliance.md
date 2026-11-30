@@ -7,7 +7,7 @@ tags:
   - 工程化实战
 categories: [AI 工具系列]
 series: claude-code
-series_index: 29
+series_index: 27
 description: 精读 Claude Code 官方文档《法律和合规》，详解许可证条款、商业协议适用规则、医疗行业 BAA 合规条件，以及容易被忽略的身份验证和凭证使用限制。
 cover: /img/covers/claude-core.webp
 source_url: https://code.claude.com/docs/zh-CN/legal-and-compliance
@@ -171,7 +171,13 @@ A: 通过 Anthropic 的 [HackerOne](https://hackerone.com/anthropic-vdp) 页面�
 
 Claude Code 的法律和合规框架可以浓缩为三句话：两套条款对应两类用户，商业协议自动覆盖无需额外签约，医疗行业需要 BAA + ZDR 组合。但最容易被忽略的身份验证限制——OAuth 令牌只许在 Claude Code 和 Claude.ai 里用，别的地方一律不行——恰恰是违规风险最高的地方。
 
-**系列导航**：返回 [Claude Code 官方文档精读系列索引](/2026/03/12/ai-tools/claude-code-series-index/)
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：扩展 Claude Code](/2026/03/03/ai-tools/official-docs/features-overview/)
+- 下一篇：[精读官方文档：Scheduled Tasks - 按计划运行提示词](/2026/03/27/ai-tools/official-docs/scheduled-tasks/)
 
 ---
 

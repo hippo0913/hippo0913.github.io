@@ -7,7 +7,7 @@ tags:
   - Hooks 与自动化
 categories: [AI 工具系列]
 series: claude-code
-series_index: 30
+series_index: 28
 description: 深入理解 Claude Code 的 Scheduled Tasks 功能，掌握 /loop 循环执行、一次性提醒、cron 调度工具的使用方法，以及抖动机制和过期策略等实战细节。
 cover: /img/covers/claude-extensions.webp
 source_url: https://docs.anthropic.com/en/docs/claude-code/scheduled-tasks
@@ -256,6 +256,14 @@ A: 假设你设了每 5 分钟检查一次，但 Claude 在处理一个耗时 20
 ## 五、小结
 
 Scheduled Tasks 是 Claude Code 会话内的轻量定时任务系统——用 `/loop` 做重复轮询，用自然语言做一次性提醒，用 `CronCreate/CronList/CronDelete` 精细管理。记住三个关键点：任务是会话范围的（退出即消失）、重复任务 7 天自动过期、避开整点可以绕过抖动。需要无人值守的持久调度，请用 GitHub Actions 或 Cloud Scheduled Tasks。
+
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：法律和合规](/2026/03/02/ai-tools/official-docs/legal-and-compliance/)
+- 下一篇：[Claude Code CLI 实战速查手册](/2026/04/03/ai-tools/claude-code-cli-cheatsheet/)
 
 ---
 

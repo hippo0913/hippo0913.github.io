@@ -7,7 +7,7 @@ tags:
   - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
-series_index: 18
+series_index: 16
 description: Claude Code 通过 Chrome 扩展实现浏览器自动化，共享登录状态无需 API，操作实时可见。本文精读官方文档，详解启用方法、典型场景和故障排除。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/chrome
@@ -169,7 +169,13 @@ A: 运行 `/mcp` 选择 `claude-in-chrome`，能看到导航、点击、输入�
 
 Chrome 集成让 Claude Code 从"终端里的编程助手"升级为"能看到屏幕的全栈助手"，Web 开发的"编码 → 测试 → 修复"闭环终于在一个对话里完成了。关键是确保版本达标、首次启用后重启 Chrome、长时间不用后记得重新连接。
 
-**下一篇**：[精读官方文档：VS Code 扩展](/2026/03/14/ai-tools/official-docs/vs-code/)
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：在 VS Code 中使用 Claude Code](/2026/03/14/ai-tools/official-docs/vs-code/)
+- 下一篇：[精读官方文档：JetBrains IDEs](/2026/03/12/ai-tools/official-docs/jetbrains/)
 
 ---
 

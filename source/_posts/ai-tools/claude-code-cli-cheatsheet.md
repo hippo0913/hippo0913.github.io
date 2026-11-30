@@ -8,7 +8,7 @@ tags:
 categories:
   - AI 工具系列
 series: claude-code
-series_index: 31
+series_index: 29
 description: 按 8 大场景组织的 Claude Code CLI 命令速查，日常开发、脚本自动化、CI/CD 集成直接抄命令。基于 2.1.91 版本。
 cover: /img/covers/claude-core.webp
 ---

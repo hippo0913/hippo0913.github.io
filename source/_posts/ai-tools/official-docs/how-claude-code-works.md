@@ -7,7 +7,7 @@ tags:
   - 工作流与入门
 categories: [AI 工具系列]
 series: claude-code
-series_index: 6
+series_index: 5
 description: Claude Code 是围绕 Claude 模型构建的代理框架，通过"代理循环"收集上下文→采取行动→验证结果完成任务。理解它的工作原理，能帮你管理上下文、写出有效提示词、安全地使用它。
 cover: /img/covers/claude-core.webp
 source_url: https://code.claude.com/docs/zh-CN/how-claude-code-works
@@ -225,7 +225,13 @@ Claude 能检查自己的工作时表现更好。给它测试用例、贴期望 
 
 **核心心法**：给目标而非步骤，管理好上下文，敏感操作要验证。
 
-**下一篇**：[精读官方文档：最佳实践](/2026/03/24/ai-tools/official-docs/best-practices/)
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：安装和设置 Claude Code](/2026/03/27/ai-tools/official-docs/claude-setup/)
+- 下一篇：[精读官方文档：Claude Code 最佳实践](/2026/03/24/ai-tools/official-docs/best-practices/)
 
 ---
 

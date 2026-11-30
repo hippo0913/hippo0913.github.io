@@ -7,7 +7,7 @@ tags:
   - Hooks 与自动化
 categories: [AI 工具系列]
 series: claude-code
-series_index: 11
+series_index: 10
 description: Hooks 是 Claude Code 的守门员——在工具执行前后、会话启停等关键时刻自动触发你定义的 shell 命令，实现安全拦截、自动验证和通知推送。
 cover: /img/covers/claude-extensions.webp
 source_url: https://code.claude.com/docs/zh-CN/hooks
@@ -529,6 +529,14 @@ Hooks 是 Claude Code 的确定性守卫机制——写在 CLAUDE.md 里的规�
 ## 实战案例
 
 [Claude Code Hooks 实战: 任务完成自动通知](/2026/03/25/ai-tools/claude-code-hooks-practice/) -- 用 Stop Hook 实现桌面通知和飞书通知，包含完整的踩坑记录。
+
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：Agent Skills（技能扩展）](/2026/03/21/ai-tools/official-docs/skills/)
+- 下一篇：[精读官方文档：Subagents（子代理）](/2026/03/19/ai-tools/official-docs/sub-agents/)
 
 ---
 

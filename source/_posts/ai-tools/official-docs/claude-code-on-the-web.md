@@ -7,7 +7,7 @@ tags:
   - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
-series_index: 20
+series_index: 18
 description: Claude Code 网页版让你从浏览器直接驱动 AI 编码——在云 VM 中异步执行任务、并行处理多个 bug 修复、用 diff 视图审查更改。支持终端与网页会话切换。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/claude-code-on-the-web
@@ -225,7 +225,13 @@ A: 不会，设置脚本仅新建会话时运行。但 SessionStart Hooks 每次
 
 安全隔离要点：每个会话在独立 VM 中运行，敏感凭证不进入沙箱，GitHub 操作通过专用代理用作用域凭证处理，git push 仅限当前工作分支。
 
-**下一篇**：[精读官方文档：远程控制](/2026/03/10/ai-tools/official-docs/remote-control/)
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：JetBrains IDEs](/2026/03/12/ai-tools/official-docs/jetbrains/)
+- 下一篇：[精读官方文档：Remote Control 远程控制](/2026/03/10/ai-tools/official-docs/remote-control/)
 
 ---
 

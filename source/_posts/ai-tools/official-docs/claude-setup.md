@@ -279,7 +279,13 @@ A: 用安装脚本指定版本号：`curl -fsSL https://claude.ai/install.sh | b
 
 **核心心法**：原生安装、stable 渠道、有问题先跑 `claude doctor`。
 
-**下一篇**：[精读官方文档：Claude Code 设置](/2026/03/17/ai-tools/official-docs/settings/)，深入学习配置文件和权限系统。
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：快速开始](/2026/03/28/ai-tools/official-docs/claude-quickstart/)
+- 下一篇：[精读官方文档：Claude Code 如何工作](/2026/03/25/ai-tools/official-docs/how-claude-code-works/)
 
 ---
 

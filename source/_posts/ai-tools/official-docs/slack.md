@@ -7,7 +7,7 @@ tags:
   - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
-series_index: 24
+series_index: 22
 description: 在 Slack 里直接 @Claude 让它帮你写代码、修 bug、创建 PR。本文详解自动意图检测、双端协作架构、上下文收集机制和实战踩坑经验。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/slack
@@ -305,7 +305,13 @@ Claude Code in Slack 的核心价值是**降低编码任务的启动门槛**—�
 2. **在请求里带够上下文**，不要依赖历史消息
 3. **用 Web 端审查改动**，Slack 只看摘要和点按钮
 
-**下一篇**：[精读官方文档：在 VS Code 中使用 Claude Code](/2026/03/14/ai-tools/official-docs/vs-code/)——在 VS Code 里直接用 Claude Code。
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：Claude Code GitLab CI/CD](/2026/03/08/ai-tools/official-docs/gitlab-ci-cd/)
+- 下一篇：[精读官方文档：企业部署概述](/2026/03/06/ai-tools/official-docs/third-party-integrations/)
 
 ---
 

@@ -7,7 +7,7 @@ tags:
   - Skills 与 Plugins
 categories: [AI 工具系列]
 series: claude-code
-series_index: 28
+series_index: 26
 description: Claude Code 内置工具覆盖大多数编码任务，但你还可以通过 CLAUDE.md、Skills、Subagents、MCP、Hooks、Plugins 等扩展层来定制它。本文帮你理清 7 大扩展功能的作用、区别、优先级和上下文成本。
 cover: /img/covers/claude-core.webp
 source_url: https://docs.anthropic.com/en/docs/claude-code/features-overview
@@ -272,7 +272,13 @@ A: 会话中输入 `/` 可以看到所有可用 Skill 的列表。如果 Skill �
 | Hook | 事件触发的"自动化脚本" | 保存后 lint、提交前检查 |
 | Plugin | 打包分发的"工具箱" | 跨仓库复用、marketplace 发布 |
 
-**下一步**：[精读官方文档：Claude 如何记住你的项目](/2026/03/22/ai-tools/official-docs/memory/)，深入学习 CLAUDE.md 和项目记忆系统。
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：CLI 参考](/2026/03/04/ai-tools/official-docs/cli-reference/)
+- 下一篇：[精读官方文档：法律和合规](/2026/03/02/ai-tools/official-docs/legal-and-compliance/)
 
 ---
 

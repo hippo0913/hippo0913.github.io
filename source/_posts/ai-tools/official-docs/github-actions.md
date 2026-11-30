@@ -7,7 +7,7 @@ tags:
   - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
-series_index: 22
+series_index: 20
 description: Claude Code GitHub Actions 让你在 PR 和 Issue 里用 @claude 触发 AI 自动写代码、修 Bug、创建 PR。本文精读官方文档，详解 v1 配置、参数迁移、企业部署和踩坑经验。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/github-actions
@@ -252,6 +252,14 @@ A: 两部分：GitHub Actions 分钟数（运行器本身的开销）+ API Token
 ## 五、小结
 
 核心流程就是：安装 App → 配置 Key → 写 workflow → `@claude` 触发。关键配置项：`CLAUDE.md` 定义项目规范，`--max-turns` 控制成本，企业用户用 Bedrock/Vertex 控制数据驻留。更多示例见官方 [examples 目录](https://github.com/anthropics/claude-code-action/tree/main/examples)。
+
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：Remote Control 远程控制](/2026/03/10/ai-tools/official-docs/remote-control/)
+- 下一篇：[精读官方文档：Claude Code GitLab CI/CD](/2026/03/08/ai-tools/official-docs/gitlab-ci-cd/)
 
 ---
 

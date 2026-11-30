@@ -7,7 +7,7 @@ tags:
   - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
-series_index: 25
+series_index: 23
 description: Claude Code 支持多种企业级部署方式：Teams/Enterprise 订阅、AWS Bedrock、Google Vertex AI、Microsoft Foundry 直连，配合企业代理和 LLM Gateway。本文详解各方案选型、配置方法与排错经验。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/third-party-integrations
@@ -203,7 +203,13 @@ Claude Code 的企业部署方案本质上是三种能力的组合：**模型来
 
 别忘了固定模型版本——这是云提供商部署最容易踩的坑。
 
-**系列导航**：返回 [Claude Code 官方文档精读系列索引](/2026/03/12/ai-tools/claude-code-series-index/)
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：Slack 中的 Claude Code](/2026/03/07/ai-tools/official-docs/slack/)
+- 下一篇：[精读官方文档：故障排除](/2026/03/05/ai-tools/official-docs/troubleshooting/)
 
 ---
 

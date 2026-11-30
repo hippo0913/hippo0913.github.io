@@ -7,7 +7,7 @@ tags:
   - 工程化实战
 categories: [AI 工具系列]
 series: claude-code
-series_index: 26
+series_index: 24
 description: 安装失败、命令找不到、搜索不工作、权限反复弹窗……本文精读官方故障排除文档，涵盖原生安装、/doctor 诊断、WSL 问题、ripgrep 依赖和 IDE 集成等核心排查路径。
 cover: /img/covers/claude-core.webp
 source_url: https://docs.anthropic.com/en/docs/claude-code/troubleshooting
@@ -199,7 +199,13 @@ A: 用户全局设置在 `~/.claude/settings.json`，项目级设置在 `.claude
 
 **遇到问题先跑 `/doctor`，它能自动诊断大部分常见故障。安装问题优先用原生安装，搜索问题装 ripgrep，权限问题用 `/permissions`，认证问题删 `auth.json` 重来。**实在解决不了，用 `/bug` 命令上报。
 
-**下一篇**：[精读官方文档：CLI 参考](/2026/03/04/ai-tools/official-docs/cli-reference/)
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：企业部署概述](/2026/03/06/ai-tools/official-docs/third-party-integrations/)
+- 下一篇：[精读官方文档：CLI 参考](/2026/03/04/ai-tools/official-docs/cli-reference/)
 
 ---
 

@@ -7,7 +7,7 @@ tags:
   - 上下文与规则
 categories: [AI 工具系列]
 series: claude-code
-series_index: 9
+series_index: 8
 description: Claude Code 有两套记忆系统：CLAUDE.md（你写的指令）和自动记忆（Claude 自己记的笔记）。理解它们的区别和用法，能让 Claude 跨会话保持对你的项目和偏好的理解。
 cover: /img/covers/claude-workflow.webp
 source_url: https://code.claude.com/docs/zh-CN/memory
@@ -286,7 +286,13 @@ claude --append-system-prompt "输出必须是 JSON 格式，不要包含 markdo
 
 **CLAUDE.md 是你给 Claude 的"员工手册"，自动记忆是 Claude 自己的"工作笔记"**——两者配合使用，让 Claude 越用越懂你。
 
-**下一篇**：[精读官方文档：使用 Skills 扩展 Claude](/2026/03/21/ai-tools/official-docs/skills/)，把常用工作流打包成可复用的命令。
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：常见工作流程](/2026/03/25/ai-tools/official-docs/common-workflows/)
+- 下一篇：[精读官方文档：Agent Skills（技能扩展）](/2026/03/21/ai-tools/official-docs/skills/)
 
 ---
 

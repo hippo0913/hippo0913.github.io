@@ -192,7 +192,13 @@ A: 可以。支持 Amazon Bedrock、Google Vertex AI 和 Microsoft Foundry，在
 
 快速开始的核心就是：装好、登录、跑通一个小任务。别急着一上来就搞大功能，先用小任务建立对工具的直觉——这个投入会在后续省下大量时间。
 
-**下一篇**：[精读官方文档：设置 Claude Code](/2026/03/27/ai-tools/official-docs/claude-setup/)，了解配置文件、环境变量和常用设置项，让 Claude Code 更贴合你的工作习惯。
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：Claude Code 概述](/2026/03/29/ai-tools/official-docs/claude-overview/)
+- 下一篇：[精读官方文档：安装和设置 Claude Code](/2026/03/27/ai-tools/official-docs/claude-setup/)
 
 ---
 

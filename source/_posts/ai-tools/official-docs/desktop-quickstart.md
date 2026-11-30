@@ -7,7 +7,7 @@ tags:
   - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
-series_index: 16
+series_index: 14
 description: Claude Code Desktop 是命令行版本的图形界面增强版，支持可视化 diff 审查、嵌入式应用预览、PR 自动修复与合并、并行会话（Git worktree 隔离）和计划任务，本文精读官方快速开始指南并补充实战踩坑经验。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/desktop-quickstart
@@ -266,7 +266,13 @@ A: 不会。每个会话在独立的 Git worktree 里，代码完全隔离。但
 
 Desktop 是 CLI 的图形增强版——同样的引擎、同样的配置，多了可视化 diff、嵌入式预览、PR 监控和并行会话。如果你不习惯终端操作、需要直观地审查代码改动、或者想同时推进多个任务，Desktop 值得试试。已经在用 CLI 的用户也不用纠结选哪个，两个同时开着各取所长就行。
 
-**下一篇**：[精读官方文档：Claude Code 设置](/2026/03/17/ai-tools/official-docs/settings/) - 深入了解配置文件、权限模式和使用场景。
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：Claude Code 设置](/2026/03/17/ai-tools/official-docs/settings/)
+- 下一篇：[精读官方文档：在 VS Code 中使用 Claude Code](/2026/03/14/ai-tools/official-docs/vs-code/)
 
 ---
 

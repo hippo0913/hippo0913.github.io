@@ -8,7 +8,7 @@ tags:
 categories:
   - AI 工具系列
 series: claude-code
-series_index: 33
+series_index: 31
 description: 用 Claude Code 的 Subagent 功能并行重写 20 篇博客文章，包含完整的配置代码、速率限制踩坑和效率对比分析。
 cover: /img/covers/claude-extensions.webp
 ---

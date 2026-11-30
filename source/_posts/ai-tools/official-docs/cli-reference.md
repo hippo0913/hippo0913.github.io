@@ -7,7 +7,7 @@ tags:
   - Skills 与 Plugins
 categories: [AI 工具系列]
 series: claude-code
-series_index: 27
+series_index: 25
 description: Claude Code 命令行工具完整参考，涵盖所有命令、40+ 参数标志的用法，以及 CI/CD 集成、打印模式、工具权限控制的实战经验。
 cover: /img/covers/claude-core.webp
 source_url: https://code.claude.com/docs/zh-CN/cli-reference
@@ -326,7 +326,13 @@ CLI 是 Claude Code 的万能入口。掌握关键命令和标志后，你能：
 - 隔离开发（`-w` worktree、`--tmux` tmux 会话、`--strict-mcp-config`）
 - 远程协作（`--remote` 远程会话、`--teleport` 接续本地、`--remote-control` 远程控制）
 
-**下一篇**：[MCP 配置](/2026/03/18/ai-tools/official-docs/mcp/) - 了解如何通过 MCP 协议扩展 Claude Code 的能力边界。
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：故障排除](/2026/03/05/ai-tools/official-docs/troubleshooting/)
+- 下一篇：[精读官方文档：扩展 Claude Code](/2026/03/03/ai-tools/official-docs/features-overview/)
 
 ---
 

@@ -7,7 +7,7 @@ tags:
   - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
-series_index: 13
+series_index: 12
 description: MCP（Model Context Protocol）是连接 Claude Code 与外部工具的开源标准协议。本文精读官方文档，详解三种传输方式、配置作用域、动态认证、工具搜索与企业级管控。
 cover: /img/covers/claude-extensions.webp
 source_url: https://code.claude.com/docs/zh-CN/mcp
@@ -329,6 +329,14 @@ A: 运行 `claude mcp serve`，然后在调用方的配置中添加 stdio 类型
 ## 五、小结
 
 MCP 是 Claude Code 的"超能力扩展槽"，通过标准协议连接外部工具。核心要点：三种传输方式选 HTTP 不会错、团队项目用 Project scope + 环境变量、企业管控靠 managed-mcp.json + Allowlist/Denylist。
+
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：Subagents（子代理）](/2026/03/19/ai-tools/official-docs/sub-agents/)
+- 下一篇：[精读官方文档：Claude Code 设置](/2026/03/17/ai-tools/official-docs/settings/)
 
 ---
 

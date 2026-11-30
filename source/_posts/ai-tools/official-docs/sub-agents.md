@@ -7,7 +7,7 @@ tags:
   - 多 Agent 编排
 categories: [AI 工具系列]
 series: claude-code
-series_index: 12
+series_index: 11
 description: Subagents 是在自己的 context window 中运行的专门 AI 助手，具有独立权限和特定工具访问。本文详解配置格式、工具控制、前后台运行模式、memory/skills/mcpServers 新特性，以及常见使用模式。
 cover: /img/covers/claude-extensions.webp
 source_url: https://code.claude.com/docs/zh-CN/sub-agents
@@ -464,6 +464,14 @@ exit 0
 | 跑完整测试套件 | subagent | 大量输出，只关心摘要 |
 | 可复用的审查清单 | Skill | 在主上下文运行，共享工具和上下文 |
 | 快速查看之前的讨论 | /btw | 无需工具，只是回顾已有内容 |
+
+---
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精读官方文档：Hooks 参考](/2026/03/27/ai-tools/official-docs/hooks/)
+- 下一篇：[精读官方文档：通过 MCP 将 Claude Code 连接到工具](/2026/03/18/ai-tools/official-docs/mcp/)
 
 ---
 

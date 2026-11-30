@@ -8,7 +8,7 @@ tags:
 categories:
   - AI 工具系列
 series: claude-code
-series_index: 32
+series_index: 30
 description: 用 Claude Code Hooks 实现任务完成后的桌面通知和飞书通知，包含完整的配置代码和踩坑经验。
 cover: /img/covers/claude-extensions.webp
 ---

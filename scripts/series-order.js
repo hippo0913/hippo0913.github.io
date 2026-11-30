@@ -1,5 +1,27 @@
 'use strict'
 
+const SERIES_TITLES = {
+  'antigravity': 'Antigravity 实战笔记',
+  'antigravity-advanced': 'Antigravity 工程化实战',
+  'claude-code': 'Claude Code 入门到上手',
+  'claude-code-advanced': 'Claude Code 实战进阶'
+}
+
+function normalizeSeriesName(raw) {
+  return SERIES_TITLES[raw] || raw
+}
+
+/**
+ * 在文章渲染前将英文 series slug 映射为可读中文专栏名，
+ * 让 Butterfly 侧边栏 card_post_series 标题与分组键自动对齐。
+ */
+hexo.extend.filter.register('before_post_render', data => {
+  if (data && data.series && SERIES_TITLES[data.series]) {
+    data.series = SERIES_TITLES[data.series]
+  }
+  return data
+})
+
 /**
  * 在 after_init 阶段覆盖 Butterfly 默认的 groupPosts 辅助函数
  * （Hexo 会先加载根目录 scripts/ 再加载主题 scripts/，延迟到 after_init 才能确保覆盖生效）：
@@ -11,7 +33,7 @@ hexo.extend.filter.register('after_init', () => {
     const groups = {}
 
     this.site.posts.forEach(item => {
-      const key = item.series
+      const key = normalizeSeriesName(item.series)
       if (!key) return
       if (!groups[key]) groups[key] = []
       groups[key].push(item)
