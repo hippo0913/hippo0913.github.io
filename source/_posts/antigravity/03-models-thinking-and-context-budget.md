@@ -212,12 +212,14 @@ Antigravity 默认开启了 **MCP 懒加载**：
 翻一下上一篇在 `agy v1.5.19` 上实测 `agy -p ... --output-format json` 拿到的真实 `usage` 数据：
 
 ```json
-"usage": {
-  "input_tokens": 14195,
-  "output_tokens": 51,
-  "thinking_tokens": 0,
-  "cache_read_tokens": 9987,
-  "total_tokens": 14246
+{
+  "usage": {
+    "input_tokens": 14195,
+    "output_tokens": 51,
+    "thinking_tokens": 0,
+    "cache_read_tokens": 9987,
+    "total_tokens": 14246
+  }
 }
 ```
 

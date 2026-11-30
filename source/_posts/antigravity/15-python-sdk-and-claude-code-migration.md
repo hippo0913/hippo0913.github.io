@@ -20,7 +20,7 @@ cover: /img/antigravity/15-sdk-migration-cover.webp
 
 <!-- more -->
 
-## 1. 什么时候用 Python SDK，而不是 `agy -p`？
+## 一、什么时候用 Python SDK，而不是 `agy -p`？
 
 第 02 篇讲过非交互模式 `agy -p --output-format stream-json`。日常在 GitHub Actions 里加一步自动审查，或者在 Shell 管道里做文本加工，直接用 CLI 就够了，没必要引入 Python 依赖。
 
@@ -37,7 +37,7 @@ cover: /img/antigravity/15-sdk-migration-cover.webp
 
 ![google-antigravity Python SDK 运行架构与 Claude Code 四生态迁移映射](/img/antigravity/15-sdk-migration-map.webp)
 
-## 2. `google-antigravity` Python SDK 实战拆解
+## 二、`google-antigravity` Python SDK 实战拆解
 
 ### 2.1 安装：必须走 PyPI wheel，别裸拷源码
 
@@ -199,7 +199,7 @@ if __name__ == "__main__":
 
 ![Python SDK 流式消费 thoughts/tool_calls 与可逆迁移插件实操速查](/img/antigravity/15-sdk-stream-demo.webp)
 
-## 3. 从 Claude Code / Cursor / Codex / Gemini CLI 无痛迁移
+## 三、从 Claude Code / Cursor / Codex / Gemini CLI 无痛迁移
 
 很多老玩家想试 AGY，但迟迟不动手，原因是已经在 Claude Code 或 Cursor 里养了一整套 MCP、命令、子代理和规则文件，重配一遍太费劲，又怕迁移把原工具的环境搞乱。
 
@@ -289,7 +289,7 @@ Cursor 的 `<workspace>/.cursor/rules/*.mdc` 迁成独立的 `rules/<name>.md` �
 | Cursor 客户端内置数据库里的个人用户规则 | 存在应用本地 DB，不在文件系统配置里 | 从 Cursor 设置界面复制出正文，放进 `~/.gemini/config/rules/` |
 | 旧版 SSE 协议 MCP（`"type": "sse"` 或 `/sse`） | AGY 远程 MCP 面向 Streamable HTTP | 优先改连 `/mcp` 端点；无新版端点时改用 stdio 桥接 `npx -y mcp-remote <url>` |
 
-## 4. 整套 15 篇今天就能落地的最小闭环
+## 四、整套 15 篇今天就能落地的最小闭环
 
 全系列写到这里正好 15 篇，不同角色没必要一口气把所有特性全配齐，按自己当下最痛的一环切入就行：
 

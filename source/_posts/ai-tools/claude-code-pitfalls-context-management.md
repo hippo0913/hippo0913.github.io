@@ -65,7 +65,7 @@ CLAUDE.md 里写了"错误返回用统一格式"，但它突然开始用另一�
 
 恢复提示词模板：
 
-```
+```text
 当前状态：Device CRUD API 已完成，测试全部通过。
 项目约定：参考 CLAUDE.md。
 下一步：给 SensorData 模型实现类似的 CRUD，参考 Device 的代码结构。
@@ -93,7 +93,7 @@ CLAUDE.md 里写了"错误返回用统一格式"，但它突然开始用另一�
 
 每次 `/clear` 后，在新会话里让 Claude 读取进度文件恢复断点：
 
-```
+```text
 读取 .claude/scoring/progress/official-doc.json，继续处理下一个未完成的文件。
 每完成一个文件就更新进度文件。
 ```
@@ -106,7 +106,7 @@ CLAUDE.md 里写了"错误返回用统一格式"，但它突然开始用另一�
 
 拆分原则——按层拆分，每层一个独立会话：
 
-```
+```text
 会话 1：分析模块结构，输出重构方案到 REFACTOR-PLAN.md
 会话 2：读取 REFACTOR-PLAN.md，重构数据层
 会话 3：读取 REFACTOR-PLAN.md，重构业务层
@@ -115,7 +115,7 @@ CLAUDE.md 里写了"错误返回用统一格式"，但它突然开始用另一�
 
 每个子会话的 prompt 模板：
 
-```
+```text
 这是 {项目名} 的重构任务，第 {N}/{Total} 步。
 计划文件：{PLAN_FILE}
 上一步完成状态：{简要描述}

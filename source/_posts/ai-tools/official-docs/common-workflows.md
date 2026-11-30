@@ -150,7 +150,7 @@ git remote set-head origin -a    # 自动同步远程默认分支
 
 Worktree 是全新 checkout，不含 `.env` 等未追踪文件。在项目根目录创建 `.worktreeinclude` 文件，用 `.gitignore` 语法列出要复制的文件：
 
-```
+```text
 # .worktreeinclude
 .env
 .env.local

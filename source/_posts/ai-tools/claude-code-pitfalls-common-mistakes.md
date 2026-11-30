@@ -127,7 +127,7 @@ claude -p --max-turns 10 "修复 src/auth.test.ts 的测试失败"
 
 同时在 prompt 里引导它先分析再动手：
 
-```
+```text
 修复 src/auth.test.ts 的测试失败。注意：
 1. 先读测试文件和被测代码，分析失败根因
 2. 如果连续 3 次修复后测试仍然失败，停下来输出你的分析，等我确认
@@ -195,7 +195,7 @@ git --no-pager diff HEAD~1 | grep -iE '(api_key|secret|token|password|webhook)' 
 
 **预防方案二：编排 prompt 里写清楚失败策略**：
 
-```
+```text
 执行批量文章重写。规则：
 - 每批最多 3 篇，一批完成后再开始下一批
 - 单篇失败：标记为 failed，继续处理下一篇，不要重试

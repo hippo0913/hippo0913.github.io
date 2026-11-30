@@ -24,7 +24,7 @@ Rules 本质上是给模型看的软约束，上下文拉长、多步推理跑�
 
 <!-- more -->
 
-## 三层防线怎么配合
+## 一、三层防线怎么配合
 
 先把各层干什么活理清楚，免得把不该 Rules 管的事硬塞进 `AGENTS.md`，或者遇到沙盒拦了一脚就顺手把整套保护关掉：
 
@@ -52,7 +52,7 @@ flowchart TD
     G -->|"受限于断网或工作区外路径"| H["先找纯沙盒写法；确需宿主机资源则拆链单独审批"]
 {% endmermaid %}
 
-## 统一权限引擎：规则树与 4 大执行预设
+## 二、统一权限引擎：规则树与 4 大执行预设
 
 Antigravity 并不是只管终端命令，它把 Agent 能碰到的所有能力统一映射成了 6 类受控资源目标：
 
@@ -104,7 +104,7 @@ Antigravity 并不是只管终端命令，它把 Agent 能碰到的所有能力�
 
 ![Antigravity 权限引擎规则树、OS 终端沙盒与企业治理优先级](/img/antigravity/14-permissions-sandbox-map.webp)
 
-## OS 级终端沙盒：跨平台原理与本机 Linux 实测踩坑
+## 三、OS 级终端沙盒：跨平台原理与本机 Linux 实测踩坑
 
 权限引擎决定“准不准跑”，OS 级终端沙盒决定“跑起来以后进程能碰到什么”。哪怕一条构建脚本或第三方 npm 包在执行期间偷偷干私活，操作系统内核也会把它死死摁在边界里面。
 
@@ -205,7 +205,7 @@ gh run list --limit 3                    # 仅此单条申请审批放行
 
 ![本机 Linux 沙盒阻断实测案例与最小化提权拆分对照](/img/antigravity/14-sandbox-policy-demo.webp)
 
-## 企业级治理：Gemini Enterprise 与 MDM 推送 admin_settings.json
+## 四、企业级治理：Gemini Enterprise 与 MDM 推送 admin_settings.json
 
 个人开发者管好自己的 Default 预设和沙盒就够了，但放到几十人甚至上千人的研发团队里，靠口头约定“大家记得开沙盒、别乱装插件”根本防不住失误。
 
@@ -243,7 +243,7 @@ gh run list --limit 3                    # 仅此单条申请审批放行
 如果你所在的团队还没上全套 Gemini Enterprise，也可以先用“仓库级规则 + 团队基线配置 + CI 检查”做过渡：把高危命令写进团队共享 Denylist，把敏感目录访问锁死，等终端数量上来后再切 MDM 统一推送 `admin_settings.json`。
 {% endnote %}
 
-## 权限与沙盒最容易踩的 5 个坑
+## 五、权限与沙盒最容易踩的 5 个坑
 
 最后把日常落地时最容易犯的 5 个错误列出来，方便团队自查：
 

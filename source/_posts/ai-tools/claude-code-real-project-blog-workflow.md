@@ -72,13 +72,13 @@ cover: /img/covers/你的封面图.webp
 
 我的习惯是先让 Claude 列大纲，确认后再写正文。不是不信任它，而是 2000 字写完发现方向偏了，改比重写还痛苦。实际操作就两句话：
 
-```
+```text
 帮我写一篇关于 XXX 的文章，先列大纲给我看。
 ```
 
 确认大纲后：
 
-```
+```text
 按这个大纲写正文。按照 CLAUDE.md 的写作风格要求。
 ```
 
@@ -204,7 +204,7 @@ done <<< "$DANGEROUS_LIST"
 
 三层 Agent 协作，由 `/doc-rewrite` Skill 编排：
 
-```
+```text
 planner（规划器）→ executor（执行器）→ scorer（评分器）
 ```
 

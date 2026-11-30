@@ -62,7 +62,7 @@ Skills 按存储位置分为四个级别，高优先级覆盖低优先级：
 
 在 Monorepo 中，Claude Code 会从嵌套的 `.claude/skills/` 目录自动发现 Skills：
 
-```
+```text
 my-monorepo/
 ├── .claude/skills/           # 根目录 skills
 ├── packages/

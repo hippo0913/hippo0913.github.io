@@ -189,7 +189,7 @@ Options:
 
 **问题**：同时启动 20+ 个 Subagent，触发了 API 速率限制（429 错误）。
 
-```
+```text
 API Error: 429 {"error":{"code":"1302","message":"您的账户已达到速率限制"}}
 ```
 

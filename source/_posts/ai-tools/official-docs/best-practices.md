@@ -251,7 +251,7 @@ When compacting, always preserve the full list of modified files and any test co
 
 当 Claude 研究代码库时会读取大量文件，全部消耗你的 context。让 Subagent 去做：
 
-```
+```text
 Use subagents to investigate how our authentication system handles token
 refresh, and whether we have any existing OAuth utilities I should reuse.
 ```
@@ -310,7 +310,7 @@ claude --resume      # 从最近对话中选择
 
 正确做法——一次只优化一个函数：
 
-```
+```text
 只优化 src/utils/debounce.ts 中的 debounce 函数。
 优化成功的标准：执行时间减少 50% 以上，且现有测试全部通过。
 ```

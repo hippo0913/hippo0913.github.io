@@ -59,7 +59,7 @@ source_url: https://code.claude.com/docs/zh-CN/sub-agents
 
 也可以用非交互命令 `claude agents` 在命令行列出所有 subagent，按来源分组并标注优先级覆盖情况。这是官方推荐的 subagent 创建和管理方式。
 
-### 2.1 配置文件格式与工具控制
+### 2.2 配置文件格式与工具控制
 
 #### 文件格式
 
@@ -189,19 +189,19 @@ mcpServers:
 
 内联定义适合只需要特定 subagent 使用的 MCP 服务，避免消耗主对话的上下文；字符串引用则是共享父会话已经建立的连接。
 
-### 2.2 调用方式、运行模式与常见模式
+### 2.3 调用方式、运行模式与常见模式
 
 #### 三种调用方式
 
 **1. 自然语言（Claude 决定是否委托）**：在提示中提及 subagent，Claude 根据 `description` 字段判断是否需要委托。
 
-```
+```text
 Use the test-runner subagent to fix failing tests
 ```
 
 **2. @-mention（保证执行）**：输入 `@` 后从自动补全中选择 subagent，确保特定 subagent 运行。
 
-```
+```text
 @"code-reviewer (agent)" look at the auth changes
 ```
 
@@ -323,7 +323,7 @@ subagent 完成后，Claude 获得 agent ID。通过 `SendMessage` 工具（需�
 
 自动压缩默认在约 95% 容量时触发。可通过 `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` 环境变量设更低百分比（如 `50`）提前触发。压缩事件记录在转录文件中，`preTokens` 字段显示压缩前的 token 用量。
 
-### 2.3 官方示例精讲
+### 2.4 官方示例精讲
 
 #### 代码审查者：只读 + 结构化输出
 

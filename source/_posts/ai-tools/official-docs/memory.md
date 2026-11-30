@@ -172,7 +172,7 @@ paths:
 
 **存储结构**：
 
-```
+```text
 ~/.claude/projects/<project>/memory/
 ├── MEMORY.md          # 索引文件，每次会话加载前 200 行
 ├── debugging.md       # 调试相关笔记

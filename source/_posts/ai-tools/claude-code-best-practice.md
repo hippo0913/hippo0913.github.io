@@ -71,7 +71,7 @@ Claude Code 提供了六种扩展机制。
 
 面对一个新需求，按这个顺序问自己：
 
-```
+```text
 这个需求需要 Claude 记住，每次 session 都生效？
     ├── 是 → 写进 CLAUDE.md
     └── 否 ↓
@@ -112,19 +112,19 @@ Claude Code 每次启动都会读取项目根目录下的 `CLAUDE.md`，
 好的 CLAUDE.md 覆盖三层，缺任何一层都会让你在每次 session 开始时手动纠正 Claude：
 
 **第一层：地图**（让 Claude 知道项目长什么样）
-```
+```markdown
 Hexo 博客，Butterfly 主题，部署在 GitHub Pages。
 文章在 source/_posts/，主题配置在 _config.butterfly.yml。
 ```
 
 **第二层：意图**（让 Claude 理解为什么这样设计）
-```
+```markdown
 所有主题修改必须写在 _config.butterfly.yml 里，
 不能直接改 node_modules 里的主题文件，升级主题会覆盖。
 ```
 
 **第三层：操作手册**（告诉 Claude 怎么做事）
-```
+```markdown
 本地预览：hexo clean && hexo server
 发布：git push（触发 GitHub Actions，执行前必须告知我）
 ```
@@ -181,13 +181,13 @@ Claude 犯了同一类错误超过一次，就加进去。
 **规则怎么写才有效：**
 
 ❌ 只写禁止，不给替代方案：
-```
+```markdown
 永远不要直接调用 generate()
 ```
 这样写有问题——Claude 遇到必须调用的情况会卡住不知道怎么办。
 
 ✅ 禁止 + 替代方案：
-```
+```markdown
 不要直接调用 generate()，改用 generate_with_system()，
 它会自动注入系统提示，签名相同，直接替换即可。
 ```
@@ -203,7 +203,7 @@ Claude 犯了同一类错误超过一次，就加进去。
 
 ### CLAUDE.md 的三个层级
 
-```
+```text
 ~/.claude/CLAUDE.md          ← 用户级：跨所有项目生效（个人偏好、工作风格）
 项目根目录/CLAUDE.md          ← 项目级：当前项目生效（最常用）
 src/CLAUDE.md                ← 子目录级：只在该目录生效（大型单体项目用）
@@ -253,23 +253,23 @@ user-invocable: false
 description 同时服务于两个目的：向用户解释 Skill 做什么，以及告诉 Claude 何时自动触发。
 
 ❌ 模糊描述 → 什么文件都触发，包括 JSON、配置文件：
-```
+```yaml
 description: "检查内容质量"
 ```
 
 ✅ 精确描述 → 只在写博客文章时触发：
-```
+```yaml
 description: "当 Claude 写或编辑 source/_posts/ 下的 .md 文件时，
              自动检查 Front Matter 格式和必填字段"
 ```
 
 ❌ 模糊描述 → 任何代码改动都触发：
-```
+```yaml
 description: "运行测试"
 ```
 
 ✅ 精确描述 → 只在后端改动后触发：
-```
+```yaml
 description: "当 Claude 修改了 backend/ 目录下的文件后，
              运行单元测试并报告结果"
 ```
@@ -312,7 +312,7 @@ description: 100字以内摘要
 
 ### Skills 文件结构
 
-```
+```text
 .claude/skills/
   new-post/SKILL.md            # 写新文章（手动触发）
   publish/SKILL.md             # 发布（手动触发，禁止自动）
@@ -527,12 +527,12 @@ Plugins 是把 Skills + Hooks + MCP 打包在一起，方便跨项目安装和�
 ### 描述粒度：只写目标，不写实现
 
 ❌ 错误示范（描述实现方式）：
-```
+```text
 用 Python requests 库抓取网页，解析 HTML，提取正文，保存为 md 文件
 ```
 
 ✅ 正确示范（描述目标 + 约束 + 验收）：
-```
+```text
 目标：把 Claude Code 官方文档所有页面转成博客文章
 约束：每次只处理一个页面，进度要持久化保存，避免上下文过长
 验收：每篇文章有正确的 Front Matter，hexo server 能正常预览
@@ -592,7 +592,7 @@ Plugins 是把 Skills + Hooks + MCP 打包在一起，方便跨项目安装和�
 
 ## 十、状态管理：两层结构
 
-```
+```text
 state/
   session-项目名/
     manifest.json       ← 轻量：各任务状态、产出路径、关键参数
@@ -628,7 +628,7 @@ Claude Code 启动时只读 `manifest.json`（很小），
 
 ### 三种回溯策略
 
-```
+```yaml
 回溯策略: full      # 全自动，无限回溯直到成功（简单独立任务）
 回溯策略: guided    # 半自动，每次回溯前确认（推荐，复杂项目）
 回溯策略: manual    # 手动，失败就停下来等你决定
@@ -636,7 +636,7 @@ Claude Code 启动时只读 `manifest.json`（很小），
 
 ### guided 模式的典型流程
 
-```
+```text
 前端（task3）运行，调用后端 API 失败
     ↓
 Claude Code 分析错误
@@ -658,7 +658,7 @@ task2 自动修复 → 重新测试通过 → task3 继续执行 → 成功
 
 ## 十二、日志系统：按 Session 组织
 
-```
+```text
 logs/
   sessions/
     session-claude-code-docs.md    ← 该系列所有任务的日志（含回溯记录）
@@ -720,7 +720,7 @@ logs/
 
 ## 十四、完整的项目结构
 
-```
+```text
 项目根目录/
 ├── CLAUDE.md                        # ≤200行，核心规则 + 详细文档的索引
 ├── TASKS.md                         # 当前任务列表
