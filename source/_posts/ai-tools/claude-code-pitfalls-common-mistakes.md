@@ -47,7 +47,7 @@ git restore path/to/deprecated-config/
         "hooks": [
           {
             "type": "command",
-            "command": "cat /dev/stdin | jq -r '.tool_input.command' | grep -P 'rm\\s+(-[a-zA-Z]*f[a-zA-Z]*\\s+|.*--recursive)' && echo 'BLOCKED: dangerous rm command detected' >&2 && exit 1; exit 0"
+            "command": "cat /dev/stdin | jq -r '.tool_input.command // empty' | grep -qP 'rm\\s+(-[a-zA-Z]*f[a-zA-Z]*\\s+|.*--recursive)' && echo 'BLOCKED: dangerous rm command detected' >&2 && exit 2; exit 0"
           }
         ]
       }
@@ -56,7 +56,7 @@ git restore path/to/deprecated-config/
 }
 ```
 
-这样 Claude 执行 `rm -rf` 时会被拦截，需要你确认才能继续。
+这样 Claude 执行 `rm -rf` 时会被 `exit 2` 硬拦截（注意：只有退出码 `2` 会阻断执行并把 `stderr` 原因回传给 Claude，`exit 1` 仅作非阻塞警告不会拦截）。
 
 同时在 CLAUDE.md 里加一条硬规则：
 
@@ -121,8 +121,8 @@ pwd && ls package.json _config.yml 2>/dev/null && claude
 **预防**：启动时设置轮次上限：
 
 ```bash
-# 限制单次会话最多 10 轮工具调用
-claude --max-turns 10 "修复 src/auth.test.ts 的测试失败"
+# 限制单次非交互任务最多 10 轮工具调用（--max-turns 需配合 -p 使用）
+claude -p --max-turns 10 "修复 src/auth.test.ts 的测试失败"
 ```
 
 同时在 prompt 里引导它先分析再动手：
@@ -208,7 +208,7 @@ git --no-pager diff HEAD~1 | grep -iE '(api_key|secret|token|password|webhook)' 
 ```bash
 # 分批执行，每批 3 个，避免速率限制
 for i in {1..7}; do
-  claude --max-turns 15 "处理第 $i 批文章重写，参考 .claude/progress.json"
+  claude -p --max-turns 15 "处理第 $i 批文章重写，参考 .claude/progress.json"
   sleep 60
 done
 ```

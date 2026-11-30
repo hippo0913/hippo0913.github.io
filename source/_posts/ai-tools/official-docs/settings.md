@@ -196,19 +196,19 @@ Sandbox（沙箱）将 Bash 命令与文件系统和网络隔离，提供额外�
 | `excludedCommands` | 在沙箱外运行的命令 | `[]` |
 | `filesystem.allowWrite` | 允许写入的额外路径 | `[]` |
 | `filesystem.denyRead` | 禁止读取的路径 | `[]` |
+| `filesystem.denyWrite` | 禁止写入的路径（如 `["/etc"]`） | `[]` |
+| `filesystem.allowRead` | 在 denyRead 区域内重新允许读取（如 `["."]`） | `[]` |
+| `filesystem.allowManagedReadPathsOnly` | （Managed）仅使用 Managed 的 allowRead | `false` |
 | `network.allowedDomains` | 允许出站流量的域名（支持通配符） | `[]` |
 | `network.allowLocalBinding` | 允许绑定 localhost 端口（仅 macOS） | `false` |
 | `network.allowAllUnixSockets` | 允许所有 Unix socket 连接 | `false` |
-| `network.httpProxyPort` | 自定义 HTTP 代理端口 | `8080` |
-| `network.socksProxyPort` | 自定义 SOCKS5 代理端口 | `8081` |
-| `network.allowManagedDomainsOnly` | （Managed）仅使用 Managed 设置中的 allowedDomains | `true` |
-| `failIfUnavailable` | 沙箱不可用时启动报错（而非降级运行） | `true` |
-| `allowUnsandboxedCommands` | 设为 `false` 完全禁用沙箱逃逸 | `false` |
-| `filesystem.denyWrite` | 禁止写入的路径 | `["/etc"]` |
-| `filesystem.allowRead` | 在 denyRead 区域内重新允许读取 | `["."]` |
-| `filesystem.allowManagedReadPathsOnly` | （Managed）仅使用 Managed 的 allowRead | `true` |
-| `enableWeakerNestedSandbox` | 在无特权 Docker 中使用较弱沙箱（降低安全性） | `true` |
-| `enableWeakerNetworkIsolation` | （macOS）允许系统 TLS 服务（降低安全性） | `true` |
+| `network.httpProxyPort` | 自定义 HTTP 代理端口（如 `8080`） | 未设置 |
+| `network.socksProxyPort` | 自定义 SOCKS5 代理端口（如 `8081`） | 未设置 |
+| `network.allowManagedDomainsOnly` | （Managed）仅使用 Managed 设置中的 allowedDomains | `false` |
+| `failIfUnavailable` | 沙箱不可用时直接报错（而非降级为非沙箱运行） | `false` |
+| `allowUnsandboxedCommands` | 允许命令回退到沙箱外执行（设为 `false` 完全禁用沙箱逃逸） | `true` |
+| `enableWeakerNestedSandbox` | 在无特权 Docker 中使用较弱沙箱（⚠️ 会降低安全性，按需显式开启） | `false` |
+| `enableWeakerNetworkIsolation` | （macOS）允许访问系统 TLS 服务（⚠️ 会降低安全性，按需显式开启） | `false` |
 
 路径前缀有三种：`/` 绝对路径、`~/` 主目录、`./` 或无前缀表示项目根目录。文件系统限制和权限规则两种机制会合并生效。
 

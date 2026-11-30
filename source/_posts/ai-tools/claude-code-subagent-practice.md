@@ -84,9 +84,15 @@ source_url: {官方文档原链接}
 
 ### 2.2 创建 Subagent 定义
 
-在 `.claude/agents/doc-writer.md` 定义 Agent 行为：
+在 `.claude/agents/doc-writer.md` 定义自定义 Subagent（注意必须包含 YAML Front Matter，`name` 和 `description` 是 Claude Code 识别 Agent 的必填字段）：
 
 ```markdown
+---
+name: doc-writer
+description: 负责按模板重写 Claude Code 官方文档精读文章。当主线程需要并行批量重写 official-docs 文章时调用。
+tools: Read, Write, WebFetch, WebSearch
+---
+
 # Claude Code 官方文档精读文章写作 Agent
 
 你是一个专门负责重写 Claude Code 官方文档精读文章的 Agent。
@@ -103,12 +109,6 @@ source_url: {官方文档原链接}
 4. **按模板写作**：按照模板结构重写文章
 5. **自检验收**：检查代码块≥2、配置示例≥1、表格≥1
 
-## 可用工具
-
-- `Read` - 读取现有文章和模板
-- `Write` - 写入重写后的文章
-- `WebFetch` / `WebSearch` - 获取官方文档
-
 ## 输出格式
 
 完成后输出简短总结：文章路径、代码块数量、配置示例数量、表格数量。
@@ -122,14 +122,14 @@ source_url: {官方文档原链接}
 
 使用 `Agent` 工具启动后台任务：
 
-```
+```text
 Agent "重写 sub-agents.md 文档"
 Prompt:
 你是一个文档重写 Agent。请按照以下步骤完成任务：
 
 1. 阅读文章模板：`.claude/templates/doc-rewrite-template.md`
 2. 阅读现有文章：`source/_posts/ai-tools/official-docs/sub-agents.md`
-3. 获取官方文档原文：https://docs.anthropic.com/zh-CN/docs/claude-code/subagents
+3. 获取官方文档原文：https://code.claude.com/docs/zh-CN/sub-agents
 4. 按照模板结构重写文章
 
 完成后输出简短总结。
@@ -143,7 +143,7 @@ Options:
 
 **关键**：在**单条消息**中同时调用多个 Agent，实现真正的并行：
 
-```
+```text
 ┌─────────────────────────────────────────────────────┐
 │              主线程（Main Thread）                    │
 │                                                     │
@@ -157,18 +157,18 @@ Options:
               等待通知，逐个收到完成结果
 ```
 
-我一次性启动了 **23 个 Subagent**，每个负责重写一篇文章。
+27 篇官方文档精读里，我先手动打磨了 4 篇样板（`claude-quickstart`、`claude-setup`、`how-claude-code-works`、`hooks`），随后对剩余的 **23 篇**一次性并行启动了 **23 个 Subagent**。
 
 ---
 
 ## 四、结果统计
 
-### 4.1 成功情况
+### 4.1 首轮并行结果（23 篇）
 
 | 状态 | 数量 | 文章 |
 |------|------|------|
-| ✅ 成功完成 | **17 篇** | sub-agents, skills, mcp, cli-reference, settings, best-practices, desktop-quickstart, github-actions, claude-overview, vs-code, jetbrains, legal-and-compliance, slack, desktop, third-party-integrations, remote-control, chrome |
-| ❌ 速率限制 | **10 篇** | troubleshooting, memory, common-workflows, gitlab-ci-cd, features-overview, ... |
+| ✅ 首轮成功 | **17 篇** | `sub-agents`, `skills`, `mcp`, `cli-reference`, `settings`, `best-practices`, `desktop-quickstart`, `github-actions`, `claude-overview`, `vs-code`, `jetbrains`, `legal-and-compliance`, `slack`, `claude-code-on-the-web`, `third-party-integrations`, `remote-control`, `browser-control` |
+| ❌ 触发限流（后分批补跑） | **6 篇** | `troubleshooting`, `memory`, `common-workflows`, `gitlab-ci-cd`, `features-overview`, `scheduled-tasks` |
 
 ### 4.2 单篇文章质量
 

@@ -62,13 +62,11 @@ subagent_type = tool_input.get("subagent_type", "")
 
 # Explore agent 一律拦截：本地代码探索用 Glob/Grep/Read 直接完成
 if subagent_type == "Explore":
-    print(json.dumps({
-        "decision": "block",
-        "reason": (
-            "Explore agent 被拦截：本地代码探索应直接使用 Glob/Grep/Read 工具，"
-            "禁止通过子 Agent 中转（CLAUDE.md 规则）。"
-        )
-    }))
+    print(
+        "Explore agent 被拦截：本地代码探索应直接使用 Glob/Grep/Read 工具，"
+        "禁止通过子 Agent 中转（CLAUDE.md 规则）。",
+        file=sys.stderr,
+    )
     sys.exit(2)
 
 # 简单操作关键词（命中则拦截）
@@ -91,13 +89,11 @@ complex_matched = [p for p in COMPLEX_PATTERNS if p in prompt]
 matched = [p for p in SIMPLE_PATTERNS if p in prompt]
 
 if matched and not complex_matched:
-    print(json.dumps({
-        "decision": "block",
-        "reason": (
-            f"Agent 被拦截：匹配关键词「{matched[0]}」，"
-            f"请直接用 Read/Glob/Grep 完成。"
-        )
-    }))
+    print(
+        f"Agent 被拦截：匹配关键词「{matched[0]}」，"
+        f"请直接用 Read/Glob/Grep 完成。",
+        file=sys.stderr,
+    )
     sys.exit(2)
 
 sys.exit(0)
@@ -143,14 +139,14 @@ sys.exit(0)
 #!/bin/bash
 # PostToolUse hook: C++ 文件修改后自动运行 clang-format
 
-TOOL_INPUT="${CLAUDE_TOOL_INPUT:-}"
+INPUT=$(cat)
 
-FILE_PATH=$(echo "$TOOL_INPUT" | python3 -c "
+FILE_PATH=$(echo "$INPUT" | python3 -c "
 import json, sys
 try:
     data = json.load(sys.stdin)
-    print(data.get('file_path', ''))
-except:
+    print(data.get('tool_input', {}).get('file_path', ''))
+except Exception:
     print('')
 " 2>/dev/null)
 
@@ -163,7 +159,7 @@ case "$FILE_PATH" in
         [ ! -f "$FILE_PATH" ] && exit 0
         clang-format -i "$FILE_PATH" 2>/dev/null
         if [ $? -eq 0 ]; then
-            echo '{"message": "已自动格式化：'"$FILE_PATH"'"}'
+            echo "已自动格式化：$FILE_PATH"
         fi
         ;;
 esac
@@ -173,7 +169,7 @@ exit 0
 
 **设计要点**：
 
-- **通过环境变量 `CLAUDE_TOOL_INPUT` 获取工具输入** — PostToolUse 的文件路径在这里，不需要读 stdin
+- **通过 stdin JSON 读取 `.tool_input.file_path`** — Claude Code 统一通过标准输入把工具参数传给 Hook 脚本
 - **`clang-format -i` 直接原地修改** — 格式化结果静默生效，不阻塞工作流
 - **格式化失败静默退出** — 不会因为 `.clang-format` 配置缺失而阻断正常操作
 
@@ -227,14 +223,14 @@ esac
 
 **踩坑场景**：文章 Front Matter 的 YAML 格式写错了一个缩进，push 上去才发现 GitHub Actions 构建失败。加个 PreToolUse hook，`git commit` 前先跑一遍 `hexo generate`，构建不过就不让提交。
 
-**Hook 脚本**：
+**Hook 脚本** `~/.claude/hooks/pre-tool-use-bash-guard.sh`：
 
 ```bash
 #!/bin/bash
 # PreToolUse hook: git commit 前检查 hexo 构建
 
-TOOL_INPUT="${CLAUDE_TOOL_INPUT:-}"
-COMMAND=$(echo "$TOOL_INPUT" | jq -r '.command // ""' 2>/dev/null)
+INPUT=$(cat)
+COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // ""' 2>/dev/null)
 
 # 只拦截 git commit
 echo "$COMMAND" | grep -q 'git commit' || exit 0
@@ -246,7 +242,7 @@ cd "$PROJECT_DIR"
 hexo generate > /dev/null 2>&1
 
 if [ $? -ne 0 ]; then
-    echo '{"decision": "block", "reason": "hexo generate 失败，请检查文章格式后再提交。"}'
+    echo "hexo generate 失败，请检查文章格式后再提交。" >&2
     exit 2
 fi
 
@@ -256,7 +252,7 @@ exit 0
 **设计要点**：
 
 - **只拦截 `git commit`** — `git add`、`git status` 等不受影响
-- **构建失败直接 block** — 退出码 2 阻止提交，消息显示在会话里
+- **构建失败直接 block** — 写入 `stderr` 并以退出码 `2` 阻止提交（`exit 2` 协议下 Claude 会读取 `stderr` 作为阻断原因，忽略 `stdout`）
 - **hexo generate 输出静默** — 成功时不输出任何东西，不打扰正常流程
 
 ---

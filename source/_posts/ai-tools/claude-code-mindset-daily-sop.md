@@ -157,10 +157,18 @@ CLAUDE.md 是软约束——Claude 会尽量遵守，但不保证每次都记得
 ```json
 {
   "hooks": {
-    "PreToolUse": [{
-      "matcher": "git commit",
-      "command": "cd /path/to/project && go test ./..."
-    }]
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "if": "Bash(git commit *)",
+            "command": "cd /path/to/project && go test ./... || { echo '测试未通过，禁止提交' >&2; exit 2; }"
+          }
+        ]
+      }
+    ]
   }
 }
 ```

@@ -108,11 +108,12 @@ Hook 的真实配置格式（`.claude/settings.json`）：
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "git commit",
+        "matcher": "Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "hexo generate"
+            "if": "Bash(git commit *)",
+            "command": "hexo generate || { echo 'Hexo 构建失败，禁止提交' >&2; exit 2; }"
           }
         ]
       }

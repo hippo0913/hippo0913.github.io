@@ -114,56 +114,47 @@ exit 0
 INPUT=$(cat)
 TRANSCRIPT_PATH=$(echo "$INPUT" | jq -r '.transcript_path // ""')
 
-# 提取用户消息（同上，略）
-# ...
+# 从环境变量读取 Webhook（避免硬编码到仓库里）
+WEBHOOK_URL="${FEISHU_WEBHOOK_URL:-}"
+[ -z "$WEBHOOK_URL" ] && exit 0
 
-WEBHOOK_URL="https://open.feishu.cn/open-apis/bot/v2/hook/你的webhook地址"
+# 提取用户消息与工具调用次数（复用 notify.sh 的函数）
+TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
+LAST_MESSAGE="${LAST_MESSAGE:-任务完成}"
+TOOL_COUNT="${TOOL_COUNT:-0}"
 
-curl -s -X POST "$WEBHOOK_URL" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "msg_type": "interactive",
-    "card": {
-      "config": {
-        "wide_screen_mode": true
+# 用 jq 构造 JSON，避免消息中包含双引号或换行导致请求失败
+PAYLOAD=$(jq -n \
+  --arg ts "$TIMESTAMP" \
+  --arg count "$TOOL_COUNT" \
+  --arg msg "$LAST_MESSAGE" \
+  '{
+    msg_type: "interactive",
+    card: {
+      config: { wide_screen_mode: true },
+      header: {
+        title: { tag: "plain_text", content: "✅ Claude Code 任务完成" },
+        template: "green"
       },
-      "header": {
-        "title": {
-          "tag": "plain_text",
-          "content": "✅ Claude Code 任务完成"
-        },
-        "template": "green"
-      },
-      "elements": [
+      elements: [
         {
-          "tag": "div",
-          "fields": [
-            {
-              "is_short": true,
-              "text": {
-                "tag": "lark_md",
-                "content": "**时间**\n'"$TIMESTAMP"'"
-              }
-            },
-            {
-              "is_short": true,
-              "text": {
-                "tag": "lark_md",
-                "content": "**工具调用**\n'"$TOOL_COUNT"' 次"
-              }
-            }
+          tag: "div",
+          fields: [
+            { is_short: true, text: { tag: "lark_md", content: ("**时间**\n" + $ts) } },
+            { is_short: true, text: { tag: "lark_md", content: ("**工具调用**\n" + $count + " 次") } }
           ]
         },
         {
-          "tag": "div",
-          "text": {
-            "tag": "lark_md",
-            "content": "**任务内容**\n'"$LAST_MESSAGE"'"
-          }
+          tag: "div",
+          text: { tag: "lark_md", content: ("**任务内容**\n" + $msg) }
         }
       ]
     }
-  }' > /dev/null 2>&1
+  }')
+
+curl -s -X POST "$WEBHOOK_URL" \
+  -H "Content-Type: application/json" \
+  -d "$PAYLOAD" > /dev/null 2>&1
 
 exit 0
 ```
@@ -227,7 +218,7 @@ exit 0
 
 ```json
 {
-  "event": "Stop",
+  "hook_event_name": "Stop",
   "session_id": "xxx",
   "transcript_path": "/path/to/transcript.jsonl",
   "stop_hook_active": false
@@ -294,14 +285,15 @@ grep '"type":"user"' "$TRANSCRIPT_PATH" | \
 
 ```bash
 # 模拟 Stop 事件输入
-echo '{"event": "Stop", "transcript_path": "/path/to/transcript.jsonl"}' | \
+echo '{"hook_event_name": "Stop", "transcript_path": "/path/to/transcript.jsonl"}' | \
   bash .claude/hooks/notify.sh
 ```
 
 ### 检查飞书 Webhook
 
 ```bash
-curl -X POST "https://open.feishu.cn/open-apis/bot/v2/hook/你的地址" \
+export FEISHU_WEBHOOK_URL="https://open.feishu.cn/open-apis/bot/v2/hook/你的webhook地址"
+curl -X POST "$FEISHU_WEBHOOK_URL" \
   -H "Content-Type: application/json" \
   -d '{"msg_type":"text","content":{"text":"测试消息"}}'
 ```

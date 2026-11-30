@@ -231,7 +231,7 @@ Skills 是 Claude Code 中最容易用错的工具。
 ---
 name: publish
 description: 发布博客文章到 GitHub Pages
-user_invocable: true
+user-invocable: true
 disable-model-invocation: true   # 关键！有副作用的操作禁止自动触发
 ---
 
@@ -240,7 +240,7 @@ disable-model-invocation: true   # 关键！有副作用的操作禁止自动触
 name: front-matter-check
 description: 当 Claude 写或编辑 source/_posts/ 下的 markdown 文件时，
              自动检查 Front Matter 格式和必填字段是否完整
-user_invocable: false
+user-invocable: false
 ---
 ```
 
@@ -283,7 +283,7 @@ Claude 的匹配会精准很多。
 ---
 name: new-post
 description: 创建新的博客文章。当用户说"写一篇文章"或"新建文章"时调用。
-user_invocable: true
+user-invocable: true
 disable-model-invocation: false
 ---
 
@@ -335,7 +335,7 @@ Hooks 是 Claude Code 里最容易被忽视、但最值得配置的功能。
 
 ### Hooks 的工作原理
 
-Hooks 在 Claude Code 操作的关键时机触发，共 17 个事件：
+Hooks 在 Claude Code 操作的关键时机触发，覆盖 26 种生命周期事件，最常用的三个是：
 - **PreToolUse**：工具执行前（可以阻断）
 - **PostToolUse**：工具执行后（记录、通知）
 - **Notification**：Claude 需要告知你时
@@ -401,9 +401,10 @@ exit 0
         }]
       },
       {
-        "matcher": "Bash(git commit*)",
+        "matcher": "Bash",
         "hooks": [{
           "type": "command",
+          "if": "Bash(git commit *)",
           "command": "npm run test || { echo '测试未通过，禁止提交' >&2; exit 2; }"
         }]
       }
@@ -454,7 +455,7 @@ exit 0
 ### Subagent 文件格式
 
 ```yaml
-# .claude/agents/doc-processor/agent.md
+# .claude/agents/doc-processor.md
 ---
 name: doc-processor
 description: 处理单个文档页面，转换为博客文章格式。
@@ -480,28 +481,32 @@ MCP（Model Context Protocol）是让 Claude Code 接入外部服务的标准接
 ### 什么时候才需要 MCP？
 
 只有当你需要 Claude Code 访问外部系统时才接入。
-大多数个人项目，内置工具（读写文件、执行命令、网络请求）已经够用。
+大多数个人项目，内置工具（读写文件、执行命令、内置 `WebSearch` / `WebFetch`）已经够用。
 
 | 需求 | 对应 MCP |
 |------|---------|
-| 实时网络搜索 | web search MCP |
+| 浏览器调试与截图 | Chrome DevTools MCP / Playwright MCP |
 | 读写 Notion | Notion MCP |
-| 访问数据库 | 对应数据库 MCP |
-| GitHub 操作 | GitHub MCP |
+| 访问数据库 | 对应数据库 MCP（PostgreSQL / MySQL 等） |
+| 查最新库文档 | Context7 MCP |
 
 ### 接入方式
 
+项目级 MCP 统一配置在项目根目录的 `.mcp.json`（用户级则在 `~/.claude.json`，不要写进 `.claude/settings.json`）：
+
 ```json
-// .claude/settings.json
+// .mcp.json
 {
   "mcpServers": {
-    "web-search": {
+    "context7": {
       "command": "npx",
-      "args": ["-y", "@anthropic-ai/mcp-server-web-search"]
+      "args": ["-y", "@upstash/context7-mcp"]
     }
   }
 }
 ```
+
+也可以直接用 CLI 命令注册：`claude mcp add context7 -- npx -y @upstash/context7-mcp`。
 
 ---
 
@@ -700,8 +705,8 @@ logs/
 **`/compact`（尽量避免）**
 自动压缩上下文，过程不透明，重要细节可能被丢弃。
 
-**`/clear` + `/catchup`（简单重启）**
-清空后让 Claude 读取 git 改动的所有文件，快速恢复上下文。
+**`/clear` + 重新对齐改动（简单重启）**
+清空后让 Claude 读取 `git status` / `git diff` 涉及的文件（也可以自己配一个自定义的 `/catchup` Skill 一键触发），快速恢复上下文。
 适合任务相对简单、改动集中在少数文件的情况。
 
 **文档化后重启（复杂任务）**
@@ -720,8 +725,9 @@ logs/
 ├── CLAUDE.md                        # ≤200行，核心规则 + 详细文档的索引
 ├── TASKS.md                         # 当前任务列表
 │
+├── .mcp.json                        # 项目级 MCP 配置
 ├── .claude/
-│   ├── settings.json                # Hooks 配置 + MCP 配置
+│   ├── settings.json                # Hooks 与权限配置
 │   ├── hooks/
 │   │   └── block-dangerous.sh       # 危险命令拦截（确定性）
 │   ├── skills/

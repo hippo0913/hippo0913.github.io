@@ -142,14 +142,14 @@ CLAUDE.md 里写了"错误返回用统一格式"，但它突然开始用另一�
 启动任务时设置轮次上限，强制控制上下文消耗：
 
 ```bash
-# 单文件小修改：3-5 轮够用
-claude --max-turns 5 "修复 login.js 中的空指针异常"
+# 单文件小修改：3-5 轮够用（--max-turns 需配合 -p 非交互模式使用）
+claude -p --max-turns 5 "修复 login.js 中的空指针异常"
 
 # 中等任务：10 轮
-claude --max-turns 10 "给 Device 模型加软删除功能"
+claude -p --max-turns 10 "给 Device 模型加软删除功能"
 
 # 复杂任务：15 轮，超出说明任务需要拆分
-claude --max-turns 15 "重构 user 模块的数据层"
+claude -p --max-turns 15 "重构 user 模块的数据层"
 ```
 
 如果任务在设定轮次内没做完，说明任务本身需要拆分，而不是需要更多轮次。
@@ -204,7 +204,7 @@ claude --max-turns 15 "重构 user 模块的数据层"
 # 读取进度文件 → 启动 Subagent → 检查结果 → 更新进度
 
 # 每篇文章一个独立 Subagent
-claude --max-turns 20 "按 .claude/scoring/profiles/official-doc.yaml 标准
+claude -p --max-turns 20 "按 .claude/scoring/profiles/official-doc.yaml 标准
 重写 source/_posts/ai-tools/official-docs/hooks.md。
 完成后更新 .claude/scoring/progress/official-doc.json 中的状态。"
 ```
@@ -218,7 +218,7 @@ claude --max-turns 20 "按 .claude/scoring/profiles/official-doc.yaml 标准
 | 任务复杂度 | 典型场景 | 推荐策略 | 关键动作 |
 |-----------|---------|---------|---------|
 | 简单（1-3 轮） | 单文件 bug 修复 | 无需特殊处理 | 正常执行 |
-| 中等（5-10 轮） | 单功能开发、配置修改 | `max-turns` 限制 | `claude --max-turns 10` |
+| 中等（5-10 轮） | 单功能开发、配置修改 | `max-turns` 限制 | `claude -p --max-turns 10` |
 | 复杂（10-20 轮） | 模块重构、多文件修改 | 拆分 + 进度文件 | 按层/按功能拆，进度文件衔接 |
 | 批量（20+ 子任务） | 批量重写、全项目扫描 | 编排器 + Subagent | 每个子任务独立上下文 |
 

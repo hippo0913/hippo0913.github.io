@@ -62,11 +62,11 @@ tags:
 categories:
   - 分类名
 description: 100字以内的文章摘要，会显示在首页卡片和SEO描述中
-cover: https://picsum.photos/seed/关键词/1920/1080
+cover: /img/covers/你的封面图.webp
 ---
 ```
 
-`cover` 用 picsum.photos（一个随机图片服务），seed 传文章关键词的英文，保证每篇文章封面不同。这个模板写死在 CLAUDE.md 里，Claude 每次创建文章都会严格遵守。
+早期曾用 `picsum.photos` 生成随机封面，后来为了避免外链不稳定、统一风格并提速，全部迁到了本地 `/img/covers/*.webp`（见本篇 Front Matter）。这个模板写死在 CLAUDE.md 里，Claude 每次创建文章都会严格遵守。
 
 ### 写正文：大纲先行
 
@@ -112,26 +112,35 @@ Claude 会参考 CLAUDE.md 里的风格规则：轻松语气、术语要解释�
     "PreToolUse": [
       {
         "matcher": "Bash",
-        "hooks": [{ "command": ".claude/hooks/block-dangerous.sh" }]
+        "hooks": [{ "type": "command", "command": ".claude/hooks/block-dangerous.sh" }]
       },
       {
-        "matcher": "Bash(git commit:*)",
-        "hooks": [{ "command": "hexo clean && hexo generate 2>&1 | tail -5 || { echo '构建失败，禁止提交' >&2; exit 2; }" }]
+        "matcher": "Bash",
+        "hooks": [{
+          "type": "command",
+          "if": "Bash(git commit *)",
+          "command": "hexo clean && hexo generate 2>&1 | tail -5 || { echo '构建失败，禁止提交' >&2; exit 2; }"
+        }]
       },
       {
         "matcher": "Edit|Write|MultiEdit",
-        "hooks": [{ "command": ".claude/hooks/protect-files.sh" }]
+        "hooks": [{ "type": "command", "command": ".claude/hooks/protect-files.sh" }]
       }
     ],
     "PostToolUse": [
       {
         "matcher": "Write|Edit|MultiEdit",
-        "hooks": [{ "command": ".claude/hooks/screenshot-hook.sh" }]
+        "hooks": [{ "type": "command", "command": ".claude/hooks/screenshot-hook.sh" }]
       }
     ],
     "Stop": [
-      { "hooks": [{ "command": ".claude/hooks/notify.sh" }] },
-      { "hooks": [{ "command": ".claude/hooks/feishu-notify.sh" }] }
+      {
+        "matcher": "",
+        "hooks": [
+          { "type": "command", "command": ".claude/hooks/notify.sh" },
+          { "type": "command", "command": ".claude/hooks/feishu-notify.sh" }
+        ]
+      }
     ]
   }
 }
@@ -328,9 +337,11 @@ Skill 本质上就是一份结构化的 prompt，告诉 Claude 遇到这个命�
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Bash(git commit:*)",
+        "matcher": "Bash",
         "hooks": [{
-          "command": "cd $CLAUDE_PROJECT_DIR && your-build-command 2>&1 || { echo '构建失败'; exit 2; }"
+          "type": "command",
+          "if": "Bash(git commit *)",
+          "command": "cd \"$CLAUDE_PROJECT_DIR\" && your-build-command 2>&1 || { echo '构建失败，禁止提交' >&2; exit 2; }"
         }]
       }
     ]
