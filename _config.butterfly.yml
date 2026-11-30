@@ -767,8 +767,8 @@ ad:
 # --------------------------------------
 
 site_verification:
-  # - name: google-site-verification
-  #   content: xxxxxx
+  - name: google-site-verification
+    content: MDgrRJP2jKgcoZEk0WNdMpGEFhLyNXETEotLU6dNpAk
   # - name: baidu-site-verification
   #   content: xxxxxxx
 
