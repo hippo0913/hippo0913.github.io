@@ -1,7 +1,7 @@
 ---
 title: AI 工具学习资源导航
 date: 2026-03-25 09:52:47
-updated: 2026-11-30 14:00:00
+updated: 2026-11-30 21:00:00
 type: "claude-code-resources"
 description: 精选 Google Antigravity（AGY）与 Claude Code 官方文档、CLI/SDK、中文教程与工程化实战资源，按工具与学习阶段整理。
 cover: /img/covers/claude-integrations.webp
@@ -50,25 +50,46 @@ cover: /img/covers/claude-integrations.webp
 
 | 资源 | 说明 |
 | --- | --- |
+| [Claude Code 官方文档（中文）](https://code.claude.com/docs/zh-CN/overview) | 最权威的一手文档，涵盖 CLI、Hooks、Skills、Subagents、MCP 与安全配置 |
 | [Anthropic 官方培训中心](https://anthropic.skilljar.com/) | Anthropic 官方提供的系统化培训课程 |
-| [Claude Code 官方文档](https://docs.anthropic.com/en/docs/claude-code) | 最权威的一手资料，功能更新第一时间发布 |
+| [Agent SDK 官方文档](https://platform.claude.com/docs/en/agent-sdk/overview) | 使用官方 Agent SDK 构建自定义 Agent 与工具循环 |
+| [Skill Authoring Best Practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) | 官方 Skill 编写规范与渐进式上下文设计指南 |
 
-### 中文教程与仓库
+### 开源中文教程与实战仓库
 
 | 资源 | 说明 |
 | --- | --- |
-| [最全面的 Claude Code 中文教程](https://github.com/xianyu110/claudecode-tutorial) | 212+ 篇文章，25 个结构化章节，从零基础到企业级应用 |
-| [Claude Code 超详细完整指南（2026最新版）](https://zhuanlan.zhihu.com/p/1971872808159141982) | 知乎专栏，包含视频教程、MCP 配置详解 |
-| [菜鸟教程 - Claude Code 教程](https://www.runoob.com/claude-code/claude-code-tutorial.html) | 适合新手入门，步骤清晰 |
-| [2026 安装到 API 配置一站式攻略](https://poloapi.com/poloapi-blog/Latest-2026-Tutorial-Claude-Code) | 国内 API 配置优化，中文交互增强 |
-| [Claude Code 2026 保姆级安装指南](https://cloud.tencent.com/developer/article/2626713) | 腾讯云社区，覆盖多平台安装 |
-| [claude-code-chinese/claude-code-guide](https://github.com/claude-code-chinese/claude-code-guide) | 面向国内用户的中文指南 |
 | [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) | Agent Harness 工程架构深度讲解 |
+| [最全面的 Claude Code 中文教程](https://github.com/xianyu110/claudecode-tutorial) | 212+ 篇文章，25 个结构化章节，从零基础到企业级应用 |
+| [claude-code-chinese/claude-code-guide](https://github.com/claude-code-chinese/claude-code-guide) | 面向国内用户的中文指南 |
 | [linjh1118/claude-code-tutorial](https://github.com/linjh1118/claude-code-tutorial) | 两周掌握计划，涵盖高级特性 |
-| [博客园 - Claude Code 实践分享](https://www.cnblogs.com/knqiufan/p/19449849) | 实战经验总结 |
-| [10 个让您生产力翻倍的技巧（2026版）](https://vibecodecheap.com/zh/blog/10-claude-code-tips-productivity-2026) | Anthropic 工程师的高级技巧 |
+| [菜鸟教程 - Claude Code 教程](https://www.runoob.com/claude-code/claude-code-tutorial.html) | 适合新手快速入门，步骤清晰 |
+| [Claude Code 超详细完整指南（2026最新版）](https://zhuanlan.zhihu.com/p/1971872808159141982) | 知乎专栏，包含视频教程与 MCP 配置详解 |
+| [博客园 - Claude Code 实践分享](https://www.cnblogs.com/knqiufan/p/19449849) | 个人实战经验总结 |
 
-### 视频与英文资料
+---
+
+## AI Agent 工程化一手必读（跨工具通用）
+
+> 工具在快速迭代，但 **Context Engineering、工具接口设计、多 Agent 编排** 的底层原则通用。以下均为官方工程博客与一线架构师长文，强烈推荐精读：
+
+| 资源 | 来源 | 核心看点 |
+| --- | --- | --- |
+| [Building Effective AI Agents](https://www.anthropic.com/research/building-effective-agents) | Anthropic Research | 单 Agent 与工作流编排的经典分水岭，何时该用简单链路而非复杂框架 |
+| [Effective Context Engineering for AI Agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) | Anthropic Engineering | 分层记忆、上下文压缩、Tool Result Clearing 等上下文工程核心策略 |
+| [Writing Effective Tools for AI Agents](https://www.anthropic.com/engineering/writing-tools-for-agents) | Anthropic Engineering | 工具描述、参数设计与错误信息如何显著提升模型调用成功率 |
+| [How We Built Our Multi-Agent Research System](https://www.anthropic.com/engineering/multi-agent-research-system) | Anthropic Engineering | 生产级多 Agent 编排架构、评估体系与成本权衡复盘 |
+| [Code Execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) | Anthropic Engineering | 用代码执行大幅压缩 MCP 多工具调用的 Token 消耗 |
+| [Anthropic Engineering Blog 首页](https://www.anthropic.com/engineering) | Anthropic Engineering | 持续追踪官方 Agentic Coding 与 Harness 工程实践 |
+| [The Complete Guide to Building Skills for Claude (PDF)](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf) | Anthropic | 官方 Skill 设计完整手册 |
+| [Context Engineering Cookbook](https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools) | Claude Cookbook | 可运行的上下文管理工具示例代码 |
+| [RAG Cookbook](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide) | Claude Cookbook | RAG 基础、重排与评测实践参考 |
+| [The Code Agent Orchestra](https://addyosmani.com/blog/code-agent-orchestra/) | Addy Osmani | 面向工程师的多 Coding Agent 协作模式拆解 |
+| [Agent Design Lessons from Claude Code](https://jannesklaas.github.io/ai/2025/07/20/claude-code-agent-design.html) | Jannes Klaas | 从 Claude Code 提炼的 Agent 架构设计原则 |
+
+---
+
+## 视频与社区英文资料
 
 | 资源 | 说明 |
 | --- | --- |
@@ -77,7 +98,6 @@ cover: /img/covers/claude-integrations.webp
 | [YouTube：5 Useful Tips](https://www.youtube.com/watch?v=ISk-rcDJYso) | Jon Meyers 分享的实用技巧 |
 | [20 Tips in 35 Minutes](https://creatoreconomy.so/p/20-tips-to-master-claude-code-in-35-min-build-an-app) | 35 分钟掌握 20 个技巧并构建应用 |
 | [DataCamp: Claude Code Best Practices](https://www.datacamp.com/tutorial/claude-code-best-practices) | 生产团队的最佳实践总结 |
-| [eesel AI: 7 Best Practices](https://www.eesel.ai/blog/claude-code-best-practices) | 实用技巧，包括 CLAUDE.md 配置 |
 | [GitHub Pages: Best Practices Guide](https://rosmur.github.io/claudecode-best-practices/) | 精炼的最佳实践汇总 |
 | [Medium: Mastering the Vibe](https://dinanjana.medium.com/mastering-the-vibe-claude-code-best-practices-that-actually-work-823371daf64c) | 规划优先的工作方式 |
 | [Reddit: Anthropic's Guide to Best Practices](https://www.reddit.com/r/ClaudeAI/comments/1k5slll/anthropics_guide_to_claude_code_best_practices/) | 社区讨论 repo 结构设计 |
