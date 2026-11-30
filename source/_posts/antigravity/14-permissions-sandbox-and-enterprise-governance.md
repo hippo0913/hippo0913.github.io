@@ -203,6 +203,34 @@ gh run list --limit 3                    # 仅此单条申请审批放行
 
 不要嫌多拆一步麻烦。把“准备 + 构建 + 推送”绑在一条命令里放行，等于把未知的第三方构建脚本连同 `postinstall` 逻辑一起放出了笼子；拆开之后，95% 的动作都在沙盒里自动完成，只有最后那一条简单字面量命令需要你点一下确认。
 
+#### 坑 5：`permissions.deny` 里给 `read_file(...)` 写 `/**` 通配符导致沙盒整条起不来
+
+如果你同时开了 `enableTerminalSandbox: true`，又习惯性沿用 Claude Code 或 glob 写法在 `~/.gemini/antigravity-cli/settings.json` 里屏蔽敏感目录：
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "read_file(/home/user/.ssh/**)"
+    ]
+  }
+}
+```
+
+沙盒初始化在把 `deny` 路径转换成内核挂载/访问策略时不支持通配符，会直接甩出 `sandbox configuration error: deny ...: globs not supported.`，导致**所有沙盒命令全部启动失败**。正确写法是直接填精确目录路径，去掉尾部 `/**`：
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "read_file(/home/user/.ssh)"
+    ]
+  }
+}
+```
+
+这条坑在 [第 2 篇日常工作流](/2026/11/28/antigravity/02-agy-cli-daily-workflow/) 和 [工程化实战 #1](/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/) 里也重点标过，新配沙盒时建议第一时间自查。
+
 ![本机 Linux 沙盒阻断实测案例与最小化提权拆分对照](/img/antigravity/14-sandbox-policy-demo.webp)
 
 ## 四、企业级治理：Gemini Enterprise 与 MDM 推送 admin_settings.json

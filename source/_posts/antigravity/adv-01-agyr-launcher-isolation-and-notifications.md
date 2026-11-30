@@ -651,7 +651,7 @@ fi
 | `~/.zshrc`（`agyr`） | SSH 复用 Keyring、无参/`-r` 调选择器、子命令透传、自动注入 `--project` |
 | `~/.gemini/bin/agy-project.py` | 按 Git 根推导并原子懒建 `~/.gemini/config/projects/<slug>.json` |
 | `~/.gemini/bin/agy-pick.py` | 只读查询 `conversation_summaries.db`，严格按当前目录/仓库过滤会话 |
-| `~/.config/systemd/user/antigravity-cli-daemon.service` | 常驻单实例托管 `agy remote-control serve` |
+| `~/.config/systemd/user/antigravity-cli-daemon.service` | 常驻单实例托管 `agy remote-control serve`（Remote Control 原理与 `loginctl enable-linger` 详见 [基础系列第 12 篇](/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/)） |
 | `~/.gemini/config/hooks.json` + `hooks/ask-question-state.py` | 追踪 `ask_question` 状态标志并在终端失焦时发桌面通知 |
 | `~/.gemini/antigravity-cli/title.sh` | 单次 `jq` 解析实时状态并点亮五色圆点窗口标题 |
 | `~/.agy-powerline/statusline.config.json` | 底部双行胶囊状态栏 |

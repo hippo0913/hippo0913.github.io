@@ -195,6 +195,10 @@ python3 ~/.gemini/config/skills/browser-tab-group/scripts/session-tab-url.py \
 
 后面如果还要连着验同一批页面，直接对组内已有标签调 `navigate_page` 复用，不再平白多开新页；全部验完调用 `close_page` 关掉，日常浏览器的标签栏干干净净。
 
+{% note info %}
+**进阶源码与多会话隔离**：`browser-tab-group` 的完整 Chrome MV3 扩展源码、`session-tab-url.py` 以及按需拉起调试 Chrome 的 stdio 懒加载代理，详见 [工程化实战 #2：MCP 懒加载代理与 Chrome 会话标签组](/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/)；如果你经常同时开多个会话并行操作浏览器，还可以继续看 [#5 多会话 Chrome 护栏与标签归属隔离](/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/)。
+{% endnote %}
+
 ### 2. 懒加载图片验收：千万别瞬滚到底部，要逐张 `scrollIntoView`
 
 现代前端和 Hexo 主题（比如 Butterfly）默认都会给文章图片开懒加载（Lazy-load），图片在进入视口前只有一个 `1x1` 的占位像素。

@@ -234,6 +234,10 @@ journalctl --user -u antigravity-cli-daemon.service -n 50
 如果是在精简 Docker 容器或未运行 `systemd`（PID 1 不是 systemd）的 WSL1/老旧环境里，用户级 systemd bus 根本不存在，这种环境无法托管 `antigravity-cli-daemon.service`，需先在 WSL2 启用 `systemd=true` 或改在宿主机直接启动。
 {% endnote %}
 
+{% note info %}
+**延伸实战**：如果你主要在 Linux 终端里开多窗口跑 `agy` CLI，同时想把 `antigravity-cli-daemon.service` 常驻托管、SSH 复用桌面 Keyring 与多会话桌面通知/标题状态灯串起来，可以参考 [工程化实战 #1：`agyr` 启动器、项目隔离与多会话状态通知](/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/)。
+{% endnote %}
+
 ---
 
 ## 五、长跑后台与远程会话后的本地磁盘清理

@@ -272,23 +272,22 @@ Managed 设置还可以通过 `strictKnownMarketplaces` 限制用户只能使用
 
 子 Agent 文件包含 YAML front matter 定制的系统提示和工具权限，详细用法参见子 Agent 文档。
 
-### 2.6 命令行配置与归属设置
+### 2.6 交互式配置命令与归属设置
 
-日常管理配置最方便的方式是命令行：
+日常查看和调整配置，当前官方推荐两种方式：
 
-```bash
-# 查看所有配置
-claude config list
+- **交互式命令**：在会话内使用 `/config` 打开交互式配置界面、`/permissions` 管理权限规则、`/status` 查看所有生效配置源及冲突；
+- **直接编辑 `settings.json`**：搭配前文提到的 `$schema` 自动补全，或者临时通过 `claude --settings ./custom.json` 覆写单次会话配置。
 
-# 设置项目级配置
-claude config set permissions.allow '["Bash(git *)"]'
-
-# 设置全局配置（-g 标志）
-claude config set -g theme dark
-
-# 向列表追加值
-claude config add permissions.allow "Bash(npm *)"
-```
+> 💡 **版本变更说明**：早期版本曾提供 `claude config list/set/add` 子命令，但在新版 Claude Code CLI 中已逐步弃用/收口，不再作为主推方式。若你仍在使用旧版 CLI，对应命令参考如下：
+>
+> ```bash
+> # 旧版 CLI 参考（新版请改用 /config、/status 或直接编辑 settings.json）
+> claude config list
+> claude config set permissions.allow '["Bash(git *)"]'
+> claude config set -g theme dark
+> claude config add permissions.allow "Bash(npm *)"
+> ```
 
 归属设置（Attribution）控制 git 提交和 PR 中的 Claude 署名信息。提交默认使用 git trailer 格式（如 `Co-Authored-By`），PR 描述为纯文本：
 
@@ -329,7 +328,7 @@ claude config add permissions.allow "Bash(npm *)"
 ### 3.3 我的建议
 
 1. **优先在项目级配置权限**：团队成员应该执行相同的规则，避免"你本地能跑但 CI 挂了"的情况
-2. **善用 `claude config list` 验证**：改完配置后跑一下这个命令，确认生效了再继续
+2. **用 `/config` 和 `$schema` 降低手写出错率**：改完 `settings.json` 后可即时在会话内核对，不必依赖旧版 `claude config` 子命令
 3. **用 `/status` 排查配置问题**：如果某个权限没生效，`/status` 会显示所有设置源和冲突情况
 
 ---

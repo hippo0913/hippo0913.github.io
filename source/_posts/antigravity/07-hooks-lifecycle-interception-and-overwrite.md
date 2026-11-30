@@ -430,7 +430,7 @@ $ echo '{"hookEventName":"Stop","cwd":"/tmp/demo","executionNum":0,"terminationR
 | **Payload 键名风格** | 统一 **camelCase**（protojson：`conversationId`、`hookEventName`、`toolCall`、`stepIdx`） | 以 **snake_case** 为主（`session_id`、`hook_event_name`、`tool_name`、`tool_input`） |
 | **特有事件与改写能力** | 提供细粒度的 `PreInvocation` / `PostInvocation`（支持 `injectSteps`、`metadata.user_markdown`、`force_continue`）及 `PreToolUse` 的浅合并 `overwrite` 参数改写 | 侧重 `PreToolUse` / `PostToolUse` / `UserPromptSubmit` / `Stop` 等事件，参数改写字段结构与协议命名不同 |
 
-下一篇我们继续沿着定制化扩展往下走，把 MCP 外部工具接入、懒加载以及 MCP Apps 的 `ui://` 内嵌交互界面拆透。
+下一篇我们继续沿着定制化扩展往下走，把 MCP 外部工具接入、懒加载以及 MCP Apps 的 `ui://` 内嵌交互界面拆透。如果想直接看把 Hooks 落到多人业务仓库里的进阶写法（用词法解析 + heredoc + Python AST 防 `bash -c` / `python -c` 逃逸的双协议拦截器），可以直接延伸阅读 [工程化实战 #3：项目级 `.agent/` 隔离、双协议 Hooks 与只读 DB/Redis 插件](/2026/11/28/antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp/)。
 
 ---
 

@@ -130,6 +130,11 @@ Antigravity 默认用 **Lazy Loading（懒加载）** 化解了这个问题：
 
 实操里再配合一条收纳习惯效果更好：**高频基础工具放全局，低频或项目专属 MCP 封装进插件**。插件里的 MCP 会自动带上 `<plugin>_<server>` 命名空间防重名，不用的时候一键禁用插件，连名录都不会出现在提示词里，比把十几个服务全堆在全局 `~/.gemini/config/mcp_config.json` 里清爽得多。
 
+{% note info %}
+**延伸区分：Schema 懒加载 ≠ 进程/容器懒加载**
+这里讲的内置 Lazy Loading 解决的是**上下文 Token 膨胀**（延迟加载工具 JSON Schema），但 `mcp_config.json` 里配置的本地进程或 Docker 容器默认仍会随会话一起启动。如果你挂了 Chrome DevTools 或 Docker 化的 Jira 这类重型 MCP、希望在真正 `tools/call` 时才按需拉起浏览器或容器，可以看进阶实战篇 [MCP 懒加载代理与 Chrome 会话标签组](/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/)。
+{% endnote %}
+
 ![agy mcp 命令实测与插件化 MCP 热刷新排错速查](/img/antigravity/08-mcp-cli-demo.webp)
 
 ---

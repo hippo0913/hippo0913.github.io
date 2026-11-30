@@ -29,6 +29,8 @@ cover: /img/antigravity/adv-02-cover.webp
 
 ## 一、先分清两类重型 MCP 的懒加载策略
 
+先澄清一个容易混淆的点：[基础系列第 8 篇](/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/) 讲的 Antigravity 内置 Lazy Loading 属于 **Schema 懒加载**（省的是 Prompt Token，进程本身还是会随会话启动）；而本文做的代理属于 **进程 / 容器级懒加载**（省的是内存、调试 Chrome 实例与 Docker 容器冷启动开销）。
+
 全局 `~/.gemini/config/mcp_config.json` 里我挂了四个常用服务，其中 `context7` 和 `memory` 本身是极轻的本地 Node 进程，直接启动即可；真正吃资源的是 `chrome-devtools` 和 `jira-internal`：
 
 ```json

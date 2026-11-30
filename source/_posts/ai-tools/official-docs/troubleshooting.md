@@ -10,7 +10,7 @@ series: claude-code
 series_index: 24
 description: 安装失败、命令找不到、搜索不工作、权限反复弹窗……本文精读官方故障排除文档，涵盖原生安装、/doctor 诊断、WSL 问题、ripgrep 依赖和 IDE 集成等核心排查路径。
 cover: /img/covers/claude-core.webp
-source_url: https://docs.anthropic.com/en/docs/claude-code/troubleshooting
+source_url: https://code.claude.com/docs/zh-CN/troubleshooting
 ---
 
 > 💬 hippo：用 Claude Code 难免会遇到问题——装不上、登不进、搜不了、IDE 连不上。这篇文章是我的"急救手册"，把官方故障排除文档里最实用的内容提炼出来，遇到报错先来这里查。
@@ -209,6 +209,6 @@ A: 用户全局设置在 `~/.claude/settings.json`，项目级设置在 `.claude
 
 ---
 
-*本文精读自 [Troubleshooting](https://docs.anthropic.com/en/docs/claude-code/troubleshooting)*
+*本文精读自 [Troubleshooting](https://code.claude.com/docs/zh-CN/troubleshooting)*
 
 *最后更新：2026-03-31*

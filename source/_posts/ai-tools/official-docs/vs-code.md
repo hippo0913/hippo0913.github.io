@@ -168,7 +168,7 @@ VS Code 扩展有两类配置：
 
 ```json
 {
-  "claudeCode.selectedModel": "claude-sonnet-4-20250514",
+  "claudeCode.selectedModel": "claude-sonnet-4-6",
   "claudeCode.initialPermissionMode": "plan",
   "claudeCode.preferredLocation": "sidebar",
   "claudeCode.autosave": true,
