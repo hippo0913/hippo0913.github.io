@@ -1,8 +1,22 @@
 /* 文章页宽屏——仅当 #body-wrap 内包含 #post 时生效 */
-/* 首页的 #body-wrap 没有 #post，不受影响 */
+/* 双栏模式放宽至 1440px，单栏聚焦模式（.hide-aside）保持 980px 最佳阅读宽度 */
 
-#body-wrap:has(#post) > .layout {
-  max-width: min(90vw, 1600px) !important;
+#body-wrap:has(#post) > .layout:not(.hide-aside) {
+  max-width: min(92vw, 1440px) !important;
+}
+
+#body-wrap:has(#post) > .layout.hide-aside {
+  max-width: min(92vw, 980px) !important;
+}
+
+/* 限制宽屏下侧边栏最大宽度，避免过度挤压正文区域 */
+#body-wrap:has(#post) #aside-content {
+  max-width: 320px;
+}
+
+/* 对齐宽屏下顶部文章标题区与正文容器左右边缘 */
+#body-wrap:has(#post) #page-header.post-bg #post-info {
+  max-width: min(92vw, 1440px);
 }
 
 #body-wrap:has(#post) #article-container {

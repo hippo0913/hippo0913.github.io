@@ -31,10 +31,12 @@
   overflow-wrap: break-word;
 }
 
-/* 6. 三列及以上多列表格的第一列：语义上是主键/维度/名称列（如“最佳场景”“多 Agent”），
-      整行保持不折行，避免被右侧长文本列按比例挤成两行 */
-#article-container .table-wrap table:has(tr > :nth-child(3)) td:first-child {
-  white-space: nowrap;
+/* 6. 桌面端三列及以上多列表格的第一列：语义上是主键/维度/名称列（如“最佳场景”“多 Agent”），
+      保持不折行；移动端允许正常换行避免挤压右侧列 */
+@media (min-width: 769px) {
+  #article-container .table-wrap table:has(tr > :nth-child(3)) td:first-child {
+    white-space: nowrap;
+  }
 }
 
 /* 7. 提示框与上方表格/代码块之间保持呼吸感，不紧贴 */

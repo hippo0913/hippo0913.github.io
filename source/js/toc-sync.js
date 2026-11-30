@@ -44,6 +44,9 @@
   window.addEventListener('load', scheduleSync);
 
   if (window.btf && typeof window.btf.addGlobalFn === 'function') {
-    window.btf.addGlobalFn('pjaxComplete', observeArticle, 'tocSync');
+    window.btf.addGlobalFn('pjaxComplete', () => {
+      observeArticle();
+      scheduleSync();
+    }, 'tocSync');
   }
 })();

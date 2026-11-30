@@ -4,9 +4,9 @@
 
 # Site
 title: 小河马的博客
-subtitle: ""
-description: 小河马的技术博客，记录编程使用心得和技术探索
-keywords: Claude Code, AI 工具, Hexo, Butterfly, 技术博客, 编程
+subtitle: "AI Agent · Antigravity · Claude Code 工程化实战笔记"
+description: "小河马的技术博客，专注 Google Antigravity（AGY）、Claude Code、MCP、Hooks、Skills 与多 Agent 工程化实战经验分享。"
+keywords: "Antigravity, AGY, Claude Code, AI Agent, MCP, Skills, Hooks, Gemini, 工程化实战, 技术博客"
 author: hippo0913
 language: zh-CN
 timezone: "Asia/Shanghai"
@@ -17,8 +17,8 @@ url: https://hippo0913.github.io
 permalink: :year/:month/:day/:title/
 permalink_defaults:
 pretty_urls:
-  trailing_index: true # Set to false to remove trailing 'index.html' from permalinks
-  trailing_html: true # Set to false to remove trailing '.html' from permalinks
+  trailing_index: false # Set to false to remove trailing 'index.html' from permalinks
+  trailing_html: false # Set to false to remove trailing '.html' from permalinks
 
 # Directory
 source_dir: source
@@ -71,7 +71,7 @@ tag_map:
 
 # Metadata elements
 ## https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meta
-meta_generator: true
+meta_generator: false
 
 # Date / Time format
 ## Hexo uses Moment.js to parse and display date
@@ -80,7 +80,7 @@ meta_generator: true
 date_format: YYYY-MM-DD
 time_format: HH:mm:ss
 ## updated_option supports 'mtime', 'date', 'empty'
-updated_option: "mtime"
+updated_option: "date"
 
 # Pagination
 ## Set per_page to 0 to disable pagination
@@ -102,3 +102,22 @@ theme: butterfly
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: ""
+
+# SEO & Feed & Search
+sitemap:
+  path: sitemap.xml
+  rel: true
+
+feed:
+  enable: true
+  type: atom
+  path: atom.xml
+  limit: 20
+  content: false
+  content_limit: 200
+  order_by: -date
+
+search:
+  path: search.json
+  field: post
+  content: false

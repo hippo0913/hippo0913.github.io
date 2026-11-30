@@ -1,0 +1,86 @@
+/* 现代技术博客细粒度视觉润色（Phase 2 & 3） */
+
+/* 1. 侧边栏公告：四大专栏导流列表 */
+#aside-content .card-announcement .announcement-intro {
+  font-size: 0.92em;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+#aside-content .card-announcement .announcement-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#aside-content .card-announcement .announcement-links li a {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.88em;
+  line-height: 1.45;
+  color: var(--font-color);
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.16);
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+#aside-content .card-announcement .announcement-links li a:hover {
+  background: rgba(37, 99, 235, 0.16);
+  border-color: rgba(37, 99, 235, 0.42);
+  color: var(--btn-bg);
+  transform: translateX(2px);
+}
+
+[data-theme="dark"] #aside-content .card-announcement .announcement-links li a {
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.24);
+}
+
+[data-theme="dark"] #aside-content .card-announcement .announcement-links li a:hover {
+  background: rgba(59, 130, 246, 0.22);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #7dd3fc;
+}
+
+/* 2. 侧边栏系列文章卡片：限高可滚动，避免 30+ 篇系列拉爆侧边栏 */
+#aside-content .card-post-series .aside-list {
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* 3. 首页文章卡片克制悬停反馈 */
+#recent-posts > .recent-post-item {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+#recent-posts > .recent-post-item:hover {
+  transform: translateY(-2px);
+}
+
+/* 4. 暗色模式下保障侧边栏社交图标与正文链接高对比度 */
+[data-theme="dark"] #aside-content .card-info .card-info-social-icons .social-icon {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+[data-theme="dark"] #aside-content .card-info .card-info-social-icons .social-icon:hover {
+  color: #60a5fa !important;
+}
+
+[data-theme="dark"] #article-container a {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] #article-container a:hover {
+  color: #93c5fd;
+}
+
+/* 5. 关闭公告小喇叭持续抖动动画，保持阅读界面安静 */
+#aside-content .card-announcement .announcement_icon,
+#aside-content .card-announcement .fa-shake {
+  animation: none !important;
+}
