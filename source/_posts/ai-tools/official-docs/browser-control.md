@@ -1,6 +1,6 @@
 ---
 title: 精读官方文档：在 Chrome 中使用 Claude Code（测试版）
-date: 2026-03-25 10:00:00
+date: 2026-03-25 10:05:00
 updated: 2026-03-31 10:00:00
 tags:
   - Claude Code

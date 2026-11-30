@@ -10,6 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity-advanced
 series_index: 0
+sticky: 40
 description: Google Antigravity（AGY）本机与项目级工程化实战连载目录：覆盖 agyr 启动器与会话隔离、六色标题与失焦通知、MCP 懒加载与 Chrome 标签归属隔离、物理桌面互斥锁、项目级 .agent/ 隔离与跨机备份初始化。
 cover: /img/antigravity/adv-series-cover.webp
 ---

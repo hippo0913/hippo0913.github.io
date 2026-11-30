@@ -1,5 +1,5 @@
 ---
-title: AI 工具系列：Claude Code 从入门到上手
+title: Claude Code 从入门到上手 · 目录
 date: 2026-03-12 19:48:00
 updated: 2026-03-12 19:48:00
 tags:
@@ -8,6 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 0
+sticky: 10
 description: 这个系列记录我使用 Claude Code 搭建个人博客过程中的实践心得，包含官方文档精读和真实踩坑经验。适合想用 AI 提效的开发者阅读。
 cover: /img/covers/claude-core.webp
 ---

@@ -1,6 +1,6 @@
 ---
 title: 如何用好 Claude Code：我的最优实践总结
-date: 2026-03-12 19:48:00
+date: 2026-03-12 19:50:00
 updated: 2026-03-12 19:48:00
 tags:
   - Claude Code

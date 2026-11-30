@@ -10,6 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 0
+sticky: 30
 description: Google Antigravity（AGY）15 篇单层实战连载目录：完整对齐官网手册模块，以 agy CLI 为主线，覆盖模型与上下文预算、核心斜杠命令、Rules/Skills/Hooks/MCP/Plugins 定制化、多 Agent 与 Sidecars、桌面端/IDE/浏览器、安全沙盒及 Python SDK。
 cover: /img/antigravity/series-cover.webp
 ---
