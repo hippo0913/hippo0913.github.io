@@ -2,16 +2,16 @@
 title: 精读官方文档：Slack 中的 Claude Code
 date: 2026-03-07 23:00:00
 updated: 2026-03-31 10:00:00
-tags: [Claude Code, 工具集成]
+tags:
+  - Claude Code
+  - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
 series_index: 24
 description: 在 Slack 里直接 @Claude 让它帮你写代码、修 bug、创建 PR。本文详解自动意图检测、双端协作架构、上下文收集机制和实战踩坑经验。
-cover: https://picsum.photos/seed/claude-slack/1920/1080
+cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/slack
 ---
-
-# 精读官方文档：Slack 中的 Claude Code
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的一篇。
 

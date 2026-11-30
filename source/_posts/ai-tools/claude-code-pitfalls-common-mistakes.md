@@ -1,18 +1,17 @@
 ---
 title: Claude Code 翻车现场：那些让我抓狂的时刻
 date: 2026-04-07 10:30:00
+updated: 2026-04-07 10:30:00
 tags:
   - Claude Code
-  - 实战案例
+  - 工程化实战
 categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 1
 description: 6 个 Claude Code 使用中的真实翻车场景，每个都附上原因分析、可复制的防范配置和救急命令。看完这篇，你可以少踩一半的坑。
-cover: https://picsum.photos/seed/claude-code-pitfalls/1920/1080
+cover: /img/covers/claude-practice.webp
 ---
-
-# Claude Code 翻车现场：那些让我抓狂的时刻
 
 用了几个月 Claude Code，我踩过 6 类典型翻车：删错文件、改错文件、密钥泄露、无限循环、批量任务崩盘、干错项目。每一类都不是个例，而是反复出现的模式。
 
@@ -112,7 +111,7 @@ pwd && ls package.json _config.yml 2>/dev/null && claude
 "把配置文件里的端口改成 8080"
 
 # 不容易出错：带完整路径
-"修改 /home/yy/hippo/blog/hippo0913.github.io/_config.yml，把 port 从 4000 改成 8080"
+"修改 /home/user/hippo/blog/hippo0913.github.io/_config.yml，把 port 从 4000 改成 8080"
 ```
 
 ### 翻车 4：Claude 陷入无限循环
@@ -231,4 +230,7 @@ done
 
 ---
 
-*本文是 [Claude Code 实战进阶](/2026/04/07/ai-tools/claude-code-advanced-series-index/) 系列的第 1 篇。*
+## 系列导航
+
+- 目录：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- 下一篇：[上下文爆了怎么办：Claude Code 长任务生存指南](/2026/04/07/ai-tools/claude-code-pitfalls-context-management/)

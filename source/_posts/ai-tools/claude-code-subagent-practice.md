@@ -2,15 +2,16 @@
 title: Claude Code Subagent 实战：并行重写 20 篇博客
 date: 2026-03-25 16:30:00
 updated: 2026-03-25 16:30:00
-tags: [Claude Code, 实战案例]
+tags:
+  - Claude Code
+  - 多 Agent 编排
 categories:
   - AI 工具系列
 series: claude-code
+series_index: 33
 description: 用 Claude Code 的 Subagent 功能并行重写 20 篇博客文章，包含完整的配置代码、速率限制踩坑和效率对比分析。
-cover: https://picsum.photos/seed/claude-subagent-practice/1920/1080
+cover: /img/covers/claude-extensions.webp
 ---
-
-# Claude Code Subagent 实战：并行重写 20 篇博客
 
 > 💬 hippo：这是我用 Subagent 并行处理博客重写任务的真实记录。从"串行一篇篇写"到"并行 20 篇同时写"，效率提升明显，但也踩了速率限制的坑。
 

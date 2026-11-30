@@ -2,16 +2,16 @@
 title: 精读官方文档：Claude Code GitLab CI/CD
 date: 2026-03-08 23:00:00
 updated: 2026-03-31 12:00:00
-tags: [Claude Code, 工具集成]
+tags:
+  - Claude Code
+  - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
 series_index: 23
 description: 在 GitLab CI/CD 中集成 Claude Code，实现 Issue 自动转 MR、代码自动修复。支持 Claude API、AWS Bedrock、Google Vertex AI 三种后端，企业可按数据驻留需求选择。
-cover: https://picsum.photos/seed/claude-gitlab-ci-cd/1920/1080
+cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/gitlab-ci-cd
 ---
-
-# 精读官方文档：Claude Code GitLab CI/CD
 
 > hippo：想象一下——在 Issue 里 `@claude`，它会自动分析需求、写代码、开 MR。这不是科幻，这是 GitLab CI/CD + Claude Code 的真实能力。
 
@@ -263,7 +263,7 @@ claude:
 
 **GitLab CI/CD + Claude Code = 在 Issue 里 `@claude`，AI 自动分析、写代码、开 MR。** 三种云后端可选，OIDC 无静态密钥，MR 强制审查。先把基本流程跑通，写好 `CLAUDE.md`，然后逐步加码。
 
-**下一篇**：[精读官方文档：GitHub Actions 集成](./github-actions)
+**下一篇**：[精读官方文档：GitHub Actions 集成](/2026/03/09/ai-tools/official-docs/github-actions/)
 
 ---
 

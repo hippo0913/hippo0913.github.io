@@ -11,7 +11,7 @@ categories:
 series: antigravity-advanced
 series_index: 2
 description: 解决 agy CLI 配置 Chrome DevTools 与 Jira Docker MCP 后的启动资源浪费问题：通过两类 Python stdio 懒加载代理把冷启动开销压到零，再配合 GetConversation RPC 与自写 MV3 扩展按会话标题自动归组浏览器标签页。
-cover: /img/antigravity/adv-02-cover.jpg
+cover: /img/antigravity/adv-02-cover.webp
 ---
 
 给 `agy` 配齐全局 MCP 之后，很快会碰到两个很现实的副作用：
@@ -23,7 +23,7 @@ cover: /img/antigravity/adv-02-cover.jpg
 
 <!-- more -->
 
-![MCP 懒加载 stdio 代理与 Chrome 会话标签组联动方案](/img/antigravity/adv-02-lazy-mcp-architecture.png)
+![MCP 懒加载 stdio 代理与 Chrome 会话标签组联动方案](/img/antigravity/adv-02-lazy-mcp-architecture.webp)
 
 ---
 

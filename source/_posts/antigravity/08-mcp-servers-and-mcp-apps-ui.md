@@ -1,16 +1,17 @@
 ---
 title: MCP 与 MCP Apps：外部工具接入与 ui:// 内嵌界面
 date: 2026-11-28 18:50:00
+updated: 2026-11-28 18:50:00
 tags:
   - Antigravity
   - Gemini
-  - MCP
+  - MCP 与工具集成
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 8
 description: 拆解 Google Antigravity 的 MCP 接入（Stdio / Streamable HTTP）、agy mcp 命令与懒加载省 Token 机制，并深入基于 SEP-1865 的 MCP Apps（ui:// 隔离 iframe、侧边栏入口、CSP 与热重载调试）。
-cover: /img/antigravity/08-mcp-apps-cover.jpg
+cover: /img/antigravity/08-mcp-apps-cover.webp
 ---
 
 前面几篇聊的 Rules、Skills、Hooks，解决的都是“Agent 在本地怎么思考、按什么流程干活、执行前怎么拦截”。但真把 Antigravity 放进日常研发流里，很快就会碰到另一类刚需：查内部 Jira 工单、读第三方库最新文档、操纵本机浏览器排查页面、或者把排查结果直接渲染成一个可点可改的看板。
@@ -25,7 +26,7 @@ cover: /img/antigravity/08-mcp-apps-cover.jpg
 
 <!-- more -->
 
-![MCP 传输架构与 MCP Apps ui:// 隔离 iframe 通信机制](/img/antigravity/08-mcp-and-apps-map.png)
+![MCP 传输架构与 MCP Apps ui:// 隔离 iframe 通信机制](/img/antigravity/08-mcp-and-apps-map.webp)
 
 ---
 
@@ -129,7 +130,7 @@ Antigravity 默认用 **Lazy Loading（懒加载）** 化解了这个问题：
 
 实操里再配合一条收纳习惯效果更好：**高频基础工具放全局，低频或项目专属 MCP 封装进插件**。插件里的 MCP 会自动带上 `<plugin>_<server>` 命名空间防重名，不用的时候一键禁用插件，连名录都不会出现在提示词里，比把十几个服务全堆在全局 `~/.gemini/config/mcp_config.json` 里清爽得多。
 
-![agy mcp 命令实测与插件化 MCP 热刷新排错速查](/img/antigravity/08-mcp-cli-demo.png)
+![agy mcp 命令实测与插件化 MCP 热刷新排错速查](/img/antigravity/08-mcp-cli-demo.webp)
 
 ---
 

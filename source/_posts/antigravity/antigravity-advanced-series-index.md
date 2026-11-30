@@ -4,13 +4,14 @@ date: 2026-11-28 17:20:00
 updated: 2026-11-28 19:20:00
 tags:
   - Antigravity
+  - Gemini
   - 工程化实战
 categories:
   - Antigravity 实战
 series: antigravity-advanced
 series_index: 0
 description: Google Antigravity（AGY）本机与项目级工程化实战连载目录：覆盖 agyr 启动器与会话隔离、五色标题与失焦通知、MCP 懒加载与 Chrome 会话标签组、项目级 .agent/ 隔离与确定性 Hooks、跨机备份与新机一键初始化。
-cover: /img/antigravity/adv-series-cover.jpg
+cover: /img/antigravity/adv-series-cover.webp
 ---
 
 另一个系列 [Google Antigravity（AGY）实战笔记](/2026/11/28/antigravity/antigravity-series-index/) 讲的是官方功能和基础用法。但真正把 `agy` CLI 放进日常多仓库、SSH 远程开发、多终端分屏的环境里跑上几周，默认配置很快就会露出一堆顺手与否的小毛刺：

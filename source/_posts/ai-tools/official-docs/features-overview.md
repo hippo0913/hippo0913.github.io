@@ -2,16 +2,16 @@
 title: 精读官方文档：扩展 Claude Code
 date: 2026-03-03 23:00:00
 updated: 2026-03-31 15:00:00
-tags: [Claude Code, 入门]
+tags:
+  - Claude Code
+  - Skills 与 Plugins
 categories: [AI 工具系列]
 series: claude-code
-series_index: 1
+series_index: 28
 description: Claude Code 内置工具覆盖大多数编码任务，但你还可以通过 CLAUDE.md、Skills、Subagents、MCP、Hooks、Plugins 等扩展层来定制它。本文帮你理清 7 大扩展功能的作用、区别、优先级和上下文成本。
-cover: https://picsum.photos/seed/claude-features-overview/1920/1080
+cover: /img/covers/claude-core.webp
 source_url: https://docs.anthropic.com/en/docs/claude-code/features-overview
 ---
-
-# 精读官方文档：扩展 Claude Code
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的第一篇。先理解扩展功能的整体架构，才能知道什么时候该用什么工具。
 

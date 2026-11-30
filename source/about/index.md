@@ -21,19 +21,19 @@ date: 2026-03-11 13:27:23
 
 ### [Google Antigravity（AGY）实战笔记](/2026/11/28/antigravity/antigravity-series-index/)
 
-以 `agy` CLI 为主，记录 Antigravity 2.0、IDE、Python SDK、定制化扩展与多 Agent 编排的实测经验，配有架构图、流程图和终端截图。连载中。
+以 `agy` CLI 为主，记录 Antigravity 2.0、IDE、Python SDK、定制化扩展与多 Agent 编排的实测经验，配有架构图、流程图和终端截图。已完结，共 15 篇。
 
 ### [Google Antigravity（AGY）工程化实战](/2026/11/28/antigravity/antigravity-advanced-series-index/)
 
-不讲官方说明书，专门记录把 `agy` CLI 落到日常多仓库、SSH、重型 MCP、团队协作与跨机备份环境里的工程化脚本、配置取舍与踩坑复盘。已完结，共 4 篇。
+不讲官方说明书，专门记录把 `agy` CLI 落到日常多仓库、SSH、重型 MCP、多会话并发控制与跨机备份环境里的工程化脚本、配置取舍与踩坑复盘。共 5 篇。
 
 ### [Claude Code 从入门到上手](/2026/03/12/ai-tools/claude-code-series-index/)
 
-官方文档精读 + 使用实践。适合想系统了解 Claude Code 的开发者。已完结，共 30+ 篇。
+官方文档精读 + 使用实践。适合想系统了解 Claude Code 的开发者。已完结，共 32 篇。
 
 ### [Claude Code 实战进阶](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
 
-真实项目实战、踩坑避坑、日常使用心法。适合已经上手 Claude Code、想进一步提高效率的开发者。
+真实项目实战、踩坑避坑、日常使用心法。适合已经上手 Claude Code、想进一步提高效率的开发者。已完结，共 10 篇。
 
 ## 联系方式
 

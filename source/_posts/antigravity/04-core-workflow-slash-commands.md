@@ -5,13 +5,13 @@ updated: 2026-11-28 18:10:00
 tags:
   - Antigravity
   - Gemini
-  - 工作流命令
+  - 工作流与入门
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 4
 description: 对齐 Antigravity 官方 commands 与 /learn 手册：拆解 /plan、/grill-me、/boost、/goal、/learn、/compact、/schedule 等核心工作流斜杠命令的触发边界、组合打法与踩坑提醒。
-cover: /img/antigravity/04-workflow-commands-cover.jpg
+cover: /img/antigravity/04-workflow-commands-cover.webp
 ---
 
 很多人把斜杠命令用成了快捷键替代品：上下文满了敲 `/compact`，聊歪了敲 `/clear` 或 `/rewind`，想看改动敲 `/diff`。这些动作很实用，但它们只管“会话卫生”，并不改变 Agent 干活的方式。
@@ -22,7 +22,7 @@ cover: /img/antigravity/04-workflow-commands-cover.jpg
 
 <!-- more -->
 
-![Antigravity 核心工作流斜杠命令与适用场景](/img/antigravity/04-workflow-commands-map.png)
+![Antigravity 核心工作流斜杠命令与适用场景](/img/antigravity/04-workflow-commands-map.webp)
 
 ---
 
@@ -150,7 +150,7 @@ flowchart TD
 
 很多人的做法是手写一大段 `AGENTS.md`，写着写着懒得维护就废弃了。Antigravity 官方把这块做成了一个很轻的内置工作流命令：**`/learn`**。
 
-![/learn 从踩坑到沉淀 Rule 或 Skill 的执行流程](/img/antigravity/04-learn-flow-demo.png)
+![/learn 从踩坑到沉淀 Rule 或 Skill 的执行流程](/img/antigravity/04-learn-flow-demo.webp)
 
 按 `antigravity.google/docs/commands/learn` 的机制，它不是简单把你的最后一句抱怨粘进配置文件，而是严格走四步：
 

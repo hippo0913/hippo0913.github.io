@@ -2,16 +2,16 @@
 title: 精读官方文档：Claude 如何记住你的项目
 date: 2026-03-22 23:00:00
 updated: 2026-03-31 15:30:00
-tags: [Claude Code, 扩展定制]
+tags:
+  - Claude Code
+  - 上下文与规则
 categories: [AI 工具系列]
 series: claude-code
 series_index: 9
 description: Claude Code 有两套记忆系统：CLAUDE.md（你写的指令）和自动记忆（Claude 自己记的笔记）。理解它们的区别和用法，能让 Claude 跨会话保持对你的项目和偏好的理解。
-cover: https://picsum.photos/seed/claude-memory/1920/1080
+cover: /img/covers/claude-workflow.webp
 source_url: https://code.claude.com/docs/zh-CN/memory
 ---
-
-# 精读官方文档：Claude 如何记住你的项目
 
 > 💬 hippo：每个 Claude Code 会话都从"零记忆"开始。想要 Claude 记住你的项目规范、编码习惯、常用命令？这篇文章讲的就是怎么让它"有记忆"。
 

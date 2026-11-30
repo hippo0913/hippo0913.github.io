@@ -1,16 +1,16 @@
 ---
 title: 一文搞懂 RAG：让 AI 拥有"记忆外挂"的技术原理
 date: 2026-04-07 14:00:00
+updated: 2026-04-07 14:00:00
 tags:
-  - 实战案例
+  - 上下文与规则
+  - 工程化实战
 categories:
   - AI 工具系列
 description: RAG（检索增强生成）是让大模型在回答前先"查资料"的技术。本文参考 Anthropic 官方 Cookbook，用最通俗的方式讲清楚它的原理、实现和优化方法。
-cover: https://picsum.photos/seed/rag-retrieval-augmented/1920/1080
+cover: /img/covers/claude-workflow.webp
 source_url: https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide
 ---
-
-# 一文搞懂 RAG：让 AI 拥有"记忆外挂"的技术原理
 
 > 💬 hippo：RAG 是 2024 年以来 AI 应用层最火的技术之一。它解决的核心问题很简单——让大模型回答问题时"有据可依"，而不是凭记忆瞎编。本文参考 Anthropic 官方 Cookbook 的 RAG 指南，带你从原理到实现一次搞懂。
 

@@ -2,16 +2,16 @@
 title: 精读官方文档：Claude Code 设置
 date: 2026-03-17 23:00:00
 updated: 2026-04-09 01:15:00
-tags: [Claude Code, 扩展定制]
+tags:
+  - Claude Code
+  - Skills 与 Plugins
 categories: [AI 工具系列]
 series: claude-code
 series_index: 14
 description: Claude Code 的设置系统通过五层优先级实现企业管控、团队协作和个人定制的平衡。本文精读配置作用域、权限规则、沙箱隔离、插件系统等核心机制。
-cover: https://picsum.photos/seed/claude-code-settings/1920/1080
+cover: /img/covers/claude-core.webp
 source_url: https://code.claude.com/docs/zh-CN/settings
 ---
-
-# 精读官方文档：Claude Code 设置
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的一篇。
 

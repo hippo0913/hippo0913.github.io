@@ -3,16 +3,15 @@ title: AI Agent 开发实践 · 系列大纲
 date: 2026-04-09 12:07:02
 updated: 2026-04-09 12:07:02
 tags:
-  - AI Agent
+  - 上下文与规则
+  - 工程化实战
 categories:
   - AI 工具系列
 description: 从 Anthropic 官方和社区精选文章中提炼 AI Agent 开发的核心模式——Context Engineering、Skill 设计、多 Agent 编排，每篇读完后写成博客。
-cover: https://picsum.photos/seed/ai-agent-dev/1920/1080
+cover: /img/covers/claude-workflow.webp
 series: ai-agent-dev
 series_index: 0
 ---
-
-# AI Agent 开发实践 · 系列大纲
 
 > 本页是「AI Agent 开发实践」系列的导航大纲，书签收藏本页，随时跳转到你需要的文章。
 

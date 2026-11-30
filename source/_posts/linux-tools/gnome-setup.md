@@ -3,12 +3,11 @@ title: Ubuntu 22.04 GNOME 桌面环境配置指南
 date: 2026-04-02 16:00:00
 updated: 2026-04-02 16:00:00
 tags:
-  - Ubuntu
-  - 环境配置
+  - Linux 环境
 categories:
   - Linux 工具
 description: 基于 Ubuntu 22.04 / GNOME 42.9 / X11 的桌面环境配置指南，涵盖 GNOME 扩展推荐、主题外观、常用 gsettings 配置和踩坑经验。
-cover: https://picsum.photos/seed/gnome-setup/1920/1080
+cover: /img/covers/linux-tools.webp
 ---
 
 > hippo：装完 Ubuntu 桌面不调教一下总觉得差点意思。这篇记录我配置 GNOME 桌面的完整流程，按顺序跑下来就能得到一个顺手又好看的桌面。

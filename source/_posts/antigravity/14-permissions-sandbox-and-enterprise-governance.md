@@ -1,16 +1,17 @@
 ---
 title: 权限引擎、OS 终端沙盒与企业策略治理
 date: 2026-11-28 19:50:00
+updated: 2026-11-28 19:50:00
 tags:
   - Antigravity
   - Gemini
-  - 安全与沙盒
+  - 工程化实战
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 14
 description: 拆解 Google Antigravity 的 Deny > Ask > Allow 权限规则树、四大执行预设、Linux/macOS/Windows 操作系统级终端沙盒实测避坑，以及 Gemini Enterprise 与 MDM admin_settings.json 企业治理方案。
-cover: /img/antigravity/14-permissions-sandbox-cover.jpg
+cover: /img/antigravity/14-permissions-sandbox-cover.webp
 ---
 
 前面在 [第 05 篇](/2026/11/28/antigravity/05-rules-agents-md-and-budget/) 聊过 `AGENTS.md` 和 `.agents/rules/`，在 [第 07 篇](/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/) 聊过用 `PreToolUse` Hook 挂脚本做自定义拦截。写完这两篇之后，有朋友私信问我一个很实在的问题：既然 Rules 里写了“严禁删除文件、严禁读取密钥”，再加一层 Hook 脚本，是不是就已经够安全了？
@@ -102,7 +103,7 @@ Antigravity 并不是只管终端命令，它把 Agent 能碰到的所有能力�
 
 这直接解释了为什么我写项目 `AGENTS.md` 或自定义 Skill 时，总会要求命令保持直白字面量：直接调用目标二进制、直接写明路径和参数，少用 `xargs` 套娃和 `$(...)` 嵌套。既安全，也省得每隔两分钟点一次审批弹窗。
 
-![Antigravity 权限引擎规则树、OS 终端沙盒与企业治理优先级](/img/antigravity/14-permissions-sandbox-map.png)
+![Antigravity 权限引擎规则树、OS 终端沙盒与企业治理优先级](/img/antigravity/14-permissions-sandbox-map.webp)
 
 ## OS 级终端沙盒：跨平台原理与本机 Linux 实测踩坑
 
@@ -153,7 +154,7 @@ ssh: Could not resolve hostname github.com: Temporary failure in name resolution
 博客仓库里跑 `yarn build` 时，终端立刻抛错：
 
 ```text
-error An unexpected error occurred: "EACCES: permission denied, open '/home/yy/.yarnrc'".
+error An unexpected error occurred: "EACCES: permission denied, open '/home/user/.yarnrc'".
 ```
 
 因为 `yarn` 启动时会去翻工作区外的家目录配置 `~/.yarnrc`。很多人看到这里第一反应就是给整条命令绕过沙盒，其实完全没必要——这个命令底层只是调 Hexo 打包，直接跑本地二进制就行：
@@ -175,7 +176,7 @@ chrome_crashpad_handler: --database is required
 原因还是老毛病：Chromium 的 crashpad 和配置默认要往家目录 `~/.config` 下写数据，被沙盒拦了。解法同样不用绕过沙盒，只要把可写配置目录指到沙盒放行的 `/tmp`，再指定好缓存路径：
 
 ```bash
-PUPPETEER_CACHE_DIR=/home/yy/.cache/puppeteer \
+PUPPETEER_CACHE_DIR=/home/user/.cache/puppeteer \
 XDG_CONFIG_HOME=/tmp/pptr-home \
 node render.js
 ```
@@ -203,7 +204,7 @@ gh run list --limit 3                    # 仅此单条申请审批放行
 
 不要嫌多拆一步麻烦。把“准备 + 构建 + 推送”绑在一条命令里放行，等于把未知的第三方构建脚本连同 `postinstall` 逻辑一起放出了笼子；拆开之后，95% 的动作都在沙盒里自动完成，只有最后那一条简单字面量命令需要你点一下确认。
 
-![本机 Linux 沙盒阻断实测案例与最小化提权拆分对照](/img/antigravity/14-sandbox-policy-demo.png)
+![本机 Linux 沙盒阻断实测案例与最小化提权拆分对照](/img/antigravity/14-sandbox-policy-demo.webp)
 
 ## 企业级治理：Gemini Enterprise 与 MDM 推送 admin_settings.json
 

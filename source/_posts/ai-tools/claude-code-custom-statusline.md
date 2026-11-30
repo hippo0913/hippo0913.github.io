@@ -1,18 +1,17 @@
 ---
 title: 打造你的 Claude Code 状态栏：一个 Shell 脚本的诞生
 date: 2026-04-17 10:00:00
+updated: 2026-04-17 10:00:00
 tags:
   - Claude Code
-  - 实战案例
+  - Hooks 与自动化
 categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 9
 description: 自定义 Claude Code 状态栏，实时显示 Git 状态、上下文用量、Token 速度、缓存命中率。完整脚本 + 逐段解读 + 踩坑记录。
-cover: https://picsum.photos/seed/claude-statusline/1920/1080
+cover: /img/covers/claude-practice.webp
 ---
-
-# 打造你的 Claude Code 状态栏
 
 用 Claude Code 开长会话，最怕两件事：一是上下文悄悄满了被自动压缩，丢了关键上下文；二是 Git 有未提交改动但忘了，Claude 直接基于脏状态干活。
 
@@ -336,4 +335,8 @@ Git 缓存和缓存命中率累加都往 `/tmp` 写文件，时间一长会堆�
 
 ---
 
-*本文是 [Claude Code 实战进阶](/2026/04/07/ai-tools/claude-code-advanced-series-index/) 系列的第 9 篇。*
+## 系列导航
+
+- 目录：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- 上一篇：[Claude Code 写博客的完整工作流](/2026/04/07/ai-tools/claude-code-real-project-blog-workflow/)
+- 下一篇：[用 Hooks 保卫你的 Claude Code 工作流](/2026/04/21/ai-tools/claude-code-hooks-guard-workflow/)

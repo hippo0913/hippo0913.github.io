@@ -1,16 +1,17 @@
 ---
 title: Antigravity 2.0 桌面端与 Remote Control 远程控制
 date: 2026-11-28 19:30:00
+updated: 2026-11-28 19:30:00
 tags:
   - Antigravity
   - Gemini
-  - 远程控制
+  - MCP 与工具集成
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 12
 description: 拆解 Antigravity 2.0 桌面端界面结构、全局与项目级覆盖配置、与 agy CLI 的协作边界，并结合本机 Linux systemd 守护进程实测讲透 Remote Control 远程接管本地会话的配置与排错。
-cover: /img/antigravity/12-desktop-remote-cover.jpg
+cover: /img/antigravity/12-desktop-remote-cover.webp
 ---
 
 前面十一篇几乎都在终端里敲 `agy` CLI，你可能已经顺手到离不开命令行了。但真正把 Agent 用进日常开发后，很快会冒出两个纯终端很难伺候的场景：
@@ -22,7 +23,7 @@ Antigravity 2.0 桌面端和 Remote Control 远程控制就是为这两件事补
 
 <!-- more -->
 
-![Antigravity 2.0 桌面端模块布局、项目级覆盖与 Remote Control 远程链路](/img/antigravity/12-desktop-remote-map.png)
+![Antigravity 2.0 桌面端模块布局、项目级覆盖与 Remote Control 远程链路](/img/antigravity/12-desktop-remote-map.webp)
 
 ---
 
@@ -170,7 +171,7 @@ flowchart LR
 
 对于没有图形界面的 Linux 开发机或远程云主机，可以直接用 `agy remote-control` 注册系统级的用户态守护进程。
 
-![本机 Linux agy remote-control 守护进程命令与 systemd 排错实测](/img/antigravity/12-remote-daemon-demo.png)
+![本机 Linux agy remote-control 守护进程命令与 systemd 排错实测](/img/antigravity/12-remote-daemon-demo.webp)
 
 先看本机 `agy v1.5.19` 实测支持的三个子命令及参数：
 

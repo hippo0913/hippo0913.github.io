@@ -2,16 +2,16 @@
 title: 精读官方文档：JetBrains IDEs
 date: 2026-03-12 23:00:00
 updated: 2026-03-31 10:00:00
-tags: [Claude Code, 工具集成]
+tags:
+  - Claude Code
+  - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
 series_index: 19
 description: Claude Code 通过专用 JetBrains 插件实现 IDE 深度集成，提供交互式差异查看、选择上下文共享、诊断信息同步。本文详解安装配置、远程开发注意事项和安全风险。
-cover: https://picsum.photos/seed/claude-jetbrains/1920/1080
+cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/jetbrains
 ---
-
-# 精读官方文档：JetBrains IDEs
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的一篇。如果你用 JetBrains 系列 IDE 写代码，这篇能帮你把 Claude Code 变成 IDE 的一部分，而不是一个独立的外挂工具。
 

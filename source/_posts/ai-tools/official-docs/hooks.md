@@ -2,16 +2,16 @@
 title: 精读官方文档：Hooks 参考
 date: 2026-03-27 11:00:00
 updated: 2026-04-08 10:00:00
-tags: [Claude Code, 扩展定制]
+tags:
+  - Claude Code
+  - Hooks 与自动化
 categories: [AI 工具系列]
 series: claude-code
 series_index: 11
 description: Hooks 是 Claude Code 的守门员——在工具执行前后、会话启停等关键时刻自动触发你定义的 shell 命令，实现安全拦截、自动验证和通知推送。
-cover: https://picsum.photos/seed/claude-code-hooks/1920/1080
+cover: /img/covers/claude-extensions.webp
 source_url: https://code.claude.com/docs/zh-CN/hooks
 ---
-
-# 精读官方文档：Hooks 参考
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的一篇。Hooks 是我用得最多、踩坑也最多的功能——因为它让你对 Claude Code 拥有了确定性的控制力。
 

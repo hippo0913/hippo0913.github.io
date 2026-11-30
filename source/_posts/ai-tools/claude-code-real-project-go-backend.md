@@ -1,18 +1,17 @@
 ---
 title: 用 Claude Code 从零搭建一个 Go 后端项目
 date: 2026-04-07 12:00:00
+updated: 2026-04-07 12:00:00
 tags:
   - Claude Code
-  - 实战案例
+  - 工程化实战
 categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 7
 description: 完整的项目搭建实录：从写 CLAUDE.md 到 API 端点上线，每个环节 Claude Code 帮了什么、我在哪里需要介入。
-cover: https://picsum.photos/seed/go-backend-claude/1920/1080
+cover: /img/covers/claude-practice.webp
 ---
-
-# 用 Claude Code 从零搭建一个 Go 后端项目
 
 前面几篇讲了踩坑经验和心法，这篇来一个完整的项目实战。
 
@@ -431,4 +430,8 @@ if err != nil {
 
 ---
 
-*本文是 [Claude Code 实战进阶](/2026/04/07/ai-tools/claude-code-advanced-series-index/) 系列的第 7 篇。*
+## 系列导航
+
+- 目录：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- 上一篇：[Claude Code 日常 SOP：我的标准操作流程](/2026/04/07/ai-tools/claude-code-mindset-daily-sop/)
+- 下一篇：[Claude Code 写博客的完整工作流](/2026/04/07/ai-tools/claude-code-real-project-blog-workflow/)

@@ -11,7 +11,7 @@ categories:
 series: antigravity-advanced
 series_index: 1
 description: 把 agy CLI 改造成高频主力工具的第一步：用 ~/.zshrc 的 agyr 封装解决 SSH 重复认证、目录级会话隔离与 Project 自动派生，再配合 Hooks、title.sh 和 agy-powerline 实现五色窗口状态与失焦提醒。
-cover: /img/antigravity/adv-01-cover.jpg
+cover: /img/antigravity/adv-01-cover.webp
 ---
 
 把 `agy` CLI 当日常主力跑了一阵，真正让人烦的往往不是模型写代码准不准，而是外围体验里的四件小事：
@@ -25,7 +25,7 @@ cover: /img/antigravity/adv-01-cover.jpg
 
 <!-- more -->
 
-![agyr 启动器、目录级隔离与终端状态联动架构](/img/antigravity/adv-01-agyr-architecture.png)
+![agyr 启动器、目录级隔离与终端状态联动架构](/img/antigravity/adv-01-agyr-architecture.webp)
 
 ---
 
@@ -33,7 +33,7 @@ cover: /img/antigravity/adv-01-cover.jpg
 
 先看改造完每天实际看到的三个界面——目录级会话选择器、Terminator 五色窗口标题栏、底部双行胶囊状态栏：
 
-![agy-pick 会话选择器、title.sh 五色窗口标题与 agy-powerline 状态栏实拍效果](/img/antigravity/adv-01-terminal-preview.png)
+![agy-pick 会话选择器、title.sh 五色窗口标题与 agy-powerline 状态栏实拍效果](/img/antigravity/adv-01-terminal-preview.webp)
 
 平时进任意仓库只敲一个命令 `agyr`，后面的登录复用、会话筛选、Project 绑定、标题状态刷新和后台通知全部自动接管。
 

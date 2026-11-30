@@ -11,7 +11,7 @@ categories:
 series: antigravity-advanced
 series_index: 3
 description: 多 AI 编程工具共存的真实业务仓库工程化落地方案：用 .agent/ 规则实现零跨工具依赖，用静态词法/heredoc/Python AST 写防逃逸双协议 Hooks，再构建一个凭据不入 Git、不进 ps aux、不漏 stderr 的本地 K3s 只读 PostgreSQL/Redis MCP 插件。
-cover: /img/antigravity/adv-03-cover.jpg
+cover: /img/antigravity/adv-03-cover.webp
 ---
 
 前两篇改的都是自己电脑上的用户级体验，不侵入业务仓库。可一旦把 `agy` 带进真实的多人业务仓库，问题马上变成另一类：
@@ -24,7 +24,7 @@ cover: /img/antigravity/adv-03-cover.jpg
 
 <!-- more -->
 
-![项目级 .agent/ 隔离、防逃逸 Hooks 与本地只读 DB/Redis 插件](/img/antigravity/adv-03-project-defense-architecture.png)
+![项目级 .agent/ 隔离、防逃逸 Hooks 与本地只读 DB/Redis 插件](/img/antigravity/adv-03-project-defense-architecture.webp)
 
 ---
 

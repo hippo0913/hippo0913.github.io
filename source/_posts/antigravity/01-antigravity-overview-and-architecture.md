@@ -5,13 +5,13 @@ updated: 2026-11-28 16:15:00
 tags:
   - Antigravity
   - Gemini
-  - Agent 架构
+  - 工作流与入门
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 1
 description: 上手 Google Antigravity（AGY）前先理清的四件事：CLI/2.0/IDE/SDK 四个入口怎么选、/plan 工作流、.agents 与 ~/.gemini 目录结构、沙盒权限判定，附 agy 实测截图和 Claude Code 对照表。
-cover: /img/antigravity/01-overview-cover.jpg
+cover: /img/antigravity/01-overview-cover.webp
 ---
 
 刚开始用 **Google Antigravity（简称 AGY）**，最容易让人发懵的通常不是“怎么对话”，而是这四件事：
@@ -31,7 +31,7 @@ cover: /img/antigravity/01-overview-cover.jpg
 
 Antigravity 比较省心的一点在于，它的四个形态底下是同一套 Agent 执行内核（负责调工具、管上下文、跑沙盒、加载扩展），配置也是通的。先看整体分层：
 
-![Google Antigravity（AGY）四层结构总览](/img/antigravity/01-ecosystem-architecture.png)
+![Google Antigravity（AGY）四层结构总览](/img/antigravity/01-ecosystem-architecture.webp)
 
 具体到每天怎么选这四个入口，其实分工很明确：
 
@@ -162,7 +162,7 @@ sequenceDiagram
 
 下面是本机 Linux 环境实测 `agy v1.5.18` 的完整 `agy --version` 和 `agy --help` 输出：
 
-![本机 agy v1.5.18 真实终端输出](/img/antigravity/01-agy-cli-help.png)
+![本机 agy v1.5.18 真实终端输出](/img/antigravity/01-agy-cli-help.webp)
 
 参数看着不少，但日常真正高频用到的就下面这几组：
 

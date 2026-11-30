@@ -1,16 +1,17 @@
 ---
 title: Antigravity IDE、主流编辑器扩展与浏览器自动化
 date: 2026-11-28 19:40:00
+updated: 2026-11-28 19:40:00
 tags:
   - Antigravity
   - Gemini
-  - IDE 与浏览器
+  - MCP 与工具集成
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 13
 description: 拆解 Antigravity IDE 的 Tab/Inline/Agent 三模态交互、基于 agy acp 协议的 VS Code/JetBrains/Zed/Xcode 等主流编辑器接入方式，以及 /browser 与 Chrome DevTools MCP 浏览器闭环验收实战。
-cover: /img/antigravity/13-ide-browser-cover.jpg
+cover: /img/antigravity/13-ide-browser-cover.webp
 ---
 
 写代码这件事，光有命令行和独立桌面端还是差点意思。平时改业务代码时，绝大多数时间眼睛都盯在编辑器里——一边敲行内补全、一边看行内红绿 diff、顺手把编译器飘红修掉；改完前端页面或博客文章，还得在浏览器里点开看一眼排版、图片和控制台有没有报错。
@@ -25,7 +26,7 @@ Antigravity 把编辑器和浏览器这两段链路拆成了三块可以自由�
 
 <!-- more -->
 
-![Antigravity IDE 三模态、agy acp 编辑器生态与浏览器闭环架构](/img/antigravity/13-ide-extensions-browser-map.png)
+![Antigravity IDE 三模态、agy acp 编辑器生态与浏览器闭环架构](/img/antigravity/13-ide-extensions-browser-map.webp)
 
 ---
 
@@ -176,7 +177,7 @@ flowchart TD
 
 下面这三条不是看文档抄的，全是我在这套博客和日常前端项目里用 Chrome DevTools MCP 踩完坑才磨出来的做法。
 
-![agy acp 实测参数与 Chrome DevTools MCP 浏览器自动验收流](/img/antigravity/13-ide-browser-workflow-demo.png)
+![agy acp 实测参数与 Chrome DevTools MCP 浏览器自动验收流](/img/antigravity/13-ide-browser-workflow-demo.webp)
 
 ### 1. 用 `browser-tab-group` 给会话自动归组，别把日常 Chrome 弄乱
 

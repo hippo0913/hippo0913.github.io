@@ -2,16 +2,16 @@
 title: 精读官方文档：Claude Code 最佳实践
 date: 2026-03-24 23:00:00
 updated: 2026-03-31 10:00:00
-tags: [Claude Code, 扩展定制]
+tags:
+  - Claude Code
+  - 工作流与入门
 categories: [AI 工具系列]
 series: claude-code
 series_index: 7
 description: Claude Code 最佳实践官方文档精读，围绕 Context Window 管理这条主线，覆盖验证驱动开发、环境配置（CLAUDE.md、Skills、Hooks、MCP、Plugins）、会话管理、非交互模式与并行会话，以及避免常见失败模式的实战经验。
-cover: https://picsum.photos/seed/claude-best-practices/1920/1080
+cover: /img/covers/claude-workflow.webp
 source_url: https://code.claude.com/docs/zh-CN/best-practices
 ---
-
-# 精读官方文档：Claude Code 最佳实践
 
 > hippo：这是 Claude Code 官方文档精读系列的一篇。最佳实践不是"必读"，而是"速查手册"——先通读一遍，遇到问题时回来查。
 

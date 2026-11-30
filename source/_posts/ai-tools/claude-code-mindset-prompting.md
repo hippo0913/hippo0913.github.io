@@ -1,18 +1,17 @@
 ---
 title: 怎么给 Claude Code 下指令：Prompt 技巧实战
 date: 2026-04-07 11:00:00
+updated: 2026-04-07 11:00:00
 tags:
   - Claude Code
-  - 实战案例
+  - 工作流与入门
 categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 4
 description: Claude Code 的 prompt 不是聊天，而是给 Agent 下任务。4 个原则 + 速查表 + 可复制模板，让你每次都能得到想要的结果。
-cover: https://picsum.photos/seed/claude-code-prompting/1920/1080
+cover: /img/covers/claude-workflow.webp
 ---
-
-# 怎么给 Claude Code 下指令：Prompt 技巧实战
 
 有一次我让 Claude Code "优化一下配置文件"，它把 `_config.yml` 和 `_config.butterfly.yml` 全部重写了——格式改了、注释删了、主题配色也换了。本地预览一看，整站样式崩掉。回滚之后我反思了很久：这个翻车的根因不是 Claude 能力不行，是我给的任务太模糊。
 
@@ -182,4 +181,8 @@ Claude 是有判断力的执行者，不是只会按指令运转的机器。告�
 
 ---
 
-*本文是 [Claude Code 实战进阶](/2026/04/07/ai-tools/claude-code-advanced-series-index/) 系列的第 4 篇。*
+## 系列导航
+
+- 目录：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- 上一篇：[写好 CLAUDE.md 的 7 个反模式](/2026/04/07/ai-tools/claude-code-pitfalls-claude-md-antipatterns/)
+- 下一篇：[什么时候该信任 Claude Code，什么时候自己来](/2026/04/07/ai-tools/claude-code-mindset-trust/)

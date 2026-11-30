@@ -2,16 +2,16 @@
 title: 精读官方文档：Claude Code 如何工作
 date: 2026-03-25 23:00:00
 updated: 2026-04-09 02:15:00
-tags: [Claude Code, 入门]
+tags:
+  - Claude Code
+  - 工作流与入门
 categories: [AI 工具系列]
 series: claude-code
 series_index: 6
 description: Claude Code 是围绕 Claude 模型构建的代理框架，通过"代理循环"收集上下文→采取行动→验证结果完成任务。理解它的工作原理，能帮你管理上下文、写出有效提示词、安全地使用它。
-cover: https://picsum.photos/seed/claude-how-claude-code-works/1920/1080
+cover: /img/covers/claude-core.webp
 source_url: https://code.claude.com/docs/zh-CN/how-claude-code-works
 ---
-
-# 精读官方文档：Claude Code 如何工作
 
 > hippo：理解 Claude Code 的工作原理，能帮你预判它的行为、写出更有效的提示词、知道什么时候该信任它、什么时候要小心。
 

@@ -2,15 +2,16 @@
 title: Claude Code Hooks 实战：任务完成自动通知
 date: 2026-03-25 15:30:00
 updated: 2026-03-25 15:30:00
-tags: [Claude Code, 实战案例]
+tags:
+  - Claude Code
+  - Hooks 与自动化
 categories:
   - AI 工具系列
 series: claude-code
+series_index: 32
 description: 用 Claude Code Hooks 实现任务完成后的桌面通知和飞书通知，包含完整的配置代码和踩坑经验。
-cover: https://picsum.photos/seed/claude-hooks-practice/1920/1080
+cover: /img/covers/claude-extensions.webp
 ---
-
-# Claude Code Hooks 实战：任务完成自动通知
 
 > 💬 hippo：这是我在配置 Claude Code Hooks 过程中的真实记录。从"能用"到"好用"，踩了不少坑，希望对你有帮助。
 
@@ -36,13 +37,13 @@ cover: https://picsum.photos/seed/claude-hooks-practice/1920/1080
 
 ### 桌面通知
 
-![桌面通知效果](通知截图)
+![桌面通知效果](/img/claude-code/hooks-desktop-notify.webp)
 
 显示任务内容摘要和工具调用次数。
 
 ### 飞书通知
 
-![飞书通知效果](飞书卡片截图)
+![飞书通知效果](/img/claude-code/hooks-feishu-card.webp)
 
 卡片格式，包含：
 - 完成时间

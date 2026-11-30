@@ -2,16 +2,16 @@
 title: 精读官方文档：Desktop 快速开始
 date: 2026-03-15 23:00:00
 updated: 2026-03-31 12:00:00
-tags: [Claude Code, 工具集成]
+tags:
+  - Claude Code
+  - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
 series_index: 16
 description: Claude Code Desktop 是命令行版本的图形界面增强版，支持可视化 diff 审查、嵌入式应用预览、PR 自动修复与合并、并行会话（Git worktree 隔离）和计划任务，本文精读官方快速开始指南并补充实战踩坑经验。
-cover: https://picsum.photos/seed/claude-desktop-quickstart/1920/1080
+cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/desktop-quickstart
 ---
-
-# 精读官方文档：Desktop 快速开始
 
 > hippo：这是 Claude Code 官方文档精读系列的一篇。这一篇讲 Desktop 应用——一个把 CLI 版本包装成图形界面的桌面客户端，适合不想在终端里看 diff 的人。
 
@@ -204,9 +204,9 @@ Desktop 暂不支持的功能：`--print`（非交互输出）、`--output-forma
 git worktree list
 
 # 输出示例：
-# /home/yy/project                  abc123 [master]
-# /home/yy/project/.claude/worktrees/xyz789  xyz789-feature
-# /home/yy/project/.claude/worktrees/def456  def456-bugfix
+# /home/user/project                  abc123 [master]
+# /home/user/project/.claude/worktrees/xyz789  xyz789-feature
+# /home/user/project/.claude/worktrees/def456  def456-bugfix
 ```
 
 每个 worktree 是完整的工作目录副本，改代码互不影响。但它们共享同一个远程仓库，推代码时要注意分支名别冲突。用完记得清理不用的 worktree，否则会占磁盘空间。

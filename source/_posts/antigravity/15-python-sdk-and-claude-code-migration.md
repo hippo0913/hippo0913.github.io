@@ -1,16 +1,17 @@
 ---
 title: Python SDK 二次开发与 Claude Code 完整迁移对照
 date: 2026-11-28 20:00:00
+updated: 2026-11-28 20:00:00
 tags:
   - Antigravity
   - Gemini
-  - Python SDK
+  - 工程化实战
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 15
 description: 拆解 google-antigravity Python SDK 的异步上下文管理、CapabilitiesConfig 权限开关与 thoughts/tool_calls 流式监听，并给出从 Claude Code、Cursor、Codex、Gemini CLI 无痛迁移到 AGY 的完整实操清单。
-cover: /img/antigravity/15-sdk-migration-cover.jpg
+cover: /img/antigravity/15-sdk-migration-cover.webp
 ---
 
 前面 14 篇基本把 Antigravity（AGY）作为 CLI 工具和团队平台的玩法拆完了。收官这一篇处理两个很现实的落地问题：一是当 Shell 脚本里的 `agy -p` 不够用、需要把 Agent 直接嵌进 Python 服务或自动化评测套件时，官方 Python SDK 怎么写；二是如果你手里已经攒了一堆 Claude Code、Cursor、Codex 或 Gemini CLI 的 MCP、Skills、Subagents 和规则文件，怎么一次性迁过来，而且随时能零残留回滚。
@@ -34,7 +35,7 @@ cover: /img/antigravity/15-sdk-migration-cover.jpg
 
 一句话区分：外部调度用 `agy -p`，需要和现有 Python 业务代码、pytest 断言、异步日志系统打通时，直接用 Python SDK。
 
-![google-antigravity Python SDK 运行架构与 Claude Code 四生态迁移映射](/img/antigravity/15-sdk-migration-map.png)
+![google-antigravity Python SDK 运行架构与 Claude Code 四生态迁移映射](/img/antigravity/15-sdk-migration-map.webp)
 
 ## 2. `google-antigravity` Python SDK 实战拆解
 
@@ -196,7 +197,7 @@ if __name__ == "__main__":
 
 跑起来就是一套开箱即用的多轮交互终端，比自己在业务代码里手搓状态维护省事很多。
 
-![Python SDK 流式消费 thoughts/tool_calls 与可逆迁移插件实操速查](/img/antigravity/15-sdk-stream-demo.png)
+![Python SDK 流式消费 thoughts/tool_calls 与可逆迁移插件实操速查](/img/antigravity/15-sdk-stream-demo.webp)
 
 ## 3. 从 Claude Code / Cursor / Codex / Gemini CLI 无痛迁移
 
@@ -302,4 +303,4 @@ Cursor 的 `<workspace>/.cursor/rules/*.mdc` 迁成独立的 `rules/<name>.md` �
 
 - 目录：[Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)
 - 上一篇：[权限引擎、OS 终端沙盒与企业策略治理](/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/)
-- 全系列 15 篇正文已全部完结，欢迎回到[系列目录](/2026/11/28/antigravity/antigravity-series-index/)按主题查阅。
+- 延伸阅读：[Google Antigravity（AGY）工程化实战 · 目录（共 5 篇）](/2026/11/28/antigravity/antigravity-advanced-series-index/) — 落地多仓库会话隔离、MCP 懒加载代理、双协议 Hooks 与跨机一键备份。

@@ -2,16 +2,16 @@
 title: 精读官方文档：Claude Code GitHub Actions
 date: 2026-03-09 23:00:00
 updated: 2026-03-31 10:00:00
-tags: [Claude Code, 工具集成]
+tags:
+  - Claude Code
+  - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
 series_index: 22
 description: Claude Code GitHub Actions 让你在 PR 和 Issue 里用 @claude 触发 AI 自动写代码、修 Bug、创建 PR。本文精读官方文档，详解 v1 配置、参数迁移、企业部署和踩坑经验。
-cover: https://picsum.photos/seed/claude-github-actions/1920/1080
+cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/github-actions
 ---
-
-# 精读官方文档：Claude Code GitHub Actions
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的一篇。
 

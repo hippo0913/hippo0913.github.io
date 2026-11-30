@@ -1,18 +1,17 @@
 ---
 title: Claude Code 实战进阶
 date: 2026-04-07 10:00:00
+updated: 2026-04-07 10:00:00
 tags:
   - Claude Code
-  - 入门
+  - 工程化实战
 categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 0
 description: 真实项目实战、踩坑避坑、日常使用心法。适合已经上手 Claude Code、想进一步提高效率的开发者。
-cover: https://picsum.photos/seed/claude-code-advanced/1920/1080
+cover: /img/covers/claude-practice.webp
 ---
-
-# Claude Code 实战进阶
 
 > 读完官方文档，然后呢？这个系列讲的是真实使用中的经验、踩坑和心法。
 

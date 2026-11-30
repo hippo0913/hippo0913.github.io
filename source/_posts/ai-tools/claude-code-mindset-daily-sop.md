@@ -1,18 +1,17 @@
 ---
 title: Claude Code 日常 SOP：我的标准操作流程
 date: 2026-04-07 14:00:00
+updated: 2026-04-07 14:00:00
 tags:
   - Claude Code
-  - 实战案例
+  - 工作流与入门
 categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 6
 description: 从开始一个任务到完成提交，我有一套固定的操作流程。不用每次想"接下来该干嘛"，照着走就行。
-cover: https://picsum.photos/seed/claude-daily-sop/1920/1080
+cover: /img/covers/claude-workflow.webp
 ---
-
-# Claude Code 日常 SOP：我的标准操作流程
 
 上周我在博客项目里写新文章，Claude Code 自作主张把另外三篇文章的标签也改了——它觉得"标签不够规范"。等我 `git diff` 一看，改动散布在四个文件里，真正要我改的那个倒只改了一行。
 
@@ -33,7 +32,7 @@ cover: https://picsum.photos/seed/claude-daily-sop/1920/1080
 ```bash
 # 养成习惯，第一条命令永远是这个
 pwd
-# /home/yy/workspace/projects/l4_cloud/backend
+# /home/user/workspace/projects/l4_cloud/backend
 ```
 
 如果目录不对，直接 `cd` 到正确项目，或者开一个新的终端窗口。千万别在错误目录下开始工作，Claude 会忠实地改错项目。
@@ -264,4 +263,8 @@ SOP 不需要复杂，需要的是每次都照着走。这套流程让我把大�
 
 ---
 
-*本文是 [Claude Code 实战进阶](/2026/04/07/ai-tools/claude-code-advanced-series-index/) 系列的第 6 篇。*
+## 系列导航
+
+- 目录：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- 上一篇：[什么时候该信任 Claude Code，什么时候自己来](/2026/04/07/ai-tools/claude-code-mindset-trust/)
+- 下一篇：[用 Claude Code 从零搭建一个 Go 后端项目](/2026/04/07/ai-tools/claude-code-real-project-go-backend/)

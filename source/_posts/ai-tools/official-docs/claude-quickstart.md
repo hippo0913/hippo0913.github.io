@@ -2,16 +2,16 @@
 title: 精读官方文档：快速开始
 date: 2026-03-28 23:00:00
 updated: 2026-03-31 12:00:00
-tags: [Claude Code, 入门]
+tags:
+  - Claude Code
+  - 工作流与入门
 categories: [AI 工具系列]
 series: claude-code
 series_index: 3
 description: 精读 Claude Code 快速开始文档：三种安装方式对比、五种账户类型选择、交互模式与一次性命令的区别，以及从安装到跑通第一个任务的最短路径。
-cover: https://picsum.photos/seed/claude-quickstart/1920/1080
+cover: /img/covers/claude-core.webp
 source_url: https://code.claude.com/docs/zh-CN/quickstart
 ---
-
-# 精读官方文档：快速开始
 
 > 💬 hippo：这是《Claude Code 官方文档精读》系列的第二篇。快速开始是安装完成后第一个该看的页面——目标只有一个：5-10 分钟跑通一个真实任务，建立手感。
 

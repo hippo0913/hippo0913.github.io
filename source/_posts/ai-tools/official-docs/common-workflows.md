@@ -2,16 +2,16 @@
 title: 精读官方文档：常见工作流程
 date: 2026-03-25 10:00:00
 updated: 2026-04-09 01:30:00
-tags: [Claude Code, 扩展定制]
+tags:
+  - Claude Code
+  - 工作流与入门
 categories: [AI 工具系列]
 series: claude-code
 series_index: 8
 description: 精读 Claude Code 官方文档「常见工作流程」，覆盖理解新代码库、Plan Mode、Thinking Mode、Git Worktrees 并行开发、自定义斜杠命令等 12 种日常开发场景的实战指南。
-cover: https://picsum.photos/seed/claude-common-workflows/1920/1080
+cover: /img/covers/claude-workflow.webp
 source_url: https://code.claude.com/docs/zh-CN/common-workflows
 ---
-
-# 精读官方文档：常见工作流程
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的一篇。Common Workflows 是我翻得最多的一页文档——每次遇到"不知道怎么让 Claude 干这件事"的时候，答案基本都在这。
 
@@ -197,7 +197,7 @@ cat data.txt | claude -p 'summarize' --output-format text > summary.txt
 
 选择原则：需要持久化选云端，需要本地文件选桌面，需要跟仓库集成选 Actions，临时用选 `/loop`。
 
-> 💬 hippo：定时任务的详细用法我写了一篇专门的文章，参见 [精读官方文档：定时任务](/2026/03/28/ai-tools/official-docs/scheduled-tasks/)。
+> 💬 hippo：定时任务的详细用法我写了一篇专门的文章，参见 [精读官方文档：定时任务](/2026/03/27/ai-tools/official-docs/scheduled-tasks/)。
 
 
 

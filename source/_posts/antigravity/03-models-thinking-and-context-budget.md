@@ -5,13 +5,13 @@ updated: 2026-11-28 18:00:00
 tags:
   - Antigravity
   - Gemini
-  - 上下文工程
+  - 上下文与规则
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 3
 description: 对齐 Antigravity 官方 models 与 context-and-tokens 手册：结合本机 agy v1.5.19 实测模型列表，讲清 Gemini/Claude/Orchestrator 选型、Thinking Levels 思考档位、上下文窗口构成、MCP 懒加载以及 /context 与 /compact 实战习惯。
-cover: /img/antigravity/03-models-context-cover.jpg
+cover: /img/antigravity/03-models-context-cover.webp
 ---
 
 用 `agy` 跑过两周真实项目，很快会遇到四类典型卡顿：
@@ -25,7 +25,7 @@ cover: /img/antigravity/03-models-context-cover.jpg
 
 <!-- more -->
 
-![Antigravity 模型选型、思考档位与上下文预算](/img/antigravity/03-models-context-map.png)
+![Antigravity 模型选型、思考档位与上下文预算](/img/antigravity/03-models-context-map.webp)
 
 ---
 
@@ -33,7 +33,7 @@ cover: /img/antigravity/03-models-context-cover.jpg
 
 不同账号权益（Free / Pro / Ultra / Gemini Enterprise）能看到的模型列表略有差异，最靠谱的做法是直接在终端敲一次 `agy models`。下面是我本机 `agy v1.5.19` 实测返回的完整可用模型：
 
-![agy models 本机实测输出](/img/antigravity/03-agy-models-demo.png)
+![agy models 本机实测输出](/img/antigravity/03-agy-models-demo.webp)
 
 看着有二十多项，其实拆开就五大类，各自定位很清楚：
 

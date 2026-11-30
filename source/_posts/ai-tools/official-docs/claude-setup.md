@@ -2,16 +2,16 @@
 title: 精读官方文档：安装和设置 Claude Code
 date: 2026-03-27 23:00:00
 updated: 2026-04-09 02:00:00
-tags: [Claude Code, 入门]
+tags:
+  - Claude Code
+  - 工作流与入门
 categories: [AI 工具系列]
 series: claude-code
 series_index: 4
 description: Claude Code 的系统要求、多平台安装方式、自动更新配置、版本管理和卸载方法。
-cover: https://picsum.photos/seed/claude-setup/1920/1080
+cover: /img/covers/claude-core.webp
 source_url: https://code.claude.com/docs/zh-CN/setup
 ---
-
-# 精读官方文档：安装和设置 Claude Code
 
 > 💬 hippo：这是系列的第四篇。安装看起来简单，但这里有几个关键选择：用原生安装还是 npm？更新策略怎么配置？本文帮你做出正确的决定。
 

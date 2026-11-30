@@ -2,17 +2,17 @@
 title: AI 工具系列：Claude Code 从入门到上手
 date: 2026-03-12 19:48:00
 updated: 2026-03-12 19:48:00
-tags: [Claude Code, 入门]
+tags:
+  - Claude Code
+  - 工作流与入门
 categories: [AI 工具系列]
 series: claude-code
 series_index: 0
 description: 这个系列记录我使用 Claude Code 搭建个人博客过程中的实践心得，包含官方文档精读和真实踩坑经验。适合想用 AI 提效的开发者阅读。
-cover: https://picsum.photos/seed/ai-tools-claude/1920/1080
+cover: /img/covers/claude-core.webp
 ---
 
-# AI 工具系列：Claude Code 从入门到上手
-
-> 📌 这是系列大纲索引页，持续更新中。
+> 📌 本系列已完结，共收录 32 篇（1 篇核心总结 + 4 篇实战专题 + 27 篇官方文档精读）。
 
 ---
 
@@ -20,7 +20,7 @@ cover: https://picsum.photos/seed/ai-tools-claude/1920/1080
 
 我在搭建个人博客（Hexo + Butterfly 主题）的过程中，深度使用了 Claude Code 来辅助开发。
 
-从最初的"比代码补全聪明一点的工貝"，到后来让它：
+从最初的"比代码补全聪明一点的工具"，到后来让它：
 - 读懂整个项目结构和逻辑
 - 自己写脚本、执行命令、看结果
 - 出错了自己调试、自己修复
@@ -47,7 +47,7 @@ cover: https://picsum.photos/seed/ai-tools-claude/1920/1080
 
 ## 文章目录
 
-目前连载中，以下是已发布的文章：
+本系列已完结，完整文章目录如下：
 
 ### 核心篇
 
@@ -61,8 +61,8 @@ cover: https://picsum.photos/seed/ai-tools-claude/1920/1080
 |---|------|------|
 | - | [Claude Code CLI 实战速查手册](/2026/04/03/ai-tools/claude-code-cli-cheatsheet/) | 按 8 大场景组织的 CLI 命令速查，日常开发、脚本自动化、CI/CD 直接抄命令。 |
 | - | [Claude Code Hooks 实战：任务完成自动通知](/2026/03/25/ai-tools/claude-code-hooks-practice/) | 用 Hooks 实现任务完成后的桌面通知和飞书通知。 |
-| - | [Claude Code Subagent 实战：并行重写 20 篇博客](/2026/03/26/ai-tools/claude-code-subagent-practice/) | 并行重写 20 篇博客文章的实践经验。 |
-| - | [Claude Code 的超能力引擎：深入理解 Agent Harness](/2026/03/27/ai-tools/claude-code-harness-engineering/) | 深入理解 Agent Harness 架构。 |
+| - | [Claude Code Subagent 实战：并行重写 20 篇博客](/2026/03/25/ai-tools/claude-code-subagent-practice/) | 并行重写 20 篇博客文章的实践经验。 |
+| - | [Claude Code 的超能力引擎：深入理解 Agent Harness](/2026/03/31/ai-tools/claude-code-harness-engineering/) | 深入理解 Agent Harness 架构。 |
 
 ### 官方文档精读系列
 
@@ -80,21 +80,21 @@ cover: https://picsum.photos/seed/ai-tools-claude/1920/1080
 | 12 | [创建自定义 subagents](/2026/03/19/ai-tools/official-docs/sub-agents/) | 如何创建和使用自定义子代理。 |
 | 13 | [通过 MCP 将 Claude Code 连接到工具](/2026/03/18/ai-tools/official-docs/mcp/) | MCP 服务器配置和外部服务集成。 |
 | 14 | [Claude Code 设置](/2026/03/17/ai-tools/official-docs/settings/) | 完整设置选项参考。 |
-| 15 | [使用 Claude Code Desktop](/2026/03/15/ai-tools/official-docs/desktop-quickstart/) | Desktop 应用使用指南。 |
-| 16 | [Desktop 快速开始](/2026/03/15/ai-tools/official-docs/desktop-quickstart/) | Desktop 版本快速上手。 |
-| 17 | [在 VS Code 中使用 Claude Code](/2026/03/14/ai-tools/official-docs/vs-code/) | VS Code 集成使用教程。 |
-| 18 | [在 Chrome 中使用 Claude Code（测试版）](/2026/03/25/ai-tools/official-docs/browser-control/) | Chrome 扩展使用指南。 |
-| 19 | [JetBrains IDEs](/2026/03/12/ai-tools/official-docs/jetbrains/) | JetBrains 全家桶集成。 |
-| 20 | [Claude Code 网页版](/2026/03/11/ai-tools/official-docs/claude-code-on-the-web/) | 浏览器版本使用指南。 |
-| 21 | [使用远程控制从任何设备继续本地会话](/2026/03/10/ai-tools/official-docs/remote-control/) | 远程控制功能配置。 |
-| 22 | [Claude Code GitHub Actions](/2026/03/09/ai-tools/official-docs/github-actions/) | GitHub Actions 集成。 |
-| 23 | [Claude Code GitLab CI/CD](/2026/03/08/ai-tools/official-docs/gitlab-ci-cd/) | GitLab CI/CD 集成。 |
-| 24 | [Slack 中的 Claude Code](/2026/03/07/ai-tools/official-docs/slack/) | Slack 集成使用。 |
-| 25 | [企业部署概述](/2026/03/06/ai-tools/official-docs/third-party-integrations/) | 企业级部署方案。 |
-| 26 | [故障排除](/2026/03/05/ai-tools/official-docs/troubleshooting/) | 常见问题和解决方案。 |
-| 27 | [CLI 参考](/2026/03/04/ai-tools/official-docs/cli-reference/) | 命令行完整参考。 |
-| 28 | [扩展 Claude Code](/2026/03/03/ai-tools/official-docs/features-overview/) | 功能扩展概览。 |
-| 29 | [法律和合规](/2026/03/02/ai-tools/official-docs/legal-and-compliance/) | 法律条款和合规说明。 |
+| 15 | [Desktop 快速开始](/2026/03/15/ai-tools/official-docs/desktop-quickstart/) | Desktop 应用安装与快速上手。 |
+| 16 | [在 VS Code 中使用 Claude Code](/2026/03/14/ai-tools/official-docs/vs-code/) | VS Code 集成使用教程。 |
+| 17 | [在 Chrome 中使用 Claude Code（测试版）](/2026/03/25/ai-tools/official-docs/browser-control/) | Chrome 扩展使用指南。 |
+| 18 | [JetBrains IDEs](/2026/03/12/ai-tools/official-docs/jetbrains/) | JetBrains 全家桶集成。 |
+| 19 | [Claude Code 网页版](/2026/03/11/ai-tools/official-docs/claude-code-on-the-web/) | 浏览器版本使用指南。 |
+| 20 | [使用远程控制从任何设备继续本地会话](/2026/03/10/ai-tools/official-docs/remote-control/) | 远程控制功能配置。 |
+| 21 | [Claude Code GitHub Actions](/2026/03/09/ai-tools/official-docs/github-actions/) | GitHub Actions 集成。 |
+| 22 | [Claude Code GitLab CI/CD](/2026/03/08/ai-tools/official-docs/gitlab-ci-cd/) | GitLab CI/CD 集成。 |
+| 23 | [Slack 中的 Claude Code](/2026/03/07/ai-tools/official-docs/slack/) | Slack 集成使用。 |
+| 24 | [企业部署概述](/2026/03/06/ai-tools/official-docs/third-party-integrations/) | 企业级部署方案。 |
+| 25 | [故障排除](/2026/03/05/ai-tools/official-docs/troubleshooting/) | 常见问题和解决方案。 |
+| 26 | [CLI 参考](/2026/03/04/ai-tools/official-docs/cli-reference/) | 命令行完整参考。 |
+| 27 | [扩展 Claude Code](/2026/03/03/ai-tools/official-docs/features-overview/) | 功能扩展概览。 |
+| 28 | [法律和合规](/2026/03/02/ai-tools/official-docs/legal-and-compliance/) | 法律条款和合规说明。 |
+| 29 | [Scheduled Tasks - 按计划运行提示词](/2026/03/27/ai-tools/official-docs/scheduled-tasks/) | `/loop` 循环执行、一次性提醒与 cron 调度。 |
 
 ---
 

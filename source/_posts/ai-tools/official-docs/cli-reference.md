@@ -2,16 +2,16 @@
 title: 精读官方文档：CLI 参考
 date: 2026-03-04 23:00:00
 updated: 2026-04-09 01:00:00
-tags: [Claude Code, 扩展定制]
+tags:
+  - Claude Code
+  - Skills 与 Plugins
 categories: [AI 工具系列]
 series: claude-code
 series_index: 27
 description: Claude Code 命令行工具完整参考，涵盖所有命令、40+ 参数标志的用法，以及 CI/CD 集成、打印模式、工具权限控制的实战经验。
-cover: https://picsum.photos/seed/claude-cli-reference/1920/1080
+cover: /img/covers/claude-core.webp
 source_url: https://code.claude.com/docs/zh-CN/cli-reference
 ---
-
-# 精读官方文档：CLI 参考
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的一篇。
 

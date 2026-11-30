@@ -5,12 +5,13 @@ updated: 2026-11-28 20:05:00
 tags:
   - Antigravity
   - Gemini
+  - 工作流与入门
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 0
 description: Google Antigravity（AGY）15 篇单层实战连载目录：完整对齐官网手册模块，以 agy CLI 为主线，覆盖模型与上下文预算、核心斜杠命令、Rules/Skills/Hooks/MCP/Plugins 定制化、多 Agent 与 Sidecars、桌面端/IDE/浏览器、安全沙盒及 Python SDK。
-cover: /img/antigravity/series-cover.jpg
+cover: /img/antigravity/series-cover.webp
 ---
 
 这是一个单独开的 **Google Antigravity（AGY）** 系列，和站里之前的 Claude Code 系列完全分开。
@@ -118,6 +119,14 @@ flowchart TD
 - **想接进团队仓库**：重点看 `#5`（Rules）、`#6`（Skills）、`#7`（Hooks）、`#9`（Plugins 共享）和 `#14`（权限与沙盒）。
 - **做前端 / 全栈自动化**：看 `#8`（MCP Apps）、`#10`（多 Agent）和 `#13`（浏览器自动化）。
 - **从 Claude Code 转过来**：先翻 `#1` 的概念对照表，再重点看 `#5`、`#7`、`#9` 和 `#15` 迁移清单。
+
+---
+
+## 姊妹专栏 · 工程化实战
+
+如果你想跳过基础概念，直接看 `agy` CLI 在多仓库隔离、SSH、重型 MCP 懒加载、Chrome 会话标签组与跨机备份里的真实脚本和踩坑复盘，可以继续阅读已完结的姊妹系列：
+
+- 👉 [Google Antigravity（AGY）工程化实战 · 目录（共 5 篇）](/2026/11/28/antigravity/antigravity-advanced-series-index/)
 
 👉 第一篇：[上手 Google Antigravity（AGY）：四个入口、目录结构与核心机制](/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
 

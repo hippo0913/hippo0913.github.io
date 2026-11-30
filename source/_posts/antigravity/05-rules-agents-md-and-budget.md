@@ -5,13 +5,13 @@ updated: 2026-11-28 18:20:00
 tags:
   - Antigravity
   - Gemini
-  - Rules
+  - 上下文与规则
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 5
 description: 对齐 Antigravity 官方 rules 手册与本地实测：拆解 AGENTS.md / GEMINI.md / .agents/rules/ 向上遍历规则、触发模式、24 KB 单文件上限与 20,000 Token 预算降级机制，以及多工具仓库共存写法。
-cover: /img/antigravity/05-rules-budget-cover.jpg
+cover: /img/antigravity/05-rules-budget-cover.webp
 ---
 
 很多人给项目写 Agent 规则，第一步就是往仓库根目录丢一个 `AGENTS.md`，然后越写越长：代码风格、Git 规范、前端组件约定、后端迁移脚本、上线检查清单全塞在一个 500 行的文件里。
@@ -25,7 +25,7 @@ Antigravity 的 Rules 系统从一开始就是按**分层发现 + 条件触发 +
 
 <!-- more -->
 
-![Antigravity Rules 分层发现、触发机制与上下文预算](/img/antigravity/05-rules-discovery-budget.png)
+![Antigravity Rules 分层发现、触发机制与上下文预算](/img/antigravity/05-rules-discovery-budget.webp)
 
 ---
 
@@ -183,7 +183,7 @@ wc -l -c ~/.gemini/config/AGENTS.md ./AGENTS.md ./.agents/rules/*.md 2>/dev/null
 
 光讲规范容易发虚，直接看我这台机器上目前真正在跑的规则体量与目录现状（本机 Linux，`agy v1.5.19`）。
 
-![本机 Rules 目录布局与体量检测实测](/img/antigravity/05-rules-tree-demo.png)
+![本机 Rules 目录布局与体量检测实测](/img/antigravity/05-rules-tree-demo.webp)
 
 ### 1. 我的全局 `~/.gemini/config/AGENTS.md` 怎么写的
 

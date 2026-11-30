@@ -1,16 +1,17 @@
 ---
 title: 多 Agent 编排：Subagents、/swarm 与 Python Workflows
 date: 2026-11-28 19:10:00
+updated: 2026-11-28 19:10:00
 tags:
   - Antigravity
   - Gemini
-  - 多 Agent
+  - 多 Agent 编排
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 10
 description: 对比 Google Antigravity 三种多 Agent 编排机制（Subagents、/swarm 共享消息板协作与 run_workflow Python 动态工作流），拆解 inherit/share/branch 工作区隔离、配额切换与扇出聚合实战。
-cover: /img/antigravity/10-multi-agent-cover.jpg
+cover: /img/antigravity/10-multi-agent-cover.webp
 ---
 
 单 Agent 写代码在大多数日常任务里都够用，但只要任务体量往上一提，瓶颈来得很快：
@@ -26,7 +27,7 @@ Google Antigravity 针对不同规模的任务，准备了三套递进的多 Age
 
 <!-- more -->
 
-![Antigravity 三种多 Agent 编排模式与工作区隔离对比](/img/antigravity/10-multi-agent-compare-map.png)
+![Antigravity 三种多 Agent 编排模式与工作区隔离对比](/img/antigravity/10-multi-agent-compare-map.webp)
 
 ---
 
@@ -242,7 +243,7 @@ del reviewer
 print(json.dumps(summary, ensure_ascii=False, indent=2))
 ```
 
-![run_workflow Python 扇出编排脚本与 /swarm 消息板协作实测](/img/antigravity/10-workflow-swarm-demo.png)
+![run_workflow Python 扇出编排脚本与 /swarm 消息板协作实测](/img/antigravity/10-workflow-swarm-demo.webp)
 
 ---
 

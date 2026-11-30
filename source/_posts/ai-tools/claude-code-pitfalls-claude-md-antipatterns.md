@@ -1,18 +1,17 @@
 ---
 title: 写好 CLAUDE.md 的 7 个反模式
 date: 2026-04-07 13:00:00
+updated: 2026-04-07 13:00:00
 tags:
   - Claude Code
-  - 扩展定制
+  - 上下文与规则
 categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 3
 description: CLAUDE.md 是你最重要的配置文件。但写错了比不写更糟——7 个常见反模式和对应的正确做法。
-cover: https://picsum.photos/seed/claude-md-antipatterns/1920/1080
+cover: /img/covers/claude-workflow.webp
 ---
-
-# 写好 CLAUDE.md 的 7 个反模式
 
 CLAUDE.md 的内容每次对话都会加载到上下文窗口里。一个 700 行的 CLAUDE.md 大约占 8000-10000 token，而 Claude Code 的上下文窗口总共 200K token——看起来比例不大，但加上你的提问、代码文件、对话历史，这些空间消耗得很快。CLAUDE.md 写得越臃肿，留给实际工作的空间就越少。
 
@@ -205,4 +204,8 @@ CLAUDE.md 的价值不在于格式多标准，而在于它反映了你对项目�
 
 ---
 
-*本文是 [Claude Code 实战进阶](/2026/04/07/ai-tools/claude-code-advanced-series-index/) 系列的第 3 篇。*
+## 系列导航
+
+- 目录：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- 上一篇：[上下文爆了怎么办：Claude Code 长任务生存指南](/2026/04/07/ai-tools/claude-code-pitfalls-context-management/)
+- 下一篇：[怎么给 Claude Code 下指令：Prompt 技巧实战](/2026/04/07/ai-tools/claude-code-mindset-prompting/)

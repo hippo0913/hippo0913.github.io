@@ -1,16 +1,17 @@
 ---
 title: Plugins 与团队共享：plugin.json、Marketplace 与配置继承
 date: 2026-11-28 19:00:00
+updated: 2026-11-28 19:00:00
 tags:
   - Antigravity
   - Gemini
-  - Plugins
+  - Skills 与 Plugins
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 9
 description: 拆解 Google Antigravity Plugin 打包规范（plugin.json 字段与约束）、agy plugin CLI 校验与跨生态导入、skills.json/plugins.json 继承过滤机制，以及团队仓库共享的最佳落地形态。
-cover: /img/antigravity/09-plugins-sharing-cover.jpg
+cover: /img/antigravity/09-plugins-sharing-cover.webp
 ---
 
 前面四篇我们分别拆了 Rules、Skills、Hooks 和 MCP。自己一个人用的时候，把规则放进 `AGENTS.md`、流程写进 `skills/`、外部工具配进 `mcp_config.json`，各自管各自的，很顺手。
@@ -25,7 +26,7 @@ Antigravity 给出的解法是 **Plugin**：把相关联的组件打成一个带
 
 <!-- more -->
 
-![Antigravity Plugin 目录打包规范与团队继承共享链路](/img/antigravity/09-plugins-ecosystem-map.png)
+![Antigravity Plugin 目录打包规范与团队继承共享链路](/img/antigravity/09-plugins-ecosystem-map.webp)
 
 ---
 
@@ -158,7 +159,7 @@ Installed plugins:
     Components: 4 skills
 
 $ agy plugin validate ~/.gemini/config/plugins/abc
-Validating abc (/home/yy/.gemini/config/plugins/abc/plugin.json)
+Validating abc (/home/user/.gemini/config/plugins/abc/plugin.json)
 
   ⚠ plugin.json: no version: the plugin marketplace in Antigravity doesn't list a plugin without one. Add a "version", such as "1.0.0"
   · plugin.json: no logo: the plugin shows a generic icon. Add "logo": "assets/logo.svg" (a .png, .svg, .jpg, .jpeg or .webp file inside the plugin)
@@ -168,7 +169,7 @@ Validating abc (/home/yy/.gemini/config/plugins/abc/plugin.json)
 ✔ Validation passed with 1 warning
 
 $ agy plugin validate ~/.gemini/config/plugins/abc --strict
-Validating abc (/home/yy/.gemini/config/plugins/abc/plugin.json)
+Validating abc (/home/user/.gemini/config/plugins/abc/plugin.json)
 
   ⚠ plugin.json: no version: the plugin marketplace in Antigravity doesn't list a plugin without one. Add a "version", such as "1.0.0"
   · plugin.json: no logo: the plugin shows a generic icon. Add "logo": "assets/logo.svg" (a .png, .svg, .jpg, .jpeg or .webp file inside the plugin)
@@ -178,7 +179,7 @@ Validating abc (/home/yy/.gemini/config/plugins/abc/plugin.json)
 Error: validation failed in strict mode: 1 warning
 ```
 
-![本机 agy plugin list 与 validate 静态检查实测输出](/img/antigravity/09-plugin-validate-demo.png)
+![本机 agy plugin list 与 validate 静态检查实测输出](/img/antigravity/09-plugin-validate-demo.webp)
 
 这里藏着一个很真实的细节：为什么 `agy plugin list` 里明明显示了 `1.0.4`，`validate` 却报 `plugin.json: no version`？
 

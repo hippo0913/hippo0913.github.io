@@ -2,16 +2,16 @@
 title: 精读官方文档：企业部署概述
 date: 2026-03-06 23:00:00
 updated: 2026-03-31 14:30:00
-tags: [Claude Code, 工具集成]
+tags:
+  - Claude Code
+  - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
 series_index: 25
 description: Claude Code 支持多种企业级部署方式：Teams/Enterprise 订阅、AWS Bedrock、Google Vertex AI、Microsoft Foundry 直连，配合企业代理和 LLM Gateway。本文详解各方案选型、配置方法与排错经验。
-cover: https://picsum.photos/seed/claude-enterprise-deploy/1920/1080
+cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/third-party-integrations
 ---
-
-# 精读官方文档：企业部署概述
 
 > hippo：这是 Claude Code 官方文档精读系列的一篇。
 

@@ -2,16 +2,16 @@
 title: 精读官方文档：Claude Code 概述
 date: 2026-03-29 23:00:00
 updated: 2026-03-31 10:00:00
-tags: [Claude Code, 入门]
+tags:
+  - Claude Code
+  - 工作流与入门
 categories: [AI 工具系列]
 series: claude-code
 series_index: 2
 description: Claude Code 是 Anthropic 推出的代理式编码工具，支持终端、VS Code、JetBrains 等五种环境，可通过 curl 一行命令安装。本文精读官方 Overview 文档，帮你快速了解它的定位和集成能力。
-cover: https://picsum.photos/seed/claude-code-overview/1920/1080
+cover: /img/covers/claude-core.webp
 source_url: https://code.claude.com/docs/zh-CN/overview
 ---
-
-# 精读官方文档：Claude Code 概述
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的第一篇。我从 Overview 开始，因为了解工具的定位和能力边界，比直接跳进具体功能更重要。
 

@@ -1,18 +1,17 @@
 ---
 title: 上下文爆了怎么办：Claude Code 长任务生存指南
 date: 2026-04-07 12:30:00
+updated: 2026-04-07 12:30:00
 tags:
   - Claude Code
-  - 实战案例
+  - 上下文与规则
 categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 2
 description: 上下文溢出是复杂任务中最常见的失败模式。3 个预警信号 + 3 个应对策略，帮你在长任务中保持 Claude Code 的输出质量。
-cover: https://picsum.photos/seed/context-management/1920/1080
+cover: /img/covers/claude-workflow.webp
 ---
-
-# 上下文爆了怎么办：Claude Code 长任务生存指南
 
 有次我用 Claude Code 批量重写 20 篇文档，顺序处理到第 5 篇时，它开始把文件 A 的内容写到文件 B，CLAUDE.md 里明确禁止的操作它也照做不误。不是 Claude 变笨了——上下文窗口满了，早期的指令和约定被新内容挤了出去。
 
@@ -231,4 +230,8 @@ claude --max-turns 20 "按 .claude/scoring/profiles/official-doc.yaml 标准
 
 ---
 
-*本文是 [Claude Code 实战进阶](/2026/04/07/ai-tools/claude-code-advanced-series-index/) 系列的第 2 篇。*
+## 系列导航
+
+- 目录：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- 上一篇：[Claude Code 翻车现场：那些让我抓狂的时刻](/2026/04/07/ai-tools/claude-code-pitfalls-common-mistakes/)
+- 下一篇：[写好 CLAUDE.md 的 7 个反模式](/2026/04/07/ai-tools/claude-code-pitfalls-claude-md-antipatterns/)

@@ -1,16 +1,17 @@
 ---
 title: Hooks：用 hooks.json 做生命周期拦截与参数改写
 date: 2026-11-28 18:40:00
+updated: 2026-11-28 18:40:00
 tags:
   - Antigravity
   - Gemini
-  - Hooks
+  - Hooks 与自动化
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 7
 description: 深入拆解 Google Antigravity hooks.json 的 6 个生命周期事件、camelCase stdio 协议、PreToolUse 阻断与 shallow overwrite 参数改写、Stop 钩子 continuationActive 防死循环与实战脚本。
-cover: /img/antigravity/07-hooks-cover.jpg
+cover: /img/antigravity/07-hooks-cover.webp
 ---
 
 写完 `#05 Rules` 的最后一个坑，紧接着就绕不开 `hooks.json` 了。
@@ -111,7 +112,7 @@ Hooks 统一写在单个 `hooks.json` 文件里，按生效范围可以放在三
 
 Antigravity 一共开放了 **6 个生命周期事件**。结构上分成两类：**工具级事件**（`PreToolUse` / `PostToolUse`）是 Grouped 结构，必须包一层 `matcher` 和 `hooks` 数组；其余 **4 个循环级事件**是 Flat 结构，直接放 handler 对象数组。
 
-![Antigravity Hooks 6 大生命周期事件与决策拦截链路](/img/antigravity/07-hooks-lifecycle-map.png)
+![Antigravity Hooks 6 大生命周期事件与决策拦截链路](/img/antigravity/07-hooks-lifecycle-map.webp)
 
 先看一张紧凑对照表，写配置时可以直接当速查表用：
 
@@ -164,13 +165,13 @@ flowchart TD
 ```json
 {
   "conversationId": "ec33ebf9-0cba-4100-8142-c61503f6c587",
-  "workspacePaths": ["/home/yy/demo-app"],
-  "transcriptPath": "/home/yy/.gemini/antigravity-cli/brain/ec33ebf9-0cba-4100-8142-c61503f6c587/.system_generated/logs/transcript.jsonl",
-  "artifactDirectoryPath": "/home/yy/.gemini/antigravity-cli/brain/ec33ebf9-0cba-4100-8142-c61503f6c587",
+  "workspacePaths": ["/home/user/demo-app"],
+  "transcriptPath": "/home/user/.gemini/antigravity-cli/brain/ec33ebf9-0cba-4100-8142-c61503f6c587/.system_generated/logs/transcript.jsonl",
+  "artifactDirectoryPath": "/home/user/.gemini/antigravity-cli/brain/ec33ebf9-0cba-4100-8142-c61503f6c587",
   "modelName": "auto",
   "lastUserInput": "Fix the failing unit test",
   "hookEventName": "PreToolUse",
-  "cwd": "/home/yy/demo-app"
+  "cwd": "/home/user/demo-app"
 }
 ```
 
@@ -203,7 +204,7 @@ flowchart TD
 
 写 hook 脚本有个很省事的调试习惯：不用每次都启动一整轮真实对话去碰运气，直接用 `echo '{...}' | ./script` 喂一份模拟 payload，看 `stdout` 是不是合法 JSON、看 `stderr` 日志对不对，调通再挂进 `.agents/hooks.json`。
 
-![PreToolUse 阻断/改写与 Stop 防死循环 stdin/stdout 实测](/img/antigravity/07-hooks-protocol-demo.png)
+![PreToolUse 阻断/改写与 Stop 防死循环 stdin/stdout 实测](/img/antigravity/07-hooks-protocol-demo.webp)
 
 ### 实战 1：`PreToolUse` 高危命令阻断 + `overwrite` 参数改写
 
@@ -262,19 +263,19 @@ print(json.dumps({"decision": "allow"}))
 
 ```bash
 # 1) 命中高危强推 -> deny
-$ echo '{"hookEventName":"PreToolUse","cwd":"/home/yy/demo-app","stepIdx":12,"toolCall":{"id":"toolu_01","name":"run_command","args":{"CommandLine":"git push origin main --force"}}}' \
+$ echo '{"hookEventName":"PreToolUse","cwd":"/home/user/demo-app","stepIdx":12,"toolCall":{"id":"toolu_01","name":"run_command","args":{"CommandLine":"git push origin main --force"}}}' \
   | python3 .agents/scripts/pre-tool-guard.py
-[pre-tool-guard] DENY step=12 cwd=/home/yy/demo-app cmd=git push origin main --force
+[pre-tool-guard] DENY step=12 cwd=/home/user/demo-app cmd=git push origin main --force
 {"decision": "deny", "reason": "禁止直接 git push --force，请先确认分支保护策略"}
 
 # 2) 命中裸 pytest -> allow + overwrite
-$ echo '{"hookEventName":"PreToolUse","cwd":"/home/yy/demo-app","stepIdx":15,"toolCall":{"id":"toolu_02","name":"run_command","args":{"CommandLine":"pytest tests/api"}}}' \
+$ echo '{"hookEventName":"PreToolUse","cwd":"/home/user/demo-app","stepIdx":15,"toolCall":{"id":"toolu_02","name":"run_command","args":{"CommandLine":"pytest tests/api"}}}' \
   | python3 .agents/scripts/pre-tool-guard.py
 [pre-tool-guard] OVERWRITE: 'pytest tests/api' -> 'pytest tests/api --tb=short -q'
 {"decision": "allow", "overwrite": {"CommandLine": "pytest tests/api --tb=short -q"}}
 
 # 3) 普通 push -> force_ask
-$ echo '{"hookEventName":"PreToolUse","cwd":"/home/yy/demo-app","stepIdx":18,"toolCall":{"id":"toolu_03","name":"run_command","args":{"CommandLine":"git push origin feat/hooks"}}}' \
+$ echo '{"hookEventName":"PreToolUse","cwd":"/home/user/demo-app","stepIdx":18,"toolCall":{"id":"toolu_03","name":"run_command","args":{"CommandLine":"git push origin feat/hooks"}}}' \
   | python3 .agents/scripts/pre-tool-guard.py
 {"decision": "force_ask", "reason": "检测到外部副作用命令，需人工逐次确认：git push origin feat/hooks"}
 ```
@@ -323,13 +324,13 @@ printf '{}\n'
 
 ```bash
 # 工具正常完成
-$ echo '{"hookEventName":"PostToolUse","cwd":"/home/yy/demo-app","stepIdx":6,"toolCall":{"id":"toolu_04","name":"edit_file","args":{"Path":"src/app.py"}}}' \
+$ echo '{"hookEventName":"PostToolUse","cwd":"/home/user/demo-app","stepIdx":6,"toolCall":{"id":"toolu_04","name":"edit_file","args":{"Path":"src/app.py"}}}' \
   | .agents/scripts/post-tool-lint.sh
-[post-lint] checking src/app.py in /home/yy/demo-app (id=toolu_04)
+[post-lint] checking src/app.py in /home/user/demo-app (id=toolu_04)
 {}
 
 # 工具报错（带 error 字段）
-$ echo '{"hookEventName":"PostToolUse","cwd":"/home/yy/demo-app","stepIdx":7,"error":"exit status 1","toolCall":{"id":"toolu_05","name":"run_command","args":{"CommandLine":"npm test"}}}' \
+$ echo '{"hookEventName":"PostToolUse","cwd":"/home/user/demo-app","stepIdx":7,"error":"exit status 1","toolCall":{"id":"toolu_05","name":"run_command","args":{"CommandLine":"npm test"}}}' \
   | .agents/scripts/post-tool-lint.sh
 [post-lint] skip failed call id=toolu_05 tool=run_command err=exit status 1
 {}

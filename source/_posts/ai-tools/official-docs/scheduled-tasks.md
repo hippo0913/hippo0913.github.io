@@ -2,16 +2,16 @@
 title: 精读官方文档：Scheduled Tasks - 按计划运行提示词
 date: 2026-03-27 14:40:00
 updated: 2026-04-08 10:00:00
-tags: [Claude Code, 扩展定制]
+tags:
+  - Claude Code
+  - Hooks 与自动化
 categories: [AI 工具系列]
 series: claude-code
-series_index: 22
+series_index: 30
 description: 深入理解 Claude Code 的 Scheduled Tasks 功能，掌握 /loop 循环执行、一次性提醒、cron 调度工具的使用方法，以及抖动机制和过期策略等实战细节。
-cover: https://picsum.photos/seed/scheduled-tasks-cron/1920/1080
+cover: /img/covers/claude-extensions.webp
 source_url: https://docs.anthropic.com/en/docs/claude-code/scheduled-tasks
 ---
-
-# 精读官方文档：Scheduled Tasks - 按计划运行提示词
 
 > hippo：Claude Code 里藏着一个"定时炸弹"——不是真的炸弹，而是一个轻量级的 cron 定时任务系统。你可以让 Claude 每隔几分钟帮你检查部署状态，或者在下午三点提醒你提交代码。本篇精读自 [官方文档：Run prompts on a schedule](https://docs.anthropic.com/en/docs/claude-code/scheduled-tasks)。
 

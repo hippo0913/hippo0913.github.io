@@ -1,18 +1,17 @@
 ---
 title: 用 Hooks 保卫你的 Claude Code 工作流
 date: 2026-04-21 10:00:00
+updated: 2026-04-21 10:00:00
 tags:
   - Claude Code
-  - 实战案例
+  - Hooks 与自动化
 categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 10
 description: 四个真实的 Claude Code Hooks 案例：Agent 滥用拦截、C++ 自动格式化、博客截图验证、hexo 构建检查。每个都有踩坑背景和完整代码。
-cover: https://picsum.photos/seed/claude-hooks-guard/1920/1080
+cover: /img/covers/claude-extensions.webp
 ---
-
-# 用 Hooks 保卫你的 Claude Code 工作流
 
 Claude Code 的 Hooks 机制让你可以在工具调用的前后插入自定义逻辑。之前的文章讲过用 Stop Hook 做任务完成通知，这次讲四个更实用的场景：**拦截不合理的 Agent 调用、自动格式化代码、修改文章后自动截图验证、提交前检查构建**。
 
@@ -332,4 +331,8 @@ Hooks 的核心价值：**把踩过的坑变成自动化的防线**。每个 hoo
 
 ---
 
-*本文是 [Claude Code 实战进阶](/2026/04/07/ai-tools/claude-code-advanced-series-index/) 系列的第 10 篇。*
+## 系列导航
+
+- 目录：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- 上一篇：[打造你的 Claude Code 状态栏：一个 Shell 脚本的诞生](/2026/04/17/ai-tools/claude-code-custom-statusline/)
+- 延伸阅读：[Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)

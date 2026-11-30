@@ -1,18 +1,17 @@
 ---
 title: Claude Code 写博客的完整工作流：我就是这么管理 30+ 篇文章的
 date: 2026-04-07 13:30:00
+updated: 2026-04-07 13:30:00
 tags:
   - Claude Code
-  - 实战案例
+  - 工程化实战
 categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 8
 description: 从写一篇文章到管理整个博客，30+ 篇文章、Skills、Hooks、自动部署——这是我用 Claude Code 管理博客的完整工作流。
-cover: https://picsum.photos/seed/blog-workflow-claude/1920/1080
+cover: /img/covers/claude-practice.webp
 ---
-
-# Claude Code 写博客的完整工作流：我就是这么管理 30+ 篇文章的
 
 "帮我写一篇关于 Hooks 的文章"——我在终端里敲下这句话，15 分钟后文章自动上线。整个过程：大纲确认、正文撰写、构建验证、git push、GitHub Actions 部署，全由 Claude Code 完成。
 
@@ -343,4 +342,8 @@ Skill 本质上就是一份结构化的 prompt，告诉 Claude 遇到这个命�
 
 ---
 
-*本文是 [Claude Code 实战进阶](/2026/04/07/ai-tools/claude-code-advanced-series-index/) 系列的第 8 篇。*
+## 系列导航
+
+- 目录：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- 上一篇：[用 Claude Code 从零搭建一个 Go 后端项目](/2026/04/07/ai-tools/claude-code-real-project-go-backend/)
+- 下一篇：[打造你的 Claude Code 状态栏：一个 Shell 脚本的诞生](/2026/04/17/ai-tools/claude-code-custom-statusline/)

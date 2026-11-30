@@ -1,18 +1,17 @@
 ---
 title: 什么时候该信任 Claude Code，什么时候自己来
 date: 2026-04-07 11:30:00
+updated: 2026-04-07 11:30:00
 tags:
   - Claude Code
-  - 实战案例
+  - 工作流与入门
 categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 5
 description: 不是所有代码都适合交给 AI。一个红黄绿灯信任框架，帮你判断每个任务的放手程度。
-cover: https://picsum.photos/seed/claude-code-trust/1920/1080
+cover: /img/covers/claude-workflow.webp
 ---
-
-# 什么时候该信任 Claude Code，什么时候自己来
 
 用 Claude Code 越久，越会遇到一个核心问题：它 3 分钟写完的代码，我能不能直接提交？全盘信任不现实，逐行审查又太慢，等于白用 AI 提效。
 
@@ -173,4 +172,8 @@ hexo clean && hexo server
 
 ---
 
-*本文是 [Claude Code 实战进阶](/2026/04/07/ai-tools/claude-code-advanced-series-index/) 系列的第 5 篇。*
+## 系列导航
+
+- 目录：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- 上一篇：[怎么给 Claude Code 下指令：Prompt 技巧实战](/2026/04/07/ai-tools/claude-code-mindset-prompting/)
+- 下一篇：[Claude Code 日常 SOP：我的标准操作流程](/2026/04/07/ai-tools/claude-code-mindset-daily-sop/)

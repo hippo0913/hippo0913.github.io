@@ -2,16 +2,16 @@
 title: 精读官方文档：法律和合规
 date: 2026-03-02 23:00:00
 updated: 2026-03-31 10:00:00
-tags: [Claude Code, 工具集成]
+tags:
+  - Claude Code
+  - 工程化实战
 categories: [AI 工具系列]
 series: claude-code
 series_index: 29
 description: 精读 Claude Code 官方文档《法律和合规》，详解许可证条款、商业协议适用规则、医疗行业 BAA 合规条件，以及容易被忽略的身份验证和凭证使用限制。
-cover: https://picsum.photos/seed/claude-legal-compliance/1920/1080
+cover: /img/covers/claude-core.webp
 source_url: https://code.claude.com/docs/zh-CN/legal-and-compliance
 ---
-
-# 精读官方文档：法律和合规
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的一篇。这篇内容偏"法务向"，看起来枯燥，但如果你在企业环境使用 Claude Code，这些信息可能直接影响你能否在项目中合法合规地使用它。尤其是身份验证和凭证的使用限制——这部分是开发者最容易踩坑的地方。
 

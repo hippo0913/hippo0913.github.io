@@ -4,15 +4,14 @@ date: 2026-04-03 15:33:45
 updated: 2026-04-03 15:33:45
 tags:
   - Claude Code
-  - 实战案例
+  - 工作流与入门
 categories:
   - AI 工具系列
 series: claude-code
+series_index: 31
 description: 按 8 大场景组织的 Claude Code CLI 命令速查，日常开发、脚本自动化、CI/CD 集成直接抄命令。基于 2.1.91 版本。
-cover: https://picsum.photos/seed/claude-cli-cheatsheet/1920/1080
+cover: /img/covers/claude-core.webp
 ---
-
-# Claude Code CLI 实战速查手册
 
 > 💬 hippo：这篇是按场景组织的 CLI 命令速查手册。遇到具体需求，直接翻对应场景抄命令。想系统了解每个参数的原理，看 [精读官方文档：CLI 参考](/2026/03/04/ai-tools/official-docs/cli-reference/)。基于 Claude Code **2.1.91** 版本整理。
 

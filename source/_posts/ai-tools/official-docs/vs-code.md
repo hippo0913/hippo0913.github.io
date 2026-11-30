@@ -2,16 +2,16 @@
 title: 精读官方文档：在 VS Code 中使用 Claude Code
 date: 2026-03-14 23:00:00
 updated: 2026-03-31 10:00:00
-tags: [Claude Code, 工具集成]
+tags:
+  - Claude Code
+  - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
 series_index: 17
 description: VS Code 扩展是 Claude Code 的推荐图形界面，支持 inline diffs、@-mentions 引用文件、Plan 模式审批计划、checkpoints 回滚、内置 IDE MCP 服务器等功能。
-cover: https://picsum.photos/seed/claude-vs-code/1920/1080
+cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/vs-code
 ---
-
-# 精读官方文档：在 VS Code 中使用 Claude Code
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的一篇。
 

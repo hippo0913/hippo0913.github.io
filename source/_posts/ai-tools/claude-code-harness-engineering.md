@@ -2,15 +2,15 @@
 title: Claude Code 的超能力引擎：深入理解 Agent Harness
 date: 2026-03-31 10:00:00
 updated: 2026-03-31 10:00:00
-tags: [Claude Code, 实战案例]
+tags:
+  - Claude Code
+  - 多 Agent 编排
 categories: [AI 工具系列]
 series: claude-code
-series_index: 9
+series_index: 34
 description: 2026 年被称为"Agent Harness 元年"。Harness 是包裹在 AI 模型外面的脚手架，把一个只会聊天的 LLM 变成能持续可靠地完成复杂编码任务的工作系统。本文深入解读 Anthropic 官方的 Harness 设计哲学和实战案例。
-cover: https://picsum.photos/seed/agent-harness-engineering/1920/1080
+cover: /img/covers/claude-extensions.webp
 ---
-
-# Claude Code 的超能力引擎：深入理解 Agent Harness
 
 如果你用过 Claude Code，你一定遇到过这种情况：模型明明很聪明，但在长任务中却频繁翻车——做到一半忘了目标、自己宣布"完成了"但其实没做完、改了 A 功能却把 B 功能搞坏了。
 

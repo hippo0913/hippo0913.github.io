@@ -2,15 +2,15 @@
 title: 如何用好 Claude Code：我的最优实践总结
 date: 2026-03-12 19:48:00
 updated: 2026-03-12 19:48:00
-tags: [Claude Code, 实战案例]
+tags:
+  - Claude Code
+  - 工作流与入门
 categories: [AI 工具系列]
 series: claude-code
 series_index: 1
 description: 结合官方最佳实践和真实踩坑经验，整理出的 Claude Code 使用方法。从心智模型到六大工具（CLAUDE.md/Skills/Hooks/Subagents/MCP/Plugins）的本质与决策树，附完整项目结构和 SOP。
-cover: https://picsum.photos/seed/claude-code/1920/1080
+cover: /img/covers/claude-workflow.webp
 ---
-
-# 如何用好 Claude Code：我的最优实践总结
 
 > 本文是我在搭建个人博客过程中，和 Claude 反复讨论后整理出来的一套
 > Claude Code 使用方法。结合了官方最佳实践和真实踩坑经验。

@@ -2,16 +2,16 @@
 title: 精读官方文档：在 Chrome 中使用 Claude Code（测试版）
 date: 2026-03-25 10:00:00
 updated: 2026-03-31 10:00:00
-tags: [Claude Code, 工具集成]
+tags:
+  - Claude Code
+  - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
 series_index: 18
 description: Claude Code 通过 Chrome 扩展实现浏览器自动化，共享登录状态无需 API，操作实时可见。本文精读官方文档，详解启用方法、典型场景和故障排除。
-cover: https://picsum.photos/seed/claude-chrome-browser/1920/1080
+cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/chrome
 ---
-
-# 精读官方文档：在 Chrome 中使用 Claude Code（测试版）
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的一篇。
 

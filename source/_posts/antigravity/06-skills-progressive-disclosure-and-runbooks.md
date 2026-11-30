@@ -1,16 +1,17 @@
 ---
 title: Skills：SKILL.md 渐进加载与自定义流程包
 date: 2026-11-28 18:30:00
+updated: 2026-11-28 18:30:00
 tags:
   - Antigravity
   - Gemini
-  - Skills
+  - Skills 与 Plugins
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 6
 description: 拆解 Google Antigravity Skills 的渐进式披露机制、目录结构与优先级发现链路，结合本机内置 16 个 skill 与个人 skill 目录实测，手把手封装可复用的项目级流程包。
-cover: /img/antigravity/06-skills-cover.jpg
+cover: /img/antigravity/06-skills-cover.webp
 ---
 
 上一篇聊 Rules 时提到一条硬边界：所有常驻规则共享 20,000 Token 预算，单文件超过 24 KB 就会静默截断。写规范时我反复强调一件事：**别把发版检查、数据库迁移、故障排查这类多步骤 SOP 塞进 `AGENTS.md` 里**。
@@ -21,7 +22,7 @@ Antigravity 专门把这类“平时用不着、一用就是一套固定动作�
 
 <!-- more -->
 
-![Skills 三层渐进式披露与 5 级发现优先级](/img/antigravity/06-skills-progressive-map.png)
+![Skills 三层渐进式披露与 5 级发现优先级](/img/antigravity/06-skills-progressive-map.webp)
 
 ---
 
@@ -138,7 +139,7 @@ Antigravity 发现 Skills 的逻辑和 Rules 一脉相承，但多了一条针�
 
 下面是我这台 Linux 开发机上目前实际生效的 Skills 目录布局实测：
 
-![本机内置与自定义 Skills 目录及 SKILL.md 结构实测](/img/antigravity/06-skills-layout-demo.png)
+![本机内置与自定义 Skills 目录及 SKILL.md 结构实测](/img/antigravity/06-skills-layout-demo.webp)
 
 可以看到四类真实来源各自归位、互不干扰：
 - **本机内置（16 个）**：位于 `~/.gemini/antigravity-cli/builtin/skills/`，覆盖定制说明、工作流编排、MCP App 开发、多智能体 Swarm 协作等；

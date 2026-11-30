@@ -11,7 +11,7 @@ categories:
 series: antigravity-advanced
 series_index: 4
 description: 前三篇攒下一堆脚本、Hooks、Skills 和扩展后，怎么把 1.4 GB 的 ~/.gemini 浓缩成 1.1 MB 私有备份库？拆解白名单 sync.py、多机 JSON 字段合并、防泄密门禁、跨 macOS/Windows 脚本改造、Chrome 扩展固定 ID 与新机一键 init.sh。
-cover: /img/antigravity/adv-04-cover.jpg
+cover: /img/antigravity/adv-04-cover.webp
 ---
 
 前三篇折腾完，本机已经攒了一整套顺手的工程化配置：`agyr` 启动器、目录级会话选择器、五色标题、MCP 懒加载代理、防逃逸 Hooks、全局 Skills 和 Chrome 标签组扩展。
@@ -24,7 +24,7 @@ cover: /img/antigravity/adv-04-cover.jpg
 
 <!-- more -->
 
-![AGY 环境白名单备份、跨平台适配与新机一键初始化](/img/antigravity/adv-04-backup-bootstrap-architecture.png)
+![AGY 环境白名单备份、跨平台适配与新机一键初始化](/img/antigravity/adv-04-backup-bootstrap-architecture.webp)
 
 ---
 

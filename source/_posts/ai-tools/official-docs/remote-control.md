@@ -2,16 +2,16 @@
 title: 精读官方文档：Remote Control 远程控制
 date: 2026-03-10 23:00:00
 updated: 2026-03-31 10:00:00
-tags: [Claude Code, 工具集成]
+tags:
+  - Claude Code
+  - MCP 与工具集成
 categories: [AI 工具系列]
 series: claude-code
 series_index: 21
 description: Remote Control 让你用手机或浏览器继续电脑上正在跑的 Claude Code 会话。会话仍在本地执行，远程设备只是一个「遥控器」。
-cover: https://picsum.photos/seed/claude-remote-control/1920/1080
+cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/remote-control
 ---
-
-# 精读官方文档：Remote Control 远程控制
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的一篇。
 

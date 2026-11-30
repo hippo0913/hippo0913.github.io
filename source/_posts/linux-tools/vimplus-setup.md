@@ -3,14 +3,11 @@ title: Ubuntu vimplus 安装配置指南
 date: 2026-04-01 15:30:00
 updated: 2026-04-02 10:00:00
 tags:
-  - Vim
-  - vimplus
-  - Ubuntu
-  - 环境配置
+  - Linux 环境
 categories:
   - Linux 工具
 description: 在 Ubuntu 上从零安装 vimplus，打造开箱即用的 Vim C/C++ 开发环境，包含依赖安装、插件配置、踩坑经验和验证清单。
-cover: https://picsum.photos/seed/vimplus-setup/1920/1080
+cover: /img/covers/linux-tools.webp
 ---
 
 > hippo：想用 Vim 写 C/C++ 但不想一个一个配插件？vimplus 一键搞定。这篇记录完整的安装流程，照着跑就能得到一个趁手的开发环境。

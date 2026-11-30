@@ -2,16 +2,16 @@
 title: 精读官方文档：Subagents（子代理）
 date: 2026-03-19 23:00:00
 updated: 2026-04-09 01:45:00
-tags: [Claude Code, 扩展定制]
+tags:
+  - Claude Code
+  - 多 Agent 编排
 categories: [AI 工具系列]
 series: claude-code
 series_index: 12
 description: Subagents 是在自己的 context window 中运行的专门 AI 助手，具有独立权限和特定工具访问。本文详解配置格式、工具控制、前后台运行模式、memory/skills/mcpServers 新特性，以及常见使用模式。
-cover: https://picsum.photos/seed/claude-subagents/1920/1080
+cover: /img/covers/claude-extensions.webp
 source_url: https://code.claude.com/docs/zh-CN/sub-agents
 ---
-
-# 精读官方文档：Subagents（子代理）
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的一篇。
 

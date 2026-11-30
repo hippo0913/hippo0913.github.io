@@ -1,16 +1,17 @@
 ---
 title: Sidecars 与定时任务：/schedule、/automation 与 sidecar.json
 date: 2026-11-28 19:20:00
+updated: 2026-11-28 19:20:00
 tags:
   - Antigravity
   - Gemini
-  - 自动化
+  - Hooks 与自动化
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 11
 description: 拆解 Google Antigravity 会话内定时调度（/schedule）、持久化后台定时自动化（/automation 与 sidecar.json）、CRON_TZ 时区与 agent_permissions 最小授权机制，避开无人值守自动拒绝大坑。
-cover: /img/antigravity/11-sidecars-automation-cover.jpg
+cover: /img/antigravity/11-sidecars-automation-cover.webp
 ---
 
 日常用 Antigravity 跑工程任务，迟早会碰到两类跟时间有关的需求：
@@ -24,7 +25,7 @@ Antigravity 实际上把定时能力严格拆成了两套机制：依附当前�
 
 <!-- more -->
 
-![Antigravity /schedule 会话定时与 /automation 持久化 Sidecar 架构对比](/img/antigravity/11-sidecars-schedule-map.png)
+![Antigravity /schedule 会话定时与 /automation 持久化 Sidecar 架构对比](/img/antigravity/11-sidecars-schedule-map.webp)
 
 ---
 
@@ -83,7 +84,7 @@ Antigravity 实际上把定时能力严格拆成了两套机制：依附当前�
     └── sidecar.json
 ```
 
-![sidecar.json 标准结构、CRON_TZ 时区与最小权限 access_grants 速查](/img/antigravity/11-sidecar-json-demo.png)
+![sidecar.json 标准结构、CRON_TZ 时区与最小权限 access_grants 速查](/img/antigravity/11-sidecar-json-demo.webp)
 
 下面是一份可直接参考的标准配置模板：
 
@@ -95,19 +96,19 @@ Antigravity 实际上把定时能力严格拆成了两套机制：依附当前�
     "agentapi",
     "new-conversation",
     "--",
-    "Check open pull requests in /home/yy/work/app using gh CLI. List any PR with failing CI checks or unresolved review comments, and save a Markdown digest to /home/yy/digests/pr-daily.md."
+    "Check open pull requests in /home/user/work/app using gh CLI. List any PR with failing CI checks or unresolved review comments, and save a Markdown digest to /home/user/digests/pr-daily.md."
   ],
   "restart_policy": "always",
   "display_name": "Daily PR Status Check",
   "description": "Every weekday at 9:00 AM (Asia/Shanghai), checks open pull requests and writes a summary of failing checks or review comments.",
   "agent_permissions": {
     "workspace_uris": [
-      "file:///home/yy/work/app"
+      "file:///home/user/work/app"
     ],
     "access_grants": [
       "command(gh pr list)",
       "command(gh pr view)",
-      "write_file(/home/yy/digests)"
+      "write_file(/home/user/digests)"
     ]
   }
 }
@@ -167,9 +168,9 @@ flowchart TD
 
 | 字段 / 授权语法 | 合法最小示例 | 适用范围与写法要求 |
 | :--- | :--- | :--- |
-| `workspace_uris` | `["file:///home/yy/work/app"]` | 授予某个稳定工作区目录的读写访问权限，需用 `file://` 绝对 URI |
+| `workspace_uris` | `["file:///home/user/work/app"]` | 授予某个稳定工作区目录的读写访问权限，需用 `file://` 绝对 URI |
 | `command(<prefix>)` | `command(gh pr list)` | 只放行验证存在的具体二进制与子命令前缀，不盲放整条工具链 |
-| `read_file(<path>)` / `write_file(<path>)` | `read_file(/home/yy/notes)` | 精确到实际读写的绝对目录或文件，写权限单独收窄到输出目录 |
+| `read_file(<path>)` / `write_file(<path>)` | `read_file(/home/user/notes)` | 精确到实际读写的绝对目录或文件，写权限单独收窄到输出目录 |
 | `mcp(<server>/<tool>)` | `mcp(github/list_issues)` | 仅限当前环境实际存在的 MCP Server 与具体工具名 |
 | `read_url(<domain>)` / `execute_url(<domain>)` | `read_url(github.com)` | 按目标域名放行只读抓取或执行类请求 |
 
@@ -227,27 +228,27 @@ flowchart TD
     "agentapi",
     "new-conversation",
     "--",
-    "Run two morning checks: (1) Use gh CLI in /home/yy/work/app to list open pull requests with failing CI checks or pending review comments; (2) Check recent Markdown posts under /home/yy/hippo/blog/hippo0913.github.io/source/_posts for broken external links or missing cover paths. Write a concise Chinese Markdown report named YYYY-MM-DD-morning-digest.md to /home/yy/digests/."
+    "Run two morning checks: (1) Use gh CLI in /home/user/work/app to list open pull requests with failing CI checks or pending review comments; (2) Check recent Markdown posts under /home/user/hippo/blog/hippo0913.github.io/source/_posts for broken external links or missing cover paths. Write a concise Chinese Markdown report named YYYY-MM-DD-morning-digest.md to /home/user/digests/."
   ],
   "restart_policy": "always",
   "display_name": "Weekday PR & Blog Morning Digest",
   "description": "Every weekday at 9:00 AM (Asia/Shanghai), inspects failing PRs and recent blog post links, then writes a daily Markdown report.",
   "agent_permissions": {
     "workspace_uris": [
-      "file:///home/yy/work/app"
+      "file:///home/user/work/app"
     ],
     "access_grants": [
       "command(gh pr list)",
       "command(gh pr view)",
-      "read_file(/home/yy/hippo/blog/hippo0913.github.io/source/_posts)",
-      "write_file(/home/yy/digests)",
+      "read_file(/home/user/hippo/blog/hippo0913.github.io/source/_posts)",
+      "write_file(/home/user/digests)",
       "read_url(github.com)"
     ]
   }
 }
 ```
 
-落盘之后，先在当前会话里做一次 Test Run：确认 `gh auth status` 有效、`/home/yy/digests` 可写、实际有没有多调别的子命令（比如如果发现还需要 `gh pr checks`，就立刻补一条 `command(gh pr checks)` 进去）。验证通过后，再点开 `[Open Automations Dashboard](sidecar://dashboard)`，找到 `Weekday PR & Blog Morning Digest` 手动打开开关。
+落盘之后，先在当前会话里做一次 Test Run：确认 `gh auth status` 有效、`/home/user/digests` 可写、实际有没有多调别的子命令（比如如果发现还需要 `gh pr checks`，就立刻补一条 `command(gh pr checks)` 进去）。验证通过后，再点开 `[Open Automations Dashboard](sidecar://dashboard)`，找到 `Weekday PR & Blog Morning Digest` 手动打开开关。
 
 ---
 

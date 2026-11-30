@@ -5,13 +5,13 @@ updated: 2026-11-28 17:10:00
 tags:
   - Antigravity
   - Gemini
-  - CLI 工作流
+  - 工作流与入门
 categories:
   - Antigravity 实战
 series: antigravity
 series_index: 2
 description: 把 agy CLI 用成日常主力的实操笔记：登录认证与 settings.json 配置、@ 和 ! 快捷输入、高频斜杠命令与快捷键、--mode 与 --effort 组合，以及 -p 无头模式接脚本和踩坑记录。
-cover: /img/antigravity/02-cli-workflow-cover.jpg
+cover: /img/antigravity/02-cli-workflow-cover.webp
 ---
 
 装好 `agy` 之后，很多人前几周的用法都停留在“进目录 → 敲 `agy` → 打一段需求等它改”。真把 `agy` 当主力用起来，卡效率的通常不是模型能力，而是这几件小事：
@@ -25,7 +25,7 @@ cover: /img/antigravity/02-cli-workflow-cover.jpg
 
 <!-- more -->
 
-![agy CLI 日常工作流与高频命令速查](/img/antigravity/02-cli-workflow-map.png)
+![agy CLI 日常工作流与高频命令速查](/img/antigravity/02-cli-workflow-map.webp)
 
 ---
 
@@ -239,7 +239,7 @@ flowchart TD
 
 写自动化脚本最怕模型“话太多”——明明让它只输出 JSON，它偏要在前后包一层 Markdown 代码块或加一句“好的，以下是结果”。用 `--json-schema` 可以把最终结构锁死，下面是在本机 `agy v1.5.19` 上实测的真实输出：
 
-![agy CLI 无头模式与 JSON Schema 实测输出](/img/antigravity/02-agy-print-json-demo.png)
+![agy CLI 无头模式与 JSON Schema 实测输出](/img/antigravity/02-agy-print-json-demo.webp)
 
 看返回体里两个特别实用的字段：
 1. **`structured_output`**：只要传了 `--json-schema`，校验通过后的纯对象直接挂在 `.structured_output` 下，下游直接 `jq -r '.structured_output.xxx'` 取值，完全不用对 `.response` 做正则清洗。

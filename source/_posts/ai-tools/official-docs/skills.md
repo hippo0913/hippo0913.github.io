@@ -2,16 +2,16 @@
 title: 精读官方文档：Agent Skills（技能扩展）
 date: 2026-03-21 23:00:00
 updated: 2026-03-31 12:00:00
-tags: [Claude Code, 扩展定制]
+tags:
+  - Claude Code
+  - Skills 与 Plugins
 categories: [AI 工具系列]
 series: claude-code
 series_index: 10
 description: Skills 是 Claude Code 的模块化能力扩展机制，通过 SKILL.md 文件定义，Claude 自动识别或用户手动调用。本文详解创建流程、Frontmatter 配置、参数传递、动态上下文注入和 Subagent 隔离运行。
-cover: https://picsum.photos/seed/claude-skills/1920/1080
+cover: /img/covers/claude-extensions.webp
 source_url: https://code.claude.com/docs/zh-CN/skills
 ---
-
-# 精读官方文档：Agent Skills（技能扩展）
 
 > 💬 hippo：这是 Claude Code 官方文档精读系列的一篇。
 
