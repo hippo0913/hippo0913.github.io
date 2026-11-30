@@ -769,6 +769,8 @@ ad:
 site_verification:
   - name: google-site-verification
     content: MDgrRJP2jKgcoZEk0WNdMpGEFhLyNXETEotLU6dNpAk
+  - name: msvalidate.01
+    content: E92180686CA4BCF0E474E8B0B4BBB2F5
   # - name: baidu-site-verification
   #   content: xxxxxxx
 
