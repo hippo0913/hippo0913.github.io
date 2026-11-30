@@ -33,9 +33,13 @@ cover: /img/antigravity/adv-01-cover.webp
 
 先看改造完每天实际看到的三个界面——目录级会话选择器、Terminator 五色窗口标题栏、底部双行胶囊状态栏：
 
-![agy-pick 会话选择器、title.sh 五色窗口标题与 agy-powerline 状态栏实拍效果](/img/antigravity/adv-01-terminal-preview.webp)
+![agy-pick 会话选择器、title.sh 五色窗口标题与 agy-powerline 状态栏界面效果预览](/img/antigravity/adv-01-terminal-preview.webp)
 
 平时进任意仓库只敲一个命令 `agyr`，后面的登录复用、会话筛选、Project 绑定、标题状态刷新和后台通知全部自动接管。
+
+{% note info %}
+**演进提示**：本文记录的是 Linux 首版落地架构（`~/.zshrc` 内联 `agyr()` + `title.sh` 五色标题）。后续为了跨平台复用（macOS + Linux）与可视化并发排查，已在 [#4 跨平台备份与一键还原](/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/) 拆出独立 `agyr.zsh` 并用纯 Python `title.py` 替代 `title.sh`，在 [#5 多会话 Chrome 护栏与橙色 UI 状态](/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/) 进一步升级为六色状态栏。若准备直接照搬配置，建议结合后两篇一起看。
+{% endnote %}
 
 ---
 
@@ -121,7 +125,7 @@ agyr() {
 
     # 子命令或查看帮助/版本时直接透传，不附加会话参数
     case "${1:-}" in
-        acp|agent|agents|changelog|help|install|mcp|mic-serve|models|plugin|plugins|remote-control|update)
+        acp|agent|agents|changelog|conversations|help|install|mcp|mic-serve|models|plugin|plugins|remote-control|update)
             "${agyr_cmd[@]}" "$@"
             return
             ;;
@@ -277,6 +281,29 @@ def ensure_project_file(projects_dir: str, project_id: str, name: str) -> str:
             pass
         raise
     return path
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Resolve/create native Antigravity Project ID.")
+    parser.add_argument("--cwd", default=os.getcwd(), help="Target working directory")
+    parser.add_argument("--projects-dir", default=DEFAULT_PROJECTS_DIR, help="Projects JSON directory")
+    parser.add_argument("--dry-run", action="store_true", help="Print resolved project ID without writing JSON")
+    args = parser.parse_args()
+
+    home = os.path.realpath(os.path.expanduser("~"))
+    root = resolve_root(args.cwd, home)
+    if not root:
+        return 0
+
+    project_id, name = derive_project(root)
+    if not args.dry_run:
+        ensure_project_file(args.projects_dir, project_id, name)
+    print(project_id)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
 ```
 
 平时还可以用 `python3 ~/.gemini/bin/agy-project.py --dry-run` 预演当前目录会映射出哪个 Project ID，确认无误再实际落盘。

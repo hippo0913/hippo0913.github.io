@@ -38,17 +38,16 @@ Rules 本质上是给模型看的软约束，上下文拉长、多步推理跑�
 
 {% mermaid %}
 flowchart TD
-    A["Agent 发起工具调用"] --> B{"企业 admin_settings.json 上限检查"}
-    B -->|"超出企业基线"| X1["直接拒绝（本地不可覆盖）"]
-    B -->|"符合企业上限"| C{"Deny 规则匹配"}
-    C -->|"命中任意层级 Deny"| X2["立刻硬拒（高于 Ask/Allow）"]
-    C -->|"未命中 Deny"| D{"PreToolUse Hook 检查"}
-    D -->|"Hook 返回拦截"| X3["按脚本规则阻断"]
-    D -->|"Hook 放行"| E{"Ask / Allow 与前缀缓存判定"}
-    E -->|"需人工审批"| F{"用户确认授权?"}
+    A["Agent 发起工具调用"] --> B{"企业 admin_settings.json 基线检查"}
+    B -->|"超出企业上限"| X1["直接拒绝（本地不可覆盖）"]
+    B -->|"符合企业基线"| C{"PreToolUse Hook 检查"}
+    C -->|"Hook 返回 deny"| X2["按脚本规则直接阻断"]
+    C -->|"Hook 放行 / force_ask / overwrite 改写参数"| D{"权限规则引擎（Deny > Ask > Allow）"}
+    D -->|"命中任意层级 Deny"| X3["立刻硬拒（高于 Ask/Allow）"]
+    D -->|"需人工审批或 Hook 触发 force_ask"| F{"用户确认授权?"}
     F -->|"拒绝"| X4["取消本次执行"]
     F -->|"批准 / 命中 Always Allow"| G["进入 OS 终端沙盒执行"]
-    E -->|"命中 Allow 或沙盒内自动放行"| G
+    D -->|"命中 Allow 或沙盒内自动放行"| G
     G -->|"沙盒内成功"| OK["返回执行结果"]
     G -->|"受限于断网或工作区外路径"| H["先找纯沙盒写法；确需宿主机资源则拆链单独审批"]
 {% endmermaid %}

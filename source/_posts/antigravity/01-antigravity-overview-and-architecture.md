@@ -229,7 +229,7 @@ agy agents          # 看自定义 Agent 列表
 | Skills | `.claude/skills/*/SKILL.md` | `.agents/skills/*/SKILL.md` | 写法几乎一致，都是渐进式按需加载 |
 | Hooks | `.claude/settings.json` 里配 | `.agents/hooks.json` | AGY 多了 `PreInvocation` / `PostInvocation` 和参数 `overwrite` |
 | MCP 配置 | `.mcp.json` / `settings.json` | `~/.gemini/config/mcp_config.json` 或放插件里 | 支持 Stdio 和 Streamable HTTP（不支持旧版独立 SSE） |
-| 插件兼容 | `.claude-plugin/plugin.json` | `plugins/<name>/plugin.json` | **`agy plugin install` 支持直接导入 Claude Code 扩展** |
+| 插件兼容 | `.claude-plugin/plugin.json` | `plugins/<name>/plugin.json` | **`agy plugin import`（本地迁移）与 `install`（市场/仓库安装）支持导入 Claude Code 扩展** |
 | 多 Agent | Subagents / Teams | Subagents + `/swarm` + `run_workflow` | 原生支持 `inherit`/`branch`/`share` 工作区和 Python 编排脚本 |
 
 有两个刚切过来最容易踩的坑先提一句：

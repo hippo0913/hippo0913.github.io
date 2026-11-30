@@ -35,7 +35,7 @@ Hooks 统一写在单个 `hooks.json` 文件里，按生效范围可以放在三
 | `plugins/<name>/hooks.json` | 对应插件启用期间 | 随插件打包分发的自动化守卫与校验脚本 |
 
 {% note warning %}
-**插件目录的硬坑**：运行时发现插件只会严格读取插件根目录的 `<plugin_dir>/hooks.json`。虽然用 `agy plugin install` 导入纯 Gemini CLI（`gemini-extension.json`）或 Claude Code（`.claude-plugin/plugin.json`）扩展时，安装器会把 `hooks/hooks.json` 搬运到插件根目录；但 **Antigravity 原生插件**（包含 `plugin.json`、`.antigravity-plugin/plugin.json`、`.gemini-plugin/plugin.json` 或通过 `plugins.json` 加载的目录）不会执行搬运步骤，必须把 `hooks.json` 直接放在插件根目录。
+**插件目录的硬坑**：运行时发现插件只会严格读取插件根目录的 `<plugin_dir>/hooks.json`。虽然用 `agy plugin import`（或 `install`）导入纯 Gemini CLI（`gemini-extension.json`）或 Claude Code（`.claude-plugin/plugin.json`）扩展时，安装器会把 `hooks/hooks.json` 搬运到插件根目录；但 **Antigravity 原生插件**（包含 `plugin.json`、`.antigravity-plugin/plugin.json`、`.gemini-plugin/plugin.json` 或通过 `plugins.json` 加载的目录）不会执行搬运步骤，必须把 `hooks.json` 直接放在插件根目录。
 {% endnote %}
 
 ### 1. 文件结构与合并规则
@@ -195,7 +195,7 @@ flowchart TD
 
 - `"*"` 或 `""`：匹配全部工具；
 - `"run_command"`：精确匹配终端执行工具；
-- `"run_command|view_file"`：或匹配其中任意一个；
+- `"run_command|read_file"`：或匹配其中任意一个；
 - `"browser_.*"`：正则前缀匹配所有浏览器工具。
 
 ---
@@ -301,7 +301,7 @@ TOOL_ID="$(jq -r '.toolCall.id // ""' <<<"$PAYLOAD")"
 TOOL_NAME="$(jq -r '.toolCall.name // ""' <<<"$PAYLOAD")"
 TOOL_ERR="$(jq -r '.error // ""' <<<"$PAYLOAD")"
 CWD="$(jq -r '.cwd // ""' <<<"$PAYLOAD")"
-TARGET="$(jq -r '.toolCall.args.Path // .toolCall.args.TargetFile // ""' <<<"$PAYLOAD")"
+TARGET="$(jq -r '.toolCall.args.Path // ""' <<<"$PAYLOAD")"
 
 # 1. 工具本身失败时只记日志，不盲跑 lint
 if [[ -n "$TOOL_ERR" ]]; then

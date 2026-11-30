@@ -177,7 +177,8 @@ def ensure_chrome() -> None:
     os.makedirs(PROFILE_DIR, exist_ok=True)
     lock_fd = os.open(LOCK_FILE, os.O_CREAT | os.O_RDWR, 0o600)
     try:
-        acquire_lock(lock_fd, timeout_s=15.0)
+        if not acquire_lock(lock_fd, timeout_s=15.0):
+            return
         if not is_ready():
             launch_chrome()
             for _ in range(40):
@@ -224,6 +225,7 @@ def main() -> int:
                 proc.send_signal(signum)
             except ProcessLookupError:
                 pass
+        raise SystemExit(128 + signum)
 
     for sig in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
         signal.signal(sig, forward_signal)
@@ -252,6 +254,10 @@ def main() -> int:
 if __name__ == "__main__":
     raise SystemExit(main())
 ```
+
+{% note info %}
+**演进提示**：上面的信号处理已补齐 `raise SystemExit(128 + signum)`，避免收到 `SIGTERM` 后仍卡死在阻塞的 `sys.stdin.buffer.readline()` 上。如果你在多终端并发共用同一个调试 Chrome，建议继续阅读 [#5 多会话 Chrome 护栏与橙色 UI 状态](/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/)，了解这套代理如何进一步升级为基于 CDP `targetId` 的双向防误触护栏。
+{% endnote %}
 
 顺便提一下启动参数里的两个好用开关：
 - `--backgroundNewPages`：Agent 后台开新页时不会每次把你的桌面焦点强行切走；
@@ -516,9 +522,13 @@ if __name__ == "__main__":
     raise SystemExit(main())
 ```
 
-### 2. 极简 MV3 扩展（`manifest.json` + `group.js`）
+### 2. 极简 MV3 扩展（`manifest.json` + `group.html` + `group.js`）
 
 扩展放在 `~/.gemini/chrome-tab-group-ext/`，在调试 Chrome 的 `chrome://extensions` 里打开开发者模式加载一次，把生成的扩展 ID 写进同目录的 `extension_id` 文件即可。
+
+{% note info %}
+如果你希望同一份未打包扩展在多台电脑上保持完全相同的扩展 ID（避免每台机器重新抄 `extension_id`），可以在 `manifest.json` 中固定 `"key"` 字段，具体生成方法见 [#4 跨平台备份与一键还原](/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/)。
+{% endnote %}
 
 `manifest.json` 只需要两个最小权限：
 
@@ -530,6 +540,22 @@ if __name__ == "__main__":
   "description": "Group tabs opened by Antigravity CLI sessions using the current conversation title.",
   "permissions": ["tabs", "tabGroups"]
 }
+```
+
+`group.html` 作为中转承接页，只放一个状态节点并加载 `group.js`（MV3 禁止内联脚本）：
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Grouping Tab...</title>
+  </head>
+  <body>
+    <p id="status">Grouping tab...</p>
+    <script src="group.js"></script>
+  </body>
+</html>
 ```
 
 `group.js` 干四件事：按标题做确定性哈希选色 → 查当前窗口里有没有同名标签组 → 有就并入、没有就新建 → 只允许跳转 `^https?://`（防止被构造 `javascript:` 或 `file://` 跳转）：

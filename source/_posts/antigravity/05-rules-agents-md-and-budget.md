@@ -97,12 +97,12 @@ flowchart TD
 | `glob` | `globs` | 读写命中路径通配符的文件时自动加载 | 前端样式约定、SQL 迁移规则、测试规范 |
 | `manual` | 无 | 默认不注入，仅在输入框 `@` 提及时加载 | 紧急热修 SOP、特定审计清单 |
 
-举两个日常最省 Token 的写法。比如只在改前端组件或样式时才生效的 `glob` 规则（`.agents/rules/frontend-style.md`）：
+举两个日常最省 Token 的写法。比如只在改前端组件或样式时才生效的 `glob` 规则（`.agents/rules/frontend-style.md`；注意 AGY 会按绝对路径匹配，因此相对目录前须补 `**/` 前缀）：
 
 ```markdown
 ---
 trigger: glob
-globs: "src/components/**/*.tsx, src/styles/**/*.css"
+globs: "**/src/components/**/*.tsx, **/src/styles/**/*.css"
 description: 前端组件与样式编写规范
 ---
 

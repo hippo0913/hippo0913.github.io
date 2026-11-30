@@ -315,8 +315,8 @@ flowchart TD
 2. **把 `plugin.json` 的 `name` 和安装目录名 `dir` 混为一谈，或撞了全局 `name`**
    `name` 占的是全局唯一命名空间——两个不同目录的插件声明了相同的 `name`，后加载的那个会**静默被吞**。而 `config.json` 开关记录和界面链接 `customization://<dir>` 认的都是安装目录名 `dir`。如果手建的目录叫 `team-kit-v2`，但 `plugin.json` 里写 `"name": "team-kit"`，拿 `team-kit` 去拼链接或查开关就会对不上。最省心的做法是让目录名与 `name` 保持严格一致。
 
-3. **插件里的 MCP Server 起名太泛（如 `db`、`search`、`api`）**
-   MCP Server 的名字同样是全局共享的，会和用户的 `~/.gemini/config/mcp_config.json` 以及其他已安装插件发生冲突。给插件里的 MCP Server 命名时，务必带上插件名前缀，例如 `release-guard-jira`、`billing-readonly-db`，不要直接叫 `jira` 或 `db`。
+3. **把用户级 MCP 命名规则和插件级命名空间混为一谈，或起名太泛缺乏辨识度**
+   虽然 Antigravity 会自动为插件内的 MCP Server 加上 `<plugin>_<server>` 前缀（例如 `local-k3s-mcp_db`）来避免与其他插件冲突，但**用户级 `~/.gemini/config/mcp_config.json` 仍是扁平全局命名空间**，直接起 `db`、`api` 容易覆盖本地已有服务；同时在插件里即便自动加了前缀，如果多个环境共用相近插件名，清晰的语义命名（如 `readonly-db`、`release-jira`）也能显著降低模型选错工具的概率。
 
 4. **跳过 `agy plugin validate --strict` 直接发团队或提 Marketplace**
    加载器对 `plugin.json` 的容错策略非常“安静”：未知顶层字段静默丢弃、非法 `logo` URL 静默不显示、超过 3 条的 `suggestedPrompts` 静默截断、缺 `version` 导致上架被拒。这些肉眼扫 JSON 极容易漏掉，把 `agy plugin validate . --strict` 写进仓库 CI 是最便宜的保险。
