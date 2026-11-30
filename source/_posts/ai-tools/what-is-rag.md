@@ -1,13 +1,13 @@
 ---
 title: 一文搞懂 RAG：让 AI 拥有"记忆外挂"的技术原理
 date: 2026-04-07 14:05:00
-updated: 2026-04-07 14:00:00
+updated: 2026-11-30 21:35:00
 tags:
   - 上下文与规则
   - 工程化实战
 categories:
   - AI 工具系列
-description: RAG（检索增强生成）是让大模型在回答前先"查资料"的技术。本文参考 Anthropic 官方 Cookbook，用最通俗的方式讲清楚它的原理、实现和优化方法。
+description: RAG（检索增强生成）是让大模型在回答前先"查资料"的技术。本文参考 Anthropic 官方 Cookbook，拆解 RAG 原理、最小实现、Contextual Retrieval 优化，并对比为什么 Claude Code 更偏向 grep/glob + 上下文工程。
 cover: /img/covers/claude-workflow.webp
 source_url: https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide
 ---
@@ -36,7 +36,7 @@ RAG（Retrieval-Augmented Generation，检索增强生成）就是来解决这�
 
 RAG 的工作流程分三步：**检索 → 增强 → 生成**。
 
-```
+```text
 用户提问
   ↓
 [1. 检索 Retrieval]  把问题变成向量，在知识库中找最相关的内容
@@ -85,14 +85,23 @@ documents = [
     # ... 更多文档片段
 ]
 
-# 2. 向量化并存入知识库
+# 2. 向量化并存入知识库（文档侧标注 input_type="document"）
 vo = voyageai.Client()
-doc_embeddings = vo.embed(documents, model="voyage-3").embeddings
+doc_embeddings = np.asarray(
+    vo.embed(documents, model="voyage-3", input_type="document").embeddings,
+    dtype=np.float32,
+)
+# 显式做 L2 归一化：只有单位向量的点积才严格等价于余弦相似度
+doc_embeddings = doc_embeddings / np.linalg.norm(doc_embeddings, axis=1, keepdims=True)
 
 # 3. 检索：把用户问题也向量化，找最相似的文档
 def retrieve(query, top_k=2):
-    query_embedding = vo.embed([query], model="voyage-3").embeddings[0]
-    similarities = np.dot(doc_embeddings, query_embedding)  # 余弦相似度
+    query_vec = np.asarray(
+        vo.embed([query], model="voyage-3", input_type="query").embeddings[0],
+        dtype=np.float32,
+    )
+    query_vec = query_vec / np.linalg.norm(query_vec)
+    similarities = np.dot(doc_embeddings, query_vec)  # 单位向量点积 = 余弦相似度
     top_indices = np.argsort(similarities)[-top_k:][::-1]
     return [documents[i] for i in top_indices]
 
@@ -127,7 +136,7 @@ print(answer("RAG 是什么？"))
 | 增强 | `answer()` 中拼接 prompt | 把检索到的文档片段塞进 prompt 作为上下文 |
 | 生成 | `client.messages.create()` | Claude 基于上下文生成回答 |
 
-> 💬 hippo：这个最小系统用 NumPy 手动计算相似度，生产环境请用向量数据库（Pinecone、Chroma 等）。但核心逻辑就是这样——**检索相关内容，塞进 prompt，让模型回答**。没有魔法。
+> 💬 hippo：有两个工程小细节值得顺手养成习惯：一是 `np.dot` 只有在向量已经 **L2 归一化（单位长度）** 时才等价于余弦相似度（`voyage-3` 默认输出归一化向量，但换用其他模型时不做归一化结果会漂移）；二是生产环境请用向量数据库（Pinecone、Chroma、pgvector 等），核心逻辑依然是——**检索相关内容，塞进 prompt，让模型回答**，没有魔法。
 
 ---
 
@@ -150,21 +159,42 @@ print(answer("RAG 是什么？"))
 **解法**：先广搜（取 top-20 甚至更多），再用 LLM 对候选结果重新排序，只保留最相关的 top-k。
 
 ```python
+import re
+
 def rerank(query, candidates, top_k=3):
-    """用 Claude 对候选结果重新排序"""
+    """用 Claude 对候选结果重新排序，并兼容模型输出格式波动"""
+    if not candidates:
+        return []
+
     prompt = f"""对以下文档片段按与问题的相关性排序。
 问题：{query}
 候选片段：
 {chr(10).join(f'{i+1}. {c}' for i, c in enumerate(candidates))}
 返回最相关的 {top_k} 个片段编号，用逗号分隔。只返回数字。"""
 
-    response = client.messages.create(
-        model="claude-sonnet-4-6",
-        max_tokens=64,
-        messages=[{"role": "user", "content": prompt}]
-    )
-    indices = [int(x.strip()) - 1 for x in response.content[0].text.split(",")]
-    return [candidates[i] for i in indices[:top_k]]
+    try:
+        response = client.messages.create(
+            model="claude-sonnet-4-6",
+            max_tokens=64,
+            messages=[{"role": "user", "content": prompt}]
+        )
+        raw_text = response.content[0].text
+    except Exception:
+        # API 失败时回退到粗排结果，避免阻塞主链路
+        return candidates[:top_k]
+
+    # 用正则提取数字并做去重和越界校验，防止 LLM 多输出解释文字导致崩溃
+    seen = set()
+    selected = []
+    for num in re.findall(r"\d+", raw_text):
+        idx = int(num) - 1
+        if 0 <= idx < len(candidates) and idx not in seen:
+            seen.add(idx)
+            selected.append(candidates[idx])
+            if len(selected) == top_k:
+                break
+
+    return selected if selected else candidates[:top_k]
 ```
 
 ### 4.3 Contextual Retrieval（Anthropic 官方推荐）
@@ -230,7 +260,31 @@ def contextualize(chunk, full_document):
 
 ---
 
-## 六、总结
+## 六、延伸思考：为什么 Claude Code 不采用传统向量 RAG？
+
+前面我们把“代码库问答”列进了 RAG 场景，但如果你用过 Claude Code 或 Antigravity（AGY），会发现一个很反直觉的事实：**它们并不在本地给你建向量数据库，而是直接用 `grep`、`glob`、`read_file` 等工具实时翻代码。**
+
+这不是偷懒，而是代码仓库与普通文档知识库的工程特性完全不同：
+
+1. **代码变更极高频，向量索引天然滞后**：改完一行代码、切一个 Git 分支，本地文件立刻变了。维护一份实时同步的向量索引成本高、容易读到脏数据；而 `ripgrep` / `glob` 直接扫磁盘，毫秒级响应且永远是最新状态。
+2. **固定分块会撕碎代码语义**：代码强依赖精确的符号定义、类型声明、调用链与跨文件 `import`。按 token 长度切块很容易把函数签名和实现切开，或者漏掉关键的中间件/配置文件；让 Agent 先 `grep` 找到符号，再顺着调用链整段 `read_file`，上下文更完整。
+3. **代码检索更吃“精确字面匹配”而非“模糊语义”**：查 `ErrNotFound` 在哪被处理、哪个路由挂了 `AuthMiddleware`，正则表达式和精确字符串搜索比向量余弦相似度准得多。
+4. **安全与隐私成本更低**：不需要把整个私有代码库切成块上传到第三方 Embedding API 或远程向量库，直接在本地目录按需读取。
+
+这也正好引出了两套检索范式的分工：
+
+| 维度 | 传统向量 RAG（含 Contextual Retrieval） | Agentic 实时检索（`grep`/`glob` + 上下文工程） |
+|------|------------------------------------------|------------------------------------------------|
+| 典型场景 | 企业制度、客服文档、PDF/Wiki 海量非结构化语料 | 实时演进的代码仓库、本地配置文件与日志排查 |
+| 检索强项 | 语义改写匹配（“报销流程”匹配“差旅费用申请”） | 精确符号追踪、顺藤摸瓜多轮下钻 |
+| 数据新鲜度 | 依赖离线/准实时重建索引 | 直接读最新磁盘状态，零滞后 |
+| 成本重心 | 预处理分块、Embedding 与向量库维护 | 运行时上下文窗口管理与 Tool Call 轮次控制 |
+
+> 💬 hippo：在 Coding Agent 里，“把架构地图写进 `CLAUDE.md` / `AGENTS.md` + 让 Agent 用 `grep`/`glob` 自己查最新代码”，本质上就是一种更轻量的 **Agentic 检索与上下文工程**。想进一步看 Coding Agent 的循环与脚手架设计，可以延伸阅读 [Claude Code 的工作原理](/2026/03/25/ai-tools/official-docs/how-claude-code-works/) 和 [深入理解 Agent Harness](/2026/03/31/ai-tools/claude-code-harness-engineering/)。
+
+---
+
+## 七、总结
 
 | 要点 | 一句话 |
 |------|--------|
@@ -238,7 +292,7 @@ def contextualize(chunk, full_document):
 | 核心流程 | 检索（找相关内容）→ 增强（塞进 prompt）→ 生成（基于上下文回答） |
 | 关键组件 | 分块、向量化、向量数据库、语义搜索 |
 | 进阶优化 | 摘要索引、重排序、Contextual Retrieval |
-| 何时不用 | 知识库 < 20 万 token 时，直接塞 prompt |
+| 何时不用 | 知识库 < 20 万 token 直接塞 prompt；高频演进代码库更适合 Agentic 实时检索 |
 
 **推荐资源**：
 

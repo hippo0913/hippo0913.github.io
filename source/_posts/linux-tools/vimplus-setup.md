@@ -1,24 +1,26 @@
 ---
 title: Ubuntu vimplus 安装配置指南
 date: 2026-04-01 15:30:00
-updated: 2026-04-02 10:00:00
+updated: 2026-11-30 21:35:00
 tags:
   - Linux 环境
 categories:
   - Linux 工具
-description: 在 Ubuntu 上从零安装 vimplus，打造开箱即用的 Vim C/C++ 开发环境，包含依赖安装、插件配置、踩坑经验和验证清单。
+description: 在 Ubuntu 上基于 vimplus 搭建并改造 Vim C/C++ 开发环境：用 coc.nvim + clangd 替代默认 YCM，集成 markdown-preview.nvim 与 glow，附依赖安装、自定义配置、踩坑与验证清单。
 cover: /img/covers/linux-tools.webp
 ---
 
-> hippo：想用 Vim 写 C/C++ 但不想一个一个配插件？vimplus 一键搞定。这篇记录完整的安装流程，照着跑就能得到一个趁手的开发环境。
+> hippo：想用 Vim 写 C/C++ 但不想从零配一套插件？我用 `vimplus` 打底，再把补全引擎换成更轻量的 `coc.nvim + clangd`，顺手加上 Markdown 预览。这篇记录完整的安装与改造流程。
 
 ---
 
 ## 一、这是什么东西
 
-[vimplus](https://github.com/chxuan/vimplus) 是 chxuan 开发的一键 Vim C/C++ 开发环境配置方案。它预装了 NERDTree（文件树浏览器）、LeaderF（模糊搜索）、coc.nvim（代码智能补全）等插件，装完就能当轻量 IDE 用。
+[vimplus](https://github.com/chxuan/vimplus) 是 chxuan 开发的一键 Vim C/C++ 配置框架，预装了 NERDTree（文件树浏览器）、LeaderF（模糊搜索）、Tagbar（符号大纲）等基础插件。
 
-本文覆盖从安装依赖到最终验证的完整流程，同时记录了实际使用中遇到的坑和解决办法。
+> **说明（与上游原版的区别）**：上游 `chxuan/vimplus` 已长期未活跃维护，其**原版默认补全引擎是 YouCompleteMe（YCM）**，并不自带 `coc.nvim` 或 Markdown 预览插件。本文的做法是**借用 vimplus 的基础框架与键位布局**，再通过 `~/.vimrc.custom.plugins` / `~/.vimrc.custom.config` 接入 **`coc.nvim` + `clangd`** 以及 **`markdown-preview.nvim` + `glow`**，避免在较新 Ubuntu 上编译 YCM 踩一堆依赖坑。
+
+本文覆盖从安装依赖、拉取框架、自定义插件配置到最终验证的完整流程，同时记录了实际使用中遇到的坑和解决办法。
 
 <!-- more -->
 
@@ -41,7 +43,7 @@ sudo apt install -y \
 | 包名 | 用途 |
 |---|---|
 | build-essential | 编译工具链（gcc、make 等），部分 Vim 插件需要本地编译 |
-| cmake | 构建系统，coc 等插件的依赖组件需要它 |
+| cmake | 构建系统，C/C++ 项目构建及部分需本地编译的 Vim 插件依赖它 |
 | python3-dev | Python 开发头文件，某些插件编译时需要 |
 | fontconfig | 字体管理工具，安装 Nerd Font 后需用它刷新缓存 |
 | universal-ctags | 代码符号索引引擎，tagbar 插件依赖它来生成函数/变量列表 |
@@ -62,7 +64,7 @@ curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 
 # 安装 yarn（markdown-preview.nvim 插件依赖它构建）
-npm install -g yarn
+sudo npm install -g yarn
 
 # 安装 clangd（C/C++ 语言服务器，提供智能补全、跳转、诊断）
 sudo apt install -y clangd
@@ -99,16 +101,41 @@ cd ~/.vimplus
 
 脚本执行完毕后，Vim 的插件管理框架就绑好了。接下来需要安装插件本体。
 
-### 4.2 安装 Vim 插件
+### 4.2 在自定义配置中声明 coc.nvim 与 Markdown 预览插件
+
+原版 `vimplus` 不含 `coc.nvim` 和 `markdown-preview.nvim`，需要在安装脚本生成的自定义文件里显式声明：
+
+```vim
+" 追加到 ~/.vimrc.custom.plugins
+Plug 'neoclide/coc.nvim', {'branch': 'release'}
+Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && yarn install' }
+```
+
+如果不想使用原版自带的 YouCompleteMe（免去耗时的本地 C++ 编译），可以在 `~/.vimrc.custom.plugins` 里用 `UnPlug 'ycm-core/YouCompleteMe'` 禁用它（或直接注释 `~/.vimplus/.vimrc` 中的 YCM 行）。
+
+顺手在 `~/.vimrc.custom.config` 中绑定 `,mp`（浏览器预览）和 `,mv`（终端 `glow` 渲染）以及 `coc.nvim` 跳转键位：
+
+```vim
+" 追加到 ~/.vimrc.custom.config
+" coc.nvim 常用跳转（gd 跳转定义、gr 查看引用）
+nmap <silent> gd <Plug>(coc-definition)
+nmap <silent> gr <Plug>(coc-references)
+
+" Markdown 预览快捷键（默认 leader 为逗号 ,）
+nnoremap <leader>mp :MarkdownPreview<CR>
+nnoremap <leader>mv :!glow %<CR>
+```
+
+### 4.3 安装 Vim 插件
 
 ```bash
 # 批量安装所有插件
 vim -c "PlugInstall" -c "q" -c "q"
 ```
 
-这条命令会打开 Vim，自动执行 `:PlugInstall` 安装 `.vimrc` 中声明的所有插件，安装完自动退出。
+这条命令会打开 Vim，自动执行 `:PlugInstall` 安装 `.vimrc` 及 `.vimrc.custom.plugins` 中声明的所有插件，安装完自动退出。
 
-### 4.3 安装 Nerd Font
+### 4.4 安装 Nerd Font
 
 vimplus 使用 Nerd Font（打补丁的等宽字体，包含编程图标）。安装到用户字体目录：
 
@@ -138,11 +165,11 @@ cat > ~/.vim/coc-settings.json << 'EOF'
 EOF
 ```
 
-然后在 Vim 里安装 coc-clangd 扩展：
+然后在 Vim 里安装 `coc-clangd` 扩展（加 `-sync` 确保安装完成后再退出）：
 
 ```bash
-# 打开任意文件，在 Vim 中执行
-vim -c "CocInstall coc-clangd" -c "q" -c "q"
+# 打开任意文件，同步安装 coc-clangd 后退出
+vim -c "CocInstall -sync coc-clangd" -c "q" -c "q"
 ```
 
 安装完成后，打开一个 C/C++ 文件验证 clangd 是否正常工作：
@@ -161,7 +188,7 @@ vim test.c
 
 `PlugInstall` 安装 markdown-preview.nvim 时，大概率会报类似这样的错误：
 
-```
+```text
 yarn install v1.22.x
 error An unexpected error occurred
 ```
@@ -250,4 +277,4 @@ vim -c "PlugInstall" -c "q" -c "q"
 
 ---
 
-*最后更新：2026-04-02*
+*最后更新：2026-11-30*

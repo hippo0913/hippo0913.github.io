@@ -1,7 +1,7 @@
 ---
 title: Ubuntu 22.04 GNOME 桌面环境配置指南
 date: 2026-04-02 16:00:00
-updated: 2026-04-02 16:00:00
+updated: 2026-11-30 21:35:00
 tags:
   - Linux 环境
 categories:
@@ -46,15 +46,19 @@ gnome-extensions list
 
 ## 三、动画加速
 
-通过环境变量加速窗口动画，不需要额外装扩展：
+通过 GNOME Shell / St 支持的减速因子环境变量加速窗口动画（值小于 `1.0` 即为加速，例如 `0.75` 表示动画耗时缩短到原来的 75%），不需要额外装扩展：
 
 编辑 `/etc/environment`，添加一行：
 
-```
-GNOME_SHELL_ANIMATION_SPEED_FACTOR=0.75
+```ini
+GNOME_SHELL_SLOWDOWN_FACTOR=0.75
 ```
 
-修改后注销重新登录生效。为什么用 `/etc/environment`：GNOME Shell 由 GDM（显示管理器）启动，不走 shell 配置文件，而 `/etc/environment` 由 PAM 读取，对所有登录会话生效。
+修改后注销重新登录生效。为什么用 `/etc/environment`：GNOME Shell 由 GDM（显示管理器）启动，不走 shell 配置文件，而 `/etc/environment` 由 PAM 读取，对所有登录会话生效。如果更喜欢干脆利落地完全关闭动画，也可以直接跑：
+
+```bash
+gsettings set org.gnome.desktop.interface enable-animations false
+```
 
 ---
 
@@ -84,11 +88,12 @@ gsettings set org.gnome.desktop.interface clock-show-seconds true
 
 如果想用 Adw-gtk、Catppuccin 等第三方主题，需要先启用 User Themes 扩展（见下一节）。主题文件放在以下位置：
 
-| 类型 | 路径 |
-|------|------|
-| GTK 主题 | `~/.themes/<主题名>/gtk-4.0/` |
-| Shell 主题 | `~/.themes/<主题名>/gnome-shell/` |
-| 图标主题 | `~/.icons/` |
+| 类型 | 路径 | 说明 |
+|------|------|------|
+| GTK 3 主题 | `~/.themes/<主题名>/gtk-3.0/` | 通过 `gsettings` 的 `gtk-theme` 生效 |
+| GTK 4 / libadwaita 主题 | `~/.config/gtk-4.0/` | 将主题的 `gtk.css`、`gtk-dark.css` 和 `assets/` 复制或软链到此目录 |
+| Shell 主题 | `~/.themes/<主题名>/gnome-shell/` | 需启用 User Themes 扩展后生效 |
+| 图标主题 | `~/.icons/`（或 `~/.local/share/icons/`） | 通过 `icon-theme` 生效 |
 
 应用第三方 Shell 主题：
 
@@ -103,15 +108,27 @@ gsettings set org.gnome.shell.extensions.user-theme name '主题名'
 
 ### 5.1 安装方式
 
-**方式一：浏览器安装（推荐）**
+**方式一：Extension Manager 客户端（最省心，推荐）**
+
+Ubuntu 22.04 官方源自带图形化扩展管理器，不依赖浏览器插件，也不受 Firefox Snap 沙盒通信限制：
 
 ```bash
-sudo apt install gnome-browser-connector
+sudo apt install gnome-shell-extension-manager
 ```
 
-然后访问 https://extensions.gnome.org ，搜索扩展，切换开关即可安装。
+安装后在应用菜单打开 **Extension Manager**，切到 **Browse** 标签即可直接搜索并一键安装扩展。
 
-**方式二：命令行手动安装**
+**方式二：浏览器安装**
+
+Ubuntu 22.04 官方仓库中的主机连接包名为 `chrome-gnome-shell`（注：Ubuntu 22.10 及之后才更名为 `gnome-browser-connector`）：
+
+```bash
+sudo apt install chrome-gnome-shell
+```
+
+安装后给浏览器装上 **GNOME Shell integration** 扩展，再访问 https://extensions.gnome.org 搜索扩展并切换开关即可（如浏览器是 Snap 版遇到无法连接提示，直接用方式一更稳妥）。
+
+**方式三：命令行手动安装**
 
 ```bash
 # 下载扩展 zip
@@ -234,22 +251,24 @@ Ubuntu 22.04 默认 Wayland，但部分扩展（如 Compiz 效果类）在 X11 �
 
 ---
 
-## 八、配置备份
+## 八、配置备份与还原
 
-配好之后建议记录以下信息，方便以后在新环境快速还原：
+配好之后用 `dconf dump` 整份导出 GNOME 配置（比零散跑 `gsettings get` 完整且可直接回放），配合扩展列表一起存下来：
 
 ```bash
 # 导出当前启用的扩展列表
 gnome-extensions list --enabled > ~/gnome-extensions.list
 
-# 导出关键 gsettings（外观、窗口管理）
-gsettings get org.gnome.desktop.interface gtk-theme > ~/gnome-settings.backup
-gsettings get org.gnome.desktop.interface color-scheme >> ~/gnome-settings.backup
-gsettings get org.gnome.desktop.wm.preferences button-layout >> ~/gnome-settings.backup
+# 完整导出 /org/gnome/ 下的桌面与扩展配置
+dconf dump /org/gnome/ > ~/gnome-dconf.ini
 ```
 
-还原时按本文顺序重新执行即可：外观设置 → 安装扩展 → gsettings 配置。
+在新环境装好对应扩展后，一行命令即可恢复全部外观、快捷键与窗口配置：
+
+```bash
+dconf load /org/gnome/ < ~/gnome-dconf.ini
+```
 
 ---
 
-*最后更新：2026-04-02*
+*最后更新：2026-11-30*

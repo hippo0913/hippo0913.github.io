@@ -1,7 +1,7 @@
 ---
 title: 用 Claude Code 从零搭建一个 Go 后端项目
 date: 2026-04-07 12:00:00
-updated: 2026-04-07 12:00:00
+updated: 2026-11-30 21:35:00
 tags:
   - Claude Code
   - 工程化实战
@@ -9,13 +9,13 @@ categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 7
-description: 完整的项目搭建实录：从写 CLAUDE.md 到 API 端点上线，每个环节 Claude Code 帮了什么、我在哪里需要介入。
+description: 用 Claude Code 搭建 Go 1.22 + Gin + GORM 后端的完整工作流示范：从写 CLAUDE.md 到分层骨架、CRUD API、JWT 中间件与本地联调，拆解每个环节 AI 帮了什么、人需要在哪里介入。
 cover: /img/covers/claude-practice.webp
 ---
 
-前面几篇讲了踩坑经验和心法，这篇来一个完整的项目实战。
+前面几篇讲了踩坑经验和心法，这篇用一个完整的 Go 后端工作流示范案例把它们串起来。
 
-我用 Claude Code 搭建了一个 IoT 云平台的 Go 后端，技术栈是 Go 1.22 + Gin + PostgreSQL + GORM，最终交付了数据模型、CRUD API、JWT 中间件、WebSocket 通信。这篇文章记录整个过程：每个步骤贴出真实代码，哪些地方踩了坑、怎么改的，以及哪些环节 Claude 帮不上忙。
+技术栈选的是 **Go 1.22 + Gin + PostgreSQL + GORM**，目标是把一个 IoT 设备管理后端的首轮核心骨架跑通：**分层目录、数据模型、Device CRUD API、JWT 与日志中间件以及本地联调**（实时推送、告警规则引擎等复杂业务留待后续迭代，不混在首轮脚手架里）。下面按步骤拆解：每一步怎么给 Prompt、贴出关键代码、哪些地方容易踩坑需要人工介入，以及哪些环节 Claude 帮不上忙。
 
 <!-- more -->
 
@@ -64,7 +64,7 @@ Go 后端项目，代码写好一点。
 
 Claude 生成了完整的目录结构和配置文件：
 
-```
+```text
 l4_cloud/
 ├── cmd/server/main.go
 ├── internal/
@@ -99,7 +99,7 @@ clean:
 	rm -rf bin/
 ```
 
-**我做的调整**：入口文件路径从 `cmd/server/main.go` 改成项目根目录（个人习惯），补了 `.env.example` 里缺少的数据库连接字符串。
+**我做的调整**：保留标准 Go 布局 `cmd/server/main.go`（与上面的 `Makefile` 保持一致），顺手补齐了 `.env.example` 里缺少的数据库连接串和 `JWT_SECRET` 占位项。
 
 **耗时**：5 分钟（纯手写至少 30 分钟）
 
@@ -111,20 +111,13 @@ clean:
 
 > 定义以下数据模型：Device（设备，包含 name、type、status 字段）、SensorData（传感器数据，包含 device_id、temperature、humidity、timestamp）。用 GORM 的标准写法，参考 CLAUDE.md 里的分层结构。
 
-Claude 生成的 Device 模型：
+调整后的 Device 模型：
 
 ```go
 // internal/model/device.go
 package model
 
 import "gorm.io/gorm"
-
-type Device struct {
-    gorm.Model
-    Name     string `json:"name" gorm:"not null"`
-    Type     string `json:"type" gorm:"not null"`
-    Status   string `json:"status" gorm:"default:'offline'"`
-}
 
 type DeviceStatus string
 
@@ -133,9 +126,25 @@ const (
     DeviceStatusOffline DeviceStatus = "offline"
     DeviceStatusAlarm   DeviceStatus = "alarm"
 )
+
+func (s DeviceStatus) IsValid() bool {
+    switch s {
+    case DeviceStatusOnline, DeviceStatusOffline, DeviceStatusAlarm:
+        return true
+    default:
+        return false
+    }
+}
+
+type Device struct {
+    gorm.Model
+    Name   string       `json:"name" gorm:"not null"`
+    Type   string       `json:"type" gorm:"not null"`
+    Status DeviceStatus `json:"status" gorm:"type:varchar(20);default:'offline'"`
+}
 ```
 
-**踩坑 1：Status 字段类型**。Claude 一开始用 `string`，这没问题但不够安全。我改成自定义枚举类型 `DeviceStatus`，并在上层 service 做校验，防止写入任意字符串。
+**踩坑 1：Status 字段类型**。Claude 一开始直接把 `Status` 写成了裸 `string`，虽然能跑但没有类型约束。我改成了自定义枚举类型 `DeviceStatus` 并补上 `IsValid()`，在 service 层校验状态值，防止写入任意字符串。
 
 **踩坑 2：SensorData 的 timestamp 重复**。`gorm.Model` 自带 `CreatedAt`，而 SensorData 业务上需要一个独立的采集时间戳。Claude 自动加的 `Timestamp` 字段跟 `CreatedAt` 语义重叠，我去掉了 `Timestamp`，改用 `gorm.Model` 自带的时间：
 
@@ -195,34 +204,42 @@ func (h *DeviceHandler) List(c *gin.Context) {
 
 ```go
 // internal/errors/errors.go
+package errors
+
+import (
+    "net/http"
+
+    "github.com/gin-gonic/gin"
+)
+
 type AppError struct {
-    Code    int    `json:"code"`
-    Message string `json:"message"`
+    HTTPStatus int    `json:"-"`
+    Code       int    `json:"code"`
+    Message    string `json:"message"`
 }
 
 func Respond(c *gin.Context, err *AppError) {
-    c.JSON(http.StatusBadRequest, err)
+    status := err.HTTPStatus
+    if status == 0 {
+        status = http.StatusInternalServerError
+    }
+    c.JSON(status, err)
 }
 
 var (
-    ErrBadRequest = &AppError{Code: 40001, Message: "请求参数错误"}
-    ErrNotFound   = &AppError{Code: 40401, Message: "资源不存在"}
-    ErrInternal   = &AppError{Code: 50001, Message: "服务内部错误"}
+    ErrBadRequest = &AppError{HTTPStatus: http.StatusBadRequest, Code: 40001, Message: "请求参数错误"}
+    ErrNotFound   = &AppError{HTTPStatus: http.StatusNotFound, Code: 40401, Message: "资源不存在"}
+    ErrInternal   = &AppError{HTTPStatus: http.StatusInternalServerError, Code: 50001, Message: "服务内部错误"}
 )
 ```
 
-**改动 1：分页默认值**。Claude 生成的 `page` 默认值是 `0`，但页码从 0 开始违反直觉，我改成了 `1`：
+**改动 1：HTTP 状态码不能写死 400**。初版 `Respond()` 直接硬编码了 `http.StatusBadRequest`，导致 `ErrNotFound` 和 `ErrInternal` 也会返回 HTTP 400。给 `AppError` 加上不参与 JSON 序列化的 `HTTPStatus` 字段后，业务码与 HTTP 状态码才能一一对应。
+
+**改动 2：分页默认值与边界检查**。Claude 生成的 `page` 默认值是 `0`，但页码从 0 开始违反直觉，而且传入负数时会直接透传到数据库查询，改成默认 `1` 并加上边界保护：
 
 ```go
-// 改动前
-page, _ := strconv.Atoi(c.DefaultQuery("page", "0"))
-// 改动后
 page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
-```
-
-**改动 2：边界检查**。原代码在 `page` 和 `pageSize` 传入负数时会直接透传到数据库查询，加了一行校验：
-
-```go
+pageSize, _ := strconv.Atoi(c.DefaultQuery("page_size", "20"))
 if page < 1 {
     page = 1
 }
@@ -231,7 +248,7 @@ if pageSize < 1 || pageSize > 100 {
 }
 ```
 
-**测试代码**（mock repository）：
+**测试代码**（mock repository，注意分页越界保护，避免 `start > len(m.devices)` 触发 slice panic）：
 
 ```go
 // internal/handler/device_test.go
@@ -240,12 +257,19 @@ type mockRepo struct {
 }
 
 func (m *mockRepo) List(page, pageSize int) ([]model.Device, int64, error) {
+    total := int64(len(m.devices))
     start := (page - 1) * pageSize
+    if start < 0 {
+        start = 0
+    }
+    if start >= len(m.devices) {
+        return []model.Device{}, total, nil
+    }
     end := start + pageSize
     if end > len(m.devices) {
         end = len(m.devices)
     }
-    return m.devices[start:end], int64(len(m.devices)), nil
+    return m.devices[start:end], total, nil
 }
 ```
 
@@ -366,13 +390,21 @@ curl http://localhost:8080/api/v1/devices?page=1&page_size=10 \
   -H "Authorization: Bearer <token>"
 ```
 
-**踩坑：JSON tag 拼写错误**。接口返回 `{"devie_id": 1}` 而不是 `device_id`。原因是 SensorData 结构体的 JSON tag 写成了 `` `json:"devie_id"` ``。这类 typo 人类肉眼容易漏，但 curl 跑一遍立刻暴露。
+**踩坑：JSON tag 拼写错误**。初版联调时接口返回了 `{"devie_id": 1}` 而不是 `device_id`，原因是最初生成的 `SensorData` 结构体 JSON tag 写成了 `` `json:"devie_id"` ``（上面第 2 步贴的是修复后的版本）。这类 typo 肉眼很容易漏，curl 跑一遍立刻暴露。
 
-**踩坑：空指针边界**。查询单个设备时，如果 ID 不存在，repository 返回的 `nil` 在 handler 里没有检查就直接序列化了。补了一层判断：
+**踩坑：空记录与数据库错误混为一谈**。查询单个设备时，如果把所有 `err != nil` 一股脑返回 404，会掩盖真正的数据库连接故障；而如果 repository 某些分支返回 `(nil, nil)`，直接序列化也会出问题。改成明确区分 `gorm.ErrRecordNotFound` 与内部错误，并兜底检查 `device == nil`：
 
 ```go
 device, err := h.service.GetByID(id)
 if err != nil {
+    if stderrors.Is(err, gorm.ErrRecordNotFound) {
+        errors.Respond(c, errors.ErrNotFound)
+        return
+    }
+    errors.Respond(c, errors.ErrInternal)
+    return
+}
+if device == nil {
     errors.Respond(c, errors.ErrNotFound)
     return
 }
