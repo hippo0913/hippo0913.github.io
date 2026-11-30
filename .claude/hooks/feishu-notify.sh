@@ -33,7 +33,10 @@ fi
 TOOL_COUNT=$(get_tool_count)
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
 
-WEBHOOK_URL="https://open.feishu.cn/open-apis/bot/v2/hook/ac24e858-eecf-41b1-bbed-0fdce9029fad"
+WEBHOOK_URL="${FEISHU_WEBHOOK_URL:-}"
+if [ -z "$WEBHOOK_URL" ]; then
+  exit 0
+fi
 
 curl -s -X POST "$WEBHOOK_URL" \
   -H "Content-Type: application/json" \
