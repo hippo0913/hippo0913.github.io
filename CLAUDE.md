@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## 项目信息
 
 - **框架**: Hexo 7.3.0 + Butterfly 5.5.4 主题
-- **博客地址**: https://hippo0913.github.io
+- **博客地址**: https://hippo0913.com
 - **本地路径**: ~/hippo/blog/hippo0913.github.io
 - **部署方式**: git push → GitHub Actions 自动构建上线（约1分钟）
 
@@ -106,7 +106,7 @@ GitHub Actions 配置在 `.github/workflows/pages.yml`：
 - 推送 master 分支自动触发构建
 - 使用 Node.js 20 环境
 - 构建产物上传至 GitHub Pages
-- 部署后约 1 分钟可访问 https://hippo0913.github.io
+- 部署后约 1 分钟可访问 https://hippo0913.com
 
 ---
 
@@ -125,7 +125,7 @@ git push
 - 修改文章：`post: 修改描述`
 - 配置/重构：`docs:` / `refactor:` / `feat:` 等
 
-推送后约 1 分钟自动上线 https://hippo0913.github.io
+推送后约 1 分钟自动上线 https://hippo0913.com
 
 ---
 
@@ -147,7 +147,7 @@ git push
 1. **先理解再动手**：收到写作需求后，先列出文章大纲让我确认，再开始写正文
 2. **不要假设**：不确定分类/标签时，直接问我
 3. **一次一件事**：不要同时创建多篇文章，完成一篇确认后再写下一篇
-4. **自动提交推送（不接受本地预览）**：文章或配置修改完成后，不向用户提供本地预览，直接本地构建校验后自动 `commit` + `push` 上线，等待部署完成后直接给出线上链接（`https://hippo0913.github.io/...`）
+4. **自动提交推送（不接受本地预览）**：文章或配置修改完成后，不向用户提供本地预览，直接本地构建校验后自动 `commit` + `push` 上线，等待部署完成后直接给出线上链接（`https://hippo0913.com/...`）
 
 ---
 

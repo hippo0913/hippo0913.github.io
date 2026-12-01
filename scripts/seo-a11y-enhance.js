@@ -1,6 +1,6 @@
 'use strict'
 
-const SITE_URL = 'https://hippo0913.github.io'
+const SITE_URL = 'https://hippo0913.com'
 
 function decodeEntities(str) {
   return String(str || '')

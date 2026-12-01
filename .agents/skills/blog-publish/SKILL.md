@@ -73,4 +73,4 @@ git push origin master
 
 2. 推送后会由 `.github/workflows/pages.yml` 自动构建上线（约 1 分钟）。
 3. 完成后直接给出可点击的线上链接：
-   `https://hippo0913.github.io/YYYY/MM/DD/<slug>/`
+   `https://hippo0913.com/YYYY/MM/DD/<slug>/`
