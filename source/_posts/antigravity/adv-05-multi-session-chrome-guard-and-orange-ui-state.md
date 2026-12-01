@@ -319,5 +319,6 @@ def forward_signal(signum: int, _frame: object) -> None:
 ## 系列导航
 
 - 上一篇：[本机 AGY 环境备份、跨平台改造与新机一键初始化实战](/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/)
+- 下一篇：[从单机配置到跨机工程化：项目级极速门禁、三插件拆分与按需启停实战](/2026/12/01/antigravity/adv-06-stop-hook-quality-gate-and-three-plugin-architecture/)
 - 目录：[Google Antigravity（AGY）工程化实战 · 目录](/2026/11/28/antigravity/antigravity-advanced-series-index/)
 - 基础系列：[Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)
