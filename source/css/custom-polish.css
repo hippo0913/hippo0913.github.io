@@ -78,6 +78,47 @@
   box-shadow: none;
 }
 
+/* 侧边栏个人名片 GitHub 按钮：浅/暗色均保持清晰边框、高对比度与柔和悬停 */
+#aside-content .card-info #card-info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  border-radius: 8px;
+  background-color: #2563eb;
+  border: 1px solid #2563eb;
+  color: #ffffff;
+  font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+#aside-content .card-info #card-info-btn::before {
+  display: none;
+}
+
+#aside-content .card-info #card-info-btn:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.22);
+}
+
+[data-theme="dark"] #aside-content .card-info #card-info-btn {
+  background-color: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.42);
+  color: #e6edf3;
+}
+
+[data-theme="dark"] #aside-content .card-info #card-info-btn:hover {
+  background-color: rgba(59, 130, 246, 0.28);
+  border-color: #60a5fa;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+}
+
 /* ==========================================================================
    2. 侧边栏公告：四大专栏导流列表
    ========================================================================== */

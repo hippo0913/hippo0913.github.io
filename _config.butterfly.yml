@@ -53,8 +53,7 @@ code_blocks:
 # Formal:
 #   icon: link || the description || color
 social:
-  fab fa-github: https://github.com/hippo0913 || GitHub
-  fas fa-rss: /atom.xml || RSS 订阅 || '#f59e0b'
+  # 侧边栏名片已有独立 GitHub 按钮，页脚已提供清晰的 RSS 订阅与 GitHub 文字入口，此处留空避免重复图标
 
 # --------------------------------------
 # Image Settings
@@ -298,7 +297,7 @@ aside:
     button:
       enable: true
       icon: fab fa-github
-      text: Follow Me
+      text: GitHub 主页
       link: https://github.com/hippo0913
   card_announcement:
     enable: true
@@ -306,7 +305,7 @@ aside:
       <div class="announcement-intro">专注 <strong>Antigravity</strong> 与 <strong>Claude Code</strong> 真实工作流沉淀，4 大专栏均已完结：</div>
       <ul class="announcement-links">
         <li><a href="/2026/11/28/antigravity/antigravity-series-index/">Antigravity 实战笔记（15 篇）</a></li>
-        <li><a href="/2026/11/28/antigravity/antigravity-advanced-series-index/">Antigravity 工程化实战（5 篇）</a></li>
+        <li><a href="/2026/11/28/antigravity/antigravity-advanced-series-index/">Antigravity 工程化实战（6 篇）</a></li>
         <li><a href="/2026/03/12/ai-tools/claude-code-series-index/">Claude Code 入门到上手（32 篇）</a></li>
         <li><a href="/2026/04/07/ai-tools/claude-code-advanced-series-index/">Claude Code 实战进阶（10 篇）</a></li>
       </ul>
@@ -1091,7 +1090,7 @@ inject:
     - <link rel="dns-prefetch" href="https://events.vercount.one">
     - <link rel="stylesheet" href="/css/widescreen.css?v=20261201">
     - <link rel="stylesheet" href="/css/table-polish.css?v=20261201">
-    - <link rel="stylesheet" href="/css/custom-polish.css?v=20261201c">
+    - <link rel="stylesheet" href="/css/custom-polish.css?v=20261201d">
   bottom:
     - <script defer src="/js/toc-sync.js?v=20261201"></script>
     - <script defer src="/js/reading-progress.js?v=20261201"></script>
