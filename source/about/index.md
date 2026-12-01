@@ -39,7 +39,7 @@ updated: 2026-11-30 21:30:00
 
 ### [Google Antigravity（AGY）工程化实战 · 目录](/2026/11/28/antigravity/antigravity-advanced-series-index/)
 
-不讲官方说明书，专门记录把 `agy` CLI 落到日常多仓库、SSH、重型 MCP、多会话并发控制与跨机备份环境里的工程化脚本、配置取舍与踩坑复盘。共 5 篇。
+不讲官方说明书，专门记录把 `agy` CLI 落到日常多仓库、SSH、重型 MCP、多会话并发控制与跨机备份环境里的工程化脚本、配置取舍与踩坑复盘。共 6 篇。
 
 ### [Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)
 
