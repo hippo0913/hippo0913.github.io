@@ -1,26 +1,42 @@
 /* 文章页宽屏——仅当 #body-wrap 内包含 #post 时生效 */
-/* 双栏模式收敛至 1280px（正文约 880px 黄金列宽），单栏聚焦模式保持 920px 最佳阅读宽度 */
+/* 双栏模式保持克制的 1320px，通过定宽 280px 侧栏 + Flex 弹性分配把浪费空间还给正文（黄金净宽 ~923px） */
 
 html:not(.hide-aside) #body-wrap:has(#post) > .layout {
-  max-width: min(92vw, 1280px) !important;
+  max-width: min(94vw, 1320px) !important;
 }
 
 html.hide-aside #body-wrap:has(#post) > .layout {
-  max-width: min(92vw, 920px) !important;
+  max-width: min(92vw, 960px) !important;
 }
 
-/* 限制宽屏下侧边栏最大宽度，避免过度挤压正文区域 */
-#body-wrap:has(#post) #aside-content {
-  max-width: 320px;
+/* 桌面端解除 Butterfly 默认 74%/26% 固定占比死锁 */
+@media (min-width: 901px) {
+  html:not(.hide-aside) #body-wrap:has(#post) > .layout > #post {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    padding: 44px 36px;
+  }
+
+  html.hide-aside #body-wrap:has(#post) > .layout > #post {
+    width: 100%;
+    padding: 44px 40px;
+  }
+
+  #body-wrap:has(#post) #aside-content {
+    flex: 0 0 280px;
+    width: 280px;
+    max-width: 280px;
+  }
 }
 
 /* 对齐宽屏下顶部文章标题区与正文容器左右边缘 */
 html:not(.hide-aside) #body-wrap:has(#post) #page-header.post-bg #post-info {
-  max-width: min(92vw, 1280px);
+  max-width: min(94vw, 1320px);
 }
 
 html.hide-aside #body-wrap:has(#post) #page-header.post-bg #post-info {
-  max-width: min(92vw, 920px);
+  max-width: min(92vw, 960px);
 }
 
 #body-wrap:has(#post) #article-container {

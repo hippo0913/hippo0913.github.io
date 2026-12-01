@@ -192,6 +192,31 @@
   margin-top: 0;
 }
 
+/* TOC 目录精修：隐藏文末非正文章节“系列导航”，并将激活态改为 VitePress 柔和左蓝条 */
+#card-toc .toc-item:has(> a.toc-link[href="#%E7%B3%BB%E5%88%97%E5%AF%BC%E8%88%AA"]),
+#card-toc .toc-item:has(> a.toc-link[href="#系列导航"]) {
+  display: none;
+}
+
+#card-toc .toc-content .toc-link {
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  padding: 3px 10px;
+}
+
+#card-toc .toc-content .toc-link.active {
+  background: rgba(37, 99, 235, 0.09);
+  color: #2563eb;
+  border-left-color: #2563eb;
+  font-weight: 600;
+}
+
+[data-theme="dark"] #card-toc .toc-content .toc-link.active {
+  background: rgba(56, 189, 248, 0.14);
+  color: #38bdf8;
+  border-left-color: #38bdf8;
+}
+
 /* ==========================================================================
    4. 首页卡片悬停反馈与 4 篇置顶专栏目录徽章高亮
    ========================================================================== */
@@ -316,6 +341,43 @@
 
 [data-theme="dark"] #article-container blockquote {
   border-left-color: #484f58;
+}
+
+/* 文末“系列导航”卡片化（零改 Markdown，与下方版权框保持统一视觉语言） */
+#article-container h2#系列导航 {
+  margin: 2em 0 0;
+  padding: 12px 18px 6px;
+  font-size: 1.04em;
+  border: 1px solid var(--card-border-color);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  background: #f8fafc;
+  cursor: default;
+}
+
+#article-container h2#系列导航::after {
+  content: none;
+}
+
+#article-container h2#系列导航 + ul {
+  margin: 0 0 1.5em;
+  padding: 4px 18px 14px;
+  list-style: none;
+  border: 1px solid var(--card-border-color);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  background: #f8fafc;
+}
+
+#article-container h2#系列导航 + ul li {
+  margin: 5px 0;
+  line-height: 1.65;
+  font-size: 0.94em;
+}
+
+[data-theme="dark"] #article-container h2#系列导航,
+[data-theme="dark"] #article-container h2#系列导航 + ul {
+  background: #0d1117;
 }
 
 /* ==========================================================================
