@@ -56,7 +56,8 @@
 #recent-posts .recent-post-item,
 #aside-content .card-widget,
 .layout > #post,
-.layout > #page,
+.layout > #page:not(:has(.error-content)),
+.layout > #page .error-content,
 .layout > #archive,
 .layout > #category,
 .layout > #tag {
