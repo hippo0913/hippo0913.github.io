@@ -1,6 +1,85 @@
-/* 现代技术博客细粒度视觉润色（Phase 2 & 3） */
+/* 现代技术博客轻量工程化视觉润色（对标 Chirpy / VitePress / GitHub Dark） */
 
-/* 1. 侧边栏公告：四大专栏导流列表 */
+/* ==========================================================================
+   1. 全局现代冷灰（浅色）与 GitHub Dark（暗色）色板与卡片边框体系
+   ========================================================================== */
+:root {
+  --global-bg: #f8fafc;
+  --card-bg: #ffffff;
+  --font-color: #1e293b;
+  --text-highlight-color: #0f172a;
+  --card-meta: #64748b;
+  --card-border-color: #e2e8f0;
+  --card-box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
+  --card-hover-box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --blockquote-color: #475569;
+  --blockquote-bg: #f1f5f9;
+  --toc-link-color: #475569;
+  --hl-bg: #161b22;
+  --hltools-bg: #1c2128;
+  --hltools-color: #8b949e;
+  --hlnumber-bg: #161b22;
+  --hlnumber-color: #6e7681;
+  --hl-color: #e6edf3;
+  --hlscrollbar-bg: #30363d;
+  --hlexpand-bg: linear-gradient(180deg, rgba(22, 27, 34, 0.6), rgba(22, 27, 34, 0.95));
+}
+
+[data-theme="dark"] {
+  --global-bg: #0d1117;
+  --card-bg: #161b22;
+  --font-color: #e6edf3;
+  --text-highlight-color: #f0f6fc;
+  --card-meta: #8b949e;
+  --card-border-color: #30363d;
+  --sidebar-bg: #0d1117;
+  --sidebar-menu-bg: #161b22;
+  --search-bg: #161b22;
+  --search-input-color: #e6edf3;
+  --search-a-color: #e6edf3;
+  --card-box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --card-hover-box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --blockquote-color: #9ca3af;
+  --blockquote-bg: rgba(110, 118, 129, 0.12);
+  --toc-link-color: #8b949e;
+  --hl-bg: #161b22;
+  --hltools-bg: #1c2128;
+  --hltools-color: #8b949e;
+  --hlnumber-bg: #161b22;
+  --hlnumber-color: #6e7681;
+  --hl-color: #e6edf3;
+  --hlscrollbar-bg: #30363d;
+  --hlexpand-bg: linear-gradient(180deg, rgba(22, 27, 34, 0.6), rgba(22, 27, 34, 0.95));
+}
+
+/* 卡片统一 1px 细腻边框，替代厚重阴影 */
+#recent-posts > .recent-post-item,
+#aside-content .card-widget,
+.layout > #post,
+.layout > #page,
+.layout > #archive,
+.layout > #category,
+.layout > #tag {
+  border: 1px solid var(--card-border-color);
+}
+
+/* 固定导航栏微调：浅/暗色均保持通透冷灰底与极细底边 */
+#page-header.nav-fixed #nav {
+  background: rgba(248, 250, 252, 0.86);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="dark"] #page-header.nav-fixed #nav,
+[data-theme="dark"] #page-header.not-top-img #nav {
+  background: rgba(13, 17, 23, 0.86);
+  border-bottom: 1px solid rgba(48, 54, 61, 0.85);
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   2. 侧边栏公告：四大专栏导流列表
+   ========================================================================== */
 #aside-content .card-announcement .announcement-intro {
   font-size: 0.92em;
   line-height: 1.6;
@@ -23,48 +102,257 @@
   font-size: 0.88em;
   line-height: 1.45;
   color: var(--font-color);
-  background: rgba(37, 99, 235, 0.08);
+  background: rgba(37, 99, 235, 0.07);
   border: 1px solid rgba(37, 99, 235, 0.16);
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 #aside-content .card-announcement .announcement-links li a:hover {
-  background: rgba(37, 99, 235, 0.16);
+  background: rgba(37, 99, 235, 0.14);
   border-color: rgba(37, 99, 235, 0.42);
   color: var(--btn-bg);
   transform: translateX(2px);
 }
 
 [data-theme="dark"] #aside-content .card-announcement .announcement-links li a {
-  background: rgba(59, 130, 246, 0.12);
+  background: rgba(59, 130, 246, 0.1);
   border-color: rgba(59, 130, 246, 0.24);
 }
 
 [data-theme="dark"] #aside-content .card-announcement .announcement-links li a:hover {
-  background: rgba(59, 130, 246, 0.22);
+  background: rgba(59, 130, 246, 0.2);
   border-color: rgba(56, 189, 248, 0.55);
   color: #7dd3fc;
 }
 
-/* 2. 侧边栏系列文章卡片：限高可滚动，避免 30+ 篇系列拉爆侧边栏 */
+/* 关闭公告小喇叭持续抖动动画，保持阅读界面安静 */
+#aside-content .card-announcement .announcement_icon,
+#aside-content .card-announcement .fa-shake {
+  animation: none !important;
+}
+
+/* ==========================================================================
+   3. 侧边栏优化：单色药丸标签云、系列卡片限高、文章页 TOC 首屏置顶
+   ========================================================================== */
+#aside-content .card-tags .card-tag-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#aside-content .card-tags .card-tag-cloud a {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.84em !important;
+  line-height: 1.35;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: var(--font-color) !important;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+#aside-content .card-tags .card-tag-cloud a:hover {
+  color: #2563eb !important;
+  background: rgba(37, 99, 235, 0.1);
+  border-color: rgba(37, 99, 235, 0.35);
+}
+
+[data-theme="dark"] #aside-content .card-tags .card-tag-cloud a {
+  color: #c9d1d9 !important;
+  background: rgba(110, 118, 129, 0.14);
+  border-color: #30363d;
+}
+
+[data-theme="dark"] #aside-content .card-tags .card-tag-cloud a:hover {
+  color: #60a5fa !important;
+  background: rgba(59, 130, 246, 0.18);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+/* 侧边栏系列文章卡片：限高可滚动，避免 30+ 篇系列拉爆侧边栏 */
 #aside-content .card-post-series .aside-list {
   max-height: 360px;
   overflow-y: auto;
   padding-right: 4px;
 }
 
-/* 3. 首页文章卡片克制悬停反馈 */
+/* 文章页隐藏个人名片与公告，让右侧首屏直接呈现 TOC 目录与系列导航 */
+#body-wrap:has(#post) #aside-content > .card-info,
+#body-wrap:has(#post) #aside-content > .card-announcement {
+  display: none;
+}
+
+#body-wrap:has(#post) #aside-content > .sticky_layout {
+  margin-top: 0;
+}
+
+#body-wrap:has(#post) #aside-content > .sticky_layout > .card-widget:first-child {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   4. 首页卡片悬停反馈与 4 篇置顶专栏目录徽章高亮
+   ========================================================================== */
 #recent-posts > .recent-post-item {
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 #recent-posts > .recent-post-item:hover {
   transform: translateY(-2px);
+  border-color: rgba(37, 99, 235, 0.32);
 }
 
-/* 4. 暗色模式下保障侧边栏社交图标与正文链接高对比度 */
+[data-theme="dark"] #recent-posts > .recent-post-item:hover {
+  border-color: rgba(96, 165, 250, 0.42);
+}
+
+/* 精准高亮首页置顶的 4 篇系列目录卡片 */
+#recent-posts > .recent-post-item:has(.article-title .sticky) {
+  border-color: rgba(37, 99, 235, 0.28);
+  box-shadow: inset 3px 0 0 #2563eb, var(--card-box-shadow);
+}
+
+[data-theme="dark"] #recent-posts > .recent-post-item:has(.article-title .sticky) {
+  border-color: rgba(59, 130, 246, 0.38);
+  box-shadow: inset 3px 0 0 #3b82f6, var(--card-box-shadow);
+}
+
+#recent-posts .recent-post-item .article-title .sticky {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.56em;
+  line-height: 1.45;
+  vertical-align: 0.14em;
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.1);
+  border: 1px solid rgba(37, 99, 235, 0.26);
+  transform: none;
+}
+
+#recent-posts .recent-post-item .article-title .sticky::after {
+  content: "置顶专栏";
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+[data-theme="dark"] #recent-posts .recent-post-item .article-title .sticky {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.16);
+  border-color: rgba(96, 165, 250, 0.38);
+}
+
+/* ==========================================================================
+   5. 文章正文排版：1.75 行高、H2 通栏底线、悬停 # 锚点与中性灰引用块
+   ========================================================================== */
+#article-container {
+  line-height: 1.75;
+}
+
+#article-container p {
+  margin-bottom: 1.05em;
+}
+
+#article-container h2 {
+  width: 100%;
+  margin: 1.85em 0 0.8em;
+  padding-bottom: 0.36em;
+  border-bottom: 1px solid var(--card-border-color);
+}
+
+#article-container h3 {
+  margin: 1.45em 0 0.65em;
+}
+
+/* 防止点击锚点跳转时被 60px 固定导航栏遮挡 */
+#article-container h2,
+#article-container h3,
+#article-container h4 {
+  scroll-margin-top: 76px;
+}
+
+/* 配合 anchor.click_to_scroll: true，悬停 H2/H3 末尾浮现低调 # 锚点 */
+#article-container h2,
+#article-container h3 {
+  position: relative;
+  cursor: pointer;
+}
+
+#article-container h2::after,
+#article-container h3::after {
+  content: "#";
+  margin-left: 0.4em;
+  font-weight: 500;
+  color: #2563eb;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+
+#article-container h2:hover::after,
+#article-container h3:hover::after {
+  opacity: 0.72;
+}
+
+[data-theme="dark"] #article-container h2::after,
+[data-theme="dark"] #article-container h3::after {
+  color: #60a5fa;
+}
+
+/* 普通引用块改为中性灰，与蓝色 {% note info %} 明确区分 */
+#article-container blockquote {
+  border-left: 3px solid #cbd5e1;
+  background-color: var(--blockquote-bg);
+  color: var(--blockquote-color);
+  border-radius: 0 6px 6px 0;
+  padding: 10px 16px;
+}
+
+[data-theme="dark"] #article-container blockquote {
+  border-left-color: #484f58;
+}
+
+/* ==========================================================================
+   6. 代码块（保留 macStyle 三圆点 + GitHub Dark 边框）与柔和行内代码
+   ========================================================================== */
+#article-container figure.highlight {
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+}
+
+#article-container figure.highlight .highlight-tools {
+  border-bottom: 1px solid rgba(240, 246, 252, 0.08);
+}
+
+/* 仅针对正文行内代码，绝不影响代码块内部 */
+#article-container :not(pre) > code {
+  padding: 1.5px 6px;
+  font-size: 0.88em;
+  color: #0f4c81;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+}
+
+[data-theme="dark"] #article-container :not(pre) > code {
+  color: #93c5fd;
+  background: rgba(110, 118, 129, 0.2);
+  border-color: rgba(110, 118, 129, 0.35);
+}
+
+/* ==========================================================================
+   7. 暗色模式高对比度细节保障
+   ========================================================================== */
 [data-theme="dark"] #aside-content .card-info .card-info-social-icons .social-icon {
-  color: rgba(255, 255, 255, 0.85) !important;
+  color: rgba(230, 237, 243, 0.85) !important;
 }
 
 [data-theme="dark"] #aside-content .card-info .card-info-social-icons .social-icon:hover {
@@ -79,8 +367,25 @@
   color: #93c5fd;
 }
 
-/* 5. 关闭公告小喇叭持续抖动动画，保持阅读界面安静 */
-#aside-content .card-announcement .announcement_icon,
-#aside-content .card-announcement .fa-shake {
-  animation: none !important;
+/* ==========================================================================
+   8. 文章页顶部 2px 极细阅读进度条
+   ========================================================================== */
+#reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 120;
+  pointer-events: none;
+  background: linear-gradient(90deg, #2563eb 0%, #0ea5e9 100%);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+[data-theme="dark"] #reading-progress-bar {
+  background: linear-gradient(90deg, #3b82f6 0%, #38bdf8 100%);
 }

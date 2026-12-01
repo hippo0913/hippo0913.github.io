@@ -184,7 +184,7 @@ subtitle:
 # 5: Info displayed on the cover
 # 6: Masonry layout - Cover on top, info on the bottom
 # 7: Masonry layout - Info displayed on the cover
-index_layout: 3
+index_layout: 1
 
 # Display the article introduction on homepage
 # 1: description
@@ -311,7 +311,7 @@ aside:
         <li><a href="/2026/04/07/ai-tools/claude-code-advanced-series-index/">Claude Code 实战进阶（10 篇）</a></li>
       </ul>
   card_recent_post:
-    enable: true
+    enable: false
     # If set 0 will show all
     limit: 5
     # Sort: date / updated
@@ -335,7 +335,7 @@ aside:
     enable: true
     # If set 0 will show all
     limit: 40
-    color: true
+    color: false
     custom_colors:
     # Order of tags, random/name/length
     orderby: random
@@ -343,7 +343,7 @@ aside:
     order: 1
     sort_order:
   card_archives:
-    enable: true
+    enable: false
     # Type: monthly / yearly
     type: monthly
     # Eg: YYYY年MM月
@@ -433,7 +433,7 @@ anchor:
   # When you scroll, the URL will update according to header id.
   auto_update: false
   # Click the headline to scroll and update the anchor
-  click_to_scroll: false
+  click_to_scroll: true
 
 photofigcaption: false
 
@@ -793,11 +793,11 @@ theme_color:
   code_foreground: "#e11d48"
   code_background: "rgba(100, 116, 139, 0.12)"
   toc_color: "#0ea5e9"
-  blockquote_padding_color: "#2563eb"
-  blockquote_background_color: "#2563eb"
+  blockquote_padding_color: "#cbd5e1"
+  blockquote_background_color: "#64748b"
   scrollbar_color: "#3b82f6"
-  meta_theme_color_light: "#ffffff"
-  meta_theme_color_dark: "#0d0d0d"
+  meta_theme_color_light: "#f8fafc"
+  meta_theme_color_dark: "#0d1117"
 
 # The user interface setting of category and tag page
 # Choose: index - same as Homepage UI / default - same as archives UI
@@ -1088,6 +1088,7 @@ inject:
     - <link rel="stylesheet" href="/css/custom-polish.css">
   bottom:
     - <script defer src="/js/toc-sync.js"></script>
+    - <script defer src="/js/reading-progress.js"></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work

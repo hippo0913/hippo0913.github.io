@@ -1,12 +1,12 @@
 /* 文章页宽屏——仅当 #body-wrap 内包含 #post 时生效 */
-/* 双栏模式放宽至 1440px，单栏聚焦模式（html.hide-aside）保持 980px 最佳阅读宽度 */
+/* 双栏模式收敛至 1280px（正文约 880px 黄金列宽），单栏聚焦模式保持 920px 最佳阅读宽度 */
 
 html:not(.hide-aside) #body-wrap:has(#post) > .layout {
-  max-width: min(92vw, 1440px) !important;
+  max-width: min(92vw, 1280px) !important;
 }
 
 html.hide-aside #body-wrap:has(#post) > .layout {
-  max-width: min(92vw, 980px) !important;
+  max-width: min(92vw, 920px) !important;
 }
 
 /* 限制宽屏下侧边栏最大宽度，避免过度挤压正文区域 */
@@ -16,11 +16,11 @@ html.hide-aside #body-wrap:has(#post) > .layout {
 
 /* 对齐宽屏下顶部文章标题区与正文容器左右边缘 */
 html:not(.hide-aside) #body-wrap:has(#post) #page-header.post-bg #post-info {
-  max-width: min(92vw, 1440px);
+  max-width: min(92vw, 1280px);
 }
 
 html.hide-aside #body-wrap:has(#post) #page-header.post-bg #post-info {
-  max-width: min(92vw, 980px);
+  max-width: min(92vw, 920px);
 }
 
 #body-wrap:has(#post) #article-container {
