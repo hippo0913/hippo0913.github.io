@@ -50,3 +50,15 @@
 #article-container .note {
   margin-top: 16px;
 }
+
+/* 8. 移动端收敛表格字号与单元格边距，缩短横向滚动距离 */
+@media (max-width: 768px) {
+  #article-container .table-wrap table {
+    font-size: 0.86em;
+  }
+
+  #article-container .table-wrap th,
+  #article-container .table-wrap td {
+    padding: 6px 10px;
+  }
+}

@@ -113,14 +113,14 @@ cover:
 
 # Replace Broken Images
 error_img:
-  flink: /img/friend_404.gif
-  post_page: /img/404.jpg
+  flink: /img/xx.jpg
+  post_page: /img/fallback-cover.svg
 
 # A simple 404 page
 error_404:
   enable: true
   subtitle: '页面走丢了，回首页看看技术笔记吧'
-  background: /img/error-page.png
+  background:
 
 post_meta:
   # Home Page
@@ -274,7 +274,7 @@ footer:
   copyright:
     enable: true
     version: false
-  custom_text:
+  custom_text: '<div class="footer-links"><a href="/atom.xml" target="_blank" rel="noopener"><i class="fas fa-rss" aria-hidden="true"></i> RSS 订阅</a><a href="/sitemap.xml" target="_blank" rel="noopener"><i class="fas fa-sitemap" aria-hidden="true"></i> Sitemap</a><a href="https://github.com/hippo0913" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></div>'
 
 # --------------------------------------
 # Aside Settings
@@ -650,8 +650,8 @@ giscus:
   repo: hippo0913/hippo0913.github.io
   repo_id: R_kgDORj2Fow
   category_id: DIC_kwDORj2Fo84DMSq2
-  light_theme: light
-  dark_theme: dark_dimmed
+  light_theme: noborder_light
+  dark_theme: transparent_dark
   js:
   option:
     data-category: Announcements
@@ -660,6 +660,7 @@ giscus:
     data-emit-metadata: 0
     data-input-position: top
     data-lang: zh-CN
+    data-loading: lazy
 
 # Remark42
 # https://remark42.com/docs/configuration/frontend/
@@ -934,7 +935,7 @@ clickShowText:
 # https://github.com/francoischalifour/medium-zoom
 # https://fancyapps.com/fancybox/
 # Leave it empty if you don't need lightbox
-lightbox: fancybox
+lightbox: medium_zoom
 
 # --------------------------------------
 # Tag Plugins settings
@@ -1075,6 +1076,8 @@ structured_data:
   # Alternate name for the site, used in structured data
   # Format: ['name1', 'name2']
   alternate_name:
+    - 小河马技术博客
+    - hippo0913
 
 # Add the vendor prefixes to ensure compatibility
 css_prefix: true
@@ -1083,12 +1086,15 @@ css_prefix: true
 # Insert the code to head (before '</head>' tag) and the bottom (before '</body>' tag)
 inject:
   head:
-    - <link rel="stylesheet" href="/css/widescreen.css">
-    - <link rel="stylesheet" href="/css/table-polish.css">
-    - <link rel="stylesheet" href="/css/custom-polish.css">
+    - <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    - <link rel="dns-prefetch" href="https://giscus.app">
+    - <link rel="dns-prefetch" href="https://events.vercount.one">
+    - <link rel="stylesheet" href="/css/widescreen.css?v=20261201">
+    - <link rel="stylesheet" href="/css/table-polish.css?v=20261201">
+    - <link rel="stylesheet" href="/css/custom-polish.css?v=20261201">
   bottom:
-    - <script defer src="/js/toc-sync.js"></script>
-    - <script defer src="/js/reading-progress.js"></script>
+    - <script defer src="/js/toc-sync.js?v=20261201"></script>
+    - <script defer src="/js/reading-progress.js?v=20261201"></script>
 
 # CDN Settings
 # Don't modify the following settings unless you know how they work
@@ -1117,7 +1123,7 @@ CDN:
     # artalk_css:
     # artalk_js:
     # blueimp_md5:
-    # busuanzi:
+    busuanzi: https://events.vercount.one/js
     # canvas_fluttering_ribbon:
     # canvas_nest:
     # canvas_ribbon:

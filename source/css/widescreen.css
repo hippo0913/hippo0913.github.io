@@ -1,12 +1,25 @@
 /* 文章页宽屏——仅当 #body-wrap 内包含 #post 时生效 */
 /* 双栏模式保持克制的 1320px，通过定宽 280px 侧栏 + Flex 弹性分配把浪费空间还给正文（黄金净宽 ~923px） */
 
-html:not(.hide-aside) #body-wrap:has(#post) > .layout {
-  max-width: min(94vw, 1320px) !important;
+@media (min-width: 769px) {
+  html:not(.hide-aside) #body-wrap:has(#post) > .layout {
+    max-width: min(94vw, 1320px) !important;
+  }
+
+  html.hide-aside #body-wrap:has(#post) > .layout {
+    max-width: min(92vw, 960px) !important;
+  }
 }
 
-html.hide-aside #body-wrap:has(#post) > .layout {
-  max-width: min(92vw, 960px) !important;
+/* 移动端解除 94vw 缩进，释放横向阅读空间 */
+@media (max-width: 768px) {
+  #body-wrap:has(#post) > .layout {
+    max-width: 100% !important;
+  }
+
+  #body-wrap:has(#post) > .layout > #post {
+    padding: 28px 14px;
+  }
 }
 
 /* 桌面端解除 Butterfly 默认 74%/26% 固定占比死锁 */
