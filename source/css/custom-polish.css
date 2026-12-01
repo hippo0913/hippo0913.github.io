@@ -248,6 +248,8 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  width: auto;
+  white-space: nowrap;
   margin-right: 8px;
   padding: 2px 8px;
   border-radius: 999px;
@@ -527,6 +529,22 @@
 #article-container .table-wrap td,
 #post .post-copyright {
   border-color: var(--card-border-color);
+}
+
+#post .post-copyright .post-copyright-info a {
+  color: #334155;
+}
+
+#post .post-copyright .post-copyright-info a:hover {
+  color: #2563eb;
+}
+
+[data-theme="dark"] #post .post-copyright .post-copyright-info a {
+  color: #93c5fd;
+}
+
+[data-theme="dark"] #post .post-copyright .post-copyright-info a:hover {
+  color: #bfdbfe;
 }
 
 #post-comment {
