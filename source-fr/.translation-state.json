@@ -346,6 +346,11 @@
       "source_sha256": "48fbd72bc70d6313b48fd702a441f7369f6c81aa6152a2278bc23a6cee1b0416",
       "target_sha256": "938398a54472b8a7934f63d835e56c7e67889adedac0e5d77c759784d940d422",
       "synced_at": "2026-12-03T10:37:09Z"
+    },
+    "ai-tools/what-is-rag.md": {
+      "source_sha256": "291f9b744539696fab081734e69c370d09b8ca96e5ef0d8538537e599d7dca47",
+      "target_sha256": "bb83469a999e4bec2985543faad339f8ba21c352ffae1e4e39473d3f616cffae",
+      "synced_at": "2026-12-03T10:40:22Z"
     }
   }
 }
