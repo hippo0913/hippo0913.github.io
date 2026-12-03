@@ -46,6 +46,16 @@
       "source_sha256": "c5c6784665a0dcc67f038c4afbe783a3d461385a9a22e9c04a597feee16b8e3e",
       "target_sha256": "6912ea97704e5bda2d455257a43d7a5f9d73f77182e2f6877058a3a7630de713",
       "synced_at": "2026-12-03T07:47:24Z"
+    },
+    "antigravity/adv-06-stop-hook-quality-gate-and-three-plugin-architecture.md": {
+      "source_sha256": "a7a511c99dc99890b210411bc94bd7cd51f71a757a812d23f014fede93156617",
+      "target_sha256": "21cd63ca1e0a6aa72146436a0ef3e541c7d436cad315074700a0792d5bcfea2d",
+      "synced_at": "2026-12-03T07:53:01Z"
+    },
+    "antigravity/01-antigravity-overview-and-architecture.md": {
+      "source_sha256": "e7644c869328199fdf14eafab52ef5b830f42e72dabaa087260f908d8fd6a8da",
+      "target_sha256": "de15c62364d3b5028209121d4b6bac9b3dedadf3c279ce95d695099ac3878032",
+      "synced_at": "2026-12-03T07:53:01Z"
     }
   }
 }

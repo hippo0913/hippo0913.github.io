@@ -50,6 +50,16 @@
       "source_sha256": "6269b7df2a0bddce6af5c231dec2173eee5f031476b27c6609a33678b03c2a4c",
       "target_sha256": "6f04778832a24ecb1d658961ba3c25f0dfb1343f9131188b4fddfc72719925de",
       "synced_at": "2026-12-03T07:41:49Z"
+    },
+    "antigravity/01-antigravity-overview-and-architecture.md": {
+      "source_sha256": "e7644c869328199fdf14eafab52ef5b830f42e72dabaa087260f908d8fd6a8da",
+      "target_sha256": "8f839e0f9fff2dd544d65f89a7380042b25cf7fe6df31e310828a8271eb09eb2",
+      "synced_at": "2026-12-03T07:53:01Z"
+    },
+    "antigravity/02-agy-cli-daily-workflow.md": {
+      "source_sha256": "1fefd4d6486afc84d729039257e61b8175f06b325983cd60ee64c0fa514eb661",
+      "target_sha256": "dda06e6105245e9b9724cd54522e51de4c44900ee4dea32b7a7a06037ee6119a",
+      "synced_at": "2026-12-03T07:53:01Z"
     }
   }
 }
