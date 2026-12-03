@@ -330,6 +330,16 @@
       "source_sha256": "81e51fffe128959d6cca727bf9427fdc2b6208989cdc5300fc4899fa04fb4c23",
       "target_sha256": "bd80b8d8a67b670667d11dba13c020bee126488511b9bdc82629003b04f02286",
       "synced_at": "2026-12-03T09:48:33Z"
+    },
+    "ai-tools/claude-code-harness-engineering.md": {
+      "source_sha256": "5ee5d935ed45e2b39b8b293ad29933b3e7dfa06570501ee8bbfe8529c964c85a",
+      "target_sha256": "af0c97d17330878b8f6ee0553841bd7db6d07c27fe7d70be3db34abeb60b9ac3",
+      "synced_at": "2026-12-03T09:52:21Z"
+    },
+    "linux-tools/vimplus-setup.md": {
+      "source_sha256": "bfcbbc01b826121638e5c5846f1fc505c563ebea1ff196ccbd2fac3377c5fb31",
+      "target_sha256": "fbca4c941ca5c193ed3e94657b4c83d67cfc84228856a65c3fe39ddd228faca9",
+      "synced_at": "2026-12-03T09:52:21Z"
     }
   }
 }
