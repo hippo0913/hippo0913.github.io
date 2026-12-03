@@ -71,6 +71,16 @@
       "source_sha256": "8b2cf4f2673e6f77c42e1a3a152c2d3e7e2e8023035962b5374bf4008963facb",
       "target_sha256": "6883775a0b269c2a9625767cd98c8d7e93a81673917134b851745c18b6c58dfc",
       "synced_at": "2026-12-03T07:58:22Z"
+    },
+    "antigravity/05-rules-agents-md-and-budget.md": {
+      "source_sha256": "fd829197272eed64373016eba1923cfafa10caaf7558c8f460db60cdd996a845",
+      "target_sha256": "16936927aab2b22dc5292a5c287befd69da6f5cd347e2cc15e02705da01dc75a",
+      "synced_at": "2026-12-03T08:03:30Z"
+    },
+    "antigravity/06-skills-progressive-disclosure-and-runbooks.md": {
+      "source_sha256": "1e2fd47f0dd454c149720f6993dc4bb4be2824683d7269cf050f65ba969e8e62",
+      "target_sha256": "a137911d8a9b27c6718fe4ca3cac21e1998703e1091f7869348d77979d7b7acf",
+      "synced_at": "2026-12-03T08:03:30Z"
     }
   }
 }

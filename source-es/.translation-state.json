@@ -66,6 +66,16 @@
       "source_sha256": "b707929f9c496448d42a38a312fe0bc031038b6fd4d8d86d1a9c4427ec4c2bd6",
       "target_sha256": "460c470586ecf86fe2fda9e563b335af1fee28a926182115e45d0a0ad22ae18a",
       "synced_at": "2026-12-03T07:58:22Z"
+    },
+    "antigravity/04-core-workflow-slash-commands.md": {
+      "source_sha256": "8b2cf4f2673e6f77c42e1a3a152c2d3e7e2e8023035962b5374bf4008963facb",
+      "target_sha256": "06ebdc9dd7649717674e1ff9666b40d87dbac2cde4a1f5f3715f895df49fd201",
+      "synced_at": "2026-12-03T08:03:30Z"
+    },
+    "antigravity/05-rules-agents-md-and-budget.md": {
+      "source_sha256": "fd829197272eed64373016eba1923cfafa10caaf7558c8f460db60cdd996a845",
+      "target_sha256": "0d032b38b6c287b8e15ca983848febdad2f11f8c5a928cef5ee89e44aab87405",
+      "synced_at": "2026-12-03T08:03:30Z"
     }
   }
 }
