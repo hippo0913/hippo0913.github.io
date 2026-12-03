@@ -281,6 +281,16 @@
       "source_sha256": "9a6d5beaeba440f3a1224943bf3f6209a29640c4d2c804458741de3faedd5f5f",
       "target_sha256": "5d34c395be85a9fb9c583674df3a2ab98300bf894c2ea8f55bde40549eed5776",
       "synced_at": "2026-12-03T09:30:33Z"
+    },
+    "ai-tools/official-docs/slack.md": {
+      "source_sha256": "6a38ae4c1801fc02691db6d634fbea5600ce3df3144e69ec8c400e1968c2985d",
+      "target_sha256": "62df21de872955298a197407fb47950c7c9ccd2ef617717087edd118ca6ed720",
+      "synced_at": "2026-12-03T09:34:41Z"
+    },
+    "ai-tools/official-docs/third-party-integrations.md": {
+      "source_sha256": "b2ce375bd708e6d1e172e142a93a6aca431b236dc4b0f322b3bcaa3ffb44bc78",
+      "target_sha256": "d59b58c9be4c97b5639a7c8e18dc0b3b87373645e2f01e5a0a8ae38526f934fa",
+      "synced_at": "2026-12-03T09:34:41Z"
     }
   }
 }

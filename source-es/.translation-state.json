@@ -276,6 +276,16 @@
       "source_sha256": "cf5037ce6f3c11097eec9be44e510bdf5a3e792929e47c9998801da5a2228e04",
       "target_sha256": "23b759ec273168e4a1e804582f13ef50abd4cd578ed9081d5a2f82a2253d58d9",
       "synced_at": "2026-12-03T09:30:33Z"
+    },
+    "ai-tools/official-docs/gitlab-ci-cd.md": {
+      "source_sha256": "9a6d5beaeba440f3a1224943bf3f6209a29640c4d2c804458741de3faedd5f5f",
+      "target_sha256": "e898bfd09b12ef5a437e3ddc933fc9673df9eda813a06a7a9fe2ccabe871570c",
+      "synced_at": "2026-12-03T09:34:41Z"
+    },
+    "ai-tools/official-docs/slack.md": {
+      "source_sha256": "6a38ae4c1801fc02691db6d634fbea5600ce3df3144e69ec8c400e1968c2985d",
+      "target_sha256": "342076df63a17d02705425b9a4d483f71638f9bda52d239ce29ff73a1ef60143",
+      "synced_at": "2026-12-03T09:34:41Z"
     }
   }
 }
