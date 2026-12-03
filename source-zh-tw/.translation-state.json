@@ -201,6 +201,16 @@
       "source_sha256": "8a2949aeb441852e407f7aba3137d737d00ddf3926139fc9d02d69128d210a2f",
       "target_sha256": "95a9ea376148959283aafa9bf2d6ea21628d736fcf3c799c18fc5a26c7f4093b",
       "synced_at": "2026-12-03T08:57:39Z"
+    },
+    "ai-tools/official-docs/best-practices.md": {
+      "source_sha256": "b5b51c94700f3076aaf8f328bfdadc2afac14947e7fb2d1969105660c8f05827",
+      "target_sha256": "fa7a7effc000863d600331ca64a14b7d3e60df25f6d53ca8f2e4ae91afae834a",
+      "synced_at": "2026-12-03T09:01:47Z"
+    },
+    "ai-tools/official-docs/common-workflows.md": {
+      "source_sha256": "b1a6d0e2a7f273a94ccf215c5b99534673ed7f1a33bd60fc8ccd09335ccce6f4",
+      "target_sha256": "ea1e996e3e5d0b7bd7f1719938c61e31c3d1ae8753c078c57388e80e0452246e",
+      "synced_at": "2026-12-03T09:01:47Z"
     }
   }
 }

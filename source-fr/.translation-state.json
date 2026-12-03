@@ -196,6 +196,16 @@
       "source_sha256": "81f375f0c1939c5f2778acbcc65c43dc97364334bc8faea07961a59f220c115b",
       "target_sha256": "5a951816f5db7321228f030681b40d50c49502c9136ebe4055a2550ac89f1d73",
       "synced_at": "2026-12-03T08:57:39Z"
+    },
+    "ai-tools/official-docs/how-claude-code-works.md": {
+      "source_sha256": "8a2949aeb441852e407f7aba3137d737d00ddf3926139fc9d02d69128d210a2f",
+      "target_sha256": "746053de3fb0d7a708d2eec6b01e23cd2983e8d8b759d0ed4e844d2bf031bbe0",
+      "synced_at": "2026-12-03T09:01:47Z"
+    },
+    "ai-tools/official-docs/best-practices.md": {
+      "source_sha256": "b5b51c94700f3076aaf8f328bfdadc2afac14947e7fb2d1969105660c8f05827",
+      "target_sha256": "78fd4e6a0710a8f29552e3fcea601cef4c74450c8fe874d92d805531cf8a7415",
+      "synced_at": "2026-12-03T09:01:47Z"
     }
   }
 }
