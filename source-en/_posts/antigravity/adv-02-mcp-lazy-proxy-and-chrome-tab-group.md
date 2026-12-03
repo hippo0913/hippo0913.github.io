@@ -30,7 +30,7 @@ This post walks through the setup running on my machine: two zero-dependency Pyt
 
 ## 1. Two Lazy-Loading Strategies for Heavy MCP Servers
 
-First, an important distinction: Antigravity's built-in Lazy Loading covered in [Part 8 of the base series (ZH)](https://hippo0913.com/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/) is **schema lazy loading**—it saves prompt tokens, but the MCP server process itself still starts with the session. The proxies here implement **process- and container-level lazy loading**, eliminating RAM overhead and cold starts for debug Chrome instances and Docker containers.
+First, an important distinction: Antigravity's built-in Lazy Loading covered in [Part 8 of the Field Guide](/en/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/) is **schema lazy loading**—it saves prompt tokens, but the MCP server process itself still starts with the session. The proxies here implement **process- and container-level lazy loading**, eliminating RAM overhead and cold starts for debug Chrome instances and Docker containers.
 
 My global `~/.gemini/config/mcp_config.json` configures four everyday servers. `context7` and `memory` are lightweight local Node processes that can start eagerly; the real resource hogs are `chrome-devtools` and `jira-internal`:
 

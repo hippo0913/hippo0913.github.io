@@ -30,7 +30,7 @@ function parsePostUrlPath(filePath, relPath) {
   return `/${y}/${m}/${d}/${relNoExt}/`
 }
 
-function collectPairedPaths() {
+function collectRouteSets() {
   const zhPostsDir = path.join(REPO_ROOT, 'source', '_posts')
   const enPostsDir = path.join(REPO_ROOT, 'source-en', '_posts')
 
@@ -50,7 +50,7 @@ function collectPairedPaths() {
   for (const p of enSet) {
     if (zhSet.has(p)) paired.add(p)
   }
-  return paired
+  return { paired, enSet }
 }
 
 function normalizePagePath(rawPath) {
@@ -64,9 +64,12 @@ function normalizePagePath(rawPath) {
 }
 
 let cachedPaired = null
+let cachedEnSet = null
 
 hexo.extend.filter.register('after_init', () => {
-  cachedPaired = collectPairedPaths()
+  const sets = collectRouteSets()
+  cachedPaired = sets.paired
+  cachedEnSet = sets.enSet
 })
 
 // Butterfly 在 before_generate 阶段合并主题配置，此处以优先级 20 在其之后替换英文站纯英文导航，
@@ -95,17 +98,26 @@ hexo.extend.filter.register('before_generate', () => {
  */
 hexo.extend.filter.register('after_render:html', function (html, data) {
   if (typeof html !== 'string' || !html) return html
-  if (!cachedPaired) cachedPaired = collectPairedPaths()
+  if (!cachedPaired || !cachedEnSet) {
+    const sets = collectRouteSets()
+    cachedPaired = sets.paired
+    cachedEnSet = sets.enSet
+  }
 
   const isEn = hexo.config.language === 'en'
   const relRoute = normalizePagePath(data && data.path)
   const isPaired = cachedPaired.has(relRoute)
 
-  // 1. 英文站复用主站 /img/ 资源，避免双份拷贝
+  // 1. 英文站复用主站 /img/ 资源，避免双份拷贝；
+  //    同时对尚未译完的站内 /en/YYYY/MM/DD/.../ 文章链接自动降级为纯文本，绝不产生 404 或串跳中文页。
   if (isEn) {
     html = html
       .replace(/(["'(])\/en\/img\//g, '$1/img/')
       .replace(/https:\/\/hippo0913\.com\/en\/img\//g, 'https://hippo0913.com/img/')
+      .replace(
+        /<a\b[^>]*\bhref="\/en(\/\d{4}\/\d{2}\/\d{2}\/[^"#?]+\/)"[^>]*>([\s\S]*?)<\/a>/gi,
+        (match, targetRel, inner) => (cachedEnSet.has(targetRel) ? match : inner)
+      )
   }
 
   // 2. 计算语言切换目标地址

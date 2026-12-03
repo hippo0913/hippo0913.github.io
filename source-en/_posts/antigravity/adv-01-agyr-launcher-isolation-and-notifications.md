@@ -651,7 +651,7 @@ Every piece of this setup lives in user-level directories and leaves project rep
 | `~/.zshrc` (`agyr`) | SSH keyring reuse, picker launch on bare/`-r` invocation, subcommand passthrough, automatic `--project` injection |
 | `~/.gemini/bin/agy-project.py` | Derives Project ID from Git root and atomically creates `~/.gemini/config/projects/<slug>.json` on demand |
 | `~/.gemini/bin/agy-pick.py` | Queries `conversation_summaries.db` read-only and filters sessions strictly to the current directory/repo |
-| `~/.config/systemd/user/antigravity-cli-daemon.service` | Runs a single persistent `agy remote-control serve` instance (see [Part 12 of the base series (ZH)](https://hippo0913.com/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/) for Remote Control internals and `loginctl enable-linger`) |
+| `~/.config/systemd/user/antigravity-cli-daemon.service` | Runs a single persistent `agy remote-control serve` instance (see [Part 12 of the Field Guide](/en/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/) for Remote Control internals and `loginctl enable-linger`) |
 | `~/.gemini/config/hooks.json` + `hooks/ask-question-state.py` | Tracks `ask_question` waiting flags and sends unfocused desktop notifications |
 | `~/.gemini/antigravity-cli/title.sh` | Parses live session JSON in a single `jq` pass and renders the 5-color terminal title |
 | `~/.agy-powerline/statusline.config.json` | Two-line powerline status bar at the bottom of the terminal |

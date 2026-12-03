@@ -101,19 +101,18 @@ def verify_pair(zh_path: Path, en_urls: set[str] | None = None) -> list[str]:
     zh_fm, zh_body = split_fm(zh_text)
     en_fm, en_body = split_fm(en_text)
 
-    # 0. Language link isolation check
+    # 0. Strict bidirectional language link isolation check
     zh_en_leaks = re.findall(r"\]\(((?:https://hippo0913\.com)?/en/[^)\s]*)\)", zh_body)
     if zh_en_leaks:
         errors.append(f"Chinese source post links to /en/ (forbidden): {zh_en_leaks[:3]}")
 
-    if en_urls:
-        stale_zh_links = []
-        for url in re.findall(r"\]\(((?:https://hippo0913\.com)?/\d{4}/\d{2}/\d{2}/[^)\s]+/)\)", en_body):
-            rel_u = url.replace("https://hippo0913.com", "")
-            if rel_u in en_urls:
-                stale_zh_links.append(url)
-        if stale_zh_links:
-            errors.append(f"English post still links to ZH URL even though /en/ exists (run --upgrade-links): {stale_zh_links[:3]}")
+    en_zh_leaks = re.findall(r"\]\(((?:https://hippo0913\.com)?/\d{4}/\d{2}/\d{2}/[^)\s]+/)\)", en_body)
+    if en_zh_leaks:
+        errors.append(f"English post links to Chinese post URL (forbidden; use /en/.../): {en_zh_leaks[:3]}")
+
+    zh_label_leaks = re.findall(r"\[[^\]]*\((?:ZH|Chinese)\)[^\]]*\]\(", en_body)
+    if zh_label_leaks:
+        errors.append(f"English post contains forbidden (ZH)/(Chinese) link label: {zh_label_leaks[:3]}")
 
     # 1. Locked Front Matter fields
     for key in LOCKED_FM_KEYS:

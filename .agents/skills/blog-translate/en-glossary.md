@@ -12,9 +12,10 @@ All English posts in `source-en/_posts/` MUST follow this glossary and editorial
   - Inside `{% mermaid %}`, translate Chinese node labels into short, clean English labels; keep node IDs and edge syntax untouched.
   - Keep Front Matter `date`, `updated`, `series`, `series_index`, `sticky`, and `cover` **100% identical** to the Chinese source so `scripts/i18n-bridge.js` pairs URLs and `hreflang` cleanly.
   - Keep every `/img/...` image URL identical; translate only the Markdown alt text (`![English alt](/img/...)`) and any caption beneath the image.
-- **Internal cross-links**:
-  - If the target post already exists in `source-en/_posts/`, link to `/en/YYYY/MM/DD/.../`.
-  - If the target post does NOT yet exist in `source-en/_posts/`, link to `https://hippo0913.com/YYYY/MM/DD/.../` and append `(ZH)` to the link text so English readers are never surprised by a 404 or unexpected Chinese page.
+- **Internal cross-links (strict language isolation)**:
+  - ALWAYS write internal post links as `/en/YYYY/MM/DD/.../`.
+  - NEVER link an English post to a Chinese post URL (`https://hippo0913.com/YYYY/MM/DD/.../` or `/YYYY/MM/DD/.../`), and NEVER append `(ZH)` or `(Chinese)` patch labels.
+  - `scripts/i18n-bridge.js` automatically keeps links clickable once the target exists in `source-en/_posts/` and renders yet-untranslated targets cleanly as plain text (zero 404s, zero cross-language jumps).
 
 ## 2. Canonical Terminology Map
 

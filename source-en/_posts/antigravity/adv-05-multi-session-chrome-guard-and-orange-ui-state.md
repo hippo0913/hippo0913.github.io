@@ -321,4 +321,4 @@ With these pieces in place, the last major gap in running parallel `agy` CLI ses
 - Previous: [Backing Up, Porting & One-Click Bootstrapping Local AGY Environments](/en/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/)
 - Next: [From Single-Machine Tweaks to Cross-Host Engineering: Sub-Second Stop Gates, 3-Plugin Split & Per-Host Toggles](/en/2026/12/01/antigravity/adv-06-stop-hook-quality-gate-and-three-plugin-architecture/)
 - Series Index: [Google Antigravity (AGY) Engineering in Practice · Series Index](/en/2026/11/28/antigravity/antigravity-advanced-series-index/)
-- Base Series: [Google Antigravity (AGY) Field Guide · Index (ZH)](https://hippo0913.com/2026/11/28/antigravity/antigravity-series-index/)
+- Base Series: [Google Antigravity (AGY) Field Guide · Series Index](/en/2026/11/28/antigravity/antigravity-series-index/)

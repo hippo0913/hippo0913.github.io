@@ -19,7 +19,7 @@ python3 .agents/skills/blog-translate/scripts/translation_status.py
 - 先阅读术语表与文风规范：[en-glossary.md](.agents/skills/blog-translate/en-glossary.md)。
 - 严格保留 Front Matter 中的 `date`、`updated`、`series`、`series_index`、`sticky`、`cover` 完全一致，仅翻译 `title`、`description`、`categories`、`tags`。
 - 完整保留所有代码块、`<!-- more -->`、`{% note %}`、`{% mermaid %}`（仅译 Mermaid 中文节点文字）与 `/img/...` 路径。
-- 站内链接：目标已存在于 `source-en/_posts/` 时指向 `/en/YYYY/MM/DD/.../`；尚未翻译时指向 `https://hippo0913.com/YYYY/MM/DD/.../` 并附 `(ZH)`。
+- 站内链接严格语言隔离：英文文章所有站内文章链接统一写 `/en/YYYY/MM/DD/.../`，**严禁**指向中文 URL 或附加 `(ZH)` / `(Chinese)` 标注（未译目标由 `scripts/i18n-bridge.js` 在构建期自动降级为纯文本，译完即自动激活可点击链接）。
 - 写入 `source-en/_posts/<同路径>/<同文件名>.md`。
 
 ## 3. 第二关：独立审校（必须另起独立上下文）

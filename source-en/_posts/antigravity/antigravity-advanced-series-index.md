@@ -15,7 +15,7 @@ description: "A 6-part engineering series on hardening Google Antigravity (AGY) 
 cover: /img/antigravity/adv-series-cover.webp
 ---
 
-The sister series [Google Antigravity (AGY) Field Guide (Chinese)](https://hippo0913.com/2026/11/28/antigravity/antigravity-series-index/) covers official features and fundamentals. Once you run `agy` CLI across multiple repositories, remote SSH devboxes, and split terminal panes for a few weeks, however, default settings quickly expose concrete engineering friction:
+The sister series [Google Antigravity (AGY) Field Guide](/en/2026/11/28/antigravity/antigravity-series-index/) covers official features and fundamentals. Once you run `agy` CLI across multiple repositories, remote SSH devboxes, and split terminal panes for a few weeks, however, default settings quickly expose concrete engineering friction:
 
 - Re-running OOB login over SSH every time you reconnect to a devbox;
 - Accidentally resuming another repository's conversation when switching projects;
@@ -63,8 +63,8 @@ flowchart LR
 
 If you are brand new to `agy` CLI, start with the first two guides from the fundamentals series:
 
-- [Getting Started with Google Antigravity (AGY): Four Entry Points, Directory Layout & Core Mechanics (ZH)](https://hippo0913.com/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
-- [`agy` CLI Daily Workflow & High-Frequency Commands (ZH)](https://hippo0913.com/2026/11/28/antigravity/02-agy-cli-daily-workflow/)
+- [Getting Started with Google Antigravity (AGY): Four Entry Points, Directory Layout & Core Mechanics](/en/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
+- [`agy` CLI Daily Workflow & High-Frequency Commands](/en/2026/11/28/antigravity/02-agy-cli-daily-workflow/)
 
 ---
 

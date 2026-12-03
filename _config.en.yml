@@ -56,10 +56,9 @@ theme_config:
     card_announcement:
       enable: true
       content: >-
-        <div class="announcement-intro">Real-world engineering notes on <strong>Google Antigravity (AGY)</strong> and <strong>Claude Code</strong>. English editions are rolling out progressively:</div>
+        <div class="announcement-intro">Real-world engineering notes on <strong>Google Antigravity (AGY)</strong> and <strong>Claude Code</strong>:</div>
         <ul class="announcement-links">
-          <li><a href="/en/2026/11/28/antigravity/antigravity-advanced-series-index/">Antigravity Engineering (6-Part Index)</a></li>
-          <li><a href="/">Browse full 70-post Chinese archive →</a></li>
+          <li><a href="/en/2026/11/28/antigravity/antigravity-advanced-series-index/">Antigravity Engineering (6-Part Series)</a></li>
         </ul>
 
   giscus:

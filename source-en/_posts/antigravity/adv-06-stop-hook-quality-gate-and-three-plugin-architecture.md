@@ -258,4 +258,4 @@ From a single launcher script in Part 1 to Part 6, this Antigravity engineering 
 
 - Previous: [Preventing Multi-Session Chrome Collisions: Tab Ownership Isolation, Desktop Input Mutex, and the 6th Status Color](/en/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/)
 - Index: [Google Antigravity (AGY) Engineering in Practice · Series Index](/en/2026/11/28/antigravity/antigravity-advanced-series-index/)
-- Fundamentals Series: [Google Antigravity (AGY) Field Guide · Series Index (ZH)](https://hippo0913.com/2026/11/28/antigravity/antigravity-series-index/)
+- Fundamentals Series: [Google Antigravity (AGY) Field Guide · Series Index](/en/2026/11/28/antigravity/antigravity-series-index/)
