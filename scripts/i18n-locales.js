@@ -35,6 +35,7 @@ const LOCALES = [
     publicDir: 'public',
     configFile: null,
     hreflang: 'zh-CN',
+    archiveDateFormat: 'YYYY年MM月',
     shortLabel: '中文',
     nativeLabel: '简体中文',
     nav: {
@@ -75,6 +76,7 @@ const LOCALES = [
     publicDir: 'public/en',
     configFile: '_config.en.yml',
     hreflang: 'en',
+    archiveDateFormat: 'YYYY-MM',
     shortLabel: 'EN',
     nativeLabel: 'English',
     nav: {
@@ -114,6 +116,7 @@ const LOCALES = [
     publicDir: 'public/ja',
     configFile: '_config.ja.yml',
     hreflang: 'ja',
+    archiveDateFormat: 'YYYY年MM月',
     shortLabel: '日本語',
     nativeLabel: '日本語',
     nav: {
@@ -153,6 +156,7 @@ const LOCALES = [
     publicDir: 'public/ko',
     configFile: '_config.ko.yml',
     hreflang: 'ko',
+    archiveDateFormat: 'YYYY년 MM월',
     shortLabel: '한국어',
     nativeLabel: '한국어',
     nav: {
@@ -192,6 +196,7 @@ const LOCALES = [
     publicDir: 'public/zh-tw',
     configFile: '_config.zh-tw.yml',
     hreflang: 'zh-TW',
+    archiveDateFormat: 'YYYY年MM月',
     shortLabel: '繁體',
     nativeLabel: '繁體中文',
     nav: {
@@ -231,6 +236,7 @@ const LOCALES = [
     publicDir: 'public/es',
     configFile: '_config.es.yml',
     hreflang: 'es',
+    archiveDateFormat: 'YYYY-MM',
     shortLabel: 'ES',
     nativeLabel: 'Español',
     customThemeLangFile: 'i18n/theme-languages/es.yml',
@@ -271,6 +277,7 @@ const LOCALES = [
     publicDir: 'public/fr',
     configFile: '_config.fr.yml',
     hreflang: 'fr',
+    archiveDateFormat: 'YYYY-MM',
     shortLabel: 'FR',
     nativeLabel: 'Français',
     customThemeLangFile: 'i18n/theme-languages/fr.yml',

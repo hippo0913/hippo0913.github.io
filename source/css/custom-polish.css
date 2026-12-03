@@ -167,6 +167,18 @@
   color: #7dd3fc;
 }
 
+#aside-content .card-announcement .announcement-links li:not(:has(a)) {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.88em;
+  line-height: 1.45;
+  color: var(--font-color);
+  opacity: 0.62;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px dashed var(--card-border-color);
+}
+
 /* 关闭公告小喇叭持续抖动动画，保持阅读界面安静 */
 #aside-content .card-announcement .announcement_icon,
 #aside-content .card-announcement .fa-shake {
@@ -234,9 +246,10 @@
   margin-top: 0;
 }
 
-/* TOC 目录精修：隐藏文末非正文章节“系列导航”，并将激活态改为 VitePress 柔和左蓝条 */
+/* TOC 目录精修：隐藏文末非正文章节“系列导航”（支持 7 语种），并将激活态改为 VitePress 柔和左蓝条 */
 #aside-content #card-toc .toc-item:has(> a.toc-link[href="#%E7%B3%BB%E5%88%97%E5%AF%BC%E8%88%AA"]),
-#aside-content #card-toc .toc-item:has(> a.toc-link[href="#系列导航"]) {
+#aside-content #card-toc .toc-item:has(> a.toc-link[href="#系列导航"]),
+#aside-content #card-toc .toc-item.toc-series-nav-hidden {
   display: none;
 }
 
@@ -309,6 +322,30 @@
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
   font-weight: 600;
   letter-spacing: 0.02em;
+}
+
+html[lang="en"] #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky::after {
+  content: "Pinned Series";
+}
+
+html[lang="ja"] #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky::after {
+  content: "注目シリーズ";
+}
+
+html[lang="ko"] #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky::after {
+  content: "고정 시리즈";
+}
+
+html[lang="zh-TW"] #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky::after {
+  content: "置頂專欄";
+}
+
+html[lang="es"] #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky::after {
+  content: "Serie destacada";
+}
+
+html[lang="fr"] #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky::after {
+  content: "Série épinglée";
 }
 
 [data-theme="dark"] #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky {
@@ -387,8 +424,9 @@
   border-left-color: #484f58;
 }
 
-/* 文末“系列导航”卡片化（零改 Markdown，与下方版权框保持统一视觉语言） */
-#article-container h2#系列导航 {
+/* 文末“系列导航”卡片化（支持 7 语种，与下方版权框保持统一视觉语言） */
+#article-container h2#系列导航,
+#article-container h2.series-nav-heading {
   margin: 2em 0 0;
   padding: 12px 18px 6px;
   font-size: 1.04em;
@@ -399,11 +437,13 @@
   cursor: default;
 }
 
-#article-container h2#系列导航::after {
+#article-container h2#系列导航::after,
+#article-container h2.series-nav-heading::after {
   content: none;
 }
 
-#article-container h2#系列导航 + ul {
+#article-container h2#系列导航 + ul,
+#article-container h2.series-nav-heading + ul {
   margin: 0 0 1.5em;
   padding: 4px 18px 14px;
   list-style: none;
@@ -413,14 +453,17 @@
   background: #f8fafc;
 }
 
-#article-container h2#系列导航 + ul li {
+#article-container h2#系列导航 + ul li,
+#article-container h2.series-nav-heading + ul li {
   margin: 5px 0;
   line-height: 1.65;
   font-size: 0.94em;
 }
 
 [data-theme="dark"] #article-container h2#系列导航,
-[data-theme="dark"] #article-container h2#系列导航 + ul {
+[data-theme="dark"] #article-container h2#系列导航 + ul,
+[data-theme="dark"] #article-container h2.series-nav-heading,
+[data-theme="dark"] #article-container h2.series-nav-heading + ul {
   background: #0d1117;
 }
 
@@ -612,11 +655,13 @@
     line-height: 1.35;
   }
 
-  #article-container h2#系列导航 {
+  #article-container h2#系列导航,
+  #article-container h2.series-nav-heading {
     padding: 10px 14px 6px;
   }
 
-  #article-container h2#系列导航 + ul {
+  #article-container h2#系列导航 + ul,
+  #article-container h2.series-nav-heading + ul {
     padding: 4px 14px 12px;
   }
 }

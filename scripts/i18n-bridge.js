@@ -138,6 +138,11 @@ hexo.extend.filter.register('before_generate', () => {
   menu[`${curLoc.shortLabel} || fas fa-globe`] = langSub
 
   hexo.theme.config.menu = menu
+
+  // 按语种覆盖归档月度日期格式，避免非中文站点归档标题出现“YYYY年MM月”
+  if (curLoc.archiveDateFormat && hexo.theme.config.aside && hexo.theme.config.aside.card_archives) {
+    hexo.theme.config.aside.card_archives.format = curLoc.archiveDateFormat
+  }
 }, 20)
 
 /**
@@ -168,6 +173,30 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
       .replace(imgPrefixRe, '$1/img/')
       .replace(absImgPrefixRe, `${SITE_ORIGIN}/img/`)
       .replace(postLinkRe, (match, targetRel, inner) => (curRoutes.has(targetRel) ? match : inner))
+  }
+
+  // 1b. 全 7 语种识别文末“系列导航”标题，自动打标卡片样式 class 并隐藏右侧 TOC 条目
+  const seriesNavHeadingRe = /<h2(\s+id="([^"]+)")([^>]*)>([\s\S]*?)<\/h2>/gi
+  let seriesNavId = null
+  html = html.replace(seriesNavHeadingRe, (match, idAttr, idVal, restAttrs, inner) => {
+    const plain = inner.replace(/<[^>]+>/g, '').trim()
+    if (/^(系列导航|系列導覽|系列導航|Series Navigation|シリーズナビゲーション|シリーズ案内|シリーズ一覧|시리즈 내비게이션|시리즈 안내|Navegación (?:de|en) la serie|Navigation (?:de|dans) la série)$/i.test(plain)) {
+      seriesNavId = idVal
+      if (/class="/i.test(restAttrs)) {
+        return `<h2${idAttr}${restAttrs.replace(/class="/i, 'class="series-nav-heading ')}>${inner}</h2>`
+      }
+      return `<h2${idAttr} class="series-nav-heading"${restAttrs}>${inner}</h2>`
+    }
+    return match
+  })
+  if (seriesNavId) {
+    const escapedId = escapeRegExp(seriesNavId)
+    const encodedId = escapeRegExp(encodeURIComponent(seriesNavId))
+    const tocItemRe = new RegExp(
+      `<li class="toc-item([^"]*)">(\\s*<a class="toc-link" href="#(?:${escapedId}|${encodedId})")`,
+      'gi'
+    )
+    html = html.replace(tocItemRe, '<li class="toc-item$1 toc-series-nav-hidden">$2')
   }
 
   // 2. 替换下拉语言菜单里的 /#lang-<code> 占位锚点（同时覆盖桌面顶栏和移动端侧栏）
