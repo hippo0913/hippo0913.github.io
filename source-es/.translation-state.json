@@ -56,6 +56,16 @@
       "source_sha256": "e7644c869328199fdf14eafab52ef5b830f42e72dabaa087260f908d8fd6a8da",
       "target_sha256": "de15c62364d3b5028209121d4b6bac9b3dedadf3c279ce95d695099ac3878032",
       "synced_at": "2026-12-03T07:53:01Z"
+    },
+    "antigravity/02-agy-cli-daily-workflow.md": {
+      "source_sha256": "1fefd4d6486afc84d729039257e61b8175f06b325983cd60ee64c0fa514eb661",
+      "target_sha256": "f61fdc68d4c1c836287533bbb54893fd9f87b0fcb8a1c0370b7259dfb059df71",
+      "synced_at": "2026-12-03T07:58:22Z"
+    },
+    "antigravity/03-models-thinking-and-context-budget.md": {
+      "source_sha256": "b707929f9c496448d42a38a312fe0bc031038b6fd4d8d86d1a9c4427ec4c2bd6",
+      "target_sha256": "460c470586ecf86fe2fda9e563b335af1fee28a926182115e45d0a0ad22ae18a",
+      "synced_at": "2026-12-03T07:58:22Z"
     }
   }
 }

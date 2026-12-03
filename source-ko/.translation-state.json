@@ -61,6 +61,16 @@
       "source_sha256": "1fefd4d6486afc84d729039257e61b8175f06b325983cd60ee64c0fa514eb661",
       "target_sha256": "4a75127db7f580fb617a639f2f0b763f684edb4a3aa446ba85164bc8a09ecc76",
       "synced_at": "2026-12-03T07:53:02Z"
+    },
+    "antigravity/03-models-thinking-and-context-budget.md": {
+      "source_sha256": "b707929f9c496448d42a38a312fe0bc031038b6fd4d8d86d1a9c4427ec4c2bd6",
+      "target_sha256": "1a741a4519ee25c265e9e2ff7d5890e8abd262d74b08f4b3a2f4fbb31335dffd",
+      "synced_at": "2026-12-03T07:58:22Z"
+    },
+    "antigravity/04-core-workflow-slash-commands.md": {
+      "source_sha256": "8b2cf4f2673e6f77c42e1a3a152c2d3e7e2e8023035962b5374bf4008963facb",
+      "target_sha256": "6883775a0b269c2a9625767cd98c8d7e93a81673917134b851745c18b6c58dfc",
+      "synced_at": "2026-12-03T07:58:22Z"
     }
   }
 }
