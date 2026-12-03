@@ -250,6 +250,16 @@
       "source_sha256": "2cf4be4e7bd753d7f7b693786f73a2453770d32ebe47a42f770408b286e1592a",
       "target_sha256": "76db9e7d4fd66f30c0ec0b672c4dd8cec506dfd9ea11728fd5c4bc3ec46e1229",
       "synced_at": "2026-12-03T09:19:37Z"
+    },
+    "ai-tools/official-docs/browser-control.md": {
+      "source_sha256": "cc2ff26a7f2cc1502e82f9c8963050ebce518595036c8efe0c9a2b22d637a267",
+      "target_sha256": "2552e64eebb3bff806de1f179c70babadeef0fc621810896fee5b8099ce0a652",
+      "synced_at": "2026-12-03T09:23:01Z"
+    },
+    "ai-tools/official-docs/jetbrains.md": {
+      "source_sha256": "fbab925391543fe0c4fc9be215f9ef7d268793a3ec9cd65b5b2864e40f3c0432",
+      "target_sha256": "f80c26691cbe8ece360ea0a711fc2008d21a5f16c3c7772633fe727b7d091579",
+      "synced_at": "2026-12-03T09:23:01Z"
     }
   }
 }
