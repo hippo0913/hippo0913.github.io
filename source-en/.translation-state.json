@@ -220,6 +220,16 @@
       "source_sha256": "4180f249c75cc7886a763b4db46d417e57a44b7f6c690e251e87610a713b3e9a",
       "target_sha256": "fc80deff8de06f8e78e9f0fffbcf8ea897dad253e22d8fdd8e0ccf6c10321cdf",
       "synced_at": "2026-12-03T09:06:27Z"
+    },
+    "ai-tools/official-docs/hooks.md": {
+      "source_sha256": "bb25432d40e7a290fb435a4523c9835260761f7364e2b1960f7978d29b5c133c",
+      "target_sha256": "8e58a25fed4a8a65de78609985dec299e6da6641b55c32a22737022c4eb691b4",
+      "synced_at": "2026-12-03T09:11:16Z"
+    },
+    "ai-tools/official-docs/sub-agents.md": {
+      "source_sha256": "07ef93a7d346aaebe14df89a9f0fd9cc7b124118678318b88f0dc9f1a6b5247f",
+      "target_sha256": "9ed7ad6e29ce7538ccb1d7ee3a2ba55176182580bb1ed2edd86002b794c45630",
+      "synced_at": "2026-12-03T09:11:16Z"
     }
   }
 }
