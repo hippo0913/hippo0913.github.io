@@ -91,6 +91,16 @@
       "source_sha256": "70a7573784e56b5e8ccd3c9949533d7449f049b215f07db6cba1b7e2c0df1ef7",
       "target_sha256": "213ef42de8fcdd0d812bcaaa19441cdd788549028c6184d2746804ca9c90336c",
       "synced_at": "2026-12-03T08:08:58Z"
+    },
+    "antigravity/09-plugins-marketplace-and-team-sharing.md": {
+      "source_sha256": "b573259cc1e9bf4e75e279191c682ab12a9d629db5aa11c811c6a70f6f068d63",
+      "target_sha256": "b7960559e35447ced2128c9f51497209ee974ae32f7b445e7ae36087802dc16a",
+      "synced_at": "2026-12-03T08:13:57Z"
+    },
+    "antigravity/10-multi-agent-subagents-swarm-and-workflows.md": {
+      "source_sha256": "4ad8e69a80a05fe336c34031fbbe5fbcba5e572d0f7186e21e46901b3632c640",
+      "target_sha256": "ae0d837f3ae2e665b3843dd3ae4b07738cd141e5a1682bdb067a0768ef394044",
+      "synced_at": "2026-12-03T08:13:57Z"
     }
   }
 }
