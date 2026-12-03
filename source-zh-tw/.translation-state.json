@@ -26,6 +26,16 @@
       "source_sha256": "52a0195d5a610c4ce0477cd0b26f94e2037043f60754cab2cecae21e5023f1d4",
       "target_sha256": "e677fba34af45346b65b91bdb7e854bb0670f777eead82d1510640e2d68a59d3",
       "synced_at": "2026-12-03T07:06:29Z"
+    },
+    "ai-tools/claude-code-series-index.md": {
+      "source_sha256": "6269b7df2a0bddce6af5c231dec2173eee5f031476b27c6609a33678b03c2a4c",
+      "target_sha256": "0396830c418dbcd778603a12255965676414702fb7000ba3c7cb42b3da0a3eb8",
+      "synced_at": "2026-12-03T07:41:49Z"
+    },
+    "antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp.md": {
+      "source_sha256": "de0f788057da65d801dadba9b9f4bc4e2ebe400d2b5429a9eb0f0bddfd17408d",
+      "target_sha256": "77b4d67c28b17b806e774b85476d97f624c575797641cd71cf74730ac88cf583",
+      "synced_at": "2026-12-03T07:41:49Z"
     }
   }
 }

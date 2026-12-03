@@ -26,6 +26,21 @@
       "source_sha256": "52a0195d5a610c4ce0477cd0b26f94e2037043f60754cab2cecae21e5023f1d4",
       "target_sha256": "0f8b3f2ff0d63d66f0cda3ae1e738768f4be1686c531196a412d9ccd0825d055",
       "synced_at": "2026-12-03T07:06:26Z"
+    },
+    "ai-tools/claude-code-series-index.md": {
+      "source_sha256": "6269b7df2a0bddce6af5c231dec2173eee5f031476b27c6609a33678b03c2a4c",
+      "target_sha256": "2e6e20fd9b9c33d9bfab4a22b9b76b284a186cae862cde168e13eeff61a3bf5a",
+      "synced_at": "2026-12-03T07:41:49Z"
+    },
+    "antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp.md": {
+      "source_sha256": "de0f788057da65d801dadba9b9f4bc4e2ebe400d2b5429a9eb0f0bddfd17408d",
+      "target_sha256": "82c4904c503e5f9bf2c3239caeb59658f05511ecdace347dd9006c0a20205295",
+      "synced_at": "2026-12-03T07:41:49Z"
+    },
+    "antigravity/adv-04-backup-cross-platform-and-bootstrap.md": {
+      "source_sha256": "5afbd31c9043c663e7da72476fa9f4f0d184ff95daebfe82fc4777c51ef8ea47",
+      "target_sha256": "871d171d9f01fe466e9180ab71a1f75951697aab31536e816f1f0f63fd6cafed",
+      "synced_at": "2026-12-03T07:41:49Z"
     }
   }
 }

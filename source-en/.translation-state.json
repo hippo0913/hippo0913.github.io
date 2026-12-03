@@ -45,6 +45,11 @@
       "source_sha256": "52a0195d5a610c4ce0477cd0b26f94e2037043f60754cab2cecae21e5023f1d4",
       "target_sha256": "934c01fd305dcc386e20b5a456f9c81daa5edd7e8a38e9437a7dedb7afe6c547",
       "synced_at": "2026-12-03T07:06:25Z"
+    },
+    "ai-tools/claude-code-series-index.md": {
+      "source_sha256": "6269b7df2a0bddce6af5c231dec2173eee5f031476b27c6609a33678b03c2a4c",
+      "target_sha256": "6f04778832a24ecb1d658961ba3c25f0dfb1343f9131188b4fddfc72719925de",
+      "synced_at": "2026-12-03T07:41:49Z"
     }
   }
 }

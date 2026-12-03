@@ -1,0 +1,539 @@
+---
+title: "Isolation projet .agent/, Hooks double protocole et plugins DB/Redis en lecture seule"
+date: 2026-11-28 17:45:00
+updated: 2026-11-28 17:45:00
+tags:
+  - Antigravity
+  - Gemini
+  - Ingénierie
+categories:
+  - Ingénierie Antigravity
+series: antigravity-advanced
+series_index: 3
+description: "Mise en œuvre en ingénierie dans un vrai dépôt métier où cohabitent plusieurs outils de programmation IA : règles .agent/ sans aucune dépendance inter-outils, Hooks double protocole anti-contournement par analyse lexicale/heredoc/AST Python, et plugin MCP local K3s PostgreSQL/Redis en lecture seule dont les identifiants n'entrent ni dans Git, ni dans ps aux, ni dans stderr."
+cover: /img/antigravity/adv-03-cover.webp
+---
+
+Les deux articles précédents portaient uniquement sur l'expérience utilisateur de votre poste local, sans toucher aux dépôts métier. Mais dès que l'on introduit `agy` dans un vrai dépôt d'équipe, les problèmes changent immédiatement de nature :
+
+1. **La cohabitation multi-outils crée vite des contaminations croisées** : dans un même dépôt, certains collègues utilisent Cursor, d'autres Codex, d'autres Claude Code, et moi AGY. Si, par facilité, je fais pointer `.agent/` vers des scripts dans `.codex/` ou `.claude/`, le jour où un collègue réorganise son arborescence, AGY casse sans prévenir ; inversement, je ne dois pas modifier les répertoires maintenus par les autres.
+2. **Des contraintes purement documentaires finissent toujours par être enfreintes par l'Agent** : `AGENTS.md` a beau stipuler noir sur blanc « interdiction de lancer `go test` / `pnpm dev` sur l'hôte, tout passe par le Pod K3s local » et « interdiction d'utiliser Docker hors documentation », dès que le contexte s'allonge, le modèle retape mécaniquement `go test ./...` ou passe par un `bash -c` ou un `python -c` pour contourner la règle.
+3. **Interroger les bases locales doit rester pratique sans risquer ni suppression de données ni fuite de mot de passe dans les logs** : lors d'un débogage d'intégration, laisser l'Agent consulter directement le PostgreSQL et le Redis du cluster K3s local fait gagner un temps précieux ; mais glisser une chaîne de connexion contenant un mot de passe dans des arguments CLI ou un fichier de configuration empêche non seulement de versionner dans Git, mais expose aussi le secret dans `ps aux` et `stderr`.
+
+En m'appuyant sur la configuration réellement déployée dans un dépôt microservices Go + Vue + K3s (dont le nom du dépôt et le préfixe des variables d'environnement ont été anonymisés en `app-cloud` / `APP_*`), cet article détaille trois briques clés : **l'isolation des répertoires, les Hooks double protocole anti-contournement et le plugin local DB/Redis en lecture seule**.
+
+<!-- more -->
+
+![Architecture projet combinant isolation .agent/, Hooks anti-contournement et plugin local DB/Redis en lecture seule](/img/antigravity/adv-03-project-defense-architecture.webp)
+
+---
+
+## 1. Cohabitation multi-outils : tracer une frontière nette entre `.agent/` et les `scripts/` communs
+
+Lorsque la racine d'un dépôt héberge plusieurs répertoires d'outils IA en parallèle, la séparation la plus robuste tient en un seul principe : **chaque outil gère sa configuration privée dans son coin, tandis que tous les scripts d'ingénierie qui exécutent le vrai travail descendent dans `scripts/` à la racine du dépôt**.
+
+```text
+app-cloud/
+├── AGENTS.md                       # 仓库通用说明
+├── scripts/                        # 所有工具共用的确定性工程脚本
+│   ├── dev-runtime.py              # 统一进本机 K3s Pod 执行编译/lint/测试
+│   ├── k8s-local-host.py           # 解析本机物理网卡 LAN IP
+│   ├── hook-command-policy.py      # 双协议（--protocol codex|agy）禁宿主机编译
+│   └── hook-docs-sidebar.py        # 双协议按路径指纹增量同步文档侧边栏
+├── .agent/                         # AGY 专属，完全不依赖 .codex / .claude
+│   ├── hooks.json                  # 挂载根目录 scripts/hook-*.py --protocol agy
+│   ├── rules/
+│   │   ├── agy-workspace.md        # trigger: always_on，隔离边界与技能路由
+│   │   └── auto-lint-after-edit.md # trigger: always_on，改完代码串行 lint 门禁
+│   ├── skills/                     # 项目专属技能（proj-review / proj-jira 等）
+│   └── plugins/
+│       └── local-k3s-mcp/          # 项目级只读 PG / Redis MCP 插件
+├── .codex/                         # 同事维护，AGY 禁止读取与修改
+├── .claude/                        # 同事维护，AGY 禁止读取与修改
+└── .cursor/                        # 同事维护，AGY 禁止读取与修改
+```
+
+### 1. Ancrer les règles d'isolation dans le contexte avec `trigger: always_on`
+
+`.agent/rules/agy-workspace.md` va droit au but en posant cinq limites strictes :
+
+```markdown
+---
+trigger: always_on
+description: 项目下 Antigravity (AGY) 专属隔离边界与本地运行约束
+---
+
+# AGY 项目隔离与运行规则
+
+1. **完全不依赖 Codex / Claude**：
+   - AGY 专属规则、技能、Hook 与插件统一维护在 `.agent/`，公共工程脚本统一调用 `scripts/`。
+   - 禁止读取、依赖或引用 `.codex/`、`.claude/` 中的任何脚本、Hook、技能或产物。
+   - 不擅自修改同事维护的 `.codex/`、`.claude/`、`.cursor/`。
+2. **本机运行环境（K3s 优先，文档 Docker 例外）**：
+   - 业务编译、lint、测试均通过 `python3 scripts/dev-runtime.py exec <service> ...` 在 K3s Pod 内执行；非文档用途禁止使用 Docker/Compose。
+3. **技能路由优先于全局通用技能**：
+   - 代码审查优先用项目技能 `proj-review`（高于全局 `code-review`）。
+   - 业务提交与 MR 优先用项目技能 `proj-jira`（高于全局 `git-commit`），遵守提交格式规范。
+4. **项目级 MCP（`local-k3s-mcp`）使用边界**：
+   - `local-k3s-mcp_db` 已强制只读且限 100 行；`local-k3s-mcp_redis` 默认仅执行只读查询（`get`、`list`）。
+5. **沙箱命令形态**：
+   - 保持固定字面前缀（如 `python3 scripts/dev-runtime.py exec ...`），避免不必要的 `$()`、变量展开或包装器，方便沙箱授权前缀复用、减少重复确认。
+```
+
+### 2. Lancer immédiatement un lint séquentiel après chaque édition (`auto-lint-after-edit.md`)
+
+Un autre fichier très utile est `.agent/rules/auto-lint-after-edit.md` (également en `trigger: always_on`). Auparavant, le moyen le plus sûr de saturer le CPU et la RAM du poste de développement était de laisser l'Agent lancer plusieurs `golangci-lint` en parallèle ou ajouter `--fix` côté front-end au risque de reformater des fichiers sans rapport. On fixe donc des paramètres strictement séquentiels :
+
+- **Backend Go** : `python3 scripts/dev-runtime.py exec api-service-dev env GOMAXPROCS=1 GOFLAGS=-p=1 golangci-lint run --concurrency=1 <chemins-de-paquets-impactés>`
+- **Frontend (Vue / TS / CSS)** : `python3 scripts/dev-runtime.py exec web-dev sh -ec 'npx oxlint <fichiers...> && npx eslint <fichiers...> && npx stylelint <fichiers-style-ou-vue...>'` (avec interdiction explicite de `--fix`)
+
+---
+
+## 2. Hooks d'analyse statique anti-contournement : oubliez le simple `if "docker" in cmd`
+
+Les fichiers de règles ne sont que des « contraintes souples ». Les lignes rouges véritablement infranchissables doivent être confiées à des Hooks `PreToolUse` / `PostToolUse` pour garantir un blocage déterministe.
+
+En première version, beaucoup écrivent un simple `if "docker" in command: deny`. Au bout de deux jours, cette approche échoue sur les deux tableaux :
+- **Faux positifs en série sur des commandes légitimes** : `git commit -m "fix docker docs"`, `rg "docker" README.md`, ou encore un heredoc rédigeant une page de documentation se retrouvent bloqués ;
+- **Contournements triviaux non détectés** : `env -S "docker ps"`, `timeout 5 docker build .`, `sh -c "go test ./..."`, `$(go build)`, ou même `python3 -c 'import subprocess; subprocess.run(["docker", "ps"])'` passent tous sans encombre.
+
+Aussi bien au niveau utilisateur (`~/.gemini/config/hooks/deny-docker-agy.py`) qu'au niveau projet (`scripts/hook-command-policy.py`), j'ai basculé vers un **analyseur purement statique (qui n'exécute jamais aucune entrée)** dont la chaîne complète est la suivante :
+
+{% mermaid %}
+flowchart TD
+    CMD["Chaîne brute CommandLine"] --> HD["strip_heredocs()<br/>Suit les guillemets multilignes pour écarter le corps des heredocs<br/>Inspecte tout de même les substitutions dans les heredocs non quotés"]
+    HD --> SUB["substitutions()<br/>Extrait récursivement les commandes dans $(...) et backticks<br/>Respecte la sémantique des guillemets simples"]
+    SUB --> LEX["Découpage lexical shlex<br/>Segmente sur ; & | ( ) { } et retours à la ligne"]
+    LEX --> WRAP{"Wrapper ou interpréteur détecté ?"}
+    WRAP -- "env -S / sudo / timeout / xargs / busybox" --> REC1["Retire les options puis inspecte récursivement le segment interne"]
+    WRAP -- "sh/bash -c / eval / find -exec / kubectl exec --" --> REC2["Inspecte récursivement la chaîne de commande interne"]
+    WRAP -- "python -c ou stdin" --> AST["Extraction statique via ast.parse<br/>Arguments littéraux de subprocess.* / os.system"]
+    WRAP -- "Commande cible" --> RULE{"Politique d'interdiction déclenchée ?"}
+    AST --> RULE
+    RULE -- "Oui" --> DENY["Renvoie decision: deny + motif explicite"]
+    RULE -- "Non" --> ALLOW["Renvoie decision: allow"]
+{% endmermaid %}
+
+### 1. Deux détails techniques clés du pare-feu Docker utilisateur (`deny-docker-agy.py`)
+
+Ce script de 359 lignes a pour rôle « d'interdire globalement Docker/Compose hors documentation, en n'autorisant qu'une liste blanche stricte d'opérations sur le conteneur documentaire `docs-dev` ». Les deux mécanismes les plus réutilisables sont **l'inspection statique par AST Python** et **le balayage de heredocs sensible aux guillemets multilignes** :
+
+```python
+def python_commands(source):
+    """Recognize common literal subprocess/os calls without running Python code."""
+    try:
+        tree = ast.parse(source)
+    except SyntaxError:
+        return
+    values = {}
+
+    def literal(node):
+        if isinstance(node, ast.Name):
+            return values[node.id]
+        if isinstance(node, (ast.List, ast.Tuple)):
+            return [literal(item) for item in node.elts]
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
+            return literal(node.left) + literal(node.right)
+        return ast.literal_eval(node)
+
+    for node in ast.walk(tree):
+        try:
+            if isinstance(node, ast.Assign):
+                for target in node.targets:
+                    if isinstance(target, ast.Name):
+                        values[target.id] = literal(node.value)
+            if not isinstance(node, ast.Call):
+                continue
+            name = node.func.attr if isinstance(node.func, ast.Attribute) else ""
+            if name not in {"run", "Popen", "call", "check_call", "check_output", "system", "popen", "execv", "execvp"}:
+                continue
+            argument = node.args[0] if node.args else next(
+                keyword.value for keyword in node.keywords if keyword.arg in {"args", "command", "cmd"}
+            )
+            command = literal(argument)
+        except (ValueError, TypeError, KeyError, StopIteration):
+            continue
+        if isinstance(command, str):
+            inspect(command)
+        elif isinstance(command, list) and all(isinstance(value, str) for value in command):
+            segment(command)
+```
+
+Même si quelqu'un écrit :
+
+```bash
+python3 -c 'cmd = ["doc" + "ker", "ps"]; import subprocess; subprocess.run(cmd)'
+```
+
+Sans exécuter la moindre ligne de Python, `literal()` évalue statiquement les affectations de variables et les concaténations de chaînes, puis passe `segment(["docker", "ps"])` au validateur qui bloque l'appel avec précision ; à l'inverse, un simple `cat <<'EOF' > doc.md` mentionnant `docker` est proprement écarté par `strip_heredocs()`, sans aucun faux positif.
+
+### 2. Réutiliser un seul script projet en double protocole (`--protocol codex | agy`)
+
+Dans le dépôt, mes collègues utilisent Codex et moi AGY : les champs de charge utile et les codes de sortie des Hooks `PreToolUse` / `PostToolUse` diffèrent entre les deux outils, mais la logique d'interception sous-jacente est identique à 100 %. Inutile de dupliquer deux scripts qui finiraient par diverger : il suffit d'ajouter une option `--protocol` dans `scripts/hook-*.py`.
+
+Comparatif des différences clés entre les deux protocoles :
+
+| Dimension | Style Codex / Claude | Antigravity (`--protocol agy`) |
+| :--- | :--- | :--- |
+| Champ nom d'événement | `hook_event_name` | `hookEventName` |
+| Nom d'outil et arguments | `tool_name` / `tool_input.command` | `toolCall.name` / `toolCall.args.CommandLine` |
+| Autorisation `PreToolUse` | Code de sortie `0` | stdout renvoie `{"decision": "allow"}` avec code de sortie `0` |
+| Blocage `PreToolUse` | Message d'erreur sur `stderr` avec code de sortie `2` | stdout renvoie `{"decision": "deny", "reason": "..."}` avec code de sortie `0` |
+| Retour normal `PostToolUse` | Peut inclure `{"systemMessage": "..."}` | stdout renvoie `{}` |
+
+Dans `.agent/hooks.json`, il suffit de brancher les scripts de la racine du dépôt en passant `--protocol agy` :
+
+```json
+{
+  "no-host-compile": {
+    "PreToolUse": [
+      {
+        "matcher": "run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B ../scripts/hook-command-policy.py --protocol agy",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  },
+  "update-docs-sidebar": {
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file|run_command",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -B ../scripts/hook-docs-sidebar.py --protocol agy",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+{% note info %}
+Prêtez attention à l'option `-B` sur la ligne de commande (elle empêche la création de `__pycache__`) ainsi qu'au chemin relatif `../scripts/...` : lors de l'exécution de `.agent/hooks.json` par AGY, il faut tenir compte du répertoire de travail de référence, et `-B` évite de polluer `scripts/` avec des fichiers `.pyc` non suivis par Git.
+{% endnote %}
+
+Le point d'entrée double protocole dans `scripts/hook-command-policy.py` reste extrêmement sobre (moins de 30 lignes) :
+
+```python
+def extract_command(payload, protocol):
+    if not isinstance(payload, dict):
+        raise ValueError("Hook 输入必须是 JSON 对象。")
+    if protocol == "agy":
+        args = payload.get("toolCall", {}).get("args", {})
+        command = args.get("CommandLine") if isinstance(args, dict) else None
+    else:
+        tool_input = payload.get("tool_input")
+        command = tool_input.get("command") if isinstance(tool_input, dict) else None
+    if not isinstance(command, str):
+        raise ValueError("无法解析命令 Hook 输入，拒绝放行。")
+    return command
+
+
+def run_protocol(protocol):
+    try:
+        payload = json.load(sys.stdin)
+        command = extract_command(payload, protocol)
+        inspect(command)
+        if protocol == "agy":
+            print(json.dumps({"decision": "allow"}, ensure_ascii=False))
+        return 0
+    except (ValueError, TypeError, AttributeError) as exc:
+        if protocol == "agy":
+            print(json.dumps({"decision": "deny", "reason": str(exc)}, ensure_ascii=False))
+            return 0
+        print(str(exc), file=sys.stderr)
+        return 2
+```
+
+### 3. Synchronisation incrémentale de la barre latérale de documentation via `PostToolUse` par empreinte de chemins (`hook-docs-sidebar.py`)
+
+Le site de documentation repose sur VitePress : tout ajout, suppression ou renommage d'un fichier `docs/**/*.md` impose de relancer le générateur de barre latérale, mais **la simple modification du corps d'un fichier Markdown ne nécessite aucune régénération**. Si chaque édition déclenchait `gen-sidebar.ts` dans le conteneur, la rédaction d'une page deviendrait vite insupportable.
+
+`scripts/hook-docs-sidebar.py` rend ce surcoût pratiquement imperceptible grâce à quatre couches de filtrage :
+
+1. **Filtrage rapide par outil** : sous AGY, `edit_file` ne modifie jamais les noms de fichiers et renvoie aussitôt `{}` ; `write_file` ne laisse passer que les chemins `.md` ; `run_command` ignore les commandes simples en lecture seule (`rg`, `cat`, `ls`, `git status/diff/log`, etc., tout en restant prudent dès qu'une commande contient `; | & > < $` ou `rg --pre` afin de vérifier le système de fichiers).
+2. **Contrôle de frontière de worktree** : un appel à `git worktree list --porcelain -z` confirme que `cwd` appartient bien au dépôt courant ou à un worktree enregistré, empêchant toute synchronisation hors périmètre.
+3. **Empreinte SHA-256 de l'ensemble des chemins relatifs** : on calcule le SHA-256 uniquement sur la liste triée des chemins relatifs `.md` sous `docs/` (sans lire le contenu d'aucun fichier !), puis on la compare à `tmp/app-docs-sidebar/state.json`. Un renommage change le hash même si le nombre de fichiers reste constant ; une modification de texte laisse le hash strictement inchangé et sort immédiatement.
+4. **Verrou de fichier exclusif + état figé en cas d'échec** : `fcntl.flock` sérialise les écritures concurrentes, puis une seconde empreinte est calculée après génération au cas où la documentation aurait bougé pendant la synchronisation ; en cas d'échec, l'ancienne empreinte est conservée pour garantir une nouvelle tentative automatique à l'opération suivante.
+
+Extrait clé :
+
+```python
+def fingerprint(root):
+    """只比较排序后的相对文件路径，同数量改名也能识别。"""
+    entries = []
+    for directory, dirs, files in os.walk(root / "docs", followlinks=False):
+        base = Path(directory)
+        dirs[:] = sorted(
+            d for d in dirs
+            if not d.startswith((".", "_")) and d != "node_modules" and not (base / d).is_symlink()
+        )
+        for name in files:
+            if name.endswith(".md"):
+                entries.append(str((base / name).relative_to(root)))
+    return hashlib.sha256(json.dumps(sorted(entries), ensure_ascii=False).encode()).hexdigest()
+
+
+def synchronize(root, runner_root=None):
+    runner_root = root if runner_root is None else runner_root
+    cache = root / Path("tmp/app-docs-sidebar")
+    cache.mkdir(parents=True, exist_ok=True)
+    state_path = cache / "state.json"
+    with (cache / "sync.lock").open("a") as lock:
+        # 5s 非阻塞轮询获取排他锁...
+        before = fingerprint(root)
+        try:
+            state = json.loads(state_path.read_text())
+        except (FileNotFoundError, ValueError):
+            state = None
+        expected = {"paths": before}
+        if (root / OUTPUT).is_file() and state == expected:
+            return False
+
+        result = subprocess.run(["bash", str(runner_root / "scripts/docs-sync.sh")], cwd=root, capture_output=True, text=True, timeout=40)
+        if result.returncode:
+            raise RuntimeError(f"文档生成命令退出码 {result.returncode}")
+        if fingerprint(root) != before:
+            raise RuntimeError("同步期间文档发生变化，需要重新同步")
+
+        pending = state_path.with_suffix(".tmp")
+        pending.write_text(json.dumps(expected) + "\n")
+        pending.replace(state_path)
+        return True
+```
+
+---
+
+## 3. Plugin MCP projet DB & Redis en lecture seule : zéro exposition des identifiants de bout en bout
+
+Le dernier point de friction fréquent consiste à laisser l'Agent interroger le PostgreSQL et le Redis du cluster K3s local.
+
+Si l'on cède à la facilité en codant la chaîne de connexion en dur dans le `mcp_config.json` global, on tombe immédiatement sur trois pièges :
+1. Dès que l'on change de projet ou de branche, les ports ou mots de passe ne correspondent plus ;
+2. Le mot de passe en clair traîne dans `mcp_config.json` ou dans les arguments CLI, exposé à tout moment à un simple `ps aux` ;
+3. Certains serveurs MCP upstream impriment la chaîne de connexion sur `stderr` au démarrage, remplissant les journaux (logs) de mots de passe en clair.
+
+Ma solution consiste à intégrer au dépôt un plugin AGY de niveau projet, `.agent/plugins/local-k3s-mcp/`, articulé autour de trois exigences : **versions verrouillées, lecture seule avec plafond de lignes, et triple étanchéité des identifiants (jamais dans Git, jamais dans les arguments OS, jamais dans `stderr`)** :
+
+{% mermaid %}
+flowchart LR
+    MC["mcp_config.json<br/>Résout $PLUGIN_ROOT"] --> L["launcher.py db|redis"]
+    L --> V["Vérifie la version locale verrouillée<br/>dbhub@1.2.1 / redis-mcp@1.0.0"]
+    L --> C["Charge dynamiquement<br/>IP LAN carte physique + workloads.json<br/>+ tmp/k8s-local/secrets.json"]
+    C -- "db" --> PG["env APP_DB_DSN<br/>dbhub.toml : readonly=true, max_rows=100"]
+    C -- "redis" --> RD["env APP_REDIS_URL<br/>mcp-redis.mjs injecte argv puis delete env"]
+    PG --> SIL["dup2(/dev/null, fd=2)<br/>Lancement via os.execvpe"]
+    RD --> SIL
+{% endmermaid %}
+
+### 1. Manifeste du plugin et résolution de chemin de secours (`plugin.json` + `mcp_config.json`)
+
+`plugin.json` reste minimaliste :
+
+```json
+{
+  "name": "local-k3s-mcp",
+  "author": "Local Developer"
+}
+```
+
+`mcp_config.json` emploie une courte séquence POSIX shell avec trois niveaux de repli autour de `$PLUGIN_ROOT`, afin de localiser `launcher.py` qu'il soit invoqué depuis la racine du dépôt ou depuis le répertoire du plugin :
+
+```json
+{
+  "mcpServers": {
+    "db": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "if [ -n \"${PLUGIN_ROOT:-}\" ] && [ -f \"$PLUGIN_ROOT/launcher.py\" ]; then exec python3 -B \"$PLUGIN_ROOT/launcher.py\" db; elif [ -f \"./launcher.py\" ]; then exec python3 -B ./launcher.py db; else exec python3 -B .agent/plugins/local-k3s-mcp/launcher.py db; fi"
+      ]
+    },
+    "redis": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "if [ -n \"${PLUGIN_ROOT:-}\" ] && [ -f \"$PLUGIN_ROOT/launcher.py\" ]; then exec python3 -B \"$PLUGIN_ROOT/launcher.py\" redis; elif [ -f \"./launcher.py\" ]; then exec python3 -B ./launcher.py redis; else exec python3 -B .agent/plugins/local-k3s-mcp/launcher.py redis; fi"
+      ]
+    }
+  }
+}
+```
+
+### 2. PostgreSQL : verrouiller la lecture seule et le plafond de lignes en TOML (`dbhub.toml`)
+
+`@bytebase/dbhub` permet de déclarer les sources de données et les permissions d'outils dans un fichier TOML, tout en référençant directement la variable d'environnement `${APP_DB_DSN}` afin d'éviter d'exposer le DSN sur la ligne de commande :
+
+```toml
+[[sources]]
+id = "default"
+dsn = "${APP_DB_DSN}"
+connection_timeout = 10
+query_timeout = 10
+
+[[tools]]
+name = "execute_sql"
+source = "default"
+readonly = true
+max_rows = 100
+
+[[tools]]
+name = "search_objects"
+source = "default"
+```
+
+Ainsi, même si l'Agent oublie une clause `LIMIT`, la requête renvoie au maximum 100 lignes sans jamais noyer le contexte sous des centaines de milliers d'enregistrements ; et s'il lui prend l'idée de tenter un `DELETE` ou un `UPDATE`, le serveur le rejette d'office.
+
+### 3. Redis : un wrapper ESM de 11 lignes pour couper toute fuite dans `ps aux` (`mcp-redis.mjs`)
+
+`@gongrzhe/server-redis-mcp` a un défaut fâcheux : il n'accepte l'URL Redis que via l'argument de ligne de commande `argv[2]`. En lançant directement `node index.js redis://:secret@...`, n'importe quel processus de la machine exécutant `ps aux` lit immédiatement le mot de passe en clair.
+
+Un wrapper Node ESM de 11 lignes, `.agent/plugins/local-k3s-mcp/mcp-redis.mjs`, règle proprement le problème : l'URL est transmise au lancement via une variable d'environnement, injectée en mémoire dans `process.argv` dès l'entrée dans Node, immédiatement effacée par `delete process.env.APP_REDIS_URL`, avant l'`import` dynamique du véritable module d'entrée :
+
+```javascript
+// 上游 Redis MCP 仅支持通过 argv 传入 URL；
+// 在 Node 进程内注入后立即清除环境变量，避免凭据暴露在 OS 进程参数中。
+import { pathToFileURL } from 'node:url'
+
+const entry = process.env.APP_REDIS_ENTRY
+const url = process.env.APP_REDIS_URL
+if (!entry || !url) {
+  throw new Error('请通过 .agent/plugins/local-k3s-mcp/launcher.py redis 启动')
+}
+process.argv = [process.execPath, entry, url]
+delete process.env.APP_REDIS_URL
+await import(pathToFileURL(entry).href)
+```
+
+Modifier `process.argv` dans Node **ne réécrit pas `/proc/<pid>/cmdline` au niveau du système d'exploitation**, et la variable d'environnement est purgée de la mémoire avant même que la logique métier ne démarre : le mot de passe reste totalement invisible de l'extérieur.
+
+### 4. Lanceur unifié : `launcher.py` (version figée + assemblage dynamique + mise en sourdine de `fd 2`)
+
+Regardons enfin `.agent/plugins/local-k3s-mcp/launcher.py` :
+
+- Il refuse les téléchargements à la volée via `npx` et vérifie strictement que le numéro de version dans `~/.gemini/mcp-servers/app/node_modules/<pkg>/package.json` correspond exactement à la version attendue ;
+- Il lit dynamiquement l'adresse IP LAN réelle de la carte réseau physique (beaucoup de ports K3s locaux se lient sur l'interface physique plutôt que sur `127.0.0.1`), le `hostPort` dans `deploy/k8s/local/workloads.json`, ainsi que `tmp/k8s-local/secrets.json` (ignoré par `.gitignore`) ;
+- Il applique `urllib.parse.quote(..., safe="")` sur l'utilisateur et le mot de passe pour éviter que des caractères spéciaux ne cassent l'URL ;
+- Il expose un mode d'auto-vérification `--check` permettant de contrôler à tout moment que la configuration est prête sans afficher aucun identifiant ;
+- Juste avant `os.execvpe`, il redirige `stderr` vers `/dev/null` via `os.dup2(sink.fileno(), 2)`, fermant définitivement la dernière brèche par laquelle un serveur upstream pourrait imprimer une chaîne de connexion dans les logs d'erreur.
+
+```python
+#!/usr/bin/env python3
+"""启动本机 K3s 的只读 PostgreSQL / Redis MCP 服务：凭据不入 Git、不进进程参数、不漏 stderr。"""
+import argparse, importlib.util, json, os, shutil, sys
+from pathlib import Path
+from urllib.parse import quote
+
+PLUGIN_DIR = Path(__file__).resolve().parent
+ROOT = PLUGIN_DIR.parents[2]
+PACKAGES = {
+    "db": ("@bytebase/dbhub", "1.2.1", "dist/index.js"),
+    "redis": ("@gongrzhe/server-redis-mcp", "1.0.0", "build/index.js"),
+}
+
+
+def load_lan_address():
+    spec = importlib.util.spec_from_file_location("k8s_local_host", ROOT / "scripts/k8s-local-host.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module.lan_address()[1]
+
+
+def load_host_port(service_name, default_port):
+    workloads = json.loads((ROOT / "deploy/k8s/local/workloads.json").read_text(encoding="utf-8"))
+    bindings = workloads.get("host_bindings", {}).get(service_name, [])
+    return bindings[0]["hostPort"] if bindings and isinstance(bindings[0].get("hostPort"), int) else default_port
+
+
+def load_secrets():
+    secrets_path = ROOT / "tmp/k8s-local/secrets.json"
+    if not secrets_path.is_file():
+        raise ValueError("缺少本机 K3s 私有凭据 tmp/k8s-local/secrets.json")
+    return json.loads(secrets_path.read_text(encoding="utf-8"))
+
+
+def launch_config(name):
+    install_dir = Path(os.environ.get("AGY_MCP_APP_DIR") or Path.home() / ".gemini/mcp-servers/app").expanduser()
+    package, version, entry = PACKAGES[name]
+    package_root = install_dir / "node_modules" / package
+    pkg_json = package_root / "package.json"
+    if not pkg_json.is_file() or json.loads(pkg_json.read_text(encoding="utf-8")).get("version") != version:
+        raise ValueError(f"请先在 {install_dir} 安装固定版本 {package}@{version}")
+
+    node = shutil.which("node")
+    if not node:
+        raise ValueError("Node.js 不可用")
+
+    address, secrets = load_lan_address(), load_secrets()
+    env = os.environ.copy()
+
+    if name == "db":
+        port = load_host_port("postgres", 5432)
+        user = quote(str(secrets["POSTGRES_USER"]), safe="")
+        password = quote(str(secrets["POSTGRES_PASSWORD"]), safe="")
+        database = quote(str(secrets["POSTGRES_DB"]), safe="")
+        env["APP_DB_DSN"] = f"postgres://{user}:{password}@{address}:{port}/{database}?sslmode=disable"
+        command = [node, str(package_root / entry), "--transport", "stdio", "--config", str(PLUGIN_DIR / "dbhub.toml")]
+    else:
+        port = load_host_port("redis", 6379)
+        password = quote(str(secrets["REDIS_PASSWORD"]), safe="")
+        env["APP_REDIS_URL"] = f"redis://:{password}@{address}:{port}"
+        env["APP_REDIS_ENTRY"] = str(package_root / entry)
+        command = [node, str(PLUGIN_DIR / "mcp-redis.mjs")]
+
+    return command, env
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("server", choices=sorted(PACKAGES))
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    try:
+        command, env = launch_config(args.server)
+        if args.check:
+            print(f"{args.server}: K3s MCP 启动配置就绪（凭据已脱敏，未泄露至参数）")
+            return 0
+        # 上游服务端可能在 stderr 打印连接串，启动前重定向避免泄露凭据。
+        with open(os.devnull, "w", encoding="utf-8") as sink:
+            os.dup2(sink.fileno(), 2)
+        os.execvpe(command[0], command, env)
+    except (OSError, ValueError, KeyError) as error:
+        print(f"{args.server}: 启动配置失败（{error}）", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+```
+
+---
+
+## Inventaire complet des lignes de défense du projet
+
+Récapitulatif par responsabilité de l'ensemble des composants déployés dans cet article :
+
+| Fichier | Portée | Problème résolu |
+| :--- | :---: | :--- |
+| `~/.gemini/config/hooks/deny-docker-agy.py` | Utilisateur | Interception statique (lexicale + heredoc + AST Python) de Docker hors documentation, avec liste blanche minimale `docs-dev` |
+| `.agent/rules/agy-workspace.md` | Projet | Isolation des répertoires multi-outils, priorité de routage des Skills, préfixes littéraux fixes pour réutiliser les autorisations du sandbox |
+| `.agent/rules/auto-lint-after-edit.md` | Projet | Exécution séquentielle du lint dans le Pod K3s après chaque édition (interdit le parallélisme saturant et le `--fix` frontend) |
+| `.agent/hooks.json` + `scripts/hook-command-policy.py` | Double protocole | Même analyseur statique compatible `--protocol codex|agy`, bloquant toute compilation ou lancement de service sur l'hôte |
+| `scripts/hook-docs-sidebar.py` | Double protocole | Synchronisation incrémentale de la barre latérale par empreinte SHA-256 des chemins `docs/**/*.md` + `flock`, zéro coût sur l'édition du texte |
+| `.agent/plugins/local-k3s-mcp/*` | Plugin projet | Versions verrouillées + IP LAN physique + TOML lecture seule limité à 100 lignes + purge du mot de passe en mémoire Node + `fd 2` mis en sourdine |
+
+---
+
+## Navigation dans la série
+
+- Article précédent : [Proxy MCP à chargement différé et groupes d'onglets Chrome par session : lancement à la demande du navigateur, des conteneurs et regroupement automatique](/fr/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/)
+- Sommaire : [Google Antigravity (AGY) · Ingénierie en pratique — Sommaire](/fr/2026/11/28/antigravity/antigravity-advanced-series-index/)
+- Article suivant : [Sauvegarde de l'environnement AGY local, adaptation multiplateforme et initialisation en une commande](/fr/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/)
