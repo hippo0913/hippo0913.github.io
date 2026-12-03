@@ -116,6 +116,16 @@
       "source_sha256": "58d8b524fa015c82601b3cd827757691e26ed786433cd49a067e183f3c6345a4",
       "target_sha256": "6ebaacfc25e8bc62f695c3f9642ed30125c848eb38513b48f55995d838d0fe64",
       "synced_at": "2026-12-03T08:22:37Z"
+    },
+    "antigravity/14-permissions-sandbox-and-enterprise-governance.md": {
+      "source_sha256": "3b264040225c014e015b256b895e0dc8579c0584bf114bbf90784bda38379723",
+      "target_sha256": "566fea8b78725d102f9c72f6d198fd4cc1f137f02474dc1ea6b05ef418f02559",
+      "synced_at": "2026-12-03T08:26:44Z"
+    },
+    "antigravity/15-python-sdk-and-claude-code-migration.md": {
+      "source_sha256": "1433f635c940a180f46b7134b7781302897f37daef99b65f7b4529dc7f85225a",
+      "target_sha256": "dd12272042f327387c6ab1596960070dad031dde91a22e73dfda2f1c7eb0cd14",
+      "synced_at": "2026-12-03T08:26:44Z"
     }
   }
 }

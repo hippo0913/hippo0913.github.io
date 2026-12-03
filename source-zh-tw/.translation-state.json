@@ -121,6 +121,16 @@
       "source_sha256": "3b264040225c014e015b256b895e0dc8579c0584bf114bbf90784bda38379723",
       "target_sha256": "08de44e0090af8d8b82dbf3a1a389e708e474bb75733399da45a6f5cc7beb7bb",
       "synced_at": "2026-12-03T08:22:37Z"
+    },
+    "antigravity/15-python-sdk-and-claude-code-migration.md": {
+      "source_sha256": "1433f635c940a180f46b7134b7781302897f37daef99b65f7b4529dc7f85225a",
+      "target_sha256": "dabcb2c737c91be21264fb2743e00995eb09ab2d1207376c3f787889e6ed1ffc",
+      "synced_at": "2026-12-03T08:26:44Z"
+    },
+    "ai-tools/claude-code-pitfalls-common-mistakes.md": {
+      "source_sha256": "7268d67bbe0792ef1643c4e0b3f6e9cc13ef2d2a4a9b4e7fb94d4e54c58bb0b8",
+      "target_sha256": "25609a44c04bab69198be0f5cc114853355e6eb2cdc96eb11570e9038ac12cf8",
+      "synced_at": "2026-12-03T08:26:44Z"
     }
   }
 }
