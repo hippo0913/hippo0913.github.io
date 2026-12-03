@@ -1,7 +1,7 @@
 ---
 title: Ubuntu GNOME 暗色磨砂玻璃桌面框架与双文件管理器透明度统一排坑（22.04 / 24.04）
 date: 2026-12-03 18:10:00
-updated: 2026-12-03 20:55:00
+updated: 2026-12-03 21:45:00
 tags:
   - Linux 环境
 categories:
@@ -252,6 +252,7 @@ dconf write $BMS/applications/whitelist "$WHITELIST"
 | `applications/opacity` | `190`（约 74.5%） | `205`（约 80.4%） | v78 压暗了模糊底图亮度，窗口自身需提高不透明度维持文字对比度 |
 | `brightness` | `1.0` | `pipeline_default` 设为 `0.6` | v47 靠窗口深色底色自带压暗；v78 引入可复用渲染管线，压暗底图后更有磨砂纵深感 |
 | `sigma`（模糊半径） | `30` | `30` | 30px 刚好抹平壁纸高频细节，只留柔和光影色块 |
+| `hacks-level` | **`2`**（启用 `PaintSignals` 刷新） | 默认 | GNOME 42 + X11 + NVIDIA 下规避弹窗局部重绘导致的顶栏/Dock 残影与竖线（`gnome-shell#2857`） |
 | `dynamic-opacity` | — | `false`（关闭） | 关闭后窗口聚焦/失焦切换时不再闪烁跳变透明度 |
 
 快速写入对应版本的 `applications` 核心参数：
@@ -261,12 +262,17 @@ dconf write $BMS/applications/whitelist "$WHITELIST"
 dconf write /org/gnome/shell/extensions/blur-my-shell/applications/opacity 190
 dconf write /org/gnome/shell/extensions/blur-my-shell/brightness 1.0
 dconf write /org/gnome/shell/extensions/blur-my-shell/sigma 30
+dconf write /org/gnome/shell/extensions/blur-my-shell/hacks-level 2
 
 # --- Ubuntu 24.04 (Blur my Shell v78) ---
 dconf write /org/gnome/shell/extensions/blur-my-shell/applications/opacity 205
 dconf write /org/gnome/shell/extensions/blur-my-shell/applications/dynamic-opacity false
 # v78 的 sigma=30 与 brightness=0.6 位于 Extension Manager -> Blur my Shell -> Pipelines -> pipeline_default
 ```
+
+{% note info %}
+**为什么 22.04（GNOME 42 X11）推荐直接加上 `hacks-level = 2`？** 在 GNOME 42 + X11 + NVIDIA（尤其是异形双屏搭配 Fcitx5 弹窗）环境下，默认的 `hacks-level=1` 不会在下方弹窗局部重绘时刷新顶栏与 Dock 的动态模糊缓冲（上游 `gnome-shell#2857`），容易在顶栏和半透明窗口顶部留下随候选框移动的竖线或幽灵阴影框；直接设为 `2`（为各组件启用 `PaintSignals` 周期刷新）即可在**保留全部毛玻璃效果**的前提下从源头规避该问题。
+{% endnote %}
 
 ### 22.04 v47 实测小修补：`blur-actor` 命名一致性
 

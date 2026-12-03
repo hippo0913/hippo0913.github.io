@@ -1,7 +1,7 @@
 ---
 title: 从电源键到锁屏全链路闭环：GRUB、Plymouth、GDM 无损美化与一键回滚
 date: 2026-12-03 18:40:00
-updated: 2026-12-03 20:55:00
+updated: 2026-12-03 21:45:00
 tags:
   - Linux 环境
 categories:
@@ -871,10 +871,11 @@ gsettings get org.gnome.desktop.interface font-name
 gsettings get org.gnome.desktop.interface monospace-font-name
 gsettings get org.gnome.desktop.wm.keybindings show-desktop
 
-# 2. fontconfig 强绑定链路验收（确认 Inter + HarmonyOS Sans SC 与 Sarasa Term SC Nerd 排首位）
+# 2. fontconfig 强绑定与彩色 Emoji 保留验收（确认 Inter + HarmonyOS Sans SC 与 Sarasa 排首位，Noto Color Emoji 保持 embeddedbitmap=True）
 fc-match -s sans-serif | head -n 6
 fc-match -s monospace | head -n 6
 fc-match -s "Inter:lang=zh-cn" | head -n 5
+fc-match -v "Noto Color Emoji" | grep -E 'color:|embeddedbitmap:'
 
 # 3. GTK / Qt5 一体化验收仪表盘
 fastfetch
@@ -895,7 +896,7 @@ update-alternatives --display default.plymouth | head -n 5
 
 > 💡 **跨版本复刻备忘**：同步 22.04 与 24.04 两台机器时，字体、图标、`fontconfig`、输入法、终端 CLI、`qt5ct`、Chrome、GRUB/Plymouth 与 GDM 方案可以完全复用；唯独两处需要按系统版本微调：
 > - **Nautilus 实底覆写路径**：22.04 改 `~/.config/gtk-3.0/gtk.css`，24.04 改 `~/.config/gtk-4.0/gtk.css`（通过 `@import` 包装原主题避免破坏软链）；
-> - **Blur my Shell 参数**：22.04（v47）用 `opacity=190` / `brightness=1.0`，24.04（v78）用 `opacity=205` / `pipeline_default` `brightness=0.6` 并关闭 `dynamic-opacity`。
+> - **Blur my Shell 参数**：22.04（v47）用 `opacity=190` / `brightness=1.0` / `hacks-level=2`（GNOME 42 X11 防残影），24.04（v78）用 `opacity=205` / `pipeline_default` `brightness=0.6` 并关闭 `dynamic-opacity`。
 
 到这里，从按下电源键看到压暗的 Tela 日落 GRUB 菜单，到极简 `bgrt` 加载动画、暗色磨砂 GDM 登录框，再到白天暖海面/夜晚蓝紫暮色无缝切换的毛玻璃桌面与跨生态应用栈，整条 Ubuntu GNOME 工程级美化链路就算彻底闭环了。
 

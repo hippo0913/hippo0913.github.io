@@ -1,7 +1,7 @@
 ---
 title: Ubuntu 字体渲染、fontconfig 强绑定、fcitx5 美化与快捷键排坑实录
 date: 2026-12-03 18:20:00
-updated: 2026-12-03 20:55:00
+updated: 2026-12-03 21:45:00
 tags:
   - Linux 环境
 categories:
@@ -60,7 +60,7 @@ ls -lh ~/.local/share/fonts/Inter ~/.local/share/fonts/HarmonyOS-Sans-SC
 - `antialias=true`：开启抗锯齿，消除斜线与曲线锯齿；
 - `hinting=true` + `hintstyle=hintslight`：微调对齐像素网格但不过度扭曲字形（`hintfull` 容易让中文笔画变僵硬）；
 - `rgba=rgb` + `lcdfilter=lcddefault`：开启标准 RGB 次像素渲染与 LCD 滤镜，在常规 LCD 显示器上显著提升锐度；
-- **按 `color` 属性分治 `embeddedbitmap`**：对 `color=false` 的常规字体关闭内置点阵（避免旧字体在小字号回退成粗糙像素点阵），同时显式对 `color=true` 保持 `embeddedbitmap=true`，**保住 `Noto Color Emoji` 等彩色位图 Emoji 不被误伤成黑白线框**。
+- **按 `color` 属性分治 `embeddedbitmap`**：对 `color=false` 的非彩色字体禁用内置点阵（避免旧字体在小字号回退成粗糙像素点阵），同时显式对 `color=true` 保留 `embeddedbitmap=true`，避免 `Noto Color Emoji` 等彩色位图字体渲染为空白。
 
 ---
 
@@ -176,9 +176,13 @@ flowchart TD
 
 </details>
 
+{% note info %}
+**为什么不全局一刀切 `embeddedbitmap=false`？** `Noto Color Emoji` 是纯位图彩色字体（`outline: False, color: True`），在全局 `<match target="font">` 中一刀切关闭 `embeddedbitmap` 会导致窗口标题栏、终端和 GTK 应用里的彩色 Emoji 全部变空白；模板中直接按 `color` 属性分治，即可一步到位保留彩色 Emoji。
+{% endnote %}
+
 ### 4. 实测验收命令
 
-保存 `~/.config/fontconfig/fonts.conf` 后，刷新字体缓存并用三条 `fc-match -s`（列出完整回退链）逐一验证：
+保存 `~/.config/fontconfig/fonts.conf` 后，刷新字体缓存并用四条 `fc-match` 命令逐一验证：
 
 ```bash
 fc-cache -fv
@@ -191,12 +195,16 @@ fc-match -s monospace | head -n 6
 
 # 3. 验证显式指定 Inter 且带中文语言标记时的回退链
 fc-match -s "Inter:lang=zh-cn" | head -n 5
+
+# 4. 验证 Noto Color Emoji 未被点阵规则误伤（color 与 embeddedbitmap 应均为 True）
+fc-match -v "Noto Color Emoji" | grep -E 'color:|embeddedbitmap:'
 ```
 
 验收通过的硬标准很清晰：
 - `sans-serif` 首位命中 `Inter`，中文回退位命中 `HarmonyOS Sans SC`；
 - `monospace` 首位直接命中 `Sarasa Term SC Nerd`；
-- `Inter:lang=zh-cn` 紧随 `Inter` 之后立刻由 `HarmonyOS Sans SC` 承接，不再被 `Noto Sans CJK SC` 抢跑。
+- `Inter:lang=zh-cn` 紧随 `Inter` 之后立刻由 `HarmonyOS Sans SC` 承接，不再被 `Noto Sans CJK SC` 抢跑；
+- `Noto Color Emoji` 返回 `color: True` 且 `embeddedbitmap: True`，确保终端、窗口标题栏与 GTK 应用的彩色 Emoji 正常显示。
 
 ![fc-match -s 验证三组强绑定生效的终端实测截图](/img/ubuntu-gnome/02-fc-match-verification.webp)
 

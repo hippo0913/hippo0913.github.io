@@ -1,7 +1,7 @@
 ---
 title: Ubuntu GNOME 暗色毛玻璃全链路美化实战 · 目录
 date: 2026-12-03 18:00:00
-updated: 2026-12-03 20:55:00
+updated: 2026-12-03 21:45:00
 tags:
   - Linux 环境
 categories:
@@ -36,7 +36,7 @@ cover: /img/ubuntu-gnome/series-cover.webp
 | **图标主题** | 文件夹与系统图标 | `Colloid-Dark`（默认经典天蓝文件夹，`./install.sh -t default`） | [#1](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
 | **光标主题** | 指针样式与尺寸 | `Bibata-Modern-Ice`（`cursor-size=32`，桌面与 GDM 全局对齐） | [#1](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) / [#4](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **动态壁纸** | 昼夜自动过渡 | GNOME 原生 XML `sunset-dynamic.xml`（零后台进程）：白天暖色海面 `sunset-calm-sea.jpg` ↔ 夜晚蓝紫海岛 `twilight-island-sea.jpg` | [#1](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
-| **Blur my Shell** | 跨版本毛玻璃调校 | 白名单模式 `enable-all=false`（排除浏览器）；<br>22.04 (v47)：`opacity=190` / `brightness=1.0` / `sigma=30` + `blur-actor` 命名修复；<br>24.04 (v78)：`opacity=205` / `brightness=0.6` / `sigma=30` / 关 `dynamic-opacity` | [#1](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **Blur my Shell** | 跨版本毛玻璃调校 | 白名单模式 `enable-all=false`（排除浏览器）；<br>22.04 (v47)：`opacity=190` / `brightness=1.0` / `sigma=30` / `hacks-level=2` + `blur-actor` 命名修复；<br>24.04 (v78)：`opacity=205` / `brightness=0.6` / `sigma=30` / 关 `dynamic-opacity` | [#1](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
 | **Dash to Dock** | 底部悬浮 Dock | `dock-position='BOTTOM'`、`extend-height=false`、`dash-max-icon-size=36`、`transparency-mode='FIXED'`、`background-opacity=0.25`、`background-color='#141720'`、`running-indicator-style='DOTS'` | [#1](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
 | **字体体系与字号** | 混排与渲染参数 | 英文 `Inter`（可变字体）+ 中文 `HarmonyOS Sans SC`（4 字重）+ 等宽 `Sarasa Term SC Nerd`；`fontconfig` 强绑定 `binding="strong"`；字号：UI `Inter 11` / 文档 `Inter 12` / 标题栏 `Inter Semi-Bold 11` / 等宽 `13` / Terminator 正文 `14` | [#2](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) |
 | **输入法** | 中文输入与主题 | `fcitx5` + `fcitx5-rime`（`keyboard-us` + `rime`），`Theme=macOS-dark`、`Font="Inter 11"`、`TriggerKeys=Control+space`、`PreeditEnabledByDefault=False`（修复 Chrome `Ctrl+C`） | [#2](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) |
