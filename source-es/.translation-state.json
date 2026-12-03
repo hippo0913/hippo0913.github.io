@@ -266,6 +266,16 @@
       "source_sha256": "449e29de120344d1d5e6a0ee38f82503fe218f5c4975a2dc2627b272bb3f75af",
       "target_sha256": "ad59b5606a2021a6db7913dd5a976ccb0a1249a12a45e1fa9ba385148936bc24",
       "synced_at": "2026-12-03T09:26:38Z"
+    },
+    "ai-tools/official-docs/remote-control.md": {
+      "source_sha256": "b7f9abe39e08c1df2d0c23f9e283c9402fd745219b74d15e9182727f670d5ae4",
+      "target_sha256": "0de83bc4b1f05a059e5c92c00108b3732c14e6250a5176f613a2adccb3d7d1a0",
+      "synced_at": "2026-12-03T09:30:33Z"
+    },
+    "ai-tools/official-docs/github-actions.md": {
+      "source_sha256": "cf5037ce6f3c11097eec9be44e510bdf5a3e792929e47c9998801da5a2228e04",
+      "target_sha256": "23b759ec273168e4a1e804582f13ef50abd4cd578ed9081d5a2f82a2253d58d9",
+      "synced_at": "2026-12-03T09:30:33Z"
     }
   }
 }

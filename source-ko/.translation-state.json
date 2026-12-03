@@ -271,6 +271,16 @@
       "source_sha256": "b7f9abe39e08c1df2d0c23f9e283c9402fd745219b74d15e9182727f670d5ae4",
       "target_sha256": "fb5bda65e5fbe7c67c7e9136b6b3c61bca90d7088e7419692cec4d342c16b970",
       "synced_at": "2026-12-03T09:26:38Z"
+    },
+    "ai-tools/official-docs/github-actions.md": {
+      "source_sha256": "cf5037ce6f3c11097eec9be44e510bdf5a3e792929e47c9998801da5a2228e04",
+      "target_sha256": "96c506e6a718947bd3d7f3448cf9b45e9295e27d629881311a08a8016a7369fb",
+      "synced_at": "2026-12-03T09:30:33Z"
+    },
+    "ai-tools/official-docs/gitlab-ci-cd.md": {
+      "source_sha256": "9a6d5beaeba440f3a1224943bf3f6209a29640c4d2c804458741de3faedd5f5f",
+      "target_sha256": "508890934dedd7c5387c67eb907fbb0b8cbfc65be32f859fe6501585e9d049df",
+      "synced_at": "2026-12-03T09:30:33Z"
     }
   }
 }
