@@ -241,6 +241,16 @@
       "source_sha256": "486dd30d118e23e018f7e0d5200e0110a3749674e5872b81c7e60229c92307e2",
       "target_sha256": "d5ff19c7c6e4cf5bcdd9fc5710e9f776e0afc6527b9a976ead93615048c3ec50",
       "synced_at": "2026-12-03T09:15:29Z"
+    },
+    "ai-tools/official-docs/desktop-quickstart.md": {
+      "source_sha256": "71c963610fbedc705eb5a88f81d74493517040ac56939babf560900d182b2351",
+      "target_sha256": "fbf04277b454048335e4360168fc75b2fe4d24e5cb20faa1937ffc60afa86733",
+      "synced_at": "2026-12-03T09:19:37Z"
+    },
+    "ai-tools/official-docs/vs-code.md": {
+      "source_sha256": "2cf4be4e7bd753d7f7b693786f73a2453770d32ebe47a42f770408b286e1592a",
+      "target_sha256": "c8956667ed585521aacc9757ef0a0192a8661ab1cf6180bbecccb3c33b5c13bf",
+      "synced_at": "2026-12-03T09:19:37Z"
     }
   }
 }
