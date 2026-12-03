@@ -1,0 +1,123 @@
+footer:
+  framework: Propulsé par
+  theme: Thème
+
+copy:
+  success: Copié avec succès
+  error: Échec de la copie
+  noSupport: Navigateur non pris en charge
+
+page:
+  articles: Tous les articles
+  tag: Tag
+  category: Catégorie
+  archives: Archives
+
+card_post_count: commentaires
+
+no_title: Sans titre
+
+post:
+  created: Publié le
+  updated: Mis à jour le
+  wordcount: Nombre de mots
+  min2read: Temps de lecture
+  min2read_unit: min
+  page_pv: Vues
+  comments: Commentaires
+  copyright:
+    author: Auteur
+    link: Lien
+    copyright_notice: Licence
+    copyright_content: 'Tous les articles de ce blog sont publiés sous licence <a href="%s">%s</a> sauf mention contraire.'
+  recommend: Articles similaires
+  edit: Modifier
+  back_to_home: Retour à l'accueil
+
+search:
+  title: Rechercher
+  load_data: Chargement de l'index
+  input_placeholder: Rechercher des articles
+  algolia_search:
+    hits_empty: 'Aucun résultat trouvé pour : ${query}'
+    hits_stats: '${hits} résultats trouvés en ${time} ms'
+  local_search:
+    hits_empty: 'Aucun résultat trouvé pour : ${query}'
+    hits_stats: '${hits} articles trouvés'
+
+pagination:
+  prev: Précédent
+  next: Suivant
+  page_info: 'Page ${current} sur ${total}'
+
+comment: Commentaires
+
+aside:
+  articles: Articles
+  tags: Tags
+  categories: Catégories
+  card_announcement: Annonce
+  card_categories: Catégories
+  card_tags: Tags
+  card_archives: Archives
+  card_recent_post: Articles récents
+  card_webinfo:
+    headline: Infos du site
+    article_name: Articles
+    runtime:
+      name: En ligne depuis
+      unit: jours
+    last_push_date:
+      name: Dernière mise à jour
+    site_wordcount: Total de mots
+    site_uv_name: Visiteurs uniques
+    site_pv_name: Pages vues
+  more_button: Voir plus
+  card_newest_comments:
+    headline: Derniers commentaires
+    loading_text: Chargement...
+    error: Impossible de charger les commentaires, vérifiez la configuration
+    zero: Aucun commentaire
+    image: Image
+    link: Lien
+    code: Code
+  card_toc: Sommaire
+  card_post_series: Série
+
+date_suffix:
+  just: À l'instant
+  min: min
+  hour: h
+  day: jours
+  month: mois
+
+donate: Soutenir
+share: Partager
+
+rightside:
+  readmode_title: Mode lecture
+  translate_title: Basculer entre chinois traditionnel et simplifié
+  night_mode_title: Basculer entre mode clair et sombre
+  back_to_top: Haut de page
+  toc: Sommaire
+  scroll_to_comment: Aller aux commentaires
+  setting: Paramètres
+  aside: Basculer entre colonne unique et double
+  chat: Chat
+
+copy_copyright:
+  author: Auteur
+  link: Lien
+  source: Source
+  info: Droits d'auteur réservés à l'auteur. Pour tout usage commercial, veuillez demander une autorisation ; pour un usage non commercial, veuillez citer la source.
+
+Snackbar:
+  chs_to_cht: Passé en chinois traditionnel
+  cht_to_chs: Passé en chinois simplifié
+  day_to_night: Passé en mode sombre
+  night_to_day: Passé en mode clair
+
+loading: Chargement...
+load_more: Charger plus
+
+error404: Page introuvable

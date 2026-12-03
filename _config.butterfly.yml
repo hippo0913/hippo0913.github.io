@@ -29,7 +29,7 @@ menu:
   标签: /tags/ || fas fa-tags
   资源: /claude-code-resources/ || fas fa-compass
   关于: /about/ || fas fa-user
-  EN: /en/ || fas fa-globe
+  # 多语种下拉菜单由 scripts/i18n-bridge.js 根据 scripts/i18n-locales.js 统一生成
 
 # --------------------------------------
 # Code Blocks Settings

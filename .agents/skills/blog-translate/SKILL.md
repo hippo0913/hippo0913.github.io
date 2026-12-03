@@ -1,48 +1,47 @@
 ---
 name: blog-translate
-description: 小河马博客（hippo0913.com）中英双语静态站（/ <-> /en/）的增量自动翻译、独立审校、机械门禁校验与站内双语链接升级标准流程。凡是将 source/_posts/ 博文同步翻译到 source-en/_posts/ 时激活本技能。
+description: 小河马博客（hippo0913.com）7 语种静态站（zh-CN / en / ja / ko / zh-tw / es / fr）的增量自动翻译、独立审校、机械门禁校验与构建发布标准流程。凡是将 source/_posts/ 博文同步翻译到任意目标语种（source-en / source-ja / source-ko / source-zh-tw / source-es / source-fr）时激活本技能。
 ---
 
-# 小河马博客双语自动翻译与审校流程（blog-translate）
+# 小河马博客 7 语种增量翻译与质量门禁规范
 
-本技能确保每篇中文源文（`source/_posts/<rel>.md`）以**「翻译执笔 → 独立审校 → 机械门禁 → 站内互链升级 → 双语编译验证」**五步高质量同步到英文站 `source-en/_posts/<rel>.md`。
+## 架构概览
 
-## 1. 盘点待翻译或有更新的文章
+- **主站（简体中文）**：`source/_posts/<rel>.md` → `/`
+- **6 个静态多语种子站**：
+  - `en` → `source-en/_posts/<rel>.md` → `/en/`
+  - `ja` → `source-ja/_posts/<rel>.md` → `/ja/`
+  - `ko` → `source-ko/_posts/<rel>.md` → `/ko/`
+  - `zh-tw` → `source-zh-tw/_posts/<rel>.md` → `/zh-tw/`
+  - `es` → `source-es/_posts/<rel>.md` → `/es/`
+  - `fr` → `source-fr/_posts/<rel>.md` → `/fr/`
+- **单一事实源**：`scripts/i18n-locales.js` 统一驱动导航菜单、专栏名、SEO、7 语下拉切换、`hreflang` 矩阵与首次访问语言分流。
+- **单语链接严格隔离**：任何语种正文内只写**同语种前缀**的站内文章链接（`/<lang>/YYYY/MM/DD/.../`），绝不跨跳中文或其他语种，也不加 `(ZH)`/`(Chinese)` 标签。未翻译目标由 `scripts/i18n-bridge.js` 在构建期自动降级为纯文本，译完后自动亮起可点。
 
-```bash
-python3 .agents/skills/blog-translate/scripts/translation_status.py
-```
+## 三道质量关（缺一不可）
 
-脚本按系列优先级列出 `missing`（未翻译）与 `outdated`（中文原文 sha256 已变化）的文章。
+1. **第一关：专业工程化翻译**
+   - 严格遵循 `.agents/skills/blog-translate/multilingual-glossary.md`（英文另参考 `en-glossary.md`）。
+   - 保留 `date`、`updated`、`series`、`series_index`、`sticky`、`cover` 原值，翻译 `title`、`description`、`categories`、`tags`。
+   - 代码块、CLI 命令、路径、配置键、图片 URL 100% 原样保留；`{% mermaid %}` 与 `{% note %}` 标签成对平衡。
+2. **第二关：独立审校**
+   - 对长文或非 `zh-tw` 语种，由独立审校视角检查：无漏译、无翻译腔、无简体中文残留、技术术语准确、链接前缀正确。
+3. **第三关：机械门禁校验**
+   - 执行 `python3 .agents/skills/blog-translate/scripts/verify_translation.py --lang <lang> <source_post>`，必须全部 `PASS`。
+   - 记录同步哈希：`python3 .agents/skills/blog-translate/scripts/translation_status.py --lang <lang> --mark-synced <source_post>`。
 
-## 2. 第一关：翻译执笔
-- 先阅读术语表与文风规范：[en-glossary.md](.agents/skills/blog-translate/en-glossary.md)。
-- 严格保留 Front Matter 中的 `date`、`updated`、`series`、`series_index`、`sticky`、`cover` 完全一致，仅翻译 `title`、`description`、`categories`、`tags`。
-- 完整保留所有代码块、`<!-- more -->`、`{% note %}`、`{% mermaid %}`（仅译 Mermaid 中文节点文字）与 `/img/...` 路径。
-- 站内链接严格语言隔离：英文文章所有站内文章链接统一写 `/en/YYYY/MM/DD/.../`，**严禁**指向中文 URL 或附加 `(ZH)` / `(Chinese)` 标注（未译目标由 `scripts/i18n-bridge.js` 在构建期自动降级为纯文本，译完即自动激活可点击链接）。
-- 写入 `source-en/_posts/<同路径>/<同文件名>.md`。
-
-## 3. 第二关：独立审校（必须另起独立上下文）
-- 由独立审校角色对照中文源文与英文初稿，结合 `en-glossary.md` 重点核查并直接修订：
-  1. 技术语义、约束条件、数字、命令行参数零误译、零遗漏；
-  2. 消除中式英语与生硬直译，保持母语级技术博客文风；
-  3. 术语严格对齐 `en-glossary.md`；
-  4. 代码块、命令、JSON/YAML 与文件路径零误改。
-
-## 4. 第三关：机械硬门禁与站内链接自动升级
-
-```bash
-python3 .agents/skills/blog-translate/scripts/verify_translation.py source/_posts/<rel>.md
-python3 .agents/skills/blog-translate/scripts/verify_translation.py --upgrade-links
-```
-
-校验不通过（返回非 0）时严禁提交或发布；必须修复后复检通过。
-
-## 5. 更新账本、双语构建并推送上线
+## 常用命令
 
 ```bash
-python3 .agents/skills/blog-translate/scripts/translation_status.py --mark-synced source/_posts/<rel>.md
+# 查看全 6 个目标语种总进度（共 420 篇）
+python3 .agents/skills/blog-translate/scripts/translation_status.py --all-langs
+
+# 获取下一批最高优先级的跨语种待译任务
+python3 .agents/skills/blog-translate/scripts/translation_status.py --next-tasks 12
+
+# 校验全 6 语种全部已译文章
+python3 .agents/skills/blog-translate/scripts/verify_translation.py --all-langs
+
+# 全量构建全部 7 语种（约 18-25s）
 npm run build
 ```
-
-确认中文站与英文站均零报错、零 `/en/img/` 泄露后，显式 `git add` 变更文件并 `git commit && git push origin master`。

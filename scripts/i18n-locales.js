@@ -1,0 +1,330 @@
+'use strict'
+
+const SITE_ORIGIN = 'https://hippo0913.com'
+
+const SERIES_ROUTES = [
+  {
+    slug: 'antigravity',
+    route: '/2026/11/28/antigravity/antigravity-series-index/',
+    icon: 'fas fa-rocket'
+  },
+  {
+    slug: 'antigravity-advanced',
+    route: '/2026/11/28/antigravity/antigravity-advanced-series-index/',
+    icon: 'fas fa-wrench'
+  },
+  {
+    slug: 'claude-code',
+    route: '/2026/03/12/ai-tools/claude-code-series-index/',
+    icon: 'fas fa-terminal'
+  },
+  {
+    slug: 'claude-code-advanced',
+    route: '/2026/04/07/ai-tools/claude-code-advanced-series-index/',
+    icon: 'fas fa-bolt'
+  }
+]
+
+const LOCALES = [
+  {
+    code: 'zh-CN',
+    slug: 'zh',
+    isDefault: true,
+    prefix: '',
+    sourceDir: 'source',
+    publicDir: 'public',
+    configFile: null,
+    hreflang: 'zh-CN',
+    shortLabel: '中文',
+    nativeLabel: '简体中文',
+    nav: {
+      home: '首页',
+      series: '专栏',
+      archives: '归档',
+      categories: '分类',
+      tags: '标签',
+      resources: '资源',
+      about: '关于'
+    },
+    seriesMenuLabels: {
+      'antigravity': 'Antigravity 实战 (15篇)',
+      'antigravity-advanced': 'Antigravity 工程化 (6篇)',
+      'claude-code': 'Claude Code 入门 (32篇)',
+      'claude-code-advanced': 'Claude Code 进阶 (10篇)'
+    },
+    seriesTitles: {
+      'antigravity': 'Antigravity 实战笔记',
+      'antigravity-advanced': 'Antigravity 工程化实战',
+      'claude-code': 'Claude Code 入门到上手',
+      'claude-code-advanced': 'Claude Code 实战进阶'
+    },
+    a11y: {
+      home: '首页',
+      nextPage: '下一页',
+      prevPage: '上一页',
+      closeSearch: '关闭搜索',
+      openDiagram: '在新标签页打开图表'
+    }
+  },
+  {
+    code: 'en',
+    slug: 'en',
+    isDefault: false,
+    prefix: '/en',
+    sourceDir: 'source-en',
+    publicDir: 'public/en',
+    configFile: '_config.en.yml',
+    hreflang: 'en',
+    shortLabel: 'EN',
+    nativeLabel: 'English',
+    nav: {
+      home: 'Home',
+      series: 'Series',
+      archives: 'Archives',
+      categories: 'Categories',
+      tags: 'Tags',
+      about: 'About'
+    },
+    seriesMenuLabels: {
+      'antigravity': 'Antigravity Field Guide (15)',
+      'antigravity-advanced': 'Antigravity Engineering (6)',
+      'claude-code': 'Claude Code Guide (32)',
+      'claude-code-advanced': 'Claude Code in Practice (10)'
+    },
+    seriesTitles: {
+      'antigravity': 'Antigravity Field Guide',
+      'antigravity-advanced': 'Antigravity Engineering',
+      'claude-code': 'Claude Code Complete Guide',
+      'claude-code-advanced': 'Claude Code in Practice'
+    },
+    a11y: {
+      home: 'Home',
+      nextPage: 'Next page',
+      prevPage: 'Previous page',
+      closeSearch: 'Close search',
+      openDiagram: 'Open diagram in new tab'
+    }
+  },
+  {
+    code: 'ja',
+    slug: 'ja',
+    isDefault: false,
+    prefix: '/ja',
+    sourceDir: 'source-ja',
+    publicDir: 'public/ja',
+    configFile: '_config.ja.yml',
+    hreflang: 'ja',
+    shortLabel: '日本語',
+    nativeLabel: '日本語',
+    nav: {
+      home: 'ホーム',
+      series: 'シリーズ',
+      archives: 'アーカイブ',
+      categories: 'カテゴリー',
+      tags: 'タグ',
+      about: 'プロフィール'
+    },
+    seriesMenuLabels: {
+      'antigravity': 'Antigravity 実践ガイド (15)',
+      'antigravity-advanced': 'Antigravity エンジニアリング (6)',
+      'claude-code': 'Claude Code 入門ガイド (32)',
+      'claude-code-advanced': 'Claude Code 実践応用 (10)'
+    },
+    seriesTitles: {
+      'antigravity': 'Antigravity 実践ガイド',
+      'antigravity-advanced': 'Antigravity エンジニアリング実践',
+      'claude-code': 'Claude Code 入門ガイド',
+      'claude-code-advanced': 'Claude Code 実践応用'
+    },
+    a11y: {
+      home: 'ホーム',
+      nextPage: '次のページ',
+      prevPage: '前のページ',
+      closeSearch: '検索を閉じる',
+      openDiagram: '新しいタブで図を開く'
+    }
+  },
+  {
+    code: 'ko',
+    slug: 'ko',
+    isDefault: false,
+    prefix: '/ko',
+    sourceDir: 'source-ko',
+    publicDir: 'public/ko',
+    configFile: '_config.ko.yml',
+    hreflang: 'ko',
+    shortLabel: '한국어',
+    nativeLabel: '한국어',
+    nav: {
+      home: '홈',
+      series: '시리즈',
+      archives: '아카이브',
+      categories: '카테고리',
+      tags: '태그',
+      about: '소개'
+    },
+    seriesMenuLabels: {
+      'antigravity': 'Antigravity 실전 가이드 (15)',
+      'antigravity-advanced': 'Antigravity 엔지니어링 (6)',
+      'claude-code': 'Claude Code 입문 가이드 (32)',
+      'claude-code-advanced': 'Claude Code 실전 심화 (10)'
+    },
+    seriesTitles: {
+      'antigravity': 'Antigravity 실전 가이드',
+      'antigravity-advanced': 'Antigravity 엔지니어링 실전',
+      'claude-code': 'Claude Code 입문 가이드',
+      'claude-code-advanced': 'Claude Code 실전 심화'
+    },
+    a11y: {
+      home: '홈',
+      nextPage: '다음 페이지',
+      prevPage: '이전 페이지',
+      closeSearch: '검색 닫기',
+      openDiagram: '새 탭에서 다이어그램 열기'
+    }
+  },
+  {
+    code: 'zh-TW',
+    slug: 'zh-tw',
+    isDefault: false,
+    prefix: '/zh-tw',
+    sourceDir: 'source-zh-tw',
+    publicDir: 'public/zh-tw',
+    configFile: '_config.zh-tw.yml',
+    hreflang: 'zh-TW',
+    shortLabel: '繁體',
+    nativeLabel: '繁體中文',
+    nav: {
+      home: '首頁',
+      series: '專欄',
+      archives: '歸檔',
+      categories: '分類',
+      tags: '標籤',
+      about: '關於'
+    },
+    seriesMenuLabels: {
+      'antigravity': 'Antigravity 實戰 (15篇)',
+      'antigravity-advanced': 'Antigravity 工程化 (6篇)',
+      'claude-code': 'Claude Code 入門 (32篇)',
+      'claude-code-advanced': 'Claude Code 進階 (10篇)'
+    },
+    seriesTitles: {
+      'antigravity': 'Antigravity 實戰筆記',
+      'antigravity-advanced': 'Antigravity 工程化實戰',
+      'claude-code': 'Claude Code 從入門到上手',
+      'claude-code-advanced': 'Claude Code 實戰進階'
+    },
+    a11y: {
+      home: '首頁',
+      nextPage: '下一頁',
+      prevPage: '上一頁',
+      closeSearch: '關閉搜尋',
+      openDiagram: '在新分頁開啟圖表'
+    }
+  },
+  {
+    code: 'es',
+    slug: 'es',
+    isDefault: false,
+    prefix: '/es',
+    sourceDir: 'source-es',
+    publicDir: 'public/es',
+    configFile: '_config.es.yml',
+    hreflang: 'es',
+    shortLabel: 'ES',
+    nativeLabel: 'Español',
+    customThemeLangFile: 'i18n/theme-languages/es.yml',
+    nav: {
+      home: 'Inicio',
+      series: 'Series',
+      archives: 'Archivo',
+      categories: 'Categorías',
+      tags: 'Etiquetas',
+      about: 'Acerca de'
+    },
+    seriesMenuLabels: {
+      'antigravity': 'Guía de Antigravity (15)',
+      'antigravity-advanced': 'Ingeniería Antigravity (6)',
+      'claude-code': 'Guía de Claude Code (32)',
+      'claude-code-advanced': 'Claude Code Avanzado (10)'
+    },
+    seriesTitles: {
+      'antigravity': 'Guía Práctica de Antigravity',
+      'antigravity-advanced': 'Ingeniería con Antigravity',
+      'claude-code': 'Guía Completa de Claude Code',
+      'claude-code-advanced': 'Claude Code en Producción'
+    },
+    a11y: {
+      home: 'Inicio',
+      nextPage: 'Página siguiente',
+      prevPage: 'Página anterior',
+      closeSearch: 'Cerrar búsqueda',
+      openDiagram: 'Abrir diagrama en una nueva pestaña'
+    }
+  },
+  {
+    code: 'fr',
+    slug: 'fr',
+    isDefault: false,
+    prefix: '/fr',
+    sourceDir: 'source-fr',
+    publicDir: 'public/fr',
+    configFile: '_config.fr.yml',
+    hreflang: 'fr',
+    shortLabel: 'FR',
+    nativeLabel: 'Français',
+    customThemeLangFile: 'i18n/theme-languages/fr.yml',
+    nav: {
+      home: 'Accueil',
+      series: 'Séries',
+      archives: 'Archives',
+      categories: 'Catégories',
+      tags: 'Tags',
+      about: 'À propos'
+    },
+    seriesMenuLabels: {
+      'antigravity': 'Guide Antigravity (15)',
+      'antigravity-advanced': 'Ingénierie Antigravity (6)',
+      'claude-code': 'Guide Claude Code (32)',
+      'claude-code-advanced': 'Claude Code Avancé (10)'
+    },
+    seriesTitles: {
+      'antigravity': 'Guide Pratique Antigravity',
+      'antigravity-advanced': 'Ingénierie Antigravity',
+      'claude-code': 'Guide Complet Claude Code',
+      'claude-code-advanced': 'Claude Code en Production'
+    },
+    a11y: {
+      home: 'Accueil',
+      nextPage: 'Page suivante',
+      prevPage: 'Page précédente',
+      closeSearch: 'Fermer la recherche',
+      openDiagram: 'Ouvrir le diagramme dans un nouvel onglet'
+    }
+  }
+]
+
+const LOCALE_BY_CODE = Object.fromEntries(LOCALES.map(loc => [loc.code, loc]))
+const LOCALE_BY_SLUG = Object.fromEntries(LOCALES.map(loc => [loc.slug, loc]))
+
+function getLocaleByLanguage(lang) {
+  const raw = Array.isArray(lang) ? lang[0] : lang
+  if (!raw) return LOCALE_BY_CODE['zh-CN']
+  return LOCALE_BY_CODE[raw] || LOCALE_BY_SLUG[String(raw).toLowerCase()] || LOCALE_BY_CODE['zh-CN']
+}
+
+function buildLocalizedHref(locale, relRoute) {
+  const route = !relRoute || relRoute === '/' ? '/' : relRoute
+  if (!locale.prefix) return route
+  return route === '/' ? `${locale.prefix}/` : `${locale.prefix}${route}`
+}
+
+module.exports = {
+  SITE_ORIGIN,
+  SERIES_ROUTES,
+  LOCALES,
+  LOCALE_BY_CODE,
+  LOCALE_BY_SLUG,
+  getLocaleByLanguage,
+  buildLocalizedHref
+}

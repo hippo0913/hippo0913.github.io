@@ -3,10 +3,10 @@
   "version": "0.0.0",
   "private": true,
   "scripts": {
-    "build": "rm -f db.json _multiconfig.yml && hexo generate && rm -f db.json && hexo generate --config _config.yml,_config.en.yml && rm -f db.json _multiconfig.yml",
-    "build:zh": "rm -f db.json && hexo generate && rm -f db.json",
-    "build:en": "rm -f db.json _multiconfig.yml && hexo generate --config _config.yml,_config.en.yml && rm -f db.json _multiconfig.yml",
-    "clean": "hexo clean && hexo clean --config _config.yml,_config.en.yml && rm -f db.json _multiconfig.yml",
+    "build": "node tools/build-all.js",
+    "build:zh": "node tools/build-all.js --lang zh",
+    "build:en": "node tools/build-all.js --lang en",
+    "clean": "node tools/build-all.js --clean",
     "deploy": "hexo deploy",
     "server": "hexo server"
   },

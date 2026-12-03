@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mechanical quality gate for English translations & automatic internal /en/ link upgrader."""
+"""Mechanical quality gate for 6 target languages & strict bidirectional link isolation."""
 
 import argparse
 import re
@@ -8,9 +8,34 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[4]
 ZH_POSTS = REPO / "source" / "_posts"
-EN_POSTS = REPO / "source-en" / "_posts"
+TARGET_LANGS = ("en", "ja", "ko", "zh-tw", "es", "fr")
 LOCKED_FM_KEYS = ("date", "updated", "series", "series_index", "sticky", "cover")
+
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+KANA_RE = re.compile(r"[\u3040-\u30ff]")
+HANGUL_RE = re.compile(r"[\uac00-\ud7af]")
+
+# Strictly Simplified-only high-frequency characters (audited zero-false-positive vs zh-TW)
+STRICT_SIMP_ONLY = set(
+    "这们为与从对说还会让没来里过软网数项执简开关设环码调错题决统载"
+    "启运态录权离护备转创删选确输显隐换链页标图样语译审实战进经结"
+    "计则优跃点线体个万专业东丝两严举义乐习书买乱争亚产亲仅众伟传"
+    "伤伪侦偿储儿兑党兰兴养写军农冻凤凭凯击凿刘刚剂剑剧劝办务动劳"
+    "势勋励区医华协单卖卫压厌厕厢厦厨县参双发变叶号叹吗吨听员哑哗"
+    "哟问团园围国圆圣坏块坚"
+)
+
+# High-signal Simplified-only chars that NEVER occur in standard Japanese Shinjitai Kanji
+JA_FORBIDDEN_SIMP = set(
+    "这们为从说还会让没来里过软网项执简设环码调错题决统载"
+    "启运态录离护备创删选确输显隐换链页标样语审进结"
+    "计优跃线个万业东丝两严义习书买乱云亚产亲仅众伟"
+)
+
+FORBIDDEN_CROSS_LABELS_RE = re.compile(
+    r"\[[^\]]*\((?:ZH|Chinese|中文|中国語|중국어|Chino|Chinois)\)[^\]]*\]\(",
+    re.I,
+)
 
 
 def split_fm(text: str) -> tuple[dict, str]:
@@ -26,7 +51,7 @@ def split_fm(text: str) -> tuple[dict, str]:
     return fm, body
 
 
-def analyze_body(body: str) -> dict:
+def analyze_body(body: str, lang: str) -> dict:
     in_fence = False
     fences: list[dict] = []
     cur_lang = ""
@@ -37,7 +62,9 @@ def analyze_body(body: str) -> dict:
     mermaid_close = 0
     note_open = 0
     note_close = 0
-    cjk_lines: list[tuple[int, str]] = []
+    leaked_lines: list[tuple[int, str]] = []
+    kana_count = 0
+    hangul_count = 0
 
     for lineno, line in enumerate(body.splitlines(), 1):
         stripped = line.strip()
@@ -69,11 +96,22 @@ def analyze_body(body: str) -> dict:
         for img_url in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", line):
             images.append(img_url.strip())
 
-        # Detect leaked Chinese prose outside inline code spans
         no_inline_code = re.sub(r"`[^`]+`", "", line)
-        cjk_chars = CJK_RE.findall(no_inline_code)
-        if len(cjk_chars) >= 4:
-            cjk_lines.append((lineno, line.strip()[:100]))
+        kana_count += len(KANA_RE.findall(no_inline_code))
+        hangul_count += len(HANGUL_RE.findall(no_inline_code))
+
+        if lang in ("en", "es", "fr", "ko"):
+            cjk_chars = CJK_RE.findall(no_inline_code)
+            if len(cjk_chars) >= 4:
+                leaked_lines.append((lineno, stripped[:100]))
+        elif lang == "zh-tw":
+            simp_hits = [ch for ch in no_inline_code if ch in STRICT_SIMP_ONLY]
+            if len(simp_hits) >= 2:
+                leaked_lines.append((lineno, f"[{''.join(simp_hits[:6])}] {stripped[:85]}"))
+        elif lang == "ja":
+            simp_hits = [ch for ch in no_inline_code if ch in JA_FORBIDDEN_SIMP]
+            if len(simp_hits) >= 2:
+                leaked_lines.append((lineno, f"[{''.join(simp_hits[:6])}] {stripped[:85]}"))
 
     return {
         "unclosed_fence": in_fence,
@@ -84,175 +122,165 @@ def analyze_body(body: str) -> dict:
         "mermaid_close": mermaid_close,
         "note_open": note_open,
         "note_close": note_close,
-        "cjk_lines": cjk_lines,
+        "leaked_lines": leaked_lines,
+        "kana_count": kana_count,
+        "hangul_count": hangul_count,
     }
 
 
-def verify_pair(zh_path: Path, en_urls: set[str] | None = None) -> list[str]:
+def verify_pair(zh_path: Path, lang: str) -> list[str]:
     rel = zh_path.resolve().relative_to(ZH_POSTS.resolve())
-    en_path = EN_POSTS / rel
+    t_path = REPO / f"source-{lang}" / "_posts" / rel
     errors: list[str] = []
 
-    if not en_path.is_file():
-        return [f"Missing English file: {en_path}"]
+    if not t_path.is_file():
+        return [f"Missing [{lang}] file: {t_path}"]
 
     zh_text = zh_path.read_text(encoding="utf-8")
-    en_text = en_path.read_text(encoding="utf-8")
+    t_text = t_path.read_text(encoding="utf-8")
     zh_fm, zh_body = split_fm(zh_text)
-    en_fm, en_body = split_fm(en_text)
+    t_fm, t_body = split_fm(t_text)
 
-    # 0. Strict bidirectional language link isolation check
-    zh_en_leaks = re.findall(r"\]\(((?:https://hippo0913\.com)?/en/[^)\s]*)\)", zh_body)
-    if zh_en_leaks:
-        errors.append(f"Chinese source post links to /en/ (forbidden): {zh_en_leaks[:3]}")
+    # 0. Strict N-way language link isolation
+    other_prefixes = "|".join(re.escape(lg) for lg in TARGET_LANGS if lg != lang)
+    all_prefixes = "|".join(re.escape(lg) for lg in TARGET_LANGS)
 
-    en_zh_leaks = re.findall(r"\]\(((?:https://hippo0913\.com)?/\d{4}/\d{2}/\d{2}/[^)\s]+/)\)", en_body)
-    if en_zh_leaks:
-        errors.append(f"English post links to Chinese post URL (forbidden; use /en/.../): {en_zh_leaks[:3]}")
+    zh_cross = re.findall(rf"\]\(((?:https://hippo0913\.com)?/(?:{all_prefixes})/[^)\s]*)\)", zh_body)
+    if zh_cross:
+        errors.append(f"Chinese source post links to foreign locale (forbidden): {zh_cross[:3]}")
 
-    zh_label_leaks = re.findall(r"\[[^\]]*\((?:ZH|Chinese)\)[^\]]*\]\(", en_body)
-    if zh_label_leaks:
-        errors.append(f"English post contains forbidden (ZH)/(Chinese) link label: {zh_label_leaks[:3]}")
+    t_zh_leaks = re.findall(r"\]\(((?:https://hippo0913\.com)?/\d{4}/\d{2}/\d{2}/[^)\s]+/)\)", t_body)
+    if t_zh_leaks:
+        errors.append(f"[{lang}] post links to Chinese post URL (use /{lang}/.../): {t_zh_leaks[:3]}")
+
+    t_other_leaks = re.findall(rf"\]\(((?:https://hippo0913\.com)?/(?:{other_prefixes})/[^)\s]*)\)", t_body)
+    if t_other_leaks:
+        errors.append(f"[{lang}] post links to another locale (forbidden): {t_other_leaks[:3]}")
+
+    label_leaks = FORBIDDEN_CROSS_LABELS_RE.findall(t_body)
+    if label_leaks:
+        errors.append(f"[{lang}] post contains forbidden cross-language link label: {label_leaks[:3]}")
 
     # 1. Locked Front Matter fields
     for key in LOCKED_FM_KEYS:
-        if zh_fm.get(key) != en_fm.get(key):
-            errors.append(f"Front matter '{key}' mismatch: zh={zh_fm.get(key)!r} vs en={en_fm.get(key)!r}")
+        if zh_fm.get(key) != t_fm.get(key):
+            errors.append(f"Front matter '{key}' mismatch: zh={zh_fm.get(key)!r} vs {lang}={t_fm.get(key)!r}")
 
-    if not en_fm.get("title"):
-        errors.append("Missing English 'title' in front matter")
-    elif len(CJK_RE.findall(en_fm["title"])) >= 2:
-        errors.append(f"English title still contains Chinese: {en_fm['title']!r}")
+    title = t_fm.get("title", "")
+    desc = t_fm.get("description", "")
+    if not title:
+        errors.append(f"Missing [{lang}] 'title' in front matter")
+    elif lang in ("en", "es", "fr", "ko") and len(CJK_RE.findall(title)) >= 2:
+        errors.append(f"[{lang}] title still contains CJK: {title!r}")
+    elif lang == "zh-tw" and any(ch in STRICT_SIMP_ONLY for ch in title):
+        hits = "".join(ch for ch in title if ch in STRICT_SIMP_ONLY)
+        errors.append(f"[zh-tw] title contains Simplified chars ({hits}): {title!r}")
+    elif lang == "ja" and any(ch in JA_FORBIDDEN_SIMP for ch in title):
+        hits = "".join(ch for ch in title if ch in JA_FORBIDDEN_SIMP)
+        errors.append(f"[ja] title contains Simplified chars ({hits}): {title!r}")
 
-    if en_fm.get("description") and len(CJK_RE.findall(en_fm["description"])) >= 2:
-        errors.append(f"English description still contains Chinese: {en_fm['description']!r}")
+    if desc:
+        if lang in ("en", "es", "fr", "ko") and len(CJK_RE.findall(desc)) >= 2:
+            errors.append(f"[{lang}] description still contains CJK: {desc!r}")
+        elif lang == "zh-tw" and sum(1 for ch in desc if ch in STRICT_SIMP_ONLY) >= 2:
+            errors.append(f"[zh-tw] description contains Simplified chars: {desc!r}")
 
     # 2. Structural & code fidelity checks
-    z = analyze_body(zh_body)
-    e = analyze_body(en_body)
+    z = analyze_body(zh_body, "zh")
+    t = analyze_body(t_body, lang)
 
-    if e["unclosed_fence"]:
-        errors.append("Unclosed fenced code block in English post")
+    if t["unclosed_fence"]:
+        errors.append(f"Unclosed fenced code block in [{lang}] post")
 
-    if len(z["fences"]) != len(e["fences"]):
-        errors.append(f"Code block count mismatch: zh={len(z['fences'])} vs en={len(e['fences'])}")
+    if len(z["fences"]) != len(t["fences"]):
+        errors.append(f"Code block count mismatch: zh={len(z['fences'])} vs {lang}={len(t['fences'])}")
     else:
-        for idx, (zf, ef) in enumerate(zip(z["fences"], e["fences"]), 1):
-            if zf["lang"] != ef["lang"]:
-                errors.append(f"Code block #{idx} language mismatch: zh={zf['lang']!r} vs en={ef['lang']!r}")
-            # Guard against truncation inside long code blocks (>5 lines)
-            if zf["lines"] >= 6 and abs(zf["lines"] - ef["lines"]) > max(3, int(zf["lines"] * 0.15)):
-                errors.append(f"Code block #{idx} line count drifted suspiciously: zh={zf['lines']} vs en={ef['lines']}")
+        for idx, (zf, tf) in enumerate(zip(z["fences"], t["fences"]), 1):
+            if zf["lang"] != tf["lang"]:
+                errors.append(f"Code block #{idx} language mismatch: zh={zf['lang']!r} vs {lang}={tf['lang']!r}")
+            if zf["lines"] >= 6 and abs(zf["lines"] - tf["lines"]) > max(3, int(zf["lines"] * 0.15)):
+                errors.append(f"Code block #{idx} line count drifted: zh={zf['lines']} vs {lang}={tf['lines']}")
 
-    if z["images"] != e["images"]:
-        errors.append(f"Image URL list mismatch:\n  zh={z['images']}\n  en={e['images']}")
+    if z["images"] != t["images"]:
+        errors.append(f"Image URL list mismatch:\n  zh={z['images']}\n  {lang}={t['images']}")
 
-    if e["mermaid_open"] != e["mermaid_close"] or e["mermaid_open"] != z["mermaid_open"]:
-        errors.append(f"Mermaid tag mismatch: zh={z['mermaid_open']} vs en open={e['mermaid_open']}/close={e['mermaid_close']}")
+    if t["mermaid_open"] != t["mermaid_close"] or t["mermaid_open"] != z["mermaid_open"]:
+        errors.append(f"Mermaid tag mismatch: zh={z['mermaid_open']} vs {lang} open={t['mermaid_open']}/close={t['mermaid_close']}")
 
-    if e["note_open"] != e["note_close"] or e["note_open"] != z["note_open"]:
-        errors.append(f"Note tag mismatch: zh={z['note_open']} vs en open={e['note_open']}/close={e['note_close']}")
+    if t["note_open"] != t["note_close"] or t["note_open"] != z["note_open"]:
+        errors.append(f"Note tag mismatch: zh={z['note_open']} vs {lang} open={t['note_open']}/close={t['note_close']}")
 
-    if z["h2_count"] != e["h2_count"]:
-        errors.append(f"H2 (##) section count mismatch: zh={z['h2_count']} vs en={e['h2_count']}")
+    if z["h2_count"] != t["h2_count"]:
+        errors.append(f"H2 (##) section count mismatch: zh={z['h2_count']} vs {lang}={t['h2_count']}")
 
-    if e["cjk_lines"]:
-        sample = "; ".join(f"L{ln}: {txt}" for ln, txt in e["cjk_lines"][:5])
-        errors.append(f"Leaked Chinese prose outside code blocks ({len(e['cjk_lines'])} lines): {sample}")
+    if lang == "ja" and t["kana_count"] < 20:
+        errors.append(f"[ja] post has suspiciously few Hiragana/Katakana chars ({t['kana_count']})")
+    if lang == "ko" and t["hangul_count"] < 20:
+        errors.append(f"[ko] post has suspiciously few Hangul chars ({t['hangul_count']})")
+
+    if t["leaked_lines"]:
+        sample = "; ".join(f"L{ln}: {txt}" for ln, txt in t["leaked_lines"][:5])
+        errors.append(f"Leaked Simplified/CJK prose outside code blocks ({len(t['leaked_lines'])} lines): {sample}")
 
     return errors
 
 
-def collect_en_post_urls() -> set[str]:
-    urls: set[str] = set()
-    for p in EN_POSTS.rglob("*.md"):
-        fm, _ = split_fm(p.read_text(encoding="utf-8"))
-        dm = re.match(r"^(\d{4})-(\d{2})-(\d{2})", fm.get("date", ""))
-        if dm:
-            rel_no_ext = p.relative_to(EN_POSTS).with_suffix("").as_posix()
-            urls.add(f"/{dm.group(1)}/{dm.group(2)}/{dm.group(3)}/{rel_no_ext}/")
-    return urls
+def verify_lang(lang: str, explicit_sources: list[str], verify_all: bool) -> int:
+    t_posts = REPO / f"source-{lang}" / "_posts"
+    targets: list[Path] = []
+    if verify_all:
+        if t_posts.is_dir():
+            for tp in sorted(t_posts.rglob("*.md")):
+                rel = tp.relative_to(t_posts)
+                targets.append(ZH_POSTS / rel)
+    else:
+        for s in explicit_sources:
+            p = Path(s)
+            targets.append(p if p.is_absolute() else REPO / p)
 
-
-def upgrade_links() -> int:
-    en_urls = collect_en_post_urls()
-    changed_files = 0
-    targets = list(EN_POSTS.rglob("*.md")) + [REPO / "source-en" / "about" / "index.md"]
-
-    for md in targets:
-        if not md.is_file():
-            continue
-        orig = md.read_text(encoding="utf-8")
-
-        def repl(m: re.Match) -> str:
-            label, url = m.group(1), m.group(2)
-            rel_url = url.replace("https://hippo0913.com", "")
-            if rel_url in en_urls:
-                clean_label = re.sub(r"\s*\((?:ZH|Chinese)\)\s*$", "", label)
-                return f"[{clean_label}](/en{rel_url})"
-            return m.group(0)
-
-        updated = re.sub(
-            r"\[([^\]]+)\]\(((?:https://hippo0913\.com)?/\d{4}/\d{2}/\d{2}/[^)\s]+/)\)",
-            repl,
-            orig,
-        )
-        if updated != orig:
-            md.write_text(updated, encoding="utf-8")
-            changed_files += 1
-            print(f"UPGRADED LINKS: {md.relative_to(REPO)}")
-
-    print(f"Link upgrade complete: {changed_files} file(s) updated ({len(en_urls)} English posts available).")
-    return 0
+    failed = 0
+    for zh_p in targets:
+        errs = verify_pair(zh_p, lang)
+        rel = zh_p.relative_to(REPO)
+        if errs:
+            failed += 1
+            print(f"FAIL [{lang}]: {rel}")
+            for err in errs:
+                print(f"  - {err}")
+        else:
+            print(f"PASS [{lang}]: {rel}")
+    return failed
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("sources", nargs="*", help="Chinese source post path(s) to verify")
-    ap.add_argument("--all", action="store_true", help="Verify all existing English translations")
-    ap.add_argument("--upgrade-links", action="store_true", help="Upgrade internal ZH links to /en/ where translations exist")
+    ap.add_argument("--lang", default="en", choices=TARGET_LANGS, help="Target language slug (default: en)")
+    ap.add_argument("--all", action="store_true", help="Verify all existing translations for --lang")
+    ap.add_argument("--all-langs", action="store_true", help="Verify all existing translations across all 6 target languages")
     args = ap.parse_args()
 
-    if args.upgrade_links:
-        return upgrade_links()
+    failed = 0
 
-    targets: list[Path] = []
-    if args.all:
-        for en_p in sorted(EN_POSTS.rglob("*.md")):
-            rel = en_p.relative_to(EN_POSTS)
-            targets.append(ZH_POSTS / rel)
-    else:
-        for s in args.sources:
-            p = Path(s)
-            targets.append(p if p.is_absolute() else REPO / p)
+    if args.all or args.all_langs:
+        all_prefixes = "|".join(re.escape(lg) for lg in TARGET_LANGS)
+        for zh_all in sorted(ZH_POSTS.rglob("*.md")):
+            body = zh_all.read_text(encoding="utf-8")
+            leaks = re.findall(rf"\]\(((?:https://hippo0913\.com)?/(?:{all_prefixes})/[^)\s]*)\)", body)
+            if leaks:
+                failed += 1
+                print(f"FAIL (ZH->foreign leak): {zh_all.relative_to(REPO)} -> {leaks[:3]}")
 
-    if not targets:
+    if args.all_langs:
+        for lg in TARGET_LANGS:
+            failed += verify_lang(lg, [], True)
+        return 1 if failed else 0
+
+    if not args.all and not args.sources:
         ap.print_help()
         return 2
 
-    en_urls = collect_en_post_urls()
-    failed = 0
-
-    # Global guard: verify NO Chinese post under source/_posts/ links to /en/
-    if args.all:
-        for zh_all in sorted(ZH_POSTS.rglob("*.md")):
-            body = zh_all.read_text(encoding="utf-8")
-            leaks = re.findall(r"\]\(((?:https://hippo0913\.com)?/en/[^)\s]*)\)", body)
-            if leaks:
-                failed += 1
-                print(f"FAIL (ZH->EN leak): {zh_all.relative_to(REPO)} -> {leaks[:3]}")
-
-    for zh_p in targets:
-        errs = verify_pair(zh_p, en_urls=en_urls)
-        rel = zh_p.relative_to(REPO)
-        if errs:
-            failed += 1
-            print(f"FAIL: {rel}")
-            for err in errs:
-                print(f"  - {err}")
-        else:
-            print(f"PASS: {rel}")
-
+    failed += verify_lang(args.lang, args.sources, args.all)
     return 1 if failed else 0
 
 

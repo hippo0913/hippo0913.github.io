@@ -59,6 +59,9 @@ theme_config:
         <div class="announcement-intro">Real-world engineering notes on <strong>Google Antigravity (AGY)</strong> and <strong>Claude Code</strong>:</div>
         <ul class="announcement-links">
           <li><a href="/en/2026/11/28/antigravity/antigravity-advanced-series-index/">Antigravity Engineering (6-Part Series)</a></li>
+          <li><a href="/en/2026/11/28/antigravity/antigravity-series-index/">Antigravity Field Guide (15-Part Series)</a></li>
+          <li><a href="/en/2026/04/07/ai-tools/claude-code-advanced-series-index/">Claude Code in Practice (10-Part Series)</a></li>
+          <li><a href="/en/2026/03/12/ai-tools/claude-code-series-index/">Claude Code Complete Guide (32-Part Series)</a></li>
         </ul>
 
   giscus:

@@ -3,3 +3,8 @@ Allow: /
 
 Sitemap: https://hippo0913.com/sitemap.xml
 Sitemap: https://hippo0913.com/en/sitemap.xml
+Sitemap: https://hippo0913.com/ja/sitemap.xml
+Sitemap: https://hippo0913.com/ko/sitemap.xml
+Sitemap: https://hippo0913.com/zh-tw/sitemap.xml
+Sitemap: https://hippo0913.com/es/sitemap.xml
+Sitemap: https://hippo0913.com/fr/sitemap.xml

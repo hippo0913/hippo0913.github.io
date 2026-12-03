@@ -1,0 +1,76 @@
+# Traditional Chinese Sub-site Configuration (merged on top of _config.yml via: hexo generate --config _config.yml,_config.zh-tw.yml)
+
+title: "小河馬的技術部落格"
+subtitle: "AI 代理 · Google Antigravity · Claude Code 工程化實戰筆記"
+description: "專注於 Google Antigravity (AGY)、Claude Code、MCP、Hooks、Skills 與多代理工作流程的實戰工程筆記。"
+keywords: "Google Antigravity, AGY, Claude Code, AI 代理, MCP, Skills, Hooks, Gemini, 工程化實戰"
+language: zh-TW
+
+url: https://hippo0913.com/zh-tw
+root: /zh-tw/
+source_dir: source-zh-tw
+public_dir: public/zh-tw
+
+sitemap:
+  path: sitemap.xml
+  rel: true
+
+feed:
+  enable: true
+  type: atom
+  path: atom.xml
+  limit: 30
+  content: false
+  content_limit: 200
+  order_by: -date
+
+search:
+  path: search.json
+  field: post
+  content: false
+
+theme_config:
+  error_404:
+    enable: false
+
+  noticeOutdate:
+    enable: true
+    style: flat
+    limit_day: 365
+    position: top
+    message_prev: "本文距離上次更新已過 "
+    message_next: " 天，部分工具參數或細節可能已有調整。"
+
+  footer:
+    custom_text: '<div class="footer-links"><a href="/zh-tw/atom.xml" target="_blank" rel="noopener"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a><a href="/zh-tw/sitemap.xml" target="_blank" rel="noopener"><i class="fas fa-sitemap" aria-hidden="true"></i> Sitemap</a><a href="https://github.com/hippo0913" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></div>'
+
+  aside:
+    card_author:
+      enable: true
+      description: "AI 代理工程實戰者 · 分享 Google Antigravity 與 Claude Code 真實工作流"
+      button:
+        enable: true
+        icon: fab fa-github
+        text: GitHub 主頁
+        link: https://github.com/hippo0913
+    card_announcement:
+      enable: true
+      content: >-
+        <div class="announcement-intro">聚焦 <strong>Google Antigravity (AGY)</strong> 與 <strong>Claude Code</strong> 的一線工程實戰筆記：</div>
+        <ul class="announcement-links">
+          <li><a href="/zh-tw/2026/11/28/antigravity/antigravity-advanced-series-index/">Antigravity 工程化實戰（6 篇）</a></li>
+          <li><a href="/zh-tw/2026/11/28/antigravity/antigravity-series-index/">Antigravity 實戰筆記（15 篇）</a></li>
+          <li><a href="/zh-tw/2026/04/07/ai-tools/claude-code-advanced-series-index/">Claude Code 實戰進階（10 篇）</a></li>
+          <li><a href="/zh-tw/2026/03/12/ai-tools/claude-code-series-index/">Claude Code 從入門到上手（32 篇）</a></li>
+        </ul>
+
+  giscus:
+    option:
+      data-lang: zh-TW
+
+  structured_data:
+    enable: true
+    alternate_name:
+      - 小河馬的技術部落格
+      - Hippo Tech Blog
+      - hippo0913

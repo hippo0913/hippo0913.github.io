@@ -1,0 +1,75 @@
+# Korean Sub-site Configuration (merged on top of _config.yml via: hexo generate --config _config.yml,_config.ko.yml)
+
+title: "Hippo의 기술 블로그"
+subtitle: "AI 에이전트 · Google Antigravity · Claude Code 실전 엔지니어링 노트"
+description: "Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills 및 멀티 에이전트 워크플로우 실전 엔지니어링 가이드."
+keywords: "Google Antigravity, AGY, Claude Code, AI 에이전트, MCP, Skills, Hooks, Gemini, 엔지니어링"
+language: ko
+
+url: https://hippo0913.com/ko
+root: /ko/
+source_dir: source-ko
+public_dir: public/ko
+
+sitemap:
+  path: sitemap.xml
+  rel: true
+
+feed:
+  enable: true
+  type: atom
+  path: atom.xml
+  limit: 30
+  content: false
+  content_limit: 200
+  order_by: -date
+
+search:
+  path: search.json
+  field: post
+  content: false
+
+theme_config:
+  error_404:
+    enable: false
+
+  noticeOutdate:
+    enable: true
+    style: flat
+    limit_day: 365
+    position: top
+    message_prev: "이 글은 마지막 업데이트 후 "
+    message_next: "일이 지났습니다. 일부 세부 내용이 변경되었을 수 있습니다."
+
+  footer:
+    custom_text: '<div class="footer-links"><a href="/ko/atom.xml" target="_blank" rel="noopener"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a><a href="/ko/sitemap.xml" target="_blank" rel="noopener"><i class="fas fa-sitemap" aria-hidden="true"></i> Sitemap</a><a href="https://github.com/hippo0913" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></div>'
+
+  aside:
+    card_author:
+      enable: true
+      description: "AI 에이전트 엔지니어링 실무자 · Google Antigravity & Claude Code 실전 워크플로우 기록"
+      button:
+        enable: true
+        icon: fab fa-github
+        text: GitHub 프로필
+        link: https://github.com/hippo0913
+    card_announcement:
+      enable: true
+      content: >-
+        <div class="announcement-intro"><strong>Google Antigravity (AGY)</strong> 및 <strong>Claude Code</strong> 실전 엔지니어링 노트:</div>
+        <ul class="announcement-links">
+          <li><a href="/ko/2026/11/28/antigravity/antigravity-advanced-series-index/">Antigravity 엔지니어링 실전 (6부작)</a></li>
+          <li><a href="/ko/2026/11/28/antigravity/antigravity-series-index/">Antigravity 실전 가이드 (15부작)</a></li>
+          <li><a href="/ko/2026/04/07/ai-tools/claude-code-advanced-series-index/">Claude Code 실전 심화 (10부작)</a></li>
+          <li><a href="/ko/2026/03/12/ai-tools/claude-code-series-index/">Claude Code 입문 가이드 (32부작)</a></li>
+        </ul>
+
+  giscus:
+    option:
+      data-lang: ko
+
+  structured_data:
+    enable: true
+    alternate_name:
+      - Hippo Tech Blog
+      - hippo0913

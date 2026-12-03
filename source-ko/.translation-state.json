@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "lang": "ko",
+  "entries": {
+    "antigravity/antigravity-advanced-series-index.md": {
+      "source_sha256": "324ec95125a9656537dca81923aaf143d17214b6db394dc3afbb7c3e17d802ac",
+      "target_sha256": "fd0ddecda925dca56b1effc1a40e64005af630882cbb759bff5b4b0fad8b84e5",
+      "synced_at": "2026-12-03T06:11:01Z"
+    },
+    "antigravity/adv-01-agyr-launcher-isolation-and-notifications.md": {
+      "source_sha256": "1714915d2ded709d1d289a9706cab390e377d71cdfd999c081a3d95e8eee578f",
+      "target_sha256": "b22d8cb86e2903068b3dc8d322b53169492061eea955cbc810bfc1e3deb431aa",
+      "synced_at": "2026-12-03T06:11:01Z"
+    },
+    "antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group.md": {
+      "source_sha256": "bc75a1b453d8f7f305122b4020053f28a16dacd494fb3d0534d7b7b7df71eb51",
+      "target_sha256": "bee7b21bd7bbeb7a1d2304cc2ff626c6781cc981f05232ccd53d384caabc4c13",
+      "synced_at": "2026-12-03T06:11:01Z"
+    }
+  }
+}

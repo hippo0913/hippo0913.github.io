@@ -1,0 +1,75 @@
+# Japanese Sub-site Configuration (merged on top of _config.yml via: hexo generate --config _config.yml,_config.ja.yml)
+
+title: "Hippoの技術ブログ"
+subtitle: "AIエージェント · Google Antigravity · Claude Code 実践エンジニアリング記録"
+description: "Google Antigravity (AGY)、Claude Code、MCP、Hooks、Skills、マルチエージェント運用の実践エンジニアリング記事。"
+keywords: "Google Antigravity, AGY, Claude Code, AIエージェント, MCP, Skills, Hooks, Gemini, エンジニアリング"
+language: ja
+
+url: https://hippo0913.com/ja
+root: /ja/
+source_dir: source-ja
+public_dir: public/ja
+
+sitemap:
+  path: sitemap.xml
+  rel: true
+
+feed:
+  enable: true
+  type: atom
+  path: atom.xml
+  limit: 30
+  content: false
+  content_limit: 200
+  order_by: -date
+
+search:
+  path: search.json
+  field: post
+  content: false
+
+theme_config:
+  error_404:
+    enable: false
+
+  noticeOutdate:
+    enable: true
+    style: flat
+    limit_day: 365
+    position: top
+    message_prev: "この記事の最終更新から "
+    message_next: " 日が経過しています。一部の仕様が変更されている可能性があります。"
+
+  footer:
+    custom_text: '<div class="footer-links"><a href="/ja/atom.xml" target="_blank" rel="noopener"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a><a href="/ja/sitemap.xml" target="_blank" rel="noopener"><i class="fas fa-sitemap" aria-hidden="true"></i> Sitemap</a><a href="https://github.com/hippo0913" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></div>'
+
+  aside:
+    card_author:
+      enable: true
+      description: "AIエージェント実践エンジニア · Google Antigravity & Claude Code の現場ワークフローを記録"
+      button:
+        enable: true
+        icon: fab fa-github
+        text: GitHub プロフィール
+        link: https://github.com/hippo0913
+    card_announcement:
+      enable: true
+      content: >-
+        <div class="announcement-intro"><strong>Google Antigravity (AGY)</strong> と <strong>Claude Code</strong> の実践エンジニアリング記事：</div>
+        <ul class="announcement-links">
+          <li><a href="/ja/2026/11/28/antigravity/antigravity-advanced-series-index/">Antigravity エンジニアリング実践（全6回）</a></li>
+          <li><a href="/ja/2026/11/28/antigravity/antigravity-series-index/">Antigravity 実践ガイド（全15回）</a></li>
+          <li><a href="/ja/2026/04/07/ai-tools/claude-code-advanced-series-index/">Claude Code 実践応用（全10回）</a></li>
+          <li><a href="/ja/2026/03/12/ai-tools/claude-code-series-index/">Claude Code 入門ガイド（全32回）</a></li>
+        </ul>
+
+  giscus:
+    option:
+      data-lang: ja
+
+  structured_data:
+    enable: true
+    alternate_name:
+      - Hippo Tech Blog
+      - hippo0913

@@ -2,9 +2,18 @@
 
 const fs = require('fs')
 const path = require('path')
+const yaml = require('js-yaml')
+const {
+  SITE_ORIGIN,
+  SERIES_ROUTES,
+  LOCALES,
+  LOCALE_BY_CODE,
+  getLocaleByLanguage,
+  buildLocalizedHref
+} = require('./i18n-locales')
 
-const SITE_ORIGIN = 'https://hippo0913.com'
 const REPO_ROOT = process.cwd()
+const BASE_STATIC_ROUTES = ['/', '/about/', '/archives/', '/categories/', '/tags/']
 
 function walkMarkdown(dir, baseDir, out = []) {
   if (!fs.existsSync(dir)) return out
@@ -30,27 +39,18 @@ function parsePostUrlPath(filePath, relPath) {
   return `/${y}/${m}/${d}/${relNoExt}/`
 }
 
-function collectRouteSets() {
-  const zhPostsDir = path.join(REPO_ROOT, 'source', '_posts')
-  const enPostsDir = path.join(REPO_ROOT, 'source-en', '_posts')
-
-  const zhSet = new Set(['/', '/about/', '/archives/', '/categories/', '/tags/'])
-  const enSet = new Set(['/', '/about/', '/archives/', '/categories/', '/tags/'])
-
-  for (const f of walkMarkdown(zhPostsDir, zhPostsDir)) {
-    const p = parsePostUrlPath(f.full, f.rel)
-    if (p) zhSet.add(p)
+function collectAllRouteSets() {
+  const map = {}
+  for (const loc of LOCALES) {
+    const set = new Set(BASE_STATIC_ROUTES)
+    const postsDir = path.join(REPO_ROOT, loc.sourceDir, '_posts')
+    for (const f of walkMarkdown(postsDir, postsDir)) {
+      const p = parsePostUrlPath(f.full, f.rel)
+      if (p) set.add(p)
+    }
+    map[loc.code] = set
   }
-  for (const f of walkMarkdown(enPostsDir, enPostsDir)) {
-    const p = parsePostUrlPath(f.full, f.rel)
-    if (p) enSet.add(p)
-  }
-
-  const paired = new Set()
-  for (const p of enSet) {
-    if (zhSet.has(p)) paired.add(p)
-  }
-  return { paired, enSet }
+  return map
 }
 
 function normalizePagePath(rawPath) {
@@ -63,92 +63,165 @@ function normalizePagePath(rawPath) {
   return p
 }
 
-let cachedPaired = null
-let cachedEnSet = null
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+let cachedRouteSets = null
+
+function getRouteSets() {
+  if (!cachedRouteSets) {
+    cachedRouteSets = collectAllRouteSets()
+  }
+  return cachedRouteSets
+}
 
 hexo.extend.filter.register('after_init', () => {
-  const sets = collectRouteSets()
-  cachedPaired = sets.paired
-  cachedEnSet = sets.enSet
+  cachedRouteSets = collectAllRouteSets()
 })
 
-// Butterfly 在 before_generate 阶段合并主题配置，此处以优先级 20 在其之后替换英文站纯英文导航，
-// 避免与 _config.butterfly.yml 的中文 menu 键深度合并。
+// 注册自定义主题语言包（es / fr），无需修改 node_modules，CI 环境下 100% 生效
 hexo.extend.filter.register('before_generate', () => {
-  if (hexo.config.language === 'en' && hexo.theme && hexo.theme.config) {
-    hexo.theme.config.menu = {
-      Home: '/ || fas fa-home',
-      'Series || fas fa-book-open': {
-        'Antigravity Engineering (6)': '/2026/11/28/antigravity/antigravity-advanced-series-index/ || fas fa-wrench'
-      },
-      Archives: '/archives/ || fas fa-archive',
-      Categories: '/categories/ || fas fa-folder',
-      Tags: '/tags/ || fas fa-tags',
-      About: '/about/ || fas fa-user',
-      '中文': '/ || fas fa-globe'
+  if (!hexo.theme || !hexo.theme.i18n) return
+  for (const loc of LOCALES) {
+    if (!loc.customThemeLangFile) continue
+    const langPath = path.join(REPO_ROOT, loc.customThemeLangFile)
+    if (!fs.existsSync(langPath)) continue
+    try {
+      const data = yaml.load(fs.readFileSync(langPath, 'utf8'))
+      if (data && typeof data === 'object') {
+        hexo.theme.i18n.set(loc.code, data)
+      }
+    } catch (err) {
+      hexo.log.warn(`[i18n-bridge] Failed to load theme language ${loc.code}: ${err.message}`)
     }
   }
+}, 15)
+
+// Butterfly 在 before_generate 阶段（priority 10）合并主题配置，
+// 此处以 priority 20 为全部 7 个语种生成统一导航菜单 + 多语种下拉切换器。
+hexo.extend.filter.register('before_generate', () => {
+  if (!hexo.theme || !hexo.theme.config) return
+  const curLoc = getLocaleByLanguage(hexo.config.language)
+  const routeSets = getRouteSets()
+  const curRoutes = routeSets[curLoc.code] || new Set(BASE_STATIC_ROUTES)
+
+  const menu = {}
+  menu[curLoc.nav.home] = '/ || fas fa-home'
+
+  const seriesSub = {}
+  for (const s of SERIES_ROUTES) {
+    if (curRoutes.has(s.route)) {
+      const label = curLoc.seriesMenuLabels[s.slug]
+      if (label) {
+        seriesSub[label] = `${s.route} || ${s.icon}`
+      }
+    }
+  }
+  if (Object.keys(seriesSub).length > 0) {
+    menu[`${curLoc.nav.series} || fas fa-book-open`] = seriesSub
+  }
+
+  menu[curLoc.nav.archives] = '/archives/ || fas fa-archive'
+  menu[curLoc.nav.categories] = '/categories/ || fas fa-folder'
+  menu[curLoc.nav.tags] = '/tags/ || fas fa-tags'
+  if (curLoc.isDefault && curLoc.nav.resources) {
+    menu[curLoc.nav.resources] = '/claude-code-resources/ || fas fa-compass'
+  }
+  menu[curLoc.nav.about] = '/about/ || fas fa-user'
+
+  const langSub = {}
+  for (const loc of LOCALES) {
+    const icon = loc.code === curLoc.code ? 'fas fa-check' : 'fas fa-globe'
+    langSub[loc.nativeLabel] = `/#lang-${loc.code} || ${icon}`
+  }
+  menu[`${curLoc.shortLabel} || fas fa-globe`] = langSub
+
+  hexo.theme.config.menu = menu
 }, 20)
 
 /**
- * 双语站桥接过滤器（/ <-> /en/）：
- * 1. 英文站共享主站 /img/ 静态资源，不重复拷贝图片目录；
- * 2. 为已翻译成对页面自动注入 hreflang (zh-CN / en / x-default)；
- * 3. 让顶栏与侧栏的 EN / 中文 切换按钮智能直达对应语言同篇文章（未翻译时回退到对方语言首页）。
+ * 7 语种桥接过滤器（/ <-> /en/ /ja/ /ko/ /zh-tw/ /es/ /fr/）：
+ * 1. 非默认语种共享主站 /img/ 静态资源，且同语种尚未翻译的站内文章链接自动降级为纯文本（零 404、零跨语种串跳）；
+ * 2. 下拉语言菜单直达对应语种同篇文章（未翻译时自动回退目标语种首页），并标注 data-lang-switch；
+ * 3. 为已翻译成对页面输出完整 N 向 hreflang 互指矩阵与 x-default；
+ * 4. 在默认中文主站注入首次访问浏览器语言自动分流（母语优先 -> 非中文英语兜底 -> 手动偏好永久记忆，跳过爬虫）。
  */
 hexo.extend.filter.register('after_render:html', function (html, data) {
   if (typeof html !== 'string' || !html) return html
-  if (!cachedPaired || !cachedEnSet) {
-    const sets = collectRouteSets()
-    cachedPaired = sets.paired
-    cachedEnSet = sets.enSet
-  }
-
-  const isEn = hexo.config.language === 'en'
+  const routeSets = getRouteSets()
+  const curLoc = getLocaleByLanguage(hexo.config.language)
+  const curRoutes = routeSets[curLoc.code] || new Set(BASE_STATIC_ROUTES)
   const relRoute = normalizePagePath(data && data.path)
-  const isPaired = cachedPaired.has(relRoute)
 
-  // 1. 英文站复用主站 /img/ 资源，避免双份拷贝；
-  //    同时对尚未译完的站内 /en/YYYY/MM/DD/.../ 文章链接自动降级为纯文本，绝不产生 404 或串跳中文页。
-  if (isEn) {
+  // 1. 非默认语种：共享 /img/ + 未译站内同语种文章链接自动降级为纯文本
+  if (!curLoc.isDefault && curLoc.prefix) {
+    const escapedPrefix = escapeRegExp(curLoc.prefix)
+    const imgPrefixRe = new RegExp(`(["'(])${escapedPrefix}\\/img\\/`, 'g')
+    const absImgPrefixRe = new RegExp(`${escapeRegExp(SITE_ORIGIN)}${escapedPrefix}\\/img\\/`, 'g')
+    const postLinkRe = new RegExp(
+      `<a\\b[^>]*\\bhref="${escapedPrefix}(\\/\\d{4}\\/\\d{2}\\/\\d{2}\\/[^"#?]+\\/)"[^>]*>([\\s\\S]*?)<\\/a>`,
+      'gi'
+    )
+
     html = html
-      .replace(/(["'(])\/en\/img\//g, '$1/img/')
-      .replace(/https:\/\/hippo0913\.com\/en\/img\//g, 'https://hippo0913.com/img/')
-      .replace(
-        /<a\b[^>]*\bhref="\/en(\/\d{4}\/\d{2}\/\d{2}\/[^"#?]+\/)"[^>]*>([\s\S]*?)<\/a>/gi,
-        (match, targetRel, inner) => (cachedEnSet.has(targetRel) ? match : inner)
-      )
+      .replace(imgPrefixRe, '$1/img/')
+      .replace(absImgPrefixRe, `${SITE_ORIGIN}/img/`)
+      .replace(postLinkRe, (match, targetRel, inner) => (curRoutes.has(targetRel) ? match : inner))
   }
 
-  // 2. 计算语言切换目标地址并标注 data-lang-switch
-  const targetLang = isEn ? 'zh' : 'en'
-  const targetHref = isEn
-    ? (isPaired ? relRoute : '/')
-    : (isPaired ? (relRoute === '/' ? '/en/' : `/en${relRoute}`) : '/en/')
-
-  // 替换带 fa-globe 图标的语言切换链接（同时覆盖桌面顶栏和移动端侧栏）
+  // 2. 替换下拉语言菜单里的 /#lang-<code> 占位锚点（同时覆盖桌面顶栏和移动端侧栏）
   html = html.replace(
-    /<a(\s+class="site-page[^"]*"\s+)href="[^"]*"([^>]*)>(\s*<i[^>]*fa-globe[^>]*><\/i>)/gi,
-    `<a$1href="${targetHref}" data-lang-switch="${targetLang}"$2>$3`
+    /href="[^"]*#lang-([A-Za-z-]+)"/g,
+    (match, code) => {
+      const targetLoc = LOCALE_BY_CODE[code]
+      if (!targetLoc) return match
+      const targetSet = routeSets[targetLoc.code]
+      const targetHref = (targetSet && targetSet.has(relRoute))
+        ? buildLocalizedHref(targetLoc, relRoute)
+        : buildLocalizedHref(targetLoc, '/')
+      return `href="${targetHref}" data-lang-switch="${targetLoc.code}"`
+    }
   )
 
-  // 3. 注入 hreflang alternate 声明（仅对已成对存在的双语页面）以及首次访问自动语言分流脚本
+  // 3. 注入 N 向 hreflang 矩阵 + 首次访问浏览器语言自动分流与偏好记忆脚本
   if (html.includes('</head>')) {
     const headParts = []
+    const availLocales = LOCALES.filter(loc => routeSets[loc.code] && routeSets[loc.code].has(relRoute))
 
-    if (isPaired) {
-      const zhUrl = `${SITE_ORIGIN}${relRoute}`
-      const enUrl = relRoute === '/' ? `${SITE_ORIGIN}/en/` : `${SITE_ORIGIN}/en${relRoute}`
-      headParts.push(
-        `<link rel="alternate" hreflang="zh-CN" href="${zhUrl}">`,
-        `<link rel="alternate" hreflang="en" href="${enUrl}">`,
-        `<link rel="alternate" hreflang="x-default" href="${zhUrl}">`
-      )
+    if (availLocales.length >= 2) {
+      for (const loc of availLocales) {
+        const absUrl = `${SITE_ORIGIN}${buildLocalizedHref(loc, relRoute)}`
+        headParts.push(`<link rel="alternate" hreflang="${loc.hreflang}" href="${absUrl}">`)
+      }
+      const xDefaultLoc = LOCALE_BY_CODE['zh-CN']
+      headParts.push(`<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${buildLocalizedHref(xDefaultLoc, relRoute)}">`)
     }
 
-    const autoRedirectBlock = (!isEn && isPaired)
-      ? `if(!pref&&!/bot|crawl|spider|slurp|bingpreview|lighthouse|headless|facebookexternalhit|twitterbot|whatsapp|telegrambot|slackbot|duckduckbot|yandex|baiduspider|sogou|bytespider|gptbot|claudebot|google-inspectiontool/i.test(navigator.userAgent||'')){var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(l&&!/^zh/i.test(l)){location.replace(${JSON.stringify(targetHref)}+location.search+location.hash);return;}}`
-      : ''
+    let autoRedirectBlock = ''
+    if (curLoc.isDefault) {
+      const targetMap = {}
+      for (const loc of availLocales) {
+        if (!loc.isDefault) {
+          targetMap[loc.code] = buildLocalizedHref(loc, relRoute)
+        }
+      }
+      if (Object.keys(targetMap).length > 0) {
+        autoRedirectBlock =
+          `if(!pref&&!/bot|crawl|spider|slurp|bingpreview|lighthouse|headless|facebookexternalhit|twitterbot|whatsapp|telegrambot|slackbot|duckduckbot|yandex|baiduspider|sogou|bytespider|gptbot|claudebot|google-inspectiontool/i.test(navigator.userAgent||'')){` +
+          `var M=${JSON.stringify(targetMap)},ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''],nonZh=false,dst='';` +
+          `for(var i=0;i<ls.length;i++){var l=String(ls[i]||'').toLowerCase();if(!l)continue;` +
+          `if(/^zh-(tw|hk|mo|hant)/.test(l)){if(M['zh-TW']){dst=M['zh-TW'];}break;}` +
+          `if(/^zh\\b|^zh-/.test(l)){break;}` +
+          `nonZh=true;` +
+          `var p=l.split('-')[0];` +
+          `if(M[p]){dst=M[p];break;}` +
+          `}` +
+          `if(!dst&&nonZh&&M.en){dst=M.en;}` +
+          `if(dst){location.replace(dst+location.search+location.hash);return;}` +
+          `}`
+      }
+    }
 
     headParts.push(
       `<script>(function(){try{var k='hippo_lang_pref',pref=localStorage.getItem(k);${autoRedirectBlock}document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-lang-switch]');if(a){try{localStorage.setItem(k,a.getAttribute('data-lang-switch'));}catch(_){}}},true);}catch(_){}})();</script>`

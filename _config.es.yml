@@ -1,0 +1,75 @@
+# Spanish Sub-site Configuration (merged on top of _config.yml via: hexo generate --config _config.yml,_config.es.yml)
+
+title: "Blog Técnico de Hippo"
+subtitle: "Agentes de IA · Google Antigravity · Claude Code en Producción"
+description: "Notas prácticas de ingeniería sobre Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills y flujos multi-agente."
+keywords: "Google Antigravity, AGY, Claude Code, Agentes IA, MCP, Skills, Hooks, Gemini, Ingeniería"
+language: es
+
+url: https://hippo0913.com/es
+root: /es/
+source_dir: source-es
+public_dir: public/es
+
+sitemap:
+  path: sitemap.xml
+  rel: true
+
+feed:
+  enable: true
+  type: atom
+  path: atom.xml
+  limit: 30
+  content: false
+  content_limit: 200
+  order_by: -date
+
+search:
+  path: search.json
+  field: post
+  content: false
+
+theme_config:
+  error_404:
+    enable: false
+
+  noticeOutdate:
+    enable: true
+    style: flat
+    limit_day: 365
+    position: top
+    message_prev: "Este artículo se actualizó por última vez hace "
+    message_next: " días. Algunos detalles pueden haber cambiado."
+
+  footer:
+    custom_text: '<div class="footer-links"><a href="/es/atom.xml" target="_blank" rel="noopener"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a><a href="/es/sitemap.xml" target="_blank" rel="noopener"><i class="fas fa-sitemap" aria-hidden="true"></i> Sitemap</a><a href="https://github.com/hippo0913" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></div>'
+
+  aside:
+    card_author:
+      enable: true
+      description: "Ingeniero de Agentes de IA · Flujos reales con Google Antigravity y Claude Code"
+      button:
+        enable: true
+        icon: fab fa-github
+        text: Perfil de GitHub
+        link: https://github.com/hippo0913
+    card_announcement:
+      enable: true
+      content: >-
+        <div class="announcement-intro">Notas prácticas de ingeniería sobre <strong>Google Antigravity (AGY)</strong> y <strong>Claude Code</strong>:</div>
+        <ul class="announcement-links">
+          <li><a href="/es/2026/11/28/antigravity/antigravity-advanced-series-index/">Ingeniería con Antigravity (6 partes)</a></li>
+          <li><a href="/es/2026/11/28/antigravity/antigravity-series-index/">Guía Práctica de Antigravity (15 partes)</a></li>
+          <li><a href="/es/2026/04/07/ai-tools/claude-code-advanced-series-index/">Claude Code en Producción (10 partes)</a></li>
+          <li><a href="/es/2026/03/12/ai-tools/claude-code-series-index/">Guía Completa de Claude Code (32 partes)</a></li>
+        </ul>
+
+  giscus:
+    option:
+      data-lang: es
+
+  structured_data:
+    enable: true
+    alternate_name:
+      - Hippo Tech Blog
+      - hippo0913

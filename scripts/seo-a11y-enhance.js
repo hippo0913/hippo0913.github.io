@@ -1,6 +1,6 @@
 'use strict'
 
-const SITE_URL = 'https://hippo0913.com'
+const { SITE_ORIGIN, getLocaleByLanguage, buildLocalizedHref } = require('./i18n-locales')
 
 function decodeEntities(str) {
   return String(str || '')
@@ -16,17 +16,23 @@ function safeJsonLd(obj) {
   return JSON.stringify(obj).replace(/<\//g, '<\\/')
 }
 
+function escapeAttr(str) {
+  return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+}
+
 /**
- * 构建期 SEO、LCP 与无障碍增强（零修改 node_modules）：
+ * 构建期 SEO、LCP 与无障碍增强（零修改 node_modules，全面支持 7 语种）：
  * 1. 移除非首页/非文章页遗留的空 JSON-LD 标签；
  * 2. 为文章页 BlogPosting 补全 description/inLanguage/mainEntityOfPage/publisher，并注入 BreadcrumbList；
  * 3. 为首页前 2 张首屏封面解除 loading='lazy' 并标记 fetchpriority="high"；
  * 4. 补齐分页箭头、站内搜索输入框/关闭按钮及 Mermaid 按钮的 aria-label 与 id/name。
  */
-hexo.extend.filter.register('after_render:html', function (html, data) {
+hexo.extend.filter.register('after_render:html', function (html) {
   if (typeof html !== 'string' || !html) return html
 
-  const isEn = hexo.config.language === 'en'
+  const curLoc = getLocaleByLanguage(hexo.config.language)
+  const a11y = curLoc.a11y
+  const homeUrl = `${SITE_ORIGIN}${buildLocalizedHref(curLoc, '/')}`
 
   // 1. 移除空的 JSON-LD script 标签
   html = html.replace(/<script\s+type="application\/ld\+json">\s*<\/script>/gi, '')
@@ -45,7 +51,7 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
           if (ld['@type'] !== 'BlogPosting') return match
 
           if (description && !ld.description) ld.description = description
-          ld.inLanguage = isEn ? 'en' : 'zh-CN'
+          ld.inLanguage = curLoc.hreflang
           if (ld.url) {
             ld.mainEntityOfPage = { '@type': 'WebPage', '@id': ld.url }
           }
@@ -58,10 +64,10 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
           }
 
           const items = [
-            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : '首页', item: isEn ? `${SITE_URL}/en/` : `${SITE_URL}/` }
+            { '@type': 'ListItem', position: 1, name: a11y.home, item: homeUrl }
           ]
           if (catMatch) {
-            const catPath = catMatch[1].startsWith('http') ? catMatch[1] : `${SITE_URL}${catMatch[1]}`
+            const catPath = catMatch[1].startsWith('http') ? catMatch[1] : `${SITE_ORIGIN}${catMatch[1]}`
             items.push({
               '@type': 'ListItem',
               position: 2,
@@ -110,11 +116,11 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
   // 4. 分页箭头、站内搜索框与 Mermaid 按钮的无障碍标签补齐
   html = html.replace(
     /<a\s+class="extend next"(?![^>]*aria-label=)/gi,
-    `<a class="extend next" aria-label="${isEn ? 'Next page' : '下一页'}"`
+    `<a class="extend next" aria-label="${escapeAttr(a11y.nextPage)}"`
   )
   html = html.replace(
     /<a\s+class="extend prev"(?![^>]*aria-label=)/gi,
-    `<a class="extend prev" aria-label="${isEn ? 'Previous page' : '上一页'}"`
+    `<a class="extend prev" aria-label="${escapeAttr(a11y.prevPage)}"`
   )
   html = html.replace(
     /<input\s+placeholder="([^"]+)"\s+type="text"\s*\/?>/gi,
@@ -122,11 +128,12 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
   )
   html = html.replace(
     /<button\s+class="search-close-button"(?![^>]*aria-label=)/gi,
-    `<button class="search-close-button" aria-label="${isEn ? 'Close search' : '关闭搜索'}"`
+    `<button class="search-close-button" aria-label="${escapeAttr(a11y.closeSearch)}"`
   )
+  const openDiagramJs = JSON.stringify(a11y.openDiagram)
   html = html.replace(
     /btn\.className\s*=\s*'mermaid-open-btn'/g,
-    `btn.className = 'mermaid-open-btn'; btn.setAttribute('aria-label', '${isEn ? 'Open diagram in new tab' : '在新标签页打开图表'}'); btn.title = '${isEn ? 'Open diagram in new tab' : '在新标签页打开图表'}'`
+    `btn.className = 'mermaid-open-btn'; btn.setAttribute('aria-label', ${openDiagramJs}); btn.title = ${openDiagramJs}`
   )
 
   return html
