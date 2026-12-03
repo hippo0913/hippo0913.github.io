@@ -341,6 +341,16 @@
       "source_sha256": "bfcbbc01b826121638e5c5846f1fc505c563ebea1ff196ccbd2fac3377c5fb31",
       "target_sha256": "d9e6d42ff667ce30936b832aa9dfa8ee6a7ce2e3fa50c139b7a3fb919c2ad446",
       "synced_at": "2026-12-03T09:52:21Z"
+    },
+    "linux-tools/gnome-setup.md": {
+      "source_sha256": "48fbd72bc70d6313b48fd702a441f7369f6c81aa6152a2278bc23a6cee1b0416",
+      "target_sha256": "066e1bc1c8fbc1aed03fcc1b7427da73aefd30955b6124e082c29f8b21c1c063",
+      "synced_at": "2026-12-03T10:37:09Z"
+    },
+    "ai-tools/what-is-rag.md": {
+      "source_sha256": "291f9b744539696fab081734e69c370d09b8ca96e5ef0d8538537e599d7dca47",
+      "target_sha256": "3254bdce8317ae31ed406ebe96446ed895c53321c354f74249c25bbc7f0cdc09",
+      "synced_at": "2026-12-03T10:37:09Z"
     }
   }
 }

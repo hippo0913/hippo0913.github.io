@@ -336,6 +336,16 @@
       "source_sha256": "5ee5d935ed45e2b39b8b293ad29933b3e7dfa06570501ee8bbfe8529c964c85a",
       "target_sha256": "ea9ad31196188ccd212b212a073d0f7bdf8c987821b96ba7d9e2804ca2f310ea",
       "synced_at": "2026-12-03T09:52:21Z"
+    },
+    "linux-tools/vimplus-setup.md": {
+      "source_sha256": "bfcbbc01b826121638e5c5846f1fc505c563ebea1ff196ccbd2fac3377c5fb31",
+      "target_sha256": "09ff3c72ae3f5e7c021207d60c366382722a3ca1804cbef1e6271669d4ca104a",
+      "synced_at": "2026-12-03T10:37:09Z"
+    },
+    "linux-tools/gnome-setup.md": {
+      "source_sha256": "48fbd72bc70d6313b48fd702a441f7369f6c81aa6152a2278bc23a6cee1b0416",
+      "target_sha256": "938398a54472b8a7934f63d835e56c7e67889adedac0e5d77c759784d940d422",
+      "synced_at": "2026-12-03T10:37:09Z"
     }
   }
 }

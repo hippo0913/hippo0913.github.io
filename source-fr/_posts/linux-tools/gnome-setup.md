@@ -1,0 +1,274 @@
+---
+title: "Guide de configuration de l'environnement de bureau GNOME sous Ubuntu 22.04"
+date: 2026-04-02 16:00:00
+updated: 2026-11-30 21:35:00
+tags:
+  - Environnement Linux
+categories:
+  - Outils Linux
+description: "Guide de configuration de l'environnement de bureau sous Ubuntu 22.04 / GNOME 42.9 / X11 : extensions GNOME recommandées, thèmes et apparence, réglages gsettings courants et pièges rencontrés."
+cover: /img/covers/linux-tools.webp
+---
+
+> hippo : Après une installation fraîche d'Ubuntu Desktop, il manque toujours quelque chose tant qu'on ne l'a pas personnalisé. Cet article retrace mon workflow complet de configuration de GNOME : suivez les étapes dans l'ordre pour obtenir un bureau à la fois agréable et efficace.
+
+---
+
+## 1. De quoi s'agit-il ?
+
+GNOME est l'environnement de bureau par défaut d'Ubuntu. Il est utilisable tel quel, mais plusieurs détails manquent de confort au quotidien : pas de moniteur système, changement de fenêtre peu esthétique, gestion manuelle des extensions…
+
+Cet article couvre la personnalisation visuelle de GNOME, l'installation d'extensions et les réglages courants. Il repose sur mon environnement réel (Ubuntu 22.04 LTS / GNOME 42.9 / X11) : il vous suffit de suivre ces étapes pour obtenir un bureau parfaitement adapté à votre usage.
+
+<!-- more -->
+
+---
+
+## 2. Vérifier les informations système
+
+Avant de commencer, vérifiez votre environnement actuel : ces informations vous seront utiles pour la suite.
+
+```bash
+# 系统版本
+lsb_release -a
+
+# GNOME 版本
+gnome-shell --version
+
+# 会话类型（X11 或 Wayland，影响部分扩展兼容性）
+echo $XDG_SESSION_TYPE
+
+# 已安装的扩展
+gnome-extensions list
+```
+
+---
+
+## 3. Accélérer les animations
+
+Vous pouvez accélérer les animations de fenêtres grâce à la variable d'environnement de facteur de ralentissement prise en charge par GNOME Shell / St (une valeur inférieure à `1.0` accélère l'animation ; par exemple, `0.75` réduit la durée des animations à 75 % de leur valeur d'origine), sans installer d'extension supplémentaire :
+
+Éditez `/etc/environment` et ajoutez la ligne suivante :
+
+```ini
+GNOME_SHELL_SLOWDOWN_FACTOR=0.75
+```
+
+Déconnectez-vous puis reconnectez-vous pour appliquer la modification. Pourquoi utiliser `/etc/environment` ? Parce que GNOME Shell est lancé par GDM (le gestionnaire d'affichage) et ne lit pas les fichiers de configuration de votre shell, alors que `/etc/environment` est chargé par PAM et s'applique à toutes les sessions de connexion. Si vous préférez couper net et désactiver totalement les animations, exécutez simplement :
+
+```bash
+gsettings set org.gnome.desktop.interface enable-animations false
+```
+
+---
+
+## 4. Thèmes et apparence
+
+### 4.1 Réglages d'apparence de base
+
+```bash
+# GTK 主题（Ubuntu 自带的蓝色变体）
+gsettings set org.gnome.desktop.interface gtk-theme 'Yaru-blue'
+
+# 图标主题
+gsettings set org.gnome.desktop.interface icon-theme 'Yaru-blue'
+
+# 暗色模式
+gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+
+# 窗口按钮布局（左上角：图标 + 最小化 + 最大化 + 关闭）
+gsettings set org.gnome.desktop.wm.preferences button-layout 'icon:minimize,maximize,close'
+
+# 顶栏显示星期几和秒
+gsettings set org.gnome.desktop.interface clock-show-weekday true
+gsettings set org.gnome.desktop.interface clock-show-seconds true
+```
+
+### 4.2 Installer des thèmes tiers
+
+Si vous souhaitez utiliser des thèmes tiers comme Adw-gtk ou Catppuccin, activez d'abord l'extension User Themes (voir la section suivante). Les fichiers de thèmes se placent aux emplacements ci-dessous :
+
+| Type | Chemin | Description |
+|------|--------|-------------|
+| Thème GTK 3 | `~/.themes/<nom-du-thème>/gtk-3.0/` | Appliqué via la clé `gtk-theme` de `gsettings` |
+| Thème GTK 4 / libadwaita | `~/.config/gtk-4.0/` | Copiez ou créez un lien symbolique vers `gtk.css`, `gtk-dark.css` et `assets/` du thème dans ce répertoire |
+| Thème Shell | `~/.themes/<nom-du-thème>/gnome-shell/` | Nécessite l'activation de l'extension User Themes |
+| Thème d'icônes | `~/.icons/` (ou `~/.local/share/icons/`) | Appliqué via `icon-theme` |
+
+Pour appliquer un thème Shell tiers :
+
+```bash
+gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com
+gsettings set org.gnome.shell.extensions.user-theme name '主题名'
+```
+
+---
+
+## 5. Extensions GNOME
+
+### 5.1 Méthodes d'installation
+
+**Méthode 1 : le client Extension Manager (la plus simple, recommandée)**
+
+Les dépôts officiels d'Ubuntu 22.04 incluent un gestionnaire graphique d'extensions qui ne dépend d'aucun plugin navigateur et échappe aux restrictions de communication du sandbox Snap de Firefox :
+
+```bash
+sudo apt install gnome-shell-extension-manager
+```
+
+Une fois installé, ouvrez **Extension Manager** depuis le menu des applications et basculez sur l'onglet **Browse** pour rechercher et installer des extensions en un clic.
+
+**Méthode 2 : installation depuis le navigateur**
+
+Dans les dépôts officiels d'Ubuntu 22.04, le paquet connecteur hôte s'appelle `chrome-gnome-shell` (remarque : il n'a été renommé en `gnome-browser-connector` qu'à partir d'Ubuntu 22.10) :
+
+```bash
+sudo apt install chrome-gnome-shell
+```
+
+Installez ensuite l'extension de navigateur **GNOME Shell integration**, puis rendez-vous sur https://extensions.gnome.org pour rechercher des extensions et activer leur interrupteur (si votre navigateur est installé via Snap et affiche une erreur de connexion, la méthode 1 reste plus fiable).
+
+**Méthode 3 : installation manuelle en ligne de commande**
+
+```bash
+# 下载扩展 zip
+wget -O ext.zip "https://extensions.gnome.org/download-extension/UUID.shell-extension.zip?version_tag=TAG"
+
+# 解压到本地扩展目录
+mkdir -p ~/.local/share/gnome-shell/extensions/UUID
+unzip ext.zip -d ~/.local/share/gnome-shell/extensions/UUID
+
+# 重启 GNOME Shell（仅 X11 有效，Wayland 需注销重新登录）
+killall -HUP gnome-shell
+
+# 启用
+gnome-extensions enable UUID
+```
+
+### 5.2 Commandes courantes de gestion des extensions
+
+```bash
+gnome-extensions list              # 列出所有已安装扩展
+gnome-extensions list --enabled    # 只看已启用的
+gnome-extensions info <UUID>       # 查看扩展详情
+gnome-extensions enable <UUID>     # 启用
+gnome-extensions disable <UUID>    # 禁用
+
+# 卸载：直接删除目录
+rm -rf ~/.local/share/gnome-shell/extensions/<UUID>     # 用户安装
+sudo rm -rf /usr/share/gnome-shell/extensions/<UUID>    # 系统安装
+```
+
+### 5.3 Liste d'extensions recommandées
+
+Les 14 extensions que j'utilise au quotidien :
+
+| Extension | Rôle | Source |
+|-----------|------|--------|
+| Applications Menu | Menu catégorisé des applications dans la barre supérieure | Intégrée au système |
+| User Themes | Permet de charger des thèmes GNOME Shell tiers | Intégrée au système |
+| Native Window Placement | Agencement plus compact des fenêtres dans la vue d'ensemble (Overview) | Intégrée au système |
+| Ubuntu Dock | Barre des tâches latérale gauche | Par défaut sous Ubuntu |
+| Vitals | Moniteur système (température / CPU / mémoire) | Installation manuelle |
+| Coverflow Alt-Tab | Effet de bascule 3D entre fenêtres avec Alt+Tab | Installation manuelle |
+| AppIndicator Support | Prise en charge des icônes de la zone de notification | Installation manuelle |
+| Logo Menu | Menu avec le logo de la distribution en haut à gauche | Installation manuelle |
+| Lunar Calendar | Affichage du calendrier lunaire dans la barre supérieure | Installation manuelle |
+| Add to Desktop | Envoi d'une application sur le bureau via clic droit | Installation manuelle |
+| Workspace indicator | Indicateur d'espaces de travail dans la barre supérieure | Installation manuelle |
+| Compiz windows effect | Effet de fenêtres gélatineuses au déplacement | Installation manuelle |
+| Compiz magic lamp | Effet lampe magique lors de la réduction des fenêtres | Installation manuelle |
+| Lock screen background | Personnalisation du fond d'écran de verrouillage | Installation manuelle |
+
+---
+
+## 6. Configurations gsettings courantes
+
+### 6.1 Gestion des fenêtres
+
+```bash
+# 窗口吸附（拖到屏幕边缘自动半屏/最大化）
+gsettings set org.gnome.mutter edge-tiling true
+
+# 新窗口居中
+gsettings set org.gnome.mutter center-new-windows true
+
+# 固定为 1 个工作区（不常用多工作区的话建议关掉动态工作区）
+gsettings set org.gnome.mutter dynamic-workspaces false
+gsettings set org.gnome.desktop.wm.preferences num-workspaces 1
+```
+
+### 6.2 Gestionnaire de fichiers (Nautilus)
+
+```bash
+# 显示隐藏文件
+gsettings set org.gnome.nautilus.preferences show-hidden-files true
+
+# 默认列表视图
+gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view'
+```
+
+### 6.3 Exemple de raccourci clavier personnalisé
+
+```bash
+# Ctrl+Alt+T 打开终端
+gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings \
+  "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']"
+gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ name 'Terminal'
+gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ command 'gnome-terminal'
+gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ binding '<Control><Alt>t'
+```
+
+---
+
+## 7. Pièges rencontrés et solutions
+
+### 7.1 Consommation mémoire excessive de GNOME Shell
+
+```bash
+# 查看内存占用
+ps aux | grep gnome-shell
+
+# 扩展冲突排查：先全部禁用，再逐个启用
+gnome-extensions list --enabled | while read ext; do gnome-extensions disable "$ext"; done
+# 然后逐个启用，找到吃内存的那个
+```
+
+### 7.2 X11 vs Wayland
+
+Ubuntu 22.04 utilise Wayland par défaut, mais certaines extensions (comme les effets Compiz) offrent une meilleure compatibilité sous X11. Vous pouvez basculer de session via l'icône d'engrenage en bas à droite de l'écran de connexion :
+
+- **X11** : `killall -HUP gnome-shell` permet de redémarrer GNOME Shell à chaud ; excellente compatibilité des extensions
+- **Wayland** : plus sécurisé et plus fluide, mais certaines extensions sont incompatibles et un crash du Shell impose une reconnexion
+
+Si vous utilisez des extensions de type Compiz, il est conseillé de passer sur X11.
+
+### 7.3 Une extension installée ne prend pas effet
+
+Les extensions installées manuellement nécessitent un redémarrage de GNOME Shell pour être détectées :
+- X11 : `killall -HUP gnome-shell`
+- Wayland : déconnectez-vous puis reconnectez-vous
+
+---
+
+## 8. Sauvegarde et restauration de la configuration
+
+Une fois votre configuration terminée, exportez-la d'un bloc avec `dconf dump` (plus complet que des appels isolés à `gsettings get` et directement réimportable), en conservant également la liste de vos extensions :
+
+```bash
+# 导出当前启用的扩展列表
+gnome-extensions list --enabled > ~/gnome-extensions.list
+
+# 完整导出 /org/gnome/ 下的桌面与扩展配置
+dconf dump /org/gnome/ > ~/gnome-dconf.ini
+```
+
+Sur un nouvel environnement, après avoir installé les extensions correspondantes, une seule commande suffit à restaurer l'ensemble de l'apparence, des raccourcis et des réglages de fenêtres :
+
+```bash
+dconf load /org/gnome/ < ~/gnome-dconf.ini
+```
+
+---
+
+*Dernière mise à jour : 2026-11-30*
