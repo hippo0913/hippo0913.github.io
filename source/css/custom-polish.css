@@ -935,8 +935,10 @@ html[lang="ko"] #recent-posts .recent-post-item > .recent-post-info > .article-t
   border-color: rgba(96, 165, 250, 0.48);
 }
 
-/* 正文插图细腻边框，防止浅底架构图融进白卡片 */
+/* 正文插图细腻边框与等比缩放（配合 width/height 属性防 CLS 且避免被纵向拉伸） */
 #article-container img {
+  max-width: 100%;
+  height: auto;
   border: 1px solid var(--card-border-color);
   border-radius: 8px;
 }
