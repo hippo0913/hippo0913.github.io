@@ -1,7 +1,7 @@
 ---
 title: Claude Code 实战进阶 · 目录
 date: 2026-04-07 10:00:00
-updated: 2026-04-21 10:00:00
+updated: 2026-12-03 22:05:00
 tags:
   - Claude Code
   - 工程化实战
@@ -57,6 +57,12 @@ cover: /img/covers/claude-practice.webp
 | 9 | [打造你的 Claude Code 状态栏](/2026/04/17/ai-tools/claude-code-custom-statusline/) | 自定义状态栏脚本，实时显示 Git 状态、上下文用量、Token 速度等信息，附完整代码解读。 |
 | 10 | [用 Hooks 保卫你的 Claude Code 工作流](/2026/04/21/ai-tools/claude-code-hooks-guard-workflow/) | 四个真实 Hook 案例：Agent 拦截、自动格式化、截图验证、构建检查。 |
 
+### 原理与架构延伸
+
+| # | 文章 | 简介 |
+|---|------|------|
+| 11 | [一文搞懂 RAG：让 AI 拥有"记忆外挂"的技术原理](/2026/04/07/ai-tools/what-is-rag/) | 拆解 RAG 原理与 Contextual Retrieval，深入对比为什么 Claude Code 更偏向 `grep`/`glob` + 上下文工程而非传统向量 RAG。 |
+
 ---
 
-*最后更新：2026-04-21*
+*最后更新：2026-12-03*

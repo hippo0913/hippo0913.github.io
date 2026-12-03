@@ -1,20 +1,20 @@
 ---
 title: Ubuntu GNOME 暗色磨砂玻璃桌面框架与双文件管理器透明度统一排坑（22.04 / 24.04）
 date: 2026-12-03 18:10:00
-updated: 2026-12-03 21:45:00
+updated: 2026-12-03 22:05:00
 tags:
   - Linux 环境
 categories:
   - Linux 工具
 series: ubuntu-gnome
-series_index: 1
+series_index: 2
 description: 基于 Ubuntu 22.04 与 24.04 双机实测：搭建 Fluent-round-Dark + Colloid-Dark + 原生 XML 昼夜动态壁纸 + Blur my Shell 磨砂框架，深度排查并定量修复单栏 Nautilus 与双栏 Nemo 透明度不一致问题。
 cover: /img/ubuntu-gnome/01-blur-cover.webp
 ---
 
 > hippo：之前写过一篇入门向的 [Ubuntu 22.04 GNOME 桌面环境配置指南](/2026/04/02/linux-tools/gnome-setup/)，把 Extension Manager、User Themes 和常用 `gsettings` 跑通了。但这套默认蓝灰桌面用久了总觉得少了点整体感——于是干脆把主力机和辅助开发机一起拉来做了一套**暗色磨砂玻璃（Dark Frosted Glass）+ 日落海岛冷暖过渡**的全链路工程化改造。
 
-本篇是整个系列的第 **1** 篇，先把桌面的视觉地基打牢：做好一键备份回滚机制，配齐 GTK / Shell / 图标 / 光标与悬浮 Dock，用零常驻进程的 GNOME 原生 XML 实现昼夜动态壁纸，调通跨版本的 `Blur my Shell`，最后硬核排查并定量解决最让人强迫症发作的坑——**同屏打开单栏 Nautilus 和双栏 Nemo 时，毛玻璃透明度明显不一致**。
+本篇是整个工作站搭建系列的第 **2** 篇（全链路进阶第 1 篇），先把桌面的视觉地基打牢：做好一键备份回滚机制，配齐 GTK / Shell / 图标 / 光标与悬浮 Dock，用零常驻进程的 GNOME 原生 XML 实现昼夜动态壁纸，调通跨版本的 `Blur my Shell`，最后硬核排查并定量解决最让人强迫症发作的坑——**同屏打开单栏 Nautilus 和双栏 Nemo 时，毛玻璃透明度明显不一致**。
 
 先交代本文涉及的两台真实测试环境（后续配置差异均以这两套基线为准）：
 
@@ -487,8 +487,10 @@ nautilus -q
 
 | 序号 | 篇目 | 说明 |
 | :---: | :--- | :--- |
-| `#0` | [Ubuntu GNOME 暗色毛玻璃全链路美化系列总览（22.04 / 24.04 双机实测）](/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/) | 系列总目录、双机基线与全链路架构图 |
-| `#1` | **Ubuntu GNOME 暗色磨砂玻璃桌面框架与双文件管理器透明度统一排坑（22.04 / 24.04）** | **当前篇**：主题三件套、原生 XML 昼夜壁纸、Blur my Shell 与 Nautilus/Nemo 排坑 |
-| `#2` | [Ubuntu GNOME 字体、fontconfig 强绑定、fcitx5 输入法与快捷键排坑实战](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) | Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd、强绑定与输入法排坑 |
-| `#3` | [Ubuntu 终端 CLI、Qt5、VS Code/Cursor 与 Chrome 暗色视觉全链路统一](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | eza/bat/btop/fastfetch、qt5ct、编辑器与 Chrome 一体化脚本 |
-| `#4` | [从 GRUB、Plymouth 到 GDM 与锁屏：Ubuntu 暗色日落开机全链路闭环](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | 开机菜单、登录界面无损挂载、锁屏一致与全局回滚矩阵 |
+| `#0` | [Ubuntu 开发工作站搭建实战 · 目录](/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/) | 专栏总目录、双机基线与全链路架构图 |
+| `#1` | [Ubuntu 22.04 GNOME 桌面环境配置指南](/2026/04/02/linux-tools/gnome-setup/) | 基础起步：GNOME 扩展安装、窗口习惯与 X11/Wayland 选型 |
+| `#2` | **Ubuntu GNOME 暗色磨砂玻璃桌面框架与双文件管理器透明度统一排坑（22.04 / 24.04）** | **当前篇**：主题三件套、原生 XML 昼夜壁纸、Blur my Shell 与 Nautilus/Nemo 排坑 |
+| `#3` | [Ubuntu 字体渲染、fontconfig 强绑定、fcitx5 美化与快捷键排坑实录](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) | Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd、强绑定与输入法排坑 |
+| `#4` | [告别跨框架割裂：终端 CLI 套件、Qt5、VS Code/Cursor 与 Chrome 暗色一体化](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | eza/bat/btop/fastfetch、qt5ct、编辑器与 Chrome 一体化脚本 |
+| `#5` | [从电源键到锁屏全链路闭环：GRUB、Plymouth、GDM 无损美化与一键回滚](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | 开机菜单、登录界面无损挂载、锁屏一致与全局回滚矩阵 |
+| `#6` | [Ubuntu vimplus 安装配置指南](/2026/04/01/linux-tools/vimplus-setup/) | 终端开发套件：vimplus + coc.nvim + clangd 与 Markdown 预览 |

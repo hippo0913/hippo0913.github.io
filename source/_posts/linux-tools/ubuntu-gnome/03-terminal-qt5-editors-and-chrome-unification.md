@@ -1,13 +1,13 @@
 ---
 title: 告别跨框架割裂：终端 CLI 套件、Qt5、VS Code/Cursor 与 Chrome 暗色一体化
 date: 2026-12-03 18:30:00
-updated: 2026-12-03 20:55:00
+updated: 2026-12-03 22:05:00
 tags:
   - Linux 环境
 categories:
   - Linux 工具
 series: ubuntu-gnome
-series_index: 3
+series_index: 4
 description: 打通 Linux 桌面最容易“穿帮”的应用层：免 sudo 落地 eza/bat/btop/fastfetch，通过 qt5ct 21 色槽与 QSS 消除 Qt5 割裂，无损同步 VS Code/Cursor 与 Chrome 暗色主题（附 --restore 安全脚本）。
 cover: /img/ubuntu-gnome/03-ecosystem-cover.webp
 ---
@@ -656,9 +656,10 @@ chmod +x ~/.local/bin/apply-chrome-theme.sh
 
 | 序号 | 文章标题 | 核心内容 |
 | :---: | :--- | :--- |
-| 前传 | [Ubuntu 22.04 GNOME 桌面环境配置指南](/2026/04/02/linux-tools/gnome-setup/) | 独立基础前传：GNOME 桌面环境初始配置与常用扩展 |
-| `#0` | [Ubuntu GNOME 暗色毛玻璃全链路美化系列总览](/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/) | 全链路架构设计、双机基线与全系列阅读路线 |
-| `#1` | [桌面视觉基座、昼夜壁纸与双文件管理器毛玻璃排坑](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) | Fluent-round-Dark、Colloid-Dark、Blur my Shell 与 Nautilus/Nemo 排坑 |
-| `#2` | [字体排印、fontconfig 强绑定、fcitx5 与快捷键避坑](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) | Inter + HarmonyOS Sans SC + Sarasa、strong 绑定、fcitx5 与 Win+D 修复 |
-| **`#3`** | **👉 本篇：[告别跨框架割裂：终端 CLI 套件、Qt5、VS Code/Cursor 与 Chrome 暗色一体化](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/)** | **现代终端 CLI、qt5ct 21 色槽 + QSS、编辑器无损配置、Chrome 安全脚本** |
-| `#4` | [从按下电源键到锁屏：GRUB、Plymouth、GDM 与锁屏全链路闭环](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | 启动全链路暗色一致、update-alternatives 无损 GDM 与全系列回滚矩阵 |
+| `#0` | [Ubuntu 开发工作站搭建实战 · 目录](/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/) | 全链路架构设计、双机基线与全系列阅读路线 |
+| `#1` | [Ubuntu 22.04 GNOME 桌面环境配置指南](/2026/04/02/linux-tools/gnome-setup/) | 基础起步：GNOME 扩展安装、窗口习惯与 X11/Wayland 选型 |
+| `#2` | [桌面视觉基座、昼夜壁纸与双文件管理器毛玻璃排坑](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) | Fluent-round-Dark、Colloid-Dark、Blur my Shell 与 Nautilus/Nemo 排坑 |
+| `#3` | [字体排印、fontconfig 强绑定、fcitx5 与快捷键避坑](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) | Inter + HarmonyOS Sans SC + Sarasa、strong 绑定、fcitx5 与 Win+D 修复 |
+| **`#4`** | **👉 本篇：[告别跨框架割裂：终端 CLI 套件、Qt5、VS Code/Cursor 与 Chrome 暗色一体化](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/)** | **现代终端 CLI、qt5ct 21 色槽 + QSS、编辑器无损配置、Chrome 安全脚本** |
+| `#5` | [从按下电源键到锁屏：GRUB、Plymouth、GDM 与锁屏全链路闭环](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | 启动全链路暗色一致、update-alternatives 无损 GDM 与全系列回滚矩阵 |
+| `#6` | [Ubuntu vimplus 安装配置指南](/2026/04/01/linux-tools/vimplus-setup/) | 终端开发套件：vimplus + coc.nvim + clangd 与 Markdown 预览 |

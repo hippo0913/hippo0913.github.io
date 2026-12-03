@@ -1,7 +1,7 @@
 ---
 title: "Claude Code en Producción · Índice de la Serie"
 date: 2026-04-07 10:00:00
-updated: 2026-04-21 10:00:00
+updated: 2026-12-03 22:05:00
 tags:
   - Claude Code
   - Ingeniería Práctica
@@ -57,6 +57,12 @@ Esta serie asume que ya:
 | 9 | [Personaliza tu barra de estado en Claude Code](/es/2026/04/17/ai-tools/claude-code-custom-statusline/) | Script de barra de estado a medida para ver en tiempo real el estado de Git, el uso de contexto y la velocidad de tokens, con explicación completa del código. |
 | 10 | [Protege tu flujo de trabajo en Claude Code con Hooks](/es/2026/04/21/ai-tools/claude-code-hooks-guard-workflow/) | Cuatro casos reales de Hooks: interceptación de agentes, formateo automático, verificación con capturas de pantalla y comprobación de compilación. |
 
+### Fundamentos y arquitectura
+
+| # | Artículo | Resumen |
+|---|------|------|
+| 11 | [Guía completa de RAG: el principio técnico para darle una «memoria externa» a la IA](/es/2026/04/07/ai-tools/what-is-rag/) | Desglosa los principios de RAG y Contextual Retrieval, y compara por qué Claude Code prefiere `grep`/`glob` e ingeniería de contexto frente al RAG vectorial tradicional. |
+
 ---
 
-*Última actualización: 2026-04-21*
+*Última actualización: 2026-12-03*

@@ -23,8 +23,8 @@ menu:
     Antigravity 实战 (15篇): /2026/11/28/antigravity/antigravity-series-index/ || fas fa-rocket
     Antigravity 工程化 (6篇): /2026/11/28/antigravity/antigravity-advanced-series-index/ || fas fa-wrench
     Claude Code 入门 (32篇): /2026/03/12/ai-tools/claude-code-series-index/ || fas fa-terminal
-    Claude Code 进阶 (10篇): /2026/04/07/ai-tools/claude-code-advanced-series-index/ || fas fa-bolt
-    Ubuntu GNOME 美化 (4篇): /2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/ || fas fa-desktop
+    Claude Code 进阶 (11篇): /2026/04/07/ai-tools/claude-code-advanced-series-index/ || fas fa-bolt
+    Ubuntu 工作站搭建 (6篇): /2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/ || fas fa-desktop
   归档: /archives/ || fas fa-archive
   分类: /categories/ || fas fa-folder
   标签: /tags/ || fas fa-tags
@@ -304,11 +304,12 @@ aside:
   card_announcement:
     enable: true
     content: >-
-      <div class="announcement-intro">专注 <strong>Antigravity</strong> 与 <strong>Claude Code</strong> 真实工作流沉淀，4 大专栏均已完结：</div>
+      <div class="announcement-intro">专注 <strong>Antigravity</strong>、<strong>Claude Code</strong> 与 <strong>Linux 开发工作站</strong>真实工程沉淀，5 大专栏均已完结：</div>
       <ul class="announcement-links">
+        <li><a href="/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/">Ubuntu 开发工作站搭建（6 篇）</a></li>
         <li><a href="/2026/11/28/antigravity/antigravity-advanced-series-index/">Antigravity 工程化实战（6 篇）</a></li>
         <li><a href="/2026/11/28/antigravity/antigravity-series-index/">Antigravity 实战笔记（15 篇）</a></li>
-        <li><a href="/2026/04/07/ai-tools/claude-code-advanced-series-index/">Claude Code 实战进阶（10 篇）</a></li>
+        <li><a href="/2026/04/07/ai-tools/claude-code-advanced-series-index/">Claude Code 实战进阶（11 篇）</a></li>
         <li><a href="/2026/03/12/ai-tools/claude-code-series-index/">Claude Code 入门到上手（32 篇）</a></li>
       </ul>
   card_recent_post:

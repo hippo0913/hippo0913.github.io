@@ -6,6 +6,8 @@ tags:
   - Linux 環境
 categories:
   - Linux ツール
+series: ubuntu-gnome
+series_index: 1
 description: Ubuntu 22.04 / GNOME 42.9 / X11 をベースとしたデスクトップ環境の設定ガイドです。おすすめの GNOME 拡張機能、テーマと外観のカスタマイズ、よく使う gsettings 設定、実運用での落とし穴まで網羅しています。
 cover: /img/covers/linux-tools.webp
 ---

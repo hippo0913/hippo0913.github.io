@@ -7,6 +7,8 @@ tags:
   - Ingénierie
 categories:
   - Outils IA
+series: claude-code-advanced
+series_index: 11
 description: "Le RAG (Retrieval-Augmented Generation) permet à un LLM de « consulter sa documentation » avant de répondre. Basé sur le Cookbook officiel d'Anthropic, cet article décrypte les principes du RAG, son implémentation minimale, l'optimisation Contextual Retrieval, et explique pourquoi Claude Code privilégie grep/glob et l'ingénierie du contexte."
 cover: /img/covers/claude-workflow.webp
 source_url: https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide

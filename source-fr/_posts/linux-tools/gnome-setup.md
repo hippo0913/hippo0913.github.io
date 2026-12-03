@@ -6,6 +6,8 @@ tags:
   - Environnement Linux
 categories:
   - Outils Linux
+series: ubuntu-gnome
+series_index: 1
 description: "Guide de configuration de l'environnement de bureau sous Ubuntu 22.04 / GNOME 42.9 / X11 : extensions GNOME recommandées, thèmes et apparence, réglages gsettings courants et pièges rencontrés."
 cover: /img/covers/linux-tools.webp
 ---

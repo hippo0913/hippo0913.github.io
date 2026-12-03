@@ -1,7 +1,7 @@
 ---
 title: "Claude Code in Practice · Series Index"
 date: 2026-04-07 10:00:00
-updated: 2026-04-21 10:00:00
+updated: 2026-12-03 22:05:00
 tags:
   - Claude Code
   - Engineering
@@ -57,6 +57,12 @@ This series assumes you have already:
 | 9 | [Building Your Own Claude Code Status Line](/en/2026/04/17/ai-tools/claude-code-custom-statusline/) | A custom status line script showing live Git status, context usage, token throughput, and more—with a full code walkthrough. |
 | 10 | [Guarding Your Claude Code Workflow with Hooks](/en/2026/04/21/ai-tools/claude-code-hooks-guard-workflow/) | Four production Hooks in action: agent interception, auto-formatting, screenshot verification, and build checks. |
 
+### Architecture & Concepts
+
+| # | Article | Summary |
+|---|------|------|
+| 11 | [Understanding RAG: How Retrieval-Augmented Generation Gives AI External Memory](/en/2026/04/07/ai-tools/what-is-rag/) | Breaks down RAG fundamentals and Contextual Retrieval, and compares why Claude Code favors `grep`/`glob` plus context engineering over traditional vector RAG. |
+
 ---
 
-*Last updated: 2026-04-21*
+*Last updated: 2026-12-03*

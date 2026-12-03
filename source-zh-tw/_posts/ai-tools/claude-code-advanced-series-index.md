@@ -1,7 +1,7 @@
 ---
 title: Claude Code 實戰進階 · 目錄
 date: 2026-04-07 10:00:00
-updated: 2026-04-21 10:00:00
+updated: 2026-12-03 22:05:00
 tags:
   - Claude Code
   - 工程化實戰
@@ -57,6 +57,12 @@ cover: /img/covers/claude-practice.webp
 | 9 | [打造你的 Claude Code 狀態列](/zh-tw/2026/04/17/ai-tools/claude-code-custom-statusline/) | 自訂狀態列腳本，即時顯示 Git 狀態、上下文用量、Token 速度等資訊，附完整程式碼解讀。 |
 | 10 | [用 Hooks 守護你的 Claude Code 工作流](/zh-tw/2026/04/21/ai-tools/claude-code-hooks-guard-workflow/) | 四個真實 Hook 案例：Agent 攔截、自動格式化、截圖驗證、建置檢查。 |
 
+### 原理與架構延伸
+
+| # | 文章 | 簡介 |
+|---|------|------|
+| 11 | [一文搞懂 RAG：讓 AI 擁有「記憶外掛」的技術原理](/zh-tw/2026/04/07/ai-tools/what-is-rag/) | 拆解 RAG 原理與 Contextual Retrieval，深入對比為什麼 Claude Code 更偏向 `grep`/`glob` + 上下文工程而非傳統向量 RAG。 |
+
 ---
 
-*最後更新：2026-04-21*
+*最後更新：2026-12-03*

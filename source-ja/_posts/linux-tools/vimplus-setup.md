@@ -6,6 +6,8 @@ tags:
   - Linux 環境
 categories:
   - Linux ツール
+series: ubuntu-gnome
+series_index: 6
 description: "Ubuntu 上で vimplus をベースに Vim の C/C++ 開発環境を構築・カスタマイズする手順を解説します。デフォルトの YCM を coc.nvim + clangd に置き換え、markdown-preview.nvim と glow を統合。依存パッケージのインストール、カスタム設定、よくある落とし穴、検証チェックリストまで網羅します。"
 cover: /img/covers/linux-tools.webp
 ---

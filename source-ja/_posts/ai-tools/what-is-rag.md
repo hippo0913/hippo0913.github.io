@@ -7,6 +7,8 @@ tags:
   - エンジニアリング実践
 categories:
   - AI ツールシリーズ
+series: claude-code-advanced
+series_index: 11
 description: "RAG（検索拡張生成）とは、LLM が回答を生成する前にまず「資料を調べる」ための技術です。本記事では Anthropic 公式 Cookbook を参考に、RAG の仕組み、最小実装、Contextual Retrieval による最適化を分解し、さらに Claude Code がなぜ従来のベクトル RAG ではなく grep/glob とコンテキストエンジニアリングを重視するのかを比較解説します。"
 cover: /img/covers/claude-workflow.webp
 source_url: https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide

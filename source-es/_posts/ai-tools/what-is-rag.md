@@ -7,6 +7,8 @@ tags:
   - Ingeniería Práctica
 categories:
   - Herramientas de IA
+series: claude-code-advanced
+series_index: 11
 description: "RAG (generación aumentada por recuperación) permite que un modelo de lenguaje consulte material de referencia antes de responder. Basado en el Cookbook oficial de Anthropic, este artículo explica el funcionamiento de RAG, una implementación mínima, la optimización con Contextual Retrieval y por qué Claude Code se inclina por grep/glob más ingeniería de contexto."
 cover: /img/covers/claude-workflow.webp
 source_url: https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide

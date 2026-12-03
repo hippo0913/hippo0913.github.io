@@ -1,13 +1,13 @@
 ---
 title: 从电源键到锁屏全链路闭环：GRUB、Plymouth、GDM 无损美化与一键回滚
 date: 2026-12-03 18:40:00
-updated: 2026-12-03 21:45:00
+updated: 2026-12-03 22:05:00
 tags:
   - Linux 环境
 categories:
   - Linux 工具
 series: ubuntu-gnome
-series_index: 4
+series_index: 5
 description: 完成从开机到锁屏的最后一块拼图：GRUB Tela 日落主题与 progressive JPEG 渲染排坑、Plymouth bgrt 暗黑启动、GDM update-alternatives 无损改造、Bash trap RETURN 脚本排坑、锁屏衔接与全局一键回滚矩阵。
 cover: /img/ubuntu-gnome/04-boot-loop-cover.webp
 ---
@@ -900,15 +900,18 @@ update-alternatives --display default.plymouth | head -n 5
 
 到这里，从按下电源键看到压暗的 Tela 日落 GRUB 菜单，到极简 `bgrt` 加载动画、暗色磨砂 GDM 登录框，再到白天暖海面/夜晚蓝紫暮色无缝切换的毛玻璃桌面与跨生态应用栈，整条 Ubuntu GNOME 工程级美化链路就算彻底闭环了。
 
+> **终端开发套件延伸**：如果你日常还需要在终端里用 Vim 写 C/C++ 或预览 Markdown，可以继续阅读本专栏第 6 篇 👉 [Ubuntu vimplus 安装配置指南](/2026/04/01/linux-tools/vimplus-setup/)（基于 `vimplus` + `coc.nvim` + `clangd` 与 `glow` 搭建轻量终端 IDE）。
+
 ---
 
 ## 系列导航
 
 | 篇序 | 文章标题 | 核心内容 |
 | :-: | :--- | :--- |
-| 前传 | [Ubuntu 22.04 GNOME 桌面环境配置指南](/2026/04/02/linux-tools/gnome-setup/) | 基础插件、扩展管理器与初始桌面环境搭建 |
-| `#0` | [Ubuntu GNOME 暗色毛玻璃全链路美化实战 · 目录](/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/) | 全链路架构蓝图、审美基调与双机工程基线 |
-| `#1` | [Ubuntu GNOME 暗色磨砂玻璃桌面框架与双文件管理器透明度统一排坑（22.04 / 24.04）](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) | Fluent + Colloid + 动态壁纸、Blur my Shell 调校与 Nautilus/Nemo 排坑 |
-| `#2` | [Ubuntu 字体渲染、fontconfig 强绑定、fcitx5 美化与快捷键排坑实录](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) | Inter + HarmonyOS Sans SC + Sarasa、强绑定覆写与 Chrome Ctrl+C / Win+D 修复 |
-| `#3` | [终端 CLI、Qt5 去割裂、VS Code/Cursor 与 Chrome 一体化](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | eza/bat/btop/fastfetch、qt5ct 融合配色、编辑器与 Chrome 无损脚本 |
-| **`#4`** | **[从电源键到锁屏全链路闭环：GRUB、Plymouth、GDM 无损美化与一键回滚](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/)**（当前篇） | **GRUB progressive JPEG 排坑、Plymouth bgrt、GDM 无损改造、锁屏衔接与全局回滚矩阵** |
+| `#0` | [Ubuntu 开发工作站搭建实战 · 目录](/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/) | 全链路架构蓝图、审美基调与双机工程基线 |
+| `#1` | [Ubuntu 22.04 GNOME 桌面环境配置指南](/2026/04/02/linux-tools/gnome-setup/) | 基础插件、扩展管理器与初始桌面环境搭建 |
+| `#2` | [Ubuntu GNOME 暗色磨砂玻璃桌面框架与双文件管理器透明度统一排坑（22.04 / 24.04）](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) | Fluent + Colloid + 动态壁纸、Blur my Shell 调校与 Nautilus/Nemo 排坑 |
+| `#3` | [Ubuntu 字体渲染、fontconfig 强绑定、fcitx5 美化与快捷键排坑实录](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) | Inter + HarmonyOS Sans SC + Sarasa、强绑定覆写与 Chrome Ctrl+C / Win+D 修复 |
+| `#4` | [告别跨框架割裂：终端 CLI 套件、Qt5、VS Code/Cursor 与 Chrome 暗色一体化](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | eza/bat/btop/fastfetch、qt5ct 融合配色、编辑器与 Chrome 无损脚本 |
+| **`#5`** | **[从电源键到锁屏全链路闭环：GRUB、Plymouth、GDM 无损美化与一键回滚](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/)**（当前篇） | **GRUB progressive JPEG 排坑、Plymouth bgrt、GDM 无损改造、锁屏衔接与全局回滚矩阵** |
+| `#6` | [Ubuntu vimplus 安装配置指南](/2026/04/01/linux-tools/vimplus-setup/) | 终端开发套件：vimplus + coc.nvim + clangd 与 Markdown 预览 |

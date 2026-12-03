@@ -6,6 +6,8 @@ tags:
   - Linux
 categories:
   - Linux Tools
+series: ubuntu-gnome
+series_index: 1
 description: "A practical GNOME desktop configuration guide for Ubuntu 22.04 (GNOME 42.9 on X11), covering animation tuning, themes, recommended extensions, gsettings tweaks, common pitfalls, and dconf backup/restore."
 cover: /img/covers/linux-tools.webp
 ---

@@ -6,6 +6,8 @@ tags:
   - Linux 环境
 categories:
   - Linux 工具
+series: ubuntu-gnome
+series_index: 1
 description: 基于 Ubuntu 22.04 / GNOME 42.9 / X11 的桌面环境配置指南，涵盖 GNOME 扩展推荐、主题外观、常用 gsettings 配置和踩坑经验。
 cover: /img/covers/linux-tools.webp
 ---

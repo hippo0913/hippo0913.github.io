@@ -6,6 +6,8 @@ tags:
   - Entorno Linux
 categories:
   - Herramientas Linux
+series: ubuntu-gnome
+series_index: 1
 description: "Guía de configuración del entorno de escritorio basada en Ubuntu 22.04 / GNOME 42.9 / X11, que abarca extensiones recomendadas de GNOME, temas y apariencia, ajustes habituales de gsettings y problemas reales con sus soluciones."
 cover: /img/covers/linux-tools.webp
 ---

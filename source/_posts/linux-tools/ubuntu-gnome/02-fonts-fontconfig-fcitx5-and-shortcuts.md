@@ -1,13 +1,13 @@
 ---
 title: Ubuntu 字体渲染、fontconfig 强绑定、fcitx5 美化与快捷键排坑实录
 date: 2026-12-03 18:20:00
-updated: 2026-12-03 21:45:00
+updated: 2026-12-03 22:05:00
 tags:
   - Linux 环境
 categories:
   - Linux 工具
 series: ubuntu-gnome
-series_index: 2
+series_index: 3
 description: 深度打造 Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd 字体体系，彻底解决 Ubuntu fontconfig <alias> 失效、字号体感调优、双机 rsync 同步、fcitx5 macOS-dark 美化、Chrome Ctrl+C 失效与 Win+D 显示桌面冲突。
 cover: /img/ubuntu-gnome/02-fonts-cover.webp
 ---
@@ -502,12 +502,12 @@ gsettings reset org.gnome.desktop.wm.keybindings show-desktop
 
 ## 系列导航
 
-> 如果你的 Ubuntu 桌面刚装好、还没完成基础 GNOME 扩展与常用工具初始化，建议先看前传：[Ubuntu 22.04 GNOME 桌面环境配置指南](/2026/04/02/linux-tools/gnome-setup/)。
-
 | 篇目 | 标题 | 核心内容 |
 | :-: | :--- | :--- |
-| `#0` | [Ubuntu GNOME 暗色毛玻璃全链路美化实战 · 系列总览](/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/) | 全链路架构、双机实测基线与阅读路线图 |
-| `#1` | [Ubuntu GNOME 暗色毛玻璃视觉基座与 Nautilus / Nemo 透明度排坑](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) | Fluent 主题、XML 昼夜壁纸、Blur my Shell 跨版本调校与 X11 色深排坑 |
-| **`#2`（本篇）** | **Ubuntu 字体渲染、fontconfig 强绑定、fcitx5 美化与快捷键排坑实录** | **三字体体系、`binding="strong"`、字号调优、双机同步、`fcitx5` 与 Chrome / `Win+D` 排坑** |
-| `#3` | [Ubuntu 开发工具链颜值统一：现代终端 CLI、Qt5、VS Code/Cursor 与 Chrome 暗色一体化](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | `eza`/`bat`/`btop`/`fastfetch`、`qt5ct` 21 色槽、编辑器与 Chrome 自动化脚本 |
-| `#4` | [Ubuntu 启动全链路暗色闭环：GRUB、Plymouth、GDM 登录页与锁屏一体化](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | 1080p baseline JPEG 避坑、`update-alternatives` 无损 GDM、锁屏衔接与全局回滚矩阵 |
+| `#0` | [Ubuntu 开发工作站搭建实战 · 目录](/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/) | 全链路架构、双机实测基线与阅读路线图 |
+| `#1` | [Ubuntu 22.04 GNOME 桌面环境配置指南](/2026/04/02/linux-tools/gnome-setup/) | 基础起步：GNOME 扩展安装、窗口习惯与 X11/Wayland 选型 |
+| `#2` | [Ubuntu GNOME 暗色磨砂玻璃桌面框架与双文件管理器透明度统一排坑（22.04 / 24.04）](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) | Fluent 主题、XML 昼夜壁纸、Blur my Shell 跨版本调校与 X11 色深排坑 |
+| **`#3`（本篇）** | **Ubuntu 字体渲染、fontconfig 强绑定、fcitx5 美化与快捷键排坑实录** | **三字体体系、`binding="strong"`、字号调优、双机同步、`fcitx5` 与 Chrome / `Win+D` 排坑** |
+| `#4` | [告别跨框架割裂：终端 CLI 套件、Qt5、VS Code/Cursor 与 Chrome 暗色一体化](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | `eza`/`bat`/`btop`/`fastfetch`、`qt5ct` 21 色槽、编辑器与 Chrome 自动化脚本 |
+| `#5` | [从电源键到锁屏全链路闭环：GRUB、Plymouth、GDM 无损美化与一键回滚](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | 1080p baseline JPEG 避坑、`update-alternatives` 无损 GDM、锁屏衔接与全局回滚矩阵 |
+| `#6` | [Ubuntu vimplus 安装配置指南](/2026/04/01/linux-tools/vimplus-setup/) | 终端开发套件：vimplus + coc.nvim + clangd 与 Markdown 预览 |

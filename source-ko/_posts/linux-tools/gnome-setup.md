@@ -6,6 +6,8 @@ tags:
   - Linux 환경
 categories:
   - Linux 도구
+series: ubuntu-gnome
+series_index: 1
 description: Ubuntu 22.04 / GNOME 42.9 / X11 기반의 데스크톱 환경 설정 가이드입니다. 추천 GNOME 확장, 테마 및 외관 커스터마이징, 자주 쓰는 gsettings 설정과 실전 시행착오를 정리했습니다.
 cover: /img/covers/linux-tools.webp
 ---

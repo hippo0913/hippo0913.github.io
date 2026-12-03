@@ -6,6 +6,8 @@ tags:
   - Linux
 categories:
   - Linux Tools
+series: ubuntu-gnome
+series_index: 6
 description: "Set up and modernize a Vim C/C++ development environment on Ubuntu with vimplus: replace the default YCM with coc.nvim + clangd, integrate markdown-preview.nvim and glow, and walk through dependencies, custom config, pitfalls, and a verification checklist."
 cover: /img/covers/linux-tools.webp
 ---

@@ -7,6 +7,8 @@ tags:
   - 엔지니어링 실전
 categories:
   - AI 도구 시리즈
+series: claude-code-advanced
+series_index: 11
 description: "RAG(검색 증강 생성)는 LLM이 답변하기 전에 먼저 '자료를 찾아보게' 하는 기술입니다. 이 글에서는 Anthropic 공식 Cookbook을 참고해 RAG의 원리, 최소 구현, Contextual Retrieval 최적화 기법을 파헤치고, Claude Code가 왜 grep/glob과 컨텍스트 엔지니어링을 더 선호하는지도 비교합니다."
 cover: /img/covers/claude-workflow.webp
 source_url: https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide

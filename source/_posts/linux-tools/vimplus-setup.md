@@ -6,6 +6,8 @@ tags:
   - Linux 环境
 categories:
   - Linux 工具
+series: ubuntu-gnome
+series_index: 6
 description: 在 Ubuntu 上基于 vimplus 搭建并改造 Vim C/C++ 开发环境：用 coc.nvim + clangd 替代默认 YCM，集成 markdown-preview.nvim 与 glow，附依赖安装、自定义配置、踩坑与验证清单。
 cover: /img/covers/linux-tools.webp
 ---
