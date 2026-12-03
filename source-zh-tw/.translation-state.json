@@ -36,6 +36,21 @@
       "source_sha256": "de0f788057da65d801dadba9b9f4bc4e2ebe400d2b5429a9eb0f0bddfd17408d",
       "target_sha256": "77b4d67c28b17b806e774b85476d97f624c575797641cd71cf74730ac88cf583",
       "synced_at": "2026-12-03T07:41:49Z"
+    },
+    "antigravity/adv-04-backup-cross-platform-and-bootstrap.md": {
+      "source_sha256": "5afbd31c9043c663e7da72476fa9f4f0d184ff95daebfe82fc4777c51ef8ea47",
+      "target_sha256": "190faf2f88fc1e76de26eb03a6009698d5451efc60701af58c2924504da4ed76",
+      "synced_at": "2026-12-03T07:47:24Z"
+    },
+    "antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state.md": {
+      "source_sha256": "c5c6784665a0dcc67f038c4afbe783a3d461385a9a22e9c04a597feee16b8e3e",
+      "target_sha256": "6c76c2fe6e036932b4e6dd5af19456b5f2a5cfcfe399137b90a98f937e8e73d6",
+      "synced_at": "2026-12-03T07:47:24Z"
+    },
+    "antigravity/adv-06-stop-hook-quality-gate-and-three-plugin-architecture.md": {
+      "source_sha256": "a7a511c99dc99890b210411bc94bd7cd51f71a757a812d23f014fede93156617",
+      "target_sha256": "79b0dcfe518cbb8a8d0801e0b111dbeb04810c642e7a876558dcdb3fa4a19424",
+      "synced_at": "2026-12-03T07:47:24Z"
     }
   }
 }

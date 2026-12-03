@@ -36,6 +36,16 @@
       "source_sha256": "de0f788057da65d801dadba9b9f4bc4e2ebe400d2b5429a9eb0f0bddfd17408d",
       "target_sha256": "fc9da19f50639adbc505c50365437a33c2bba21b7c4d34bfea9066125e6a0e0a",
       "synced_at": "2026-12-03T07:41:49Z"
+    },
+    "antigravity/adv-04-backup-cross-platform-and-bootstrap.md": {
+      "source_sha256": "5afbd31c9043c663e7da72476fa9f4f0d184ff95daebfe82fc4777c51ef8ea47",
+      "target_sha256": "c16a57b575e653f3676a1f4ba528c244e186422b7862071d5a148d95a0d685e0",
+      "synced_at": "2026-12-03T07:47:24Z"
+    },
+    "antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state.md": {
+      "source_sha256": "c5c6784665a0dcc67f038c4afbe783a3d461385a9a22e9c04a597feee16b8e3e",
+      "target_sha256": "b08cf5e34f5e0e6ff6115c0bbf027375f97e04524f8738c82ea76ab2131d9d3d",
+      "synced_at": "2026-12-03T07:47:24Z"
     }
   }
 }

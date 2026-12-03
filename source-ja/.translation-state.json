@@ -41,6 +41,16 @@
       "source_sha256": "5afbd31c9043c663e7da72476fa9f4f0d184ff95daebfe82fc4777c51ef8ea47",
       "target_sha256": "871d171d9f01fe466e9180ab71a1f75951697aab31536e816f1f0f63fd6cafed",
       "synced_at": "2026-12-03T07:41:49Z"
+    },
+    "antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state.md": {
+      "source_sha256": "c5c6784665a0dcc67f038c4afbe783a3d461385a9a22e9c04a597feee16b8e3e",
+      "target_sha256": "2c7c1c0254eb0857b2b5a4a90b8adc38e4cb0d4ae72215e52f22d61c43caf2d3",
+      "synced_at": "2026-12-03T07:47:24Z"
+    },
+    "antigravity/adv-06-stop-hook-quality-gate-and-three-plugin-architecture.md": {
+      "source_sha256": "a7a511c99dc99890b210411bc94bd7cd51f71a757a812d23f014fede93156617",
+      "target_sha256": "68b90d64cbc8a011e00a92f460ce64b0a95f9e85bb4298e41c2f68232c795f91",
+      "synced_at": "2026-12-03T07:47:24Z"
     }
   }
 }
