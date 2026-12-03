@@ -30,6 +30,14 @@ const SERIES_ROUTES = [
   }
 ]
 
+const ANNOUNCEMENT_SERIES_ORDER = [
+  'ubuntu-gnome',
+  'antigravity-advanced',
+  'antigravity',
+  'claude-code-advanced',
+  'claude-code'
+]
+
 const LOCALES = [
   {
     code: 'zh-CN',
@@ -53,11 +61,16 @@ const LOCALES = [
       about: '关于'
     },
     seriesMenuLabels: {
-      'antigravity': 'Antigravity 实战 (15篇)',
-      'antigravity-advanced': 'Antigravity 工程化 (6篇)',
-      'claude-code': 'Claude Code 入门 (32篇)',
-      'claude-code-advanced': 'Claude Code 进阶 (11篇)',
-      'ubuntu-gnome': 'Ubuntu 工作站搭建 (6篇)'
+      'antigravity': 'Antigravity 实战',
+      'antigravity-advanced': 'Antigravity 工程化',
+      'claude-code': 'Claude Code 入门',
+      'claude-code-advanced': 'Claude Code 进阶',
+      'ubuntu-gnome': 'Ubuntu 工作站搭建'
+    },
+    seriesCountFormat: '({n}篇)',
+    announcement: {
+      intro: '专注 <strong>Antigravity</strong>、<strong>Claude Code</strong> 与 <strong>Linux 开发工作站</strong>真实工程沉淀，{count} 大专栏均已完结：',
+      countFormat: '（{n} 篇）'
     },
     seriesTitles: {
       'antigravity': 'Antigravity 实战笔记',
@@ -101,11 +114,16 @@ const LOCALES = [
       about: 'About'
     },
     seriesMenuLabels: {
-      'antigravity': 'Antigravity Field Guide (15)',
-      'antigravity-advanced': 'Antigravity Engineering (6)',
-      'claude-code': 'Claude Code Guide (32)',
-      'claude-code-advanced': 'Claude Code in Practice (11)',
-      'ubuntu-gnome': 'Ubuntu Workstation Setup (6)'
+      'antigravity': 'Antigravity Field Guide',
+      'antigravity-advanced': 'Antigravity Engineering',
+      'claude-code': 'Claude Code Guide',
+      'claude-code-advanced': 'Claude Code in Practice',
+      'ubuntu-gnome': 'Ubuntu Workstation Setup'
+    },
+    seriesCountFormat: '({n})',
+    announcement: {
+      intro: 'Real-world engineering notes on <strong>Google Antigravity (AGY)</strong> and <strong>Claude Code</strong>:',
+      countFormat: ' ({n}-Part Series)'
     },
     seriesTitles: {
       'antigravity': 'Antigravity Field Guide',
@@ -149,11 +167,16 @@ const LOCALES = [
       about: 'プロフィール'
     },
     seriesMenuLabels: {
-      'antigravity': 'Antigravity 実践ガイド (15)',
-      'antigravity-advanced': 'Antigravity エンジニアリング (6)',
-      'claude-code': 'Claude Code 入門ガイド (32)',
-      'claude-code-advanced': 'Claude Code 実践応用 (11)',
-      'ubuntu-gnome': 'Ubuntu 開発環境構築 (6)'
+      'antigravity': 'Antigravity 実践ガイド',
+      'antigravity-advanced': 'Antigravity エンジニアリング',
+      'claude-code': 'Claude Code 入門ガイド',
+      'claude-code-advanced': 'Claude Code 実践応用',
+      'ubuntu-gnome': 'Ubuntu 開発環境構築'
+    },
+    seriesCountFormat: '({n})',
+    announcement: {
+      intro: '<strong>Google Antigravity (AGY)</strong> と <strong>Claude Code</strong> の実践エンジニアリング記事：',
+      countFormat: '（全{n}回）'
     },
     seriesTitles: {
       'antigravity': 'Antigravity 実践ガイド',
@@ -197,11 +220,16 @@ const LOCALES = [
       about: '소개'
     },
     seriesMenuLabels: {
-      'antigravity': 'Antigravity 실전 가이드 (15)',
-      'antigravity-advanced': 'Antigravity 엔지니어링 (6)',
-      'claude-code': 'Claude Code 입문 가이드 (32)',
-      'claude-code-advanced': 'Claude Code 실전 심화 (11)',
-      'ubuntu-gnome': 'Ubuntu 개발 환경 구축 (6)'
+      'antigravity': 'Antigravity 실전 가이드',
+      'antigravity-advanced': 'Antigravity 엔지니어링',
+      'claude-code': 'Claude Code 입문 가이드',
+      'claude-code-advanced': 'Claude Code 실전 심화',
+      'ubuntu-gnome': 'Ubuntu 개발 환경 구축'
+    },
+    seriesCountFormat: '({n})',
+    announcement: {
+      intro: '<strong>Google Antigravity (AGY)</strong> 및 <strong>Claude Code</strong> 실전 엔지니어링 노트:',
+      countFormat: ' ({n}부작)'
     },
     seriesTitles: {
       'antigravity': 'Antigravity 실전 가이드',
@@ -245,11 +273,16 @@ const LOCALES = [
       about: '關於'
     },
     seriesMenuLabels: {
-      'antigravity': 'Antigravity 實戰 (15篇)',
-      'antigravity-advanced': 'Antigravity 工程化 (6篇)',
-      'claude-code': 'Claude Code 入門 (32篇)',
-      'claude-code-advanced': 'Claude Code 進階 (11篇)',
-      'ubuntu-gnome': 'Ubuntu 工作站建置 (6篇)'
+      'antigravity': 'Antigravity 實戰',
+      'antigravity-advanced': 'Antigravity 工程化',
+      'claude-code': 'Claude Code 入門',
+      'claude-code-advanced': 'Claude Code 進階',
+      'ubuntu-gnome': 'Ubuntu 工作站建置'
+    },
+    seriesCountFormat: '({n}篇)',
+    announcement: {
+      intro: '聚焦 <strong>Google Antigravity (AGY)</strong> 與 <strong>Claude Code</strong> 的一線工程實戰筆記：',
+      countFormat: '（{n} 篇）'
     },
     seriesTitles: {
       'antigravity': 'Antigravity 實戰筆記',
@@ -294,11 +327,16 @@ const LOCALES = [
       about: 'Acerca de'
     },
     seriesMenuLabels: {
-      'antigravity': 'Guía de Antigravity (15)',
-      'antigravity-advanced': 'Ingeniería Antigravity (6)',
-      'claude-code': 'Guía de Claude Code (32)',
-      'claude-code-advanced': 'Claude Code Avanzado (11)',
-      'ubuntu-gnome': 'Estación Ubuntu (6)'
+      'antigravity': 'Guía de Antigravity',
+      'antigravity-advanced': 'Ingeniería Antigravity',
+      'claude-code': 'Guía de Claude Code',
+      'claude-code-advanced': 'Claude Code Avanzado',
+      'ubuntu-gnome': 'Estación Ubuntu'
+    },
+    seriesCountFormat: '({n})',
+    announcement: {
+      intro: 'Notas prácticas de ingeniería sobre <strong>Google Antigravity (AGY)</strong> y <strong>Claude Code</strong>:',
+      countFormat: ' ({n} partes)'
     },
     seriesTitles: {
       'antigravity': 'Guía Práctica de Antigravity',
@@ -343,11 +381,16 @@ const LOCALES = [
       about: 'À propos'
     },
     seriesMenuLabels: {
-      'antigravity': 'Guide Antigravity (15)',
-      'antigravity-advanced': 'Ingénierie Antigravity (6)',
-      'claude-code': 'Guide Claude Code (32)',
-      'claude-code-advanced': 'Claude Code Avancé (11)',
-      'ubuntu-gnome': 'Poste Ubuntu (6)'
+      'antigravity': 'Guide Antigravity',
+      'antigravity-advanced': 'Ingénierie Antigravity',
+      'claude-code': 'Guide Claude Code',
+      'claude-code-advanced': 'Claude Code Avancé',
+      'ubuntu-gnome': 'Poste Ubuntu'
+    },
+    seriesCountFormat: '({n})',
+    announcement: {
+      intro: "Notes d'ingénierie concrètes sur <strong>Google Antigravity (AGY)</strong> et <strong>Claude Code</strong> :",
+      countFormat: ' ({n} volets)'
     },
     seriesTitles: {
       'antigravity': 'Guide Pratique Antigravity',
@@ -390,6 +433,7 @@ function buildLocalizedHref(locale, relRoute) {
 module.exports = {
   SITE_ORIGIN,
   SERIES_ROUTES,
+  ANNOUNCEMENT_SERIES_ORDER,
   LOCALES,
   LOCALE_BY_CODE,
   LOCALE_BY_SLUG,

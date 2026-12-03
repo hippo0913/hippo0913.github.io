@@ -53,16 +53,7 @@ theme_config:
         icon: fab fa-github
         text: GitHub 프로필
         link: https://github.com/hippo0913
-    card_announcement:
-      enable: true
-      content: >-
-        <div class="announcement-intro"><strong>Google Antigravity (AGY)</strong> 및 <strong>Claude Code</strong> 실전 엔지니어링 노트:</div>
-        <ul class="announcement-links">
-          <li><a href="/ko/2026/11/28/antigravity/antigravity-advanced-series-index/">Antigravity 엔지니어링 실전 (6부작)</a></li>
-          <li><a href="/ko/2026/11/28/antigravity/antigravity-series-index/">Antigravity 실전 가이드 (15부작)</a></li>
-          <li><a href="/ko/2026/04/07/ai-tools/claude-code-advanced-series-index/">Claude Code 실전 심화 (11부작)</a></li>
-          <li><a href="/ko/2026/03/12/ai-tools/claude-code-series-index/">Claude Code 입문 가이드 (32부작)</a></li>
-        </ul>
+    # card_announcement.content is dynamically built by scripts/i18n-bridge.js from actual posts
 
   giscus:
     option:

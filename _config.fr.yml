@@ -53,16 +53,7 @@ theme_config:
         icon: fab fa-github
         text: Profil GitHub
         link: https://github.com/hippo0913
-    card_announcement:
-      enable: true
-      content: >-
-        <div class="announcement-intro">Notes d'ingénierie concrètes sur <strong>Google Antigravity (AGY)</strong> et <strong>Claude Code</strong> :</div>
-        <ul class="announcement-links">
-          <li><a href="/fr/2026/11/28/antigravity/antigravity-advanced-series-index/">Ingénierie Antigravity (6 volets)</a></li>
-          <li><a href="/fr/2026/11/28/antigravity/antigravity-series-index/">Guide Pratique Antigravity (15 volets)</a></li>
-          <li><a href="/fr/2026/04/07/ai-tools/claude-code-advanced-series-index/">Claude Code en Production (11 volets)</a></li>
-          <li><a href="/fr/2026/03/12/ai-tools/claude-code-series-index/">Guide Complet Claude Code (32 volets)</a></li>
-        </ul>
+    # card_announcement.content is dynamically built by scripts/i18n-bridge.js from actual posts
 
   giscus:
     option:

@@ -1,9 +1,9 @@
 /* 文章页宽屏——仅当 #body-wrap 内包含 #post 时生效 */
-/* 双栏模式保持克制的 1320px，通过定宽 280px 侧栏 + Flex 弹性分配把浪费空间还给正文（黄金净宽 ~923px） */
+/* 双栏模式按视口自适应：外框上限 1380px，右侧目录栏 clamp(260px, 21vw, 336px) 弹性扩展，正文保持宽裕可读区 */
 
 @media (min-width: 769px) {
   html:not(.hide-aside) #body-wrap:has(#post) > .layout {
-    max-width: min(94vw, 1320px) !important;
+    max-width: min(94vw, 1380px) !important;
   }
 
   html.hide-aside #body-wrap:has(#post) > .layout {
@@ -22,7 +22,7 @@
   }
 }
 
-/* 桌面端解除 Butterfly 默认 74%/26% 固定占比死锁 */
+/* 桌面端解除 Butterfly 默认 74%/26% 固定占比死锁，改为视口自适应侧栏 + 弹性高度分配 */
 @media (min-width: 901px) {
   html:not(.hide-aside) #body-wrap:has(#post) > .layout > #post {
     flex: 1 1 auto;
@@ -37,16 +37,52 @@
   }
 
   #body-wrap:has(#post) #aside-content {
-    flex: 0 0 280px;
-    width: 280px;
-    max-width: 280px;
+    flex: 0 0 clamp(260px, 21vw, 336px);
+    width: clamp(260px, 21vw, 336px);
+    max-width: 336px;
+  }
+
+  /* 侧栏粘性容器按视口高度自适应分配给 TOC 与同系列卡片，避免相互挤压或留白 */
+  #body-wrap:has(#post) #aside-content > .sticky_layout {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 90px);
+  }
+
+  #body-wrap:has(#post) #aside-content > .sticky_layout > #card-toc {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-height: 0;
+    margin-bottom: 16px;
+  }
+
+  #body-wrap:has(#post) #aside-content > .sticky_layout > #card-toc .toc-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  #body-wrap:has(#post) #aside-content > .sticky_layout > .card-post-series {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    max-height: min(300px, 34vh);
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  #body-wrap:has(#post) #aside-content > .sticky_layout > .card-post-series .aside-list {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
   }
 }
 
 /* 对齐宽屏下顶部文章标题区与正文容器左右边缘（Butterfly 的居中在 #post-info > * 上） */
 @media (min-width: 769px) {
   html:not(.hide-aside) #body-wrap:has(#post) #page-header.post-bg #post-info > * {
-    max-width: min(94vw, 1320px) !important;
+    max-width: min(94vw, 1380px) !important;
     padding: 0 15px;
   }
 

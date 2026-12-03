@@ -265,10 +265,49 @@
 }
 
 /* 侧边栏系列文章卡片：紧凑纯文字目录 + 当前篇高亮（单屏可见 10+ 篇，同时避免加载 33 张大封面缩略图） */
+#aside-content .card-post-series {
+  padding: 16px 18px 14px;
+}
+
+#aside-content .card-post-series .item-headline {
+  padding-bottom: 8px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--card-border-color);
+  font-size: 0.96em;
+  font-weight: 600;
+}
+
 #aside-content .card-post-series .aside-list {
   max-height: 360px;
   overflow-y: auto;
   padding-right: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+#aside-content .card-post-series:hover .aside-list {
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+#aside-content .card-post-series .aside-list::-webkit-scrollbar,
+#aside-content #card-toc .toc-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+#aside-content .card-post-series .aside-list::-webkit-scrollbar-track,
+#aside-content #card-toc .toc-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#aside-content .card-post-series .aside-list::-webkit-scrollbar-thumb,
+#aside-content #card-toc .toc-content::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+#aside-content .card-post-series:hover .aside-list::-webkit-scrollbar-thumb,
+#aside-content #card-toc:hover .toc-content::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
 }
 
 #aside-content .card-post-series .aside-list > .aside-list-item {
@@ -329,7 +368,90 @@
   margin-top: 0;
 }
 
-/* TOC 目录精修：隐藏文末非正文章节“系列导航”（支持 7 语种），并将激活态改为 VitePress 柔和左蓝条 */
+/* TOC 目录自适应精修：逐级手风琴展开、释放内边距、清晰 H2/H3/H4 层级、轻量化细滚动条与进度徽标 */
+#aside-content #card-toc {
+  padding: 16px 18px 14px;
+}
+
+@media (max-width: 900px) {
+  [data-theme="dark"] #aside-content #card-toc {
+    background: var(--card-bg);
+  }
+}
+
+#aside-content #card-toc .item-headline {
+  display: flex;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--card-border-color);
+  font-size: 0.96em;
+  font-weight: 600;
+}
+
+#aside-content #card-toc .toc-percentage {
+  float: none;
+  margin-top: 0;
+  margin-left: auto;
+  font-style: normal;
+  font-size: 0.78em;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--card-meta);
+  opacity: 0.85;
+}
+
+#aside-content #card-toc .toc-percentage:not(:empty)::after {
+  content: "%";
+}
+
+#aside-content #card-toc .toc-content {
+  overflow-y: auto;
+  margin: 0 -8px;
+  width: calc(100% + 16px);
+  padding: 2px 6px 4px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+#aside-content #card-toc:hover .toc-content {
+  scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
+}
+
+#aside-content #card-toc .toc-content > * {
+  margin: 0 !important;
+}
+
+/* 桌面端逐级展开：修复 Butterfly 后代选择器一次性把 H3/H4 全摊开的问题，改为只展开当前激活链的直接子级 */
+@media (min-width: 901px) {
+  #aside-content #card-toc .toc-content:not(.is-expand) .toc-item.active .toc-child {
+    display: none;
+  }
+
+  #aside-content #card-toc .toc-content:not(.is-expand) .toc-item.active > .toc-child {
+    display: block;
+  }
+}
+
+/* 压缩嵌套缩进并用柔和边框线引导层级，避免 3 级缩进吞掉正文标题空间 */
+#aside-content #card-toc .toc-content ol {
+  margin: 0;
+  padding-left: 0;
+}
+
+#aside-content #card-toc .toc-content > * > .toc-item > .toc-child {
+  margin: 2px 0 4px 8px;
+  padding-left: 8px;
+  border-left: 1px solid var(--card-border-color);
+}
+
+#aside-content #card-toc .toc-content .toc-child .toc-child {
+  margin: 1px 0 3px 6px;
+  padding-left: 8px;
+  border-left: 1px dashed var(--card-border-color);
+}
+
+/* 隐藏文末非正文章节“系列导航”（支持 7 语种） */
 #aside-content #card-toc .toc-item:has(> a.toc-link[href="#%E7%B3%BB%E5%88%97%E5%AF%BC%E8%88%AA"]),
 #aside-content #card-toc .toc-item:has(> a.toc-link[href="#系列导航"]),
 #aside-content #card-toc .toc-item.toc-series-nav-hidden {
@@ -339,18 +461,69 @@
 #aside-content #card-toc .toc-content .toc-link {
   border-left: 2px solid transparent;
   border-radius: 0 6px 6px 0;
-  padding: 3px 10px;
+  padding: 4px 8px;
+  margin: 1px 0;
+  font-size: 0.85rem;
+  line-height: 1.44;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
-#aside-content #card-toc .toc-content .toc-link.active {
-  background: rgba(37, 99, 235, 0.09);
+#aside-content #card-toc .toc-content > .toc > .toc-item > .toc-link {
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 5px 8px;
+  margin: 2px 0;
+  color: var(--font-color);
+  opacity: 0.84;
+}
+
+#aside-content #card-toc .toc-content > .toc > .toc-item > .toc-link:hover {
+  opacity: 1;
+}
+
+#aside-content #card-toc .toc-content .toc-level-3 > .toc-link {
+  font-size: 0.83rem;
+  line-height: 1.42;
+}
+
+#aside-content #card-toc .toc-content .toc-level-4 > .toc-link,
+#aside-content #card-toc .toc-content .toc-level-5 > .toc-link {
+  font-size: 0.79rem;
+  line-height: 1.38;
+  padding: 3px 8px;
+  color: var(--card-meta);
+}
+
+#aside-content #card-toc .toc-content .toc-link:hover {
   color: #2563eb;
-  border-left-color: #2563eb;
+  background: rgba(37, 99, 235, 0.05);
+  opacity: 1;
+}
+
+[data-theme="dark"] #aside-content #card-toc .toc-content .toc-link:hover {
+  color: #60a5fa;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+/* 当前章节的父级标题保持清晰高亮，方便快速定位所属大节 */
+#aside-content #card-toc .toc-content .toc-item.active > .toc-link:not(.active) {
+  color: var(--font-color);
+  opacity: 1;
   font-weight: 600;
 }
 
+#aside-content #card-toc .toc-content .toc-link.active {
+  background: rgba(37, 99, 235, 0.08);
+  color: #2563eb;
+  border-left-color: #2563eb;
+  font-weight: 600;
+  opacity: 1;
+}
+
 [data-theme="dark"] #aside-content #card-toc .toc-content .toc-link.active {
-  background: rgba(56, 189, 248, 0.14);
+  background: rgba(56, 189, 248, 0.12);
   color: #38bdf8;
   border-left-color: #38bdf8;
 }

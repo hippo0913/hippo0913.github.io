@@ -303,15 +303,8 @@ aside:
       link: https://github.com/hippo0913
   card_announcement:
     enable: true
-    content: >-
-      <div class="announcement-intro">专注 <strong>Antigravity</strong>、<strong>Claude Code</strong> 与 <strong>Linux 开发工作站</strong>真实工程沉淀，5 大专栏均已完结：</div>
-      <ul class="announcement-links">
-        <li><a href="/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/">Ubuntu 开发工作站搭建（6 篇）</a></li>
-        <li><a href="/2026/11/28/antigravity/antigravity-advanced-series-index/">Antigravity 工程化实战（6 篇）</a></li>
-        <li><a href="/2026/11/28/antigravity/antigravity-series-index/">Antigravity 实战笔记（15 篇）</a></li>
-        <li><a href="/2026/04/07/ai-tools/claude-code-advanced-series-index/">Claude Code 实战进阶（11 篇）</a></li>
-        <li><a href="/2026/03/12/ai-tools/claude-code-series-index/">Claude Code 入门到上手（32 篇）</a></li>
-      </ul>
+    # 专栏导流列表与各专栏篇数由 scripts/i18n-bridge.js 在构建期根据真实文章数动态生成（零硬编码）
+    content: ""
   card_recent_post:
     enable: false
     # If set 0 will show all
@@ -1091,9 +1084,9 @@ inject:
     - <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     - <link rel="dns-prefetch" href="https://giscus.app">
     - <link rel="dns-prefetch" href="https://events.vercount.one">
-    - <link rel="stylesheet" href="/css/widescreen.css?v=20261203p0">
+    - <link rel="stylesheet" href="/css/widescreen.css?v=20261203p1">
     - <link rel="stylesheet" href="/css/table-polish.css?v=20261203p3">
-    - <link rel="stylesheet" href="/css/custom-polish.css?v=20261203p4">
+    - <link rel="stylesheet" href="/css/custom-polish.css?v=20261203p5">
   bottom:
     - <script defer src="/js/toc-sync.js?v=20261203p3"></script>
     - <script defer src="/js/reading-progress.js?v=20261201"></script>

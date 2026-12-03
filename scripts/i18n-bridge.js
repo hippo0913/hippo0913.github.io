@@ -6,6 +6,7 @@ const yaml = require('js-yaml')
 const {
   SITE_ORIGIN,
   SERIES_ROUTES,
+  ANNOUNCEMENT_SERIES_ORDER,
   LOCALES,
   LOCALE_BY_CODE,
   getLocaleByLanguage,
@@ -28,29 +29,41 @@ function walkMarkdown(dir, baseDir, out = []) {
   return out
 }
 
-function parsePostUrlPath(filePath, relPath) {
+function parsePostMeta(filePath, relPath) {
   const raw = fs.readFileSync(filePath, 'utf8')
-  const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)
-  if (!fm) return null
-  const dm = fm[1].match(/^date:\s*["']?(\d{4})-(\d{2})-(\d{2})/m)
-  if (!dm) return null
-  const [, y, m, d] = dm
-  const relNoExt = relPath.replace(/\.md$/, '')
-  return `/${y}/${m}/${d}/${relNoExt}/`
+  const fmMatch = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+  if (!fmMatch) return null
+  const fmText = fmMatch[1]
+  const dm = fmText.match(/^date:\s*["']?(\d{4})-(\d{2})-(\d{2})/m)
+  const route = dm ? `/${dm[1]}/${dm[2]}/${dm[3]}/${relPath.replace(/\.md$/, '')}/` : null
+  const sm = fmText.match(/^series:\s*["']?([^\s"'\r\n]+)["']?/m)
+  const im = fmText.match(/^series_index:\s*["']?(\d+)["']?/m)
+  return {
+    route,
+    series: sm ? sm[1] : null,
+    seriesIndex: im ? Number(im[1]) : null
+  }
 }
 
-function collectAllRouteSets() {
-  const map = {}
+function collectLocaleIndex() {
+  const routeSets = {}
+  const seriesCounts = {}
   for (const loc of LOCALES) {
     const set = new Set(BASE_STATIC_ROUTES)
+    const counts = {}
     const postsDir = path.join(REPO_ROOT, loc.sourceDir, '_posts')
     for (const f of walkMarkdown(postsDir, postsDir)) {
-      const p = parsePostUrlPath(f.full, f.rel)
-      if (p) set.add(p)
+      const meta = parsePostMeta(f.full, f.rel)
+      if (!meta) continue
+      if (meta.route) set.add(meta.route)
+      if (meta.series && meta.seriesIndex !== 0) {
+        counts[meta.series] = (counts[meta.series] || 0) + 1
+      }
     }
-    map[loc.code] = set
+    routeSets[loc.code] = set
+    seriesCounts[loc.code] = counts
   }
-  return map
+  return { routeSets, seriesCounts }
 }
 
 function normalizePagePath(rawPath) {
@@ -67,17 +80,21 @@ function escapeRegExp(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
-let cachedRouteSets = null
+let cachedLocaleIndex = null
+
+function getLocaleIndex() {
+  if (!cachedLocaleIndex) {
+    cachedLocaleIndex = collectLocaleIndex()
+  }
+  return cachedLocaleIndex
+}
 
 function getRouteSets() {
-  if (!cachedRouteSets) {
-    cachedRouteSets = collectAllRouteSets()
-  }
-  return cachedRouteSets
+  return getLocaleIndex().routeSets
 }
 
 hexo.extend.filter.register('after_init', () => {
-  cachedRouteSets = collectAllRouteSets()
+  cachedLocaleIndex = collectLocaleIndex()
 })
 
 // 注册自定义主题语言包（es / fr），无需修改 node_modules，CI 环境下 100% 生效
@@ -103,8 +120,10 @@ hexo.extend.filter.register('before_generate', () => {
 hexo.extend.filter.register('before_generate', () => {
   if (!hexo.theme || !hexo.theme.config) return
   const curLoc = getLocaleByLanguage(hexo.config.language)
-  const routeSets = getRouteSets()
+  const { routeSets, seriesCounts } = getLocaleIndex()
   const curRoutes = routeSets[curLoc.code] || new Set(BASE_STATIC_ROUTES)
+  const curCounts = seriesCounts[curLoc.code] || {}
+  const seriesBySlug = Object.fromEntries(SERIES_ROUTES.map(s => [s.slug, s]))
 
   const menu = {}
   menu[curLoc.nav.home] = '/ || fas fa-home'
@@ -112,14 +131,39 @@ hexo.extend.filter.register('before_generate', () => {
   const seriesSub = {}
   for (const s of SERIES_ROUTES) {
     if (curRoutes.has(s.route)) {
-      const label = curLoc.seriesMenuLabels[s.slug]
-      if (label) {
-        seriesSub[label] = `${s.route} || ${s.icon}`
+      const baseLabel = curLoc.seriesMenuLabels[s.slug]
+      if (baseLabel) {
+        const count = curCounts[s.slug] || 0
+        const countTag = count > 0 && curLoc.seriesCountFormat
+          ? ` ${curLoc.seriesCountFormat.replace('{n}', count)}`
+          : ''
+        seriesSub[`${baseLabel}${countTag}`] = `${s.route} || ${s.icon}`
       }
     }
   }
   if (Object.keys(seriesSub).length > 0) {
     menu[`${curLoc.nav.series} || fas fa-book-open`] = seriesSub
+  }
+
+  // 动态构建侧边栏公告专栏导流列表，篇数直接由构建期真实文章计数得出（零硬编码）
+  if (curLoc.announcement && hexo.theme.config.aside && hexo.theme.config.aside.card_announcement) {
+    const availSeries = ANNOUNCEMENT_SERIES_ORDER
+      .map(slug => seriesBySlug[slug])
+      .filter(s => s && curRoutes.has(s.route))
+    if (availSeries.length > 0) {
+      const introHtml = curLoc.announcement.intro.replace('{count}', availSeries.length)
+      const itemsHtml = availSeries.map(s => {
+        const title = (curLoc.seriesTitles && curLoc.seriesTitles[s.slug]) || curLoc.seriesMenuLabels[s.slug] || s.slug
+        const count = curCounts[s.slug] || 0
+        const countSuffix = count > 0 && curLoc.announcement.countFormat
+          ? curLoc.announcement.countFormat.replace('{n}', count)
+          : ''
+        const href = buildLocalizedHref(curLoc, s.route)
+        return `<li><a href="${href}">${title}${countSuffix}</a></li>`
+      }).join('\n')
+      hexo.theme.config.aside.card_announcement.content =
+        `<div class="announcement-intro">${introHtml}</div>\n<ul class="announcement-links">\n${itemsHtml}\n</ul>`
+    }
   }
 
   menu[curLoc.nav.archives] = '/archives/ || fas fa-archive'
