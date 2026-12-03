@@ -278,11 +278,17 @@
 }
 
 #aside-content .card-post-series .aside-list {
-  max-height: 360px;
+  position: relative;
   overflow-y: auto;
   padding-right: 4px;
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
+}
+
+@media (max-width: 900px) {
+  #aside-content .card-post-series .aside-list {
+    max-height: 360px;
+  }
 }
 
 #aside-content .card-post-series:hover .aside-list {
@@ -312,9 +318,19 @@
 
 #aside-content .card-post-series .aside-list > .aside-list-item {
   padding: 5px 8px;
+  margin: 1px 0;
   border-left: 2px solid transparent;
+  border-bottom: none !important;
   border-radius: 0 6px 6px 0;
   transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+#aside-content .card-post-series .aside-list > .aside-list-item:hover:not(.is-current) {
+  background: rgba(37, 99, 235, 0.05);
+}
+
+[data-theme="dark"] #aside-content .card-post-series .aside-list > .aside-list-item:hover:not(.is-current) {
+  background: rgba(56, 189, 248, 0.08);
 }
 
 #aside-content .card-post-series .aside-list > .aside-list-item > .thumbnail {
@@ -331,8 +347,8 @@
 }
 
 #aside-content .card-post-series .aside-list > .aside-list-item > .content > .title {
-  font-size: 0.9em;
-  line-height: 1.45;
+  font-size: 0.85rem;
+  line-height: 1.44;
 }
 
 #aside-content .card-post-series .aside-list > .aside-list-item.is-current {

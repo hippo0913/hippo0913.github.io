@@ -42,19 +42,24 @@
     max-width: 336px;
   }
 
-  /* 侧栏粘性容器按视口高度自适应分配给 TOC 与同系列卡片，避免相互挤压或留白 */
+  /* 侧栏粘性容器按视口高度自适应分配给 TOC 与同系列卡片：短目录时系列卡片自由展开占满余量，长目录时按比例共存 */
   #body-wrap:has(#post) #aside-content > .sticky_layout {
     display: flex;
     flex-direction: column;
+    gap: 16px;
     max-height: calc(100vh - 90px);
   }
 
   #body-wrap:has(#post) #aside-content > .sticky_layout > #card-toc {
     display: flex;
     flex-direction: column;
-    flex: 0 1 auto;
-    min-height: 0;
-    margin-bottom: 16px;
+    flex: 0 0 auto;
+    max-height: calc(100vh - 90px);
+    margin-bottom: 0;
+  }
+
+  #body-wrap:has(#post) #aside-content > .sticky_layout > #card-toc:has(+ .card-post-series) {
+    max-height: min(56vh, calc(100vh - 300px));
   }
 
   #body-wrap:has(#post) #aside-content > .sticky_layout > #card-toc .toc-content {
@@ -66,13 +71,14 @@
   #body-wrap:has(#post) #aside-content > .sticky_layout > .card-post-series {
     display: flex;
     flex-direction: column;
-    flex: 0 0 auto;
-    max-height: min(300px, 34vh);
+    flex: 0 1 auto;
+    min-height: 0;
     margin-top: 0;
     margin-bottom: 0;
   }
 
   #body-wrap:has(#post) #aside-content > .sticky_layout > .card-post-series .aside-list {
+    position: relative;
     flex: 1 1 auto;
     min-height: 0;
     max-height: none;
