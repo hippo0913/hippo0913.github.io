@@ -206,6 +206,16 @@
       "source_sha256": "b5b51c94700f3076aaf8f328bfdadc2afac14947e7fb2d1969105660c8f05827",
       "target_sha256": "78fd4e6a0710a8f29552e3fcea601cef4c74450c8fe874d92d805531cf8a7415",
       "synced_at": "2026-12-03T09:01:47Z"
+    },
+    "ai-tools/official-docs/common-workflows.md": {
+      "source_sha256": "b1a6d0e2a7f273a94ccf215c5b99534673ed7f1a33bd60fc8ccd09335ccce6f4",
+      "target_sha256": "ffedbf13a985226e57c5c79afa76d2192d66b293af2bf3e5fa11bc482e0e5ad7",
+      "synced_at": "2026-12-03T09:06:27Z"
+    },
+    "ai-tools/official-docs/memory.md": {
+      "source_sha256": "77b77b03b46f8c6630f43852a280685b052bd9410bb9d8ee5e88cec74a515723",
+      "target_sha256": "14289b4c6ff9eff5df81ca980c13df99a0da2d42742df4de4daaa4f8ed3df8c2",
+      "synced_at": "2026-12-03T09:06:27Z"
     }
   }
 }

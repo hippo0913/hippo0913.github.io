@@ -210,6 +210,16 @@
       "source_sha256": "b1a6d0e2a7f273a94ccf215c5b99534673ed7f1a33bd60fc8ccd09335ccce6f4",
       "target_sha256": "f196258d194541ec211d4ed70bb1d77dae4a93b627d8d71433ce9fffd7468a73",
       "synced_at": "2026-12-03T09:01:47Z"
+    },
+    "ai-tools/official-docs/memory.md": {
+      "source_sha256": "77b77b03b46f8c6630f43852a280685b052bd9410bb9d8ee5e88cec74a515723",
+      "target_sha256": "a550720a9d4a74432fa11cb91c9e664de8c9b29039fff070e6bb440ce463fb01",
+      "synced_at": "2026-12-03T09:06:27Z"
+    },
+    "ai-tools/official-docs/skills.md": {
+      "source_sha256": "4180f249c75cc7886a763b4db46d417e57a44b7f6c690e251e87610a713b3e9a",
+      "target_sha256": "fc80deff8de06f8e78e9f0fffbcf8ea897dad253e22d8fdd8e0ccf6c10321cdf",
+      "synced_at": "2026-12-03T09:06:27Z"
     }
   }
 }
