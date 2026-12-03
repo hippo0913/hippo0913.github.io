@@ -301,6 +301,16 @@
       "source_sha256": "58ea9d103fc93e623b0f445300d2cc09e3afa87cd6cb7cadcaea6c40ea33c1ac",
       "target_sha256": "9ce4fde9d1497a4f13c615888a03285f825b9677bc157e4e5ebff055c3602407",
       "synced_at": "2026-12-03T09:38:22Z"
+    },
+    "ai-tools/official-docs/features-overview.md": {
+      "source_sha256": "2206f947a99b7e22c664631c2dde8754ae1fae5aa539eaf52434f68ab9aa61dd",
+      "target_sha256": "73fd76f4a81fd126c0919724b4f5cc50d3c529336ba199b001099d7000091d9f",
+      "synced_at": "2026-12-03T09:41:47Z"
+    },
+    "ai-tools/official-docs/legal-and-compliance.md": {
+      "source_sha256": "b02f2c8c24aca0e1d6196152991c6836557506fa9e4fc914aaa51162b6b558e5",
+      "target_sha256": "6d87cf8baf371d21819f2007bebd4838de63ee031ec42e1618e775cd4986969b",
+      "synced_at": "2026-12-03T09:41:47Z"
     }
   }
 }

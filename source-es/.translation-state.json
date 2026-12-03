@@ -296,6 +296,16 @@
       "source_sha256": "e55fd663004c6f2c4c46089f8b762f14ee1c7097f7ba67488719a947077b55db",
       "target_sha256": "9815ec6d1f48ebec52148759c87ec2e64a787a2d29ffcf3a4cce3ace4d8e9c90",
       "synced_at": "2026-12-03T09:38:22Z"
+    },
+    "ai-tools/official-docs/cli-reference.md": {
+      "source_sha256": "58ea9d103fc93e623b0f445300d2cc09e3afa87cd6cb7cadcaea6c40ea33c1ac",
+      "target_sha256": "e6959b06de1816c837040e814048ea23c2e2bd3a493571e31f17ad9a78f1a8e0",
+      "synced_at": "2026-12-03T09:41:47Z"
+    },
+    "ai-tools/official-docs/features-overview.md": {
+      "source_sha256": "2206f947a99b7e22c664631c2dde8754ae1fae5aa539eaf52434f68ab9aa61dd",
+      "target_sha256": "a85d463ed5d981e937e5f46cb901b81e54ce2f7e31e0c322f65e1cf89b9050ad",
+      "synced_at": "2026-12-03T09:41:47Z"
     }
   }
 }
