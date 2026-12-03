@@ -151,6 +151,16 @@
       "source_sha256": "76ae1f0ac5aabfb7dbb197817916f3af144b019ff092519c58cde8168193841d",
       "target_sha256": "e639793fbadefc18f9779b7a3e3dcac07c432ca03d1ee8128e778daf15effb75",
       "synced_at": "2026-12-03T08:35:26Z"
+    },
+    "ai-tools/claude-code-mindset-daily-sop.md": {
+      "source_sha256": "6b25fee41166aab6d11bf2a0b412c5e83114e45f72b65955ad61365f7190fafe",
+      "target_sha256": "d9b4750bef1334ae6f8b42e9bb889892a5df67243826a40618a2dafebc00e08c",
+      "synced_at": "2026-12-03T08:39:47Z"
+    },
+    "ai-tools/claude-code-real-project-go-backend.md": {
+      "source_sha256": "a003b306793a02368d105ec767f1cfb9c94b64dfa57bd1ef7d4c711112d6296a",
+      "target_sha256": "424c44727ce7911fd2e8f9b644342802e0fd56261d840c1fd79519bb394f25e9",
+      "synced_at": "2026-12-03T08:39:47Z"
     }
   }
 }
