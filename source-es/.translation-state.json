@@ -96,6 +96,16 @@
       "source_sha256": "b573259cc1e9bf4e75e279191c682ab12a9d629db5aa11c811c6a70f6f068d63",
       "target_sha256": "66d320c0d51fef2a3d7c0e2f84c448c71c6faf6e000859d11a103227cc94f5e9",
       "synced_at": "2026-12-03T08:13:57Z"
+    },
+    "antigravity/10-multi-agent-subagents-swarm-and-workflows.md": {
+      "source_sha256": "4ad8e69a80a05fe336c34031fbbe5fbcba5e572d0f7186e21e46901b3632c640",
+      "target_sha256": "81a7b0abab29d41575c6ace34017ebabdb66384b4cf2c7b320bee08108f6bdeb",
+      "synced_at": "2026-12-03T08:18:16Z"
+    },
+    "antigravity/11-sidecars-schedule-and-automations.md": {
+      "source_sha256": "b05d2c56ee9748e40e5e1ce4c82a841074800ffe5535d095acaabdced6176971",
+      "target_sha256": "21cff68e9ec89c301ce94365509734ff698dbbf7bd58ed4989ffd47549177bb1",
+      "synced_at": "2026-12-03T08:18:16Z"
     }
   }
 }

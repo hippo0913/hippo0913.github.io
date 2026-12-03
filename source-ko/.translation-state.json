@@ -101,6 +101,16 @@
       "source_sha256": "4ad8e69a80a05fe336c34031fbbe5fbcba5e572d0f7186e21e46901b3632c640",
       "target_sha256": "ddc072d5bda00849e23d3141da0c6eea0300474f3c830d3983bde158f8506dd4",
       "synced_at": "2026-12-03T08:13:57Z"
+    },
+    "antigravity/11-sidecars-schedule-and-automations.md": {
+      "source_sha256": "b05d2c56ee9748e40e5e1ce4c82a841074800ffe5535d095acaabdced6176971",
+      "target_sha256": "2a97face38fea0d6a0f530132f1c3ba61b137a346a07496c8960202edfee8b6e",
+      "synced_at": "2026-12-03T08:18:16Z"
+    },
+    "antigravity/12-antigravity-desktop-and-remote-control.md": {
+      "source_sha256": "7cf80d37c86b9224de8671b37cab54b378dea2ede26fcc792eb50b6c8e6e2c14",
+      "target_sha256": "e722318cb8663d34eed1c610320f629df826a33047009b086075d1cfedab5023",
+      "synced_at": "2026-12-03T08:18:16Z"
     }
   }
 }
