@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "entries": {
+    "antigravity/antigravity-advanced-series-index.md": {
+      "source_sha256": "324ec95125a9656537dca81923aaf143d17214b6db394dc3afbb7c3e17d802ac",
+      "en_sha256": "bc9c5ee4e808675cb4eb79b76ba61cc115ee8a21b50a94289ae4d3c02f228a83",
+      "synced_at": "2026-12-03T04:05:04Z"
+    },
+    "antigravity/adv-01-agyr-launcher-isolation-and-notifications.md": {
+      "source_sha256": "1714915d2ded709d1d289a9706cab390e377d71cdfd999c081a3d95e8eee578f",
+      "en_sha256": "6f1b366dd80dbe5ed876742c4f05b153f8eb00a85569d7a23c8b856d0d1c1dc2",
+      "synced_at": "2026-12-03T04:12:43Z"
+    },
+    "antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group.md": {
+      "source_sha256": "bc75a1b453d8f7f305122b4020053f28a16dacd494fb3d0534d7b7b7df71eb51",
+      "en_sha256": "b7203a8805cceb715b3331f36ed0756da882ed0e8912f6f77db36c6f414659b5",
+      "synced_at": "2026-12-03T04:12:43Z"
+    },
+    "antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp.md": {
+      "source_sha256": "de0f788057da65d801dadba9b9f4bc4e2ebe400d2b5429a9eb0f0bddfd17408d",
+      "en_sha256": "9620e6dc67d55952fe9d3ca3fb365d89f4be0e6a531cdb72ef4a947ecd1a4be4",
+      "synced_at": "2026-12-03T04:12:43Z"
+    },
+    "antigravity/adv-04-backup-cross-platform-and-bootstrap.md": {
+      "source_sha256": "5afbd31c9043c663e7da72476fa9f4f0d184ff95daebfe82fc4777c51ef8ea47",
+      "en_sha256": "d3f145bb821b5bb2e248121ad0179a0213371bd85ab388eec129f29ca33b3c43",
+      "synced_at": "2026-12-03T04:12:43Z"
+    },
+    "antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state.md": {
+      "source_sha256": "c5c6784665a0dcc67f038c4afbe783a3d461385a9a22e9c04a597feee16b8e3e",
+      "en_sha256": "85c492b45a6f8c2645c3eecbde29ab7910dc80cb62e3b906758720e4ac250084",
+      "synced_at": "2026-12-03T04:12:43Z"
+    },
+    "antigravity/adv-06-stop-hook-quality-gate-and-three-plugin-architecture.md": {
+      "source_sha256": "a7a511c99dc99890b210411bc94bd7cd51f71a757a812d23f014fede93156617",
+      "en_sha256": "165a26d9a85d2b546d2f01e87e8eb144ec164e04ff4fe60ac25fdb377c523e3f",
+      "synced_at": "2026-12-03T04:12:43Z"
+    }
+  }
+}
