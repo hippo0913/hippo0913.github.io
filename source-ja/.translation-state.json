@@ -261,6 +261,16 @@
       "source_sha256": "fbab925391543fe0c4fc9be215f9ef7d268793a3ec9cd65b5b2864e40f3c0432",
       "target_sha256": "6390c8b7e502a83c5ce1ae3c0a64b38eaad6d0e29d7cba92b4646f01e3f29eb5",
       "synced_at": "2026-12-03T09:23:01Z"
+    },
+    "ai-tools/official-docs/claude-code-on-the-web.md": {
+      "source_sha256": "449e29de120344d1d5e6a0ee38f82503fe218f5c4975a2dc2627b272bb3f75af",
+      "target_sha256": "0a03db926e96cbecb6a25ca36abd71085b0b3e171782e46e8c5ceb3acaf3a539",
+      "synced_at": "2026-12-03T09:26:38Z"
+    },
+    "ai-tools/official-docs/remote-control.md": {
+      "source_sha256": "b7f9abe39e08c1df2d0c23f9e283c9402fd745219b74d15e9182727f670d5ae4",
+      "target_sha256": "61b7673cee4840f50676522047391c786eba742d6ed233831ef4995125bb72bd",
+      "synced_at": "2026-12-03T09:26:38Z"
     }
   }
 }

@@ -256,6 +256,16 @@
       "source_sha256": "cc2ff26a7f2cc1502e82f9c8963050ebce518595036c8efe0c9a2b22d637a267",
       "target_sha256": "ecb37c451675f9ce482a69c3a71dbcbb279047dabb0fd5f3de1951567280d451",
       "synced_at": "2026-12-03T09:23:01Z"
+    },
+    "ai-tools/official-docs/jetbrains.md": {
+      "source_sha256": "fbab925391543fe0c4fc9be215f9ef7d268793a3ec9cd65b5b2864e40f3c0432",
+      "target_sha256": "2ac81bcd1dd6e02f47e71a85ce0c9ef25b988d0fd1a2c558a461dc02d99b3216",
+      "synced_at": "2026-12-03T09:26:38Z"
+    },
+    "ai-tools/official-docs/claude-code-on-the-web.md": {
+      "source_sha256": "449e29de120344d1d5e6a0ee38f82503fe218f5c4975a2dc2627b272bb3f75af",
+      "target_sha256": "ad59b5606a2021a6db7913dd5a976ccb0a1249a12a45e1fa9ba385148936bc24",
+      "synced_at": "2026-12-03T09:26:38Z"
     }
   }
 }
