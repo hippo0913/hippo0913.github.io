@@ -252,7 +252,7 @@ dconf write $BMS/applications/whitelist "$WHITELIST"
 | `applications/opacity` | `190`（约 74.5%） | `205`（约 80.4%） | v78 压暗了模糊底图亮度，窗口自身需提高不透明度维持文字对比度 |
 | `brightness` | `1.0` | `pipeline_default` 设为 `0.6` | v47 靠窗口深色底色自带压暗；v78 引入可复用渲染管线，压暗底图后更有磨砂纵深感 |
 | `sigma`（模糊半径） | `30` | `30` | 30px 刚好抹平壁纸高频细节，只留柔和光影色块 |
-| `hacks-level` | **`2`**（启用 `PaintSignals` 刷新） | 默认 | GNOME 42 + X11 + NVIDIA 下规避弹窗局部重绘导致的顶栏/Dock 残影与竖线（`gnome-shell#2857`） |
+| `hacks-level` | **`3`**（关闭局部裁剪重绘） | 默认 | GNOME 42 + X11 + NVIDIA 开启应用模糊时彻底根除竖条伪影与残影（`gnome-shell#2857`）；轻薄本按需用 `2` |
 | `dynamic-opacity` | — | `false`（关闭） | 关闭后窗口聚焦/失焦切换时不再闪烁跳变透明度 |
 
 快速写入对应版本的 `applications` 核心参数：
@@ -262,7 +262,7 @@ dconf write $BMS/applications/whitelist "$WHITELIST"
 dconf write /org/gnome/shell/extensions/blur-my-shell/applications/opacity 190
 dconf write /org/gnome/shell/extensions/blur-my-shell/brightness 1.0
 dconf write /org/gnome/shell/extensions/blur-my-shell/sigma 30
-dconf write /org/gnome/shell/extensions/blur-my-shell/hacks-level 2
+dconf write /org/gnome/shell/extensions/blur-my-shell/hacks-level 3
 
 # --- Ubuntu 24.04 (Blur my Shell v78) ---
 dconf write /org/gnome/shell/extensions/blur-my-shell/applications/opacity 205
@@ -271,7 +271,9 @@ dconf write /org/gnome/shell/extensions/blur-my-shell/applications/dynamic-opaci
 ```
 
 {% note info %}
-**为什么 22.04（GNOME 42 X11）推荐直接加上 `hacks-level = 2`？** 在 GNOME 42 + X11 + NVIDIA（尤其是异形双屏搭配 Fcitx5 弹窗）环境下，默认的 `hacks-level=1` 不会在下方弹窗局部重绘时刷新顶栏与 Dock 的动态模糊缓冲（上游 `gnome-shell#2857`），容易在顶栏和半透明窗口顶部留下随候选框移动的竖线或幽灵阴影框；直接设为 `2`（为各组件启用 `PaintSignals` 周期刷新）即可在**保留全部毛玻璃效果**的前提下从源头规避该问题。
+**为什么 22.04（GNOME 42 X11 + NVIDIA）推荐直接设为 `hacks-level = 3`？** 在 `Blur my Shell` v47 中，`hacks-level=1/2` 只是用 `PaintSignals` 每隔 3 帧补刷一次，并未关闭 Mutter/Clutter 的局部裁剪重绘（上游 `gnome-shell#2857`），且新开模糊窗口时还会清掉旧窗口的补刷信号，因此在输入法候选框横向移动、终端光标闪烁等局部刷新场景下，窗口背后仍可能定格出垂直模糊竖条；`hacks-level=3` 会直接设置 `Clutter.DrawDebugFlag.DISABLE_CLIPPED_REDRAWS`，从合成器底层彻底关闭局部裁剪重绘，在**保留全部动态毛玻璃效果**的前提下根除伪影。
+
+**按硬件选型**：独显台式机直接用 `hacks-level=3`，额外开销很低且最干净；轻薄本或续航敏感用户若想保留 clipped redraws 省电，可保持 `hacks-level=2`，同时把高频局部刷新的终端移出 `applications` 模糊白名单（改用终端自带半透明或深色底图），顶栏按需开启静态模糊（`panel/static-blur=true`）。
 {% endnote %}
 
 ### 22.04 v47 实测小修补：`blur-actor` 命名一致性

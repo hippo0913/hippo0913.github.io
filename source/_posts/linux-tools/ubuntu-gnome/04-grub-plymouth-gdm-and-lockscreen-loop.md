@@ -896,7 +896,7 @@ update-alternatives --display default.plymouth | head -n 5
 
 > 💡 **跨版本复刻备忘**：同步 22.04 与 24.04 两台机器时，字体、图标、`fontconfig`、输入法、终端 CLI、`qt5ct`、Chrome、GRUB/Plymouth 与 GDM 方案可以完全复用；唯独两处需要按系统版本微调：
 > - **Nautilus 实底覆写路径**：22.04 改 `~/.config/gtk-3.0/gtk.css`，24.04 改 `~/.config/gtk-4.0/gtk.css`（通过 `@import` 包装原主题避免破坏软链）；
-> - **Blur my Shell 参数**：22.04（v47）用 `opacity=190` / `brightness=1.0` / `hacks-level=2`（GNOME 42 X11 防残影），24.04（v78）用 `opacity=205` / `pipeline_default` `brightness=0.6` 并关闭 `dynamic-opacity`。
+> - **Blur my Shell 参数**：22.04（v47）用 `opacity=190` / `brightness=1.0` / `hacks-level=3`（GNOME 42 X11 + 独显彻底防竖条伪影，轻薄本按需用 `2`），24.04（v78）用 `opacity=205` / `pipeline_default` `brightness=0.6` 并关闭 `dynamic-opacity`。
 
 到这里，从按下电源键看到压暗的 Tela 日落 GRUB 菜单，到极简 `bgrt` 加载动画、暗色磨砂 GDM 登录框，再到白天暖海面/夜晚蓝紫暮色无缝切换的毛玻璃桌面与跨生态应用栈，整条 Ubuntu GNOME 工程级美化链路就算彻底闭环了。
 
