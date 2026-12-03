@@ -40,6 +40,7 @@
   --btn-bg: #21262d;
   --btn-color: #e6edf3;
   --btn-hover-color: #2563eb;
+  --zoom-bg: rgba(13, 17, 23, 0.92);
   --card-box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   --card-hover-box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
   --blockquote-color: #9ca3af;
@@ -263,11 +264,55 @@
   border-color: rgba(96, 165, 250, 0.45);
 }
 
-/* 侧边栏系列文章卡片：限高可滚动，避免 30+ 篇系列拉爆侧边栏 */
+/* 侧边栏系列文章卡片：紧凑纯文字目录 + 当前篇高亮（单屏可见 10+ 篇，同时避免加载 33 张大封面缩略图） */
 #aside-content .card-post-series .aside-list {
   max-height: 360px;
   overflow-y: auto;
   padding-right: 4px;
+}
+
+#aside-content .card-post-series .aside-list > .aside-list-item {
+  padding: 5px 8px;
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+#aside-content .card-post-series .aside-list > .aside-list-item > .thumbnail {
+  display: none;
+}
+
+#aside-content .card-post-series .aside-list > .aside-list-item > .content {
+  padding-left: 0;
+  width: 100%;
+}
+
+#aside-content .card-post-series .aside-list > .aside-list-item > .content > time {
+  display: none;
+}
+
+#aside-content .card-post-series .aside-list > .aside-list-item > .content > .title {
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+
+#aside-content .card-post-series .aside-list > .aside-list-item.is-current {
+  background: rgba(37, 99, 235, 0.09);
+  border-left-color: #2563eb;
+}
+
+#aside-content .card-post-series .aside-list > .aside-list-item.is-current > .content > .title {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+[data-theme="dark"] #aside-content .card-post-series .aside-list > .aside-list-item.is-current {
+  background: rgba(56, 189, 248, 0.14);
+  border-left-color: #38bdf8;
+}
+
+[data-theme="dark"] #aside-content .card-post-series .aside-list > .aside-list-item.is-current > .content > .title {
+  color: #38bdf8;
 }
 
 /* 文章页隐藏个人名片与公告，让右侧首屏直接呈现 TOC 目录与系列导航 */
@@ -822,5 +867,126 @@ html[lang="fr"] #recent-posts .recent-post-item > .recent-post-info > .article-t
   #article-container .mermaid-wrap .mermaid-open-btn {
     width: 36px;
     height: 36px;
+  }
+}
+
+/* ==========================================================================
+   12. 多语种原生 CJK 字体栈、窄桌面顶栏防早塌缩、/tags/ 药丸、无障碍与阅读模式兼容
+   ========================================================================== */
+html[lang="ja"] body,
+html[lang="ja"] #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky::after {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+}
+
+html[lang="zh-TW"] body,
+html[lang="zh-TW"] #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky::after {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+}
+
+html[lang="ko"] body,
+html[lang="ko"] #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky::after {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+
+/* 窄桌面（769px-1200px）适度收紧导航项间距，避免西/法/日文过早塌缩为汉堡菜单 */
+@media (min-width: 769px) and (max-width: 1200px) {
+  #nav .site-page {
+    font-size: 0.72em;
+  }
+
+  #nav .menus_items .menus_item {
+    padding-left: 10px;
+  }
+}
+
+/* /tags/ 独立标签总览页：替换低对比度随机彩虹块，统一为工程风药丸 */
+#tag .tag-cloud-list a,
+#page .tag-cloud-list a {
+  display: inline-flex;
+  align-items: center;
+  margin: 5px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  color: var(--font-color) !important;
+  background: #f1f5f9 !important;
+  border: 1px solid #e2e8f0;
+  transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+#tag .tag-cloud-list a:hover,
+#page .tag-cloud-list a:hover {
+  color: #2563eb !important;
+  background: rgba(37, 99, 235, 0.1) !important;
+  border-color: rgba(37, 99, 235, 0.38);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] #tag .tag-cloud-list a,
+[data-theme="dark"] #page .tag-cloud-list a {
+  color: #c9d1d9 !important;
+  background: rgba(110, 118, 129, 0.16) !important;
+  border-color: #30363d;
+}
+
+[data-theme="dark"] #tag .tag-cloud-list a:hover,
+[data-theme="dark"] #page .tag-cloud-list a:hover {
+  color: #60a5fa !important;
+  background: rgba(59, 130, 246, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.48);
+}
+
+/* 正文插图细腻边框，防止浅底架构图融进白卡片 */
+#article-container img {
+  border: 1px solid var(--card-border-color);
+  border-radius: 8px;
+}
+
+/* 代码块操作图标放大点击热区 */
+#article-container figure.highlight .highlight-tools i {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+}
+
+/* 全局键盘焦点环（a11y） */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #2563eb !important;
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] a:focus-visible,
+[data-theme="dark"] button:focus-visible,
+[data-theme="dark"] input:focus-visible,
+[data-theme="dark"] [tabindex]:focus-visible {
+  outline-color: #60a5fa !important;
+}
+
+/* 阅读模式（Read Mode）样式复位，避免自定义边框与进度条干扰 */
+body.read-mode #reading-progress-bar {
+  display: none !important;
+}
+
+body.read-mode .layout > #post {
+  border: none;
+}
+
+body.read-mode #article-container figure.highlight {
+  box-shadow: none;
+}
+
+/* 遵循系统减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

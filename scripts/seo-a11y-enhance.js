@@ -1,6 +1,19 @@
 'use strict'
 
-const { SITE_ORIGIN, getLocaleByLanguage, buildLocalizedHref } = require('./i18n-locales')
+const fs = require('fs')
+const path = require('path')
+const { SITE_ORIGIN, LOCALES, getLocaleByLanguage, buildLocalizedHref } = require('./i18n-locales')
+
+const REPO_ROOT = process.cwd()
+const OG_LOCALE_BY_CODE = {
+  'zh-CN': 'zh_CN',
+  en: 'en_US',
+  ja: 'ja_JP',
+  ko: 'ko_KR',
+  'zh-TW': 'zh_TW',
+  es: 'es_ES',
+  fr: 'fr_FR'
+}
 
 function decodeEntities(str) {
   return String(str || '')
@@ -25,13 +38,89 @@ function escapeAttr(str) {
     .replace(/'/g, '&#39;')
 }
 
+function readImageDimensions(filePath) {
+  try {
+    const ext = path.extname(filePath).toLowerCase()
+    if (ext === '.svg') {
+      const svg = fs.readFileSync(filePath, 'utf8')
+      const vb = svg.match(/viewBox=["'][\d.\s-]+[\s,]+([\d.]+)[\s,]+([\d.]+)["']/i)
+      if (vb) return { width: Math.round(Number(vb[1])), height: Math.round(Number(vb[2])) }
+      const wm = svg.match(/\bwidth=["']([\d.]+)/i)
+      const hm = svg.match(/\bheight=["']([\d.]+)/i)
+      if (wm && hm) return { width: Math.round(Number(wm[1])), height: Math.round(Number(hm[1])) }
+      return null
+    }
+    const buf = fs.readFileSync(filePath)
+    if (ext === '.png' && buf.length >= 24 && buf.toString('ascii', 1, 4) === 'PNG') {
+      return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) }
+    }
+    if (ext === '.webp' && buf.length >= 30 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP') {
+      const chunk = buf.toString('ascii', 12, 16)
+      if (chunk === 'VP8X') {
+        const w = 1 + (buf[24] | (buf[25] << 8) | (buf[26] << 16))
+        const h = 1 + (buf[27] | (buf[28] << 8) | (buf[29] << 16))
+        return { width: w, height: h }
+      }
+      if (chunk === 'VP8L' && buf.length >= 25) {
+        const bits = buf.readUInt32LE(21)
+        return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 }
+      }
+      if (chunk === 'VP8 ' && buf.length >= 30) {
+        return { width: buf.readUInt16LE(26) & 0x3fff, height: buf.readUInt16LE(28) & 0x3fff }
+      }
+    }
+    if ((ext === '.jpg' || ext === '.jpeg') && buf.length > 4 && buf[0] === 0xff && buf[1] === 0xd8) {
+      let off = 2
+      while (off + 9 < buf.length) {
+        if (buf[off] !== 0xff) break
+        const marker = buf[off + 1]
+        if (marker === 0xc0 || marker === 0xc1 || marker === 0xc2) {
+          return { width: buf.readUInt16BE(off + 7), height: buf.readUInt16BE(off + 5) }
+        }
+        const segLen = buf.readUInt16BE(off + 2)
+        if (segLen < 2) break
+        off += 2 + segLen
+      }
+    }
+  } catch (_) {
+    return null
+  }
+  return null
+}
+
+let cachedImgDims = null
+function getImageDimensionMap() {
+  if (cachedImgDims) return cachedImgDims
+  const map = new Map()
+  const imgRoot = path.join(REPO_ROOT, 'source', 'img')
+  function walk(dir) {
+    if (!fs.existsSync(dir)) return
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) {
+        walk(full)
+      } else if (entry.isFile()) {
+        const dims = readImageDimensions(full)
+        if (dims && dims.width > 0 && dims.height > 0) {
+          const webPath = '/img/' + path.relative(imgRoot, full).replace(/\\/g, '/')
+          map.set(webPath, dims)
+        }
+      }
+    }
+  }
+  walk(imgRoot)
+  cachedImgDims = map
+  return map
+}
+
 /**
- * 构建期 SEO、LCP 与无障碍增强（零修改 node_modules，全面支持 7 语种）：
- * 1. 移除非首页/非文章页遗留的空 JSON-LD 标签；
+ * 构建期 SEO、LCP、CLS 与无障碍增强（零修改 node_modules，全面支持 7 语种）：
+ * 1. 移除非首页/非文章页遗留的空 JSON-LD 标签，并为 6 个外语子站首页补齐 WebSite JSON-LD；
  * 2. 为文章页 BlogPosting 补全 description/inLanguage/mainEntityOfPage/publisher，并注入 BreadcrumbList；
  * 3. 为首页前 2 张首屏封面解除 loading='lazy' 并标记 fetchpriority="high"；
- * 4. 补齐分页箭头、站内搜索输入框/关闭按钮及 Mermaid 按钮的 aria-label 与 id/name；
- * 5. 对分页与年月归档薄内容页注入 noindex, follow 并在 <title> 追加本地化页码去重。
+ * 4. 自动为本地 /img/ 图片注入 width/height/decoding="async" 消除 CLS；
+ * 5. 补齐 OG/Twitter 元数据、sitemap_index 链接、target="_blank" rel="noopener noreferrer" 与键盘无障碍属性；
+ * 6. 对分页与年月归档薄内容页注入 noindex, follow 并在 <title> 追加本地化页码去重。
  */
 hexo.extend.filter.register('after_render:html', function (html, data) {
   if (typeof html !== 'string' || !html) return html
@@ -39,9 +128,47 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
   const curLoc = getLocaleByLanguage(hexo.config.language)
   const a11y = curLoc.a11y
   const homeUrl = `${SITE_ORIGIN}${buildLocalizedHref(curLoc, '/')}`
+  const imgDims = getImageDimensionMap()
+  const rawPath = String((data && data.path) || '').replace(/\\/g, '/').replace(/^\/+/, '')
 
   // 1. 移除空的 JSON-LD script 标签
   html = html.replace(/<script\s+type="application\/ld\+json">\s*<\/script>/gi, '')
+
+  // 1b. 为全部 7 语种首页补齐 / 增强 WebSite JSON-LD（修复 6 外语子站首页缺失 WebSite schema）
+  if (rawPath === 'index.html' && html.includes('</head>')) {
+    const hasWebsiteLd = /"@type"\s*:\s*"WebSite"/i.test(html)
+    if (!hasWebsiteLd) {
+      const websiteLd = {
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: hexo.config.title || '',
+        url: homeUrl,
+        inLanguage: curLoc.hreflang,
+        description: hexo.config.description || '',
+        publisher: {
+          '@type': 'Person',
+          name: 'hippo0913',
+          url: 'https://github.com/hippo0913'
+        }
+      }
+      html = html.replace('</head>', `<script type="application/ld+json">${safeJsonLd(websiteLd)}</script>\n</head>`)
+    } else {
+      html = html.replace(
+        /<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/i,
+        (match, rawJson) => {
+          try {
+            const ld = JSON.parse(rawJson.trim())
+            if (ld['@type'] !== 'WebSite') return match
+            ld.inLanguage = curLoc.hreflang
+            if (!ld.description && hexo.config.description) ld.description = hexo.config.description
+            return `<script type="application/ld+json">${safeJsonLd(ld)}</script>`
+          } catch (_) {
+            return match
+          }
+        }
+      )
+    }
+  }
 
   // 2. 增强文章页 BlogPosting 并补充 BreadcrumbList
   if (html.includes('"@type": "BlogPosting"') || html.includes('"@type":"BlogPosting"')) {
@@ -119,7 +246,27 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     })
   }
 
-  // 4. 分页箭头、站内搜索框与 Mermaid 按钮的无障碍标签补齐
+  // 3b. 自动为本地 /img/ 图片注入 width/height/decoding="async" 消除 CLS
+  html = html.replace(/<img\b[^>]*>/gi, tag => {
+    const srcMatch = tag.match(/\bsrc=["']([^"']+)["']/i)
+    if (!srcMatch) return tag
+    const normalizedSrc = srcMatch[1]
+      .replace(/^https:\/\/hippo0913\.com/, '')
+      .replace(/^\/(?:en|ja|ko|zh-tw|es|fr)\/img\//, '/img/')
+      .split(/[?#]/)[0]
+    const dims = imgDims.get(normalizedSrc)
+    let extra = ''
+    if (dims && !/\bwidth=/i.test(tag) && !/\bheight=/i.test(tag)) {
+      extra += ` width="${dims.width}" height="${dims.height}"`
+    }
+    if (!/\bdecoding=/i.test(tag)) {
+      extra += ' decoding="async"'
+    }
+    if (!extra) return tag
+    return tag.replace(/\s*\/?>$/, m => `${extra}${m}`)
+  })
+
+  // 4. 分页箭头、站内搜索框、顶栏交互元素与 Mermaid 按钮的无障碍标签补齐 + 补全 target="_blank" rel
   html = html.replace(
     /<a\s+class="extend next"(?![^>]*aria-label=)/gi,
     `<a class="extend next" aria-label="${escapeAttr(a11y.nextPage)}"`
@@ -136,14 +283,62 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     /<button\s+class="search-close-button"(?![^>]*aria-label=)/gi,
     `<button class="search-close-button" aria-label="${escapeAttr(a11y.closeSearch)}"`
   )
+  html = html.replace(
+    /<span class="site-page (group|social-icon search)"(?![^>]*tabindex=)/gi,
+    '<span class="site-page $1" tabindex="0" role="button"'
+  )
+  // 补齐版权区等遗漏 rel="noopener" 的外部 target="_blank" 链接
+  html = html.replace(/<a\b([^>]*\btarget="_blank"[^>]*)>/gi, (match, attrs) => {
+    if (/\brel=/i.test(attrs)) return match
+    return `<a${attrs} rel="noopener noreferrer">`
+  })
+
   const openDiagramJs = JSON.stringify(a11y.openDiagram).replace(/<\//g, '<\\/')
   html = html.replace(
     /btn\.className\s*=\s*'mermaid-open-btn'/g,
     `btn.className = 'mermaid-open-btn'; btn.setAttribute('aria-label', ${openDiagramJs}); btn.title = ${openDiagramJs}`
   )
 
+  // 4b. 补齐 OG 图像尺寸、多语种 og:locale:alternate、Twitter 标题摘要与 sitemap_index 声明
+  if (html.includes('</head>')) {
+    const metaAdditions = [
+      '<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap_index.xml">'
+    ]
+    const ogTitleM = html.match(/<meta\s+property="og:title"\s+content="([^"]*)"/i)
+    const ogDescM = html.match(/<meta\s+property="og:description"\s+content="([^"]*)"/i)
+    const ogImgM = html.match(/<meta\s+property="og:image"\s+content="([^"]*)"/i)
+
+    if (ogImgM) {
+      const ogImgPath = ogImgM[1]
+        .replace(/^https:\/\/hippo0913\.com/, '')
+        .replace(/^\/(?:en|ja|ko|zh-tw|es|fr)\/img\//, '/img/')
+        .split(/[?#]/)[0]
+      const dims = imgDims.get(ogImgPath)
+      if (dims && !html.includes('property="og:image:width"')) {
+        metaAdditions.push(`<meta property="og:image:width" content="${dims.width}">`)
+        metaAdditions.push(`<meta property="og:image:height" content="${dims.height}">`)
+      }
+      if (ogTitleM && !html.includes('property="og:image:alt"')) {
+        metaAdditions.push(`<meta property="og:image:alt" content="${ogTitleM[1]}">`)
+      }
+    }
+    if (ogTitleM && !html.includes('name="twitter:title"')) {
+      metaAdditions.push(`<meta name="twitter:title" content="${ogTitleM[1]}">`)
+    }
+    if (ogDescM && !html.includes('name="twitter:description"')) {
+      metaAdditions.push(`<meta name="twitter:description" content="${ogDescM[1]}">`)
+    }
+    for (const loc of LOCALES) {
+      if (loc.code === curLoc.code) continue
+      const ogLoc = OG_LOCALE_BY_CODE[loc.code]
+      if (ogLoc) {
+        metaAdditions.push(`<meta property="og:locale:alternate" content="${ogLoc}">`)
+      }
+    }
+    html = html.replace('</head>', `${metaAdditions.join('\n')}\n</head>`)
+  }
+
   // 5. 分页页（/page/N/）与年月归档页（/archives/YYYY/）注入 noindex, follow + 分页标题去重
-  const rawPath = String((data && data.path) || '').replace(/\\/g, '/').replace(/^\/+/, '')
   const pageMatch = rawPath.match(/(?:^|\/)page\/(\d+)\//)
   const isPaginated = Boolean(pageMatch && Number(pageMatch[1]) > 1)
   const isDateArchive = /^archives\/\d{4}\//.test(rawPath)

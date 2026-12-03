@@ -4,15 +4,21 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          submodules: recursive
       - name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
@@ -20,6 +26,8 @@ jobs:
           cache: "npm"
       - name: Install Dependencies
         run: npm ci --omit=dev
+      - name: Verify Multilingual Translations
+        run: python3 .agents/skills/blog-translate/scripts/verify_translation.py --all-langs
       - name: Build
         run: npm run build
       - name: Upload Pages artifact

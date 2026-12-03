@@ -35,17 +35,40 @@
     observer.observe(article);
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', observeArticle);
-  } else {
+  const highlightCurrentSeriesPost = () => {
+    const list = document.querySelector('#aside-content .card-post-series .aside-list');
+    if (!list) return;
+    const norm = p => decodeURIComponent(String(p || '')).replace(/\/index\.html$/i, '/').replace(/\/+$/, '/') || '/';
+    const curPath = norm(location.pathname);
+    let activeItem = null;
+    list.querySelectorAll('.aside-list-item').forEach(item => {
+      const link = item.querySelector('a[href]');
+      const isMatch = Boolean(link && norm(new URL(link.href, location.origin).pathname) === curPath);
+      item.classList.toggle('is-current', isMatch);
+      if (isMatch) activeItem = item;
+    });
+    if (activeItem) {
+      const top = activeItem.offsetTop - list.clientHeight / 2 + activeItem.clientHeight / 2;
+      if (top > 0) list.scrollTop = top;
+    }
+  };
+
+  const initPage = () => {
     observeArticle();
+    highlightCurrentSeriesPost();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPage);
+  } else {
+    initPage();
   }
 
   window.addEventListener('load', scheduleSync);
 
   if (window.btf && typeof window.btf.addGlobalFn === 'function') {
     window.btf.addGlobalFn('pjaxComplete', () => {
-      observeArticle();
+      initPage();
       scheduleSync();
     }, 'tocSync');
   }

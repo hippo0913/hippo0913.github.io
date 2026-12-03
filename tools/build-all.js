@@ -52,6 +52,112 @@ function normalizeLocaleSitemap(loc) {
   }
 }
 
+function walkFiles(dir, out = []) {
+  if (!fs.existsSync(dir)) return out
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name)
+    if (entry.isDirectory()) {
+      walkFiles(full, out)
+    } else if (entry.isFile()) {
+      out.push(full)
+    }
+  }
+  return out
+}
+
+function optimizePublicOutput(targets) {
+  const publicRoot = path.join(REPO_ROOT, 'public')
+  const hasRootAssets = fs.existsSync(path.join(publicRoot, 'css', 'index.css')) &&
+    fs.existsSync(path.join(publicRoot, 'js', 'main.js'))
+
+  // 1. 剔除不含 Mermaid 图表页面中的 11.7KB 冗余内联 Mermaid 脚本（PJAX 跳入含图页时会自动执行目标页 .js-pjax）
+  const mermaidScriptRe = /<script>\(\(\) => \{\s*const parseViewBox = viewBox =>[\s\S]*?document\.addEventListener\('DOMContentLoaded', loadMermaid\)\s*\}\)\(\)<\/script>/g
+  let strippedMermaidPages = 0
+  let savedMermaidBytes = 0
+
+  for (const loc of targets) {
+    const locDir = path.join(REPO_ROOT, loc.publicDir)
+    const files = walkFiles(locDir).filter(f => f.endsWith('.html'))
+    // 仅处理属于当前语种的 HTML（避免处理主站时二次扫描子语种目录）
+    const ownFiles = loc.isDefault
+      ? files.filter(f => !/^\/?(?:en|ja|ko|zh-tw|es|fr)\//.test(path.relative(publicRoot, f).replace(/\\/g, '/')))
+      : files
+
+    const escapedPrefix = loc.prefix ? loc.prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : ''
+    const sharedAssetRe = !loc.isDefault && hasRootAssets && escapedPrefix
+      ? new RegExp(`((?:href|src)=["'])${escapedPrefix}(\\/(?:css\\/index\\.css|js\\/(?:main|utils|search\\/local-search)\\.js))`, 'g')
+      : null
+
+    for (const f of ownFiles) {
+      let html = fs.readFileSync(f, 'utf8')
+      let changed = false
+
+      if (!html.includes('<div class="mermaid-wrap">') && html.includes('const parseViewBox = viewBox =>')) {
+        const next = html.replace(mermaidScriptRe, '')
+        if (next.length < html.length) {
+          savedMermaidBytes += Buffer.byteLength(html, 'utf8') - Buffer.byteLength(next, 'utf8')
+          strippedMermaidPages += 1
+          html = next
+          changed = true
+        }
+      }
+
+      if (sharedAssetRe) {
+        const next = html.replace(sharedAssetRe, '$1$2')
+        if (next !== html) {
+          html = next
+          changed = true
+        }
+      }
+
+      if (changed) {
+        fs.writeFileSync(f, html, 'utf8')
+      }
+    }
+
+    // 2. 删除 6 个外语子站重复拷贝的 css/ js/ img/ 目录（复用根路径共享资源以提升跨语种 HTTP 缓存）
+    if (!loc.isDefault && hasRootAssets) {
+      for (const sub of ['css', 'js', 'img']) {
+        const p = path.join(locDir, sub)
+        if (fs.existsSync(p)) {
+          fs.rmSync(p, { recursive: true, force: true })
+        }
+      }
+    }
+  }
+
+  // 3. 清理根 public/ 中未启用功能的 Butterfly 死资源
+  const deadAssets = [
+    'css/var.css',
+    'js/tw_cn.js',
+    'js/search/algolia.js',
+    'img/butterfly-icon.png',
+    'img/friend_404.gif',
+    'img/error-page.png',
+    'img/404.jpg',
+    'img/favicon.ico'
+  ]
+  for (const rel of deadAssets) {
+    const p = path.join(publicRoot, rel)
+    if (fs.existsSync(p)) fs.unlinkSync(p)
+  }
+
+  // 4. 生成根目录 sitemap_index.xml 汇总全部 7 语种 sitemap.xml
+  const today = new Date().toISOString().slice(0, 10)
+  const sitemapEntries = LOCALES
+    .filter(loc => fs.existsSync(path.join(REPO_ROOT, loc.publicDir, 'sitemap.xml')))
+    .map(loc => {
+      const locUrl = loc.isDefault ? `${SITE_ORIGIN}/sitemap.xml` : `${SITE_ORIGIN}${loc.prefix}/sitemap.xml`
+      return `  <sitemap>\n    <loc>${locUrl}</loc>\n    <lastmod>${today}</lastmod>\n  </sitemap>`
+    })
+  if (sitemapEntries.length > 0) {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapEntries.join('\n')}\n</sitemapindex>\n`
+    fs.writeFileSync(path.join(publicRoot, 'sitemap_index.xml'), xml, 'utf8')
+  }
+
+  console.log(`[build-all] Post-optimized: stripped Mermaid from ${strippedMermaidPages} pages (-${(savedMermaidBytes / 1024 / 1024).toFixed(2)} MB), deduplicated shared assets, generated sitemap_index.xml.`)
+}
+
 function main() {
   const { langs, cleanOnly } = parseArgs(process.argv.slice(2))
   const targets = langs
@@ -76,6 +182,9 @@ function main() {
     }
     const sec = ((Date.now() - t0) / 1000).toFixed(2)
     console.log(`=== [${loc.code}] done in ${sec}s ===`)
+  }
+  if (!cleanOnly) {
+    optimizePublicOutput(targets)
   }
   cleanTemp()
   const totalSec = ((Date.now() - startAll) / 1000).toFixed(2)

@@ -112,7 +112,7 @@ feed:
   enable: true
   type: atom
   path: atom.xml
-  limit: 30
+  limit: 0
   content: false
   content_limit: 200
   order_by: -date
