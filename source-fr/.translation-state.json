@@ -226,6 +226,16 @@
       "source_sha256": "bb25432d40e7a290fb435a4523c9835260761f7364e2b1960f7978d29b5c133c",
       "target_sha256": "4f0fc595a55864cd7378543c0f2ec7fce9aab4ff37d44644734fef8ebe64e293",
       "synced_at": "2026-12-03T09:11:16Z"
+    },
+    "ai-tools/official-docs/sub-agents.md": {
+      "source_sha256": "07ef93a7d346aaebe14df89a9f0fd9cc7b124118678318b88f0dc9f1a6b5247f",
+      "target_sha256": "d4e2cb55d86ca916e4e0dc2e59c57cafc631bfcf5de8f460dc60c0e55084e199",
+      "synced_at": "2026-12-03T09:15:29Z"
+    },
+    "ai-tools/official-docs/mcp.md": {
+      "source_sha256": "5461bf734de3a4d52db3d1b3faab68d56640fe47bbc1e24da5efa3eef94db420",
+      "target_sha256": "1e21d0ea9eef8938d46ae6169f61898617d4041e8458d632bbf01e3e01830311",
+      "synced_at": "2026-12-03T09:15:29Z"
     }
   }
 }
