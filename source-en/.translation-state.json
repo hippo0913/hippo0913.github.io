@@ -320,6 +320,16 @@
       "source_sha256": "0fd4a7e7e5236d85037893c4bd35fa860dafd065b6d89e55d0e8023a315ebb3a",
       "target_sha256": "6d7485c1b03a7df4276f378810513531b63f2d24d039e62401a90d34f1281f14",
       "synced_at": "2026-12-03T09:45:38Z"
+    },
+    "ai-tools/claude-code-hooks-practice.md": {
+      "source_sha256": "6bc28f582aeee9e122d38beb009ed8375e5f3d05411f008ed745ed554cc3f8e1",
+      "target_sha256": "9503a0dc29146a3caeab11a10633d8401ff13ced826c0bb3fa971f84ddf24e87",
+      "synced_at": "2026-12-03T09:48:33Z"
+    },
+    "ai-tools/claude-code-subagent-practice.md": {
+      "source_sha256": "81e51fffe128959d6cca727bf9427fdc2b6208989cdc5300fc4899fa04fb4c23",
+      "target_sha256": "bd80b8d8a67b670667d11dba13c020bee126488511b9bdc82629003b04f02286",
+      "synced_at": "2026-12-03T09:48:33Z"
     }
   }
 }

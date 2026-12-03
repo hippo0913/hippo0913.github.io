@@ -1,0 +1,322 @@
+---
+title: "Claude Code Hooks en práctica: notificaciones automáticas al finalizar tareas"
+date: 2026-03-25 15:30:00
+updated: 2026-03-25 15:30:00
+tags:
+  - Claude Code
+  - Hooks y Automatización
+categories:
+  - Herramientas de IA
+series: claude-code
+series_index: 30
+description: "Implementa notificaciones de escritorio y en Feishu al finalizar tareas usando Claude Code Hooks, con el código de configuración completo y los problemas reales resueltos en el camino."
+cover: /img/covers/claude-extensions.webp
+---
+
+> 💬 hippo: Este es mi registro real configurando Claude Code Hooks. Pasar de «funciona» a «funciona realmente bien» implicó tropezar con varios problemas reales; espero que te resulte útil.
+
+---
+
+## 1. ¿Por qué necesitamos esta funcionalidad?
+
+¿Te ha pasado alguna vez lo siguiente?
+
+- Dejas a Claude Code ejecutando una tarea larga (por ejemplo, reescribir 28 artículos de blog)
+- Te desconectas un rato mientras termina...
+- Cuando vuelves, descubres que la tarea terminó hace rato pero ni te enteraste
+
+**¿No sería ideal recibir una notificación automática?**
+
+Ahí es exactamente donde brillan los Hooks.
+
+<!-- more -->
+
+---
+
+## 2. Resultado final
+
+### Notificación de escritorio
+
+![Notificación de escritorio](/img/claude-code/hooks-desktop-notify.webp)
+
+Muestra un resumen del contenido de la tarea y el número de invocaciones de herramientas.
+
+### Notificación en Feishu
+
+![Notificación en Feishu](/img/claude-code/hooks-feishu-card.webp)
+
+Formato de tarjeta interactiva que incluye:
+- Hora de finalización
+- Número de invocaciones de herramientas
+- Resumen del contenido de la tarea
+
+---
+
+## 3. Pasos de implementación
+
+### 3.1 Crear los scripts de notificación
+
+**Script de notificación de escritorio** `.claude/hooks/notify.sh`:
+
+```bash
+#!/bin/bash
+# Claude Code 桌面通知 Hook
+
+INPUT=$(cat)
+TRANSCRIPT_PATH=$(echo "$INPUT" | jq -r '.transcript_path // ""')
+
+# 从 transcript 中提取最后一条用户消息
+get_last_user_message() {
+  if [ -f "$TRANSCRIPT_PATH" ]; then
+    grep '"type":"user"' "$TRANSCRIPT_PATH" 2>/dev/null | \
+      jq -c 'select(.message.content[0].tool_use_id == null) | select(.message.content[0].text | test("^<ide|system-reminder") | not)' 2>/dev/null | \
+      tail -1 | \
+      jq -r '.message.content[0].text' 2>/dev/null | \
+      cut -c1-80
+  fi
+}
+
+# 统计工具使用次数
+get_tool_count() {
+  if [ -f "$TRANSCRIPT_PATH" ]; then
+    grep -c '"type":"tool_use"' "$TRANSCRIPT_PATH" 2>/dev/null || echo "0"
+  else
+    echo "0"
+  fi
+}
+
+LAST_MESSAGE=$(get_last_user_message)
+if [ -z "$LAST_MESSAGE" ] || [ "$LAST_MESSAGE" = "null" ]; then
+  LAST_MESSAGE="任务完成"
+fi
+
+TOOL_COUNT=$(get_tool_count)
+
+# macOS 通知
+if command -v osascript &> /dev/null; then
+  osascript -e "display notification \"$LAST_MESSAGE\n工具调用: $TOOL_COUNT 次\" with title \"✅ Claude Code 完成\"" 2>/dev/null
+fi
+
+# Linux 通知 (notify-send)
+if command -v notify-send &> /dev/null; then
+  notify-send "✅ Claude Code 完成" "$LAST_MESSAGE\n工具调用: $TOOL_COUNT 次" 2>/dev/null
+fi
+
+exit 0
+```
+
+**Script de notificación en Feishu** `.claude/hooks/feishu-notify.sh`:
+
+```bash
+#!/bin/bash
+# Claude Code 飞书通知 Hook
+
+INPUT=$(cat)
+TRANSCRIPT_PATH=$(echo "$INPUT" | jq -r '.transcript_path // ""')
+
+# 从环境变量读取 Webhook（避免硬编码到仓库里）
+WEBHOOK_URL="${FEISHU_WEBHOOK_URL:-}"
+[ -z "$WEBHOOK_URL" ] && exit 0
+
+# 提取用户消息与工具调用次数（复用 notify.sh 的函数）
+TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
+LAST_MESSAGE="${LAST_MESSAGE:-任务完成}"
+TOOL_COUNT="${TOOL_COUNT:-0}"
+
+# 用 jq 构造 JSON，避免消息中包含双引号或换行导致请求失败
+PAYLOAD=$(jq -n \
+  --arg ts "$TIMESTAMP" \
+  --arg count "$TOOL_COUNT" \
+  --arg msg "$LAST_MESSAGE" \
+  '{
+    msg_type: "interactive",
+    card: {
+      config: { wide_screen_mode: true },
+      header: {
+        title: { tag: "plain_text", content: "✅ Claude Code 任务完成" },
+        template: "green"
+      },
+      elements: [
+        {
+          tag: "div",
+          fields: [
+            { is_short: true, text: { tag: "lark_md", content: ("**时间**\n" + $ts) } },
+            { is_short: true, text: { tag: "lark_md", content: ("**工具调用**\n" + $count + " 次") } }
+          ]
+        },
+        {
+          tag: "div",
+          text: { tag: "lark_md", content: ("**任务内容**\n" + $msg) }
+        }
+      ]
+    }
+  }')
+
+curl -s -X POST "$WEBHOOK_URL" \
+  -H "Content-Type: application/json" \
+  -d "$PAYLOAD" > /dev/null 2>&1
+
+exit 0
+```
+
+### 3.2 Configurar los Hooks
+
+Añade lo siguiente en `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/notify.sh"
+          },
+          {
+            "type": "command",
+            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/feishu-notify.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### 3.3 Obtener la URL del Webhook de Feishu
+
+1. En el grupo de Feishu, haz clic en la esquina superior derecha en «Configuración» → «Bots de grupo»
+2. Haz clic en «Añadir bot» → selecciona «Bot personalizado»
+3. Copia la URL del Webhook
+
+---
+
+## 4. Problemas reales encontrados
+
+### Problema 1: Stop vs. SessionEnd
+
+Al principio utilicé `SessionEnd`, y el resultado fue que:
+- La notificación solo se disparaba al finalizar la sesión (al salir o ejecutar `/clear`)
+- En lugar de dispararse cada vez que se completaba una tarea
+
+**Enfoque correcto**: usa el evento `Stop`, que se dispara cada vez que Claude termina una respuesta.
+
+| Evento | Momento de activación | Uso |
+|------|---------|------|
+| `Stop` | Cuando Claude termina una respuesta | ✅ Notificación de tarea completada |
+| `SessionEnd` | Al finalizar la sesión | Tareas de limpieza (tiempo de espera de solo 1.5 s) |
+
+### Problema 2: El evento Stop no tiene el campo reason
+
+En la documentación oficial, `SessionEnd` incluye un campo `reason`, pero `Stop` no.
+
+Al principio intenté leer `reason` desde el evento `Stop` y el resultado siempre era `unknown`.
+
+**Enfoque correcto**: el formato de entrada del evento `Stop` es:
+
+```json
+{
+  "hook_event_name": "Stop",
+  "session_id": "xxx",
+  "transcript_path": "/path/to/transcript.jsonl",
+  "stop_hook_active": false
+}
+```
+
+Debes extraer el contenido de la tarea desde `transcript_path` en lugar de intentar leer `reason`.
+
+### Problema 3: Los mensajes de usuario en el transcript no son solo entradas reales del usuario
+
+Los registros con `type: "user"` en el archivo `transcript` incluyen:
+- Entradas reales del usuario
+- Resultados devueltos por herramientas (`tool_result`)
+- Mensajes automáticos del IDE (como `<ide_opened_file>`)
+
+**Enfoque correcto**: filtra todo lo que no sea una entrada real del usuario:
+
+```bash
+grep '"type":"user"' "$TRANSCRIPT_PATH" | \
+  jq -c 'select(.message.content[0].tool_use_id == null) | select(.message.content[0].text | test("^<ide|system-reminder") | not)'
+```
+
+### Problema 4: Formato de mensaje de Feishu
+
+Los bots de Feishu admiten dos formatos de mensaje:
+- `text`: texto plano, sencillo pero poco vistoso
+- `interactive`: formato de tarjeta, más atractivo pero con una estructura más compleja
+
+Al principio escribí mal la estructura de la tarjeta y los mensajes no salían. Luego descubrí que `fields` dentro de `elements` debe ir en formato de array.
+
+**Formato correcto**:
+
+```json
+{
+  "msg_type": "interactive",
+  "card": {
+    "header": { ... },
+    "elements": [
+      {
+        "tag": "div",
+        "fields": [
+          { "is_short": true, "text": { "tag": "lark_md", "content": "..." } }
+        ]
+      }
+    ]
+  }
+}
+```
+
+### Problema 5: Los cambios en la configuración de Hooks requieren reiniciar la sesión
+
+Se trata de un mecanismo de seguridad oficial:
+- Al iniciar la sesión se captura una instantánea (snapshot) de la configuración de Hooks
+- Durante toda la sesión se utiliza esa instantánea
+- Los cambios externos no surten efecto de inmediato
+
+**Enfoque correcto**: tras modificar la configuración de Hooks, reinicia la sesión o ejecuta `/hooks` para confirmarlo.
+
+---
+
+## 5. Consejos de depuración
+
+### Probar el script manualmente
+
+```bash
+# 模拟 Stop 事件输入
+echo '{"hook_event_name": "Stop", "transcript_path": "/path/to/transcript.jsonl"}' | \
+  bash .claude/hooks/notify.sh
+```
+
+### Comprobar el Webhook de Feishu
+
+```bash
+export FEISHU_WEBHOOK_URL="https://open.feishu.cn/open-apis/bot/v2/hook/你的webhook地址"
+curl -X POST "$FEISHU_WEBHOOK_URL" \
+  -H "Content-Type: application/json" \
+  -d '{"msg_type":"text","content":{"text":"测试消息"}}'
+```
+
+Si devuelve `{"StatusCode":0}`, significa que funcionó correctamente.
+
+---
+
+## 6. Conclusión
+
+Tras esta experiencia práctica, me quedan tres aprendizajes clave:
+
+1. **Los Hooks son obligatorios**: Claude puede llegar a «olvidar» reglas escritas en `CLAUDE.md`, pero un Hook se ejecuta el 100 % de las veces
+2. **Conviene leer a fondo la documentación oficial**: la diferencia entre `Stop` y `SessionEnd`, así como el formato de entrada, están documentados con total claridad
+3. **La depuración requiere paciencia**: el formato del `transcript` es complejo y conviene verificar la salida paso a paso
+
+---
+
+## Artículos relacionados
+
+- [Lectura a fondo de la documentación oficial: Referencia de Hooks](/es/2026/03/27/ai-tools/official-docs/hooks/) - Lectura completa y detallada de la documentación oficial de Hooks
+- [Mejores prácticas de Claude Code](/es/2026/03/12/ai-tools/claude-code-best-practice/) - Mi experiencia práctica original
+
+---
+
+*Última actualización: 2026-03-25*
