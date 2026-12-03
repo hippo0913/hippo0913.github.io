@@ -81,6 +81,16 @@
       "source_sha256": "1e2fd47f0dd454c149720f6993dc4bb4be2824683d7269cf050f65ba969e8e62",
       "target_sha256": "65015056fc3b7cc9a38fa9ad17a49ad6ead312e90493a09c94a343d1234d6a32",
       "synced_at": "2026-12-03T08:03:30Z"
+    },
+    "antigravity/07-hooks-lifecycle-interception-and-overwrite.md": {
+      "source_sha256": "c83cec1eebd831e859a4105c5b9db14fa014db8715a5bf179112c2326bcddc20",
+      "target_sha256": "8ca74fa3f4d675647d68abdcd87aa1cfbd55e06701549c3c23d4d860522d1f75",
+      "synced_at": "2026-12-03T08:08:58Z"
+    },
+    "antigravity/08-mcp-servers-and-mcp-apps-ui.md": {
+      "source_sha256": "70a7573784e56b5e8ccd3c9949533d7449f049b215f07db6cba1b7e2c0df1ef7",
+      "target_sha256": "213ef42de8fcdd0d812bcaaa19441cdd788549028c6184d2746804ca9c90336c",
+      "synced_at": "2026-12-03T08:08:58Z"
     }
   }
 }

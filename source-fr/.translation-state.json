@@ -76,6 +76,16 @@
       "source_sha256": "fd829197272eed64373016eba1923cfafa10caaf7558c8f460db60cdd996a845",
       "target_sha256": "188003c1bf7c8c3b9bd31bbf5df8759fd0a575699d0ea7ce1ed59baaf60f1a13",
       "synced_at": "2026-12-03T08:03:30Z"
+    },
+    "antigravity/06-skills-progressive-disclosure-and-runbooks.md": {
+      "source_sha256": "1e2fd47f0dd454c149720f6993dc4bb4be2824683d7269cf050f65ba969e8e62",
+      "target_sha256": "41612332c5b897814ec50497027c8af296797661f394d2ed3e6384fb8bbff7f9",
+      "synced_at": "2026-12-03T08:08:58Z"
+    },
+    "antigravity/07-hooks-lifecycle-interception-and-overwrite.md": {
+      "source_sha256": "c83cec1eebd831e859a4105c5b9db14fa014db8715a5bf179112c2326bcddc20",
+      "target_sha256": "3aa720247224c4bf4ceaa59984dd19cf42fa0168cdcf50c265e9b36002be0a03",
+      "synced_at": "2026-12-03T08:08:58Z"
     }
   }
 }
