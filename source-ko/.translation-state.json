@@ -181,6 +181,16 @@
       "source_sha256": "448dd1e8f2309a8e979d3d633acff307efae6e047646076d06a911f2d67ef8c8",
       "target_sha256": "bee71194bbe7a92dd1a62dd7387b7202040fda003c6e7ac842662abf7809612f",
       "synced_at": "2026-12-03T08:48:28Z"
+    },
+    "ai-tools/official-docs/claude-overview.md": {
+      "source_sha256": "b393de9427a4327905a9f876e4f1b1fbb349cbdff702a24334f2257b63ecaeb7",
+      "target_sha256": "b918fbb90b8f05ddef6c5ba0a86d6c9bbafc3e0693ce6f65fec76c104a84c92c",
+      "synced_at": "2026-12-03T08:53:27Z"
+    },
+    "ai-tools/official-docs/claude-quickstart.md": {
+      "source_sha256": "e56ff1d78f9d30a2d442636bec7c7a38daec98484beec86b1b15962a5e13e36e",
+      "target_sha256": "0e12d25769c2a335d4a262ef04008df0ef85101354660e3ec0e4b495a50c3a9b",
+      "synced_at": "2026-12-03T08:53:27Z"
     }
   }
 }
