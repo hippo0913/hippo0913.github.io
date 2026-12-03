@@ -160,6 +160,16 @@
       "source_sha256": "a003b306793a02368d105ec767f1cfb9c94b64dfa57bd1ef7d4c711112d6296a",
       "target_sha256": "49ffde4d826f73f4e0042bc2e41e63f796452431f7f0fe464ffcabd2f13efa52",
       "synced_at": "2026-12-03T08:39:46Z"
+    },
+    "ai-tools/claude-code-real-project-blog-workflow.md": {
+      "source_sha256": "6b3afa780792499e168e39a98474dbab4878f0797f9a8ea6c977e403512bb1ca",
+      "target_sha256": "4d76ecf39fb5bad85d340302a3d29cf081bb54e2b63e8f9233dafd01a3e8d13f",
+      "synced_at": "2026-12-03T08:44:13Z"
+    },
+    "ai-tools/claude-code-custom-statusline.md": {
+      "source_sha256": "5adaf3c00d0b07448633420fe002649b4f5570b28cc6c8a3fd45a988e081ee81",
+      "target_sha256": "af5160d1e6cb16623bf41e13f574f47dab75da3f4f480e728bd27623345ce31a",
+      "synced_at": "2026-12-03T08:44:13Z"
     }
   }
 }
