@@ -111,6 +111,16 @@
       "source_sha256": "7cf80d37c86b9224de8671b37cab54b378dea2ede26fcc792eb50b6c8e6e2c14",
       "target_sha256": "637495f4aa09c16e2bec57f5cfa43784c69eda6480b4aa853ab9f2587e073b40",
       "synced_at": "2026-12-03T08:18:16Z"
+    },
+    "antigravity/13-ide-editor-extensions-and-browser-automation.md": {
+      "source_sha256": "58d8b524fa015c82601b3cd827757691e26ed786433cd49a067e183f3c6345a4",
+      "target_sha256": "bafb444d802e4b028a08f65206f9ff964e18319226de27bb9d2818cd46555e1a",
+      "synced_at": "2026-12-03T08:22:37Z"
+    },
+    "antigravity/14-permissions-sandbox-and-enterprise-governance.md": {
+      "source_sha256": "3b264040225c014e015b256b895e0dc8579c0584bf114bbf90784bda38379723",
+      "target_sha256": "3ac3e96f33264bf10c14147d9476549eb8ce0facac308e5b8bce744e47b4580d",
+      "synced_at": "2026-12-03T08:22:37Z"
     }
   }
 }

@@ -106,6 +106,16 @@
       "source_sha256": "b05d2c56ee9748e40e5e1ce4c82a841074800ffe5535d095acaabdced6176971",
       "target_sha256": "21cff68e9ec89c301ce94365509734ff698dbbf7bd58ed4989ffd47549177bb1",
       "synced_at": "2026-12-03T08:18:16Z"
+    },
+    "antigravity/12-antigravity-desktop-and-remote-control.md": {
+      "source_sha256": "7cf80d37c86b9224de8671b37cab54b378dea2ede26fcc792eb50b6c8e6e2c14",
+      "target_sha256": "b9b36412ca2cb5f7f0fd5a76b952826a87b118f797d7015bd78b2cf4fb761439",
+      "synced_at": "2026-12-03T08:22:37Z"
+    },
+    "antigravity/13-ide-editor-extensions-and-browser-automation.md": {
+      "source_sha256": "58d8b524fa015c82601b3cd827757691e26ed786433cd49a067e183f3c6345a4",
+      "target_sha256": "6ebaacfc25e8bc62f695c3f9642ed30125c848eb38513b48f55995d838d0fe64",
+      "synced_at": "2026-12-03T08:22:37Z"
     }
   }
 }
