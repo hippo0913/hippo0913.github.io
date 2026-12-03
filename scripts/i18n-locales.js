@@ -22,6 +22,11 @@ const SERIES_ROUTES = [
     slug: 'claude-code-advanced',
     route: '/2026/04/07/ai-tools/claude-code-advanced-series-index/',
     icon: 'fas fa-bolt'
+  },
+  {
+    slug: 'ubuntu-gnome',
+    route: '/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/',
+    icon: 'fas fa-desktop'
   }
 ]
 
@@ -51,13 +56,15 @@ const LOCALES = [
       'antigravity': 'Antigravity 实战 (15篇)',
       'antigravity-advanced': 'Antigravity 工程化 (6篇)',
       'claude-code': 'Claude Code 入门 (32篇)',
-      'claude-code-advanced': 'Claude Code 进阶 (10篇)'
+      'claude-code-advanced': 'Claude Code 进阶 (10篇)',
+      'ubuntu-gnome': 'Ubuntu GNOME 美化 (4篇)'
     },
     seriesTitles: {
       'antigravity': 'Antigravity 实战笔记',
       'antigravity-advanced': 'Antigravity 工程化实战',
       'claude-code': 'Claude Code 入门到上手',
-      'claude-code-advanced': 'Claude Code 实战进阶'
+      'claude-code-advanced': 'Claude Code 实战进阶',
+      'ubuntu-gnome': 'Ubuntu GNOME 全链路美化'
     },
     a11y: {
       home: '首页',
@@ -97,13 +104,15 @@ const LOCALES = [
       'antigravity': 'Antigravity Field Guide (15)',
       'antigravity-advanced': 'Antigravity Engineering (6)',
       'claude-code': 'Claude Code Guide (32)',
-      'claude-code-advanced': 'Claude Code in Practice (10)'
+      'claude-code-advanced': 'Claude Code in Practice (10)',
+      'ubuntu-gnome': 'Ubuntu GNOME Desktop (4)'
     },
     seriesTitles: {
       'antigravity': 'Antigravity Field Guide',
       'antigravity-advanced': 'Antigravity Engineering',
       'claude-code': 'Claude Code Complete Guide',
-      'claude-code-advanced': 'Claude Code in Practice'
+      'claude-code-advanced': 'Claude Code in Practice',
+      'ubuntu-gnome': 'Ubuntu GNOME Dark Blur Desktop'
     },
     a11y: {
       home: 'Home',
@@ -143,13 +152,15 @@ const LOCALES = [
       'antigravity': 'Antigravity 実践ガイド (15)',
       'antigravity-advanced': 'Antigravity エンジニアリング (6)',
       'claude-code': 'Claude Code 入門ガイド (32)',
-      'claude-code-advanced': 'Claude Code 実践応用 (10)'
+      'claude-code-advanced': 'Claude Code 実践応用 (10)',
+      'ubuntu-gnome': 'Ubuntu GNOME カスタマイズ (4)'
     },
     seriesTitles: {
       'antigravity': 'Antigravity 実践ガイド',
       'antigravity-advanced': 'Antigravity エンジニアリング実践',
       'claude-code': 'Claude Code 入門ガイド',
-      'claude-code-advanced': 'Claude Code 実践応用'
+      'claude-code-advanced': 'Claude Code 実践応用',
+      'ubuntu-gnome': 'Ubuntu GNOME 全層カスタマイズ'
     },
     a11y: {
       home: 'ホーム',
@@ -189,13 +200,15 @@ const LOCALES = [
       'antigravity': 'Antigravity 실전 가이드 (15)',
       'antigravity-advanced': 'Antigravity 엔지니어링 (6)',
       'claude-code': 'Claude Code 입문 가이드 (32)',
-      'claude-code-advanced': 'Claude Code 실전 심화 (10)'
+      'claude-code-advanced': 'Claude Code 실전 심화 (10)',
+      'ubuntu-gnome': 'Ubuntu GNOME 커스터마이징 (4)'
     },
     seriesTitles: {
       'antigravity': 'Antigravity 실전 가이드',
       'antigravity-advanced': 'Antigravity 엔지니어링 실전',
       'claude-code': 'Claude Code 입문 가이드',
-      'claude-code-advanced': 'Claude Code 실전 심화'
+      'claude-code-advanced': 'Claude Code 실전 심화',
+      'ubuntu-gnome': 'Ubuntu GNOME 풀스택 커스터마이징'
     },
     a11y: {
       home: '홈',
@@ -235,13 +248,15 @@ const LOCALES = [
       'antigravity': 'Antigravity 實戰 (15篇)',
       'antigravity-advanced': 'Antigravity 工程化 (6篇)',
       'claude-code': 'Claude Code 入門 (32篇)',
-      'claude-code-advanced': 'Claude Code 進階 (10篇)'
+      'claude-code-advanced': 'Claude Code 進階 (10篇)',
+      'ubuntu-gnome': 'Ubuntu GNOME 美化 (4篇)'
     },
     seriesTitles: {
       'antigravity': 'Antigravity 實戰筆記',
       'antigravity-advanced': 'Antigravity 工程化實戰',
       'claude-code': 'Claude Code 從入門到上手',
-      'claude-code-advanced': 'Claude Code 實戰進階'
+      'claude-code-advanced': 'Claude Code 實戰進階',
+      'ubuntu-gnome': 'Ubuntu GNOME 全鏈路美化'
     },
     a11y: {
       home: '首頁',
@@ -282,13 +297,15 @@ const LOCALES = [
       'antigravity': 'Guía de Antigravity (15)',
       'antigravity-advanced': 'Ingeniería Antigravity (6)',
       'claude-code': 'Guía de Claude Code (32)',
-      'claude-code-advanced': 'Claude Code Avanzado (10)'
+      'claude-code-advanced': 'Claude Code Avanzado (10)',
+      'ubuntu-gnome': 'Ubuntu GNOME Desktop (4)'
     },
     seriesTitles: {
       'antigravity': 'Guía Práctica de Antigravity',
       'antigravity-advanced': 'Ingeniería con Antigravity',
       'claude-code': 'Guía Completa de Claude Code',
-      'claude-code-advanced': 'Claude Code en Producción'
+      'claude-code-advanced': 'Claude Code en Producción',
+      'ubuntu-gnome': 'Personalización Integral Ubuntu GNOME'
     },
     a11y: {
       home: 'Inicio',
@@ -329,13 +346,15 @@ const LOCALES = [
       'antigravity': 'Guide Antigravity (15)',
       'antigravity-advanced': 'Ingénierie Antigravity (6)',
       'claude-code': 'Guide Claude Code (32)',
-      'claude-code-advanced': 'Claude Code Avancé (10)'
+      'claude-code-advanced': 'Claude Code Avancé (10)',
+      'ubuntu-gnome': 'Ubuntu GNOME Desktop (4)'
     },
     seriesTitles: {
       'antigravity': 'Guide Pratique Antigravity',
       'antigravity-advanced': 'Ingénierie Antigravity',
       'claude-code': 'Guide Complet Claude Code',
-      'claude-code-advanced': 'Claude Code en Production'
+      'claude-code-advanced': 'Claude Code en Production',
+      'ubuntu-gnome': 'Personnalisation Complète Ubuntu GNOME'
     },
     a11y: {
       home: 'Accueil',

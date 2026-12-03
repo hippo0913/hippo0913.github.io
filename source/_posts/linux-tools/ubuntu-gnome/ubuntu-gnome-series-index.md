@@ -1,0 +1,165 @@
+---
+title: Ubuntu GNOME 暗色毛玻璃全链路美化实战 · 目录
+date: 2026-12-03 18:00:00
+updated: 2026-12-03 20:55:00
+tags:
+  - Linux 环境
+categories:
+  - Linux 工具
+series: ubuntu-gnome
+series_index: 0
+description: Ubuntu 22.04 / 24.04 GNOME 暗色磨砂玻璃全链路美化与工程排坑 4 篇连载目录：含最终配方总览表、从 GRUB 到锁屏的全链路分层图、双机对齐基线与一键回滚设计。
+cover: /img/ubuntu-gnome/series-cover.webp
+---
+
+之前写过一篇偏入门的 [Ubuntu 22.04 GNOME 桌面环境配置指南](/2026/04/02/linux-tools/gnome-setup/)，解决了装完系统后装扩展、换主题、配基本工作环境的起步问题。但真把 Ubuntu 当日常主力开发机用久了，很快就会撞上另一类更折磨人的体验割裂：
+
+- 桌面套了暗色毛玻璃，切到 Nautilus 却发白过透，和旁边的 Nemo 透明度完全对不上；
+- 配了中英混排字体，`fontconfig` 却死活被系统默认配置抢优先级，调好字体后在 Chrome 地址栏按 `Ctrl+C` 突然失灵；
+- GTK 应用好不容易统一了，打开 Qt5 程序、终端工具和浏览器又各唱各的调；
+- 桌面再精致，重启那一刻先弹出刺眼的默认 GRUB、紫色 GDM 登录页和割裂的锁屏背景，整体感瞬间破功。
+
+这套 **Ubuntu GNOME 暗色毛玻璃全链路美化实战**（共 4 篇正文）就是一次围绕**“视觉统一 + 底层工程排坑 + 可复现可回滚”**的完整复盘：基于 **Ubuntu 22.04 LTS** 与 **Ubuntu 24.04 LTS** 双机实测，以**深色磨砂玻璃（Dark Frosted Glass）+ 日落海岛冷暖昼夜视觉**为基调，从按下电源键一路打通到敲代码和锁屏回环，并且所有关键改动都留有备份与 `--restore` 一键回滚方案。
+
+<!-- more -->
+
+---
+
+## 10 秒看懂：最终美化配方总览表
+
+先看整套方案的最终落盘清单，方便你在动手前对全链路依赖有一个全局视图：
+
+| 层级 | 组件 / 维度 | 最终实测配方与核心参数 | 对应篇目 |
+| :--- | :--- | :--- | :-: |
+| **双机环境** | 操作系统与桌面栈 | 主力机：Ubuntu 22.04.5 LTS + GNOME 42.9 (X11) + Blur my Shell v47<br>辅助开发机：Ubuntu 24.04.5 LTS + GNOME 46.0 (X11) + Blur my Shell v78 | 全系列 |
+| **GTK / Shell 主题** | 桌面全局外观 | `Fluent-round-Dark`（配合 Nautilus 不透明实底 CSS 覆写，修复双层半透） | [#1](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **图标主题** | 文件夹与系统图标 | `Colloid-Dark`（默认经典天蓝文件夹，`./install.sh -t default`） | [#1](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **光标主题** | 指针样式与尺寸 | `Bibata-Modern-Ice`（`cursor-size=32`，桌面与 GDM 全局对齐） | [#1](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) / [#4](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **动态壁纸** | 昼夜自动过渡 | GNOME 原生 XML `sunset-dynamic.xml`（零后台进程）：白天暖色海面 `sunset-calm-sea.jpg` ↔ 夜晚蓝紫海岛 `twilight-island-sea.jpg` | [#1](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **Blur my Shell** | 跨版本毛玻璃调校 | 白名单模式 `enable-all=false`（排除浏览器）；<br>22.04 (v47)：`opacity=190` / `brightness=1.0` / `sigma=30` + `blur-actor` 命名修复；<br>24.04 (v78)：`opacity=205` / `brightness=0.6` / `sigma=30` / 关 `dynamic-opacity` | [#1](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **Dash to Dock** | 底部悬浮 Dock | `dock-position='BOTTOM'`、`extend-height=false`、`dash-max-icon-size=36`、`transparency-mode='FIXED'`、`background-opacity=0.25`、`background-color='#141720'`、`running-indicator-style='DOTS'` | [#1](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **字体体系与字号** | 混排与渲染参数 | 英文 `Inter`（可变字体）+ 中文 `HarmonyOS Sans SC`（4 字重）+ 等宽 `Sarasa Term SC Nerd`；`fontconfig` 强绑定 `binding="strong"`；字号：UI `Inter 11` / 文档 `Inter 12` / 标题栏 `Inter Semi-Bold 11` / 等宽 `13` / Terminator 正文 `14` | [#2](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) |
+| **输入法** | 中文输入与主题 | `fcitx5` + `fcitx5-rime`（`keyboard-us` + `rime`），`Theme=macOS-dark`、`Font="Inter 11"`、`TriggerKeys=Control+space`、`PreeditEnabledByDefault=False`（修复 Chrome `Ctrl+C`） | [#2](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) |
+| **终端 CLI 套件** | 日常 Shell 生态 | `Zsh + Powerlevel10k + Terminator`，免 `sudo` 部署至 `~/.local/bin`：`eza`、`bat`（`OneHalfDark` + `catp`）、`btop`（`adwaita-dark` 透明底）、`fastfetch`（天蓝配色验收面板） | [#3](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **Qt5 应用** | 跨工具包去割裂 | `QT_QPA_PLATFORMTHEME=qt5ct` + `Fusion` + `Colloid-Dark` + `standard_dialogs=gtk3` + 21 色槽 `fluent-round-dark.conf` + 圆角 QSS | [#3](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **VS Code / Cursor** | 编辑器字体与配色 | `Catppuccin Mocha` + `Material Icon Theme` + `Sarasa Term SC Nerd`（开启连字、`fontWeight=400`），保留原 JSONC 注释无损修改 | [#3](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **Chrome** | 浏览器暗色一体化 | 离线安全脚本 `apply-chrome-theme.sh`：校验进程全退 → 备份 `Preferences` → 写入 `system_theme=1`（GTK）、`color_scheme2=2`（暗色）与三族字体，支持 `--restore` | [#3](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **GRUB** | 开机引导菜单 | `vinceliuice/grub2-themes`（`Tela` 1080p，`/boot/grub/themes/tela-sunset/`）+ Pillow 压暗转 `1920x1080` baseline JPEG（`~246 KB`，`progressive=False`） | [#4](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **Plymouth** | 开机过渡动画 | 极简暗黑原生 `bgrt`（主板 Logo + 暗色加载圈）+ `update-initramfs -u`，脚本支持 `--keep-plymouth` 与 `--restore` | [#4](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **GDM** | 系统登录界面 | 解包 Yaru 重编独立 `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource`，经 `update-alternatives`（优先级 `50`）无损挂载 + `/etc/dconf/db/gdm.d/01-custom-theme` | [#4](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **锁屏** | 会话锁屏回环 | `unlockDialogBackground`（指向 `twilight-island-sea.jpg`）+ `Blur my Shell` 锁屏模糊（`blur=true`） | [#4](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+
+---
+
+## 全链路视觉分层架构图
+
+整套美化不是零散地堆插件，而是按启动与交互生命周期分层解耦——每一层有明确的边界、独立的配置文件和对应的回滚入口：
+
+{% mermaid %}
+flowchart TD
+    PWR["按下电源键"] --> GRUB["GRUB 启动菜单：Tela 1080p 与压暗 baseline JPEG"]
+    GRUB --> PLY["Plymouth 开机动画：原生极简暗黑 bgrt"]
+    PLY --> GDM["GDM 登录界面：update-alternatives 挂载独立 gresource"]
+
+    subgraph DESKTOP["第一层 · 桌面视觉骨架（#1）"]
+        SHELL["GNOME Shell 42 / 46（X11）+ Fluent-round-Dark"]
+        DOCK["Colloid-Dark 图标 + Bibata-Modern-Ice 光标 + Dash to Dock"]
+        WALL["原生 XML 昼夜动态壁纸（零后台进程）"]
+        BLUR["Blur my Shell 白名单毛玻璃 + Nautilus 实底修复"]
+        SHELL --- DOCK
+        WALL --> BLUR
+        SHELL --- BLUR
+    end
+
+    GDM --> SHELL
+
+    subgraph TEXT["第二层 · 文字渲染与输入交互（#2）"]
+        FONT["fontconfig 强绑定：Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd"]
+        IME["fcitx5 + Rime（macOS-dark / 关闭 Preedit 防抢 Ctrl+C）"]
+        FONT --> IME
+    end
+
+    SHELL --> FONT
+
+    subgraph ECO["第三层 · 全栈应用生态对齐（#3）"]
+        CLI["终端套件：Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
+        QT5["Qt5 去割裂：qt5ct + Fusion + 21 色槽 + 圆角 QSS"]
+        EDITOR["编辑器联动：VS Code / Cursor（Catppuccin Mocha + 连字）"]
+        CHROME["Chrome 暗色一体化：离线脚本写入 GTK 主题与字体"]
+    end
+
+    IME --> CLI
+    IME --> QT5
+    IME --> EDITOR
+    IME --> CHROME
+
+    LOCK["第四层 · 锁屏回环（#4）：unlockDialogBackground + Blur my Shell 锁屏模糊"]
+    BLUR --> LOCK
+    LOCK -.->|"唤醒解锁返回桌面"| SHELL
+{% endmermaid %}
+
+---
+
+## 实机成品总览
+
+![Ubuntu GNOME 暗色毛玻璃全链路美化成品桌面实拍（日落海岛壁纸 + Terminator fastfetch/eza + Nautilus 磨砂实底）](/img/ubuntu-gnome/00-desktop-hero.webp)
+
+---
+
+## 双机对齐基线与三条工程铁律
+
+### 1. 双机实测基线对照
+
+这套方案同时在一台 **Ubuntu 22.04 LTS** 主力机和一台 **Ubuntu 24.04 LTS** 辅助开发机上落地验证。两个 LTS 版本跨越了 GTK3 到 GTK4 / libadwaita、GNOME Shell 42 到 46 以及 `Blur my Shell` 的大版本重构，因此后续每篇遇到版本差异都会明确拆开写：
+
+| 对照维度 | 主力机（环境 A） | 辅助开发机（环境 B） | 关键差异与处理要点 |
+| :--- | :--- | :--- | :--- |
+| **系统版本** | Ubuntu 22.04.5 LTS (Jammy Jellyfish) | Ubuntu 24.04.5 LTS | 均基于 **X11** 会话实测 |
+| **GNOME Shell** | `42.9` (Mutter) | `46.0` | 部分扩展 API 与 dconf 键路径不同 |
+| **Blur my Shell** | `v47` | `v78` | v47 需补齐 `blur-actor` 命名；v78 改走 `pipeline_default` 参数 |
+| **文件管理器** | Nautilus 42 (GTK3) + Nemo | Nautilus 46 (GTK4 / libadwaita) + Nemo | 22.04 窗口类名为 `Org.gnome.Nautilus`（大写 `O`），24.04 为 `org.gnome.Nautilus`；CSS 覆写分别落 `gtk-3.0` 与 `gtk-4.0` |
+| **终端工具** | Terminator `2.1.1` | Terminator `2.1.3` | 字体、配色与 `Zsh + P10k` 配置通过 `rsync` 跨机对齐 |
+
+### 2. 三条工程铁律（保证折腾不翻车）
+
+美化 Linux 桌面最怕“改的时候很爽，系统升级或改坏一步直接进不去桌面”。本系列从第一条命令开始就定死三条工程底线：
+
+1. **改前统一备份，自动生成 `restore.sh`**
+   所有桌面、GTK、终端与 `dconf` 改动前，先统一快照到 `~/.local/share/desktop-theme-backup-<timestamp>/`，并同时生成可执行的 `restore.sh`（一键 `dconf load` 并还原 `gtk-3.0` / `gtk-4.0` / `terminator/config`），绝不裸改。
+2. **绝不暴力覆写系统包文件，走官方扩展点与用户态隔离**
+   - GDM 登录主题不直接覆盖 `/usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource`，而是编译独立资源包放到 `/usr/local/share/gnome-shell/`，通过 Ubuntu 原生 `update-alternatives` 以优先级 `50` 接管；
+   - 24.04 的 `~/.config/gtk-4.0/gtk.css` 不破坏原主题文件，而是保留软链备份并用 `@import` 包装原 CSS 再追加局部覆写；
+   - 终端 CLI 工具与 Qt5 配色全部免 `sudo` 落在用户目录（`~/.local/bin`、`~/.config/qt5ct`），系统升级不会冲毁定制。
+3. **关键改造全部封装 `--restore` 一键回滚**
+   涉及 Chrome `Preferences`、GRUB/Plymouth 引导配置和 GDM 登录界面的脚本，均内置完整备份与 `--restore` 参数。哪怕升级内核或换回默认桌面，一条命令即可无痕退回原状态。
+
+---
+
+## 4 篇正文连载目录
+
+本系列共 4 篇正文，按**“桌面视觉骨架 → 字体与输入法交互 → 应用生态统一 → 开机到锁屏全链路闭环”**递进展开，现已全部完结：
+
+| # | 文章 | 解决的层级与核心硬核排坑点 | 状态 |
+| :-: | :--- | :--- | :-: |
+| 01 | [桌面视觉基座、毛玻璃与双文件管理器排坑](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) | **桌面骨架层**：`Fluent-round-Dark` + `Colloid-Dark` + `Bibata-Modern-Ice` + `Dash to Dock` + 原生 XML 昼夜壁纸；`Blur my Shell` v47/v78 跨版本调校；硬核拆解 **Nautilus vs Nemo 毛玻璃透明度不一致**（`WM_CLASS` 大小写敏感 + X11 `Depth 24` vs `Depth 32` 双重半透，`XGetImage` RGB 定量验收） | ✅ 已发布 |
+| 02 | [字体体系、`fontconfig` 强绑定、`fcitx5` 与快捷键排坑](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) | **文字与交互层**：`Inter` + `HarmonyOS Sans SC` + `Sarasa Term SC Nerd` 混排选型与舒适字号调优；破解 **Ubuntu `64-language-selector-prefer.conf` 导致 `<alias>` 失效**（改用 `binding="strong"`）；`fcitx5-rime` `macOS-dark` 适配；彻底修复 **Chrome 地址栏 `Ctrl+C` 失效**（关 Preedit）与 **`Win+D` 显示桌面失效**；`rsync` 双机同步 | ✅ 已发布 |
+| 03 | [终端 CLI、Qt5 去割裂、VS Code/Cursor 与 Chrome 一体化](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | **应用生态层**：免 `sudo` 部署 `eza` / `bat` / `btop` / `fastfetch` 现代终端套件；`qt5ct` + `Fusion` + 21 色槽 + 圆角 QSS 抹平 Qt5 割裂（`fastfetch` 对齐验收）；VS Code & Cursor 保留注释无损同步 `Catppuccin Mocha` 与编程连字；**防 Chrome 内存覆写**的离线安全脚本 `apply-chrome-theme.sh`（带 `--restore`） | ✅ 已发布 |
+| 04 | [GRUB、Plymouth、GDM 到锁屏的全链路闭环](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | **开机与锁屏层**：GRUB `Tela` 主题替换（避开 **11MB progressive JPEG 渲染失败**，Pillow 压暗转 `246 KB` baseline JPEG）；Plymouth `bgrt` 极简暗黑过渡；**无损 GDM 定制**（重编 `.gresource` + `update-alternatives` + `gdm` 权限隔离）；剖析 Bash `set -euo pipefail` 下 `trap RETURN` 局部变量报错坑；锁屏无缝闭环 + **全局回滚速查矩阵与双机复刻总检表** | ✅ 已发布 |
+
+---
+
+## 阅读与复刻建议
+
+- **想整套复刻暗色毛玻璃工作站**：直接按 `#1 → #2 → #3 → #4` 顺序推进，先建好备份和桌面基座，再把字体、应用生态和开关机闭环逐层收口，最后用 `#4` 末尾的双机总检表逐项打勾验收。
+- **只想单点解决手头某个顽固 Bug**：完全不必从头照抄，可以直接按症状跳到对应章节：
+  - **Nautilus 和 Nemo 毛玻璃深浅不一、22.04 上 Nautilus 根本不模糊** → 直奔 [#1](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) 的 `WM_CLASS` 大小写与 X11 色深排坑；
+  - **改了 `fonts.conf` 用 `<alias>` 却死活还是回落 `Noto Sans CJK SC` / 终端字体发小** → 直奔 [#2](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) 的 `binding="strong"` 强绑定与字号调优；
+  - **装完 `fcitx5` 后 Chrome 地址栏按 `Ctrl+C` 没反应，或者 `Win+D` 无法显示桌面** → 直奔 [#2](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) 的输入法 Preedit 与快捷键排坑；
+  - **Qt5 软件依然白底刺眼、直接改 Chrome `Preferences` 重启就被还原** → 直奔 [#3](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) 的 `qt5ct` 色板方案与离线脚本；
+  - **GRUB 换完高清壁纸加载巨慢甚至黑屏、想改 GDM 又怕系统更新炸掉、Shell 脚本 `trap RETURN` 报未绑定变量** → 直奔 [#4](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/)。
+
+👉 从第一篇开始：[桌面视觉基座、毛玻璃与双文件管理器排坑](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)
+
+---
+
+*更新记录：2026-12-03 发布 Ubuntu GNOME 暗色毛玻璃全链路美化实战系列目录及全部 4 篇正文（#1～#4 已完结，均经 Ubuntu 22.04 LTS / 24.04 LTS 双机实测）。*

@@ -271,4 +271,8 @@ dconf load /org/gnome/ < ~/gnome-dconf.ini
 
 ---
 
-*最后更新：2026-11-30*
+> **延伸阅读（全链路进阶专栏）**：如果你想在此基础上进一步打造从 **GRUB 启动菜单、Plymouth、GDM 登录界面、暗色磨砂玻璃桌面、中英等宽字体与 `fcitx5` 输入法，到终端 CLI / Qt5 / VS Code & Cursor / Chrome** 的跨版本（Ubuntu 22.04 / 24.04）全链路统一方案，并解决双文件管理器透明度不一致、`fontconfig` 优先级压制等深坑，可以继续阅读专题连载 👉 [Ubuntu GNOME 暗色毛玻璃全链路美化实战 · 目录](/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/)。
+
+---
+
+*最后更新：2026-12-03*
