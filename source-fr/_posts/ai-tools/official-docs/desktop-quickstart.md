@@ -10,7 +10,7 @@ series: claude-code
 series_index: 14
 description: "Claude Code Desktop est la version graphique enrichie du CLI : revue visuelle des diffs, prévisualisation d'application intégrée, correction et fusion automatiques de PR, sessions parallèles isolées par Git worktree et tâches planifiées. Cet article analyse le guide de démarrage rapide officiel et partage des retours de terrain."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/desktop-quickstart
+source_url: https://code.claude.com/docs/fr/desktop-quickstart
 ---
 
 > hippo : Cet article fait partie de la série de lectures approfondies de la documentation officielle de Claude Code. Nous nous intéressons ici à l'application Desktop — un client de bureau qui habille la version CLI d'une interface graphique, idéal pour celles et ceux qui préfèrent ne pas lire leurs diffs dans un terminal.
@@ -276,6 +276,6 @@ Desktop est la version graphique enrichie du CLI : même moteur, même configura
 
 ---
 
-*Article basé sur la lecture approfondie de [Démarrer avec l'application Desktop](https://code.claude.com/docs/zh-CN/desktop-quickstart)*
+*Article basé sur la lecture approfondie de [Démarrer avec l'application Desktop](https://code.claude.com/docs/fr/desktop-quickstart)*
 
 *Dernière mise à jour : 2026-03-31*

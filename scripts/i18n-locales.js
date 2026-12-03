@@ -135,7 +135,7 @@ const LOCALES = [
       home: 'ホーム',
       series: 'シリーズ',
       archives: 'アーカイブ',
-      categories: 'カテゴリー',
+      categories: 'カテゴリ',
       tags: 'タグ',
       about: 'プロフィール'
     },

@@ -10,7 +10,7 @@ series: claude-code
 series_index: 15
 description: "VS Code 拡張機能は Claude Code 公式推奨のグラフィカルインターフェースです。インライン Diff、@-mentions によるファイル参照、Plan モードでの計画承認、Checkpoints によるロールバック、内蔵 IDE MCP サーバーなどの主要機能を詳しく解説します。"
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/vs-code
+source_url: https://code.claude.com/docs/ja/vs-code
 ---
 
 > 💬 hippo：本記事は Claude Code 公式ドキュメント精読シリーズの 1 本です。
@@ -82,21 +82,21 @@ Claude Code の VS Code 拡張機能は、公式が推奨するグラフィカ�
 `@` 記号は Claude に正確なコンテキストを渡すための基本手段であり、さまざまな参照方式に対応しています。
 
 ```markdown
-<!-- 模糊匹配文件名 -->
-> 解释 @auth 的逻辑
-<!-- 匹配 auth.js, AuthService.ts, authentication.py 等 -->
+<!-- ファイル名のあいまい検索 -->
+> @auth のロジックを説明して
+<!-- auth.js, AuthService.ts, authentication.py などにマッチ -->
 
-<!-- 引用整个文件夹（末尾加斜杠） -->
-> @src/components/ 里有什么组件
+<!-- フォルダ全体を参照（末尾にスラッシュ） -->
+> @src/components/ にはどんなコンポーネントがある？
 
-<!-- 指定行号范围 -->
-> @app.ts#5-10 这几行代码什么意思
+<!-- 行番号の範囲を指定 -->
+> @app.ts#5-10 この数行のコードはどういう意味？
 
-<!-- 引用大型 PDF 并指定页码 -->
-> @report.pdf#1-5 总结前 5 页内容
+<!-- 大容量 PDF のページ範囲を指定して参照 -->
+> @report.pdf#1-5 最初の 5 ページを要約して
 
-<!-- 引用终端输出 -->
-> @terminal:build 看看构建报了什么错
+<!-- ターミナル出力を参照 -->
+> @terminal:build ビルドでどんなエラーが出ているか確認して
 ```
 
 **ショートカット操作：**
@@ -376,6 +376,6 @@ VS Code 拡張機能は Claude Code の利用方法として特におすすめ�
 
 ---
 
-*本記事は [VS Code で Claude Code を使う](https://code.claude.com/docs/zh-CN/vs-code) の精読をもとにまとめています*
+*本記事は [VS Code で Claude Code を使う](https://code.claude.com/docs/ja/vs-code) の精読をもとにまとめています*
 
 *最終更新：2026-03-31*

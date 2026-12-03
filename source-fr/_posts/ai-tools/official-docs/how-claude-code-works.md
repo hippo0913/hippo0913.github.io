@@ -10,7 +10,7 @@ series: claude-code
 series_index: 5
 description: "Claude Code est un framework agentique bâti autour des modèles Claude, qui accomplit ses tâches via une boucle agentique : collecter le contexte, agir, puis vérifier. Comprendre son fonctionnement aide à gérer le contexte, rédiger des prompts efficaces et l'utiliser en toute sécurité."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/how-claude-code-works
+source_url: https://code.claude.com/docs/fr/how-claude-code-works
 ---
 
 > hippo : Comprendre comment fonctionne Claude Code vous aide à anticiper son comportement, à rédiger des prompts plus efficaces et à savoir quand lui faire confiance — ou quand rester prudent.
@@ -235,6 +235,6 @@ Sur les tâches complexes, j'ai l'habitude d'utiliser Plan Mode pour laisser Cla
 
 ---
 
-*Article basé sur la lecture approfondie de [Comment fonctionne Claude Code](https://code.claude.com/docs/zh-CN/how-claude-code-works)*
+*Article basé sur la lecture approfondie de [Comment fonctionne Claude Code](https://code.claude.com/docs/fr/how-claude-code-works)*
 
 *Dernière mise à jour : 2026-04-09*

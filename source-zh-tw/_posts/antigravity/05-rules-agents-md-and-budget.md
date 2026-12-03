@@ -103,13 +103,13 @@ flowchart TD
 ---
 trigger: glob
 globs: "**/src/components/**/*.tsx, **/src/styles/**/*.css"
-description: 前端组件与样式编写规范
+description: 前端元件與樣式編寫規範
 ---
 
-# 前端样式约束
+# 前端樣式約束
 
-- 样式变量统一复用 `src/styles/tokens.css`，不要硬编码十六进制色值。
-- 表格第一列固定 `white-space: nowrap`，防止窄屏下标题被拆成单字换行。
+- 樣式變數統一複用 `src/styles/tokens.css`，不要硬編碼十六進位色碼。
+- 表格第一欄固定 `white-space: nowrap`，防止窄螢幕下標題被拆成單字換行。
 ```
 
 再例如只有涉及資料表結構變更時才讓模型依需求讀取的 `model_decision` 規則（`.agents/rules/db-migration.md`）：
@@ -117,13 +117,13 @@ description: 前端组件与样式编写规范
 ```markdown
 ---
 trigger: model_decision
-description: 修改数据库表结构、编写或审查 SQL migration 脚本时使用
+description: 修改資料庫資料表結構、編寫或審查 SQL migration 腳本時使用
 ---
 
-# 数据库迁移约束
+# 資料庫遷移約束
 
-- 禁止在单次发布里直接 `DROP COLUMN`，必须先停写一个版本再清理。
-- 所有 `ALTER TABLE` 必须附带可回滚的 down script 与影响行数估算。
+- 禁止在單次發布裡直接 `DROP COLUMN`，必須先停寫一個版本再清理。
+- 所有 `ALTER TABLE` 必須附帶可回滾的 down script 與影響列數估算。
 ```
 
 {% note warning %}
@@ -135,10 +135,10 @@ description: 修改数据库表结构、编写或审查 SQL migration 脚本时�
 如果團隊多個模組共用一段 API 錯誤碼約定或風格文件，不用到處複製貼上。Antigravity 在規則檔案裡支援 `@[label](path)` 語法：
 
 ```markdown
-# 后端服务规则
+# 後端服務規則
 
-所有接口错误码定义与返回格式严格遵循公共文档：
-@[API 错误码规范](../../docs/api-error-codes.md)
+所有介面錯誤碼定義與回傳格式嚴格遵循公共文件：
+@[API 錯誤碼規範](../../docs/api-error-codes.md)
 ```
 
 載入規則時，系統會自動把目標檔案的內容**內嵌展開**到目前規則裡。
@@ -195,25 +195,25 @@ wc -l -c ~/.gemini/config/AGENTS.md ./AGENTS.md ./.agents/rules/*.md 2>/dev/null
 # AGENTS.md
 
 ## 0. Language & Communication
-- 默认使用中文与用户沟通（代码、命令、标识符、报错原文保留英文）。
+- 預設使用中文與使用者溝通（程式碼、指令、識別符號、報錯原文保留英文）。
 
 ## 1. Think Before Coding
-- 动手前显式列出假设；存在多种理解时先问清楚，不要默默替用户选。
+- 動手前明確列出假設；存在多種理解時先問清楚，不要默默替使用者選。
 
 ## 2. Simplicity First
-- 只做要求范围内的最小改动，不提前抽象，不为不可能发生的场景堆防御代码。
+- 只做要求範圍內的最小改動，不提前抽象，不為不可能發生的情境堆砌防禦程式碼。
 
 ## 3. Surgical Changes
-- 只动任务直接相关的代码，不顺手重构旁边没坏的逻辑；自己改动产生的无用导入必须清理。
+- 只動任務直接相關的程式碼，不順手重構旁邊沒壞的邏輯；自己改動產生的無用匯入必須清理。
 
 ## 4. Goal-Driven Execution
-- 先定义可验证的完成标准（先写复现/测试再修复），多步任务先列简短计划。
+- 先定義可驗證的完成標準（先寫重現／測試再修復），多步驟任務先列簡短計畫。
 
 ## 5. Evidence-First & No Silent Failures
-- 声称完成前必须基于刚读过的文件或刚跑过的命令下结论；不吞掉 stderr 或非零退出码。
+- 聲稱完成前必須基於剛讀過的檔案或剛跑過的指令下結論；不吞掉 stderr 或非零結束碼。
 
 ## 6. Persistent Memory (memory MCP)
-- 排查架构或老问题前先查记忆节点；只沉淀跨会话稳定的架构结论与偏好。
+- 排查架構或舊問題前先查記憶節點；只沉澱跨工作階段穩定的架構結論與偏好。
 ```
 
 這種寫法的體感很明顯：總共 80 來行，沒有任何「請寫出優雅程式碼」之類的空話，每一條都能直接對照 diff 檢查有沒有做到。

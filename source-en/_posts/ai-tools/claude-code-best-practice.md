@@ -806,3 +806,8 @@ so a new session only needs `CLAUDE.md` + `TASKS.md` + `manifest.json` to recove
 
 *This guide is continuously updated with new findings from real-world usage.*
 *Last updated: 2026-03-12*
+
+## Series Navigation
+
+- Index: [Claude Code Complete Guide · Series Index](/en/2026/03/12/ai-tools/claude-code-series-index/)
+- Next: [Official Docs Breakdown: Claude Code Overview](/en/2026/03/29/ai-tools/official-docs/claude-overview/)

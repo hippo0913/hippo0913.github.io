@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Engineering
 categories:
-  - Antigravity Engineering
+  - Antigravity
 series: antigravity-advanced
 series_index: 0
 sticky: 40

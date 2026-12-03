@@ -42,44 +42,44 @@ cover: /img/covers/claude-extensions.webp
 `.claude/templates/doc-rewrite-template.md`에 재작성 기준을 정의합니다.
 
 ```markdown
-# Claude Code 官方文档精读模板
+# Claude Code 공식 문서 정독 템플릿
 
-## 文章结构
+## 글 구조
 
-每篇文章必须包含以下部分：
+모든 글은 반드시 다음 구성 요소를 포함해야 합니다.
 
 ### Front Matter
 
 \`\`\`yaml
 ---
-title: 精读官方文档：{主题名称}
+title: 공식 문서 정독: {주제명}
 date: {YYYY-MM-DD HH:mm:ss}
-tags: [Claude Code, AI 工具, 官方文档精读]
-categories: [AI 工具系列]
+tags: [Claude Code, AI 도구, 공식 문서 정독]
+categories: [AI 도구 시리즈]
 series: claude-code
-series_index: {序号}
-description: {50-100字摘要，包含关键概念}
-source_url: {官方文档原链接}
+series_index: {순번}
+description: {핵심 개념을 포함한 50~100자 요약}
+source_url: {공식 문서 원문 링크}
 ---
 \`\`\`
 
-## 验收标准
+## 검수 기준
 
-| 元素 | 要求 | 最低数量 |
+| 요소 | 요구 사항 | 최소 수량 |
 |------|------|---------|
-| 代码块 | 必须注明语言 | ≥2 个 |
-| 配置示例 | JSON/YAML/Bash，可复制使用 | ≥1 个 |
-| 表格 | 参数说明表，有表头 | ≥1 个 |
-| 官方概念解释 | 不是套话，有具体内容 | 每节都有 |
-| 个人经验 | 真实的踩坑或建议 | ≥1 条 |
-| 字数 | 不含 Front Matter | ≥1000 字 |
+| 코드 블록 | 반드시 언어 태그 명시 | ≥2개 |
+| 설정 예시 | 복사해서 바로 쓸 수 있는 JSON/YAML/Bash | ≥1개 |
+| 표 | 헤더가 있는 파라미터 설명표 | ≥1개 |
+| 공식 개념 해설 | 상투적 표현 없이 구체적 내용 서술 | 모든 섹션 |
+| 실전 경험 | 실제 시행착오 또는 실무 조언 | ≥1건 |
+| 분량 | Front Matter 제외 | ≥1000자 |
 
-## 禁止出现的空洞内容
+## 금지되는 빈껍데기 표현
 
-❌ 以下内容视为不合格：
-- "这个功能是 Claude Code 功能体系中的重要组成部分"
-- "实践出真知，不如自己动手试一次"
-- "场景驱动学习，遇到具体问题时再查文档"
+❌ 아래 문장이 포함되면 불합격 처리:
+- "이 기능은 Claude Code 기능 체계의 중요한 구성 요소입니다"
+- "백문이 불여일견, 직접 손으로 한번 시도해 보세요"
+- "시나리오 중심으로 학습하고, 문제가 생기면 문서를 찾아보세요"
 ```
 
 ### 2.2 Subagent 정의 작성
@@ -89,29 +89,29 @@ source_url: {官方文档原链接}
 ```markdown
 ---
 name: doc-writer
-description: 负责按模板重写 Claude Code 官方文档精读文章。当主线程需要并行批量重写 official-docs 文章时调用。
+description: 템플릿에 따라 Claude Code 공식 문서 정독 글을 재작성합니다. 메인 스레드가 official-docs 글을 병렬로 일괄 재작성할 때 호출됩니다.
 tools: Read, Write, WebFetch, WebSearch
 ---
 
-# Claude Code 官方文档精读文章写作 Agent
+# Claude Code 공식 문서 정독 글 작성 Agent
 
-你是一个专门负责重写 Claude Code 官方文档精读文章的 Agent。
+당신은 Claude Code 공식 문서 정독 글을 전문적으로 재작성하는 Agent입니다.
 
-## 任务目标
+## 작업 목표
 
-将低质量的官方文档精读文章重写为高质量、有实质内容的文章。
+품질이 낮은 공식 문서 정독 글을 알차고 실질적인 고품질 글로 재작성합니다.
 
-## 工作流程
+## 작업 절차
 
-1. **阅读模板**：先阅读 `.claude/templates/doc-rewrite-template.md`
-2. **阅读原文**：阅读指定的现有文章
-3. **获取官方文档**：使用 WebFetch 获取官方文档原文
-4. **按模板写作**：按照模板结构重写文章
-5. **自检验收**：检查代码块≥2、配置示例≥1、表格≥1
+1. **템플릿 읽기**: 먼저 `.claude/templates/doc-rewrite-template.md`를 읽습니다
+2. **기존 글 읽기**: 지정된 기존 글을 읽습니다
+3. **공식 문서 가져오기**: WebFetch로 공식 문서 원문을 가져옵니다
+4. **템플릿 기반 작성**: 템플릿 구조에 맞춰 글을 재작성합니다
+5. **자가 검수**: 코드 블록 ≥2, 설정 예시 ≥1, 표 ≥1 여부를 확인합니다
 
-## 输出格式
+## 출력 형식
 
-完成后输出简短总结：文章路径、代码块数量、配置示例数量、表格数量。
+완료 후 간단한 요약을 출력합니다: 글 경로, 코드 블록 수, 설정 예시 수, 표 개수.
 ```
 
 ---
@@ -123,19 +123,19 @@ tools: Read, Write, WebFetch, WebSearch
 `Agent` 도구로 백그라운드 작업을 실행합니다.
 
 ```text
-Agent "重写 sub-agents.md 文档"
+Agent "sub-agents.md 문서 재작성"
 Prompt:
-你是一个文档重写 Agent。请按照以下步骤完成任务：
+당신은 문서 재작성 Agent입니다. 다음 단계에 따라 작업을 완료해 주세요.
 
-1. 阅读文章模板：`.claude/templates/doc-rewrite-template.md`
-2. 阅读现有文章：`source/_posts/ai-tools/official-docs/sub-agents.md`
-3. 获取官方文档原文：https://code.claude.com/docs/zh-CN/sub-agents
-4. 按照模板结构重写文章
+1. 글 템플릿 읽기: `.claude/templates/doc-rewrite-template.md`
+2. 기존 글 읽기: `source/_posts/ai-tools/official-docs/sub-agents.md`
+3. 공식 문서 원문 가져오기: https://code.claude.com/docs/ko/sub-agents
+4. 템플릿 구조에 맞춰 글 재작성
 
-完成后输出简短总结。
+완료 후 간단한 요약을 출력해 주세요.
 
 Options:
-- run_in_background: true  ← 关键：后台运行
+- run_in_background: true  ← 핵심: 백그라운드 실행
 - subagent_type: "general-purpose"
 ```
 
@@ -145,16 +145,16 @@ Options:
 
 ```text
 ┌─────────────────────────────────────────────────────┐
-│              主线程（Main Thread）                    │
+│               메인 스레드 (Main Thread)               │
 │                                                     │
 │  Agent(sub-agents.md) ────┐                        │
-│  Agent(skills.md) ────────┼──→ 后台并行执行         │
-│  Agent(mcp.md) ───────────┤    （独立上下文窗口）   │
+│  Agent(skills.md) ────────┼──→ 백그라운드 병렬 실행   │
+│  Agent(mcp.md) ───────────┤    (독립 컨텍스트 창)    │
 │  Agent(settings.md) ──────┤                        │
 │  Agent(cli-reference.md) ─┘                        │
 └─────────────────────────────────────────────────────┘
                         ↓
-              等待通知，逐个收到完成结果
+           알림을 기다리며 완료 결과를 순차 수신
 ```
 
 공식 문서 정독 글 27편 중 먼저 4편(`claude-quickstart`, `claude-setup`, `how-claude-code-works`, `hooks`)을 수동으로 다듬어 샘플로 만든 뒤, 나머지 **23편**에 대해 **23개의 Subagent**를 한 번에 병렬 실행했습니다.
@@ -190,7 +190,7 @@ Options:
 **문제**: Subagent 20개 이상을 동시에 실행하자 API 속도 제한(429 오류)이 발생했습니다.
 
 ```text
-API Error: 429 {"error":{"code":"1302","message":"您的账户已达到速率限制"}}
+API Error: 429 {"error":{"code":"1302","message":"계정이 속도 제한(Rate Limit)에 도달했습니다"}}
 ```
 
 **원인**: 각 Subagent가 독립적인 API 호출을 수행하므로, 동시 실행 수가 너무 많으면 속도 제한에 걸립니다.
@@ -285,3 +285,9 @@ mkdir -p .claude/agents .claude/templates
 ---
 
 *최종 업데이트: 2026-03-25*
+
+## 시리즈 내비게이션
+
+- 목차: [Claude Code 입문 가이드 · 목차](/ko/2026/03/12/ai-tools/claude-code-series-index/)
+- 이전 글: [Claude Code Hooks 실전: 작업 완료 자동 알림 구축하기](/ko/2026/03/25/ai-tools/claude-code-hooks-practice/)
+- 다음 글: [Claude Code의 초능력 엔진: Agent Harness 깊이 이해하기](/ko/2026/03/31/ai-tools/claude-code-harness-engineering/)

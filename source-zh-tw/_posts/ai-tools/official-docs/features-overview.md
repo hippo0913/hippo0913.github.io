@@ -10,7 +10,7 @@ series: claude-code
 series_index: 26
 description: Claude Code 內建工具涵蓋大多數開發任務，但你還可以透過 CLAUDE.md、Skills、Subagents、MCP、Hooks、Plugins 等擴充層來客製化它。本文幫你釐清 7 大擴充功能的作用、差異、優先順序與上下文成本。
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/features-overview
+source_url: https://code.claude.com/docs/zh-TW/features-overview
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的第一篇。先理解擴充功能的整體架構，才能知道什麼時候該用什麼工具。
@@ -282,6 +282,6 @@ A: 在工作階段中輸入 `/` 可以看到所有可用 Skill 的清單。如�
 
 ---
 
-*本文精讀自 [Extend Claude Code](https://code.claude.com/docs/zh-CN/features-overview)*
+*本文精讀自 [Extend Claude Code](https://code.claude.com/docs/zh-TW/features-overview)*
 
 *最後更新：2026-03-31*

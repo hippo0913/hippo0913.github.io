@@ -34,23 +34,23 @@ cover: /img/antigravity/adv-03-cover.webp
 
 ```text
 app-cloud/
-├── AGENTS.md                       # 仓库通用说明
-├── scripts/                        # 所有工具共用的确定性工程脚本
-│   ├── dev-runtime.py              # 统一进本机 K3s Pod 执行编译/lint/测试
-│   ├── k8s-local-host.py           # 解析本机物理网卡 LAN IP
-│   ├── hook-command-policy.py      # 双协议（--protocol codex|agy）禁宿主机编译
-│   └── hook-docs-sidebar.py        # 双协议按路径指纹增量同步文档侧边栏
-├── .agent/                         # AGY 专属，完全不依赖 .codex / .claude
-│   ├── hooks.json                  # 挂载根目录 scripts/hook-*.py --protocol agy
+├── AGENTS.md                       # リポジトリ共通ガイド
+├── scripts/                        # 全ツールで共用する決定論的エンジニアリングスクリプト
+│   ├── dev-runtime.py              # ローカル K3s Pod 内でビルド／lint／テストを統一実行
+│   ├── k8s-local-host.py           # ホスト物理 NIC の LAN IP を解決
+│   ├── hook-command-policy.py      # デュアルプロトコル（--protocol codex|agy）でホスト直接ビルドを禁止
+│   └── hook-docs-sidebar.py        # デュアルプロトコルでパス指紋ベースにドキュメントサイドバーを増分同期
+├── .agent/                         # AGY 専用、.codex / .claude には一切依存しない
+│   ├── hooks.json                  # ルートの scripts/hook-*.py --protocol agy をマウント
 │   ├── rules/
-│   │   ├── agy-workspace.md        # trigger: always_on，隔离边界与技能路由
-│   │   └── auto-lint-after-edit.md # trigger: always_on，改完代码串行 lint 门禁
-│   ├── skills/                     # 项目专属技能（proj-review / proj-jira 等）
+│   │   ├── agy-workspace.md        # trigger: always_on、分離境界とスキルルーティング
+│   │   └── auto-lint-after-edit.md # trigger: always_on、コード変更後の直列 lint ゲート
+│   ├── skills/                     # プロジェクト専用スキル（proj-review / proj-jira など）
 │   └── plugins/
-│       └── local-k3s-mcp/          # 项目级只读 PG / Redis MCP 插件
-├── .codex/                         # 同事维护，AGY 禁止读取与修改
-├── .claude/                        # 同事维护，AGY 禁止读取与修改
-└── .cursor/                        # 同事维护，AGY 禁止读取与修改
+│       └── local-k3s-mcp/          # プロジェクト単位の読み取り専用 PG / Redis MCP プラグイン
+├── .codex/                         # 同僚が管理、AGY からの読み取り・編集を禁止
+├── .claude/                        # 同僚が管理、AGY からの読み取り・編集を禁止
+└── .cursor/                        # 同僚が管理、AGY からの読み取り・編集を禁止
 ```
 
 ### 1. `trigger: always_on` で分離ルールをコンテキストへ常時固定する
@@ -60,24 +60,24 @@ app-cloud/
 ```markdown
 ---
 trigger: always_on
-description: 项目下 Antigravity (AGY) 专属隔离边界与本地运行约束
+description: プロジェクト内の Antigravity (AGY) 専用分離境界とローカル実行制約
 ---
 
-# AGY 项目隔离与运行规则
+# AGY プロジェクト分離および実行ルール
 
-1. **完全不依赖 Codex / Claude**：
-   - AGY 专属规则、技能、Hook 与插件统一维护在 `.agent/`，公共工程脚本统一调用 `scripts/`。
-   - 禁止读取、依赖或引用 `.codex/`、`.claude/` 中的任何脚本、Hook、技能或产物。
-   - 不擅自修改同事维护的 `.codex/`、`.claude/`、`.cursor/`。
-2. **本机运行环境（K3s 优先，文档 Docker 例外）**：
-   - 业务编译、lint、测试均通过 `python3 scripts/dev-runtime.py exec <service> ...` 在 K3s Pod 内执行；非文档用途禁止使用 Docker/Compose。
-3. **技能路由优先于全局通用技能**：
-   - 代码审查优先用项目技能 `proj-review`（高于全局 `code-review`）。
-   - 业务提交与 MR 优先用项目技能 `proj-jira`（高于全局 `git-commit`），遵守提交格式规范。
-4. **项目级 MCP（`local-k3s-mcp`）使用边界**：
-   - `local-k3s-mcp_db` 已强制只读且限 100 行；`local-k3s-mcp_redis` 默认仅执行只读查询（`get`、`list`）。
-5. **沙箱命令形态**：
-   - 保持固定字面前缀（如 `python3 scripts/dev-runtime.py exec ...`），避免不必要的 `$()`、变量展开或包装器，方便沙箱授权前缀复用、减少重复确认。
+1. **Codex / Claude に一切依存しない**：
+   - AGY 専用のルール・スキル・Hook・プラグインは `.agent/` に集約し、共通エンジニアリングスクリプトは `scripts/` を呼び出す。
+   - `.codex/`、`.claude/` 配下のスクリプト・Hook・スキル・成果物の読み取り・依存・参照を禁止する。
+   - 同僚が管理する `.codex/`、`.claude/`、`.cursor/` を無断で変更しない。
+2. **ローカル実行環境（K3s 優先、ドキュメント用 Docker のみ例外）**：
+   - 業務コードのビルド・lint・テストはすべて `python3 scripts/dev-runtime.py exec <service> ...` で K3s Pod 内で実行し、ドキュメント以外の用途では Docker/Compose を禁止する。
+3. **プロジェクトスキルのルーティングをグローバル汎用スキルより優先**：
+   - コードレビューはプロジェクトスキル `proj-review` を優先する（グローバル `code-review` より上位）。
+   - 業務コミットおよび MR はプロジェクトスキル `proj-jira` を優先し（グローバル `git-commit` より上位）、コミット規約を遵守する。
+4. **プロジェクト単位 MCP（`local-k3s-mcp`）の利用境界**：
+   - `local-k3s-mcp_db` は読み取り専用かつ最大 100 行に強制制限済み、`local-k3s-mcp_redis` は原則読み取り専用クエリ（`get`、`list`）のみ実行する。
+5. **サンドボックスコマンド形状**：
+   - 固定のリテラルプレフィックス（例：`python3 scripts/dev-runtime.py exec ...`）を維持し、不要な `$()`・変数展開・ラッパーを避けることで、サンドボックスのプレフィックス承認を再利用し確認回数を減らす。
 ```
 
 ### 2. コード編集直後に直列で Lint を走らせる（`auto-lint-after-edit.md`）

@@ -10,7 +10,7 @@ series: claude-code
 series_index: 3
 description: "Lecture approfondie de la documentation Démarrage rapide de Claude Code : comparaison des trois méthodes d'installation, choix parmi cinq types de comptes, différences entre mode interactif et commandes ponctuelles, et chemin le plus court de l'installation jusqu'à votre première tâche réussie."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/quickstart
+source_url: https://code.claude.com/docs/fr/quickstart
 ---
 
 > 💬 hippo : Voici le deuxième article de la série « Lecture approfondie de la documentation officielle de Claude Code ». La page Démarrage rapide est la première à consulter une fois l'installation terminée — avec un seul objectif : mener à bien une vraie tâche en 5 à 10 minutes pour prendre l'outil en main.
@@ -202,6 +202,6 @@ L'essentiel du démarrage rapide tient en trois étapes : installer, se connecte
 
 ---
 
-*Article basé sur la lecture approfondie de [Documentation officielle Claude Code — Démarrage rapide](https://code.claude.com/docs/zh-CN/quickstart)*
+*Article basé sur la lecture approfondie de [Documentation officielle Claude Code — Démarrage rapide](https://code.claude.com/docs/fr/quickstart)*
 
 *Dernière mise à jour : 2026-03-31*

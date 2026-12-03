@@ -10,7 +10,7 @@ series: claude-code
 series_index: 15
 description: "La extensión de VS Code es la interfaz gráfica recomendada para Claude Code: ofrece diffs en línea, referencias de archivos con @-mentions, aprobación de planes en modo Plan, reversión mediante checkpoints y un servidor MCP integrado en el IDE."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/vs-code
+source_url: https://code.claude.com/docs/es/vs-code
 ---
 
 > 💬 hippo: Este artículo forma parte de la serie de lectura a fondo de la documentación oficial de Claude Code.
@@ -82,21 +82,21 @@ Una vez completada la instalación, aparecerá el panel de Claude en el lado der
 El símbolo `@` es el mecanismo principal para proporcionar contexto preciso a Claude y admite varios formatos de referencia:
 
 ```markdown
-<!-- 模糊匹配文件名 -->
-> 解释 @auth 的逻辑
-<!-- 匹配 auth.js, AuthService.ts, authentication.py 等 -->
+<!-- Coincidencia difusa por nombre de archivo -->
+> Explica la lógica de @auth
+<!-- Coincide con auth.js, AuthService.ts, authentication.py, etc. -->
 
-<!-- 引用整个文件夹（末尾加斜杠） -->
-> @src/components/ 里有什么组件
+<!-- Referenciar una carpeta completa (añadir barra al final) -->
+> Qué componentes hay dentro de @src/components/
 
-<!-- 指定行号范围 -->
-> @app.ts#5-10 这几行代码什么意思
+<!-- Indicar un rango de líneas -->
+> Qué hacen estas líneas de @app.ts#5-10
 
-<!-- 引用大型 PDF 并指定页码 -->
-> @report.pdf#1-5 总结前 5 页内容
+<!-- Referenciar un PDF grande indicando páginas -->
+> Resume las primeras 5 páginas de @report.pdf#1-5
 
-<!-- 引用终端输出 -->
-> @terminal:build 看看构建报了什么错
+<!-- Referenciar la salida de la terminal -->
+> Revisa qué error arrojó la compilación en @terminal:build
 ```
 
 **Atajos útiles:**
@@ -376,6 +376,6 @@ La extensión de VS Code es la forma recomendada de usar Claude Code: los diffs 
 
 ---
 
-*Artículo basado en la lectura a fondo de [Usar Claude Code en VS Code](https://code.claude.com/docs/zh-CN/vs-code)*
+*Artículo basado en la lectura a fondo de [Usar Claude Code en VS Code](https://code.claude.com/docs/es/vs-code)*
 
 *Última actualización: 2026-03-31*

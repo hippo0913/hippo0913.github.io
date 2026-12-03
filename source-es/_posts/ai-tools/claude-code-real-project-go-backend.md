@@ -28,28 +28,28 @@ Antes de escribir una sola línea de código, le pedí a Claude que generara un 
 **Mal ejemplo de CLAUDE.md** (demasiado vago; Claude te hará preguntas una y otra vez):
 
 ```markdown
-# 项目
-Go 后端项目，代码写好一点。
+# Proyecto
+Proyecto backend en Go; escribe buen código.
 ```
 
 **Buen ejemplo de CLAUDE.md** (concreto y ejecutable):
 
 ```markdown
-# 项目信息
-- 语言: Go 1.22
-- 框架: Gin
-- 数据库: PostgreSQL (GORM)
-- 项目结构: 按 handler / service / repository / model 分层
+# Información del proyecto
+- Lenguaje: Go 1.22
+- Framework: Gin
+- Base de datos: PostgreSQL (GORM)
+- Estructura del proyecto: arquitectura en capas handler / service / repository / model
 
-# 代码规范
-- 错误处理: 使用 internal/errors 包的自定义错误类型
-- 日志: 使用 internal/logger，不直接用 fmt.Println
-- 命名: Go 标准命名规范，handler 用 XxxHandler，service 用 XxxService
+# Convenciones de código
+- Manejo de errores: usar tipos de error personalizados del paquete internal/errors
+- Logs: usar internal/logger, no llamar directamente a fmt.Println
+- Nomenclatura: convenciones estándar de Go; handler como XxxHandler, service como XxxService
 
-# 注意事项
-- 所有 API 必须经过 auth 中间件
-- 数据库操作通过 repository 层，handler 不直接调 GORM
-- 配置项从环境变量读取，不硬编码
+# Restricciones clave
+- Todas las API deben pasar por el middleware auth
+- El acceso a base de datos pasa por la capa repository; los handlers no llaman a GORM directamente
+- Toda la configuración se lee desde variables de entorno, sin valores hardcodeados
 ```
 
 La diferencia es clara: una instrucción genérica como «escribe buen código» no sirve de nada, mientras que una regla concreta como «todas las APIs deben pasar por el middleware de auth» sí acota el comportamiento de Claude. Redactar este `CLAUDE.md` me llevó 10 minutos, pero me ahorró idas y vueltas repetitivas en todos los pasos siguientes.

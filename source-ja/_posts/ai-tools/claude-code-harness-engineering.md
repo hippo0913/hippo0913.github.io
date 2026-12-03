@@ -31,7 +31,7 @@ Claude Code を使ったことがある方なら、きっとこんな経験が�
 中核となる数式は次のとおりです。
 
 ```text
-编码智能体 = AI 模型 + Harness（脚手架/运行环境）
+コーディングエージェント = AI モデル + Harness（足場／実行環境）
 ```
 
 たとえるなら、LLM は極めて優秀だが記憶喪失のエンジニアのようなものです。目を覚ますたびに、直前まで何をしていたのかを忘れています。Harness とは、そのエンジニアのために用意された作業台、プロジェクト管理ツール、引き継ぎドキュメント、チェックリストの集合体であり、破綻せずに継続して仕事を進められるようにする仕組みです。
@@ -121,14 +121,14 @@ bash init.sh
 第 2 の進化は、敵対的生成ネットワーク（GAN）の発想を取り入れたものです。ここでの核心的な洞察は、**モデルに自分自身の仕事を評価させると、無意識のうちに甘い判定をしてしまう**という点にあります。解決策は、「作る役」と「評価する役」を別々の Agent に分離することです。
 
 ```text
-用户一句话需求
+ユーザーからのひと言の要望
     ↓
-Planner（规划器）→ 展开为完整产品规格
+Planner（プランナー）→ 完全なプロダクト仕様へ展開
     ↓
-Generator（生成器）→ 一个特性一个特性地实现
+Generator（ジェネレーター）→ 機能を 1 つずつ順番に実装
     ↓
-Evaluator（评估器）→ 用 Playwright 实际操作应用，逐项打分
-    ↓ 不通过则反馈给 Generator 迭代
+Evaluator（評価者）→ Playwright で実アプリを操作し、項目ごとに採点
+    ↓ 不合格なら Generator にフィードバックして反復修正
 ```
 
 実測データが、その違いを雄弁に物語っています。「2D レトロゲーム制作ツール」を例に比較してみましょう。
@@ -204,9 +204,8 @@ Anthropic は記事の締めくくりに、実に味わい深い一節を残し�
 
 ---
 
-## 関連記事
+## シリーズナビゲーション
 
-- [連載目次：Claude Code 入門ガイド](/ja/2026/03/12/ai-tools/claude-code-series-index/)
-- [Claude Code を使いこなす：私のベストプラクティス総まとめ](/ja/2026/03/12/ai-tools/claude-code-best-practice/)
-- [Claude Code Hooks 実践：タスク完了時の自動通知](/ja/2026/03/25/ai-tools/claude-code-hooks-practice/)
-- [Claude Code Subagent 実践：ブログ記事 20 本を並列リライト](/ja/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- 目次：[Claude Code 入門ガイド · 目次](/ja/2026/03/12/ai-tools/claude-code-series-index/)
+- 前の記事：[Claude Code Subagent 実践：20 本のブログ記事を並列リライト](/ja/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- 関連シリーズ：[Claude Code 実践応用 · 目次](/ja/2026/04/07/ai-tools/claude-code-advanced-series-index/)（実プロジェクト実践・落とし穴の振り返り・日々の運用ノウハウ全 10 回）

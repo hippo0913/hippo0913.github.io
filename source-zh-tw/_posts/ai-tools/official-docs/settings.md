@@ -10,7 +10,7 @@ series: claude-code
 series_index: 13
 description: Claude Code 的設定系統透過五層優先順序，實現企業管控、團隊協作與個人客製化的平衡。本文精讀設定作用域、權限規則、沙盒隔離與外掛系統等核心機制。
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/settings
+source_url: https://code.claude.com/docs/zh-TW/settings
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的其中一篇。
@@ -380,6 +380,6 @@ Claude Code 的設定系統透過五層優先順序，實現了「企業管控 +
 
 ---
 
-*本文精讀自 [Claude Code 設定 - Claude Code 官方文件](https://code.claude.com/docs/zh-CN/settings)*
+*本文精讀自 [Claude Code 設定 - Claude Code 官方文件](https://code.claude.com/docs/zh-TW/settings)*
 
 *最後更新：2026-04-09*

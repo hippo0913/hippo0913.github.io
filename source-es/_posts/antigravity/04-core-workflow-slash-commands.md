@@ -80,7 +80,7 @@ flowchart TD
 Un detalle práctico muy útil: si necesitaste una docena de turnos con `/grill-me` para cerrar el diseño, el historial habrá acumulado un montón de alternativas descartadas. Antes de pasar a `/plan`, ejecuta una compactación enfocada:
 
 ```text
-/compact 只保留最终敲定的 5 条设计结论与接口约束，丢弃前面讨论过的备选方案
+/compact Conserva únicamente las 5 conclusiones de diseño acordadas y los contratos de interfaz; descarta las alternativas descartadas anteriormente
 ```
 
 Así conservas intactos los acuerdos finales sin que las opciones rechazadas contaminen la fase de programación.
@@ -127,11 +127,11 @@ Además, `/goal` no tiene un límite rígido de iteraciones. Si el objetivo est�
 Esta es la plantilla que reutilizo habitualmente para tareas largas desatendidas:
 
 ```text
-/goal 将 src/orders/ 下所有同步状态更新重构为事件驱动，满足以下条件才算完成：
-1. 范围与终点：仅修改 src/orders/ 与 tests/orders/，补齐状态流转单元测试；
-2. 执行节奏：每迁完一个子模块跑一次对应单测，通过后再动下一个；
-3. 红线约束：禁止修改外部 API 响应字段、数据库 migration 文件和 package.json 依赖；
-4. 验收标准：运行 `pnpm test tests/orders`、`pnpm typecheck` 与 `pnpm lint` 全部退出码 0，且 `git diff --stat` 无无关文件变动。
+/goal Refactoriza todas las actualizaciones síncronas de estado en src/orders/ a un modelo orientado a eventos; se considera completado solo cuando se cumpla todo lo siguiente:
+1. Alcance y destino: modifica únicamente src/orders/ y tests/orders/, completando las pruebas unitarias de transiciones de estado;
+2. Ritmo de ejecución: tras migrar cada submódulo, ejecuta sus pruebas unitarias y avanza al siguiente solo si pasan;
+3. Líneas rojas: prohibido modificar campos de respuesta de la API externa, archivos de migration de base de datos o dependencias de package.json;
+4. Criterio de aceptación: `pnpm test tests/orders`, `pnpm typecheck` y `pnpm lint` salen todos con código 0 y `git diff --stat` no muestra archivos ajenos al alcance.
 ```
 
 Revisar primero manualmente el documento de `/plan` y pasar después estos cuatro elementos a `/goal` eleva la tasa de éxito en un orden de magnitud frente a lanzarlo a ciegas.

@@ -28,28 +28,28 @@ cover: /img/covers/claude-practice.webp
 **잘못된 CLAUDE.md 예시**(너무 추상적이어서 Claude가 계속 되묻게 됩니다):
 
 ```markdown
-# 项目
-Go 后端项目，代码写好一点。
+# 프로젝트
+Go 백엔드 프로젝트입니다. 코드를 깔끔하게 작성해 주세요.
 ```
 
 **올바른 CLAUDE.md 예시**(구체적이고 실행 가능합니다):
 
 ```markdown
-# 项目信息
-- 语言: Go 1.22
-- 框架: Gin
-- 数据库: PostgreSQL (GORM)
-- 项目结构: 按 handler / service / repository / model 分层
+# 프로젝트 정보
+- 언어: Go 1.22
+- 프레임워크: Gin
+- 데이터베이스: PostgreSQL (GORM)
+- 프로젝트 구조: handler / service / repository / model 계층 분리
 
-# 代码规范
-- 错误处理: 使用 internal/errors 包的自定义错误类型
-- 日志: 使用 internal/logger，不直接用 fmt.Println
-- 命名: Go 标准命名规范，handler 用 XxxHandler，service 用 XxxService
+# 코드 컨벤션
+- 에러 처리: internal/errors 패키지의 커스텀 에러 타입 사용
+- 로깅: internal/logger 사용, fmt.Println 직접 호출 금지
+- 네이밍: Go 표준 네이밍 규칙 준수, handler는 XxxHandler, service는 XxxService
 
-# 注意事项
-- 所有 API 必须经过 auth 中间件
-- 数据库操作通过 repository 层，handler 不直接调 GORM
-- 配置项从环境变量读取，不硬编码
+# 주의 사항
+- 모든 API는 반드시 auth 미들웨어를 통과할 것
+- 데이터베이스 접근은 repository 계층을 통하며 handler에서 GORM 직접 호출 금지
+- 설정값은 환경 변수에서 읽고 하드코딩 금지
 ```
 
 차이는 분명합니다. "코드를 잘 작성해 달라"는 두루뭉술한 말은 아무 쓸모가 없지만, "모든 API는 auth 미들웨어를 거쳐야 한다" 같은 구체적인 규칙은 Claude의 동작을 확실하게 제어합니다. 이 CLAUDE.md를 작성하는 데 10분이 걸렸지만, 이후 모든 단계에서 반복적인 커뮤니케이션 비용을 크게 줄여 주었습니다.

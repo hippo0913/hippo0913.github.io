@@ -10,7 +10,7 @@ series: claude-code
 series_index: 8
 description: "Claude Code에는 두 가지 메모리 시스템이 있습니다. CLAUDE.md(직접 작성하는 지침)와 자동 메모리(Claude가 스스로 기록하는 노트)입니다. 두 시스템의 차이와 활용법을 이해하면 Claude가 세션을 넘어 프로젝트와 개발 선호도를 일관되게 유지할 수 있습니다."
 cover: /img/covers/claude-workflow.webp
-source_url: https://code.claude.com/docs/zh-CN/memory
+source_url: https://code.claude.com/docs/ko/memory
 ---
 
 > 💬 hippo: 모든 Claude Code 세션은 "기억이 없는 상태"에서 시작합니다. Claude가 프로젝트 컨벤션, 코딩 습관, 자주 쓰는 명령어를 기억하게 만들고 싶으신가요? 이 글에서는 Claude에게 "기억력"을 부여하는 방법을 다룹니다.
@@ -53,12 +53,12 @@ Claude Code는 현재 작업 디렉터리에서 **디렉터리 트리를 따라 
 **HTML 주석의 특수 동작**: 블록 수준의 HTML 주석(`<!-- ... -->`)은 Claude의 컨텍스트에 주입되기 전에 제거되지만, 코드 블록 내부의 주석은 그대로 유지됩니다. 따라서 `CLAUDE.md` 안에 사람(유지보수 담당자)을 위한 메모를 남겨도 Claude의 컨텍스트 토큰을 소모하지 않습니다.
 
 ```markdown
-<!-- 这是给人看的笔记，不会消耗 Claude 的上下文 token -->
-<!-- 可以写维护提醒、TODO 等，比如：这个文件上次更新于 2026-03 -->
+<!-- 사람이 읽는 메모로, Claude의 컨텍스트 토큰을 소비하지 않습니다 -->
+<!-- 유지보수 알림, TODO 등을 적을 수 있습니다. 예: 마지막 업데이트 2026-03 -->
 
-## 构建命令
-- 开发：`npm run dev`
-- 测试：`npm test`
+## 빌드 명령어
+- 개발: `npm run dev`
+- 테스트: `npm test`
 ```
 
 #### 다른 디렉터리에서 로드하기(--add-dir 플래그)
@@ -89,15 +89,15 @@ CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 claude --add-dir ../shared-config
 `CLAUDE.md`에서는 `@path` 문법으로 외부 파일을 가져올 수 있습니다.
 
 ```markdown
-# 项目概述
-参见 @README.md 了解项目背景
-参见 @package.json 了解可用命令
+# 프로젝트 개요
+프로젝트 배경은 @README.md 참조
+사용 가능한 명령어는 @package.json 참조
 
-# 详细规范
-- Git 工作流：@docs/git-workflow.md
-- API 设计：@docs/api-design.md
+# 상세 규칙
+- Git 워크플로우: @docs/git-workflow.md
+- API 설계: @docs/api-design.md
 
-# 个人偏好（不提交到 git）
+# 개인 선호 설정 (git에 커밋하지 않음)
 - @~/.claude/my-preferences.md
 ```
 
@@ -174,10 +174,10 @@ paths:
 
 ```text
 ~/.claude/projects/<project>/memory/
-├── MEMORY.md          # 索引文件，每次会话加载前 200 行
-├── debugging.md       # 调试相关笔记
-├── api-conventions.md # API 约定
-└── patterns.md        # 发现的代码模式
+├── MEMORY.md          # 인덱스 파일, 매 세션 시작 시 상위 200줄 로드
+├── debugging.md       # 디버깅 관련 메모
+├── api-conventions.md # API 컨벤션
+└── patterns.md        # 발견된 코드 패턴
 ```
 
 핵심 포인트는 다음과 같습니다.
@@ -296,6 +296,6 @@ claude --append-system-prompt "输出必须是 JSON 格式，不要包含 markdo
 
 ---
 
-*이 글은 [Claude가 프로젝트를 기억하는 방식](https://code.claude.com/docs/zh-CN/memory)을 정독하고 정리한 내용입니다.*
+*이 글은 [Claude가 프로젝트를 기억하는 방식](https://code.claude.com/docs/ko/memory)을 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

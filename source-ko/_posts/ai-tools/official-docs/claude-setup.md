@@ -10,7 +10,7 @@ series: claude-code
 series_index: 4
 description: "Claude Code의 시스템 요구 사항, 멀티 플랫폼 설치 방법, 자동 업데이트 설정, 버전 관리 및 제거 방법을 정리합니다."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/setup
+source_url: https://code.claude.com/docs/ko/setup
 ---
 
 > 💬 hippo: 이 글은 시리즈의 네 번째 편입니다. 설치는 단순해 보이지만 몇 가지 핵심 선택지가 있습니다. 네이티브 설치를 쓸지 npm을 쓸지, 업데이트 정책은 어떻게 설정할지 고민될 수 있습니다. 이 글에서 올바른 결정을 내릴 수 있도록 정리해 드립니다.
@@ -289,6 +289,6 @@ A: 설치 스크립트에 버전 번호를 지정해 설치합니다(`curl -fsSL
 
 ---
 
-*이 글은 [Claude Code 공식 문서 - 설치 및 설정](https://code.claude.com/docs/zh-CN/setup)을 정독하고 정리한 내용입니다.*
+*이 글은 [Claude Code 공식 문서 - 설치 및 설정](https://code.claude.com/docs/ko/setup)을 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-04-09*

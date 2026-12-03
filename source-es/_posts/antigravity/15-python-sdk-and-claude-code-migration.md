@@ -303,4 +303,4 @@ Con este artículo completamos las 15 entregas de la serie. No hace falta config
 
 - Índice: [Guía Práctica de Google Antigravity (AGY) · Índice de la Serie](/es/2026/11/28/antigravity/antigravity-series-index/)
 - Anterior: [Motor de permisos, sandbox de terminal a nivel de SO y gobernanza empresarial](/es/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/)
-- Lectura recomendada: [Google Antigravity (AGY) Ingeniería en Práctica · Índice de la Serie (5 entregas)](/es/2026/11/28/antigravity/antigravity-advanced-series-index/) — Implementa aislamiento de sesiones multirrepositorio, proxy de carga diferida para MCP, Hooks de doble protocolo y respaldo entre máquinas con un solo comando.
+- Lectura recomendada: [Google Antigravity (AGY) Ingeniería en Práctica · Índice de la Serie (6 entregas)](/es/2026/11/28/antigravity/antigravity-advanced-series-index/) — Implementa aislamiento de sesiones multirrepositorio, proxy de carga diferida para MCP, Hooks de doble protocolo y respaldo entre máquinas con un solo comando.

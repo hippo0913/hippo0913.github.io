@@ -18,19 +18,19 @@
       "synced_at": "2026-12-03T06:11:01Z"
     },
     "antigravity/antigravity-series-index.md": {
-      "source_sha256": "92cd0f45811a71ff26295701a51dbfff9c3cd3ba4b5bdc6fd0d6e64e14d3fd30",
-      "target_sha256": "97c0ad0356316e7422d7ed6d9ce0ebac1738f5c74456bb5e9621bb5523284642",
-      "synced_at": "2026-12-03T06:16:42Z"
+      "source_sha256": "89ee873fa0f1b2529c0609cec387ad45e56e307dbd67e172baec6155759c3836",
+      "target_sha256": "340db9a3759286e06e1cabc44448a0e829b1689a4f44ca3ba3a45835aff543bc",
+      "synced_at": "2026-12-03T11:21:20Z"
     },
     "ai-tools/claude-code-advanced-series-index.md": {
-      "source_sha256": "52a0195d5a610c4ce0477cd0b26f94e2037043f60754cab2cecae21e5023f1d4",
-      "target_sha256": "3e5ae0b59e54c47b212bac1bebd5c8adaa5c4ba7076a123dd3d7f4f65dd1059d",
-      "synced_at": "2026-12-03T07:06:31Z"
+      "source_sha256": "d3cbdc2c7e8f8ab19f387648f7c59ec2676d729e1d800d4d50c3246464617fa4",
+      "target_sha256": "36fe479f59f2fcf87f99ce102fd35c735d23cf7af35bbb49814904896efb9b4d",
+      "synced_at": "2026-12-03T11:21:20Z"
     },
     "ai-tools/claude-code-series-index.md": {
-      "source_sha256": "6269b7df2a0bddce6af5c231dec2173eee5f031476b27c6609a33678b03c2a4c",
-      "target_sha256": "6984034c7602ff6e67e2b3b454f605641235e06e3ecb8606b3b5f34866f5ee3f",
-      "synced_at": "2026-12-03T07:41:49Z"
+      "source_sha256": "36c7c2b3710ca87810d03be028cf66ed2a78198b65b317d07d0dac69ef0ee891",
+      "target_sha256": "37f4e1c2f2c320abcbbaca77db174bc2551794ec9e0401a5a36c23ed7bbe15bc",
+      "synced_at": "2026-12-03T11:21:20Z"
     },
     "antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp.md": {
       "source_sha256": "de0f788057da65d801dadba9b9f4bc4e2ebe400d2b5429a9eb0f0bddfd17408d",
@@ -123,9 +123,9 @@
       "synced_at": "2026-12-03T08:26:44Z"
     },
     "antigravity/15-python-sdk-and-claude-code-migration.md": {
-      "source_sha256": "1433f635c940a180f46b7134b7781302897f37daef99b65f7b4529dc7f85225a",
-      "target_sha256": "dd12272042f327387c6ab1596960070dad031dde91a22e73dfda2f1c7eb0cd14",
-      "synced_at": "2026-12-03T08:26:44Z"
+      "source_sha256": "bbf0f7ecbaaed5c1e3cda2f4aba095a8d466b011ff432fa29960d2cd8afb6992",
+      "target_sha256": "2aa41aab0022569aaa44adf2a74ce86d98f1cbb82d0c061cda48e0f92bd1e079",
+      "synced_at": "2026-12-03T11:21:20Z"
     },
     "ai-tools/claude-code-pitfalls-common-mistakes.md": {
       "source_sha256": "7268d67bbe0792ef1643c4e0b3f6e9cc13ef2d2a4a9b4e7fb94d4e54c58bb0b8",
@@ -178,9 +178,9 @@
       "synced_at": "2026-12-03T08:48:28Z"
     },
     "ai-tools/claude-code-best-practice.md": {
-      "source_sha256": "448dd1e8f2309a8e979d3d633acff307efae6e047646076d06a911f2d67ef8c8",
-      "target_sha256": "55499d8f178591e884153be647426a371bb7d95725d95b3436091d7e1c3bc9bc",
-      "synced_at": "2026-12-03T08:53:27Z"
+      "source_sha256": "63fbb72ed5cd3860aa73e1183e93bc24f2ab77284ffa65b5b08f1d92f0b1f889",
+      "target_sha256": "6054ba5e756f933ac84df42a4311dfe7ea873403cabdce9e1579818c934cb516",
+      "synced_at": "2026-12-03T11:21:20Z"
     },
     "ai-tools/official-docs/claude-overview.md": {
       "source_sha256": "b393de9427a4327905a9f876e4f1b1fbb349cbdff702a24334f2257b63ecaeb7",
@@ -318,24 +318,24 @@
       "synced_at": "2026-12-03T09:45:38Z"
     },
     "ai-tools/claude-code-cli-cheatsheet.md": {
-      "source_sha256": "0fd4a7e7e5236d85037893c4bd35fa860dafd065b6d89e55d0e8023a315ebb3a",
-      "target_sha256": "673237f0ca2284dceccd60a69a5556bda57a8ff79d172ebaaecac4b95db6a64e",
-      "synced_at": "2026-12-03T09:48:33Z"
+      "source_sha256": "c362ee0934c08e728303518a63306244fd1ac65349c48877ea36b8ad9b87f03b",
+      "target_sha256": "5cf7d170cdd2a19f92a129a781008946c6a30844b89a3cb78e57e4850c33817e",
+      "synced_at": "2026-12-03T11:21:20Z"
     },
     "ai-tools/claude-code-hooks-practice.md": {
-      "source_sha256": "6bc28f582aeee9e122d38beb009ed8375e5f3d05411f008ed745ed554cc3f8e1",
-      "target_sha256": "fabe2611ddc961542e2a628f221d028c98a72412736dbbb161cb4403406593dd",
-      "synced_at": "2026-12-03T09:48:33Z"
+      "source_sha256": "bfae8c39939fd2dd3ae1fe22fd1522afb80a4d6380fc71174408c7cbc4012fda",
+      "target_sha256": "8e89b4e97740ce7c3a54854160f4cac74eb04d72788c2c151a9e20119d92af63",
+      "synced_at": "2026-12-03T11:21:20Z"
     },
     "ai-tools/claude-code-subagent-practice.md": {
-      "source_sha256": "81e51fffe128959d6cca727bf9427fdc2b6208989cdc5300fc4899fa04fb4c23",
-      "target_sha256": "e034212084fec3dbc22a6ac73ccd87ea5acab02dd696805db1f68c032e9a951f",
-      "synced_at": "2026-12-03T09:52:21Z"
+      "source_sha256": "c1bab038dee55e1bc7058a0910ed7c55b39e41209d2d9891368fd257621d8039",
+      "target_sha256": "69b3b1c32f43d1ee948cda6435312f6a5fedaf632b8da60c09411fca4795a024",
+      "synced_at": "2026-12-03T11:21:20Z"
     },
     "ai-tools/claude-code-harness-engineering.md": {
-      "source_sha256": "5ee5d935ed45e2b39b8b293ad29933b3e7dfa06570501ee8bbfe8529c964c85a",
-      "target_sha256": "d7df4d7ffd9fb91f20a8606f02e76c8d3ce9d6b12264968950bc1941c8883457",
-      "synced_at": "2026-12-03T09:52:21Z"
+      "source_sha256": "691008b6fd6bbf8b3149d6608fbafad058be48c4a062cfb0aa32d15f87c5aa26",
+      "target_sha256": "d18d959015d280f2a0e5a3b3c89f1ededeebc505ef3dbdf2ffafba90e0c51c5c",
+      "synced_at": "2026-12-03T11:21:20Z"
     },
     "linux-tools/vimplus-setup.md": {
       "source_sha256": "bfcbbc01b826121638e5c5846f1fc505c563ebea1ff196ccbd2fac3377c5fb31",

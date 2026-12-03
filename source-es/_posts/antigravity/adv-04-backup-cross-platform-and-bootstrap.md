@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Ingeniería Práctica
 categories:
-  - Ingeniería con Antigravity
+  - Guía Práctica de Antigravity
 series: antigravity-advanced
 series_index: 4
 description: "Tras acumular scripts, Hooks, Skills y extensiones en los tres artículos anteriores, ¿cómo condensar 1.4 GB de ~/.gemini en un repositorio privado de respaldo de 1.1 MB? Desglose de sync.py por lista blanca, fusión de campos JSON entre máquinas, puertas de verificación contra filtraciones, adaptación de scripts a macOS/Windows, ID fijo de extensión en Chrome e inicialización en un comando con init.sh."

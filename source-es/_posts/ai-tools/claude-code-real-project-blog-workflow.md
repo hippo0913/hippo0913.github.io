@@ -73,13 +73,13 @@ Al principio utilizaba `picsum.photos` para generar portadas aleatorias, pero de
 Mi hábito es pedirle primero a Claude que proponga un esquema y solo después redactar el contenido. No es por desconfianza, sino porque descubrir tras 2000 palabras que el enfoque se desvió hace que corregir sea más costoso que empezar de nuevo. En la práctica, bastan dos mensajes:
 
 ```text
-帮我写一篇关于 XXX 的文章，先列大纲给我看。
+Ayúdame a escribir un artículo sobre XXX; muéstrame primero el esquema.
 ```
 
 Una vez confirmado el esquema:
 
 ```text
-按这个大纲写正文。按照 CLAUDE.md 的写作风格要求。
+Redacta el cuerpo siguiendo este esquema y las pautas de estilo de CLAUDE.md.
 ```
 
 Claude consulta automáticamente las reglas de estilo en CLAUDE.md: tono cercano y claro, explicar los términos técnicos, indicar el lenguaje en todos los bloques de código y colocar `<!-- more -->` justo después de la introducción. No hace falta repetir estas instrucciones en cada sesión.
@@ -205,7 +205,7 @@ En el momento de mayor carga del blog, necesitaba reescribir en profundidad 27 a
 Tres capas de agentes colaboran bajo la coordinación del Skill `/doc-rewrite`:
 
 ```text
-planner（规划器）→ executor（执行器）→ scorer（评分器）
+planner (planificador) → executor (ejecutor) → scorer (evaluador)
 ```
 
 1. **Planificador (`planner`)**: lee el artículo actual → obtiene el texto fuente desde la URL de la documentación oficial → elabora el plan de redacción
@@ -292,18 +292,18 @@ Es el único archivo de configuración realmente imprescindible. Aquí tienes un
 ```markdown
 # CLAUDE.md
 
-## 项目信息
-- 框架：Hexo/Hugo/Jekyll（选你的）
-- 部署：git push → 自动构建
+## Información del proyecto
+- Framework: Hexo/Hugo/Jekyll (elige el tuyo)
+- Despliegue: git push → compilación automática
 
-## 写作规范
-- 语气：轻松直接，像朋友讲解
-- 代码块必须标注语言
-- Front Matter 必须包含 title/date/tags/description
+## Guía de estilo
+- Tono: cercano y directo, como explicándole a un colega
+- Todos los bloques de código deben especificar el lenguaje
+- El Front Matter debe incluir title/date/tags/description
 
-## 发布流程
-git add source/_posts/具体文件
-git commit -m "post: 文章标题"
+## Flujo de publicación
+git add source/_posts/<archivo>
+git commit -m "post: título del artículo"
 git push
 ```
 
@@ -312,18 +312,18 @@ git push
 Convierte las operaciones repetitivas en Skills dentro de `.claude/commands/`, donde el nombre del archivo define el nombre del comando. La estructura esencial tiene solo tres bloques:
 
 ```markdown
-# Skill 名称
+# Nombre del Skill
 
-## 用法
+## Uso
 /blog-xxx
 
-## 执行流程
-1. 第一步做什么
-2. 第二步做什么
+## Flujo de ejecución
+1. Qué hacer en el primer paso
+2. Qué hacer en el segundo paso
 ...
 
-## 注意事项
-- 边界条件
+## Consideraciones
+- Casos límite
 ```
 
 En esencia, un Skill es un prompt estructurado que le indica a Claude qué pasos exactos debe seguir cuando invocas ese comando.

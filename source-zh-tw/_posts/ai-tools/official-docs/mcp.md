@@ -10,7 +10,7 @@ series: claude-code
 series_index: 12
 description: MCP（Model Context Protocol）是連接 Claude Code 與外部工具的開源標準協定。本文精讀官方文件，詳解三種傳輸方式、設定作用域、動態認證、工具搜尋與企業級管控。
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/mcp
+source_url: https://code.claude.com/docs/zh-TW/mcp
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的其中一篇。MCP 是我最期待深挖的功能——它讓 Claude Code 從「程式碼助手」升級為「全能管家」。
@@ -340,6 +340,6 @@ MCP 是 Claude Code 的「超能力擴充槽」，透過標準協定連接外部
 
 ---
 
-*本文精讀自 [透過 MCP 將 Claude Code 連接到工具](https://code.claude.com/docs/zh-CN/mcp)*
+*本文精讀自 [透過 MCP 將 Claude Code 連接到工具](https://code.claude.com/docs/zh-TW/mcp)*
 
 *最後更新：2026-03-31*

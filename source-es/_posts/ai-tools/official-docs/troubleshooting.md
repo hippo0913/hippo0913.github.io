@@ -10,7 +10,7 @@ series: claude-code
 series_index: 24
 description: "Fallos de instalación, comandos no encontrados, búsqueda que no funciona, solicitudes repetidas de permisos... Este artículo analiza a fondo la documentación oficial de solución de problemas, cubriendo la instalación nativa, el diagnóstico con /doctor, problemas en WSL, la dependencia de ripgrep y la integración con IDEs."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/troubleshooting
+source_url: https://code.claude.com/docs/es/troubleshooting
 ---
 
 > 💬 hippo: Al usar Claude Code es inevitable encontrarse con problemas: no se instala, no inicia sesión, la búsqueda falla o el IDE no se conecta. Este artículo es mi «manual de primeros auxilios», donde resumo lo más útil de la documentación oficial de solución de problemas para consultarlo en cuanto aparezca un error.
@@ -209,6 +209,6 @@ R: La configuración global de usuario está en `~/.claude/settings.json`, la co
 
 ---
 
-*Artículo basado en la lectura a fondo de [Troubleshooting](https://code.claude.com/docs/zh-CN/troubleshooting)*
+*Artículo basado en la lectura a fondo de [Troubleshooting](https://code.claude.com/docs/es/troubleshooting)*
 
 *Última actualización: 2026-03-31*

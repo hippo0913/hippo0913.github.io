@@ -10,7 +10,7 @@ series: claude-code
 series_index: 24
 description: 安裝失敗、指令找不到、搜尋無法運作、權限反覆彈出視窗……本文精讀官方疑難排解文件，涵蓋原生安裝、/doctor 診斷、WSL 問題、ripgrep 相依性與 IDE 整合等核心排查路徑。
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/troubleshooting
+source_url: https://code.claude.com/docs/zh-TW/troubleshooting
 ---
 
 > 💬 hippo：使用 Claude Code 難免會遇到問題——裝不上、登不進、搜不到、IDE 連不上。這篇文章是我的「急救手冊」，把官方疑難排解文件中最實用的內容整理出來，遇到錯誤先來這裡查。
@@ -209,6 +209,6 @@ A: 使用者全域設定位於 `~/.claude/settings.json`，專案層級設定位
 
 ---
 
-*本文精讀自 [Troubleshooting](https://code.claude.com/docs/zh-CN/troubleshooting)*
+*本文精讀自 [Troubleshooting](https://code.claude.com/docs/zh-TW/troubleshooting)*
 
 *最後更新：2026-03-31*

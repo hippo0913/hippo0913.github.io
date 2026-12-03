@@ -10,7 +10,7 @@ series: claude-code
 series_index: 18
 description: "Claude Code Web 版を使うと、ブラウザから直接 AI にコーディングを任せられます。クラウド VM 上での非同期タスク実行、複数のバグ修正の並列処理、Diff ビューでの変更レビューに対応し、ターミナルと Web 間のセッション切り替えも可能です。"
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/claude-code-on-the-web
+source_url: https://code.claude.com/docs/ja/claude-code-on-the-web
 ---
 
 > hippo：ターミナルを開きたくない？Claude にクラウド上でコードを走らせたい？複数タスクを並列処理したい？そんな要望に応えるのが Claude Code Web 版です。まだリサーチプレビュー段階ですが、すでに十分実用的です。
@@ -235,6 +235,6 @@ A: いいえ、セットアップスクリプトは新規セッション作成�
 
 ---
 
-*本記事は [Claude Code on the web](https://code.claude.com/docs/zh-CN/claude-code-on-the-web) の精読をもとにまとめています*
+*本記事は [Claude Code on the web](https://code.claude.com/docs/ja/claude-code-on-the-web) の精読をもとにまとめています*
 
 *最終更新：2026-03-31*

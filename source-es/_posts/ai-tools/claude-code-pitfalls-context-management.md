@@ -66,9 +66,9 @@ Escenario recomendado: desbordamiento simple de contexto en una tarea con pocos 
 Plantilla de prompt para retomar el trabajo:
 
 ```text
-当前状态：Device CRUD API 已完成，测试全部通过。
-项目约定：参考 CLAUDE.md。
-下一步：给 SensorData 模型实现类似的 CRUD，参考 Device 的代码结构。
+Estado actual: la API CRUD de Device está terminada y todas las pruebas pasan.
+Convenciones del proyecto: consulta CLAUDE.md.
+Siguiente paso: implementa un CRUD equivalente para el modelo SensorData siguiendo la estructura de Device.
 ```
 
 **Clave**: Claude leerá automáticamente los detalles que necesite desde los archivos de código; solo hace falta indicarle el punto de partida y la dirección.
@@ -94,8 +94,8 @@ Primero diseña un archivo de progreso en formato JSON:
 Tras cada `/clear`, pide a Claude en la nueva sesión que lea el archivo de progreso para reanudar desde el punto exacto:
 
 ```text
-读取 .claude/scoring/progress/official-doc.json，继续处理下一个未完成的文件。
-每完成一个文件就更新进度文件。
+Lee .claude/scoring/progress/official-doc.json y continúa con el siguiente archivo pendiente.
+Actualiza el archivo de progreso al completar cada archivo.
 ```
 
 **Clave**: el archivo de progreso es legible por máquina, de modo que Claude retoma el punto de control exacto sin omitir ni duplicar trabajo.
@@ -107,20 +107,20 @@ Escenario recomendado: tareas inherentemente complejas que simplemente no caben 
 Principio de división: separar por capas y asignar una sesión independiente a cada una:
 
 ```text
-会话 1：分析模块结构，输出重构方案到 REFACTOR-PLAN.md
-会话 2：读取 REFACTOR-PLAN.md，重构数据层
-会话 3：读取 REFACTOR-PLAN.md，重构业务层
-会话 4：读取 REFACTOR-PLAN.md，更新测试
+Sesión 1: analizar la estructura del módulo y escribir el plan de refactorización en REFACTOR-PLAN.md
+Sesión 2: leer REFACTOR-PLAN.md y refactorizar la capa de datos
+Sesión 3: leer REFACTOR-PLAN.md y refactorizar la capa de negocio
+Sesión 4: leer REFACTOR-PLAN.md y actualizar las pruebas
 ```
 
 Plantilla de prompt para cada subsesión:
 
 ```text
-这是 {项目名} 的重构任务，第 {N}/{Total} 步。
-计划文件：{PLAN_FILE}
-上一步完成状态：{简要描述}
-本步目标：{具体目标}
-完成后更新计划文件中对应的步骤状态。
+Esta es la tarea de refactorización de {proyecto}, paso {N}/{Total}.
+Archivo de plan: {PLAN_FILE}
+Estado del paso anterior: {resumen breve}
+Objetivo de este paso: {objetivo concreto}
+Al terminar, actualiza el estado del paso correspondiente en el archivo de plan.
 ```
 
 ---

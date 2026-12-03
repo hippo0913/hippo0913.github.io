@@ -63,19 +63,19 @@ Antigravity가 제시하는 해법은 **Plugin**입니다. 서로 연관된 컴�
 
 ```text
 plugins/<plugin_name>/
-├── plugin.json               # 必填：插件清单（JSONC 格式，支持注释与尾逗号）
-├── README.md                 # 可选：给人看的说明文档，Agent 不会读取
-├── mcp_config.json           # 可选：随插件启停的 MCP Server 配置
-├── hooks.json                # 可选：必须在插件根目录！原生插件不读 hooks/hooks.json
+├── plugin.json               # 필수: 플러그인 매니페스트 (JSONC 포맷, 주석 및 후행 쉼표 지원)
+├── README.md                 # 선택: 사람용 설명 문서, Agent는 읽지 않음
+├── mcp_config.json           # 선택: 플러그인과 함께 기동/중지되는 MCP Server 설정
+├── hooks.json                # 선택: 반드시 플러그인 루트에 위치! 네이티브 플러그인은 hooks/hooks.json을 읽지 않음
 ├── assets/
-│   └── logo.svg              # 可选：插件图标，相对路径引用
+│   └── logo.svg              # 선택: 플러그인 아이콘, 상대 경로 참조
 ├── rules/
-│   └── AGENTS.md             # 可选：纯 Markdown 无 frontmatter，插件启用即常驻
+│   └── AGENTS.md             # 선택: frontmatter 없는 순수 Markdown, 플러그인 활성화 시 상시 적용
 ├── skills/
 │   └── <skill_name>/
-│       └── SKILL.md          # 可选：插件暴露的技能
+│       └── SKILL.md          # 선택: 플러그인이 노출하는 스킬
 └── agents/
-    └── <agent_name>.md       # 可选：插件自带的 Subagent 定义
+    └── <agent_name>.md       # 선택: 플러그인 내장 Subagent 정의
 ```
 
 디렉터리 규약 중 놓치기 쉬운 핵심 사항은 세 가지입니다.

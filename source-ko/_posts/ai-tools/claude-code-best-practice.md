@@ -72,25 +72,25 @@ Claude Code는 여섯 가지 확장 메커니즘을 제공합니다.
 새로운 요구사항이 생겼을 때 아래 순서대로 스스로에게 질문해 보시기 바랍니다.
 
 ```text
-这个需求需要 Claude 记住，每次 session 都生效？
-    ├── 是 → 写进 CLAUDE.md
-    └── 否 ↓
+이 요구사항을 Claude가 매 세션마다 계속 기억해야 하는가?
+    ├── 예 → CLAUDE.md에 작성
+    └── 아니오 ↓
 
-这是一条"必须执行"的强制规则（安全/质量门禁）？
-    ├── 是 → 用 Hook（确定性保障）
-    └── 否 ↓
+"반드시 실행되어야 하는" 강제 규칙(보안/품질 게이트)인가?
+    ├── 예 → Hook 사용(결정론적 보장)
+    └── 아니오 ↓
 
-这是一个重复执行的流程或操作手册？
-    ├── 是，我来决定何时触发 → 手动触发的 Skill（/命令）
-    ├── 是，Claude 判断场景自动触发 → 自动触发的 Skill
-    └── 否 ↓
+반복적으로 수행하는 절차나 작업 매뉴얼인가?
+    ├── 예, 내가 실행 시점을 직접 결정 → 수동 트리거 Skill(/명령어)
+    ├── 예, Claude가 상황을 판단해 자동 실행 → 자동 트리거 Skill
+    └── 아니오 ↓
 
-这个任务需要独立的上下文，或者要并行执行？
-    ├── 是 → Subagent
-    └── 否 → 直接在主 session 里做，不需要特殊工具
+독립된 컨텍스트가 필요하거나 병렬 실행이 필요한 작업인가?
+    ├── 예 → Subagent
+    └── 아니오 → 별도 도구 없이 메인 session에서 직접 수행
 
-另外：需要访问外部服务（搜索/Notion/数据库）？→ MCP
-     需要跨项目复用一套配置？→ Plugin
+참고: 외부 서비스(검색/Notion/데이터베이스) 연동이 필요한가? → MCP
+     여러 프로젝트에서 설정 세트를 재사용해야 하는가? → Plugin
 ```
 
 **핵심 요약:**
@@ -113,51 +113,51 @@ Claude Code는 시작할 때마다 프로젝트 루트 디렉터리의 `CLAUDE.m
 
 **1계층: 지도** (Claude가 프로젝트 구조를 파악하도록 안내)
 ```markdown
-Hexo 博客，Butterfly 主题，部署在 GitHub Pages。
-文章在 source/_posts/，主题配置在 _config.butterfly.yml。
+Hexo 블로그, Butterfly 테마, GitHub Pages 배포.
+글은 source/_posts/에, 테마 설정은 _config.butterfly.yml에 있음.
 ```
 
 **2계층: 의도** (왜 이렇게 설계했는지 이해하도록 설명)
 ```markdown
-所有主题修改必须写在 _config.butterfly.yml 里，
-不能直接改 node_modules 里的主题文件，升级主题会覆盖。
+모든 테마 수정은 반드시 _config.butterfly.yml에 작성할 것.
+node_modules 내부 테마 파일을 직접 수정하면 안 됨(테마 업그레이드 시 덮어씌워짐).
 ```
 
 **3계층: 운영 매뉴얼** (작업을 수행하는 구체적인 방법 안내)
 ```markdown
-本地预览：hexo clean && hexo server
-发布：git push（触发 GitHub Actions，执行前必须告知我）
+로컬 미리보기: hexo clean && hexo server
+배포: git push(GitHub Actions 트리거, 실행 전 반드시 나에게 확인받을 것)
 ```
 
 ### 다섯 가지 표준 섹션
 
 ```markdown
-# 项目名 - Claude 指引
+# 프로젝트명 - Claude 가이드
 
-## Critical Rules（必须遵守）
-- 所有主题修改写在 _config.butterfly.yml，不要动 node_modules
-- git push 前必须等待我确认
-- 一次只做一件事，完成并确认后再继续
+## Critical Rules (필수 준수)
+- 모든 테마 수정은 _config.butterfly.yml에 작성하고 node_modules는 건드리지 않음
+- git push 전에는 반드시 내 확인을 기다릴 것
+- 한 번에 한 가지 작업만 수행하고 완료 및 확인 후 다음 단계로 진행
 
-## 项目概览
-- 技术栈：Hexo + Butterfly 主题，部署在 GitHub Pages
-- 关键目录：source/_posts/（文章），_config.butterfly.yml（主题配置）
-- 数据流：本地写作 → hexo build → GitHub Actions → GitHub Pages
+## 프로젝트 개요
+- 기술 스택: Hexo + Butterfly 테마, GitHub Pages 배포
+- 주요 디렉터리: source/_posts/(글), _config.butterfly.yml(테마 설정)
+- 데이터 흐름: 로컬 작성 → hexo build → GitHub Actions → GitHub Pages
 
-## 工作方式
-- 本地预览：hexo clean && hexo server
-- 发布：git push
-- 新建文章：hexo new "标题"
+## 작업 방식
+- 로컬 미리보기: hexo clean && hexo server
+- 배포: git push
+- 새 글 작성: hexo new "제목"
 
-## Claude 常犯的错误
-- 错误：修改 node_modules 里的文件
-  正确：所有配置改 _config.butterfly.yml
-- 错误：假设文章已发布，直接去验证线上效果
-  正确：先本地 hexo server 预览，确认后再 push
+## Claude가 자주 저지르는 실수
+- 잘못된 예: node_modules 안의 파일을 수정
+  올바른 예: 모든 설정은 _config.butterfly.yml에서 수정
+- 잘못된 예: 글이 이미 배포되었다고 가정하고 바로 라이브 사이트를 검증
+  올바른 예: 먼저 로컬 hexo server로 미리보기 확인 후 push
 
-## 详细文档（按需读取）
-- 写作规范：.claude/docs/writing-style.md（写文章时读取）
-- Hexo 约定：.claude/docs/hexo-conventions.md（改配置时读取）
+## 상세 문서 (필요 시 읽기)
+- 글쓰기 규칙: .claude/docs/writing-style.md (글 작성 시 참조)
+- Hexo 컨벤션: .claude/docs/hexo-conventions.md (설정 변경 시 참조)
 ```
 
 ### 간결하게 유지하기: 200줄 이내
@@ -182,14 +182,14 @@ Claude가 같은 유형의 실수를 두 번 이상 반복했을 때 비로소 �
 
 ❌ 대안 없이 금지 사항만 작성:
 ```markdown
-永远不要直接调用 generate()
+절대 generate()를 직접 호출하지 말 것
 ```
 이렇게 적어 두면 문제가 생깁니다. 반드시 호출해야 하는 상황에 맞닥뜨렸을 때 Claude가 어떻게 대처해야 할지 몰라 막혀 버립니다.
 
 ✅ 금지 사항 + 대안 함께 제시:
 ```markdown
-不要直接调用 generate()，改用 generate_with_system()，
-它会自动注入系统提示，签名相同，直接替换即可。
+generate()를 직접 호출하지 말고 generate_with_system()을 사용할 것.
+시스템 프롬프트를 자동으로 주입하며 시그니처가 동일하므로 바로 대체 가능함.
 ```
 
 **규칙을 Skill로 옮겨야 하는 시점:**
@@ -201,9 +201,9 @@ Claude의 실행 과정을 관찰하다가 규칙을 어기는 모습을 발견�
 ### CLAUDE.md의 세 가지 계층
 
 ```text
-~/.claude/CLAUDE.md          ← 用户级：跨所有项目生效（个人偏好、工作风格）
-项目根目录/CLAUDE.md          ← 项目级：当前项目生效（最常用）
-src/CLAUDE.md                ← 子目录级：只在该目录生效（大型单体项目用）
+~/.claude/CLAUDE.md          ← 사용자 레벨: 모든 프로젝트에 공통 적용(개인 선호, 작업 스타일)
+프로젝트 루트/CLAUDE.md       ← 프로젝트 레벨: 현재 프로젝트에 적용(가장 많이 사용)
+src/CLAUDE.md                ← 하위 디렉터리 레벨: 해당 디렉터리에서만 적용(대형 모노레포용)
 ```
 
 프로젝트 수준이 사용자 수준보다 우선하고, 하위 디렉터리 수준이 프로젝트 수준보다 우선합니다.
@@ -277,43 +277,43 @@ description: "当 Claude 修改了 backend/ 目录下的文件后，
 ```markdown
 ---
 name: new-post
-description: 创建新的博客文章。当用户说"写一篇文章"或"新建文章"时调用。
+description: 새 블로그 글을 작성합니다. 사용자가 "글을 써 줘" 또는 "새 글 작성"이라고 요청할 때 호출됩니다.
 user-invocable: true
 disable-model-invocation: false
 ---
 
-# 新建文章
+# 새 글 작성
 
-## 执行步骤
-1. 询问文章标题和主题
-2. 列出文章大纲，等待确认
-3. 创建文件：`hexo new "标题"`
-4. 按大纲写内容
-5. 本地预览验证：`hexo server`
-6. 等待用户确认后再提交
+## 실행 단계
+1. 글 제목과 주제 확인
+2. 글 개요 작성 후 확인 대기
+3. 파일 생성: `hexo new "제목"`
+4. 개요에 따라 본문 작성
+5. 로컬 미리보기 검증: `hexo server`
+6. 사용자 확인 후 커밋
 
-## Front Matter 模板
+## Front Matter 템플릿
 ---
-title: 文章标题
+title: 글 제목
 date: YYYY-MM-DD HH:mm:ss
-tags: [标签1, 标签2]
-categories: [分类]
-description: 100字以内摘要
+tags: [태그1, 태그2]
+categories: [카테고리]
+description: 100자 이내 요약
 ---
 
-## 写作规范
-（详细规范见 .claude/docs/writing-style.md）
+## 글쓰기 규칙
+(상세 규칙은 .claude/docs/writing-style.md 참조)
 ```
 
 ### Skills 디렉터리 구조
 
 ```text
 .claude/skills/
-  new-post/SKILL.md            # 写新文章（手动触发）
-  publish/SKILL.md             # 发布（手动触发，禁止自动）
-  front-matter-check/SKILL.md  # Front Matter 检查（自动触发）
+  new-post/SKILL.md            # 새 글 작성(수동 트리거)
+  publish/SKILL.md             # 배포(수동 트리거, 자동 실행 금지)
+  front-matter-check/SKILL.md  # Front Matter 검사(자동 트리거)
 
-~/.claude/skills/              # 全局 Skills，跨所有项目生效
+~/.claude/skills/              # 전역 Skills, 모든 프로젝트에 적용
   code-review/SKILL.md
 ```
 
@@ -520,14 +520,14 @@ Plugins는 Skills + Hooks + MCP를 하나로 묶어 여러 프로젝트에 손�
 
 ❌ 잘못된 예시 (구현 방식까지 지정):
 ```text
-用 Python requests 库抓取网页，解析 HTML，提取正文，保存为 md 文件
+Python requests 라이브러리로 웹 페이지를 크롤링하고 HTML을 파싱해 본문을 추출한 뒤 md 파일로 저장
 ```
 
 ✅ 올바른 예시 (목표 + 제약 조건 + 완료 기준 명시):
 ```text
-目标：把 Claude Code 官方文档所有页面转成博客文章
-约束：每次只处理一个页面，进度要持久化保存，避免上下文过长
-验收：每篇文章有正确的 Front Matter，hexo server 能正常预览
+목표: Claude Code 공식 문서의 모든 페이지를 블로그 글로 변환
+제약: 한 번에 한 페이지만 처리하고, 진행 상태를 영구 저장해 컨텍스트 과부하 방지
+검수: 모든 글에 올바른 Front Matter가 있고 hexo server로 정상 미리보기 가능해야 함
 ```
 
 어떤 언어, 어떤 라이브러리, 어떤 방식으로 구현할지는 Claude Code가 스스로 결정하도록 맡깁니다.
@@ -535,34 +535,34 @@ Plugins는 Skills + Hooks + MCP를 하나로 묶어 여러 프로젝트에 손�
 ### TASKS.md 포맷
 
 ```markdown
-# 任务列表
+# 작업 목록
 
 ## Session: claude-code-docs
-> 把 Claude Code 官方文档整理成博客系列文章
+> Claude Code 공식 문서를 블로그 시리즈 글로 정리
 
-### Task 1: 获取所有文档页面 URL
-- 状态: ✅ 完成
-- 产出: state/session-claude-code-docs/task1-output.md
-- 目标: 从官方文档索引页提取所有子页面的 URL 列表
-- 验收: urls.txt 包含所有页面链接，格式正确
+### Task 1: 모든 문서 페이지 URL 수집
+- 상태: ✅ 완료
+- 산출물: state/session-claude-code-docs/task1-output.md
+- 목표: 공식 문서 인덱스 페이지에서 모든 하위 페이지 URL 목록 추출
+- 검수: urls.txt에 모든 페이지 링크가 올바른 형식으로 포함됨
 
-### Task 2: 逐页转换为博客文章
-- 状态: 🔄 进行中
-- 依赖: Task 1
-- 目标: 每个 URL 对应生成一篇 Hexo 博客文章
-- 约束: 每次只处理一个页面，进度持久化
-- 回溯策略: guided
-- 验收: 通过 /front-matter-check skill 验证
+### Task 2: 페이지별로 블로그 글 변환
+- 상태: 🔄 진행 중
+- 의존성: Task 1
+- 목표: 각 URL마다 Hexo 블로그 글 1편 생성
+- 제약: 한 번에 한 페이지만 처리, 진행 상태 영구 저장
+- 역추적 전략: guided
+- 검수: /front-matter-check skill 검증 통과
 
---- milestone: 文档抓取完成 → 更新系列大纲，等待确认 ---
+--- milestone: 문서 수집 완료 → 시리즈 목차 업데이트, 확인 대기 ---
 
-### Task 3: 生成系列大纲文章
-- 状态: ⏳ 待执行
-- 依赖: Task 2
-- 目标: 创建一篇索引文章，包含所有已发布文章的链接和简介
-- 验收: 所有链接可以正常跳转
+### Task 3: 시리즈 목차 글 생성
+- 상태: ⏳ 대기 중
+- 의존성: Task 2
+- 목표: 발행된 모든 글의 링크와 소개를 담은 목차 글 작성
+- 검수: 모든 링크가 정상적으로 이동함
 
---- milestone: 全部完成 → 执行 /publish，等待确认 ---
+--- milestone: 전체 완료 → /publish 실행, 확인 대기 ---
 ```
 
 ### 작업 완료 판정 기준
@@ -586,10 +586,10 @@ Plugins는 Skills + Hooks + MCP를 하나로 묶어 여러 프로젝트에 손�
 
 ```text
 state/
-  session-项目名/
-    manifest.json       ← 轻量：各任务状态、产出路径、关键参数
-    task1-output.md     ← 重量：task1 完整输出，按需读取
-    task2-output.md     ← task2 读取 task1-output.md 获取上下文
+  session-프로젝트명/
+    manifest.json       ← 경량: 각 작업 상태, 산출물 경로, 핵심 파라미터
+    task1-output.md     ← 중량: task1 전체 출력, 필요할 때 읽기
+    task2-output.md     ← task2가 task1-output.md를 읽어 컨텍스트 확보
 ```
 
 Claude Code는 시작할 때 가벼운 `manifest.json`만 읽고,
@@ -629,16 +629,16 @@ Claude Code는 시작할 때 가벼운 `manifest.json`만 읽고,
 ### guided 모드의 전형적인 흐름
 
 ```text
-前端（task3）运行，调用后端 API 失败
+프론트엔드(task3) 실행 중 백엔드 API 호출 실패
     ↓
-Claude Code 分析错误
+Claude Code가 오류 분석
     ↓
-报告："判断是后端字段类型问题（task2），
-       打算修改 backend/models.py，是否继续？[y/n]"
+보고: "백엔드 필드 타입 문제(task2)로 판단됩니다.
+       backend/models.py를 수정하려고 하는데 계속할까요? [y/n]"
     ↓
-你确认
+사용자 확인
     ↓
-task2 自动修复 → 重新测试通过 → task3 继续执行 → 成功
+task2 자동 수정 → 재테스트 통과 → task3 재개 → 성공
 ```
 
 ### 두 가지 안전 원칙
@@ -653,30 +653,30 @@ task2 自动修复 → 重新测试通过 → task3 继续执行 → 成功
 ```text
 logs/
   sessions/
-    session-claude-code-docs.md    ← 该系列所有任务的日志（含回溯记录）
+    session-claude-code-docs.md    ← 해당 시리즈 전체 작업 로그(역추적 기록 포함)
     session-fullstack-project.md
   standalone/
-    2026-03-11-fix-login-bug.md    ← 一次性独立任务
+    2026-03-11-fix-login-bug.md    ← 일회성 독립 작업
 ```
 
 ### 각 작업의 로그 구조
 
 ```markdown
-## Task2: 后端 API 开发
+## Task2: 백엔드 API 개발
 
-### 📋 计划
-- 基于 task1 的 schema，生成 CRUD 接口
-- 步骤：读取 schema → 生成接口 → 写测试 → 验证
+### 📋 계획
+- task1의 schema를 기반으로 CRUD 엔드포인트 생성
+- 단계: schema 읽기 → 엔드포인트 생성 → 테스트 작성 → 검증
 
-### ⚙️ 执行记录
-- [10:23] 读取 task1-output.md ✅
-- [10:25] 运行测试，3 个失败
-- [10:26] 修复 bug：字段类型不匹配（int → string）
-- [10:27] 测试全部通过 ✅
+### ⚙️ 실행 기록
+- [10:23] task1-output.md 읽기 ✅
+- [10:25] 테스트 실행, 3건 실패
+- [10:26] 버그 수정: 필드 타입 불일치 (int → string)
+- [10:27] 전체 테스트 통과 ✅
 
-### ✅ 结果摘要
-- 产出：backend/main.py, backend/test_api.py
-- 传递给下个任务：API_BASE_URL=http://localhost:8000
+### ✅ 결과 요약
+- 산출물: backend/main.py, backend/test_api.py
+- 다음 작업으로 전달: API_BASE_URL=http://localhost:8000
 ```
 
 ---
@@ -713,30 +713,30 @@ logs/
 ## 14. 전체 프로젝트 구조
 
 ```text
-项目根目录/
-├── CLAUDE.md                        # ≤200行，核心规则 + 详细文档的索引
-├── TASKS.md                         # 当前任务列表
+프로젝트 루트/
+├── CLAUDE.md                        # ≤200줄, 핵심 규칙 + 상세 문서 인덱스
+├── TASKS.md                         # 현재 작업 목록
 │
-├── .mcp.json                        # 项目级 MCP 配置
+├── .mcp.json                        # 프로젝트 레벨 MCP 설정
 ├── .claude/
-│   ├── settings.json                # Hooks 与权限配置
+│   ├── settings.json                # Hooks 및 권한 설정
 │   ├── hooks/
-│   │   └── block-dangerous.sh       # 危险命令拦截（确定性）
+│   │   └── block-dangerous.sh       # 위험 명령 차단(결정론적)
 │   ├── skills/
-│   │   ├── new-post/SKILL.md        # 写文章（手动触发）
-│   │   ├── publish/SKILL.md         # 发布（手动触发，禁止自动）
-│   │   └── front-matter-check/      # Front Matter 检查（自动触发）
+│   │   ├── new-post/SKILL.md        # 글 작성(수동 트리거)
+│   │   ├── publish/SKILL.md         # 배포(수동 트리거, 자동 실행 금지)
+│   │   └── front-matter-check/      # Front Matter 검사(자동 트리거)
 │   │       SKILL.md
-│   └── docs/                        # 渐进式披露的详细文档
-│       ├── writing-style.md         # 写作风格（写文章时由 CLAUDE.md 引用）
-│       └── hexo-conventions.md      # Hexo 约定（改配置时引用）
+│   └── docs/                        # 점진적 공개용 상세 문서
+│       ├── writing-style.md         # 글쓰기 스타일(작성 시 CLAUDE.md에서 참조)
+│       └── hexo-conventions.md      # Hexo 컨벤션(설정 변경 시 참조)
 │
-├── state/                           # 任务状态（两层结构）
+├── state/                           # 작업 상태(2계층 구조)
 │   └── session-xxx/
 │       ├── manifest.json
 │       └── task1-output.md
 │
-└── logs/                            # 执行日志（按 session 组织）
+└── logs/                            # 실행 로그(session 단위 구성)
     ├── sessions/
     └── standalone/
 ```
@@ -798,3 +798,8 @@ logs/
 
 *이 글은 실제 사용 과정에서 얻은 새로운 발견을 반영하며 계속 업데이트됩니다.*
 *최종 업데이트: 2026-03-12*
+
+## 시리즈 내비게이션
+
+- 목차: [Claude Code 입문 가이드 · 목차](/ko/2026/03/12/ai-tools/claude-code-series-index/)
+- 다음 글: [공식 문서 정독: Claude Code 개요](/ko/2026/03/29/ai-tools/official-docs/claude-overview/)

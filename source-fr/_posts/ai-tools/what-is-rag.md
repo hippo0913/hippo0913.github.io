@@ -37,13 +37,13 @@ Pour prendre une analogie : un LLM qui répond directement, c'est un examen à l
 Le workflow du RAG se déroule en trois étapes : **Récupération (Retrieval) → Augmentation (Augmented) → Génération (Generation)**.
 
 ```text
-用户提问
+Question de l'utilisateur
   ↓
-[1. 检索 Retrieval]  把问题变成向量，在知识库中找最相关的内容
+[1. Recherche — Retrieval]   Convertir la question en vecteur et chercher le contenu le plus pertinent
   ↓
-[2. 增强 Augmented]  把找到的内容塞进 prompt，作为上下文
+[2. Augmentation — Augmented] Injecter le contenu trouvé dans le prompt comme contexte
   ↓
-[3. 生成 Generation]  大模型基于上下文生成回答
+[3. Génération — Generation]  Le LLM génère la réponse à partir de ce contexte
 ```
 
 Chaque étape repose sur quelques concepts clés, passons-les en revue un par un :

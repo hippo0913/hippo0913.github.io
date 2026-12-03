@@ -10,7 +10,7 @@ series: claude-code
 series_index: 24
 description: "インストール失敗、コマンドが見つからない、検索が機能しない、権限確認が何度も表示される……本記事では公式のトラブルシューティングドキュメントを精読し、ネイティブインストール、/doctor 診断、WSL の問題、ripgrep 依存関係、IDE 統合などの主要な切り分け手順を解説します。"
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/troubleshooting
+source_url: https://code.claude.com/docs/ja/troubleshooting
 ---
 
 > 💬 hippo：Claude Code を使っていれば、インストールできない、ログインできない、検索が動かない、IDE に接続できないといったトラブルは避けて通れません。本記事は私なりの「救急マニュアル」として、公式のトラブルシューティングドキュメントから特に実用的な内容を厳選してまとめました。エラーに遭遇したら、まずここを確認してみてください。
@@ -209,6 +209,6 @@ A: ユーザー全体のグローバル設定は `~/.claude/settings.json`、プ
 
 ---
 
-*本記事は [Troubleshooting](https://code.claude.com/docs/zh-CN/troubleshooting) の精読をもとにまとめています*
+*本記事は [Troubleshooting](https://code.claude.com/docs/ja/troubleshooting) の精読をもとにまとめています*
 
 *最終更新：2026-03-31*

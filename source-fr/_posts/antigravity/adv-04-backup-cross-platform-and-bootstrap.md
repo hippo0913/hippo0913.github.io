@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Ingénierie
 categories:
-  - Ingénierie Antigravity
+  - Guide Pratique Antigravity
 series: antigravity-advanced
 series_index: 4
 description: "Après avoir accumulé scripts, Hooks, Skills et extensions au fil des trois premiers articles, comment condenser 1,4 Go de ~/.gemini en un dépôt privé de 1,1 Mo ? Décryptage de sync.py par liste blanche, fusion JSON multi-machines, porte de contrôle anti-fuite de secrets, adaptation macOS/Windows, ID fixe d'extension Chrome et bootstrap init.sh en une commande."

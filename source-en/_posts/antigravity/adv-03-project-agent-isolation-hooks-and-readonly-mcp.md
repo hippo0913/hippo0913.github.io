@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Engineering
 categories:
-  - Antigravity Engineering
+  - Antigravity
 series: antigravity-advanced
 series_index: 3
 description: "Production engineering setup for multi-AI-tool repositories: isolate .agent/ with zero cross-tool dependencies, write escape-proof dual-protocol Hooks using static lexing, heredoc parsing, and Python AST, and build a local K3s read-only PostgreSQL/Redis MCP plugin that keeps credentials out of Git, ps aux, and stderr."

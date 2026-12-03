@@ -10,10 +10,10 @@ series: claude-code
 series_index: 28
 description: 深入理解 Claude Code 的 Scheduled Tasks 功能，掌握 /loop 迴圈執行、一次性提醒、cron 排程工具的使用方式，以及抖動機制與過期策略等實戰細節。
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/scheduled-tasks
+source_url: https://code.claude.com/docs/zh-TW/scheduled-tasks
 ---
 
-> hippo：Claude Code 裡藏著一顆「定時炸彈」——不是真的炸彈，而是一個輕量級的 cron 排程任務系統。你可以讓 Claude 每隔幾分鐘幫你檢查部署狀態，或在下午三點提醒你提交程式碼。本篇精讀自 [官方文件：Run prompts on a schedule](https://code.claude.com/docs/zh-CN/scheduled-tasks)。
+> hippo：Claude Code 裡藏著一顆「定時炸彈」——不是真的炸彈，而是一個輕量級的 cron 排程任務系統。你可以讓 Claude 每隔幾分鐘幫你檢查部署狀態，或在下午三點提醒你提交程式碼。本篇精讀自 [官方文件：Run prompts on a schedule](https://code.claude.com/docs/zh-TW/scheduled-tasks)。
 
 ---
 
@@ -28,7 +28,7 @@ Scheduled Tasks 就是 Claude Code 內建的排程任務功能。如果你用過
 - **監看長時間建置**：跑一個耗時的編譯任務，讓 Claude 幫你盯著
 - **設定一次性提醒**：下午 3 點有個會議，讓 Claude 提前提醒你
 
-> **hippo 補充：** 如果你需要的是「部署失敗時通知我」這類情境，官方也推薦使用 [Channels](https://code.claude.com/docs/zh-CN/channels) 功能——你的 CI 可以直接把失敗資訊推播到會話中，不需要輪詢。輪詢較適合沒有主動推播能力的情境。
+> **hippo 補充：** 如果你需要的是「部署失敗時通知我」這類情境，官方也推薦使用 [Channels](https://code.claude.com/docs/zh-TW/channels) 功能——你的 CI 可以直接把失敗資訊推播到會話中，不需要輪詢。輪詢較適合沒有主動推播能力的情境。
 
 **關鍵限制：任務屬於會話範圍**。也就是說，任務存活在目前的 Claude Code 程序裡，你關閉終端機，任務就會消失。這跟傳統的 crontab 不一樣——crontab 是系統級的，重開機還在；GitHub Actions 的 schedule 觸發器也是持久化的。Scheduled Tasks 則是輕量級、會話內的臨時排程，定位更像是「我在專心工作時，順便讓 Claude 幫我盯著點」。
 
@@ -267,6 +267,6 @@ Scheduled Tasks 是 Claude Code 會話內的輕量級排程任務系統——用
 
 ---
 
-*本文精讀自 [Run prompts on a schedule](https://code.claude.com/docs/zh-CN/scheduled-tasks)*
+*本文精讀自 [Run prompts on a schedule](https://code.claude.com/docs/zh-TW/scheduled-tasks)*
 
 *最後更新：2026-04-08*

@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Ingeniería Práctica
 categories:
-  - Ingeniería con Antigravity
+  - Guía Práctica de Antigravity
 series: antigravity-advanced
 series_index: 5
 description: "Cuando varias sesiones de agy operan a la vez sobre una instancia compartida de Chrome o sobre el teclado y ratón del escritorio, ¿cómo evitar que se cierren pestañas entre sí, se roben el foco o colisionen en la entrada? Desglose práctico de un proxy MCP bidireccional basado en targetId de CDP, un bloqueo de exclusión mutua con arrendamiento (lease) para entrada física de escritorio y el sexto color 🟠 en la barra de título del terminal con ventana de retención anti-parpadeo de 15 s."

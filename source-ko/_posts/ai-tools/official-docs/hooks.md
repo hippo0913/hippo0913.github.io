@@ -10,7 +10,7 @@ series: claude-code
 series_index: 10
 description: "Hooks는 Claude Code의 게이트키퍼 역할을 합니다. 도구 실행 전후나 세션 시작·종료 같은 핵심 시점에 사용자가 정의한 shell 명령을 자동으로 트리거해 보안 가로채기, 자동 검증, 알림 전송을 구현합니다."
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/hooks
+source_url: https://code.claude.com/docs/ko/hooks
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다. Hooks는 제가 가장 자주 사용하면서도 가장 많은 시행착오를 겪은 기능입니다. Claude Code에 대해 결정론적인 제어력을 확보해 주기 때문입니다.
@@ -540,6 +540,6 @@ Hooks는 Claude Code의 결정론적 가드 메커니즘입니다. `CLAUDE.md`�
 
 ---
 
-*이 글은 [Hooks 레퍼런스 - Claude Code Docs](https://code.claude.com/docs/zh-CN/hooks)를 정독하고 정리한 내용입니다.*
+*이 글은 [Hooks 레퍼런스 - Claude Code Docs](https://code.claude.com/docs/ko/hooks)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-04-08*

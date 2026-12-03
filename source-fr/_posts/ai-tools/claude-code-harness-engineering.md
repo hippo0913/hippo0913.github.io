@@ -31,7 +31,7 @@ Cet article vous propose de comprendre en profondeur ce qu'est un Harness, de qu
 La formule clé :
 
 ```text
-编码智能体 = AI 模型 + Harness（脚手架/运行环境）
+Agent de codage = Modèle IA + Harness (échafaudage / environnement d'exécution)
 ```
 
 Pour prendre une analogie : un LLM ressemble à un ingénieur brillant mais amnésique, qui ignore à chaque réveil ce qu'il a fait la veille. Le Harness représente l'établi, les outils de gestion de projet, les notes de passation et les listes de contrôle mis à sa disposition pour qu'il puisse avancer durablement sans dérailler.
@@ -121,14 +121,14 @@ Cette architecture simple en apparence résout trois problèmes majeurs :
 La seconde évolution s'inspire des réseaux antagonistes génératifs (GAN). L'intuition clé est simple : **lorsqu'un modèle évalue son propre travail, il a inconsciemment tendance à se montrer trop indulgent.** La solution consiste à séparer l'exécution et l'évaluation en confiant ces deux rôles à des agents distincts.
 
 ```text
-用户一句话需求
+Besoin exprimé en une phrase par l'utilisateur
     ↓
-Planner（规划器）→ 展开为完整产品规格
+Planner (planificateur) → Développe en spécification produit complète
     ↓
-Generator（生成器）→ 一个特性一个特性地实现
+Generator (générateur) → Implémente fonctionnalité par fonctionnalité
     ↓
-Evaluator（评估器）→ 用 Playwright 实际操作应用，逐项打分
-    ↓ 不通过则反馈给 Generator 迭代
+Evaluator (évaluateur) → Pilote l'application avec Playwright et note chaque point
+    ↓ En cas d'échec, renvoie un retour au Generator pour itérer
 ```
 
 Les mesures terrain parlent d'elles-mêmes. Prenons l'exemple d'un « éditeur de jeux rétro 2D » :
@@ -204,9 +204,8 @@ Si vous débutez avec Claude Code, commencez par rédiger un bon `CLAUDE.md` (ga
 
 ---
 
-## Articles connexes
+## Navigation de la série
 
-- [Guide Complet Claude Code — Sommaire](/fr/2026/03/12/ai-tools/claude-code-series-index/)
-- [Bien utiliser Claude Code : synthèse de mes meilleures pratiques](/fr/2026/03/12/ai-tools/claude-code-best-practice/)
-- [Claude Code Hooks en pratique : notifications automatiques de fin de tâche](/fr/2026/03/25/ai-tools/claude-code-hooks-practice/)
-- [Claude Code Subagent en pratique : réécrire 20 articles de blog en parallèle](/fr/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- Sommaire : [Guide Complet Claude Code — Sommaire](/fr/2026/03/12/ai-tools/claude-code-series-index/)
+- Précédent : [Claude Code Subagent en pratique : réécrire 20 articles de blog en parallèle](/fr/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- Pour aller plus loin : [Claude Code en Production — Sommaire](/fr/2026/04/07/ai-tools/claude-code-advanced-series-index/) (10 articles de retours terrain, pièges à éviter et bonnes pratiques au quotidien)

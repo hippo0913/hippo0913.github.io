@@ -122,8 +122,8 @@ No todas las tareas avanzan sin contratiempos. Cuando surge un problema, escalo 
 La mayoría de los problemas se resuelven en este nivel. Si Claude malinterpretó el requisito, basta con corregirlo:
 
 ```text
-你改的方向不太对。我需要的是在前端加过滤，不是在后端改查询。
-回退刚才的改动，只改 UserList.tsx 这一个文件。
+El enfoque que tomaste no es el correcto. Necesito añadir el filtro en el frontend, no modificar la consulta en el backend.
+Revierte los cambios anteriores y modifica únicamente el archivo UserList.tsx.
 ```
 
 ### Nivel 2: limpiar el contexto y empezar de nuevo
@@ -141,11 +141,11 @@ claude "只修改 UserList.tsx，在前端加一个搜索框过滤用户列表�
 Si Claude comete repetidamente el mismo error —por ejemplo, mi proyecto exige códigos de error de cinco dígitos y siempre genera tres—, el fallo no es de Claude, sino que tu regla no estaba documentada con claridad.
 
 ```markdown
-# 在 CLAUDE.md 中新增
-## 错误码规范
-- 业务错误码格式：五位数字，前两位是模块编号
-- 示例：`40001`（用户模块）、`50012`（订单模块）
-- 不要用 HTTP 状态码作为业务错误码
+# Añadido en CLAUDE.md
+## Convención de códigos de error
+- Formato de código de error de negocio: cinco dígitos, donde los dos primeros identifican el módulo
+- Ejemplos: `40001` (módulo de usuarios), `50012` (módulo de pedidos)
+- No usar códigos de estado HTTP como códigos de error de negocio
 ```
 
 CLAUDE.md funciona como una restricción blanda: Claude intentará respetarla, pero no hay garantía de que la recuerde en el 100 % de los casos.

@@ -10,7 +10,7 @@ series: claude-code
 series_index: 8
 description: "Claude Code cuenta con dos sistemas de memoria: CLAUDE.md (las instrucciones que tú escribes) y la memoria automática (las notas que Claude toma por su cuenta). Entender sus diferencias y cómo usarlos permite que Claude mantenga el conocimiento de tu proyecto y tus preferencias entre sesiones."
 cover: /img/covers/claude-workflow.webp
-source_url: https://code.claude.com/docs/zh-CN/memory
+source_url: https://code.claude.com/docs/es/memory
 ---
 
 > 💬 hippo: Cada sesión de Claude Code comienza con «memoria cero». ¿Quieres que Claude recuerde las convenciones de tu proyecto, tus hábitos de programación y los comandos que usas a diario? Este artículo explica precisamente cómo darle memoria.
@@ -53,12 +53,12 @@ Claude Code **recorre el árbol de directorios hacia arriba** desde el directori
 **Comportamiento especial de los comentarios HTML**: Los comentarios HTML de bloque (`<!-- ... -->`) se eliminan antes de inyectar el contenido en el contexto de Claude, mientras que los comentarios dentro de bloques de código se conservan. Esto te permite dejar notas para los mantenedores humanos dentro de `CLAUDE.md` sin consumir tokens de la ventana de contexto de Claude:
 
 ```markdown
-<!-- 这是给人看的笔记，不会消耗 Claude 的上下文 token -->
-<!-- 可以写维护提醒、TODO 等，比如：这个文件上次更新于 2026-03 -->
+<!-- Nota para lectores humanos; no consume tokens de contexto en Claude -->
+<!-- Puedes añadir recordatorios de mantenimiento o TODOs, p. ej.: última actualización 2026-03 -->
 
-## 构建命令
-- 开发：`npm run dev`
-- 测试：`npm test`
+## Comandos de compilación
+- Desarrollo: `npm run dev`
+- Pruebas: `npm test`
 ```
 
 #### Carga desde otros directorios (bandera `--add-dir`)
@@ -89,15 +89,15 @@ CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1 claude --add-dir ../shared-config
 `CLAUDE.md` admite la sintaxis `@path` para importar archivos externos:
 
 ```markdown
-# 项目概述
-参见 @README.md 了解项目背景
-参见 @package.json 了解可用命令
+# Resumen del proyecto
+Consulta @README.md para entender el contexto del proyecto
+Consulta @package.json para ver los comandos disponibles
 
-# 详细规范
-- Git 工作流：@docs/git-workflow.md
-- API 设计：@docs/api-design.md
+# Guías detalladas
+- Flujo de Git: @docs/git-workflow.md
+- Diseño de API: @docs/api-design.md
 
-# 个人偏好（不提交到 git）
+# Preferencias personales (no se suben a git)
 - @~/.claude/my-preferences.md
 ```
 
@@ -174,10 +174,10 @@ La memoria automática permite que Claude **decida por sí mismo qué vale la pe
 
 ```text
 ~/.claude/projects/<project>/memory/
-├── MEMORY.md          # 索引文件，每次会话加载前 200 行
-├── debugging.md       # 调试相关笔记
-├── api-conventions.md # API 约定
-└── patterns.md        # 发现的代码模式
+├── MEMORY.md          # Archivo índice: se cargan las primeras 200 líneas en cada sesión
+├── debugging.md       # Notas de depuración
+├── api-conventions.md # Convenciones de API
+└── patterns.md        # Patrones de código detectados
 ```
 
 Puntos clave:
@@ -296,6 +296,6 @@ claude --append-system-prompt "输出必须是 JSON 格式，不要包含 markdo
 
 ---
 
-*Artículo basado en la lectura a fondo de [Cómo recuerda Claude tu proyecto](https://code.claude.com/docs/zh-CN/memory)*
+*Artículo basado en la lectura a fondo de [Cómo recuerda Claude tu proyecto](https://code.claude.com/docs/es/memory)*
 
 *Última actualización: 2026-03-31*

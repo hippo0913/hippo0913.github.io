@@ -10,7 +10,7 @@ series: claude-code
 series_index: 6
 description: "Lecture approfondie de la documentation officielle sur les bonnes pratiques de Claude Code : gestion de la Context Window comme fil conducteur, développement piloté par la vérification, configuration de l'environnement (CLAUDE.md, Skills, Hooks, MCP, Plugins), gestion de session, mode non interactif, sessions parallèles et retours d'expérience pour éviter les schémas d'échec courants."
 cover: /img/covers/claude-workflow.webp
-source_url: https://code.claude.com/docs/zh-CN/best-practices
+source_url: https://code.claude.com/docs/fr/best-practices
 ---
 
 > hippo : Cet article fait partie de la série de lectures approfondies de la documentation officielle de Claude Code. Les bonnes pratiques ne sont pas un « manuel à apprendre par cœur », mais un « aide-mémoire » — parcourez-le une première fois, puis revenez-y dès qu'un problème se présente.
@@ -311,8 +311,8 @@ Résultat : il a touché à quantité de fichiers qu'il ne fallait pas modifier,
 La bonne approche — optimiser une seule fonction à la fois :
 
 ```text
-只优化 src/utils/debounce.ts 中的 debounce 函数。
-优化成功的标准：执行时间减少 50% 以上，且现有测试全部通过。
+Optimise uniquement la fonction debounce dans src/utils/debounce.ts.
+Critère de succès : réduire le temps d'exécution d'au moins 50 % tout en gardant tous les tests existants au vert.
 ```
 
 **Piège 2 : Corriger en boucle dans la même session**
@@ -359,6 +359,6 @@ Le cœur des bonnes pratiques consiste à comprendre que **la Context Window est
 
 ---
 
-*Article basé sur la lecture approfondie de [Best Practices for Claude Code](https://code.claude.com/docs/zh-CN/best-practices)*
+*Article basé sur la lecture approfondie de [Best Practices for Claude Code](https://code.claude.com/docs/fr/best-practices)*
 
 *Dernière mise à jour : 2026-03-31*

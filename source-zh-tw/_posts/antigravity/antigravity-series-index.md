@@ -127,7 +127,7 @@ flowchart TD
 
 如果你想跳過基礎概念，直接看 `agy` CLI 在多儲存庫隔離、SSH、重型 MCP 延遲載入、Chrome 工作階段分頁群組與跨機備份裡的真實腳本與踩坑覆盤，可以繼續閱讀已完結的姊妹系列：
 
-- 👉 [Google Antigravity（AGY）工程化實戰 · 目錄（共 5 篇）](/zh-tw/2026/11/28/antigravity/antigravity-advanced-series-index/)
+- 👉 [Google Antigravity（AGY）工程化實戰 · 目錄（共 6 篇）](/zh-tw/2026/11/28/antigravity/antigravity-advanced-series-index/)
 
 👉 第一篇：[上手 Google Antigravity（AGY）：四個入口、目錄結構與核心機制](/zh-tw/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
 

@@ -10,7 +10,7 @@ series: claude-code
 series_index: 4
 description: "Requisitos del sistema, métodos de instalación multiplataforma, configuración de actualizaciones automáticas, gestión de versiones y desinstalación de Claude Code."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/setup
+source_url: https://code.claude.com/docs/es/setup
 ---
 
 > 💬 hippo: Este es el cuarto artículo de la serie. Instalar parece sencillo, pero hay varias decisiones clave: ¿usar la instalación nativa o npm? ¿Cómo configurar la política de actualizaciones? Este artículo te ayuda a tomar la decisión correcta.
@@ -289,6 +289,6 @@ Guía rápida de decisión para la instalación:
 
 ---
 
-*Artículo basado en la lectura a fondo de [Instalar y configurar Claude Code](https://code.claude.com/docs/zh-CN/setup)*
+*Artículo basado en la lectura a fondo de [Instalar y configurar Claude Code](https://code.claude.com/docs/es/setup)*
 
 *Última actualización: 2026-04-09*

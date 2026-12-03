@@ -262,3 +262,9 @@ claude auth status
 ---
 
 *Claude Code 2.1.91 をもとに整理しています。*
+
+## シリーズナビゲーション
+
+- 目次：[Claude Code 入門ガイド · 目次](/ja/2026/03/12/ai-tools/claude-code-series-index/)
+- 前の記事：[公式ドキュメント精読：Scheduled Tasks - スケジュールに従ってプロンプトを実行する](/ja/2026/03/27/ai-tools/official-docs/scheduled-tasks/)
+- 次の記事：[Claude Code Hooks 実践：タスク完了時の自動通知](/ja/2026/03/25/ai-tools/claude-code-hooks-practice/)

@@ -10,7 +10,7 @@ series: claude-code
 series_index: 20
 description: Claude Code GitHub Actions 讓你在 PR 和 Issue 裡用 @claude 觸發 AI 自動寫程式碼、修 Bug、建立 PR。本文精讀官方文件，詳解 v1 設定、參數遷移、企業部署與踩坑經驗。
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/github-actions
+source_url: https://code.claude.com/docs/zh-TW/github-actions
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的其中一篇。
@@ -263,6 +263,6 @@ A: 兩部分：GitHub Actions 分鐘數（執行器本身的開銷）+ API Token
 
 ---
 
-*本文精讀自 [Claude Code GitHub Actions - Claude Code Docs](https://code.claude.com/docs/zh-CN/github-actions)*
+*本文精讀自 [Claude Code GitHub Actions - Claude Code Docs](https://code.claude.com/docs/zh-TW/github-actions)*
 
 *最後更新：2026-03-31*

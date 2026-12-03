@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Engineering
 categories:
-  - Antigravity Engineering
+  - Antigravity
 series: antigravity-advanced
 series_index: 4
 description: "How to distill a 1.4 GB ~/.gemini directory into a 1.1 MB private backup repo after building custom scripts, Hooks, Skills, and extensions: an allowlist-based sync.py, multi-host JSON field merging, a secret-leak guard, macOS/Windows porting, a pinned Chrome extension ID, and one-click init.sh bootstrap."

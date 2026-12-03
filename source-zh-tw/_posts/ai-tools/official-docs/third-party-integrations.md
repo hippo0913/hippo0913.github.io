@@ -10,7 +10,7 @@ series: claude-code
 series_index: 23
 description: Claude Code 支援多種企業級部署方式：Teams/Enterprise 訂閱、AWS Bedrock、Google Vertex AI、Microsoft Foundry 直連，搭配企業代理與 LLM Gateway。本文詳解各方案選型、設定方法與疑難排解經驗。
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/third-party-integrations
+source_url: https://code.claude.com/docs/zh-TW/third-party-integrations
 ---
 
 > hippo：這是 Claude Code 官方文件精讀系列的其中一篇。
@@ -213,6 +213,6 @@ Claude Code 的企業部署方案本質上是三種能力的組合：**模型來
 
 ---
 
-*本文精讀自 [企業部署概覽 - Claude Code Docs](https://code.claude.com/docs/zh-CN/third-party-integrations)*
+*本文精讀自 [企業部署概覽 - Claude Code Docs](https://code.claude.com/docs/zh-TW/third-party-integrations)*
 
 *最後更新：2026-03-31*

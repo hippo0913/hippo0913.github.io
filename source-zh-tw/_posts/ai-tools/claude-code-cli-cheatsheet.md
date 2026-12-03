@@ -262,3 +262,9 @@ claude auth status
 ---
 
 *基於 Claude Code 2.1.91 版本整理。*
+
+## 系列導覽
+
+- 目錄：[Claude Code 從入門到上手 · 目錄](/zh-tw/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[精讀官方文件：Scheduled Tasks - 依排程執行提示詞](/zh-tw/2026/03/27/ai-tools/official-docs/scheduled-tasks/)
+- 下一篇：[Claude Code Hooks 實戰：任務完成自動通知](/zh-tw/2026/03/25/ai-tools/claude-code-hooks-practice/)

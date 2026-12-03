@@ -85,11 +85,11 @@ flowchart TD
 
 ```text
 skills/<skill_name>/
-├── SKILL.md          # 必填：主指令与 YAML frontmatter
-├── scripts/          # 可选：可执行辅助脚本（Shell / Python 等）
-├── references/       # 可选：大块参考手册、错误码表、Checklist
-├── examples/         # 可选：范例配置或参考实现
-└── resources/        # 可选：模板文件、静态素材
+├── SKILL.md          # 必填：主指令與 YAML frontmatter
+├── scripts/          # 選填：可執行輔助腳本（Shell / Python 等）
+├── references/       # 選填：大塊參考手冊、錯誤碼表、Checklist
+├── examples/         # 選填：範例設定或參考實作
+└── resources/        # 選填：範本檔案、靜態素材
 ```
 
 `SKILL.md` 頂部必須帶 YAML frontmatter，核心欄位非常克制：
@@ -107,8 +107,8 @@ metadata:
 
 # Release Preflight Runbook
 
-1. 执行环境与工作区校验脚本：[verify.sh](./scripts/verify.sh)
-2. 遇到环境变量或数据库变更项时，再按需查阅 [checklist.md](./references/checklist.md)
+1. 執行環境與工作區驗證腳本：[verify.sh](./scripts/verify.sh)
+2. 遇到環境變數或資料庫變更項目時，再按需查閱 [checklist.md](./references/checklist.md)
 ```
 
 三個容易寫錯的細節單獨挑出來說：

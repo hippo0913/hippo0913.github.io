@@ -10,7 +10,7 @@ series: claude-code
 series_index: 19
 description: "Remote Control te permite continuar desde tu teléfono móvil o navegador una sesión de Claude Code en ejecución en tu equipo. La sesión sigue ejecutándose en local y el dispositivo remoto actúa solo como un control remoto."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/remote-control
+source_url: https://code.claude.com/docs/es/remote-control
 ---
 
 > 💬 hippo: Este artículo forma parte de la serie de lectura a fondo de la documentación oficial de Claude Code.
@@ -220,6 +220,6 @@ Remote Control te permite manejar a distancia tu sesión local de Claude Code de
 
 ---
 
-*Artículo basado en la lectura a fondo de [Continúa sesiones locales desde cualquier dispositivo con Remote Control](https://code.claude.com/docs/zh-CN/remote-control)*
+*Artículo basado en la lectura a fondo de [Continúa sesiones locales desde cualquier dispositivo con Remote Control](https://code.claude.com/docs/es/remote-control)*
 
 *Última actualización: 2026-03-31*

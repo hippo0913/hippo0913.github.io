@@ -137,7 +137,7 @@ Pendant toute la rédaction de cette série d'articles Antigravity, j'ai exécut
 Lorsqu'on lance `git add` ou `git commit` dans la sandbox, on rencontre fréquemment :
 
 ```text
-fatal: Unable to create '.git/index.lock': 只读文件系统
+fatal: Unable to create '.git/index.lock': Système de fichiers accessible en lecture seulement
 ```
 
 Et lors d'un `git push`, le réseau coupé provoque immédiatement :

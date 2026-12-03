@@ -10,7 +10,7 @@ series: claude-code
 series_index: 11
 description: "Subagents は独自のコンテキストウィンドウ内で動作する専用 AI アシスタントであり、独立した権限と特定のツールアクセスを備えています。本記事では設定フォーマット、ツール制御、フォアグラウンド／バックグラウンド実行モード、memory／skills／mcpServers の新機能、および代表的な利用パターンを詳しく解説します。"
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/sub-agents
+source_url: https://code.claude.com/docs/ja/sub-agents
 ---
 
 > 💬 hippo：本記事は Claude Code 公式ドキュメント精読シリーズの 1 本です。
@@ -475,6 +475,6 @@ Subagent を使い始めた頃、コードレビューもテスト実行もド�
 
 ---
 
-*本記事は [Subagents - Claude Code Docs](https://code.claude.com/docs/zh-CN/sub-agents) の精読をもとにまとめています*
+*本記事は [Subagents - Claude Code Docs](https://code.claude.com/docs/ja/sub-agents) の精読をもとにまとめています*
 
 *最終更新：2026-04-09*

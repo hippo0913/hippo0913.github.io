@@ -10,7 +10,7 @@ series: claude-code
 series_index: 22
 description: "Slack에서 바로 @Claude를 멘션해 코드 작성, 버그 수정, PR 생성까지 맡길 수 있습니다. 자동 의도 감지, Slack·웹 협업 아키텍처, 컨텍스트 수집 메커니즘과 실전 시행착오 경험을 상세히 정리합니다."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/slack
+source_url: https://code.claude.com/docs/ko/slack
 ---
 
 > 💬 hippo: Claude Code 공식 문서 정독 시리즈의 한 편입니다.
@@ -45,17 +45,17 @@ source_url: https://code.claude.com/docs/zh-CN/slack
 전체 워크플로우는 6단계로 진행됩니다.
 
 ```text
-1. 你在 Slack @Claude 派活
+1. Slack에서 @Claude를 멘션해 작업 지시
    ↓
-2. Claude 分析消息意图
+2. Claude가 메시지 의도를 분석
    ↓
-3. 判断为编码任务 → 在 claude.ai/code 创建 Session
+3. 코딩 작업으로 판단 → claude.ai/code에 Session 생성
    ↓
-4. Claude 在 Session 里干活，Slack 收到进度更新
+4. Claude가 Session에서 작업을 수행하며 Slack으로 진행 상황 전송
    ↓
-5. 干完了，@你 + 给你操作按钮
+5. 완료 후 사용자 멘션(@) + 액션 버튼 제공
    ↓
-6. 你点按钮审查/建 PR，或去 Web 端继续对话
+6. 버튼 클릭으로 리뷰/PR 생성 또는 웹에서 대화 이어가기
 ```
 
 여기서 핵심은 **자동 감지 메커니즘**입니다. `@Claude`를 멘션하면 메시지를 무조건 웹으로 넘기는 것이 아니라, 먼저 메시지 내용을 분석해 의도를 판단합니다.
@@ -315,6 +315,6 @@ Claude Code in Slack의 핵심 가치는 **코딩 작업을 시작하는 진입 
 
 ---
 
-*이 글은 [Claude Code in Slack 공식 문서](https://code.claude.com/docs/zh-CN/slack)를 정독하고 정리한 내용입니다.*
+*이 글은 [Claude Code in Slack 공식 문서](https://code.claude.com/docs/ko/slack)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

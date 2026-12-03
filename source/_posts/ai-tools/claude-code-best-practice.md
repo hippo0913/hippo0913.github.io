@@ -806,3 +806,8 @@ logs/
 
 *本文持续更新，记录我在实际使用中的新发现。*
 *最后更新：2026-03-12*
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 下一篇：[精读官方文档：Claude Code 概述](/2026/03/29/ai-tools/official-docs/claude-overview/)

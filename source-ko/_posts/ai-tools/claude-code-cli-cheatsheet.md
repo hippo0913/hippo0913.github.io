@@ -262,3 +262,9 @@ claude auth status
 ---
 
 *Claude Code 2.1.91 버전을 기준으로 정리했습니다.*
+
+## 시리즈 내비게이션
+
+- 목차: [Claude Code 입문 가이드 · 목차](/ko/2026/03/12/ai-tools/claude-code-series-index/)
+- 이전 글: [공식 문서 정독: Scheduled Tasks - 예약 일정에 따라 프롬프트 실행하기](/ko/2026/03/27/ai-tools/official-docs/scheduled-tasks/)
+- 다음 글: [Claude Code Hooks 실전: 작업 완료 자동 알림 구축하기](/ko/2026/03/25/ai-tools/claude-code-hooks-practice/)

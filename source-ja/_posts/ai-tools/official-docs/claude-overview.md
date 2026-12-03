@@ -10,7 +10,7 @@ series: claude-code
 series_index: 2
 description: "Claude Code は Anthropic が提供するエージェント型コーディングツールです。ターミナル、VS Code、JetBrains など 5 つの環境に対応し、curl の 1 行コマンドでインストールできます。本記事では公式 Overview ドキュメントを精読し、その位置づけと連携機能をわかりやすく整理します。"
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/overview
+source_url: https://code.claude.com/docs/ja/overview
 ---
 
 > 💬 hippo：本記事は Claude Code 公式ドキュメント精読シリーズの第 1 回です。いきなり個別機能に飛び込むのではなく、まずツールの位置づけと能力の境界線を把握することが重要だと考え、Overview から始めることにしました。
@@ -212,6 +212,6 @@ Claude Code の本質的な位置づけは**エージェント型コーディン
 
 ---
 
-*本記事は [Claude Code 概要](https://code.claude.com/docs/zh-CN/overview) の精読をもとにまとめています*
+*本記事は [Claude Code 概要](https://code.claude.com/docs/ja/overview) の精読をもとにまとめています*
 
 *最終更新：2026-03-31*

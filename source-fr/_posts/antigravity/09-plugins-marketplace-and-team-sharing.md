@@ -63,19 +63,19 @@ Un plugin peut résider dans l'espace de travail sous `.agents/plugins/<plugin_n
 
 ```text
 plugins/<plugin_name>/
-├── plugin.json               # 必填：插件清单（JSONC 格式，支持注释与尾逗号）
-├── README.md                 # 可选：给人看的说明文档，Agent 不会读取
-├── mcp_config.json           # 可选：随插件启停的 MCP Server 配置
-├── hooks.json                # 可选：必须在插件根目录！原生插件不读 hooks/hooks.json
+├── plugin.json               # Obligatoire : manifeste du plugin (JSONC, commentaires et virgules finales acceptés)
+├── README.md                 # Optionnel : documentation humaine, non lue par l'Agent
+├── mcp_config.json           # Optionnel : configuration MCP Server activée/désactivée avec le plugin
+├── hooks.json                # Optionnel : doit être à la racine du plugin ! Les plugins natifs ne lisent pas hooks/hooks.json
 ├── assets/
-│   └── logo.svg              # 可选：插件图标，相对路径引用
+│   └── logo.svg              # Optionnel : icône du plugin, référencée en chemin relatif
 ├── rules/
-│   └── AGENTS.md             # 可选：纯 Markdown 无 frontmatter，插件启用即常驻
+│   └── AGENTS.md             # Optionnel : Markdown pur sans frontmatter, toujours actif avec le plugin
 ├── skills/
 │   └── <skill_name>/
-│       └── SKILL.md          # 可选：插件暴露的技能
+│       └── SKILL.md          # Optionnel : skill exposé par le plugin
 └── agents/
-    └── <agent_name>.md       # 可选：插件自带的 Subagent 定义
+    └── <agent_name>.md       # Optionnel : définition de Subagent embarqué par le plugin
 ```
 
 Trois conventions de répertoire passent facilement inaperçues :

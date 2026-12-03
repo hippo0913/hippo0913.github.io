@@ -72,25 +72,25 @@ Claude Code ofrece seis mecanismos de extensión.
 Ante un nuevo requisito, hazte estas preguntas en este orden:
 
 ```text
-这个需求需要 Claude 记住，每次 session 都生效？
-    ├── 是 → 写进 CLAUDE.md
-    └── 否 ↓
+¿Claude necesita recordar este requisito en cada sesión?
+    ├── Sí → Escríbelo en CLAUDE.md
+    └── No ↓
 
-这是一条"必须执行"的强制规则（安全/质量门禁）？
-    ├── 是 → 用 Hook（确定性保障）
-    └── 否 ↓
+¿Es una regla obligatoria que debe cumplirse siempre (puerta de seguridad/calidad)?
+    ├── Sí → Usa un Hook (garantía determinista)
+    └── No ↓
 
-这是一个重复执行的流程或操作手册？
-    ├── 是，我来决定何时触发 → 手动触发的 Skill（/命令）
-    ├── 是，Claude 判断场景自动触发 → 自动触发的 Skill
-    └── 否 ↓
+¿Es un flujo repetitivo o un manual de operaciones?
+    ├── Sí, yo decido cuándo ejecutarlo → Skill manual (/comando)
+    ├── Sí, Claude decide cuándo activarlo según el contexto → Skill automático
+    └── No ↓
 
-这个任务需要独立的上下文，或者要并行执行？
-    ├── 是 → Subagent
-    └── 否 → 直接在主 session 里做，不需要特殊工具
+¿Esta tarea requiere contexto aislado o ejecución en paralelo?
+    ├── Sí → Subagent
+    └── No → Hazlo directamente en la sesión principal, sin herramientas extra
 
-另外：需要访问外部服务（搜索/Notion/数据库）？→ MCP
-     需要跨项目复用一套配置？→ Plugin
+Además: ¿Necesitas acceder a servicios externos (búsqueda/Notion/bases de datos)? → MCP
+        ¿Necesitas reutilizar una configuración entre varios proyectos? → Plugin
 ```
 
 **Resumen rápido para memorizar:**
@@ -113,51 +113,51 @@ Un buen `CLAUDE.md` cubre tres niveles; si falta cualquiera de ellos, terminará
 
 **Nivel 1: el mapa** (para que Claude sepa cómo es el proyecto)
 ```markdown
-Hexo 博客，Butterfly 主题，部署在 GitHub Pages。
-文章在 source/_posts/，主题配置在 _config.butterfly.yml。
+Blog en Hexo, tema Butterfly, desplegado en GitHub Pages.
+Los artículos están en source/_posts/ y la configuración del tema en _config.butterfly.yml.
 ```
 
 **Nivel 2: la intención** (para que Claude entienda por qué está diseñado así)
 ```markdown
-所有主题修改必须写在 _config.butterfly.yml 里，
-不能直接改 node_modules 里的主题文件，升级主题会覆盖。
+Todas las modificaciones del tema deben hacerse en _config.butterfly.yml;
+no edites directamente los archivos dentro de node_modules, ya que se sobrescribirán al actualizar.
 ```
 
 **Nivel 3: el manual operativo** (para indicarle a Claude cómo ejecutar las tareas)
 ```markdown
-本地预览：hexo clean && hexo server
-发布：git push（触发 GitHub Actions，执行前必须告知我）
+Vista previa local: hexo clean && hexo server
+Publicación: git push (dispara GitHub Actions; avísame siempre antes de ejecutarlo)
 ```
 
 ### Cinco secciones estándar
 
 ```markdown
-# 项目名 - Claude 指引
+# Nombre del proyecto - Guía para Claude
 
-## Critical Rules（必须遵守）
-- 所有主题修改写在 _config.butterfly.yml，不要动 node_modules
-- git push 前必须等待我确认
-- 一次只做一件事，完成并确认后再继续
+## Critical Rules (de cumplimiento obligatorio)
+- Escribe todas las modificaciones del tema en _config.butterfly.yml; no toques node_modules
+- Espera siempre mi confirmación antes de ejecutar git push
+- Haz una sola cosa a la vez; espera confirmación al terminarla antes de seguir
 
-## 项目概览
-- 技术栈：Hexo + Butterfly 主题，部署在 GitHub Pages
-- 关键目录：source/_posts/（文章），_config.butterfly.yml（主题配置）
-- 数据流：本地写作 → hexo build → GitHub Actions → GitHub Pages
+## Resumen del proyecto
+- Stack tecnológico: Hexo + tema Butterfly, desplegado en GitHub Pages
+- Directorios clave: source/_posts/ (artículos), _config.butterfly.yml (configuración del tema)
+- Flujo de datos: redacción local → hexo build → GitHub Actions → GitHub Pages
 
-## 工作方式
-- 本地预览：hexo clean && hexo server
-- 发布：git push
-- 新建文章：hexo new "标题"
+## Forma de trabajo
+- Vista previa local: hexo clean && hexo server
+- Publicación: git push
+- Nuevo artículo: hexo new "Título"
 
-## Claude 常犯的错误
-- 错误：修改 node_modules 里的文件
-  正确：所有配置改 _config.butterfly.yml
-- 错误：假设文章已发布，直接去验证线上效果
-  正确：先本地 hexo server 预览，确认后再 push
+## Errores frecuentes de Claude
+- Error: modificar archivos dentro de node_modules
+  Correcto: cambiar toda la configuración en _config.butterfly.yml
+- Error: asumir que el artículo ya está publicado y verificar directamente en producción
+  Correcto: previsualizar primero en local con hexo server y hacer push solo tras confirmar
 
-## 详细文档（按需读取）
-- 写作规范：.claude/docs/writing-style.md（写文章时读取）
-- Hexo 约定：.claude/docs/hexo-conventions.md（改配置时读取）
+## Documentación detallada (leer bajo demanda)
+- Guía de estilo: .claude/docs/writing-style.md (leer al redactar artículos)
+- Convenciones de Hexo: .claude/docs/hexo-conventions.md (leer al editar configuraciones)
 ```
 
 ### Mantenlo breve: menos de 200 líneas
@@ -181,14 +181,14 @@ Cuando Claude cometa el mismo tipo de error más de una vez, incorpórala.
 
 ❌ Solo prohibir, sin ofrecer alternativa:
 ```markdown
-永远不要直接调用 generate()
+Nunca llames directamente a generate()
 ```
 Esto genera un problema: cuando Claude se encuentra en un caso en el que sí necesita generar algo, se queda bloqueado sin saber qué hacer.
 
 ✅ Prohibición + alternativa concreta:
 ```markdown
-不要直接调用 generate()，改用 generate_with_system()，
-它会自动注入系统提示，签名相同，直接替换即可。
+No llames directamente a generate(); usa generate_with_system() en su lugar:
+inyecta el prompt del sistema automáticamente y tiene la misma firma, basta con reemplazarlo.
 ```
 
 **Cuándo mover una regla a un Skill:**
@@ -200,9 +200,9 @@ Observa cómo ejecuta Claude las tareas. Si notas que no está siguiendo una reg
 ### Los tres niveles jerárquicos de CLAUDE.md
 
 ```text
-~/.claude/CLAUDE.md          ← 用户级：跨所有项目生效（个人偏好、工作风格）
-项目根目录/CLAUDE.md          ← 项目级：当前项目生效（最常用）
-src/CLAUDE.md                ← 子目录级：只在该目录生效（大型单体项目用）
+~/.claude/CLAUDE.md          ← Nivel de usuario: aplica a todos los proyectos (preferencias y estilo personal)
+<raíz-del-proyecto>/CLAUDE.md ← Nivel de proyecto: aplica al proyecto actual (el más habitual)
+src/CLAUDE.md                ← Nivel de subdirectorio: aplica solo a ese directorio (monorrepos grandes)
 ```
 
 El nivel de proyecto tiene prioridad sobre el nivel de usuario, y el nivel de subdirectorio tiene prioridad sobre el nivel de proyecto.
@@ -274,43 +274,43 @@ description: "当 Claude 修改了 backend/ 目录下的文件后，
 ```markdown
 ---
 name: new-post
-description: 创建新的博客文章。当用户说"写一篇文章"或"新建文章"时调用。
+description: Crea un nuevo artículo de blog. Se invoca cuando el usuario pide "escribir un artículo" o "crear un post".
 user-invocable: true
 disable-model-invocation: false
 ---
 
-# 新建文章
+# Nuevo artículo
 
-## 执行步骤
-1. 询问文章标题和主题
-2. 列出文章大纲，等待确认
-3. 创建文件：`hexo new "标题"`
-4. 按大纲写内容
-5. 本地预览验证：`hexo server`
-6. 等待用户确认后再提交
+## Pasos de ejecución
+1. Preguntar el título y el tema del artículo
+2. Proponer el esquema del artículo y esperar confirmación
+3. Crear el archivo: `hexo new "Título"`
+4. Redactar el contenido siguiendo el esquema
+5. Verificar en vista previa local: `hexo server`
+6. Esperar confirmación del usuario antes de hacer commit
 
-## Front Matter 模板
+## Plantilla de Front Matter
 ---
-title: 文章标题
+title: Título del artículo
 date: YYYY-MM-DD HH:mm:ss
-tags: [标签1, 标签2]
-categories: [分类]
-description: 100字以内摘要
+tags: [etiqueta1, etiqueta2]
+categories: [categoría]
+description: Resumen de menos de 100 caracteres
 ---
 
-## 写作规范
-（详细规范见 .claude/docs/writing-style.md）
+## Guía de estilo
+(Consulta las reglas detalladas en .claude/docs/writing-style.md)
 ```
 
 ### Estructura de archivos de Skills
 
 ```text
 .claude/skills/
-  new-post/SKILL.md            # 写新文章（手动触发）
-  publish/SKILL.md             # 发布（手动触发，禁止自动）
-  front-matter-check/SKILL.md  # Front Matter 检查（自动触发）
+  new-post/SKILL.md            # Redactar un artículo nuevo (disparo manual)
+  publish/SKILL.md             # Publicar (disparo manual, prohibido automático)
+  front-matter-check/SKILL.md  # Validación de Front Matter (disparo automático)
 
-~/.claude/skills/              # 全局 Skills，跨所有项目生效
+~/.claude/skills/              # Skills globales, activos en todos los proyectos
   code-review/SKILL.md
 ```
 
@@ -515,14 +515,14 @@ Para un proyecto personal, no hace falta preocuparse por ellos todavía. Domina 
 
 ❌ Ejemplo incorrecto (dictar la implementación):
 ```text
-用 Python requests 库抓取网页，解析 HTML，提取正文，保存为 md 文件
+Usa la librería requests de Python para descargar la página, analizar el HTML, extraer el contenido y guardarlo en un archivo md
 ```
 
 ✅ Ejemplo correcto (definir objetivo + restricciones + criterios de aceptación):
 ```text
-目标：把 Claude Code 官方文档所有页面转成博客文章
-约束：每次只处理一个页面，进度要持久化保存，避免上下文过长
-验收：每篇文章有正确的 Front Matter，hexo server 能正常预览
+Objetivo: convertir todas las páginas de la documentación oficial de Claude Code en artículos de blog
+Restricción: procesar una sola página cada vez y persistir el progreso para no saturar el contexto
+Criterio de aceptación: cada artículo tiene Front Matter válido y se previsualiza correctamente con hexo server
 ```
 
 Deja que Claude Code decida qué lenguaje, qué bibliotecas y qué enfoque utilizar para resolverlo.
@@ -530,34 +530,34 @@ Deja que Claude Code decida qué lenguaje, qué bibliotecas y qué enfoque utili
 ### Formato de TASKS.md
 
 ```markdown
-# 任务列表
+# Lista de tareas
 
 ## Session: claude-code-docs
-> 把 Claude Code 官方文档整理成博客系列文章
+> Convertir la documentación oficial de Claude Code en una serie de artículos de blog
 
-### Task 1: 获取所有文档页面 URL
-- 状态: ✅ 完成
-- 产出: state/session-claude-code-docs/task1-output.md
-- 目标: 从官方文档索引页提取所有子页面的 URL 列表
-- 验收: urls.txt 包含所有页面链接，格式正确
+### Task 1: Obtener las URL de todas las páginas de documentación
+- Estado: ✅ Completado
+- Salida: state/session-claude-code-docs/task1-output.md
+- Objetivo: extraer la lista de URL de todas las subpáginas desde el índice oficial
+- Aceptación: urls.txt contiene todos los enlaces con formato válido
 
-### Task 2: 逐页转换为博客文章
-- 状态: 🔄 进行中
-- 依赖: Task 1
-- 目标: 每个 URL 对应生成一篇 Hexo 博客文章
-- 约束: 每次只处理一个页面，进度持久化
-- 回溯策略: guided
-- 验收: 通过 /front-matter-check skill 验证
+### Task 2: Convertir cada página en un artículo de blog
+- Estado: 🔄 En progreso
+- Dependencia: Task 1
+- Objetivo: generar un artículo de blog en Hexo por cada URL
+- Restricción: procesar una página por turno con progreso persistente
+- Estrategia de retroceso: guided
+- Aceptación: supera la validación del skill /front-matter-check
 
---- milestone: 文档抓取完成 → 更新系列大纲，等待确认 ---
+--- milestone: extracción completada → actualizar índice de la serie y esperar confirmación ---
 
-### Task 3: 生成系列大纲文章
-- 状态: ⏳ 待执行
-- 依赖: Task 2
-- 目标: 创建一篇索引文章，包含所有已发布文章的链接和简介
-- 验收: 所有链接可以正常跳转
+### Task 3: Generar el artículo índice de la serie
+- Estado: ⏳ Pendiente
+- Dependencia: Task 2
+- Objetivo: crear un artículo índice con los enlaces y resúmenes de todas las entregas publicadas
+- Aceptación: todos los enlaces funcionan correctamente
 
---- milestone: 全部完成 → 执行 /publish，等待确认 ---
+--- milestone: todo completado → ejecutar /publish y esperar confirmación ---
 ```
 
 ### Criterio de finalización de tareas
@@ -581,10 +581,10 @@ Deja que Claude Code decida qué lenguaje, qué bibliotecas y qué enfoque utili
 
 ```text
 state/
-  session-项目名/
-    manifest.json       ← 轻量：各任务状态、产出路径、关键参数
-    task1-output.md     ← 重量：task1 完整输出，按需读取
-    task2-output.md     ← task2 读取 task1-output.md 获取上下文
+  session-<proyecto>/
+    manifest.json       ← Ligero: estado de cada tarea, rutas de salida y parámetros clave
+    task1-output.md     ← Pesado: salida completa de task1, se lee bajo demanda
+    task2-output.md     ← task2 lee task1-output.md para obtener contexto
 ```
 
 Al iniciar, Claude Code solo lee `manifest.json` (muy ligero); únicamente consulta un `taskN-output.md` específico cuando necesita retroceder o investigar un fallo.
@@ -623,16 +623,16 @@ Al iniciar, Claude Code solo lee `manifest.json` (muy ligero); únicamente consu
 ### Flujo típico en modo `guided`
 
 ```text
-前端（task3）运行，调用后端 API 失败
+El frontend (task3) se ejecuta y falla al invocar la API del backend
     ↓
-Claude Code 分析错误
+Claude Code analiza el error
     ↓
-报告："判断是后端字段类型问题（task2），
-       打算修改 backend/models.py，是否继续？[y/n]"
+Informa: "Detecto un problema de tipo de campo en el backend (task2);
+          propongo modificar backend/models.py, ¿continuar? [y/n]"
     ↓
-你确认
+Confirmas
     ↓
-task2 自动修复 → 重新测试通过 → task3 继续执行 → 成功
+task2 se corrige automáticamente → las pruebas vuelven a pasar → task3 continúa → éxito
 ```
 
 ### Dos principios de protección
@@ -647,30 +647,30 @@ task2 自动修复 → 重新测试通过 → task3 继续执行 → 成功
 ```text
 logs/
   sessions/
-    session-claude-code-docs.md    ← 该系列所有任务的日志（含回溯记录）
+    session-claude-code-docs.md    ← Registro de todas las tareas de la serie (incluye retrocesos)
     session-fullstack-project.md
   standalone/
-    2026-03-11-fix-login-bug.md    ← 一次性独立任务
+    2026-03-11-fix-login-bug.md    ← Tarea puntual independiente
 ```
 
 ### Estructura de registro por tarea
 
 ```markdown
-## Task2: 后端 API 开发
+## Task2: Desarrollo de la API del backend
 
-### 📋 计划
-- 基于 task1 的 schema，生成 CRUD 接口
-- 步骤：读取 schema → 生成接口 → 写测试 → 验证
+### 📋 Plan
+- Generar los endpoints CRUD a partir del esquema definido en task1
+- Pasos: leer el esquema → generar endpoints → escribir pruebas → verificar
 
-### ⚙️ 执行记录
-- [10:23] 读取 task1-output.md ✅
-- [10:25] 运行测试，3 个失败
-- [10:26] 修复 bug：字段类型不匹配（int → string）
-- [10:27] 测试全部通过 ✅
+### ⚙️ Registro de ejecución
+- [10:23] Lectura de task1-output.md ✅
+- [10:25] Ejecución de pruebas: 3 fallos
+- [10:26] Corrección de bug: desajuste de tipo de campo (int → string)
+- [10:27] Todas las pruebas pasan ✅
 
-### ✅ 结果摘要
-- 产出：backend/main.py, backend/test_api.py
-- 传递给下个任务：API_BASE_URL=http://localhost:8000
+### ✅ Resumen de resultados
+- Salida: backend/main.py, backend/test_api.py
+- Entregado a la siguiente tarea: API_BASE_URL=http://localhost:8000
 ```
 
 ---
@@ -705,30 +705,30 @@ Esa es precisamente la razón detrás de diseñar `TASKS.md` + `state/`:
 ## 14. Estructura completa del proyecto
 
 ```text
-项目根目录/
-├── CLAUDE.md                        # ≤200行，核心规则 + 详细文档的索引
-├── TASKS.md                         # 当前任务列表
+<raíz-del-proyecto>/
+├── CLAUDE.md                        # ≤200 líneas: reglas clave + índice a documentación detallada
+├── TASKS.md                         # Lista de tareas actual
 │
-├── .mcp.json                        # 项目级 MCP 配置
+├── .mcp.json                        # Configuración MCP a nivel de proyecto
 ├── .claude/
-│   ├── settings.json                # Hooks 与权限配置
+│   ├── settings.json                # Configuración de Hooks y permisos
 │   ├── hooks/
-│   │   └── block-dangerous.sh       # 危险命令拦截（确定性）
+│   │   └── block-dangerous.sh       # Bloqueo de comandos peligrosos (determinista)
 │   ├── skills/
-│   │   ├── new-post/SKILL.md        # 写文章（手动触发）
-│   │   ├── publish/SKILL.md         # 发布（手动触发，禁止自动）
-│   │   └── front-matter-check/      # Front Matter 检查（自动触发）
+│   │   ├── new-post/SKILL.md        # Redactar artículo (disparo manual)
+│   │   ├── publish/SKILL.md         # Publicar (disparo manual, prohibido automático)
+│   │   └── front-matter-check/      # Validación de Front Matter (disparo automático)
 │   │       SKILL.md
-│   └── docs/                        # 渐进式披露的详细文档
-│       ├── writing-style.md         # 写作风格（写文章时由 CLAUDE.md 引用）
-│       └── hexo-conventions.md      # Hexo 约定（改配置时引用）
+│   └── docs/                        # Documentación detallada con divulgación progresiva
+│       ├── writing-style.md         # Guía de estilo (referenciada por CLAUDE.md al redactar)
+│       └── hexo-conventions.md      # Convenciones de Hexo (referenciada al editar configuración)
 │
-├── state/                           # 任务状态（两层结构）
+├── state/                           # Estado de tareas (estructura de dos capas)
 │   └── session-xxx/
 │       ├── manifest.json
 │       └── task1-output.md
 │
-└── logs/                            # 执行日志（按 session 组织）
+└── logs/                            # Registros de ejecución (organizados por sesión)
     ├── sessions/
     └── standalone/
 ```
@@ -790,3 +790,8 @@ Esa es precisamente la razón detrás de diseñar `TASKS.md` + `state/`:
 
 *Este artículo se actualiza de forma continua con nuevos hallazgos de mi uso diario.*
 *Última actualización: 2026-03-12*
+
+## Navegación de la serie
+
+- Índice: [Guía Completa de Claude Code · Índice de la Serie](/es/2026/03/12/ai-tools/claude-code-series-index/)
+- Siguiente: [Lectura a fondo de la documentación oficial: Descripción general de Claude Code](/es/2026/03/29/ai-tools/official-docs/claude-overview/)

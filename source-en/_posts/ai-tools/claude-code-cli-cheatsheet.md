@@ -262,3 +262,9 @@ For detailed flag mechanics and the complete option list, see [Official Docs Bre
 ---
 
 *Based on Claude Code 2.1.91.*
+
+## Series Navigation
+
+- Index: [Claude Code Complete Guide · Series Index](/en/2026/03/12/ai-tools/claude-code-series-index/)
+- Previous: [Official Docs Breakdown: Scheduled Tasks - Run Prompts on a Schedule](/en/2026/03/27/ai-tools/official-docs/scheduled-tasks/)
+- Next: [Claude Code Hooks in Practice: Automatic Task Completion Notifications](/en/2026/03/25/ai-tools/claude-code-hooks-practice/)

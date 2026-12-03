@@ -10,7 +10,7 @@ series: claude-code
 series_index: 8
 description: "Claude Code には 2 つのメモリシステムがあります。自分で指示を書く CLAUDE.md と、Claude 自身がメモを残す自動メモリ（Auto Memory）です。両者の違いと使い分けを理解することで、セッションをまたいでもプロジェクトの規約や好みを保てます。"
 cover: /img/covers/claude-workflow.webp
-source_url: https://code.claude.com/docs/zh-CN/memory
+source_url: https://code.claude.com/docs/ja/memory
 ---
 
 > 💬 hippo：Claude Code のセッションは毎回「記憶ゼロ」の状態から始まります。プロジェクト規約やコーディング習慣、よく使うコマンドを Claude に覚えておいてほしいときはどうすればいいでしょうか？本記事では、Claude に「記憶を持たせる」仕組みを解説します。
@@ -53,12 +53,12 @@ Claude Code はカレントワーキングディレクトリから**ディレク
 **HTML コメントの特殊な挙動**：ブロックレベルの HTML コメント（`<!-- ... -->`）は Claude のコンテキストに注入される前に除去されますが、コードブロック内のコメントはそのまま保持されます。つまり、Claude のコンテキストトークンを消費せずに、人間のメンテナー向けメモを CLAUDE.md 内に残せます。
 
 ```markdown
-<!-- 这是给人看的笔记，不会消耗 Claude 的上下文 token -->
-<!-- 可以写维护提醒、TODO 等，比如：这个文件上次更新于 2026-03 -->
+<!-- これは人間向けのメモであり、Claude のコンテキストトークンを消費しません -->
+<!-- メンテナンス用のリマインダーや TODO などを書けます（例：最終更新 2026-03） -->
 
-## 构建命令
-- 开发：`npm run dev`
-- 测试：`npm test`
+## ビルドコマンド
+- 開発：`npm run dev`
+- テスト：`npm test`
 ```
 
 #### 別ディレクトリからの読み込み（--add-dir フラグ）
@@ -89,15 +89,15 @@ CLAUDE.md は強制的な設定ではなく**コンテキスト**です。ユー
 CLAUDE.md では `@path` 構文を使って外部ファイルをインポートできます。
 
 ```markdown
-# 项目概述
-参见 @README.md 了解项目背景
-参见 @package.json 了解可用命令
+# プロジェクト概要
+プロジェクトの背景は @README.md を参照
+利用可能なコマンドは @package.json を参照
 
-# 详细规范
-- Git 工作流：@docs/git-workflow.md
-- API 设计：@docs/api-design.md
+# 詳細規約
+- Git ワークフロー：@docs/git-workflow.md
+- API 設計：@docs/api-design.md
 
-# 个人偏好（不提交到 git）
+# 個人の好み（git にはコミットしない）
 - @~/.claude/my-preferences.md
 ```
 
@@ -174,10 +174,10 @@ paths:
 
 ```text
 ~/.claude/projects/<project>/memory/
-├── MEMORY.md          # 索引文件，每次会话加载前 200 行
-├── debugging.md       # 调试相关笔记
-├── api-conventions.md # API 约定
-└── patterns.md        # 发现的代码模式
+├── MEMORY.md          # インデックスファイル（毎セッション先頭 200 行を読み込み）
+├── debugging.md       # デバッグ関連のメモ
+├── api-conventions.md # API 規約
+└── patterns.md        # 発見したコードパターン
 ```
 
 押さえておきたいポイント：
@@ -296,6 +296,6 @@ claude --append-system-prompt "输出必须是 JSON 格式，不要包含 markdo
 
 ---
 
-*本記事は [Claude がプロジェクトを記憶する仕組み（Claude Code 公式ドキュメント）](https://code.claude.com/docs/zh-CN/memory) の精読をもとにまとめています*
+*本記事は [Claude がプロジェクトを記憶する仕組み（Claude Code 公式ドキュメント）](https://code.claude.com/docs/ja/memory) の精読をもとにまとめています*
 
 *最終更新：2026-03-31*

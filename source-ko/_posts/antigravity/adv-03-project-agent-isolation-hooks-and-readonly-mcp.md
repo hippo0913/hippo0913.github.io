@@ -34,23 +34,23 @@ cover: /img/antigravity/adv-03-cover.webp
 
 ```text
 app-cloud/
-├── AGENTS.md                       # 仓库通用说明
-├── scripts/                        # 所有工具共用的确定性工程脚本
-│   ├── dev-runtime.py              # 统一进本机 K3s Pod 执行编译/lint/测试
-│   ├── k8s-local-host.py           # 解析本机物理网卡 LAN IP
-│   ├── hook-command-policy.py      # 双协议（--protocol codex|agy）禁宿主机编译
-│   └── hook-docs-sidebar.py        # 双协议按路径指纹增量同步文档侧边栏
-├── .agent/                         # AGY 专属，完全不依赖 .codex / .claude
-│   ├── hooks.json                  # 挂载根目录 scripts/hook-*.py --protocol agy
+├── AGENTS.md                       # 저장소 공통 안내
+├── scripts/                        # 모든 도구가 공용으로 쓰는 결정론적 엔지니어링 스크립트
+│   ├── dev-runtime.py              # 로컬 K3s Pod 내부에서 빌드/lint/테스트 일괄 실행
+│   ├── k8s-local-host.py           # 호스트 물리 NIC LAN IP 해석
+│   ├── hook-command-policy.py      # 듀얼 프로토콜(--protocol codex|agy) 호스트 직접 빌드 차단
+│   └── hook-docs-sidebar.py        # 듀얼 프로토콜 경로 지문 기반 문서 사이드바 증분 동기화
+├── .agent/                         # AGY 전용, .codex / .claude에 완전히 비의존
+│   ├── hooks.json                  # 루트 scripts/hook-*.py --protocol agy 연결
 │   ├── rules/
-│   │   ├── agy-workspace.md        # trigger: always_on，隔离边界与技能路由
-│   │   └── auto-lint-after-edit.md # trigger: always_on，改完代码串行 lint 门禁
-│   ├── skills/                     # 项目专属技能（proj-review / proj-jira 等）
+│   │   ├── agy-workspace.md        # trigger: always_on, 격리 경계 및 스킬 라우팅
+│   │   └── auto-lint-after-edit.md # trigger: always_on, 코드 수정 후 직렬 lint 게이트
+│   ├── skills/                     # 프로젝트 전용 스킬 (proj-review / proj-jira 등)
 │   └── plugins/
-│       └── local-k3s-mcp/          # 项目级只读 PG / Redis MCP 插件
-├── .codex/                         # 同事维护，AGY 禁止读取与修改
-├── .claude/                        # 同事维护，AGY 禁止读取与修改
-└── .cursor/                        # 同事维护，AGY 禁止读取与修改
+│       └── local-k3s-mcp/          # 프로젝트 단위 읽기 전용 PG / Redis MCP 플러그인
+├── .codex/                         # 동료가 관리, AGY는 읽기·수정 금지
+├── .claude/                        # 동료가 관리, AGY는 읽기·수정 금지
+└── .cursor/                        # 동료가 관리, AGY는 읽기·수정 금지
 ```
 
 ### 1. `trigger: always_on`으로 격리 규칙을 컨텍스트에 고정하기
@@ -60,24 +60,24 @@ app-cloud/
 ```markdown
 ---
 trigger: always_on
-description: 项目下 Antigravity (AGY) 专属隔离边界与本地运行约束
+description: 프로젝트 내 Antigravity (AGY) 전용 격리 경계 및 로컬 실행 제약
 ---
 
-# AGY 项目隔离与运行规则
+# AGY 프로젝트 격리 및 실행 규칙
 
-1. **完全不依赖 Codex / Claude**：
-   - AGY 专属规则、技能、Hook 与插件统一维护在 `.agent/`，公共工程脚本统一调用 `scripts/`。
-   - 禁止读取、依赖或引用 `.codex/`、`.claude/` 中的任何脚本、Hook、技能或产物。
-   - 不擅自修改同事维护的 `.codex/`、`.claude/`、`.cursor/`。
-2. **本机运行环境（K3s 优先，文档 Docker 例外）**：
-   - 业务编译、lint、测试均通过 `python3 scripts/dev-runtime.py exec <service> ...` 在 K3s Pod 内执行；非文档用途禁止使用 Docker/Compose。
-3. **技能路由优先于全局通用技能**：
-   - 代码审查优先用项目技能 `proj-review`（高于全局 `code-review`）。
-   - 业务提交与 MR 优先用项目技能 `proj-jira`（高于全局 `git-commit`），遵守提交格式规范。
-4. **项目级 MCP（`local-k3s-mcp`）使用边界**：
-   - `local-k3s-mcp_db` 已强制只读且限 100 行；`local-k3s-mcp_redis` 默认仅执行只读查询（`get`、`list`）。
-5. **沙箱命令形态**：
-   - 保持固定字面前缀（如 `python3 scripts/dev-runtime.py exec ...`），避免不必要的 `$()`、变量展开或包装器，方便沙箱授权前缀复用、减少重复确认。
+1. **Codex / Claude에 완전히 비의존**:
+   - AGY 전용 규칙, 스킬, Hook, 플러그인은 `.agent/`에서 일괄 관리하고 공용 엔지니어링 스크립트는 `scripts/`를 호출합니다.
+   - `.codex/`, `.claude/` 내부의 어떤 스크립트, Hook, 스킬, 산출물도 읽거나 의존하거나 참조하지 않습니다.
+   - 동료가 관리하는 `.codex/`, `.claude/`, `.cursor/`를 임의로 수정하지 않습니다.
+2. **로컬 실행 환경 (K3s 우선, 문서용 Docker만 예외)**:
+   - 비즈니스 빌드, lint, 테스트는 모두 `python3 scripts/dev-runtime.py exec <service> ...`를 통해 K3s Pod 내에서 실행하며 문서 외 용도로 Docker/Compose를 사용하지 않습니다.
+3. **전역 범용 스킬보다 프로젝트 스킬 라우팅 우선**:
+   - 코드 리뷰는 프로젝트 스킬 `proj-review`를 우선 사용합니다(전역 `code-review`보다 우선).
+   - 업무 커밋과 MR은 프로젝트 스킬 `proj-jira`를 우선 사용하며(전역 `git-commit`보다 우선) 커밋 메시지 규칙을 준수합니다.
+4. **프로젝트 단위 MCP(`local-k3s-mcp`) 사용 경계**:
+   - `local-k3s-mcp_db`는 강제 읽기 전용 및 최대 100행 제한이 적용되어 있으며, `local-k3s-mcp_redis`는 기본적으로 읽기 전용 조회(`get`, `list`)만 수행합니다.
+5. **샌드박스 명령어 형태**:
+   - 고정 리터럴 접두사(예: `python3 scripts/dev-runtime.py exec ...`)를 유지하고 불필요한 `$()`, 변수 확장, 래퍼를 피해 샌드박스 권한 접두사 재사용과 반복 확인 최소화를 보장합니다.
 ```
 
 ### 2. 코드 수정 직후 직렬 Lint 실행 (`auto-lint-after-edit.md`)

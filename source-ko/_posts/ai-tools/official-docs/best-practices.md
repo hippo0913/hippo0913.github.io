@@ -10,7 +10,7 @@ series: claude-code
 series_index: 6
 description: "Claude Code 모범 사례 공식 문서를 정독하고 정리한 글입니다. Context Window 관리라는 핵심 축을 중심으로 검증 주도 개발, 환경 설정(CLAUDE.md, Skills, Hooks, MCP, Plugins), 세션 관리, 비대화형 모드와 병렬 세션, 그리고 흔한 실패 패턴을 피하는 실전 경험을 다룹니다."
 cover: /img/covers/claude-workflow.webp
-source_url: https://code.claude.com/docs/zh-CN/best-practices
+source_url: https://code.claude.com/docs/ko/best-practices
 ---
 
 > hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다. 모범 사례는 처음부터 끝까지 외워야 하는 '필독서'가 아니라 '빠른 참고서(치트시트)'에 가깝습니다. 먼저 가볍게 훑어본 뒤, 문제가 생겼을 때 다시 찾아보시기 바랍니다.
@@ -311,8 +311,8 @@ claude --resume      # 从最近对话中选择
 올바른 접근법 — 한 번에 하나의 함수만 최적화합니다.
 
 ```text
-只优化 src/utils/debounce.ts 中的 debounce 函数。
-优化成功的标准：执行时间减少 50% 以上，且现有测试全部通过。
+src/utils/debounce.ts의 debounce 함수만 최적화해 주세요.
+성공 기준: 실행 시간 50% 이상 단축, 기존 테스트 전부 통과.
 ```
 
 **시행착오 2: 같은 세션에서 계속 수정을 거듭한 경우**
@@ -359,6 +359,6 @@ Claude가 실수 -> 내가 수정 지시 -> 또 실수 -> 다시 수정 지시 -
 
 ---
 
-*이 글은 [Best Practices for Claude Code](https://code.claude.com/docs/zh-CN/best-practices)를 정독하고 정리한 내용입니다.*
+*이 글은 [Best Practices for Claude Code](https://code.claude.com/docs/ko/best-practices)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

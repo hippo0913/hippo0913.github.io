@@ -303,4 +303,4 @@ Cursor の `<workspace>/.cursor/rules/*.mdc` を個別の `rules/<name>.md` へ�
 
 - 目次：[Google Antigravity (AGY) 実践ガイド · 目次](/ja/2026/11/28/antigravity/antigravity-series-index/)
 - 前の記事：[権限エンジン、OS ターミナルサンドボックスと企業ポリシーガバナンス](/ja/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/)
-- 関連シリーズ：[Google Antigravity (AGY) エンジニアリング実践 · 目次（全5回）](/ja/2026/11/28/antigravity/antigravity-advanced-series-index/) — マルチリポジトリのセッション分離、MCP 遅延起動プロキシ、デュアルプロトコル Hooks、マシン間のワンクリックバックアップを実践。
+- 関連シリーズ：[Google Antigravity (AGY) エンジニアリング実践 · 目次（全6回）](/ja/2026/11/28/antigravity/antigravity-advanced-series-index/) — マルチリポジトリのセッション分離、MCP 遅延起動プロキシ、デュアルプロトコル Hooks、マシン間のワンクリックバックアップを実践。

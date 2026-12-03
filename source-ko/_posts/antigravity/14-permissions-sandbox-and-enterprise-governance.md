@@ -137,7 +137,7 @@ agy --settings ./strict-sandbox-settings.json
 샌드박스 안에서 `git add`나 `git commit`을 실행하면 다음과 같은 에러를 자주 만납니다.
 
 ```text
-fatal: Unable to create '.git/index.lock': 只读文件系统
+fatal: Unable to create '.git/index.lock': Read-only file system (읽기 전용 파일 시스템)
 ```
 
 `git push`를 실행하면 네트워크가 차단되어 곧바로 에러가 발생합니다.

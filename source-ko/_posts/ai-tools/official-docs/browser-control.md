@@ -10,7 +10,7 @@ series: claude-code
 series_index: 16
 description: "Claude Code는 Chrome 확장 프로그램을 통해 브라우저 자동화를 구현하며, 별도의 API 없이 로그인 상태를 공유하고 모든 작업을 실시간으로 확인할 수 있습니다. 이 글에서는 공식 문서를 정독하며 활성화 방법, 대표적인 활용 시나리오, 문제 해결 방법을 상세히 정리합니다."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/chrome
+source_url: https://code.claude.com/docs/ko/chrome
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다.
@@ -61,8 +61,8 @@ claude --chrome
 코드를 작성한 뒤 직접 브라우저를 열어 일일이 클릭해 보지 않고 Claude에게 검증을 맡길 수 있습니다.
 
 ```text
-打开 localhost:3000，提交表单时不填任何数据，检查错误提示是否正确显示。
-然后填入无效邮箱格式再提交一次，看验证是否生效。
+localhost:3000을 열어 아무 데이터도 입력하지 않고 폼을 제출한 뒤 에러 메시지가 정상 표시되는지 확인해 주세요.
+이어서 잘못된 이메일 형식을 입력해 다시 제출하고 유효성 검사가 동작하는지 확인해 주세요.
 ```
 
 Claude가 로컬 서버로 이동해 폼을 조작한 뒤 확인한 결과를 알려줍니다. 콘솔에 오류가 발생하면 로그를 직접 읽어 문제 원인까지 파악해 줍니다.
@@ -72,8 +72,8 @@ Claude가 로컬 서버로 이동해 폼을 조작한 뒤 확인한 결과를 �
 주의할 점이 있습니다. **반드시 Claude에게 어떤 패턴을 찾을지 명확히 알려주어야 합니다**. 단순히 "콘솔 좀 봐줘"라고 요청하면 로그가 수천 줄에 달할 수 있습니다. 필터링 조건을 지정해야 유용한 정보를 얻을 수 있습니다.
 
 ```text
-打开 dashboard 页面，检查页面加载时控制台是否有与 "Auth" 相关的错误。
-只关注红色的 error 级别日志，忽略 warning。
+dashboard 페이지를 열어 페이지 로드 시 콘솔에 "Auth" 관련 에러가 있는지 확인해 주세요.
+빨간색 error 레벨 로그만 확인하고 warning은 무시해 주세요.
 ```
 
 Claude는 콘솔 메시지를 읽고 지정한 패턴에 따라 필터링할 수 있어, 직접 로그를 뒤지는 것보다 훨씬 효율적입니다.
@@ -83,7 +83,7 @@ Claude는 콘솔 메시지를 읽고 지정한 패턴에 따라 필터링할 수
 개인적으로 가장 인상 깊었던 기능입니다. 별도의 API 설정 없이 Google Docs에 직접 내용을 작성하거나 Notion 문서를 업데이트할 수 있습니다.
 
 ```text
-根据最近的 git commit 记录，写一份项目周报，然后添加到我的 Google Doc：
+최근 git commit 이력을 바탕으로 프로젝트 주간 보고서를 작성해 내 Google Doc에 추가해 주세요:
 docs.google.com/document/d/abc123
 ```
 
@@ -179,6 +179,6 @@ Chrome 통합 기능 덕분에 Claude Code는 "터미널 안의 코딩 도우미
 
 ---
 
-*이 글은 [Chrome에서 Claude Code 사용하기(베타)](https://code.claude.com/docs/zh-CN/chrome)를 정독하고 정리한 내용입니다.*
+*이 글은 [Chrome에서 Claude Code 사용하기(베타)](https://code.claude.com/docs/ko/chrome)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

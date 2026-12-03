@@ -10,7 +10,7 @@ series: claude-code
 series_index: 12
 description: "MCP (Model Context Protocol) es un protocolo estándar abierto que conecta Claude Code con herramientas externas. Este artículo analiza a fondo la documentación oficial: los tres modos de transporte, ámbitos de configuración, autenticación dinámica, búsqueda de herramientas y control empresarial."
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/mcp
+source_url: https://code.claude.com/docs/es/mcp
 ---
 
 > 💬 hippo: Este artículo forma parte de la serie de lectura a fondo de la documentación oficial de Claude Code. MCP es la funcionalidad que más ganas tenía de explorar a fondo: hace que Claude Code pase de ser un «asistente de código» a un «mayordomo todoterreno».
@@ -340,6 +340,6 @@ MCP es la «ranura de expansión de superpoderes» de Claude Code, que lo conect
 
 ---
 
-*Artículo basado en la lectura a fondo de [Conectar Claude Code con herramientas mediante MCP](https://code.claude.com/docs/zh-CN/mcp)*
+*Artículo basado en la lectura a fondo de [Conectar Claude Code con herramientas mediante MCP](https://code.claude.com/docs/es/mcp)*
 
 *Última actualización: 2026-03-31*

@@ -5,7 +5,7 @@ updated: 2026-11-30 21:35:00
 tags:
   - Entorno Linux
 categories:
-  - Herramientas de Linux
+  - Herramientas Linux
 description: "Cómo configurar y adaptar un entorno de desarrollo C/C++ en Vim sobre Ubuntu a partir de vimplus: reemplaza el YCM predeterminado por coc.nvim + clangd, integra markdown-preview.nvim y glow, con instalación de dependencias, configuración personalizada, problemas reales y lista de verificación."
 cover: /img/covers/linux-tools.webp
 ---

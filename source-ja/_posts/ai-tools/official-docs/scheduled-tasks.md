@@ -10,10 +10,10 @@ series: claude-code
 series_index: 28
 description: "Claude Code の Scheduled Tasks 機能を深く理解し、/loop による定期実行、1 回限りのリマインダー、cron スケジューリングツールの使い方、さらにジッター機構や有効期限ポリシーといった実践的な詳細まで解説します。"
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/scheduled-tasks
+source_url: https://code.claude.com/docs/ja/scheduled-tasks
 ---
 
-> hippo：Claude Code の中には「時限爆弾」が潜んでいます——もちろん本物の爆弾ではなく、軽量な cron スケジュールタスク機構のことです。数分おきにデプロイ状況を確認させたり、午後 3 時にコードのコミットをリマインドさせたりできます。本記事は [公式ドキュメント：Run prompts on a schedule](https://code.claude.com/docs/zh-CN/scheduled-tasks) の精読をもとにまとめています。
+> hippo：Claude Code の中には「時限爆弾」が潜んでいます——もちろん本物の爆弾ではなく、軽量な cron スケジュールタスク機構のことです。数分おきにデプロイ状況を確認させたり、午後 3 時にコードのコミットをリマインドさせたりできます。本記事は [公式ドキュメント：Run prompts on a schedule](https://code.claude.com/docs/ja/scheduled-tasks) の精読をもとにまとめています。
 
 ---
 
@@ -28,7 +28,7 @@ Scheduled Tasks は、Claude Code に組み込まれた定期実行（スケジ�
 - **長時間ビルドの監視**：時間のかかるコンパイル作業を走らせている間、Claude に進捗を見張ってもらう
 - **1 回限りのリマインダー設定**：午後 3 時のミーティング前に、Claude から事前リマインドを受け取る
 
-> **hippo 補足：** 「デプロイが失敗したときに通知してほしい」といった用途であれば、公式は [Channels](https://code.claude.com/docs/zh-CN/channels) 機能も推奨しています。CI からセッションへ失敗情報を直接プッシュできるため、ポーリングが不要になります。ポーリングはプッシュ通知機能を持たない場面に向いています。
+> **hippo 補足：** 「デプロイが失敗したときに通知してほしい」といった用途であれば、公式は [Channels](https://code.claude.com/docs/ja/channels) 機能も推奨しています。CI からセッションへ失敗情報を直接プッシュできるため、ポーリングが不要になります。ポーリングはプッシュ通知機能を持たない場面に向いています。
 
 **重要な制約：タスクはセッションスコープです。** つまり、タスクは現在の Claude Code プロセス内でのみ生存しており、ターミナルを終了すると消滅します。これは従来の `crontab` とは異なる点です。`crontab` はシステムレベルで動作するため再起動後も残り、GitHub Actions の `schedule` トリガーも永続化されます。一方、Scheduled Tasks は軽量かつセッション内限定の一時的なスケジューリングであり、「作業しているついでに Claude にも少し見張っておいてもらう」という位置づけに近い機能です。
 
@@ -267,6 +267,6 @@ Scheduled Tasks は Claude Code のセッション内で完結する軽量なス
 
 ---
 
-*本記事は [Run prompts on a schedule](https://code.claude.com/docs/zh-CN/scheduled-tasks) の精読をもとにまとめています*
+*本記事は [Run prompts on a schedule](https://code.claude.com/docs/ja/scheduled-tasks) の精読をもとにまとめています*
 
 *最終更新：2026-04-08*

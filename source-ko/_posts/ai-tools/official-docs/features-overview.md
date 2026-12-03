@@ -10,7 +10,7 @@ series: claude-code
 series_index: 26
 description: "Claude Code의 기본 내장 도구만으로도 대부분의 코딩 작업을 처리할 수 있지만, CLAUDE.md, Skills, Subagents, MCP, Hooks, Plugins 같은 확장 레이어를 통해 훨씬 정교하게 커스터마이징할 수 있습니다. 이 글에서는 7가지 핵심 확장 기능의 역할, 차이점, 우선순위, 컨텍스트 비용을 체계적으로 정리합니다."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/features-overview
+source_url: https://code.claude.com/docs/ko/features-overview
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈의 첫 번째 편입니다. 확장 기능의 전체 아키텍처를 먼저 이해해야, 어떤 상황에서 어떤 도구를 써야 할지 정확히 판단할 수 있습니다.
@@ -282,6 +282,6 @@ A: 대화창에 `/`를 입력하면 사용 가능한 모든 Skill 목록이 표�
 
 ---
 
-*이 글은 [Extend Claude Code](https://code.claude.com/docs/zh-CN/features-overview)를 정독하고 정리한 내용입니다.*
+*이 글은 [Extend Claude Code](https://code.claude.com/docs/ko/features-overview)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

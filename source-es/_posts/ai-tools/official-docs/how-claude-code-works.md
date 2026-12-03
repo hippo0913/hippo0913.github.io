@@ -10,7 +10,7 @@ series: claude-code
 series_index: 5
 description: "Claude Code es un framework agéntico construido alrededor de los modelos Claude que completa tareas mediante un bucle agéntico (recopilar contexto → actuar → verificar resultados). Comprender cómo funciona te ayuda a gestionar el contexto, escribir prompts eficaces y utilizarlo de forma segura."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/how-claude-code-works
+source_url: https://code.claude.com/docs/es/how-claude-code-works
 ---
 
 > hippo: Comprender cómo funciona Claude Code te ayuda a anticipar su comportamiento, escribir prompts más eficaces y saber cuándo confiar en él y cuándo extremar precauciones.
@@ -235,6 +235,6 @@ Para tareas complejas suelo usar primero Plan Mode para que Claude analice la ba
 
 ---
 
-*Artículo basado en la lectura a fondo de [Cómo funciona Claude Code](https://code.claude.com/docs/zh-CN/how-claude-code-works)*
+*Artículo basado en la lectura a fondo de [Cómo funciona Claude Code](https://code.claude.com/docs/es/how-claude-code-works)*
 
 *Última actualización: 2026-04-09*

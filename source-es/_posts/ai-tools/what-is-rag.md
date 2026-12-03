@@ -37,13 +37,13 @@ Por poner una analogía: pedirle al LLM que responda directamente equivale a un 
 El flujo de trabajo de RAG consta de tres pasos: **Recuperación → Aumento → Generación**.
 
 ```text
-用户提问
+Pregunta del usuario
   ↓
-[1. 检索 Retrieval]  把问题变成向量，在知识库中找最相关的内容
+[1. Recuperación (Retrieval)]  Convierte la pregunta en un vector y busca los fragmentos más relevantes en la base de conocimiento
   ↓
-[2. 增强 Augmented]  把找到的内容塞进 prompt，作为上下文
+[2. Aumento (Augmented)]       Inserta el contenido recuperado en el prompt como contexto
   ↓
-[3. 生成 Generation]  大模型基于上下文生成回答
+[3. Generación (Generation)]   El LLM genera la respuesta apoyándose en ese contexto
 ```
 
 Cada paso involucra varios conceptos clave que vale la pena revisar uno por uno:

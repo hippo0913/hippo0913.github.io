@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Ingeniería Práctica
 categories:
-  - Ingeniería con Antigravity
+  - Guía Práctica de Antigravity
 series: antigravity-advanced
 series_index: 1
 description: "Primer paso para convertir agy CLI en herramienta principal de uso intensivo: envoltorio agyr en ~/.zshrc para resolver la reautenticación por SSH, aislamiento de sesiones por directorio y derivación automática de Project, combinado con Hooks, title.sh y agy-powerline para mostrar estados de ventana en cinco colores y alertas al perder el foco."

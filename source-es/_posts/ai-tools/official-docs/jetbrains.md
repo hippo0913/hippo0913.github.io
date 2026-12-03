@@ -10,7 +10,7 @@ series: claude-code
 series_index: 17
 description: "Claude Code logra una integración profunda con el IDE mediante el plugin dedicado de JetBrains, ofreciendo visualización interactiva de diferencias (diff), contexto de selección compartido y sincronización de diagnósticos. Este artículo detalla la instalación, la configuración, el desarrollo remoto y los riesgos de seguridad."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/jetbrains
+source_url: https://code.claude.com/docs/es/jetbrains
 ---
 
 > 💬 hippo: Este artículo forma parte de la serie de lectura a fondo de la documentación oficial de Claude Code. Si escribes código con IDEs de la familia JetBrains, esta guía te ayudará a integrar Claude Code como parte nativa de tu IDE en lugar de usarlo como una herramienta externa independiente.
@@ -125,7 +125,7 @@ Ruta de instalación: `Settings` → `Plugin (Host)`
 
 **Entorno WSL**
 
-En Windows Subsystem for Linux (WSL) puede ser necesario configurar ajustes adicionales de terminal, modo de red y reglas del firewall. Consulta los pasos detallados en la [Guía oficial de solución de problemas de WSL](https://code.claude.com/docs/zh-CN/setup).
+En Windows Subsystem for Linux (WSL) puede ser necesario configurar ajustes adicionales de terminal, modo de red y reglas del firewall. Consulta los pasos detallados en la [Guía oficial de solución de problemas de WSL](https://code.claude.com/docs/es/setup).
 
 **Riesgo de seguridad: modo auto-edit**
 
@@ -167,7 +167,7 @@ Comprueba los siguientes puntos en orden:
 2. Verifica que el plugin esté habilitado en la configuración del IDE (`Settings` → `Plugins` → `Installed`)
 3. Reinicia completamente el IDE (en ocasiones requiere reiniciarlo dos veces para que surta efecto)
 4. En desarrollo remoto: verifica que el plugin esté instalado en el host remoto (`Settings` → `Plugin (Host)`)
-5. Para usuarios de WSL: consulta la [Guía de solución de problemas de WSL](https://code.claude.com/docs/zh-CN/setup)
+5. Para usuarios de WSL: consulta la [Guía de solución de problemas de WSL](https://code.claude.com/docs/es/setup)
 
 ### Comando no encontrado
 
@@ -198,6 +198,6 @@ Cuatro recordatorios clave: inícialo siempre desde la terminal integrada, corri
 
 ---
 
-*Artículo basado en la lectura a fondo de [JetBrains IDEs - Claude Code Docs](https://code.claude.com/docs/zh-CN/jetbrains)*
+*Artículo basado en la lectura a fondo de [JetBrains IDEs - Claude Code Docs](https://code.claude.com/docs/es/jetbrains)*
 
 *Última actualización: 2026-03-31*

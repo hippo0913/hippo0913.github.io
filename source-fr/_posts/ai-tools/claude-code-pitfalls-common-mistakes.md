@@ -128,10 +128,10 @@ claude -p --max-turns 10 "修复 src/auth.test.ts 的测试失败"
 Guidez-le en parallèle dans le prompt pour qu'il diagnostique avant de modifier le code :
 
 ```text
-修复 src/auth.test.ts 的测试失败。注意：
-1. 先读测试文件和被测代码，分析失败根因
-2. 如果连续 3 次修复后测试仍然失败，停下来输出你的分析，等我确认
-3. 不要修症状，要修根因
+Corrige les tests en échec dans src/auth.test.ts. Consignes :
+1. Lis d'abord le fichier de test et le code testé pour identifier la cause racine
+2. Si les tests échouent encore après 3 tentatives consécutives, arrête-toi et présente ton analyse avant d'aller plus loin
+3. Corrige la cause racine, pas les symptômes
 ```
 
 ---
@@ -196,11 +196,11 @@ Lorsque j'ai utilisé des Subagents pour réécrire 20 articles en parallèle, p
 **Prévention n° 2 : expliciter la politique de gestion d'erreur dans le prompt d'orchestration** :
 
 ```text
-执行批量文章重写。规则：
-- 每批最多 3 篇，一批完成后再开始下一批
-- 单篇失败：标记为 failed，继续处理下一篇，不要重试
-- 整批失败（如 429）：等待 30 秒后重试一次，仍失败则中止
-- 每篇完成后更新进度文件 .claude/progress.json
+Exécute la réécriture d'articles par lots. Règles :
+- Maximum 3 articles par lot, terminer le lot en cours avant de lancer le suivant
+- Échec sur un article : marquer comme failed et passer au suivant sans réessayer
+- Échec du lot entier (ex. 429) : attendre 30 s puis réessayer une fois ; arrêter si nouvel échec
+- Mettre à jour le fichier d'avancement .claude/progress.json après chaque article
 ```
 
 **Prévention n° 3 : découper l'exécution en petits lots** :

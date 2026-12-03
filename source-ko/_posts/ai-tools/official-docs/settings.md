@@ -10,7 +10,7 @@ series: claude-code
 series_index: 13
 description: "Claude Code의 설정 시스템은 5단계 우선순위를 통해 기업 통제, 팀 협업, 개인 맞춤화 사이의 균형을 맞춥니다. 이 글에서는 설정 스코프, 권한 규칙, 샌드박스 격리, 플러그인 시스템 등 핵심 메커니즘을 정독합니다."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/settings
+source_url: https://code.claude.com/docs/ko/settings
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다.
@@ -380,6 +380,6 @@ Claude Code의 설정 시스템은 5단계 우선순위를 통해 "기업 통제
 
 ---
 
-*이 글은 [Claude Code 설정 - Claude Code 공식 문서](https://code.claude.com/docs/zh-CN/settings)를 정독하고 정리한 내용입니다.*
+*이 글은 [Claude Code 설정 - Claude Code 공식 문서](https://code.claude.com/docs/ko/settings)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-04-09*

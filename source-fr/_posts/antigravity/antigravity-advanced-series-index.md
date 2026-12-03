@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Ingénierie
 categories:
-  - Ingénierie Antigravity
+  - Guide Pratique Antigravity
 series: antigravity-advanced
 series_index: 0
 sticky: 40

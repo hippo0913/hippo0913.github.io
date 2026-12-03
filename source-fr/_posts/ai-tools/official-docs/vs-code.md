@@ -10,7 +10,7 @@ series: claude-code
 series_index: 15
 description: "L'extension VS Code est l'interface graphique recommandée pour Claude Code : diffs en ligne, références de fichiers par @-mentions, validation de plan en mode Plan, retour arrière par checkpoints et serveur MCP IDE intégré."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/vs-code
+source_url: https://code.claude.com/docs/fr/vs-code
 ---
 
 > 💬 hippo : Cet article fait partie de la série de lectures approfondies de la documentation officielle de Claude Code.
@@ -82,21 +82,21 @@ Une fois l'installation terminée, le panneau Claude apparaît sur le côté dro
 Le symbole `@` est le moyen principal pour fournir à Claude un contexte précis, avec plusieurs formes de références :
 
 ```markdown
-<!-- 模糊匹配文件名 -->
-> 解释 @auth 的逻辑
-<!-- 匹配 auth.js, AuthService.ts, authentication.py 等 -->
+<!-- Recherche floue sur le nom de fichier -->
+> Explique la logique de @auth
+<!-- Correspond à auth.js, AuthService.ts, authentication.py, etc. -->
 
-<!-- 引用整个文件夹（末尾加斜杠） -->
-> @src/components/ 里有什么组件
+<!-- Référencer un dossier entier (avec slash final) -->
+> Quels composants se trouvent dans @src/components/
 
-<!-- 指定行号范围 -->
-> @app.ts#5-10 这几行代码什么意思
+<!-- Spécifier une plage de lignes -->
+> Que font ces lignes dans @app.ts#5-10
 
-<!-- 引用大型 PDF 并指定页码 -->
-> @report.pdf#1-5 总结前 5 页内容
+<!-- Référencer un gros PDF avec des pages précises -->
+> Résume les 5 premières pages de @report.pdf#1-5
 
-<!-- 引用终端输出 -->
-> @terminal:build 看看构建报了什么错
+<!-- Référencer la sortie du terminal -->
+> Regarde l'erreur de build dans @terminal:build
 ```
 
 **Raccourcis pratiques :**
@@ -376,6 +376,6 @@ L'extension VS Code est la façon recommandée d'utiliser Claude Code : les diff
 
 ---
 
-*Article basé sur la lecture approfondie de [Utiliser Claude Code dans VS Code](https://code.claude.com/docs/zh-CN/vs-code)*
+*Article basé sur la lecture approfondie de [Utiliser Claude Code dans VS Code](https://code.claude.com/docs/fr/vs-code)*
 
 *Dernière mise à jour : 2026-03-31*

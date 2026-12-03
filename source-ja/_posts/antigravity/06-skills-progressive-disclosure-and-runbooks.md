@@ -85,11 +85,11 @@ flowchart TD
 
 ```text
 skills/<skill_name>/
-├── SKILL.md          # 必填：主指令与 YAML frontmatter
-├── scripts/          # 可选：可执行辅助脚本（Shell / Python 等）
-├── references/       # 可选：大块参考手册、错误码表、Checklist
-├── examples/         # 可选：范例配置或参考实现
-└── resources/        # 可选：模板文件、静态素材
+├── SKILL.md          # 必須：メイン指示と YAML frontmatter
+├── scripts/          # 任意：実行可能な補助スクリプト（Shell / Python など）
+├── references/       # 任意：詳細なリファレンス、エラーコード表、チェックリスト
+├── examples/         # 任意：設定例やリファレンス実装
+└── resources/        # 任意：テンプレートファイル、静的素材
 ```
 
 `SKILL.md` の先頭には必ず YAML frontmatter を記述します。コアフィールドは非常にシンプルに抑えられています。
@@ -107,8 +107,8 @@ metadata:
 
 # Release Preflight Runbook
 
-1. 执行环境与工作区校验脚本：[verify.sh](./scripts/verify.sh)
-2. 遇到环境变量或数据库变更项时，再按需查阅 [checklist.md](./references/checklist.md)
+1. 環境とワークスペースの検証スクリプトを実行：[verify.sh](./scripts/verify.sh)
+2. 環境変数やデータベース変更がある場合は、必要に応じて [checklist.md](./references/checklist.md) を確認する
 ```
 
 特に書き間違いやすい 3 つのポイントを押さえておきましょう。

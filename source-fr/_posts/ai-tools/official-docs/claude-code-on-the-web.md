@@ -10,7 +10,7 @@ series: claude-code
 series_index: 18
 description: "Claude Code sur le Web vous permet de piloter le développement assisté par IA directement depuis votre navigateur : exécution asynchrone dans des VM cloud, corrections de bugs en parallèle, revue des modifications via la vue diff et bascule entre terminal et session web."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/claude-code-on-the-web
+source_url: https://code.claude.com/docs/fr/claude-code-on-the-web
 ---
 
 > hippo : Pas envie d'ouvrir un terminal ? Envie de faire tourner Claude dans le cloud ou de mener plusieurs tâches en parallèle ? Claude Code sur le Web est la réponse — encore en aperçu de recherche, mais déjà redoutablement pratique.
@@ -235,6 +235,6 @@ Points clés d'isolation de sécurité : chaque session tourne dans une VM dédi
 
 ---
 
-*Article basé sur la lecture approfondie de [Claude Code on the web](https://code.claude.com/docs/zh-CN/claude-code-on-the-web)*
+*Article basé sur la lecture approfondie de [Claude Code on the web](https://code.claude.com/docs/fr/claude-code-on-the-web)*
 
 *Dernière mise à jour : 2026-03-31*

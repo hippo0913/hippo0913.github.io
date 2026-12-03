@@ -310,10 +310,10 @@ Empaqueter votre serveur MCP ou votre MCP App maison sous forme de plugin est la
 
 ```text
 ~/.gemini/config/plugins/tasks/
-├── plugin.json       # 必填：{"name": "tasks", "description": "..."}
-├── mcp_config.json   # 该插件携带的 MCP Server 配置
-├── bin/tasks-server  # 服务端可执行文件或启动脚本
-└── assets/logo.svg   # 可选图标
+├── plugin.json       # Obligatoire : {"name": "tasks", "description": "..."}
+├── mcp_config.json   # Configuration du serveur MCP embarqué dans ce plugin
+├── bin/tasks-server  # Exécutable serveur ou script de lancement
+└── assets/logo.svg   # Icône optionnelle
 ```
 
 Dans `mcp_config.json`, utilisez les variables intégrées `${PLUGIN_ROOT}` (résolue vers le répertoire du plugin) et `${PLUGIN_DATA}` (résolue vers le répertoire de données persistantes propre au plugin) pour éliminer définitivement les chemins absolus codés en dur :

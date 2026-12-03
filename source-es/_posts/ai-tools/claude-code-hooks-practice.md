@@ -320,3 +320,9 @@ Tras esta experiencia práctica, me quedan tres aprendizajes clave:
 ---
 
 *Última actualización: 2026-03-25*
+
+## Navegación de la serie
+
+- Índice: [Guía Completa de Claude Code · Índice de la Serie](/es/2026/03/12/ai-tools/claude-code-series-index/)
+- Anterior: [Guía rápida práctica de la CLI de Claude Code](/es/2026/04/03/ai-tools/claude-code-cli-cheatsheet/)
+- Siguiente: [Claude Code Subagent en práctica: reescribiendo 20 artículos de blog en paralelo](/es/2026/03/25/ai-tools/claude-code-subagent-practice/)

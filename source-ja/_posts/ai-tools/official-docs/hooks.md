@@ -10,7 +10,7 @@ series: claude-code
 series_index: 10
 description: "Hooks は Claude Code のゲートキーパーです。ツール実行の前後やセッションの開始・終了といった重要なタイミングで定義済みのシェルコマンドを自動トリガーし、セキュリティ上のブロック、自動検証、通知配信を実現します。"
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/hooks
+source_url: https://code.claude.com/docs/ja/hooks
 ---
 
 > 💬 hippo：本記事は Claude Code 公式ドキュメント精読シリーズの 1 本です。Hooks は私が最もよく使っていて、最も多くの落とし穴を踏んだ機能でもあります。なぜなら、Claude Code に対して確定的な制御力を持たせてくれるからです。
@@ -540,6 +540,6 @@ Hooks は Claude Code の確定的なガードレール機構です。`CLAUDE.md
 
 ---
 
-*本記事は [Hooks リファレンス - Claude Code Docs](https://code.claude.com/docs/zh-CN/hooks) の精読をもとにまとめています*
+*本記事は [Hooks リファレンス - Claude Code Docs](https://code.claude.com/docs/ja/hooks) の精読をもとにまとめています*
 
 *最終更新：2026-04-08*

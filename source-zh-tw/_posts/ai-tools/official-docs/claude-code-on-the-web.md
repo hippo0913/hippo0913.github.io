@@ -10,7 +10,7 @@ series: claude-code
 series_index: 18
 description: Claude Code 網頁版讓你從瀏覽器直接驅動 AI 程式開發——在雲端 VM 中非同步執行任務、並行處理多個 bug 修復、用 diff 檢視審查變更。支援終端機與網頁工作階段切換。
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/claude-code-on-the-web
+source_url: https://code.claude.com/docs/zh-TW/claude-code-on-the-web
 ---
 
 > hippo：不想開終端機？想讓 Claude 在雲端跑程式碼？想並行處理多個任務？Claude Code 網頁版就是答案——目前處於研究預覽階段，但已經很好用了。
@@ -235,6 +235,6 @@ A: 不會，設定腳本僅在新建工作階段時執行。但 SessionStart Hoo
 
 ---
 
-*本文精讀自 [Claude Code on the web](https://code.claude.com/docs/zh-CN/claude-code-on-the-web)*
+*本文精讀自 [Claude Code on the web](https://code.claude.com/docs/zh-TW/claude-code-on-the-web)*
 
 *最後更新：2026-03-31*

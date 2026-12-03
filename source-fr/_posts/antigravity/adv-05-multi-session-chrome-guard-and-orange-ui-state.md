@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Ingénierie
 categories:
-  - Ingénierie Antigravity
+  - Guide Pratique Antigravity
 series: antigravity-advanced
 series_index: 5
 description: "Lorsque plusieurs sessions agy pilotent simultanément une instance partagée de Chrome ou le clavier et la souris du bureau, comment éviter qu'elles ne ferment mutuellement leurs onglets, ne volent le focus des fenêtres ou ne se disputent les entrées physiques ? Décryptage du proxy MCP bidirectionnel fondé sur le targetId CDP, du bail d'exclusion mutuelle pour les entrées bureau et de la 6e couleur 🟠 de barre de titre avec fenêtre de maintien anti-scintillement de 15 secondes."

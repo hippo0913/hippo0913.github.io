@@ -29,7 +29,7 @@ Deux lignes à forte densité d'information :
 
 ```text
 [GLM-5.1 Opus] my-project (main) +2 ~3 ?1 📌1 | 5m 12s | +156 -23
-⚡ ██████████████░░░░░░ 47% [200K] [正常] ⚡2.3k/m | 📦85% | ⏳12%
+⚡ ██████████████░░░░░░ 47% [200K] [Normal] ⚡2.3k/m | 📦85% | ⏳12%
 ```
 
 | Ligne | Contenu | Question à laquelle elle répond |

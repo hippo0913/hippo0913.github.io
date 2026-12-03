@@ -10,7 +10,7 @@ series: claude-code
 series_index: 5
 description: "Claude Code는 Claude 모델을 중심으로 구축된 에이전틱 프레임워크로, '에이전틱 루프(컨텍스트 수집 → 작업 수행 → 결과 검증)'를 통해 작업을 완수합니다. 동작 원리를 이해하면 컨텍스트를 효과적으로 관리하고, 정확한 프롬프트를 작성하며, 안전하게 활용할 수 있습니다."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/how-claude-code-works
+source_url: https://code.claude.com/docs/ko/how-claude-code-works
 ---
 
 > hippo: Claude Code의 동작 원리를 이해하면 도구의 행동을 예측할 수 있고, 더 효과적인 프롬프트를 작성할 수 있으며, 언제 신뢰하고 언제 주의해야 하는지 정확히 판단할 수 있습니다.
@@ -235,6 +235,6 @@ Claude는 자신의 작업 결과를 스스로 확인할 수 있을 때 훨씬 �
 
 ---
 
-*이 글은 [Claude Code 동작 원리](https://code.claude.com/docs/zh-CN/how-claude-code-works)를 정독하고 정리한 내용입니다.*
+*이 글은 [Claude Code 동작 원리](https://code.claude.com/docs/ko/how-claude-code-works)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-04-09*

@@ -310,10 +310,10 @@ const result = await app.request(
 
 ```text
 ~/.gemini/config/plugins/tasks/
-├── plugin.json       # 必填：{"name": "tasks", "description": "..."}
-├── mcp_config.json   # 该插件携带的 MCP Server 配置
-├── bin/tasks-server  # 服务端可执行文件或启动脚本
-└── assets/logo.svg   # 可选图标
+├── plugin.json       # 필수: {"name": "tasks", "description": "..."}
+├── mcp_config.json   # 해당 플러그인이 포함하는 MCP Server 설정
+├── bin/tasks-server  # 서버 실행 파일 또는 시작 스크립트
+└── assets/logo.svg   # 선택 아이콘
 ```
 
 `mcp_config.json` 안에서 내장 플레이스홀더인 `${PLUGIN_ROOT}`(플러그인 루트 디렉터리로 치환)와 `${PLUGIN_DATA}`(해당 플러그인 전용 영구 데이터 디렉터리로 치환)를 활용하면 절대 경로 하드코딩을 완전히 없앨 수 있습니다.

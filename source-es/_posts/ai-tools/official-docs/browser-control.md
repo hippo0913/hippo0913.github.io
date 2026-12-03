@@ -10,7 +10,7 @@ series: claude-code
 series_index: 16
 description: "Claude Code habilita la automatización del navegador mediante la extensión de Chrome, compartiendo sesiones iniciadas sin necesidad de API y con ejecución visible en tiempo real. Este artículo analiza a fondo la documentación oficial: activación, escenarios clave y resolución de problemas."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/chrome
+source_url: https://code.claude.com/docs/es/chrome
 ---
 
 > 💬 hippo: Este artículo forma parte de la serie de lectura a fondo de la documentación oficial de Claude Code.
@@ -61,8 +61,8 @@ La documentación oficial enumera 7 flujos de trabajo; aquí selecciono los 3 m�
 Nada más terminar de escribir código, puedes pedirle a Claude que valide el comportamiento en lugar de abrir el navegador y hacer clic manualmente una y otra vez:
 
 ```text
-打开 localhost:3000，提交表单时不填任何数据，检查错误提示是否正确显示。
-然后填入无效邮箱格式再提交一次，看验证是否生效。
+Abre localhost:3000, envía el formulario sin rellenar ningún campo y comprueba si los mensajes de error aparecen correctamente.
+Después introduce un correo con formato inválido y vuelve a enviarlo para verificar que la validación funcione.
 ```
 
 Claude navegará al servidor local, interactuará con el formulario y te informará del resultado observado. Si aparecen errores en la consola, también puede leer los registros (logs) directamente para ayudarte a localizar la causa.
@@ -72,8 +72,8 @@ Claude navegará al servidor local, interactuará con el formulario y te informa
 Importante: **indica siempre a Claude qué patrón debe buscar**. No le digas simplemente «revisa la consola», porque puede haber miles de líneas de logs. Solo al especificar criterios de filtrado obtendrás información realmente útil:
 
 ```text
-打开 dashboard 页面，检查页面加载时控制台是否有与 "Auth" 相关的错误。
-只关注红色的 error 级别日志，忽略 warning。
+Abre la página dashboard y comprueba si en la consola aparecen errores relacionados con "Auth" al cargar.
+Fíjate solo en los logs rojos de nivel error e ignora los warning.
 ```
 
 Claude puede leer los mensajes de consola y filtrarlos según el patrón que definas, lo que resulta mucho más eficiente que revisarlos manualmente.
@@ -83,7 +83,7 @@ Claude puede leer los mensajes de consola y filtrarlos según el patrón que def
 Esta es la función que más me sorprendió: redactar contenido directamente en Google Docs o actualizar documentos en Notion sin configurar ninguna API:
 
 ```text
-根据最近的 git commit 记录，写一份项目周报，然后添加到我的 Google Doc：
+A partir de los git commit recientes, redacta un informe semanal del proyecto y añádelo a mi Google Doc:
 docs.google.com/document/d/abc123
 ```
 
@@ -179,6 +179,6 @@ La integración con Chrome eleva a Claude Code de «asistente de programación e
 
 ---
 
-*Artículo basado en la lectura a fondo de [Usar Claude Code en Chrome (beta)](https://code.claude.com/docs/zh-CN/chrome)*
+*Artículo basado en la lectura a fondo de [Usar Claude Code en Chrome (beta)](https://code.claude.com/docs/es/chrome)*
 
 *Última actualización: 2026-03-31*

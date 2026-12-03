@@ -66,9 +66,9 @@ Cas d'usage : saturation simple du contexte sur une tâche qui comporte peu d'é
 Modèle de prompt de reprise :
 
 ```text
-当前状态：Device CRUD API 已完成，测试全部通过。
-项目约定：参考 CLAUDE.md。
-下一步：给 SensorData 模型实现类似的 CRUD，参考 Device 的代码结构。
+État actuel : l'API CRUD Device est terminée et tous les tests passent.
+Conventions projet : voir CLAUDE.md.
+Étape suivante : implémenter un CRUD similaire pour le modèle SensorData en suivant la structure de Device.
 ```
 
 **Point clé** : Claude relira automatiquement les détails nécessaires dans les fichiers de code ; il vous suffit de lui indiquer le point de départ et la direction.
@@ -94,8 +94,8 @@ Commencez par concevoir un fichier de progression au format JSON :
 Après chaque `/clear`, demandez à Claude dans la nouvelle session de lire ce fichier pour reprendre au point d'arrêt :
 
 ```text
-读取 .claude/scoring/progress/official-doc.json，继续处理下一个未完成的文件。
-每完成一个文件就更新进度文件。
+Lis .claude/scoring/progress/official-doc.json et poursuis avec le prochain fichier non terminé.
+Mets à jour le fichier de progression après chaque fichier traité.
 ```
 
 **Point clé** : un fichier de progression est lisible par la machine ; Claude reprend exactement au bon endroit, sans rien oublier ni refaire.
@@ -107,20 +107,20 @@ Cas d'usage : la tâche est intrinsèquement complexe et ne tient tout simplemen
 Principe de découpage : découper par couche, avec une session indépendante par couche :
 
 ```text
-会话 1：分析模块结构，输出重构方案到 REFACTOR-PLAN.md
-会话 2：读取 REFACTOR-PLAN.md，重构数据层
-会话 3：读取 REFACTOR-PLAN.md，重构业务层
-会话 4：读取 REFACTOR-PLAN.md，更新测试
+Session 1 : analyser la structure du module et écrire le plan de refactoring dans REFACTOR-PLAN.md
+Session 2 : lire REFACTOR-PLAN.md et refactorer la couche données
+Session 3 : lire REFACTOR-PLAN.md et refactorer la couche métier
+Session 4 : lire REFACTOR-PLAN.md et mettre à jour les tests
 ```
 
 Modèle de prompt pour chaque sous-session :
 
 ```text
-这是 {项目名} 的重构任务，第 {N}/{Total} 步。
-计划文件：{PLAN_FILE}
-上一步完成状态：{简要描述}
-本步目标：{具体目标}
-完成后更新计划文件中对应的步骤状态。
+Tâche de refactoring de {nom-du-projet}, étape {N}/{Total}.
+Fichier de plan : {PLAN_FILE}
+État de l'étape précédente : {brève description}
+Objectif de cette étape : {objectif précis}
+Une fois terminé, mets à jour le statut de l'étape correspondante dans le fichier de plan.
 ```
 
 ---

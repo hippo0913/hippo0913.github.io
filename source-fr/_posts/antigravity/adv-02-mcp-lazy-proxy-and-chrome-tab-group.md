@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Ingénierie
 categories:
-  - Ingénierie Antigravity
+  - Guide Pratique Antigravity
 series: antigravity-advanced
 series_index: 2
 description: "Éliminer le gaspillage de ressources au démarrage de la CLI agy avec les serveurs MCP Chrome DevTools et Jira Docker : ramener le surcoût de démarrage à froid à zéro grâce à deux proxies stdio Python à chargement différé, puis combiner l'appel RPC GetConversation et une extension MV3 maison pour regrouper automatiquement les onglets Chrome selon le titre de la session."

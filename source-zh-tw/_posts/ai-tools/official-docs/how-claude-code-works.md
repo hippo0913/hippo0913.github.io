@@ -10,7 +10,7 @@ series: claude-code
 series_index: 5
 description: Claude Code 是圍繞 Claude 模型建構的代理框架，透過「代理迴圈」收集上下文→採取行動→驗證結果來完成任務。理解它的運作原理，能幫你管理上下文、寫出有效提示詞，並安全地使用它。
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/how-claude-code-works
+source_url: https://code.claude.com/docs/zh-TW/how-claude-code-works
 ---
 
 > hippo：理解 Claude Code 的運作原理，能幫你預判它的行為、寫出更有效的提示詞，也能清楚知道什麼時候該信任它、什麼時候要格外小心。
@@ -235,6 +235,6 @@ Claude Code 是對話式的。你不需要一開始就寫出完美的提示詞�
 
 ---
 
-*本文精讀自 [Claude Code 如何運作](https://code.claude.com/docs/zh-CN/how-claude-code-works)*
+*本文精讀自 [Claude Code 如何運作](https://code.claude.com/docs/zh-TW/how-claude-code-works)*
 
 *最後更新：2026-04-09*

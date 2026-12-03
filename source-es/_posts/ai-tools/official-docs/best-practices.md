@@ -10,7 +10,7 @@ series: claude-code
 series_index: 6
 description: "Lectura a fondo de la documentación oficial sobre mejores prácticas de Claude Code, estructurada en torno a la gestión de la Context Window. Cubre el desarrollo guiado por verificación, la configuración del entorno (CLAUDE.md, Skills, Hooks, MCP y Plugins), la gestión de sesiones, el modo no interactivo y las sesiones en paralelo, así como experiencia práctica para evitar los patrones de fallo más comunes."
 cover: /img/covers/claude-workflow.webp
-source_url: https://code.claude.com/docs/zh-CN/best-practices
+source_url: https://code.claude.com/docs/es/best-practices
 ---
 
 > hippo: Este artículo forma parte de la serie *Lectura a fondo de la documentación oficial de Claude Code*. Las mejores prácticas no son una lectura obligatoria para memorizar de principio a fin, sino un manual de consulta rápida: léelo completo una vez y vuelve a consultarlo cuando surja un problema.
@@ -311,8 +311,8 @@ Terminó tocando un montón de archivos que no debía, y algunas supuestas optim
 La forma correcta es optimizar una sola función a la vez:
 
 ```text
-只优化 src/utils/debounce.ts 中的 debounce 函数。
-优化成功的标准：执行时间减少 50% 以上，且现有测试全部通过。
+Optimiza únicamente la función debounce en src/utils/debounce.ts.
+Criterio de éxito: reducir el tiempo de ejecución en más de un 50 % manteniendo todas las pruebas existentes en verde.
 ```
 
 **Problema real 2: Corregir una y otra vez dentro de la misma sesión**
@@ -359,6 +359,6 @@ El núcleo de todas las mejores prácticas consiste en entender que **la Context
 
 ---
 
-*Artículo basado en la lectura a fondo de [Best Practices for Claude Code](https://code.claude.com/docs/zh-CN/best-practices)*
+*Artículo basado en la lectura a fondo de [Best Practices for Claude Code](https://code.claude.com/docs/es/best-practices)*
 
 *Última actualización: 2026-03-31*

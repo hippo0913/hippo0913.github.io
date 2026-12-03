@@ -32,7 +32,7 @@ En este artículo profundizaremos en qué es un Harness, qué componentes lo con
 La fórmula esencial:
 
 ```text
-编码智能体 = AI 模型 + Harness（脚手架/运行环境）
+Agente de programación = Modelo de IA + Harness (andamiaje / entorno de ejecución)
 ```
 
 Para ilustrarlo con una analogía: un LLM es como un ingeniero brillantísimo pero con amnesia, que cada vez que despierta no recuerda qué hizo antes. El Harness es su mesa de trabajo, sus herramientas de gestión de proyectos, sus documentos de relevo y sus listas de verificación, todo lo necesario para que pueda trabajar de forma sostenida sin descarrilar.
@@ -122,14 +122,14 @@ Esta arquitectura aparentemente sencilla resuelve tres problemas fundamentales:
 La segunda evolución toma prestada la idea de las redes generativas antagónicas (GAN). La observación clave es: **cuando un modelo evalúa su propio trabajo, tiende inconscientemente a ser demasiado indulgente.** La solución consiste en separar «hacer el trabajo» y «evaluarlo» en agentes distintos.
 
 ```text
-用户一句话需求
+Requisito de una sola frase del usuario
     ↓
-Planner（规划器）→ 展开为完整产品规格
+Planner (planificador) → Lo expande en una especificación completa de producto
     ↓
-Generator（生成器）→ 一个特性一个特性地实现
+Generator (generador) → Implementa cada funcionalidad paso a paso
     ↓
-Evaluator（评估器）→ 用 Playwright 实际操作应用，逐项打分
-    ↓ 不通过则反馈给 Generator 迭代
+Evaluator (evaluador) → Opera la aplicación real con Playwright y puntúa cada criterio
+    ↓ Si no aprueba, devuelve retroalimentación al Generator para iterar
 ```
 
 Los datos reales hablan por sí solos. Tomemos como ejemplo un «creador de juegos retro en 2D»:
@@ -205,9 +205,8 @@ Si acabas de empezar con Claude Code, enfócate primero en escribir un buen `CLA
 
 ---
 
-## Artículos relacionados
+## Navegación de la serie
 
-- [Índice de la serie: Guía Completa de Claude Code](/es/2026/03/12/ai-tools/claude-code-series-index/)
-- [Cómo aprovechar Claude Code al máximo: mis mejores prácticas](/es/2026/03/12/ai-tools/claude-code-best-practice/)
-- [Claude Code Hooks en práctica: notificaciones automáticas al finalizar tareas](/es/2026/03/25/ai-tools/claude-code-hooks-practice/)
-- [Claude Code Subagent en práctica: reescribiendo 20 artículos del blog en paralelo](/es/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- Índice: [Guía Completa de Claude Code · Índice de la Serie](/es/2026/03/12/ai-tools/claude-code-series-index/)
+- Anterior: [Claude Code Subagent en práctica: reescribiendo 20 artículos de blog en paralelo](/es/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- Lectura recomendada: [Claude Code en Producción · Índice de la Serie](/es/2026/04/07/ai-tools/claude-code-advanced-series-index/) (10 entregas sobre proyectos reales, análisis de errores frecuentes y hábitos diarios)

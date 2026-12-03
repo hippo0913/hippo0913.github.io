@@ -10,7 +10,7 @@ series: claude-code
 series_index: 21
 description: 在 GitLab CI/CD 中整合 Claude Code，實現 Issue 自動轉 MR、程式碼自動修復。支援 Claude API、AWS Bedrock、Google Vertex AI 三種後端，企業可依資料駐留需求選擇。
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/gitlab-ci-cd
+source_url: https://code.claude.com/docs/zh-TW/gitlab-ci-cd
 ---
 
 > hippo：想像一下——在 Issue 裡 `@claude`，它會自動分析需求、寫程式碼、建立 MR。這不是科幻，這是 GitLab CI/CD + Claude Code 的真實能力。
@@ -273,6 +273,6 @@ claude:
 
 ---
 
-*本文精讀自 [Claude Code GitLab CI/CD 官方文件](https://code.claude.com/docs/zh-CN/gitlab-ci-cd)*
+*本文精讀自 [Claude Code GitLab CI/CD 官方文件](https://code.claude.com/docs/zh-TW/gitlab-ci-cd)*
 
 *最後更新：2026-03-31*

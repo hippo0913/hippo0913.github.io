@@ -10,7 +10,7 @@ series: claude-code
 series_index: 19
 description: "Remote Control を使うと、スマートフォンやブラウザから PC 上で実行中の Claude Code セッションを引き継いで操作できます。セッション自体はローカルで実行され続け、リモート端末はあくまで「リモコン」として機能します。"
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/remote-control
+source_url: https://code.claude.com/docs/ja/remote-control
 ---
 
 > 💬 hippo：本記事は Claude Code 公式ドキュメント精読シリーズの 1 本です。
@@ -220,6 +220,6 @@ Remote Control を使えば、スマートフォンやブラウザからロー�
 
 ---
 
-*本記事は [Remote Control を使って任意のデバイスからローカルセッションを継続する](https://code.claude.com/docs/zh-CN/remote-control) の精読をもとにまとめています*
+*本記事は [Remote Control を使って任意のデバイスからローカルセッションを継続する](https://code.claude.com/docs/ja/remote-control) の精読をもとにまとめています*
 
 *最終更新：2026-03-31*

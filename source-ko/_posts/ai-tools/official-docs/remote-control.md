@@ -10,7 +10,7 @@ series: claude-code
 series_index: 19
 description: "Remote Control을 사용하면 스마트폰이나 브라우저로 컴퓨터에서 실행 중인 Claude Code 세션을 이어서 제어할 수 있습니다. 세션은 여전히 로컬에서 실행되며, 원격 기기는 일종의 '리모컨' 역할을 합니다."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/remote-control
+source_url: https://code.claude.com/docs/ko/remote-control
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다.
@@ -220,6 +220,6 @@ Remote Control을 활용하면 스마트폰이나 브라우저로 로컬 Claude 
 
 ---
 
-*이 글은 [Remote Control로 어느 기기에서나 로컬 세션 이어가기](https://code.claude.com/docs/zh-CN/remote-control)를 정독하고 정리한 내용입니다.*
+*이 글은 [Remote Control로 어느 기기에서나 로컬 세션 이어가기](https://code.claude.com/docs/ko/remote-control)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

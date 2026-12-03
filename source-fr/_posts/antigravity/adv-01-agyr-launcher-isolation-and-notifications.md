@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Ingénierie
 categories:
-  - Ingénierie Antigravity
+  - Guide Pratique Antigravity
 series: antigravity-advanced
 series_index: 1
 description: "Première étape pour faire de la CLI agy un véritable outil principal au quotidien : encapsuler agyr dans ~/.zshrc afin de résoudre la ré-authentification SSH, l'isolation de session par répertoire et la dérivation automatique de Project, puis coupler Hooks, title.sh et agy-powerline pour obtenir un état de fenêtre en 5 couleurs et des notifications hors focus."

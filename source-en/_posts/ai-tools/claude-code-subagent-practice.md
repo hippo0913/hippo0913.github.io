@@ -129,7 +129,7 @@ You are a documentation rewrite Agent. Complete the task in these steps:
 
 1. Read the article template: `.claude/templates/doc-rewrite-template.md`
 2. Read the existing draft: `source/_posts/ai-tools/official-docs/sub-agents.md`
-3. Fetch the official docs: https://code.claude.com/docs/zh-CN/sub-agents
+3. Fetch the official docs: https://code.claude.com/docs/en/sub-agents
 4. Rewrite the article according to the template structure
 
 Output a brief summary when done.
@@ -190,7 +190,7 @@ Taking `sub-agents.md` as an example:
 **Symptom**: Launching 20+ Subagents simultaneously triggered HTTP 429 rate-limit errors.
 
 ```text
-API Error: 429 {"error":{"code":"1302","message":"您的账户已达到速率限制"}}
+API Error: 429 {"error":{"code":"1302","message":"Your account has reached the rate limit"}}
 ```
 
 **Root cause**: Every Subagent makes independent API calls; high concurrency quickly trips account rate limits.
@@ -285,3 +285,9 @@ mkdir -p .claude/agents .claude/templates
 ---
 
 *Last updated: 2026-03-25*
+
+## Series Navigation
+
+- Index: [Claude Code Complete Guide · Series Index](/en/2026/03/12/ai-tools/claude-code-series-index/)
+- Previous: [Claude Code Hooks in Practice: Automatic Task Completion Notifications](/en/2026/03/25/ai-tools/claude-code-hooks-practice/)
+- Next: [Inside Claude Code's Engine: Understanding the Agent Harness](/en/2026/03/31/ai-tools/claude-code-harness-engineering/)

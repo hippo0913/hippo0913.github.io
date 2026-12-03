@@ -66,9 +66,9 @@ CLAUDE.md 裡寫了「錯誤回傳採用統一格式」，但它突然開始用�
 恢復用的提示詞範本：
 
 ```text
-当前状态：Device CRUD API 已完成，测试全部通过。
-项目约定：参考 CLAUDE.md。
-下一步：给 SensorData 模型实现类似的 CRUD，参考 Device 的代码结构。
+目前狀態：Device CRUD API 已完成，測試全部通過。
+專案約定：參考 CLAUDE.md。
+下一步：為 SensorData 模型實作類似的 CRUD，參考 Device 的程式碼結構。
 ```
 
 **關鍵點**：Claude 會從程式碼檔案裡自動讀取所需的細節，你只需要告訴它起點和方向。
@@ -94,8 +94,8 @@ CLAUDE.md 裡寫了「錯誤回傳採用統一格式」，但它突然開始用�
 每次 `/clear` 後，在新工作階段裡讓 Claude 讀取進度檔案，從中斷點恢復：
 
 ```text
-读取 .claude/scoring/progress/official-doc.json，继续处理下一个未完成的文件。
-每完成一个文件就更新进度文件。
+讀取 .claude/scoring/progress/official-doc.json，繼續處理下一個未完成的檔案。
+每完成一個檔案就更新進度檔案。
 ```
 
 **關鍵點**：進度檔案具備機器可讀性，Claude 能精準恢復到中斷點，不遺漏也不重複。
@@ -107,20 +107,20 @@ CLAUDE.md 裡寫了「錯誤回傳採用統一格式」，但它突然開始用�
 拆分原則——分層拆解，每一層各自一個獨立工作階段：
 
 ```text
-会话 1：分析模块结构，输出重构方案到 REFACTOR-PLAN.md
-会话 2：读取 REFACTOR-PLAN.md，重构数据层
-会话 3：读取 REFACTOR-PLAN.md，重构业务层
-会话 4：读取 REFACTOR-PLAN.md，更新测试
+工作階段 1：分析模組結構，輸出重構方案到 REFACTOR-PLAN.md
+工作階段 2：讀取 REFACTOR-PLAN.md，重構資料層
+工作階段 3：讀取 REFACTOR-PLAN.md，重構業務層
+工作階段 4：讀取 REFACTOR-PLAN.md，更新測試
 ```
 
 每個子工作階段的 prompt 範本：
 
 ```text
-这是 {项目名} 的重构任务，第 {N}/{Total} 步。
-计划文件：{PLAN_FILE}
-上一步完成状态：{简要描述}
-本步目标：{具体目标}
-完成后更新计划文件中对应的步骤状态。
+這是 {專案名} 的重構任務，第 {N}/{Total} 步。
+計畫檔案：{PLAN_FILE}
+上一步完成狀態：{簡要描述}
+本步目標：{具體目標}
+完成後更新計畫檔案中對應的步驟狀態。
 ```
 
 ---

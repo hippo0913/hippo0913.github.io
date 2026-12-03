@@ -37,13 +37,13 @@ RAG（Retrieval-Augmented Generation、検索拡張生成）は、まさにこ�
 RAG のワークフローは、**検索（Retrieval）→ 拡張（Augmented）→ 生成（Generation）**の 3 ステップに分かれます。
 
 ```text
-用户提问
+ユーザーの質問
   ↓
-[1. 检索 Retrieval]  把问题变成向量，在知识库中找最相关的内容
+[1. 検索 Retrieval]  質問をベクトル化し、ナレッジベースから関連性の高い内容を取得
   ↓
-[2. 增强 Augmented]  把找到的内容塞进 prompt，作为上下文
+[2. 拡張 Augmented]  見つけた内容をコンテキストとしてプロンプトに組み込む
   ↓
-[3. 生成 Generation]  大模型基于上下文生成回答
+[3. 生成 Generation]  LLM がコンテキストをもとに回答を生成
 ```
 
 それぞれのステップにはいくつかの中核概念が登場するため、1 つずつ解説します。

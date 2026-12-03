@@ -37,13 +37,13 @@ RAG（Retrieval-Augmented Generation，檢索增強生成）就是用來解決�
 RAG 的工作流程分三步：**檢索 → 增強 → 生成**。
 
 ```text
-用户提问
+使用者提問
   ↓
-[1. 检索 Retrieval]  把问题变成向量，在知识库中找最相关的内容
+[1. 檢索 Retrieval]  把問題變成向量，在知識庫中找最相關的內容
   ↓
-[2. 增强 Augmented]  把找到的内容塞进 prompt，作为上下文
+[2. 增強 Augmented]  把找到的內容塞進 prompt，作為上下文
   ↓
-[3. 生成 Generation]  大模型基于上下文生成回答
+[3. 生成 Generation]  大型語言模型基於上下文生成回答
 ```
 
 每一步涉及幾個核心概念，逐一解釋：

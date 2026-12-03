@@ -73,13 +73,13 @@ cover: /img/covers/你的封面图.webp
 我的習慣是先讓 Claude 列大綱，確認後再寫內文。不是不信任它，而是 2000 字寫完才發現方向偏了，修改比重寫還痛苦。實際操作就兩句話：
 
 ```text
-帮我写一篇关于 XXX 的文章，先列大纲给我看。
+幫我寫一篇關於 XXX 的文章，先列大綱給我看。
 ```
 
 確認大綱後：
 
 ```text
-按这个大纲写正文。按照 CLAUDE.md 的写作风格要求。
+依這個大綱寫內文。按照 CLAUDE.md 的寫作風格要求。
 ```
 
 Claude 會參考 CLAUDE.md 裡的風格規則：輕鬆語氣、術語要解釋、程式碼區塊標註語言、`<!-- more -->` 放在引言後面。不需要每次重複說明這些要求。
@@ -205,7 +205,7 @@ done <<< "$DANGEROUS_LIST"
 三層 Agent 協作，由 `/doc-rewrite` Skill 編排：
 
 ```text
-planner（规划器）→ executor（执行器）→ scorer（评分器）
+planner（規劃器）→ executor（執行器）→ scorer（評分器）
 ```
 
 1. **規劃器**：讀取文章 → 從官方文件 URL 擷取原文 → 制定寫作計畫
@@ -250,7 +250,7 @@ pass:
 
 量化分占 30%，質性分占 70%。量化部分由腳本自動檢查，質性部分由 LLM 按維度打分。兩者加權後低於 70 分就自動重寫。
 
-### 實際數據
+### 實際資料
 
 27 篇文章全部通過，平均分 88.6：
 
@@ -292,18 +292,18 @@ pass:
 ```markdown
 # CLAUDE.md
 
-## 项目信息
-- 框架：Hexo/Hugo/Jekyll（选你的）
-- 部署：git push → 自动构建
+## 專案資訊
+- 框架：Hexo/Hugo/Jekyll（選你的）
+- 部署：git push → 自動建置
 
-## 写作规范
-- 语气：轻松直接，像朋友讲解
-- 代码块必须标注语言
-- Front Matter 必须包含 title/date/tags/description
+## 寫作規範
+- 語氣：輕鬆直接，像朋友講解
+- 程式碼區塊必須標註語言
+- Front Matter 必須包含 title/date/tags/description
 
-## 发布流程
-git add source/_posts/具体文件
-git commit -m "post: 文章标题"
+## 發布流程
+git add source/_posts/具體檔案
+git commit -m "post: 文章標題"
 git push
 ```
 
@@ -312,18 +312,18 @@ git push
 把重複操作定義成 Skill，放在 `.claude/commands/` 下，檔名就是命令名。核心結構就三部分：
 
 ```markdown
-# Skill 名称
+# Skill 名稱
 
 ## 用法
 /blog-xxx
 
-## 执行流程
-1. 第一步做什么
-2. 第二步做什么
+## 執行流程
+1. 第一步做什麼
+2. 第二步做什麼
 ...
 
-## 注意事项
-- 边界条件
+## 注意事項
+- 邊界條件
 ```
 
 Skill 本質上就是一份結構化的 prompt，告訴 Claude 遇到這個命令時該按什麼步驟執行。

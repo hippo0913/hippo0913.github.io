@@ -10,7 +10,7 @@ series: claude-code
 series_index: 9
 description: Skills 是 Claude Code 的模組化能力擴充機制，透過 SKILL.md 檔案定義，可由 Claude 自動辨識或由使用者手動呼叫。本文詳解建立流程、Frontmatter 設定、參數傳遞、動態上下文注入與 Subagent 隔離執行。
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/skills
+source_url: https://code.claude.com/docs/zh-TW/skills
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的其中一篇。
@@ -64,12 +64,12 @@ Skills 依儲存位置分為四個層級，高優先順序會覆寫低優先順�
 
 ```text
 my-monorepo/
-├── .claude/skills/           # 根目录 skills
+├── .claude/skills/           # 根目錄 skills
 ├── packages/
 │   ├── frontend/
-│   │   └── .claude/skills/   # frontend 专属 skills
+│   │   └── .claude/skills/   # frontend 專屬 skills
 │   └── backend/
-│       └── .claude/skills/   # backend 专属 skills
+│       └── .claude/skills/   # backend 專屬 skills
 ```
 
 編輯 `packages/frontend/` 中的檔案時，Claude 會同時載入根目錄與 frontend 目錄下的 Skills。透過 `--add-dir` 加入的目錄中的 Skills 同樣會自動載入，並支援即時變更偵測——修改 Skill 檔案後，無須重新啟動 Claude Code。
@@ -265,6 +265,6 @@ Skills 是 Claude Code 最核心的擴充機制，掌握三個關鍵重點就足
 
 ---
 
-*本文精讀自 [Agent Skills - Claude Code Docs](https://code.claude.com/docs/zh-CN/skills)*
+*本文精讀自 [Agent Skills - Claude Code Docs](https://code.claude.com/docs/zh-TW/skills)*
 
 *最後更新：2026-03-31*

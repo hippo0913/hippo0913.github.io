@@ -10,7 +10,7 @@ series: claude-code
 series_index: 22
 description: "Slack 上で直接 @Claude とメンションするだけで、コード作成・バグ修正・PR 作成まで任せられます。自動意図検出、Slack と Web のデュアルエンド連携アーキテクチャ、コンテキスト収集の仕組み、実運用での落とし穴と対策を詳しく解説します。"
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/slack
+source_url: https://code.claude.com/docs/ja/slack
 ---
 
 > 💬 hippo：本記事は Claude Code 公式ドキュメント精読シリーズの 1 本です。
@@ -45,17 +45,17 @@ source_url: https://code.claude.com/docs/zh-CN/slack
 全体の流れは 6 つのステップで構成されています。
 
 ```text
-1. 你在 Slack @Claude 派活
+1. Slack で @Claude にメンションしてタスクを依頼
    ↓
-2. Claude 分析消息意图
+2. Claude がメッセージの意図を解析
    ↓
-3. 判断为编码任务 → 在 claude.ai/code 创建 Session
+3. コーディングタスクと判定 → claude.ai/code 上に Session を作成
    ↓
-4. Claude 在 Session 里干活，Slack 收到进度更新
+4. Claude が Session 内で作業し、Slack へ進捗アップデートを通知
    ↓
-5. 干完了，@你 + 给你操作按钮
+5. 作業完了後、あなたにメンション ＋ 操作ボタンを提示
    ↓
-6. 你点按钮审查/建 PR，或去 Web 端继续对话
+6. ボタンからレビュー／PR 作成を行うか、Web 版でそのまま会話を継続
 ```
 
 この仕組みの要となるのが**自動検出メカニズム**です。@Claude とメンションすると、メッセージをそのまま Web 側へ転送するのではなく、まず内容を分析します。
@@ -315,6 +315,6 @@ Claude Code in Slack の最大の価値は、**コーディングタスクを始
 
 ---
 
-*本記事は [Claude Code in Slack 公式ドキュメント](https://code.claude.com/docs/zh-CN/slack) の精読をもとにまとめています*
+*本記事は [Claude Code in Slack 公式ドキュメント](https://code.claude.com/docs/ja/slack) の精読をもとにまとめています*
 
 *最終更新：2026-03-31*

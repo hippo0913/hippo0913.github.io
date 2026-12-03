@@ -10,7 +10,7 @@ series: claude-code
 series_index: 9
 description: "Los Skills son el mecanismo modular de extensión de capacidades de Claude Code, definidos mediante archivos SKILL.md que Claude detecta automáticamente o que el usuario invoca manualmente. Esta guía detalla el proceso de creación, la configuración del frontmatter, el paso de argumentos, la inyección dinámica de contexto y la ejecución aislada con Subagents."
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/skills
+source_url: https://code.claude.com/docs/es/skills
 ---
 
 > 💬 hippo: Este artículo forma parte de la serie de lectura a fondo de la documentación oficial de Claude Code.
@@ -64,12 +64,12 @@ En un Monorepo, Claude Code detecta automáticamente los Skills ubicados en dire
 
 ```text
 my-monorepo/
-├── .claude/skills/           # 根目录 skills
+├── .claude/skills/           # Skills en la raíz
 ├── packages/
 │   ├── frontend/
-│   │   └── .claude/skills/   # frontend 专属 skills
+│   │   └── .claude/skills/   # Skills exclusivos de frontend
 │   └── backend/
-│       └── .claude/skills/   # backend 专属 skills
+│       └── .claude/skills/   # Skills exclusivos de backend
 ```
 
 Al editar archivos dentro de `packages/frontend/`, Claude carga simultáneamente los Skills del directorio raíz y los del directorio `frontend`. Los Skills presentes en directorios añadidos mediante `--add-dir` también se cargan automáticamente y admiten detección de cambios en tiempo real: si modificas un archivo de Skill, no necesitas reiniciar Claude Code.
@@ -265,6 +265,6 @@ Conviene empezar por un Skill sencillo de contenido de referencia (por ejemplo, 
 
 ---
 
-*Artículo basado en la lectura a fondo de [Agent Skills - Claude Code Docs](https://code.claude.com/docs/zh-CN/skills)*
+*Artículo basado en la lectura a fondo de [Agent Skills - Claude Code Docs](https://code.claude.com/docs/es/skills)*
 
 *Última actualización: 2026-03-31*

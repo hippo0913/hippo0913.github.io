@@ -303,4 +303,4 @@ Cursor 的 `<workspace>/.cursor/rules/*.mdc` 迁成独立的 `rules/<name>.md` �
 
 - 目录：[Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)
 - 上一篇：[权限引擎、OS 终端沙盒与企业策略治理](/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/)
-- 延伸阅读：[Google Antigravity（AGY）工程化实战 · 目录（共 5 篇）](/2026/11/28/antigravity/antigravity-advanced-series-index/) — 落地多仓库会话隔离、MCP 懒加载代理、双协议 Hooks 与跨机一键备份。
+- 延伸阅读：[Google Antigravity（AGY）工程化实战 · 目录（共 6 篇）](/2026/11/28/antigravity/antigravity-advanced-series-index/) — 落地多仓库会话隔离、MCP 懒加载代理、双协议 Hooks 与跨机一键备份。

@@ -63,19 +63,19 @@ Antigravity 給出的解法是 **Plugin**：把相關聯的元件打包成一個
 
 ```text
 plugins/<plugin_name>/
-├── plugin.json               # 必填：插件清单（JSONC 格式，支持注释与尾逗号）
-├── README.md                 # 可选：给人看的说明文档，Agent 不会读取
-├── mcp_config.json           # 可选：随插件启停的 MCP Server 配置
-├── hooks.json                # 可选：必须在插件根目录！原生插件不读 hooks/hooks.json
+├── plugin.json               # 必填：外掛清單（JSONC 格式，支援註解與尾逗號）
+├── README.md                 # 選填：給人看的說明文件，Agent 不會讀取
+├── mcp_config.json           # 選填：隨外掛啟停的 MCP Server 設定
+├── hooks.json                # 選填：必須在外掛根目錄！原生外掛不讀 hooks/hooks.json
 ├── assets/
-│   └── logo.svg              # 可选：插件图标，相对路径引用
+│   └── logo.svg              # 選填：外掛圖示，相對路徑引用
 ├── rules/
-│   └── AGENTS.md             # 可选：纯 Markdown 无 frontmatter，插件启用即常驻
+│   └── AGENTS.md             # 選填：純 Markdown 無 frontmatter，外掛啟用即常駐
 ├── skills/
 │   └── <skill_name>/
-│       └── SKILL.md          # 可选：插件暴露的技能
+│       └── SKILL.md          # 選填：外掛暴露的技能
 └── agents/
-    └── <agent_name>.md       # 可选：插件自带的 Subagent 定义
+    └── <agent_name>.md       # 選填：外掛內建的 Subagent 定義
 ```
 
 有三個目錄約定很容易被忽略：

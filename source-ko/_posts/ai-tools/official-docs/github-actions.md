@@ -10,7 +10,7 @@ series: claude-code
 series_index: 20
 description: "Claude Code GitHub Actions를 활용하면 PR과 Issue에서 @claude 멘션만으로 AI가 자동으로 코드를 작성하고, 버그를 수정하며, PR을 생성하게 할 수 있습니다. 이 글에서는 공식 문서를 정독하며 v1 설정, 파라미터 마이그레이션, 엔터프라이즈 배포 및 실전 시행착오 경험을 정리합니다."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/github-actions
+source_url: https://code.claude.com/docs/ko/github-actions
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다.
@@ -263,6 +263,6 @@ A: 크게 두 가지로 구성됩니다. GitHub Actions 실행 시간(러너 자
 
 ---
 
-*이 글은 [Claude Code GitHub Actions - Claude Code Docs](https://code.claude.com/docs/zh-CN/github-actions)를 정독하고 정리한 내용입니다.*
+*이 글은 [Claude Code GitHub Actions - Claude Code Docs](https://code.claude.com/docs/ko/github-actions)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

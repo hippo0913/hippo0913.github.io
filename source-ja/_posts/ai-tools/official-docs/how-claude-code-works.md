@@ -10,7 +10,7 @@ series: claude-code
 series_index: 5
 description: "Claude Code は Claude モデルを中核に構築されたエージェントフレームワークであり、「エージェントループ」（コンテキスト収集 → アクション実行 → 結果検証）を通じてタスクを完遂します。その動作原理を理解することで、コンテキスト管理、効果的なプロンプト設計、安全な運用ができるようになります。"
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/how-claude-code-works
+source_url: https://code.claude.com/docs/ja/how-claude-code-works
 ---
 
 > hippo：Claude Code の動作原理を理解しておけば、その挙動を予測しやすくなり、より効果的なプロンプトを書けるようになります。また、どこまで任せてよくて、どこで慎重になるべきかも見極められるようになります。
@@ -235,6 +235,6 @@ Claude は自分の作業結果を自ら確認できると、出力の精度が�
 
 ---
 
-*本記事は [Claude Code の動作原理](https://code.claude.com/docs/zh-CN/how-claude-code-works) の精読をもとにまとめています*
+*本記事は [Claude Code の動作原理](https://code.claude.com/docs/ja/how-claude-code-works) の精読をもとにまとめています*
 
 *最終更新：2026-04-09*

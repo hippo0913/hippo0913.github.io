@@ -10,7 +10,7 @@ series: claude-code
 series_index: 3
 description: "Claude Code のクイックスタート公式ドキュメントを精読：3 種類のインストール方法の比較、5 種類のアカウントタイプの選び方、対話モードとワンショットコマンドの違い、そしてインストールから最初のタスク完了までの最短ルートを解説します。"
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/quickstart
+source_url: https://code.claude.com/docs/ja/quickstart
 ---
 
 > 💬 hippo：本記事は「Claude Code 公式ドキュメント精読」シリーズの第 2 回です。クイックスタートはインストール完了後に最初に読むべきページであり、目的はただ 1 つ——5〜10 分で実際のタスクを 1 つ完走し、操作感をつかむことです。
@@ -202,6 +202,6 @@ A: はい、利用できます。Amazon Bedrock、Google Vertex AI、Microsoft F
 
 ---
 
-*本記事は [Claude Code 公式ドキュメント - クイックスタート](https://code.claude.com/docs/zh-CN/quickstart) を精読してまとめたものです*
+*本記事は [Claude Code 公式ドキュメント - クイックスタート](https://code.claude.com/docs/ja/quickstart) を精読してまとめたものです*
 
 *最終更新：2026-03-31*

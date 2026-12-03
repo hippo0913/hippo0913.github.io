@@ -137,7 +137,7 @@ While writing this Antigravity series, I ran builds, diagram rendering, and Git 
 Running `git add` or `git commit` inside the sandbox often produces:
 
 ```text
-fatal: Unable to create '.git/index.lock': 只读文件系统
+fatal: Unable to create '.git/index.lock': Read-only file system
 ```
 
 And running `git push` fails immediately with a network error:

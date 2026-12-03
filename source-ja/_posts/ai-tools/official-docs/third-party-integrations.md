@@ -10,7 +10,7 @@ series: claude-code
 series_index: 23
 description: "Claude Code は、Teams / Enterprise サブスクリプション、AWS Bedrock、Google Vertex AI、Microsoft Foundry への直接接続に加え、企業プロキシや LLM ゲートウェイを組み合わせた多様なエンタープライズ導入方式に対応しています。本記事では、各方式の選定基準、設定方法、トラブルシューティングの実践知を詳しく解説します。"
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/third-party-integrations
+source_url: https://code.claude.com/docs/ja/third-party-integrations
 ---
 
 > hippo：本記事は Claude Code 公式ドキュメント精読シリーズの 1 本です。
@@ -213,6 +213,6 @@ Claude Code のエンタープライズ導入方式は、本質的には 3 つ�
 
 ---
 
-*本記事は [エンタープライズ導入の概要 - Claude Code Docs](https://code.claude.com/docs/zh-CN/third-party-integrations) の精読をもとにまとめています*
+*本記事は [エンタープライズ導入の概要 - Claude Code Docs](https://code.claude.com/docs/ja/third-party-integrations) の精読をもとにまとめています*
 
 *最終更新：2026-03-31*

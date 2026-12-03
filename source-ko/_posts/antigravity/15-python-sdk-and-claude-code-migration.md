@@ -303,4 +303,4 @@ Cursor의 `<workspace>/.cursor/rules/*.mdc`를 개별 `rules/<name>.md`로 옮�
 
 - 목차: [Google Antigravity (AGY) 실전 가이드 · 목차](/ko/2026/11/28/antigravity/antigravity-series-index/)
 - 이전 글: [권한 엔진, OS 터미널 샌드박스 및 엔터프라이즈 정책 거버넌스](/ko/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/)
-- 추천 읽을거리: [Google Antigravity (AGY) 엔지니어링 실전 · 목차 (총 5편)](/ko/2026/11/28/antigravity/antigravity-advanced-series-index/) — 멀티 저장소 세션 격리, MCP 지연 로딩 프록시, 이중 프로토콜 Hooks, 크로스 머신 원클릭 백업을 실전에 적용합니다.
+- 추천 읽을거리: [Google Antigravity (AGY) 엔지니어링 실전 · 목차 (총 6편)](/ko/2026/11/28/antigravity/antigravity-advanced-series-index/) — 멀티 저장소 세션 격리, MCP 지연 로딩 프록시, 이중 프로토콜 Hooks, 크로스 머신 원클릭 백업을 실전에 적용합니다.

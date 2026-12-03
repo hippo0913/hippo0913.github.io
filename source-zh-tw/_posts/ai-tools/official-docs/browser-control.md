@@ -10,7 +10,7 @@ series: claude-code
 series_index: 16
 description: Claude Code 透過 Chrome 擴充功能實現瀏覽器自動化，共享登入狀態不需 API，操作即時可見。本文精讀官方文件，詳解啟用方法、典型情境與疑難排解。
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/chrome
+source_url: https://code.claude.com/docs/zh-TW/chrome
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的其中一篇。
@@ -61,8 +61,8 @@ claude --chrome
 寫完程式碼直接讓 Claude 幫你驗證，不用自己開瀏覽器點來點去：
 
 ```text
-打开 localhost:3000，提交表单时不填任何数据，检查错误提示是否正确显示。
-然后填入无效邮箱格式再提交一次，看验证是否生效。
+開啟 localhost:3000，送出表單時不填任何資料，檢查錯誤提示是否正確顯示。
+然後填入無效 Email 格式再送出一次，看驗證是否生效。
 ```
 
 Claude 會導覽到本機伺服器、操作表單，然後告訴你看到的結果。如果主控台有錯誤，它還能直接讀取日誌幫你定位問題。
@@ -72,8 +72,8 @@ Claude 會導覽到本機伺服器、操作表單，然後告訴你看到的結�
 注意：**一定要告訴 Claude 要查什麼模式**，不要只說「幫我看看主控台」，日誌可能有好幾千行。指定篩選條件才能拿到有用的資訊：
 
 ```text
-打开 dashboard 页面，检查页面加载时控制台是否有与 "Auth" 相关的错误。
-只关注红色的 error 级别日志，忽略 warning。
+開啟 dashboard 頁面，檢查頁面載入時主控台是否有與 "Auth" 相關的錯誤。
+只關注紅色的 error 等級日誌，忽略 warning。
 ```
 
 Claude 能讀取主控台訊息並依你指定的模式過濾，比你自己翻日誌有效率得多。
@@ -83,7 +83,7 @@ Claude 能讀取主控台訊息並依你指定的模式過濾，比你自己翻�
 這是最讓我驚喜的功能——直接在 Google Docs 裡寫內容、在 Notion 裡更新文件，不需要任何 API 設定：
 
 ```text
-根据最近的 git commit 记录，写一份项目周报，然后添加到我的 Google Doc：
+根據最近的 git commit 紀錄，寫一份專案週報，然後新增到我的 Google Doc：
 docs.google.com/document/d/abc123
 ```
 
@@ -179,6 +179,6 @@ Chrome 整合讓 Claude Code 從「終端機裡的程式開發助手」升級為
 
 ---
 
-*本文精讀自 [在 Chrome 中使用 Claude Code（測試版）](https://code.claude.com/docs/zh-CN/chrome)*
+*本文精讀自 [在 Chrome 中使用 Claude Code（測試版）](https://code.claude.com/docs/zh-TW/chrome)*
 
 *最後更新：2026-03-31*

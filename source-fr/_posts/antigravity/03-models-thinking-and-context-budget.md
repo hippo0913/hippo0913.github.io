@@ -5,7 +5,7 @@ updated: 2026-11-28 18:00:00
 tags:
   - Antigravity
   - Gemini
-  - Contexte et Rules
+  - Contexte et règles
 categories:
   - Guide Pratique Antigravity
 series: antigravity
@@ -105,7 +105,7 @@ Souvent, la session principale tourne très bien avec un modèle léger ou équi
 Inutile de changer le modèle par défaut de la session puis de revenir en arrière : appelez directement l'autre modèle pour un unique tour en joignant votre prompt :
 
 ```text
-/model claude-opus-5-5-high 审查当前未提交的改动，重点看事务边界和并发竞态有没有隐患
+/model claude-opus-5-5-high Passe en revue les changements non commités, en vérifiant surtout les frontières transactionnelles et les risques de race condition
 ```
 
 Ce tour s'exécute ponctuellement avec `claude-opus-5-5-high`, puis la session conserve automatiquement votre modèle par défaut initial.
@@ -182,7 +182,7 @@ N'attendez pas que le modèle commence à oublier vos consignes ou à répondre 
 - **Précisez toujours ce qu'il faut conserver** : un `/compact` nu risque de résumer trop agressivement une contrainte critique. Prenez l'habitude d'ajouter une ligne directrice :
 
 ```text
-/compact 保留 users 表新增字段的迁移约束、已确认的 API 响应格式，以及还未修复的 2 个集成测试路径
+/compact Conserve les contraintes de migration des nouvelles colonnes de la table users, le format de réponse API validé et les 2 chemins de tests d'intégration encore en échec
 ```
 
 - **Isolez les questions annexes avec `/btw`** : si, en plein milieu d'une tâche, vous voulez simplement demander « vérifie rapidement la version de Node requise dans `package.json` », ne polluez pas le fil principal ; passez par `/btw` pour garder cette parenthèse hors de l'historique principal.

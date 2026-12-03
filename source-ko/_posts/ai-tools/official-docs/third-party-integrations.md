@@ -10,7 +10,7 @@ series: claude-code
 series_index: 23
 description: "Claude Code는 Teams/Enterprise 구독, AWS Bedrock, Google Vertex AI, Microsoft Foundry 직접 연동, 기업 프록시 및 LLM 게이트웨이 조합까지 다양한 엔터프라이즈 배포 방식을 지원합니다. 이 글에서는 각 방안의 선택 기준, 설정 방법, 트러블슈팅 경험을 상세히 다룹니다."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/third-party-integrations
+source_url: https://code.claude.com/docs/ko/third-party-integrations
 ---
 
 > hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다.
@@ -213,6 +213,6 @@ Claude Code의 엔터프라이즈 배포 방안은 본질적으로 세 가지 �
 
 ---
 
-*이 글은 [엔터프라이즈 배포 개요 - Claude Code Docs](https://code.claude.com/docs/zh-CN/third-party-integrations)를 정독하고 정리한 내용입니다.*
+*이 글은 [엔터프라이즈 배포 개요 - Claude Code Docs](https://code.claude.com/docs/ko/third-party-integrations)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

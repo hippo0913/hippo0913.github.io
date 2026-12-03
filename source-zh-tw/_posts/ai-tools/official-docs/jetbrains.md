@@ -10,7 +10,7 @@ series: claude-code
 series_index: 17
 description: Claude Code 透過專用 JetBrains 外掛實現 IDE 深度整合，提供互動式差異檢視、選取上下文共享、診斷資訊同步。本文詳解安裝設定、遠端開發注意事項與安全風險。
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/jetbrains
+source_url: https://code.claude.com/docs/zh-TW/jetbrains
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的其中一篇。如果你使用 JetBrains 系列 IDE 寫程式，這篇能幫你把 Claude Code 變成 IDE 的一部分，而不是一個獨立的外部工具。
@@ -125,7 +125,7 @@ JetBrains 終端機有個預設行為：按 ESC 會把焦點從終端機切回�
 
 **WSL 環境**
 
-Windows Subsystem for Linux 環境可能需要額外設定終端機、網路模式與防火牆規則，詳細步驟請參考官方 [WSL 疑難排解指南](https://code.claude.com/docs/zh-CN/setup)。
+Windows Subsystem for Linux 環境可能需要額外設定終端機、網路模式與防火牆規則，詳細步驟請參考官方 [WSL 疑難排解指南](https://code.claude.com/docs/zh-TW/setup)。
 
 **安全風險：auto-edit 模式**
 
@@ -167,7 +167,7 @@ Windows Subsystem for Linux 環境可能需要額外設定終端機、網路模�
 2. 檢查外掛在 IDE 設定中是否已啟用（`Settings` → `Plugins` → `Installed`）
 3. 完全重新啟動 IDE（有時需要重新啟動兩次才會生效）
 4. 遠端開發情境：確認外掛安裝在遠端主機（`Settings` → `Plugin (Host)`）
-5. WSL 使用者：參考 [WSL 疑難排解指南](https://code.claude.com/docs/zh-CN/setup)
+5. WSL 使用者：參考 [WSL 疑難排解指南](https://code.claude.com/docs/zh-TW/setup)
 
 ### 找不到指令
 
@@ -198,6 +198,6 @@ JetBrains 外掛的核心價值是 **Diff 檢視器整合** 和 **自動上下�
 
 ---
 
-*本文精讀自 [JetBrains IDEs - Claude Code Docs](https://code.claude.com/docs/zh-CN/jetbrains)*
+*本文精讀自 [JetBrains IDEs - Claude Code Docs](https://code.claude.com/docs/zh-TW/jetbrains)*
 
 *最後更新：2026-03-31*

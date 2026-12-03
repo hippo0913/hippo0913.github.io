@@ -10,7 +10,7 @@ series: claude-code
 series_index: 27
 description: "Claude Code 공식 문서 '법률 및 규정 준수'를 정독하며 라이선스 약관, 상업적 계약 적용 규칙, 의료 업계의 BAA 컴플라이언스 조건, 그리고 놓치기 쉬운 인증 및 자격 증명 사용 제한을 상세히 정리합니다."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/legal-and-compliance
+source_url: https://code.claude.com/docs/ko/legal-and-compliance
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다. 다소 '법무적'인 내용이라 딱딱하게 느껴질 수 있지만, 기업 환경에서 Claude Code를 사용한다면 프로젝트에서 적법하고 규정에 맞게 활용할 수 있는지 좌우하는 핵심 정보입니다. 특히 인증 및 자격 증명 사용 제한은 개발자가 가장 흔히 시행착오를 겪는 부분이므로 반드시 짚고 넘어가야 합니다.
@@ -126,19 +126,19 @@ Claude Code는 두 가지 인증 방식을 지원하며, 적용 시나리오와 
 의료나 금융 업계에서 Claude Code를 배포하기 전에는 아래 항목을 하나씩 확인해 두어야 합니다.
 
 ```markdown
-## Claude Code 合规信息摘要（可发给公司合规团队）
+## Claude Code 규정 준수 정보 요약 (사내 컴플라이언스 팀 전달용)
 
-**服务提供商**: Anthropic PBC
-**授权模式**: 商业服务条款（非开源）
-  - Team/Enterprise/API 用户 → Anthropic 商业条款
-  - Free/Pro/Max 用户 → Anthropic 消费者服务条款
-**数据保留**: 支持 Zero Data Retention（需企业账户，按组织启用）
-**安全认证**: SOC 2 Type II 等（详见 trust.anthropic.com）
-**漏洞报告**: HackerOne 漏洞赏金计划
-**使用限制**:
-  - OAuth 令牌仅限 Claude Code 和 Claude.ai 使用
-  - 构建产品需使用 API 密钥认证
-  - 不允许用用户 Pro/Max 凭证代为路由请求
+**서비스 제공사**: Anthropic PBC
+**라이선스 모델**: 상용 서비스 약관 (오픈소스 아님)
+  - Team/Enterprise/API 사용자 → Anthropic 상용 약관
+  - Free/Pro/Max 사용자 → Anthropic 소비자 서비스 약관
+**데이터 보존**: Zero Data Retention 지원 (Enterprise 계정 필요, 조직 단위로 활성화)
+**보안 인증**: SOC 2 Type II 등 (자세한 내용은 trust.anthropic.com 참조)
+**취약점 제보**: HackerOne 버그 바운티 프로그램
+**사용 제한**:
+  - OAuth 토큰은 Claude Code 및 Claude.ai 전용
+  - 제품 구축 시에는 반드시 API 키 인증 사용
+  - 사용자의 Pro/Max 자격 증명으로 요청을 대리 라우팅하는 행위 금지
 ```
 
 ---
@@ -181,6 +181,6 @@ Claude Code의 법률 및 규정 준수 체계는 세 문장으로 요약할 수
 
 ---
 
-*이 글은 [법률 및 규정 준수](https://code.claude.com/docs/zh-CN/legal-and-compliance) 공식 문서를 정독하고 정리한 내용입니다.*
+*이 글은 [법률 및 규정 준수](https://code.claude.com/docs/ko/legal-and-compliance) 공식 문서를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

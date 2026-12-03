@@ -10,7 +10,7 @@ series: claude-code
 series_index: 26
 description: "Claude Code の組み込みツールはほとんどのコーディングタスクをカバーしますが、CLAUDE.md、Skills、Subagents、MCP、Hooks、Plugins といった拡張レイヤーでさらにカスタマイズできます。本記事では 7 大拡張機能の役割、違い、優先順位、コンテキストコストを体系的に整理します。"
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/features-overview
+source_url: https://code.claude.com/docs/ja/features-overview
 ---
 
 > 💬 hippo：本記事は Claude Code 公式ドキュメント精読シリーズの最初の記事です。まず拡張機能全体のアーキテクチャを把握しておくと、どの場面でどのツールを使うべきかが明確になります。
@@ -282,6 +282,6 @@ A: セッション内で `/` を入力すると、利用可能なすべての Sk
 
 ---
 
-*本記事は [Extend Claude Code](https://code.claude.com/docs/zh-CN/features-overview) の精読をもとにまとめています*
+*本記事は [Extend Claude Code](https://code.claude.com/docs/ja/features-overview) の精読をもとにまとめています*
 
 *最終更新：2026-03-31*

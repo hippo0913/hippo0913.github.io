@@ -10,7 +10,7 @@ series: claude-code
 series_index: 7
 description: "Claude Code 公式ドキュメント「よくあるワークフロー（Common Workflows）」を精読し、新規コードベースの理解、Plan Mode、Thinking Mode、Git Worktrees による並列開発、カスタムスラッシュコマンドなど 12 種類の日常開発シナリオを実践的に解説します。"
 cover: /img/covers/claude-workflow.webp
-source_url: https://code.claude.com/docs/zh-CN/common-workflows
+source_url: https://code.claude.com/docs/ja/common-workflows
 ---
 
 > 💬 hippo：本記事は Claude Code 公式ドキュメント精読シリーズの 1 本です。Common Workflows は私が最も頻繁に参照するページであり、「Claude にこの作業をどう頼めばいいだろう？」と迷ったとき、答えはだいたいここに書かれています。
@@ -358,6 +358,6 @@ Common Workflows は Claude Code の中でも特に参照頻度が高いドキ�
 
 ---
 
-*本記事は [Common Workflows - Claude Code Docs](https://code.claude.com/docs/zh-CN/common-workflows) の精読をもとにまとめています*
+*本記事は [Common Workflows - Claude Code Docs](https://code.claude.com/docs/ja/common-workflows) の精読をもとにまとめています*
 
 *最終更新：2026-04-09*

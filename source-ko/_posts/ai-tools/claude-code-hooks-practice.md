@@ -320,3 +320,9 @@ curl -X POST "$FEISHU_WEBHOOK_URL" \
 ---
 
 *최종 업데이트: 2026-03-25*
+
+## 시리즈 내비게이션
+
+- 목차: [Claude Code 입문 가이드 · 목차](/ko/2026/03/12/ai-tools/claude-code-series-index/)
+- 이전 글: [Claude Code CLI 실전 치트시트](/ko/2026/04/03/ai-tools/claude-code-cli-cheatsheet/)
+- 다음 글: [Claude Code Subagent 실전: 블로그 글 20편 병렬 재작성하기](/ko/2026/03/25/ai-tools/claude-code-subagent-practice/)

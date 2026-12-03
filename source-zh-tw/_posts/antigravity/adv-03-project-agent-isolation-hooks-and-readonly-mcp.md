@@ -34,23 +34,23 @@ cover: /img/antigravity/adv-03-cover.webp
 
 ```text
 app-cloud/
-├── AGENTS.md                       # 仓库通用说明
-├── scripts/                        # 所有工具共用的确定性工程脚本
-│   ├── dev-runtime.py              # 统一进本机 K3s Pod 执行编译/lint/测试
-│   ├── k8s-local-host.py           # 解析本机物理网卡 LAN IP
-│   ├── hook-command-policy.py      # 双协议（--protocol codex|agy）禁宿主机编译
-│   └── hook-docs-sidebar.py        # 双协议按路径指纹增量同步文档侧边栏
-├── .agent/                         # AGY 专属，完全不依赖 .codex / .claude
-│   ├── hooks.json                  # 挂载根目录 scripts/hook-*.py --protocol agy
+├── AGENTS.md                       # 儲存庫通用說明
+├── scripts/                        # 所有工具共用的確定性工程腳本
+│   ├── dev-runtime.py              # 統一進本機 K3s Pod 執行編譯／lint／測試
+│   ├── k8s-local-host.py           # 解析本機實體網路卡 LAN IP
+│   ├── hook-command-policy.py      # 雙協定（--protocol codex|agy）禁主機編譯
+│   └── hook-docs-sidebar.py        # 雙協定依路徑指紋增量同步文件側邊欄
+├── .agent/                         # AGY 專屬，完全不依賴 .codex / .claude
+│   ├── hooks.json                  # 掛載根目錄 scripts/hook-*.py --protocol agy
 │   ├── rules/
-│   │   ├── agy-workspace.md        # trigger: always_on，隔离边界与技能路由
-│   │   └── auto-lint-after-edit.md # trigger: always_on，改完代码串行 lint 门禁
-│   ├── skills/                     # 项目专属技能（proj-review / proj-jira 等）
+│   │   ├── agy-workspace.md        # trigger: always_on，隔離邊界與技能路由
+│   │   └── auto-lint-after-edit.md # trigger: always_on，改完程式碼序列 lint 閘門
+│   ├── skills/                     # 專案專屬技能（proj-review / proj-jira 等）
 │   └── plugins/
-│       └── local-k3s-mcp/          # 项目级只读 PG / Redis MCP 插件
-├── .codex/                         # 同事维护，AGY 禁止读取与修改
-├── .claude/                        # 同事维护，AGY 禁止读取与修改
-└── .cursor/                        # 同事维护，AGY 禁止读取与修改
+│       └── local-k3s-mcp/          # 專案層級唯讀 PG / Redis MCP 外掛
+├── .codex/                         # 同事維護，AGY 禁止讀取與修改
+├── .claude/                        # 同事維護，AGY 禁止讀取與修改
+└── .cursor/                        # 同事維護，AGY 禁止讀取與修改
 ```
 
 ### 1. 用 `trigger: always_on` 把隔離規則釘死在上下文裡
@@ -60,24 +60,24 @@ app-cloud/
 ```markdown
 ---
 trigger: always_on
-description: 项目下 Antigravity (AGY) 专属隔离边界与本地运行约束
+description: 專案下 Antigravity (AGY) 專屬隔離邊界與本機執行約束
 ---
 
-# AGY 项目隔离与运行规则
+# AGY 專案隔離與執行規則
 
-1. **完全不依赖 Codex / Claude**：
-   - AGY 专属规则、技能、Hook 与插件统一维护在 `.agent/`，公共工程脚本统一调用 `scripts/`。
-   - 禁止读取、依赖或引用 `.codex/`、`.claude/` 中的任何脚本、Hook、技能或产物。
-   - 不擅自修改同事维护的 `.codex/`、`.claude/`、`.cursor/`。
-2. **本机运行环境（K3s 优先，文档 Docker 例外）**：
-   - 业务编译、lint、测试均通过 `python3 scripts/dev-runtime.py exec <service> ...` 在 K3s Pod 内执行；非文档用途禁止使用 Docker/Compose。
-3. **技能路由优先于全局通用技能**：
-   - 代码审查优先用项目技能 `proj-review`（高于全局 `code-review`）。
-   - 业务提交与 MR 优先用项目技能 `proj-jira`（高于全局 `git-commit`），遵守提交格式规范。
-4. **项目级 MCP（`local-k3s-mcp`）使用边界**：
-   - `local-k3s-mcp_db` 已强制只读且限 100 行；`local-k3s-mcp_redis` 默认仅执行只读查询（`get`、`list`）。
-5. **沙箱命令形态**：
-   - 保持固定字面前缀（如 `python3 scripts/dev-runtime.py exec ...`），避免不必要的 `$()`、变量展开或包装器，方便沙箱授权前缀复用、减少重复确认。
+1. **完全不依賴 Codex / Claude**：
+   - AGY 專屬規則、技能、Hook 與外掛統一維護在 `.agent/`，公共工程腳本統一呼叫 `scripts/`。
+   - 禁止讀取、依賴或引用 `.codex/`、`.claude/` 中的任何腳本、Hook、技能或產物。
+   - 不擅自修改同事維護的 `.codex/`、`.claude/`、`.cursor/`。
+2. **本機執行環境（K3s 優先，文件 Docker 例外）**：
+   - 業務編譯、lint、測試均透過 `python3 scripts/dev-runtime.py exec <service> ...` 在 K3s Pod 內執行；非文件用途禁止使用 Docker/Compose。
+3. **技能路由優先於全域通用技能**：
+   - 程式碼審查優先用專案技能 `proj-review`（高於全域 `code-review`）。
+   - 業務提交與 MR 優先用專案技能 `proj-jira`（高於全域 `git-commit`），遵守提交格式規範。
+4. **專案層級 MCP（`local-k3s-mcp`）使用邊界**：
+   - `local-k3s-mcp_db` 已強制唯讀且限 100 列；`local-k3s-mcp_redis` 預設僅執行唯讀查詢（`get`、`list`）。
+5. **沙盒指令形態**：
+   - 保持固定字面前綴（如 `python3 scripts/dev-runtime.py exec ...`），避免不必要的 `$()`、變數展開或包裝器，方便沙盒授權前綴複用、減少重複確認。
 ```
 
 ### 2. 改完程式碼立刻循序執行 Lint（`auto-lint-after-edit.md`）

@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Engineering
 categories:
-  - Antigravity Engineering
+  - Antigravity
 series: antigravity-advanced
 series_index: 5
 description: "How to stop parallel agy sessions from closing each other's tabs, stealing window focus, or fighting over desktop input. A breakdown of a bidirectional MCP proxy guardrail keyed by CDP targetId, a physical desktop input lease mutex, and the 6th terminal status color (🟠) with a 15-second anti-flicker hold window."

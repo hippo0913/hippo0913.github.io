@@ -10,7 +10,7 @@ series: claude-code
 series_index: 18
 description: "Claude Code 웹 버전을 사용하면 브라우저에서 바로 AI 코딩을 실행할 수 있습니다. 클라우드 VM에서 비동기로 작업을 처리하고, 여러 버그 수정을 병렬로 진행하며, diff 뷰로 변경 사항을 검토할 수 있습니다. 터미널과 웹 간 세션 전환도 지원합니다."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/claude-code-on-the-web
+source_url: https://code.claude.com/docs/ko/claude-code-on-the-web
 ---
 
 > hippo: 터미널을 열고 싶지 않으신가요? Claude가 클라우드에서 코드를 실행하길 원하시나요? 여러 작업을 병렬로 처리하고 싶으신가요? Claude Code 웹 버전이 바로 그 해답입니다. 아직 연구 프리뷰 단계이지만 이미 충분히 유용하게 사용할 수 있습니다.
@@ -235,6 +235,6 @@ A: 아니요, 설정 스크립트는 새 세션을 생성할 때만 실행됩니
 
 ---
 
-*이 글은 [Claude Code on the web](https://code.claude.com/docs/zh-CN/claude-code-on-the-web)을 정독하고 정리한 내용입니다.*
+*이 글은 [Claude Code on the web](https://code.claude.com/docs/ko/claude-code-on-the-web)을 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

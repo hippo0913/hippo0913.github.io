@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Ingeniería Práctica
 categories:
-  - Ingeniería con Antigravity
+  - Guía Práctica de Antigravity
 series: antigravity-advanced
 series_index: 2
 description: "Cómo eliminar el desperdicio de recursos al configurar Chrome DevTools y Jira Docker MCP en agy CLI: dos tipos de proxies stdio en Python de carga diferida reducen a cero el coste de arranque en frío, combinados con el RPC GetConversation y una extensión MV3 propia para agrupar pestañas automáticamente según el título de cada sesión."

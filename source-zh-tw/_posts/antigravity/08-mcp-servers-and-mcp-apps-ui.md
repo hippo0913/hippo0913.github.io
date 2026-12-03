@@ -311,9 +311,9 @@ const result = await app.request(
 ```text
 ~/.gemini/config/plugins/tasks/
 ├── plugin.json       # 必填：{"name": "tasks", "description": "..."}
-├── mcp_config.json   # 该插件携带的 MCP Server 配置
-├── bin/tasks-server  # 服务端可执行文件或启动脚本
-└── assets/logo.svg   # 可选图标
+├── mcp_config.json   # 該外掛攜帶的 MCP Server 設定
+├── bin/tasks-server  # 服務端可執行檔或啟動腳本
+└── assets/logo.svg   # 選填圖示
 ```
 
 `mcp_config.json` 裡用內建預留位置 `${PLUGIN_ROOT}`（展開為外掛目錄）和 `${PLUGIN_DATA}`（展開為該外掛專屬持久化資料目錄），徹底告別寫死絕對路徑：

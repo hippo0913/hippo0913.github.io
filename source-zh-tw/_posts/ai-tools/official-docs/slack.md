@@ -10,7 +10,7 @@ series: claude-code
 series_index: 22
 description: 在 Slack 裡直接 @Claude 讓它幫你寫程式碼、修 Bug、建立 PR。本文詳解自動意圖偵測、雙端協作架構、上下文收集機制與實戰踩坑經驗。
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/slack
+source_url: https://code.claude.com/docs/zh-TW/slack
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的一篇。
@@ -45,17 +45,17 @@ source_url: https://code.claude.com/docs/zh-CN/slack
 整個流程分為 6 個步驟：
 
 ```text
-1. 你在 Slack @Claude 派活
+1. 你在 Slack @Claude 派任務
    ↓
-2. Claude 分析消息意图
+2. Claude 分析訊息意圖
    ↓
-3. 判断为编码任务 → 在 claude.ai/code 创建 Session
+3. 判斷為程式開發任務 → 在 claude.ai/code 建立 Session
    ↓
-4. Claude 在 Session 里干活，Slack 收到进度更新
+4. Claude 在 Session 裡執行任務，Slack 收到進度更新
    ↓
-5. 干完了，@你 + 给你操作按钮
+5. 做完了，@你 + 給你操作按鈕
    ↓
-6. 你点按钮审查/建 PR，或去 Web 端继续对话
+6. 你點按鈕審查／建 PR，或去 Web 端繼續對話
 ```
 
 **自動偵測機制**是整個流程的核心。當你 @Claude 時，它並不是單純把訊息轉發給 Web 端，而是會先分析訊息內容：
@@ -315,6 +315,6 @@ Claude Code in Slack 的核心價值在於**降低程式開發任務的啟動門
 
 ---
 
-*本文精讀自 [Claude Code in Slack 官方文件](https://code.claude.com/docs/zh-CN/slack)*
+*本文精讀自 [Claude Code in Slack 官方文件](https://code.claude.com/docs/zh-TW/slack)*
 
 *最後更新：2026-03-31*

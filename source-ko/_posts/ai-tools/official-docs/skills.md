@@ -10,7 +10,7 @@ series: claude-code
 series_index: 9
 description: "Skills는 SKILL.md 파일로 정의해 Claude가 자동으로 인식하거나 사용자가 직접 호출하는 Claude Code의 모듈형 역량 확장 메커니즘입니다. 이 글에서는 생성 절차, Frontmatter 설정, 파라미터 전달, 동적 컨텍스트 주입, Subagent 격리 실행을 상세히 다룹니다."
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/skills
+source_url: https://code.claude.com/docs/ko/skills
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다.
@@ -64,12 +64,12 @@ Monorepo 환경에서는 Claude Code가 중첩된 `.claude/skills/` 디렉터리
 
 ```text
 my-monorepo/
-├── .claude/skills/           # 根目录 skills
+├── .claude/skills/           # 루트 디렉터리 skills
 ├── packages/
 │   ├── frontend/
-│   │   └── .claude/skills/   # frontend 专属 skills
+│   │   └── .claude/skills/   # frontend 전용 skills
 │   └── backend/
-│       └── .claude/skills/   # backend 专属 skills
+│       └── .claude/skills/   # backend 전용 skills
 ```
 
 `packages/frontend/` 내부 파일을 편집하면 Claude는 루트 디렉터리와 `frontend` 디렉터리의 Skills를 함께 로드합니다. `--add-dir`로 추가한 디렉터리의 Skills 역시 자동으로 로드되며 실시간 변경 감지를 지원하므로, Skill 파일을 수정한 뒤 Claude Code를 재시작할 필요가 없습니다.
@@ -265,6 +265,6 @@ Skills는 Claude Code의 가장 핵심적인 확장 메커니즘이며, 다음 �
 
 ---
 
-*이 글은 [Agent Skills - Claude Code Docs](https://code.claude.com/docs/zh-CN/skills)를 정독하고 정리한 내용입니다.*
+*이 글은 [Agent Skills - Claude Code Docs](https://code.claude.com/docs/ko/skills)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

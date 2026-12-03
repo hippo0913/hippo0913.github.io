@@ -5,7 +5,7 @@ updated: 2026-11-28 19:20:00
 tags:
   - Antigravity
   - Gemini
-  - Hooks 및 자동화
+  - Hooks와 자동화
 categories:
   - Antigravity 실전
 series: antigravity

@@ -204,9 +204,8 @@ If you are just getting started with Claude Code, focus on writing a crisp `CLAU
 
 ---
 
-## Related Posts
+## Series Navigation
 
-- [Series Index: Claude Code Complete Guide](/en/2026/03/12/ai-tools/claude-code-series-index/)
-- [Getting the Most Out of Claude Code: My Best Practices](/en/2026/03/12/ai-tools/claude-code-best-practice/)
-- [Claude Code Hooks in Practice: Automatic Task Completion Notifications](/en/2026/03/25/ai-tools/claude-code-hooks-practice/)
-- [Claude Code Subagents in Practice: Rewriting 20 Blog Posts in Parallel](/en/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- Index: [Claude Code Complete Guide · Series Index](/en/2026/03/12/ai-tools/claude-code-series-index/)
+- Previous: [Claude Code Subagents in Practice: Rewriting 20 Blog Posts in Parallel](/en/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- Further Reading: [Claude Code in Practice · Series Index](/en/2026/04/07/ai-tools/claude-code-advanced-series-index/) (10 posts on real-world projects, pitfall postmortems, and daily workflow practices)

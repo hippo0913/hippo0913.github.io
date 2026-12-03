@@ -303,4 +303,4 @@ Avec ce 15e article, la série est complète. Quel que soit votre rôle, inutile
 
 - Sommaire : [Google Antigravity (AGY) · Guide pratique — Sommaire](/fr/2026/11/28/antigravity/antigravity-series-index/)
 - Article précédent : [Moteur de permissions, sandbox terminal OS et gouvernance de politiques d'entreprise](/fr/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/)
-- Pour aller plus loin : [Google Antigravity (AGY) · Ingénierie en pratique — Sommaire (5 articles)](/fr/2026/11/28/antigravity/antigravity-advanced-series-index/) — Isolation de session multi-dépôts, proxy MCP à chargement différé, Hooks double protocole et sauvegarde multi-machines en une commande.
+- Pour aller plus loin : [Google Antigravity (AGY) · Ingénierie en pratique — Sommaire (6 articles)](/fr/2026/11/28/antigravity/antigravity-advanced-series-index/) — Isolation de session multi-dépôts, proxy MCP à chargement différé, Hooks double protocole et sauvegarde multi-machines en une commande.

@@ -10,7 +10,7 @@ series: claude-code
 series_index: 11
 description: "Les Subagents sont des assistants IA spécialisés qui s'exécutent dans leur propre fenêtre de contexte (context window), avec des permissions indépendantes et un accès ciblé aux outils. Cet article détaille le format de configuration, le contrôle des outils, les modes d'exécution au premier plan et en arrière-plan, les nouvelles fonctionnalités memory/skills/mcpServers ainsi que les modèles d'utilisation courants."
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/sub-agents
+source_url: https://code.claude.com/docs/fr/sub-agents
 ---
 
 > 💬 hippo : Cet article fait partie de la série de lectures approfondies de la documentation officielle de Claude Code.
@@ -475,6 +475,6 @@ Cette fonctionnalité brille particulièrement pour les Subagents appelés de ma
 
 ---
 
-*Article basé sur la lecture approfondie de [Subagents - Claude Code Docs](https://code.claude.com/docs/zh-CN/sub-agents)*
+*Article basé sur la lecture approfondie de [Subagents - Claude Code Docs](https://code.claude.com/docs/fr/sub-agents)*
 
 *Dernière mise à jour : 2026-04-09*

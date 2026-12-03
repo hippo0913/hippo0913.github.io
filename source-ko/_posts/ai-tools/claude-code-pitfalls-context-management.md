@@ -66,9 +66,9 @@ cover: /img/covers/claude-workflow.webp
 복구용 프롬프트 템플릿:
 
 ```text
-当前状态：Device CRUD API 已完成，测试全部通过。
-项目约定：参考 CLAUDE.md。
-下一步：给 SensorData 模型实现类似的 CRUD，参考 Device 的代码结构。
+현재 상태: Device CRUD API 구현 완료, 전체 테스트 통과.
+프로젝트 컨벤션: CLAUDE.md 참조.
+다음 단계: Device 코드 구조를 참고해 SensorData 모델에도 동일한 CRUD를 구현해 주세요.
 ```
 
 **핵심 포인트**: Claude는 필요한 세부 사항을 코드 파일에서 스스로 읽어 들입니다. 여러분은 시작점과 방향만 짚어 주면 충분합니다.
@@ -94,8 +94,8 @@ cover: /img/covers/claude-workflow.webp
 `/clear`를 실행할 때마다 새 세션에서 Claude가 진행 상태 파일을 읽고 중단 지점부터 이어서 작업하도록 지시합니다.
 
 ```text
-读取 .claude/scoring/progress/official-doc.json，继续处理下一个未完成的文件。
-每完成一个文件就更新进度文件。
+.claude/scoring/progress/official-doc.json을 읽고 아직 완료되지 않은 다음 파일을 이어서 처리해 주세요.
+파일을 하나 완료할 때마다 진행 파일을 업데이트해 주세요.
 ```
 
 **핵심 포인트**: 진행 상태 파일은 기계가 읽을 수 있는 구조이므로, Claude가 누락이나 중복 없이 정확한 중단 지점으로 복귀할 수 있습니다.
@@ -107,20 +107,20 @@ cover: /img/covers/claude-workflow.webp
 분할 원칙은 계층별로 나누어 각 계층을 독립된 세션에서 처리하는 것입니다.
 
 ```text
-会话 1：分析模块结构，输出重构方案到 REFACTOR-PLAN.md
-会话 2：读取 REFACTOR-PLAN.md，重构数据层
-会话 3：读取 REFACTOR-PLAN.md，重构业务层
-会话 4：读取 REFACTOR-PLAN.md，更新测试
+세션 1: 모듈 구조를 분석해 리팩터링 계획을 REFACTOR-PLAN.md에 작성
+세션 2: REFACTOR-PLAN.md를 읽고 데이터 계층 리팩터링
+세션 3: REFACTOR-PLAN.md를 읽고 비즈니스 계층 리팩터링
+세션 4: REFACTOR-PLAN.md를 읽고 테스트 업데이트
 ```
 
 각 하위 세션의 프롬프트 템플릿:
 
 ```text
-这是 {项目名} 的重构任务，第 {N}/{Total} 步。
-计划文件：{PLAN_FILE}
-上一步完成状态：{简要描述}
-本步目标：{具体目标}
-完成后更新计划文件中对应的步骤状态。
+{프로젝트명}의 리팩터링 작업 {N}/{Total}단계입니다.
+계획 파일: {PLAN_FILE}
+이전 단계 완료 상태: {간단한 설명}
+이번 단계 목표: {구체적인 목표}
+완료 후 계획 파일에서 해당 단계 상태를 업데이트해 주세요.
 ```
 
 ---

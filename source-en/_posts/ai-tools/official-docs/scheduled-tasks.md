@@ -5,7 +5,6 @@ updated: 2026-04-08 10:00:00
 tags:
   - Claude Code
   - Hooks
-  - Workflow
 categories: [AI Tools]
 series: claude-code
 series_index: 28

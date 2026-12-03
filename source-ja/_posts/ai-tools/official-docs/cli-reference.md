@@ -10,7 +10,7 @@ series: claude-code
 series_index: 25
 description: "Claude Code コマンドラインツールの完全リファレンスです。全コマンドと 40 以上のフラグの使い方に加え、CI/CD 連携、プリントモード、ツール権限管理の実践ノウハウを解説します。"
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/cli-reference
+source_url: https://code.claude.com/docs/ja/cli-reference
 ---
 
 > 💬 hippo：本記事は Claude Code 公式ドキュメント精読シリーズの 1 本です。
@@ -336,6 +336,6 @@ CLI は Claude Code のあらゆる機能を呼び出せる万能の入り口で
 
 ---
 
-*本記事は [CLI リファレンス - Claude Code Docs](https://code.claude.com/docs/zh-CN/cli-reference) の精読をもとにまとめています*
+*本記事は [CLI リファレンス - Claude Code Docs](https://code.claude.com/docs/ja/cli-reference) の精読をもとにまとめています*
 
 *最終更新：2026-04-09*

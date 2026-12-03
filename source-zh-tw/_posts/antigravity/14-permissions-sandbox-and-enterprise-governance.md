@@ -137,7 +137,7 @@ agy --settings ./strict-sandbox-settings.json
 在沙盒內執行 `git add` 或 `git commit` 時，常會遇到：
 
 ```text
-fatal: Unable to create '.git/index.lock': 只读文件系统
+fatal: Unable to create '.git/index.lock': 唯讀檔案系統
 ```
 
 執行 `git push` 時則會直接斷網報錯：

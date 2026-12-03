@@ -73,13 +73,13 @@ Au début, j'utilisais `picsum.photos` pour générer des images de couverture a
 J'ai pris l'habitude de demander d'abord un plan à Claude, puis de le valider avant de lancer la rédaction. Ce n'est pas par manque de confiance : découvrir au bout de 2 000 mots que l'angle a dévié rend la retouche encore plus pénible qu'une réécriture complète. Concrètement, cela se résume à deux phrases :
 
 ```text
-帮我写一篇关于 XXX 的文章，先列大纲给我看。
+Aide-moi à rédiger un article sur XXX, commence par me proposer un plan.
 ```
 
 Une fois le plan validé :
 
 ```text
-按这个大纲写正文。按照 CLAUDE.md 的写作风格要求。
+Rédige le corps de l'article selon ce plan, en respectant le style défini dans CLAUDE.md.
 ```
 
 Claude s'appuie alors directement sur les règles de `CLAUDE.md` : ton naturel et direct, explication des termes techniques, langage précisé sur chaque bloc de code, balise `<!-- more -->` placée après l'introduction. Plus besoin de répéter ces consignes à chaque session.
@@ -205,7 +205,7 @@ Au plus fort de la refonte du blog, je devais reprendre et réécrire en profond
 Une collaboration d'agents en trois couches, orchestrée par le Skill `/doc-rewrite` :
 
 ```text
-planner（规划器）→ executor（执行器）→ scorer（评分器）
+planner (planificateur) → executor (exécuteur) → scorer (évaluateur)
 ```
 
 1. **Planificateur (`planner`)** : lit l'article existant → récupère le contenu source depuis l'URL de la documentation officielle → établit un plan de réécriture
@@ -292,18 +292,18 @@ C'est le seul fichier véritablement indispensable pour commencer. Voici le mod�
 ```markdown
 # CLAUDE.md
 
-## 项目信息
-- 框架：Hexo/Hugo/Jekyll（选你的）
-- 部署：git push → 自动构建
+## Informations projet
+- Framework : Hexo/Hugo/Jekyll (selon votre choix)
+- Déploiement : git push → build automatique
 
-## 写作规范
-- 语气：轻松直接，像朋友讲解
-- 代码块必须标注语言
-- Front Matter 必须包含 title/date/tags/description
+## Charte rédactionnelle
+- Ton : direct et accessible, comme une explication entre collègues
+- Chaque bloc de code doit indiquer son langage
+- Le Front Matter doit contenir title/date/tags/description
 
-## 发布流程
-git add source/_posts/具体文件
-git commit -m "post: 文章标题"
+## Workflow de publication
+git add source/_posts/fichier-cible
+git commit -m "post: Titre de l'article"
 git push
 ```
 
@@ -312,18 +312,18 @@ git push
 Transformez vos opérations répétitives en Skills placés dans `.claude/commands/`, où le nom du fichier correspond au nom de la commande. La structure tient en trois sections :
 
 ```markdown
-# Skill 名称
+# Nom du Skill
 
-## 用法
+## Utilisation
 /blog-xxx
 
-## 执行流程
-1. 第一步做什么
-2. 第二步做什么
+## Étapes d'exécution
+1. Ce que fait la première étape
+2. Ce que fait la deuxième étape
 ...
 
-## 注意事项
-- 边界条件
+## Points d'attention
+- Cas limites
 ```
 
 Au fond, un Skill n'est rien d'autre qu'un prompt structuré indiquant à Claude la marche à suivre exacte dès que vous invoquez cette commande.

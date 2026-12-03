@@ -270,5 +270,5 @@ Una vez guardado el archivo, ejecuta primero un Test Run en la sesión actual: c
 ## Navegación de la serie
 
 - Índice: [Guía Práctica de Google Antigravity (AGY) · Índice de la Serie](/es/2026/11/28/antigravity/antigravity-series-index/)
-- Anterior: [Orquestación multi-agente: Subagents, `/swarm` y Python Workflows](/es/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/)
+- Anterior: [Orquestación multiagente: Subagents, `/swarm` y Python Workflows](/es/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/)
 - Siguiente: [Aplicación de escritorio Antigravity 2.0 y Remote Control](/es/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/)

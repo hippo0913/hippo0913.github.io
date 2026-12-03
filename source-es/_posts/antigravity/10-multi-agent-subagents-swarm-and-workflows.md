@@ -1,11 +1,11 @@
 ---
-title: "Orquestación multi-agente: Subagents, /swarm y Python Workflows"
+title: "Orquestación multiagente: Subagents, /swarm y Python Workflows"
 date: 2026-11-28 19:10:00
 updated: 2026-11-28 19:10:00
 tags:
   - Antigravity
   - Gemini
-  - Orquestación multi-agente
+  - Orquestación multiagente
 categories:
   - Guía Práctica de Antigravity
 series: antigravity

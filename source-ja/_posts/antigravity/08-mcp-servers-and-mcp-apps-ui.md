@@ -310,10 +310,10 @@ const result = await app.request(
 
 ```text
 ~/.gemini/config/plugins/tasks/
-├── plugin.json       # 必填：{"name": "tasks", "description": "..."}
-├── mcp_config.json   # 该插件携带的 MCP Server 配置
-├── bin/tasks-server  # 服务端可执行文件或启动脚本
-└── assets/logo.svg   # 可选图标
+├── plugin.json       # 必須：{"name": "tasks", "description": "..."}
+├── mcp_config.json   # このプラグインに同梱する MCP Server 設定
+├── bin/tasks-server  # サーバー実行バイナリまたは起動スクリプト
+└── assets/logo.svg   # 任意アイコン
 ```
 
 `mcp_config.json` では組み込みプレースホルダーの `${PLUGIN_ROOT}`（プラグインディレクトリへ展開）と `${PLUGIN_DATA}`（そのプラグイン専用の永続データディレクトリへ展開）が使えるため、絶対パスのハードコードから完全に解放されます。

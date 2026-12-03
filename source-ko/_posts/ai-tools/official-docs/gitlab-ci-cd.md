@@ -10,7 +10,7 @@ series: claude-code
 series_index: 21
 description: "GitLab CI/CD에 Claude Code를 통합하여 Issue를 자동으로 MR로 전환하고 코드를 자동 수정하는 방법을 정리합니다. Claude API, AWS Bedrock, Google Vertex AI 세 가지 백엔드를 지원하므로 기업은 데이터 레지던시 요구 사항에 맞춰 선택할 수 있습니다."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/gitlab-ci-cd
+source_url: https://code.claude.com/docs/ko/gitlab-ci-cd
 ---
 
 > hippo: 상상해 보십시오. Issue에서 `@claude`를 멘션하기만 하면 AI가 자동으로 요구 사항을 분석하고 코드를 작성한 뒤 MR까지 열어줍니다. 공상 과학 이야기가 아니라 GitLab CI/CD와 Claude Code가 실제로 제공하는 기능입니다.
@@ -273,6 +273,6 @@ claude:
 
 ---
 
-*이 글은 [Claude Code GitLab CI/CD 공식 문서](https://code.claude.com/docs/zh-CN/gitlab-ci-cd)를 정독하고 정리한 내용입니다.*
+*이 글은 [Claude Code GitLab CI/CD 공식 문서](https://code.claude.com/docs/ko/gitlab-ci-cd)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

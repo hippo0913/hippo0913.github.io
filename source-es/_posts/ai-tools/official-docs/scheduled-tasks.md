@@ -10,10 +10,10 @@ series: claude-code
 series_index: 28
 description: "Comprende en profundidad la función Scheduled Tasks de Claude Code: domina la ejecución periódica con /loop, los recordatorios únicos, las herramientas de programación cron y detalles prácticos como el mecanismo de jitter y la política de expiración."
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/scheduled-tasks
+source_url: https://code.claude.com/docs/es/scheduled-tasks
 ---
 
-> hippo: Claude Code esconde una «bomba de tiempo» —no una de verdad, sino un sistema ligero de tareas programadas tipo cron. Puedes pedirle a Claude que revise el estado de un despliegue cada pocos minutos, o que te recuerde a las 3:00 p. m. hacer commit de tu código. Este artículo es una lectura a fondo de la [documentación oficial: Run prompts on a schedule](https://code.claude.com/docs/zh-CN/scheduled-tasks).
+> hippo: Claude Code esconde una «bomba de tiempo» —no una de verdad, sino un sistema ligero de tareas programadas tipo cron. Puedes pedirle a Claude que revise el estado de un despliegue cada pocos minutos, o que te recuerde a las 3:00 p. m. hacer commit de tu código. Este artículo es una lectura a fondo de la [documentación oficial: Run prompts on a schedule](https://code.claude.com/docs/es/scheduled-tasks).
 
 ---
 
@@ -28,7 +28,7 @@ Algunos escenarios típicos de uso:
 - **Vigilar compilaciones largas**: lanzar una compilación que tarda mucho y dejar que Claude la supervise por ti.
 - **Configurar recordatorios puntuales**: tienes una reunión a las 3:00 p. m. y quieres que Claude te avise con antelación.
 
-> **Nota de hippo:** Si lo que necesitas es un escenario del tipo «notifícame cuando falle el despliegue», la documentación oficial también recomienda la función [Channels](https://code.claude.com/docs/zh-CN/channels): tu sistema de CI puede enviar directamente el mensaje de fallo a la sesión, sin necesidad de hacer sondeo periódico. El sondeo es ideal cuando no dispones de notificaciones push activas.
+> **Nota de hippo:** Si lo que necesitas es un escenario del tipo «notifícame cuando falle el despliegue», la documentación oficial también recomienda la función [Channels](https://code.claude.com/docs/es/channels): tu sistema de CI puede enviar directamente el mensaje de fallo a la sesión, sin necesidad de hacer sondeo periódico. El sondeo es ideal cuando no dispones de notificaciones push activas.
 
 **Limitación clave: las tareas tienen alcance de sesión**. Es decir, las tareas viven dentro del proceso actual de Claude Code; si cierras la terminal, desaparecen. Esto es distinto del `crontab` tradicional —que funciona a nivel de sistema y sobrevive a reinicios— y del disparador `schedule` de GitHub Actions, que también es persistente. Scheduled Tasks es una programación temporal y ligera dentro de la sesión, pensada más bien como «mientras sigo trabajando, deja que Claude vigile esto por mí».
 
@@ -267,6 +267,6 @@ Scheduled Tasks es el sistema ligero de tareas programadas dentro de sesión de 
 
 ---
 
-*Artículo basado en la lectura a fondo de [Run prompts on a schedule](https://code.claude.com/docs/zh-CN/scheduled-tasks)*
+*Artículo basado en la lectura a fondo de [Run prompts on a schedule](https://code.claude.com/docs/es/scheduled-tasks)*
 
 *Última actualización: 2026-04-08*

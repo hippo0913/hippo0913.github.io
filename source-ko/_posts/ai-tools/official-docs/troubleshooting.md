@@ -10,7 +10,7 @@ series: claude-code
 series_index: 24
 description: "설치 실패, 명령어 인식 불가, 검색 미작동, 반복적인 권한 승인 팝업까지. 이 글에서는 Claude Code 공식 문제 해결 문서를 정독하며 네이티브 설치, /doctor 진단, WSL 이슈, ripgrep 의존성, IDE 통합 등 핵심 점검 경로를 정리합니다."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/troubleshooting
+source_url: https://code.claude.com/docs/ko/troubleshooting
 ---
 
 > 💬 hippo: Claude Code를 쓰다 보면 설치 실패, 로그인 오류, 검색 미작동, IDE 연결 끊김 같은 문제를 피할 수 없습니다. 이 글은 공식 문제 해결(Troubleshooting) 문서에서 가장 실용적인 내용만 추려 정리한 '응급 매뉴얼'입니다. 오류가 발생하면 가장 먼저 여기부터 확인해 보시기 바랍니다.
@@ -209,6 +209,6 @@ A: 사용자 전역 설정은 `~/.claude/settings.json`, 프로젝트 단위 설
 
 ---
 
-*이 글은 [Troubleshooting](https://code.claude.com/docs/zh-CN/troubleshooting) 공식 문서를 정독하고 정리한 내용입니다.*
+*이 글은 [Troubleshooting](https://code.claude.com/docs/ko/troubleshooting) 공식 문서를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

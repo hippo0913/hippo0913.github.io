@@ -10,7 +10,7 @@ series: claude-code
 series_index: 17
 description: "Claude Code は専用の JetBrains プラグインを通じて IDE と深く統合され、インタラクティブな Diff ビューア、選択範囲のコンテキスト共有、診断情報の同期を提供します。本記事ではインストールと設定、リモート開発時の注意点、セキュリティリスクを詳しく解説します。"
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/jetbrains
+source_url: https://code.claude.com/docs/ja/jetbrains
 ---
 
 > 💬 hippo：本記事は Claude Code 公式ドキュメント精読シリーズの 1 本です。JetBrains 製 IDE でコードを書いている方に向けて、Claude Code を独立した外部ツールとしてではなく、IDE の一部として自然に統合する方法を解説します。
@@ -125,7 +125,7 @@ JetBrains のリモート開発機能（SSH でサーバーに接続して開発
 
 **WSL 環境**
 
-Windows Subsystem for Linux 環境では、ターミナル設定、ネットワークモード、ファイアウォールルールの追加設定が必要になる場合があります。詳しい手順は公式の [WSL トラブルシューティングガイド](https://code.claude.com/docs/zh-CN/setup) を参照してください。
+Windows Subsystem for Linux 環境では、ターミナル設定、ネットワークモード、ファイアウォールルールの追加設定が必要になる場合があります。詳しい手順は公式の [WSL トラブルシューティングガイド](https://code.claude.com/docs/ja/setup) を参照してください。
 
 **セキュリティリスク：auto-edit モード**
 
@@ -167,7 +167,7 @@ IntelliJ の SSH リモート開発でサーバーに接続した際、ローカ
 2. IDE の設定でプラグインが有効になっているか確認する（`Settings` → `Plugins` → `Installed`）
 3. IDE を完全に再起動する（反映までに 2 回再起動が必要なケースもあります）
 4. リモート開発環境の場合：プラグインがリモートホスト側にインストールされているか確認する（`Settings` → `Plugin (Host)`）
-5. WSL ユーザーの場合：[WSL トラブルシューティングガイド](https://code.claude.com/docs/zh-CN/setup) を確認する
+5. WSL ユーザーの場合：[WSL トラブルシューティングガイド](https://code.claude.com/docs/ja/setup) を確認する
 
 ### コマンドが見つからない（command not found）
 
@@ -198,6 +198,6 @@ JetBrains プラグインの最大の価値は、**Diff ビューアとの統合
 
 ---
 
-*本記事は [JetBrains IDEs - Claude Code Docs](https://code.claude.com/docs/zh-CN/jetbrains) の精読をもとにまとめています*
+*本記事は [JetBrains IDEs - Claude Code Docs](https://code.claude.com/docs/ja/jetbrains) の精読をもとにまとめています*
 
 *最終更新：2026-03-31*

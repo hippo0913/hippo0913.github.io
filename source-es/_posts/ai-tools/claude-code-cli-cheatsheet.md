@@ -262,3 +262,9 @@ Para conocer a fondo cada parámetro y consultar la lista completa, revisa [Lect
 ---
 
 *Basado en Claude Code 2.1.91.*
+
+## Navegación de la serie
+
+- Índice: [Guía Completa de Claude Code · Índice de la Serie](/es/2026/03/12/ai-tools/claude-code-series-index/)
+- Anterior: [Lectura a fondo de la documentación oficial: Scheduled Tasks - Ejecutar prompts de forma programada](/es/2026/03/27/ai-tools/official-docs/scheduled-tasks/)
+- Siguiente: [Claude Code Hooks en práctica: notificaciones automáticas al finalizar tareas](/es/2026/03/25/ai-tools/claude-code-hooks-practice/)

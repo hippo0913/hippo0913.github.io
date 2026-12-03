@@ -10,7 +10,7 @@ series: claude-code
 series_index: 20
 description: "Claude Code GitHub Actions を使うと、PR や Issue のコメント欄で @claude とメンションするだけで AI にコード作成、バグ修正、PR 作成を自動で任せられます。本記事では公式ドキュメントを精読し、v1 設定、パラメータ移行、エンタープライズ導入、実践での落とし穴を詳しく解説します。"
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/github-actions
+source_url: https://code.claude.com/docs/ja/github-actions
 ---
 
 > 💬 hippo：本記事は Claude Code 公式ドキュメント精読シリーズの 1 本です。
@@ -263,6 +263,6 @@ A: 大きく 2 つの要素で構成されます。GitHub Actions の実行時�
 
 ---
 
-*本記事は [Claude Code GitHub Actions - Claude Code Docs](https://code.claude.com/docs/zh-CN/github-actions) の精読をもとにまとめています*
+*本記事は [Claude Code GitHub Actions - Claude Code Docs](https://code.claude.com/docs/ja/github-actions) の精読をもとにまとめています*
 
 *最終更新：2026-03-31*

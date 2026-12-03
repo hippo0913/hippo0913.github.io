@@ -10,7 +10,7 @@ series: claude-code
 series_index: 4
 description: Claude Code 的系統需求、多平台安裝方式、自動更新設定、版本管理與解除安裝方法。
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/setup
+source_url: https://code.claude.com/docs/zh-TW/setup
 ---
 
 > 💬 hippo：這是系列的第四篇。安裝看起來很簡單，但這裡有幾個關鍵選擇：要用原生安裝還是 npm？更新策略該怎麼設定？本文幫你做出正確的決定。
@@ -289,6 +289,6 @@ A: 用安裝腳本指定版本號：`curl -fsSL https://claude.ai/install.sh | b
 
 ---
 
-*本文精讀自 [安裝與設定](https://code.claude.com/docs/zh-CN/setup)*
+*本文精讀自 [安裝與設定](https://code.claude.com/docs/zh-TW/setup)*
 
 *最後更新：2026-04-09*

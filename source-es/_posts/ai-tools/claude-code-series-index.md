@@ -1,7 +1,7 @@
 ---
 title: "Guía Completa de Claude Code · Índice de la Serie"
 date: 2026-03-12 19:48:00
-updated: 2026-03-12 19:48:00
+updated: 2026-04-07 10:00:00
 tags:
   - Claude Code
   - Flujo de Trabajo e Introducción

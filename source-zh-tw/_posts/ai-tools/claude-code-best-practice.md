@@ -72,25 +72,25 @@ Claude Code 提供了六種擴充機制。
 面對一個新需求，按這個順序問自己：
 
 ```text
-这个需求需要 Claude 记住，每次 session 都生效？
-    ├── 是 → 写进 CLAUDE.md
+這個需求需要 Claude 記住，每次 session 都生效？
+    ├── 是 → 寫進 CLAUDE.md
     └── 否 ↓
 
-这是一条"必须执行"的强制规则（安全/质量门禁）？
-    ├── 是 → 用 Hook（确定性保障）
+這是一條「必須執行」的強制規則（安全／品質閘門）？
+    ├── 是 → 用 Hook（確定性保障）
     └── 否 ↓
 
-这是一个重复执行的流程或操作手册？
-    ├── 是，我来决定何时触发 → 手动触发的 Skill（/命令）
-    ├── 是，Claude 判断场景自动触发 → 自动触发的 Skill
+這是一個重複執行的流程或操作手冊？
+    ├── 是，我來決定何時觸發 → 手動觸發的 Skill（/指令）
+    ├── 是，Claude 判斷情境自動觸發 → 自動觸發的 Skill
     └── 否 ↓
 
-这个任务需要独立的上下文，或者要并行执行？
+這個任務需要獨立的上下文，或者要並行執行？
     ├── 是 → Subagent
-    └── 否 → 直接在主 session 里做，不需要特殊工具
+    └── 否 → 直接在主 session 裡做，不需要特殊工具
 
-另外：需要访问外部服务（搜索/Notion/数据库）？→ MCP
-     需要跨项目复用一套配置？→ Plugin
+另外：需要存取外部服務（搜尋／Notion／資料庫）？→ MCP
+     需要跨專案複用一套設定？→ Plugin
 ```
 
 **快速記憶版：**
@@ -113,51 +113,51 @@ Claude Code 每次啟動都會讀取專案根目錄下的 `CLAUDE.md`，
 
 **第一層：地圖**（讓 Claude 知道專案長什麼樣）
 ```markdown
-Hexo 博客，Butterfly 主题，部署在 GitHub Pages。
-文章在 source/_posts/，主题配置在 _config.butterfly.yml。
+Hexo 部落格，Butterfly 主題，部署在 GitHub Pages。
+文章在 source/_posts/，主題設定在 _config.butterfly.yml。
 ```
 
 **第二層：意圖**（讓 Claude 理解為什麼這樣設計）
 ```markdown
-所有主题修改必须写在 _config.butterfly.yml 里，
-不能直接改 node_modules 里的主题文件，升级主题会覆盖。
+所有主題修改必須寫在 _config.butterfly.yml 裡，
+不能直接改 node_modules 裡的主題檔案，升級主題會覆蓋。
 ```
 
 **第三層：操作手冊**（告訴 Claude 怎麼做事）
 ```markdown
-本地预览：hexo clean && hexo server
-发布：git push（触发 GitHub Actions，执行前必须告知我）
+本機預覽：hexo clean && hexo server
+發布：git push（觸發 GitHub Actions，執行前必須告知我）
 ```
 
 ### 五個標準段落
 
 ```markdown
-# 项目名 - Claude 指引
+# 專案名稱 - Claude 指引
 
-## Critical Rules（必须遵守）
-- 所有主题修改写在 _config.butterfly.yml，不要动 node_modules
-- git push 前必须等待我确认
-- 一次只做一件事，完成并确认后再继续
+## Critical Rules（必須遵守）
+- 所有主題修改寫在 _config.butterfly.yml，不要動 node_modules
+- git push 前必須等待我確認
+- 一次只做一件事，完成並確認後再繼續
 
-## 项目概览
-- 技术栈：Hexo + Butterfly 主题，部署在 GitHub Pages
-- 关键目录：source/_posts/（文章），_config.butterfly.yml（主题配置）
-- 数据流：本地写作 → hexo build → GitHub Actions → GitHub Pages
+## 專案概覽
+- 技術堆疊：Hexo + Butterfly 主題，部署在 GitHub Pages
+- 關鍵目錄：source/_posts/（文章），_config.butterfly.yml（主題設定）
+- 資料流：本機寫作 → hexo build → GitHub Actions → GitHub Pages
 
 ## 工作方式
-- 本地预览：hexo clean && hexo server
-- 发布：git push
-- 新建文章：hexo new "标题"
+- 本機預覽：hexo clean && hexo server
+- 發布：git push
+- 新建文章：hexo new "標題"
 
-## Claude 常犯的错误
-- 错误：修改 node_modules 里的文件
-  正确：所有配置改 _config.butterfly.yml
-- 错误：假设文章已发布，直接去验证线上效果
-  正确：先本地 hexo server 预览，确认后再 push
+## Claude 常犯的錯誤
+- 錯誤：修改 node_modules 裡的檔案
+  正確：所有設定改 _config.butterfly.yml
+- 錯誤：假設文章已發布，直接去驗證線上效果
+  正確：先本機 hexo server 預覽，確認後再 push
 
-## 详细文档（按需读取）
-- 写作规范：.claude/docs/writing-style.md（写文章时读取）
-- Hexo 约定：.claude/docs/hexo-conventions.md（改配置时读取）
+## 詳細文件（按需讀取）
+- 寫作規範：.claude/docs/writing-style.md（寫文章時讀取）
+- Hexo 約定：.claude/docs/hexo-conventions.md（改設定時讀取）
 ```
 
 ### 保持簡短：200 行以內
@@ -182,14 +182,14 @@ Claude 犯了同一類錯誤超過一次，就加進去。
 
 ❌ 只寫禁止，不給替代方案：
 ```markdown
-永远不要直接调用 generate()
+永遠不要直接呼叫 generate()
 ```
 這樣寫有問題——Claude 遇到必須呼叫的情況會卡住不知道怎麼辦。
 
 ✅ 禁止 + 替代方案：
 ```markdown
-不要直接调用 generate()，改用 generate_with_system()，
-它会自动注入系统提示，签名相同，直接替换即可。
+不要直接呼叫 generate()，改用 generate_with_system()，
+它會自動注入系統提示，簽章相同，直接替換即可。
 ```
 
 **什麼時候把規則移到 Skill：**
@@ -204,9 +204,9 @@ Claude 犯了同一類錯誤超過一次，就加進去。
 ### CLAUDE.md 的三個層級
 
 ```text
-~/.claude/CLAUDE.md          ← 用户级：跨所有项目生效（个人偏好、工作风格）
-项目根目录/CLAUDE.md          ← 项目级：当前项目生效（最常用）
-src/CLAUDE.md                ← 子目录级：只在该目录生效（大型单体项目用）
+~/.claude/CLAUDE.md          ← 使用者層級：跨所有專案生效（個人偏好、工作風格）
+專案根目錄/CLAUDE.md          ← 專案層級：目前專案生效（最常用）
+src/CLAUDE.md                ← 子目錄層級：只在該目錄生效（大型單體專案用）
 ```
 
 專案級優先於使用者級，子目錄級優先於專案級。
@@ -282,43 +282,43 @@ Claude 的比對會精準很多。
 ```markdown
 ---
 name: new-post
-description: 创建新的博客文章。当用户说"写一篇文章"或"新建文章"时调用。
+description: 建立新的部落格文章。當使用者說「寫一篇文章」或「新建文章」時呼叫。
 user-invocable: true
 disable-model-invocation: false
 ---
 
 # 新建文章
 
-## 执行步骤
-1. 询问文章标题和主题
-2. 列出文章大纲，等待确认
-3. 创建文件：`hexo new "标题"`
-4. 按大纲写内容
-5. 本地预览验证：`hexo server`
-6. 等待用户确认后再提交
+## 執行步驟
+1. 詢問文章標題與主題
+2. 列出文章大綱，等待確認
+3. 建立檔案：`hexo new "標題"`
+4. 依大綱撰寫內容
+5. 本機預覽驗證：`hexo server`
+6. 等待使用者確認後再提交
 
-## Front Matter 模板
+## Front Matter 範本
 ---
-title: 文章标题
+title: 文章標題
 date: YYYY-MM-DD HH:mm:ss
-tags: [标签1, 标签2]
-categories: [分类]
-description: 100字以内摘要
+tags: [標籤1, 標籤2]
+categories: [分類]
+description: 100字以內摘要
 ---
 
-## 写作规范
-（详细规范见 .claude/docs/writing-style.md）
+## 寫作規範
+（詳細規範見 .claude/docs/writing-style.md）
 ```
 
 ### Skills 檔案結構
 
 ```text
 .claude/skills/
-  new-post/SKILL.md            # 写新文章（手动触发）
-  publish/SKILL.md             # 发布（手动触发，禁止自动）
-  front-matter-check/SKILL.md  # Front Matter 检查（自动触发）
+  new-post/SKILL.md            # 寫新文章（手動觸發）
+  publish/SKILL.md             # 發布（手動觸發，禁止自動）
+  front-matter-check/SKILL.md  # Front Matter 檢查（自動觸發）
 
-~/.claude/skills/              # 全局 Skills，跨所有项目生效
+~/.claude/skills/              # 全域 Skills，跨所有專案生效
   code-review/SKILL.md
 ```
 
@@ -528,14 +528,14 @@ Plugins 是把 Skills + Hooks + MCP 打包在一起，方便跨專案安裝與�
 
 ❌ 錯誤示範（描述實作方式）：
 ```text
-用 Python requests 库抓取网页，解析 HTML，提取正文，保存为 md 文件
+用 Python requests 函式庫擷取網頁，解析 HTML，擷取內文，儲存為 md 檔案
 ```
 
 ✅ 正確示範（描述目標 + 約束 + 驗收）：
 ```text
-目标：把 Claude Code 官方文档所有页面转成博客文章
-约束：每次只处理一个页面，进度要持久化保存，避免上下文过长
-验收：每篇文章有正确的 Front Matter，hexo server 能正常预览
+目標：把 Claude Code 官方文件所有頁面轉成部落格文章
+約束：每次只處理一個頁面，進度要持久化儲存，避免上下文過長
+驗收：每篇文章有正確的 Front Matter，hexo server 能正常預覽
 ```
 
 讓 Claude Code 自己決定用什麼語言、什麼函式庫、什麼方式來實作。
@@ -543,34 +543,34 @@ Plugins 是把 Skills + Hooks + MCP 打包在一起，方便跨專案安裝與�
 ### TASKS.md 格式
 
 ```markdown
-# 任务列表
+# 任務清單
 
 ## Session: claude-code-docs
-> 把 Claude Code 官方文档整理成博客系列文章
+> 把 Claude Code 官方文件整理成部落格系列文章
 
-### Task 1: 获取所有文档页面 URL
-- 状态: ✅ 完成
-- 产出: state/session-claude-code-docs/task1-output.md
-- 目标: 从官方文档索引页提取所有子页面的 URL 列表
-- 验收: urls.txt 包含所有页面链接，格式正确
+### Task 1: 取得所有文件頁面 URL
+- 狀態: ✅ 完成
+- 產出: state/session-claude-code-docs/task1-output.md
+- 目標: 從官方文件索引頁擷取所有子頁面的 URL 清單
+- 驗收: urls.txt 包含所有頁面連結，格式正確
 
-### Task 2: 逐页转换为博客文章
-- 状态: 🔄 进行中
-- 依赖: Task 1
-- 目标: 每个 URL 对应生成一篇 Hexo 博客文章
-- 约束: 每次只处理一个页面，进度持久化
+### Task 2: 逐頁轉換為部落格文章
+- 狀態: 🔄 進行中
+- 相依: Task 1
+- 目標: 每個 URL 對應產生一篇 Hexo 部落格文章
+- 約束: 每次只處理一個頁面，進度持久化
 - 回溯策略: guided
-- 验收: 通过 /front-matter-check skill 验证
+- 驗收: 通過 /front-matter-check skill 驗證
 
---- milestone: 文档抓取完成 → 更新系列大纲，等待确认 ---
+--- milestone: 文件擷取完成 → 更新系列大綱，等待確認 ---
 
-### Task 3: 生成系列大纲文章
-- 状态: ⏳ 待执行
-- 依赖: Task 2
-- 目标: 创建一篇索引文章，包含所有已发布文章的链接和简介
-- 验收: 所有链接可以正常跳转
+### Task 3: 產生系列大綱文章
+- 狀態: ⏳ 待執行
+- 相依: Task 2
+- 目標: 建立一篇索引文章，包含所有已發布文章的連結與簡介
+- 驗收: 所有連結可以正常跳轉
 
---- milestone: 全部完成 → 执行 /publish，等待确认 ---
+--- milestone: 全部完成 → 執行 /publish，等待確認 ---
 ```
 
 ### 任務完成的判定
@@ -594,10 +594,10 @@ Plugins 是把 Skills + Hooks + MCP 打包在一起，方便跨專案安裝與�
 
 ```text
 state/
-  session-项目名/
-    manifest.json       ← 轻量：各任务状态、产出路径、关键参数
-    task1-output.md     ← 重量：task1 完整输出，按需读取
-    task2-output.md     ← task2 读取 task1-output.md 获取上下文
+  session-專案名/
+    manifest.json       ← 輕量：各任務狀態、產出路徑、關鍵參數
+    task1-output.md     ← 重量：task1 完整輸出，按需讀取
+    task2-output.md     ← task2 讀取 task1-output.md 取得上下文
 ```
 
 Claude Code 啟動時只讀 `manifest.json`（很小），
@@ -637,16 +637,16 @@ Claude Code 啟動時只讀 `manifest.json`（很小），
 ### guided 模式的典型流程
 
 ```text
-前端（task3）运行，调用后端 API 失败
+前端（task3）執行，呼叫後端 API 失敗
     ↓
-Claude Code 分析错误
+Claude Code 分析錯誤
     ↓
-报告："判断是后端字段类型问题（task2），
-       打算修改 backend/models.py，是否继续？[y/n]"
+回報：「判斷是後端欄位型別問題（task2），
+       打算修改 backend/models.py，是否繼續？[y/n]」
     ↓
-你确认
+你確認
     ↓
-task2 自动修复 → 重新测试通过 → task3 继续执行 → 成功
+task2 自動修復 → 重新測試通過 → task3 繼續執行 → 成功
 ```
 
 ### 兩條保護原則
@@ -661,30 +661,30 @@ task2 自动修复 → 重新测试通过 → task3 继续执行 → 成功
 ```text
 logs/
   sessions/
-    session-claude-code-docs.md    ← 该系列所有任务的日志（含回溯记录）
+    session-claude-code-docs.md    ← 該系列所有任務的日誌（含回溯紀錄）
     session-fullstack-project.md
   standalone/
-    2026-03-11-fix-login-bug.md    ← 一次性独立任务
+    2026-03-11-fix-login-bug.md    ← 一次性獨立任務
 ```
 
 ### 每個任務的日誌結構
 
 ```markdown
-## Task2: 后端 API 开发
+## Task2: 後端 API 開發
 
-### 📋 计划
-- 基于 task1 的 schema，生成 CRUD 接口
-- 步骤：读取 schema → 生成接口 → 写测试 → 验证
+### 📋 計畫
+- 基於 task1 的 schema，產生 CRUD 介面
+- 步驟：讀取 schema → 產生介面 → 寫測試 → 驗證
 
-### ⚙️ 执行记录
-- [10:23] 读取 task1-output.md ✅
-- [10:25] 运行测试，3 个失败
-- [10:26] 修复 bug：字段类型不匹配（int → string）
-- [10:27] 测试全部通过 ✅
+### ⚙️ 執行紀錄
+- [10:23] 讀取 task1-output.md ✅
+- [10:25] 執行測試，3 個失敗
+- [10:26] 修復 bug：欄位型別不符（int → string）
+- [10:27] 測試全部通過 ✅
 
-### ✅ 结果摘要
-- 产出：backend/main.py, backend/test_api.py
-- 传递给下个任务：API_BASE_URL=http://localhost:8000
+### ✅ 結果摘要
+- 產出：backend/main.py, backend/test_api.py
+- 傳遞給下個任務：API_BASE_URL=http://localhost:8000
 ```
 
 ---
@@ -721,30 +721,30 @@ logs/
 ## 十四、完整的專案結構
 
 ```text
-项目根目录/
-├── CLAUDE.md                        # ≤200行，核心规则 + 详细文档的索引
-├── TASKS.md                         # 当前任务列表
+專案根目錄/
+├── CLAUDE.md                        # ≤200行，核心規則 + 詳細文件的索引
+├── TASKS.md                         # 目前任務清單
 │
-├── .mcp.json                        # 项目级 MCP 配置
+├── .mcp.json                        # 專案層級 MCP 設定
 ├── .claude/
-│   ├── settings.json                # Hooks 与权限配置
+│   ├── settings.json                # Hooks 與權限設定
 │   ├── hooks/
-│   │   └── block-dangerous.sh       # 危险命令拦截（确定性）
+│   │   └── block-dangerous.sh       # 危險指令攔截（確定性）
 │   ├── skills/
-│   │   ├── new-post/SKILL.md        # 写文章（手动触发）
-│   │   ├── publish/SKILL.md         # 发布（手动触发，禁止自动）
-│   │   └── front-matter-check/      # Front Matter 检查（自动触发）
+│   │   ├── new-post/SKILL.md        # 寫文章（手動觸發）
+│   │   ├── publish/SKILL.md         # 發布（手動觸發，禁止自動）
+│   │   └── front-matter-check/      # Front Matter 檢查（自動觸發）
 │   │       SKILL.md
-│   └── docs/                        # 渐进式披露的详细文档
-│       ├── writing-style.md         # 写作风格（写文章时由 CLAUDE.md 引用）
-│       └── hexo-conventions.md      # Hexo 约定（改配置时引用）
+│   └── docs/                        # 漸進式揭露的詳細文件
+│       ├── writing-style.md         # 寫作風格（寫文章時由 CLAUDE.md 引用）
+│       └── hexo-conventions.md      # Hexo 約定（改設定時引用）
 │
-├── state/                           # 任务状态（两层结构）
+├── state/                           # 任務狀態（兩層結構）
 │   └── session-xxx/
 │       ├── manifest.json
 │       └── task1-output.md
 │
-└── logs/                            # 执行日志（按 session 组织）
+└── logs/                            # 執行日誌（依 session 組織）
     ├── sessions/
     └── standalone/
 ```
@@ -806,3 +806,8 @@ logs/
 
 *本文持續更新，記錄我在實際使用中的新發現。*
 *最後更新：2026-03-12*
+
+## 系列導覽
+
+- 目錄：[Claude Code 從入門到上手 · 目錄](/zh-tw/2026/03/12/ai-tools/claude-code-series-index/)
+- 下一篇：[精讀官方文件：Claude Code 概述](/zh-tw/2026/03/29/ai-tools/official-docs/claude-overview/)

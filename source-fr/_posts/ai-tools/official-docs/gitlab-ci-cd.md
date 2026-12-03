@@ -10,7 +10,7 @@ series: claude-code
 series_index: 21
 description: "Intégrez Claude Code dans GitLab CI/CD pour transformer automatiquement vos Issues en MR et corriger du code. Compatible avec trois backends — Claude API, AWS Bedrock et Google Vertex AI — afin de répondre aux exigences de résidence des données en entreprise."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/gitlab-ci-cd
+source_url: https://code.claude.com/docs/fr/gitlab-ci-cd
 ---
 
 > hippo : Imaginez un instant — vous mentionnez `@claude` dans une Issue, et il analyse automatiquement le besoin, écrit le code et ouvre une MR. Ce n'est pas de la science-fiction : c'est bel et bien ce qu'offre l'association de GitLab CI/CD et de Claude Code.
@@ -273,6 +273,6 @@ Ordres de grandeur selon les scénarios :
 
 ---
 
-*Article basé sur la lecture approfondie de la [documentation officielle Claude Code GitLab CI/CD](https://code.claude.com/docs/zh-CN/gitlab-ci-cd)*
+*Article basé sur la lecture approfondie de la [documentation officielle Claude Code GitLab CI/CD](https://code.claude.com/docs/fr/gitlab-ci-cd)*
 
 *Dernière mise à jour : 2026-03-31*

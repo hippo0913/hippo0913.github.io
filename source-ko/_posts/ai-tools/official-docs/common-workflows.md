@@ -10,7 +10,7 @@ series: claude-code
 series_index: 7
 description: "Claude Code 공식 문서 '주요 워크플로우(Common Workflows)' 정독 가이드입니다. 새 코드베이스 파악, Plan Mode, Thinking Mode, Git Worktrees 병렬 개발, 커스텀 슬래시 명령어 등 12가지 일상 개발 시나리오의 실전 활용법을 다룹니다."
 cover: /img/covers/claude-workflow.webp
-source_url: https://code.claude.com/docs/zh-CN/common-workflows
+source_url: https://code.claude.com/docs/ko/common-workflows
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다. Common Workflows는 제가 가장 자주 펼쳐 보는 문서입니다. "이 작업을 Claude에게 어떻게 시켜야 할지 모르겠다" 싶을 때 해답이 대부분 여기에 들어 있습니다.
@@ -356,6 +356,6 @@ Common Workflows는 Claude Code에서 활용 빈도가 가장 높은 문서 중 
 
 ---
 
-*이 글은 [주요 워크플로우 - Claude Code Docs](https://code.claude.com/docs/zh-CN/common-workflows)를 정독하고 정리한 내용입니다.*
+*이 글은 [주요 워크플로우 - Claude Code Docs](https://code.claude.com/docs/ko/common-workflows)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-04-09*

@@ -320,3 +320,9 @@ Cette mise en pratique m'a permis de retenir trois enseignements majeurs :
 ---
 
 *Dernière mise à jour : 2026-03-25*
+
+## Navigation de la série
+
+- Sommaire : [Guide Complet Claude Code — Sommaire](/fr/2026/03/12/ai-tools/claude-code-series-index/)
+- Précédent : [Aide-mémoire CLI Claude Code](/fr/2026/04/03/ai-tools/claude-code-cli-cheatsheet/)
+- Suivant : [Claude Code Subagent en pratique : réécrire 20 articles de blog en parallèle](/fr/2026/03/25/ai-tools/claude-code-subagent-practice/)

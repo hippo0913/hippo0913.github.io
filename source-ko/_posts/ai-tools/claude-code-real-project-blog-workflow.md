@@ -73,13 +73,13 @@ cover: /img/covers/你的封面图.webp
 저는 항상 Claude에게 개요부터 먼저 짜게 하고, 방향을 확인한 뒤에 본문을 쓰게 합니다. Claude를 믿지 못해서가 아니라, 2,000자를 다 쓰고 나서 방향이 어긋난 걸 발견하면 수정하는 편이 새로 쓰는 것보다 훨씬 고통스럽기 때문입니다. 실제 지시는 딱 두 문장입니다.
 
 ```text
-帮我写一篇关于 XXX 的文章，先列大纲给我看。
+XXX에 대한 글을 쓰고 싶습니다. 먼저 개요부터 짜서 보여 주세요.
 ```
 
 개요를 확인한 뒤에는 이렇게 지시합니다.
 
 ```text
-按这个大纲写正文。按照 CLAUDE.md 的写作风格要求。
+이 개요대로 본문을 작성해 주세요. CLAUDE.md의 글쓰기 스타일 규칙을 따라 주세요.
 ```
 
 그러면 Claude가 CLAUDE.md에 정의된 스타일 규칙을 자동으로 참고합니다. 부담 없는 문체, 전문 용어 설명, 코드 블록 언어 지정, 도입부 뒤에 `<!-- more -->` 배치 같은 규칙을 매번 다시 설명할 필요가 없습니다.
@@ -205,7 +205,7 @@ done <<< "$DANGEROUS_LIST"
 `/doc-rewrite` Skill이 3계층 Agent 협업을 오케스트레이션합니다.
 
 ```text
-planner（规划器）→ executor（执行器）→ scorer（评分器）
+planner(계획 수립기) → executor(실행기) → scorer(채점기)
 ```
 
 1. **플래너(planner)**: 기존 글을 읽고 → 공식 문서 URL에서 원문을 가져와 → 재작성 계획을 수립합니다.
@@ -292,18 +292,18 @@ Hexo, Hugo, Jekyll 중 어떤 도구를 쓰든 핵심 패턴은 그대로 적용
 ```markdown
 # CLAUDE.md
 
-## 项目信息
-- 框架：Hexo/Hugo/Jekyll（选你的）
-- 部署：git push → 自动构建
+## 프로젝트 정보
+- 프레임워크: Hexo/Hugo/Jekyll (사용 중인 도구 선택)
+- 배포: git push → 자동 빌드
 
-## 写作规范
-- 语气：轻松直接，像朋友讲解
-- 代码块必须标注语言
-- Front Matter 必须包含 title/date/tags/description
+## 글쓰기 규칙
+- 어조: 친근하고 명료하게, 동료에게 설명하듯 작성
+- 모든 코드 블록에 언어 태그 필수
+- Front Matter에 title/date/tags/description 필수 포함
 
-## 发布流程
-git add source/_posts/具体文件
-git commit -m "post: 文章标题"
+## 배포 절차
+git add source/_posts/해당-파일
+git commit -m "post: 글 제목"
 git push
 ```
 
@@ -312,18 +312,18 @@ git push
 반복 작업을 Skill로 정의해 `.claude/commands/` 디렉터리에 두면 파일 이름이 그대로 명령어 이름이 됩니다. 핵심 구조는 세 부분으로 나뉩니다.
 
 ```markdown
-# Skill 名称
+# Skill 이름
 
-## 用法
+## 사용법
 /blog-xxx
 
-## 执行流程
-1. 第一步做什么
-2. 第二步做什么
+## 실행 흐름
+1. 첫 번째 단계에서 수행할 작업
+2. 두 번째 단계에서 수행할 작업
 ...
 
-## 注意事项
-- 边界条件
+## 주의 사항
+- 예외 및 경계 조건
 ```
 
 Skill의 본질은 구조화된 프롬프트입니다. 특정 명령을 받았을 때 어떤 순서대로 실행해야 하는지 Claude에게 알려 주는 역할을 합니다.

@@ -63,19 +63,19 @@ Un plugin puede ubicarse en el espacio de trabajo bajo `.agents/plugins/<plugin_
 
 ```text
 plugins/<plugin_name>/
-├── plugin.json               # 必填：插件清单（JSONC 格式，支持注释与尾逗号）
-├── README.md                 # 可选：给人看的说明文档，Agent 不会读取
-├── mcp_config.json           # 可选：随插件启停的 MCP Server 配置
-├── hooks.json                # 可选：必须在插件根目录！原生插件不读 hooks/hooks.json
+├── plugin.json               # Obligatorio: manifiesto del plugin (formato JSONC, admite comentarios y comas finales)
+├── README.md                 # Opcional: documentación para humanos; el agente no la lee
+├── mcp_config.json           # Opcional: configuración de servidores MCP que arrancan/se detienen con el plugin
+├── hooks.json                # Opcional: debe estar en la raíz del plugin; los plugins nativos no leen hooks/hooks.json
 ├── assets/
-│   └── logo.svg              # 可选：插件图标，相对路径引用
+│   └── logo.svg              # Opcional: icono del plugin referenciado con ruta relativa
 ├── rules/
-│   └── AGENTS.md             # 可选：纯 Markdown 无 frontmatter，插件启用即常驻
+│   └── AGENTS.md             # Opcional: Markdown puro sin frontmatter; activo mientras el plugin esté habilitado
 ├── skills/
 │   └── <skill_name>/
-│       └── SKILL.md          # 可选：插件暴露的技能
+│       └── SKILL.md          # Opcional: skills expuestos por el plugin
 └── agents/
-    └── <agent_name>.md       # 可选：插件自带的 Subagent 定义
+    └── <agent_name>.md       # Opcional: definiciones de subagentes incluidas en el plugin
 ```
 
 Hay tres convenciones de directorio que pasan desapercibidas con mucha facilidad:
@@ -330,4 +330,4 @@ flowchart TD
 
 - Índice: [Guía Práctica de Google Antigravity (AGY) · Índice de la Serie](/es/2026/11/28/antigravity/antigravity-series-index/)
 - Anterior: [MCP y MCP Apps: integración de herramientas externas e interfaces embebidas `ui://`](/es/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/)
-- Siguiente: [Orquestación multi-agente: Subagents, `/swarm` y Python Workflows](/es/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/)
+- Siguiente: [Orquestación multiagente: Subagents, `/swarm` y Python Workflows](/es/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/)

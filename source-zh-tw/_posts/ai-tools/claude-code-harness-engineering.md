@@ -31,7 +31,7 @@ cover: /img/covers/claude-extensions.webp
 核心公式：
 
 ```text
-编码智能体 = AI 模型 + Harness（脚手架/运行环境）
+程式設計代理 = AI 模型 + Harness（腳手架／執行環境）
 ```
 
 打個比方：LLM 就像一位極其聰明卻容易失憶的工程師，每次醒來都不記得之前做過什麼。Harness 就是幫他準備好的工作臺、專案管理工具、交接文件與檢查清單——讓他能持續推進工作而不翻車。
@@ -121,14 +121,14 @@ bash init.sh
 第二個演進借鏡了生成對抗網路（GAN）的思路。核心洞察是：**讓模型評價自己的工作，它會不自覺地放水。** 解法是把「實作」和「評估」交給不同的 Agent。
 
 ```text
-用户一句话需求
+使用者一句話需求
     ↓
-Planner（规划器）→ 展开为完整产品规格
+Planner（規劃器）→ 展開為完整產品規格
     ↓
-Generator（生成器）→ 一个特性一个特性地实现
+Generator（產生器）→ 一個功能一個功能地實作
     ↓
-Evaluator（评估器）→ 用 Playwright 实际操作应用，逐项打分
-    ↓ 不通过则反馈给 Generator 迭代
+Evaluator（評估器）→ 用 Playwright 實際操作應用，逐項評分
+    ↓ 不通過則回饋給 Generator 迭代
 ```
 
 實測資料非常有說服力。以「2D 復古遊戲製作器」為例：
@@ -204,9 +204,8 @@ Anthropic 在文章最後說了一句很值得細細品味的話：
 
 ---
 
-## 相關文章
+## 系列導覽
 
-- [系列索引：Claude Code 從入門到上手](/zh-tw/2026/03/12/ai-tools/claude-code-series-index/)
-- [如何用好 Claude Code：我的最佳實踐總結](/zh-tw/2026/03/12/ai-tools/claude-code-best-practice/)
-- [Claude Code Hooks 實戰：任務完成自動通知](/zh-tw/2026/03/25/ai-tools/claude-code-hooks-practice/)
-- [Claude Code Subagent 實戰：並行重寫 20 篇部落格文章](/zh-tw/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- 目錄：[Claude Code 從入門到上手 · 目錄](/zh-tw/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[Claude Code Subagent 實戰：並行重寫 20 篇部落格文章](/zh-tw/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- 延伸閱讀：[Claude Code 實戰進階 · 目錄](/zh-tw/2026/04/07/ai-tools/claude-code-advanced-series-index/)（10 篇真實專案實戰、避坑復盤與日常心法）

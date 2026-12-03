@@ -1,7 +1,7 @@
 ---
 title: "Claude Code 입문 가이드 · 목차"
 date: 2026-03-12 19:48:00
-updated: 2026-03-12 19:48:00
+updated: 2026-04-07 10:00:00
 tags:
   - Claude Code
   - 워크플로우 및 입문

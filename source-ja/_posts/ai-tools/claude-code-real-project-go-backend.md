@@ -28,28 +28,28 @@ cover: /img/covers/claude-practice.webp
 **悪い CLAUDE.md の例**（曖昧すぎるため、Claude から何度も確認が入ります）：
 
 ```markdown
-# 项目
-Go 后端项目，代码写好一点。
+# プロジェクト
+Go バックエンドプロジェクト。コードをきれいに書いてください。
 ```
 
 **良い CLAUDE.md の例**（具体的で実行可能）：
 
 ```markdown
-# 项目信息
-- 语言: Go 1.22
-- 框架: Gin
-- 数据库: PostgreSQL (GORM)
-- 项目结构: 按 handler / service / repository / model 分层
+# プロジェクト情報
+- 言語: Go 1.22
+- フレームワーク: Gin
+- データベース: PostgreSQL (GORM)
+- ディレクトリ構成: handler / service / repository / model の 4 層分離
 
-# 代码规范
-- 错误处理: 使用 internal/errors 包的自定义错误类型
-- 日志: 使用 internal/logger，不直接用 fmt.Println
-- 命名: Go 标准命名规范，handler 用 XxxHandler，service 用 XxxService
+# コーディング規約
+- エラーハンドリング: internal/errors パッケージのカスタムエラー型を使用
+- ログ: internal/logger を使用し、fmt.Println は直接使わない
+- 命名: Go 標準の命名規則に従い、handler は XxxHandler、service は XxxService
 
-# 注意事项
-- 所有 API 必须经过 auth 中间件
-- 数据库操作通过 repository 层，handler 不直接调 GORM
-- 配置项从环境变量读取，不硬编码
+# 注意事項
+- すべての API は auth ミドルウェアを通すこと
+- DB 操作は repository 層経由で行い、handler から GORM を直接呼ばない
+- 設定値は環境変数から読み込み、ハードコードしない
 ```
 
 違いは明確です。「きれいなコードを書く」といった曖昧な指示は役に立ちませんが、「すべての API は auth ミドルウェアを通す」といった具体的なルールであれば Claude の振る舞いを確実に制約できます。この CLAUDE.md の作成に 10 分かかりましたが、その後の各ステップで繰り返しのやり取りにかかる時間を大きく削減できました。

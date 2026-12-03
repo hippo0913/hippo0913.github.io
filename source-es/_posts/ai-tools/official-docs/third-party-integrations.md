@@ -10,7 +10,7 @@ series: claude-code
 series_index: 23
 description: "Claude Code admite múltiples opciones de despliegue empresarial: suscripciones Teams/Enterprise, conexión directa con AWS Bedrock, Google Vertex AI y Microsoft Foundry, junto con proxy corporativo y LLM Gateway. Este artículo detalla la selección de arquitectura, la configuración y la resolución de problemas."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/third-party-integrations
+source_url: https://code.claude.com/docs/es/third-party-integrations
 ---
 
 > hippo: Este artículo forma parte de la serie de lectura a fondo de la documentación oficial de Claude Code.
@@ -213,6 +213,6 @@ No olvides fijar las versiones de los modelos: es el problema más común al des
 
 ---
 
-*Artículo basado en la lectura a fondo de [Descripción general del despliegue empresarial - Claude Code Docs](https://code.claude.com/docs/zh-CN/third-party-integrations)*
+*Artículo basado en la lectura a fondo de [Descripción general del despliegue empresarial - Claude Code Docs](https://code.claude.com/docs/es/third-party-integrations)*
 
 *Última actualización: 2026-03-31*

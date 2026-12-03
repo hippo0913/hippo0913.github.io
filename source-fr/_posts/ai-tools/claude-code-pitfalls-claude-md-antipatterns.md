@@ -32,19 +32,19 @@ Tout entasser dans `CLAUDE.md` — conventions du projet, décisions historiques
 Le contexte du projet et les dossiers de décision d'architecture (ADR) ont leur place dans des documents dédiés : une simple mention dans `CLAUDE.md` du type « Pour les décisions d'architecture, voir `docs/adr/` » suffit. Claude ira les consulter de lui-même dès qu'il en aura besoin.
 
 ```markdown
-# CLAUDE.md 推荐结构（约 100 行）
+# Structure recommandée pour CLAUDE.md (environ 100 lignes)
 
-## 项目信息（5-10 行）
-框架、语言、数据库、关键目录
+## Informations projet (5-10 lignes)
+Framework, langage, base de données, répertoires clés
 
-## 代码规范（15-20 行）
-命名、错误处理、日志等日常开发中最常用的约定
+## Conventions de code (15-20 lignes)
+Nommage, gestion d'erreurs, journalisation et habitudes quotidiennes essentielles
 
-## 注意事项（5-10 行）
-安全要求、不能做的事情
+## Points d'attention (5-10 lignes)
+Exigences de sécurité, actions interdites
 
-## 常用命令（5 行）
-build、test、deploy
+## Commandes courantes (5 lignes)
+build, test, deploy
 ```
 
 ### Principe 2 : préférer les consignes positives aux simples interdictions
@@ -54,15 +54,15 @@ Le problème des règles qui se contentent de dire « ne fais pas A », c'est qu
 Associez toujours la bonne pratique à chaque interdiction :
 
 ```markdown
-# 错误：只有禁止
-- 不要用 fmt.Println
-- 不要硬编码
-- 不要忽略错误
+# Mauvais : uniquement des interdictions
+- Ne pas utiliser fmt.Println
+- Ne pas coder en dur
+- Ne pas ignorer les erreurs
 
-# 正确：禁止 + 方向
-- 日志用 internal/logger，不要用 fmt.Println
-- 密钥从环境变量读取，不要硬编码
-- 所有错误必须显式处理并返回，不要用 _ 忽略
+# Correct : interdiction + alternative
+- Utiliser internal/logger pour les logs, ne pas utiliser fmt.Println
+- Lire les secrets depuis les variables d'environnement, ne pas les coder en dur
+- Traiter et retourner explicitement chaque erreur, ne pas l'ignorer avec _
 ```
 
 ### Principe 3 : être suffisamment concret pour être exécutable
@@ -72,11 +72,11 @@ Des règles comme « garder le code propre » ou « suivre les bonnes pratiques 
 Remplacez les formulations abstraites par des instructions concrètes :
 
 ```markdown
-# 抽象 → 具体
-"保持代码整洁"       → "所有公共函数必须有 godoc 注释，私有函数不需要"
-"写高质量代码"       → "所有函数不超过 50 行，超过就拆分"
-"遵循最佳实践"       → "错误处理用 internal/errors 包的 Wrap 方法，不直接返回 error"
-"注意安全性"         → "所有 SQL 查询使用参数化，禁止字符串拼接 SQL"
+# Abstrait → Concret
+« Garder le code propre »          → « Toute fonction publique doit avoir un commentaire godoc, pas les privées »
+« Écrire du code de qualité »      → « Aucune fonction ne doit dépasser 50 lignes, découper au-delà »
+« Suivre les bonnes pratiques »    → « Envelopper les erreurs via Wrap d'internal/errors, ne pas renvoyer error brut »
+« Faire attention à la sécurité »  → « Toutes les requêtes SQL doivent être paramétrées, jamais de concaténation »
 ```
 
 Critère simple : en lisant la règle, Claude peut-il l'appliquer directement sans avoir à deviner ? Si oui, la règle est bien formulée.
@@ -154,12 +154,12 @@ Un `CLAUDE.md` écrit au lancement du projet puis figé pendant des mois ne suit
 **Quand mettre à jour `CLAUDE.md` :**
 
 ```markdown
-# CLAUDE.md 更新触发时机
-- 发现 Claude 的输出不符合预期 → 补充正确规则
-- 项目引入新框架或新工具 → 添加相关约定
-- 团队做了新的技术决策 → 更新对应规则，删除旧的
-- 删除或重构了某个模块 → 清理相关规则
-- 定期回顾（建议每月一次）→ 删除不再适用的规则
+# Quand mettre à jour CLAUDE.md
+- La sortie de Claude ne correspond pas aux attentes → ajouter la règle appropriée
+- Le projet adopte un nouveau framework ou outil → ajouter les conventions associées
+- L'équipe prend une nouvelle décision technique → mettre à jour la règle et supprimer l'ancienne
+- Un module est supprimé ou refactoré → nettoyer les règles devenues obsolètes
+- Revue régulière (conseillée chaque mois) → retirer les règles qui ne s'appliquent plus
 ```
 
 Procédure à suivre lorsque Claude a un comportement inattendu : vérifiez d'abord si une règle correspondante figure dans `CLAUDE.md` → s'il n'y en a pas, ajoutez une consigne concrète → si elle existe déjà mais n'est pas respectée, c'est qu'elle est trop abstraite ou qu'elle mérite d'être promue en Hook.
@@ -181,24 +181,24 @@ Procédure à suivre lorsque Claude a un comportement inattendu : vérifiez d'ab
 **Modèle minimal de `CLAUDE.md`** (prêt à copier et adapter) :
 
 ```markdown
-# 项目名
+# Nom du projet
 
-## 项目信息
-- 框架/语言：
-- 关键目录：
+## Informations projet
+- Framework/Langage :
+- Répertoires clés :
 
-## 代码规范
-- 命名风格：
-- 错误处理：
-- 日志工具：
+## Conventions de code
+- Style de nommage :
+- Gestion des erreurs :
+- Outil de logging :
 
-## 禁止事项
-- 不要 xxx，改用 yyy（每条都带方向）
+## Interdictions
+- Ne pas faire xxx, utiliser plutôt yyy (chaque règle donne une direction)
 
-## 常用命令
-- 构建：
-- 测试：
-- 部署：
+## Commandes courantes
+- Build :
+- Tests :
+- Déploiement :
 ```
 
 La qualité d'un `CLAUDE.md` ne se mesure pas à l'étendue de ce qu'il couvre, mais à la justesse, à la précision et au caractère directement exécutable de chaque règle. Commencez par sécuriser ces trois points ; le reste viendra naturellement au fil de la maintenance.

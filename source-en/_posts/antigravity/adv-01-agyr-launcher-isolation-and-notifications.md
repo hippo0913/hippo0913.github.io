@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Engineering
 categories:
-  - Antigravity Engineering
+  - Antigravity
 series: antigravity-advanced
 series_index: 1
 description: "First step to turning agy CLI into a daily driver: an agyr wrapper in ~/.zshrc for SSH keyring reuse, directory-scoped session isolation, and auto-derived Projects, paired with Hooks, title.sh, and agy-powerline for 5-color terminal titles and unfocused desktop notifications."

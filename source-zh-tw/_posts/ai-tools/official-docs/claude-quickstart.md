@@ -10,7 +10,7 @@ series: claude-code
 series_index: 3
 description: 精讀 Claude Code 快速開始文件：三種安裝方式對比、五種帳號類型選擇、互動模式與一次性指令的差異，以及從安裝到跑通第一個任務的最短路徑。
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/quickstart
+source_url: https://code.claude.com/docs/zh-TW/quickstart
 ---
 
 > 💬 hippo：這是《Claude Code 官方文件精讀》系列的第二篇。快速開始是安裝完成後第一個該看的頁面——目標只有一個：在 5-10 分鐘內跑通一個真實任務，建立手感。
@@ -202,6 +202,6 @@ A: 可以。支援 Amazon Bedrock、Google Vertex AI 與 Microsoft Foundry，在
 
 ---
 
-*本文精讀自 [Claude Code 官方文件 - 快速開始](https://code.claude.com/docs/zh-CN/quickstart)*
+*本文精讀自 [Claude Code 官方文件 - 快速開始](https://code.claude.com/docs/zh-TW/quickstart)*
 
 *最後更新：2026-03-31*

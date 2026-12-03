@@ -63,19 +63,19 @@ cover: /img/antigravity/09-plugins-sharing-cover.webp
 
 ```text
 plugins/<plugin_name>/
-├── plugin.json               # 必填：插件清单（JSONC 格式，支持注释与尾逗号）
-├── README.md                 # 可选：给人看的说明文档，Agent 不会读取
-├── mcp_config.json           # 可选：随插件启停的 MCP Server 配置
-├── hooks.json                # 可选：必须在插件根目录！原生插件不读 hooks/hooks.json
+├── plugin.json               # 必須：プラグインマニフェスト（JSONC 形式、コメント・末尾カンマ可）
+├── README.md                 # 任意：人間向けの説明ドキュメント（Agent は読み込まない）
+├── mcp_config.json           # 任意：プラグインに連動して起動・停止する MCP Server 設定
+├── hooks.json                # 任意：必ずプラグイン直下に配置！ネイティブプラグインは hooks/hooks.json を読まない
 ├── assets/
-│   └── logo.svg              # 可选：插件图标，相对路径引用
+│   └── logo.svg              # 任意：プラグインアイコン（相対パスで参照）
 ├── rules/
-│   └── AGENTS.md             # 可选：纯 Markdown 无 frontmatter，插件启用即常驻
+│   └── AGENTS.md             # 任意：frontmatter なしの純粋な Markdown、プラグイン有効化時に常駐
 ├── skills/
 │   └── <skill_name>/
-│       └── SKILL.md          # 可选：插件暴露的技能
+│       └── SKILL.md          # 任意：プラグインが公開するスキル
 └── agents/
-    └── <agent_name>.md       # 可选：插件自带的 Subagent 定义
+    └── <agent_name>.md       # 任意：プラグイン同梱の Subagent 定義
 ```
 
 ディレクトリ規約には、見落としやすい 3 つのポイントがあります。

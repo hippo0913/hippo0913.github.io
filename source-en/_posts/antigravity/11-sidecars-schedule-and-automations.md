@@ -5,7 +5,7 @@ updated: 2026-11-28 19:20:00
 tags:
   - Antigravity
   - Gemini
-  - Workflow
+  - Hooks
 categories:
   - Antigravity
 series: antigravity

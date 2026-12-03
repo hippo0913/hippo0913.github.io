@@ -10,7 +10,7 @@ series: claude-code
 series_index: 19
 description: Remote Control 讓你用手機或瀏覽器繼續電腦上正在執行的 Claude Code 工作階段。工作階段仍在本機執行，遠端裝置只是一個「遙控器」。
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/remote-control
+source_url: https://code.claude.com/docs/zh-TW/remote-control
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的其中一篇。
@@ -220,6 +220,6 @@ Remote Control 讓你用手機或瀏覽器「遙控」本機 Claude Code 工作�
 
 ---
 
-*本文精讀自 [使用 Remote Control 從任何裝置繼續本機工作階段](https://code.claude.com/docs/zh-CN/remote-control)*
+*本文精讀自 [使用 Remote Control 從任何裝置繼續本機工作階段](https://code.claude.com/docs/zh-TW/remote-control)*
 
 *最後更新：2026-03-31*

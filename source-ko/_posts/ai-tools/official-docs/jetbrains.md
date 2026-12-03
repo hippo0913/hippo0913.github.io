@@ -10,7 +10,7 @@ series: claude-code
 series_index: 17
 description: "Claude Code는 전용 JetBrains 플러그인을 통해 IDE와 깊이 통합되며, 인터랙티브 Diff 뷰어, 선택 영역 컨텍스트 공유, 진단 정보 동기화를 제공합니다. 이 글에서는 설치 및 설정 방법, 원격 개발 주의사항, 보안 위험을 자세히 다룹니다."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/jetbrains
+source_url: https://code.claude.com/docs/ko/jetbrains
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다. JetBrains 계열 IDE로 코드를 작성하고 계신다면, 이 글을 통해 Claude Code를 별도의 외부 도구가 아닌 IDE의 일부처럼 자연스럽게 통합해 사용할 수 있습니다.
@@ -125,7 +125,7 @@ JetBrains의 원격 개발 기능(예: SSH로 원격 서버에 접속해 코딩�
 
 **WSL 환경**
 
-Windows Subsystem for Linux 환경에서는 터미널, 네트워크 모드, 방화벽 규칙 등에 대한 추가 설정이 필요할 수 있습니다. 자세한 절차는 공식 [WSL 문제 해결 가이드](https://code.claude.com/docs/zh-CN/setup)를 참고하시기 바랍니다.
+Windows Subsystem for Linux 환경에서는 터미널, 네트워크 모드, 방화벽 규칙 등에 대한 추가 설정이 필요할 수 있습니다. 자세한 절차는 공식 [WSL 문제 해결 가이드](https://code.claude.com/docs/ko/setup)를 참고하시기 바랍니다.
 
 **보안 위험: auto-edit 모드**
 
@@ -167,7 +167,7 @@ IntelliJ의 SSH 원격 개발 기능으로 서버에 접속해 작업할 때, �
 2. IDE 설정에서 플러그인이 활성화되어 있는지 확인합니다(`Settings` → `Plugins` → `Installed`).
 3. IDE를 완전히 종료한 뒤 재시작합니다(간혹 두 번 재시작해야 정상 적용되는 경우가 있습니다).
 4. 원격 개발 환경이라면 플러그인이 원격 호스트에 설치되어 있는지 확인합니다(`Settings` → `Plugin (Host)`).
-5. WSL 사용자는 [WSL 문제 해결 가이드](https://code.claude.com/docs/zh-CN/setup)를 참고합니다.
+5. WSL 사용자는 [WSL 문제 해결 가이드](https://code.claude.com/docs/ko/setup)를 참고합니다.
 
 ### 명령어를 찾을 수 없음(command not found)
 
@@ -198,6 +198,6 @@ JetBrains 플러그인의 핵심 가치는 **Diff 뷰어 통합**과 **자동 �
 
 ---
 
-*이 글은 [JetBrains IDEs - Claude Code Docs](https://code.claude.com/docs/zh-CN/jetbrains)를 정독하고 정리한 내용입니다.*
+*이 글은 [JetBrains IDEs - Claude Code Docs](https://code.claude.com/docs/ko/jetbrains)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

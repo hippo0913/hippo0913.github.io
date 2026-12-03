@@ -10,7 +10,7 @@ series: claude-code
 series_index: 20
 description: "Claude Code GitHub Actions te permite usar @claude en PR e Issues para que la IA escriba código, corrija errores y cree PR automáticamente. Este artículo analiza a fondo la documentación oficial: configuración en v1, migración de parámetros, despliegue empresarial y problemas reales."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/github-actions
+source_url: https://code.claude.com/docs/es/github-actions
 ---
 
 > 💬 hippo: Este artículo forma parte de la serie de lectura a fondo de la documentación oficial de Claude Code.
@@ -263,6 +263,6 @@ El flujo principal es: instalar la App → configurar la clave → crear el work
 
 ---
 
-*Artículo basado en la lectura a fondo de [Claude Code GitHub Actions - Claude Code Docs](https://code.claude.com/docs/zh-CN/github-actions)*
+*Artículo basado en la lectura a fondo de [Claude Code GitHub Actions - Claude Code Docs](https://code.claude.com/docs/es/github-actions)*
 
 *Última actualización: 2026-03-31*

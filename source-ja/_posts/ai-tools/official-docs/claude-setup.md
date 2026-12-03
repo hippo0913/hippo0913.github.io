@@ -10,7 +10,7 @@ series: claude-code
 series_index: 4
 description: "Claude Code のシステム要件、各プラットフォーム向けのインストール方法、自動アップデートの設定、バージョン管理、およびアンインストール手順を解説します。"
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/setup
+source_url: https://code.claude.com/docs/ja/setup
 ---
 
 > 💬 hippo：本記事は連載の第 4 回です。インストール自体は簡単に見えますが、ネイティブインストールと npm のどちらを選ぶか、アップデート戦略をどう設定するかなど、重要な判断ポイントがいくつかあります。本記事では、最適な選択をするためのポイントを整理して解説します。
@@ -289,6 +289,6 @@ A: インストールスクリプトにバージョン番号を指定して実�
 
 ---
 
-*本記事は [Claude Code 公式ドキュメント - インストールとセットアップ](https://code.claude.com/docs/zh-CN/setup) を精読してまとめたものです*
+*本記事は [Claude Code 公式ドキュメント - インストールとセットアップ](https://code.claude.com/docs/ja/setup) を精読してまとめたものです*
 
 *最終更新：2026-04-09*

@@ -10,7 +10,7 @@ series: claude-code
 series_index: 25
 description: "Référence complète de l'outil en ligne de commande Claude Code : les 16 commandes, plus de 40 flags, ainsi que des retours terrain sur l'intégration CI/CD, le mode print et le contrôle des permissions d'outils."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/cli-reference
+source_url: https://code.claude.com/docs/fr/cli-reference
 ---
 
 > 💬 hippo : Cet article fait partie de la série de lectures approfondies de la documentation officielle de Claude Code.
@@ -336,6 +336,6 @@ La CLI est le point d'entrée universel de Claude Code. Une fois ses commandes e
 
 ---
 
-*Article basé sur la lecture approfondie de [CLI Reference — Claude Code Docs](https://code.claude.com/docs/zh-CN/cli-reference)*
+*Article basé sur la lecture approfondie de [CLI Reference — Claude Code Docs](https://code.claude.com/docs/fr/cli-reference)*
 
 *Dernière mise à jour : 2026-04-09*

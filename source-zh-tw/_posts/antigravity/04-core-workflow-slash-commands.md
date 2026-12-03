@@ -80,7 +80,7 @@ flowchart TD
 一個順手的實務細節：如果你跟 `/grill-me` 聊了十幾輪才把設計拍板，對話裡已經累積了一堆被否決的中間方案，轉入 `/plan` 之前可以先輸入一句：
 
 ```text
-/compact 只保留最终敲定的 5 条设计结论与接口约束，丢弃前面讨论过的备选方案
+/compact 只保留最終敲定的 5 條設計結論與介面約束，丟棄前面討論過的備選方案
 ```
 
 這樣既保住了對齊結果，又不讓廢棄方案干擾後面的開發。
@@ -127,11 +127,11 @@ flowchart TD
 提供一個我平時掛長任務直接套用的範本：
 
 ```text
-/goal 将 src/orders/ 下所有同步状态更新重构为事件驱动，满足以下条件才算完成：
-1. 范围与终点：仅修改 src/orders/ 与 tests/orders/，补齐状态流转单元测试；
-2. 执行节奏：每迁完一个子模块跑一次对应单测，通过后再动下一个；
-3. 红线约束：禁止修改外部 API 响应字段、数据库 migration 文件和 package.json 依赖；
-4. 验收标准：运行 `pnpm test tests/orders`、`pnpm typecheck` 与 `pnpm lint` 全部退出码 0，且 `git diff --stat` 无无关文件变动。
+/goal 將 src/orders/ 下所有同步狀態更新重構為事件驅動，滿足以下條件才算完成：
+1. 範圍與終點：僅修改 src/orders/ 與 tests/orders/，補齊狀態流轉單元測試；
+2. 執行節奏：每遷完一個子模組跑一次對應單元測試，通過後再動下一個；
+3. 紅線約束：禁止修改外部 API 回應欄位、資料庫 migration 檔案和 package.json 相依項目；
+4. 驗收標準：執行 `pnpm test tests/orders`、`pnpm typecheck` 與 `pnpm lint` 全部結束碼 0，且 `git diff --stat` 無無關檔案變動。
 ```
 
 把 `/plan` 的方案先人工看一遍，再把這套四要素交給 `/goal` 跑，成功率比直接盲掛高出一個數量級。

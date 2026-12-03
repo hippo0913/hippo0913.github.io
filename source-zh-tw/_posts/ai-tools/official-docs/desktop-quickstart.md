@@ -10,7 +10,7 @@ series: claude-code
 series_index: 14
 description: Claude Code Desktop 是命令列版本的圖形介面強化版，支援視覺化 diff 審查、內嵌應用程式預覽、PR 自動修復與合併、並行工作階段（Git worktree 隔離）與排程任務，本文精讀官方快速開始指南並補充實戰踩坑經驗。
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/desktop-quickstart
+source_url: https://code.claude.com/docs/zh-TW/desktop-quickstart
 ---
 
 > hippo：這是 Claude Code 官方文件精讀系列的其中一篇。這篇介紹 Desktop 應用程式——一個將 CLI 版本包裝成圖形介面的桌面用戶端，特別適合不想在終端機裡看 diff 的開發者。
@@ -276,6 +276,6 @@ Desktop 是 CLI 的圖形強化版——相同的引擎、相同的設定，額�
 
 ---
 
-*本文精讀自 [開始使用桌面應用程式](https://code.claude.com/docs/zh-CN/desktop-quickstart)*
+*本文精讀自 [開始使用桌面應用程式](https://code.claude.com/docs/zh-TW/desktop-quickstart)*
 
 *最後更新：2026-03-31*

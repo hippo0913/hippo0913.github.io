@@ -10,10 +10,10 @@ series: claude-code
 series_index: 28
 description: "Comprendre en profondeur la fonctionnalité Scheduled Tasks de Claude Code : maîtrisez les boucles /loop, les rappels ponctuels, les outils de planification cron, ainsi que le mécanisme de gigue (jitter) et la politique d'expiration en pratique."
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/scheduled-tasks
+source_url: https://code.claude.com/docs/fr/scheduled-tasks
 ---
 
-> hippo : Claude Code renferme une « bombe à retardement » — pas une vraie bombe, bien sûr, mais un système léger de tâches planifiées cron. Vous pouvez demander à Claude de vérifier l'état d'un déploiement toutes les quelques minutes, ou de vous rappeler à 15 h de pousser votre code. Cet article propose une lecture approfondie de la [documentation officielle : Run prompts on a schedule](https://code.claude.com/docs/zh-CN/scheduled-tasks).
+> hippo : Claude Code renferme une « bombe à retardement » — pas une vraie bombe, bien sûr, mais un système léger de tâches planifiées cron. Vous pouvez demander à Claude de vérifier l'état d'un déploiement toutes les quelques minutes, ou de vous rappeler à 15 h de pousser votre code. Cet article propose une lecture approfondie de la [documentation officielle : Run prompts on a schedule](https://code.claude.com/docs/fr/scheduled-tasks).
 
 ---
 
@@ -28,7 +28,7 @@ Quelques cas d'usage typiques :
 - **Suivre un build long** : vous lancez une compilation qui prend du temps et confiez la surveillance à Claude.
 - **Programmer un rappel ponctuel** : vous avez une réunion à 15 h et souhaitez que Claude vous prévienne à l'avance.
 
-> **Complément de hippo :** Si votre besoin est plutôt du type « préviens-moi dès que le déploiement échoue », la documentation officielle recommande également la fonctionnalité [Channels](https://code.claude.com/docs/zh-CN/channels) : votre CI peut pousser directement les alertes d'échec dans la session, sans recourir au polling. Le polling reste adapté aux environnements dépourvus de notification push.
+> **Complément de hippo :** Si votre besoin est plutôt du type « préviens-moi dès que le déploiement échoue », la documentation officielle recommande également la fonctionnalité [Channels](https://code.claude.com/docs/fr/channels) : votre CI peut pousser directement les alertes d'échec dans la session, sans recourir au polling. Le polling reste adapté aux environnements dépourvus de notification push.
 
 **Limite essentielle : les tâches sont limitées à la portée de la session**. Autrement dit, elles vivent dans le processus Claude Code courant ; si vous fermez le terminal, elles disparaissent. C'est la grande différence avec `crontab`, qui opère au niveau du système et survit aux redémarrages, ou avec le déclencheur `schedule` de GitHub Actions, lui aussi persistant. Scheduled Tasks est une planification légère et temporaire à l'échelle de la session, pensée pour dire : « pendant que je travaille, garde un œil là-dessus pour moi ».
 
@@ -267,6 +267,6 @@ Scheduled Tasks offre à Claude Code un système léger de tâches planifiées �
 
 ---
 
-*Article basé sur la lecture approfondie de [Run prompts on a schedule](https://code.claude.com/docs/zh-CN/scheduled-tasks)*
+*Article basé sur la lecture approfondie de [Run prompts on a schedule](https://code.claude.com/docs/fr/scheduled-tasks)*
 
 *Dernière mise à jour : 2026-04-08*

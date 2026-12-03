@@ -10,7 +10,7 @@ series: claude-code
 series_index: 27
 description: 精讀 Claude Code 官方文件《法律與合規》，詳解授權條款、商業協議適用規則、醫療產業 BAA 合規條件，以及容易被忽略的身分驗證與憑證使用限制。
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/legal-and-compliance
+source_url: https://code.claude.com/docs/zh-TW/legal-and-compliance
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的其中一篇。這篇內容偏「法務向」，看起來比較枯燥，但如果你在企業環境使用 Claude Code，這些資訊可能直接影響你能否在專案中合法合規地使用它。尤其是身分驗證與憑證的使用限制——這部分是開發者最容易踩坑的地方。
@@ -126,19 +126,19 @@ Claude Code 支援兩種身分驗證方式，適用情境與使用限制完全�
 如果你身處醫療或金融產業，部署 Claude Code 前需要逐項確認：
 
 ```markdown
-## Claude Code 合规信息摘要（可发给公司合规团队）
+## Claude Code 合規資訊摘要（可寄給公司合規團隊）
 
-**服务提供商**: Anthropic PBC
-**授权模式**: 商业服务条款（非开源）
-  - Team/Enterprise/API 用户 → Anthropic 商业条款
-  - Free/Pro/Max 用户 → Anthropic 消费者服务条款
-**数据保留**: 支持 Zero Data Retention（需企业账户，按组织启用）
-**安全认证**: SOC 2 Type II 等（详见 trust.anthropic.com）
-**漏洞报告**: HackerOne 漏洞赏金计划
+**服務提供商**: Anthropic PBC
+**授權模式**: 商業服務條款（非開源）
+  - Team/Enterprise/API 使用者 → Anthropic 商業條款
+  - Free/Pro/Max 使用者 → Anthropic 消費者服務條款
+**資料保留**: 支援 Zero Data Retention（需企業帳戶，依組織啟用）
+**安全認證**: SOC 2 Type II 等（詳見 trust.anthropic.com）
+**漏洞回報**: HackerOne 漏洞賞金計畫
 **使用限制**:
-  - OAuth 令牌仅限 Claude Code 和 Claude.ai 使用
-  - 构建产品需使用 API 密钥认证
-  - 不允许用用户 Pro/Max 凭证代为路由请求
+  - OAuth 權杖僅限 Claude Code 與 Claude.ai 使用
+  - 建置產品需使用 API 金鑰認證
+  - 不允許用使用者 Pro/Max 憑證代為路由請求
 ```
 
 ---
@@ -181,6 +181,6 @@ Claude Code 的法律與合規框架可以濃縮成三句話：兩套條款對�
 
 ---
 
-*本文精讀自 [法律與合規](https://code.claude.com/docs/zh-CN/legal-and-compliance)*
+*本文精讀自 [法律與合規](https://code.claude.com/docs/zh-TW/legal-and-compliance)*
 
 *最後更新：2026-03-31*

@@ -137,7 +137,7 @@ Mientras escribía esta serie de artículos sobre Antigravity, ejecuté compilac
 Al ejecutar `git add` o `git commit` dentro del sandbox suele aparecer:
 
 ```text
-fatal: Unable to create '.git/index.lock': 只读文件系统
+fatal: Unable to create '.git/index.lock': Sistema de archivos de solo lectura
 ```
 
 Y al ejecutar `git push` falla directamente al no haber salida a red:

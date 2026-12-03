@@ -204,9 +204,8 @@ Anthropic 在文章最后说了一句很值得品味的话：
 
 ---
 
-## 相关文章
+## 系列导航
 
-- [系列索引：Claude Code 从入门到上手](/2026/03/12/ai-tools/claude-code-series-index/)
-- [如何用好 Claude Code：我的最优实践总结](/2026/03/12/ai-tools/claude-code-best-practice/)
-- [Claude Code Hooks 实战：任务完成自动通知](/2026/03/25/ai-tools/claude-code-hooks-practice/)
-- [Claude Code Subagent 实战：并行重写 20 篇博客](/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[Claude Code Subagent 实战：并行重写 20 篇博客](/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- 延伸阅读：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)（10 篇真实项目实战、避坑复盘与日常心法）

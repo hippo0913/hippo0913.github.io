@@ -10,7 +10,7 @@ series: claude-code
 series_index: 2
 description: "Claude Code는 Anthropic이 선보인 에이전틱 코딩 도구로, 터미널, VS Code, JetBrains 등 다섯 가지 환경을 지원하며 curl 한 줄 명령어로 설치할 수 있습니다. 이 글에서는 공식 Overview 문서를 정독하며 Claude Code의 포지셔닝과 통합 역량을 빠르게 살펴봅니다."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/overview
+source_url: https://code.claude.com/docs/ko/overview
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈의 첫 번째 편입니다. 개별 기능으로 바로 뛰어들기보다 도구의 포지셔닝과 역량 경계를 먼저 이해하는 것이 더 중요하므로 Overview부터 시작합니다.
@@ -211,6 +211,6 @@ Claude Code의 핵심 포지셔닝은 **에이전틱 코딩 도구**입니다. �
 
 ---
 
-*이 글은 [Claude Code 개요](https://code.claude.com/docs/zh-CN/overview)를 정독하고 정리한 내용입니다.*
+*이 글은 [Claude Code 개요](https://code.claude.com/docs/ko/overview)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

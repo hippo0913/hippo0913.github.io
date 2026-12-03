@@ -31,7 +31,7 @@ Claude Code를 사용해 보신 분이라면 이런 상황을 한 번쯤 겪어 
 핵심 공식은 다음과 같습니다.
 
 ```text
-编码智能体 = AI 模型 + Harness（脚手架/运行环境）
+코딩 에이전트 = AI 모델 + Harness (스캐폴딩/실행 환경)
 ```
 
 비유하자면 LLM은 매우 똑똑하지만 기억 상실증을 앓는 엔지니어와 같습니다. 매번 깨어날 때마다 이전에 무엇을 했는지 전혀 기억하지 못합니다. Harness는 이런 엔지니어에게 마련해 주는 작업대, 프로젝트 관리 도구, 인수인계 문서, 체크리스트에 해당합니다. 덕분에 맥락을 잃지 않고 꾸준히 작업을 이어갈 수 있습니다.
@@ -121,14 +121,14 @@ bash init.sh
 두 번째 진화 단계는 생성적 적대 신경망(GAN)의 아이디어에서 착안했습니다. 핵심 통찰은 **모델에게 자기 자신의 결과물을 평가하게 맡기면 무의식적으로 기준을 느슨하게 적용한다**는 점입니다. 이에 대한 해법은 '구현'과 '평가'를 서로 다른 Agent에게 분리해 맡기는 것입니다.
 
 ```text
-用户一句话需求
+사용자의 한 줄 요구사항
     ↓
-Planner（规划器）→ 展开为完整产品规格
+Planner (계획 수립기) → 완전한 제품 사양으로 확장
     ↓
-Generator（生成器）→ 一个特性一个特性地实现
+Generator (생성기) → 기능을 하나씩 구현
     ↓
-Evaluator（评估器）→ 用 Playwright 实际操作应用，逐项打分
-    ↓ 不通过则反馈给 Generator 迭代
+Evaluator (평가기) → Playwright로 앱을 직접 조작하며 항목별 채점
+    ↓ 미통과 시 Generator에 피드백하여 반복 개선
 ```
 
 실제 측정 데이터가 그 차이를 명확히 보여 줍니다. '2D 레트로 게임 제작 도구' 사례를 살펴보겠습니다.
@@ -204,9 +204,8 @@ Claude Code를 막 시작하셨다면 먼저 `CLAUDE.md`를 간결하게 작성�
 
 ---
 
-## 관련 글
+## 시리즈 내비게이션
 
-- [시리즈 목차: Claude Code 입문 가이드](/ko/2026/03/12/ai-tools/claude-code-series-index/)
-- [Claude Code 제대로 활용하기: 나의 베스트 프랙티스 총정리](/ko/2026/03/12/ai-tools/claude-code-best-practice/)
-- [Claude Code Hooks 실전: 작업 완료 자동 알림](/ko/2026/03/25/ai-tools/claude-code-hooks-practice/)
-- [Claude Code Subagent 실전: 블로그 글 20편 병렬 재작성](/ko/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- 목차: [Claude Code 입문 가이드 · 목차](/ko/2026/03/12/ai-tools/claude-code-series-index/)
+- 이전 글: [Claude Code Subagent 실전: 블로그 글 20편 병렬 재작성하기](/ko/2026/03/25/ai-tools/claude-code-subagent-practice/)
+- 추천 읽을거리: [Claude Code 실전 심화 · 목차](/ko/2026/04/07/ai-tools/claude-code-advanced-series-index/) (실전 프로젝트 사례, 시행착오 복기 및 일상 활용 노하우 10편)

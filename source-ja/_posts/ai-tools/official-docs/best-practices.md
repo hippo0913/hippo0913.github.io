@@ -10,7 +10,7 @@ series: claude-code
 series_index: 6
 description: "Claude Code ベストプラクティス公式ドキュメントの精読記事。Context Window 管理を主軸に、検証駆動開発、環境設定（CLAUDE.md、Skills、Hooks、MCP、Plugins）、セッション管理、非対話モードと並列セッション、そしてよくある失敗パターンを回避するための実践ノウハウを網羅します。"
 cover: /img/covers/claude-workflow.webp
-source_url: https://code.claude.com/docs/zh-CN/best-practices
+source_url: https://code.claude.com/docs/ja/best-practices
 ---
 
 > hippo：本記事は Claude Code 公式ドキュメント精読シリーズの 1 本です。ベストプラクティスは「暗記すべき必読書」ではなく「リファレンス（早見表）」です。まずは一通り目を通し、困ったときに立ち返って参照する使い方がおすすめです。
@@ -311,8 +311,8 @@ claude --resume      # 从最近对话中选择
 正しいやり方——1 回につき 1 つの関数だけを最適化します。
 
 ```text
-只优化 src/utils/debounce.ts 中的 debounce 函数。
-优化成功的标准：执行时间减少 50% 以上，且现有测试全部通过。
+src/utils/debounce.ts 内の debounce 関数のみ最適化してください。
+成功基準：実行時間を 50% 以上短縮し、既存の全テストがパスすること。
 ```
 
 **落とし穴 2：同じセッション内で何度も修正を繰り返した**
@@ -359,6 +359,6 @@ Claude がミスをする → 私が修正を指示する → また別のミス
 
 ---
 
-*本記事は [Best Practices for Claude Code](https://code.claude.com/docs/zh-CN/best-practices) の精読をもとにまとめています*
+*本記事は [Best Practices for Claude Code](https://code.claude.com/docs/ja/best-practices) の精読をもとにまとめています*
 
 *最終更新：2026-03-31*

@@ -10,7 +10,7 @@ series: claude-code
 series_index: 25
 description: "Claude Code 커맨드라인 도구 전체 레퍼런스입니다. 모든 명령어와 40개 이상의 플래그 사용법, 그리고 CI/CD 연동, Print Mode, 도구 권한 제어의 실전 경험을 정리합니다."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/cli-reference
+source_url: https://code.claude.com/docs/ko/cli-reference
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다.
@@ -336,6 +336,6 @@ CLI는 Claude Code의 모든 기능을 다루는 만능 진입점입니다. 핵�
 
 ---
 
-*이 글은 [CLI 레퍼런스 - Claude Code Docs](https://code.claude.com/docs/zh-CN/cli-reference)를 정독하고 정리한 내용입니다.*
+*이 글은 [CLI 레퍼런스 - Claude Code Docs](https://code.claude.com/docs/ko/cli-reference)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-04-09*

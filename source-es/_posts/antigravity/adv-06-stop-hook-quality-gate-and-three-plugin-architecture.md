@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Ingeniería Práctica
 categories:
-  - Ingeniería con Antigravity
+  - Guía Práctica de Antigravity
 series: antigravity-advanced
 series_index: 6
 description: "Cuando Antigravity CLI funciona a la vez en tu estación local, en servidores Linux sin entorno gráfico y en múltiples repositorios de negocio, ¿cómo blindar la calidad del código con una puerta incremental en Stop de menos de 1 s y protección contra bucles infinitos mediante transcriptPath, dividir todo en tres plugins nativos con activación bajo demanda entre máquinas usando una sola línea de strip_keys, y evaluar con pragmatismo agy-usage y los Sidecars de solo lectura?"

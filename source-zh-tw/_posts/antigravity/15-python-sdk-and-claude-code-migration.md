@@ -303,4 +303,4 @@ flowchart TD
 
 - 目錄：[Google Antigravity（AGY）實戰筆記 · 目錄](/zh-tw/2026/11/28/antigravity/antigravity-series-index/)
 - 上一篇：[權限引擎、OS 終端機沙盒與企業策略治理](/zh-tw/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/)
-- 延伸閱讀：[Google Antigravity（AGY）工程化實戰 · 目錄（共 5 篇）](/zh-tw/2026/11/28/antigravity/antigravity-advanced-series-index/) — 落地多儲存庫工作階段隔離、MCP 延遲載入代理、雙協定 Hooks 與跨機一鍵備份。
+- 延伸閱讀：[Google Antigravity（AGY）工程化實戰 · 目錄（共 6 篇）](/zh-tw/2026/11/28/antigravity/antigravity-advanced-series-index/) — 落地多儲存庫工作階段隔離、MCP 延遲載入代理、雙協定 Hooks 與跨機一鍵備份。

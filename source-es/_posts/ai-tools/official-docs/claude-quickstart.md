@@ -10,7 +10,7 @@ series: claude-code
 series_index: 3
 description: "Lectura a fondo de la guía de inicio rápido de Claude Code: comparativa de tres métodos de instalación, elección entre cinco tipos de cuenta, diferencia entre modo interactivo y comandos puntuales, y el camino más corto desde la instalación hasta completar tu primera tarea."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/quickstart
+source_url: https://code.claude.com/docs/es/quickstart
 ---
 
 > 💬 hippo: Este es el segundo artículo de la serie *Lectura a fondo de la documentación oficial de Claude Code*. El Inicio rápido es la primera página que conviene leer tras instalar la herramienta, con un único objetivo: completar una tarea real en 5 a 10 minutos y empezar a tomarle el ritmo.
@@ -202,6 +202,6 @@ La esencia del Inicio rápido se reduce a tres pasos: instalar, iniciar sesión 
 
 ---
 
-*Artículo basado en la lectura a fondo de [Documentación oficial de Claude Code - Inicio rápido](https://code.claude.com/docs/zh-CN/quickstart)*
+*Artículo basado en la lectura a fondo de [Documentación oficial de Claude Code - Inicio rápido](https://code.claude.com/docs/es/quickstart)*
 
 *Última actualización: 2026-03-31*

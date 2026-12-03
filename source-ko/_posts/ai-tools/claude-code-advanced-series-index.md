@@ -1,7 +1,7 @@
 ---
 title: "Claude Code 실전 심화 · 목차"
 date: 2026-04-07 10:00:00
-updated: 2026-04-07 10:00:00
+updated: 2026-04-21 10:00:00
 tags:
   - Claude Code
   - 엔지니어링 실전

@@ -10,7 +10,7 @@ series: claude-code
 series_index: 15
 description: "VS Code 확장 프로그램은 Claude Code의 공식 권장 그래픽 인터페이스로, 인라인 diff, @-mentions 파일 참조, Plan 모드 계획 승인, Checkpoints 롤백, 내장 IDE MCP 서버 등의 기능을 지원합니다."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/vs-code
+source_url: https://code.claude.com/docs/ko/vs-code
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다.
@@ -82,21 +82,21 @@ Claude Code의 VS Code 확장 프로그램은 공식에서 권장하는 그래�
 `@` 기호는 Claude에게 정확한 컨텍스트를 전달하는 핵심 수단으로, 다양한 참조 방식을 지원합니다.
 
 ```markdown
-<!-- 模糊匹配文件名 -->
-> 解释 @auth 的逻辑
-<!-- 匹配 auth.js, AuthService.ts, authentication.py 等 -->
+<!-- 파일명 퍼지 매칭 -->
+> @auth 로직을 설명해 줘
+<!-- auth.js, AuthService.ts, authentication.py 등과 매칭 -->
 
-<!-- 引用整个文件夹（末尾加斜杠） -->
-> @src/components/ 里有什么组件
+<!-- 폴더 전체 참조 (끝에 슬래시 추가) -->
+> @src/components/ 안에 어떤 컴포넌트가 있는지 알려 줘
 
-<!-- 指定行号范围 -->
-> @app.ts#5-10 这几行代码什么意思
+<!-- 줄 번호 범위 지정 -->
+> @app.ts#5-10 이 몇 줄의 코드가 무슨 의미인지 설명해 줘
 
-<!-- 引用大型 PDF 并指定页码 -->
-> @report.pdf#1-5 总结前 5 页内容
+<!-- 대용량 PDF 참조 및 페이지 범위 지정 -->
+> @report.pdf#1-5 앞 5페이지 내용을 요약해 줘
 
-<!-- 引用终端输出 -->
-> @terminal:build 看看构建报了什么错
+<!-- 터미널 출력 참조 -->
+> @terminal:build 빌드에서 어떤 에러가 났는지 확인해 줘
 ```
 
 **빠른 조작법:**
@@ -376,6 +376,6 @@ VS Code 확장 프로그램은 Claude Code를 활용하는 권장 방식입니�
 
 ---
 
-*이 글은 [VS Code에서 Claude Code 사용하기](https://code.claude.com/docs/zh-CN/vs-code)를 정독하고 정리한 내용입니다.*
+*이 글은 [VS Code에서 Claude Code 사용하기](https://code.claude.com/docs/ko/vs-code)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

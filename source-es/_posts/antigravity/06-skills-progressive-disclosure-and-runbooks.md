@@ -85,11 +85,11 @@ Un Skill conforme a la especificación debe colocarse como un directorio indepen
 
 ```text
 skills/<skill_name>/
-├── SKILL.md          # 必填：主指令与 YAML frontmatter
-├── scripts/          # 可选：可执行辅助脚本（Shell / Python 等）
-├── references/       # 可选：大块参考手册、错误码表、Checklist
-├── examples/         # 可选：范例配置或参考实现
-└── resources/        # 可选：模板文件、静态素材
+├── SKILL.md          # Obligatorio: instrucciones principales y frontmatter YAML
+├── scripts/          # Opcional: scripts auxiliares ejecutables (Shell / Python, etc.)
+├── references/       # Opcional: manuales extensos, tablas de códigos de error y checklists
+├── examples/         # Opcional: configuraciones de ejemplo o implementaciones de referencia
+└── resources/        # Opcional: plantillas y recursos estáticos
 ```
 
 La parte superior de `SKILL.md` debe incluir un bloque de YAML frontmatter con un conjunto muy acotado de campos principales:
@@ -107,8 +107,8 @@ metadata:
 
 # Release Preflight Runbook
 
-1. 执行环境与工作区校验脚本：[verify.sh](./scripts/verify.sh)
-2. 遇到环境变量或数据库变更项时，再按需查阅 [checklist.md](./references/checklist.md)
+1. Ejecuta el script de verificación del entorno y del espacio de trabajo: [verify.sh](./scripts/verify.sh)
+2. Si hay cambios en variables de entorno o base de datos, consulta bajo demanda [checklist.md](./references/checklist.md)
 ```
 
 Conviene destacar tres detalles donde es fácil equivocarse:

@@ -37,13 +37,13 @@ Think of it this way: prompting an LLM directly is a closed-book exam; adding RA
 A RAG pipeline runs in three stages: **Retrieve → Augment → Generate**.
 
 ```text
-用户提问
+User Question
   ↓
-[1. 检索 Retrieval]  把问题变成向量，在知识库中找最相关的内容
+[1. Retrieval]  Convert the question into a vector and search the knowledge base for the most relevant passages
   ↓
-[2. 增强 Augmented]  把找到的内容塞进 prompt，作为上下文
+[2. Augmented]  Inject the retrieved passages into the prompt as context
   ↓
-[3. 生成 Generation]  大模型基于上下文生成回答
+[3. Generation] The LLM generates an answer grounded in that context
 ```
 
 Here are the core building blocks behind each stage:

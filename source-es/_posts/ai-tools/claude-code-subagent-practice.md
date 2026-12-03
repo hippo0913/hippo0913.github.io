@@ -42,44 +42,44 @@ Tenía 27 artículos de lectura a fondo de la documentación oficial de Claude C
 Define el estándar de reescritura en `.claude/templates/doc-rewrite-template.md`:
 
 ```markdown
-# Claude Code 官方文档精读模板
+# Plantilla de lectura en profundidad de documentación oficial de Claude Code
 
-## 文章结构
+## Estructura del artículo
 
-每篇文章必须包含以下部分：
+Cada artículo debe incluir las siguientes secciones:
 
 ### Front Matter
 
 \`\`\`yaml
 ---
-title: 精读官方文档：{主题名称}
+title: Lectura a fondo de la documentación oficial: {nombre del tema}
 date: {YYYY-MM-DD HH:mm:ss}
-tags: [Claude Code, AI 工具, 官方文档精读]
-categories: [AI 工具系列]
+tags: [Claude Code, Herramientas IA, Documentación oficial]
+categories: [Serie Herramientas IA]
 series: claude-code
-series_index: {序号}
-description: {50-100字摘要，包含关键概念}
-source_url: {官方文档原链接}
+series_index: {número}
+description: {resumen de 50-100 palabras con los conceptos clave}
+source_url: {URL original de la documentación oficial}
 ---
 \`\`\`
 
-## 验收标准
+## Criterios de aceptación
 
-| 元素 | 要求 | 最低数量 |
+| Elemento | Requisito | Cantidad mínima |
 |------|------|---------|
-| 代码块 | 必须注明语言 | ≥2 个 |
-| 配置示例 | JSON/YAML/Bash，可复制使用 | ≥1 个 |
-| 表格 | 参数说明表，有表头 | ≥1 个 |
-| 官方概念解释 | 不是套话，有具体内容 | 每节都有 |
-| 个人经验 | 真实的踩坑或建议 | ≥1 条 |
-| 字数 | 不含 Front Matter | ≥1000 字 |
+| Bloques de código | Deben declarar el lenguaje | ≥2 |
+| Ejemplos de configuración | JSON/YAML/Bash listos para copiar | ≥1 |
+| Tablas | Tabla de parámetros con encabezados | ≥1 |
+| Explicación oficial | Sin relleno, con contenido técnico concreto | En cada sección |
+| Experiencia práctica | Tropiezos reales o recomendaciones propias | ≥1 |
+| Extensión | Sin contar el Front Matter | ≥1000 palabras |
 
-## 禁止出现的空洞内容
+## Contenido vacío prohibido
 
-❌ 以下内容视为不合格：
-- "这个功能是 Claude Code 功能体系中的重要组成部分"
-- "实践出真知，不如自己动手试一次"
-- "场景驱动学习，遇到具体问题时再查文档"
+❌ El siguiente tipo de frases se considera no apto:
+- "Esta funcionalidad es una parte importante del ecosistema de Claude Code"
+- "La práctica hace al maestro, nada mejor que probarlo por tu cuenta"
+- "Aprende según el escenario y consulta la documentación cuando surja un problema"
 ```
 
 ### 2.2 Crear la definición del Subagent
@@ -89,29 +89,29 @@ Define un Subagent personalizado en `.claude/agents/doc-writer.md` (ten en cuent
 ```markdown
 ---
 name: doc-writer
-description: 负责按模板重写 Claude Code 官方文档精读文章。当主线程需要并行批量重写 official-docs 文章时调用。
+description: Reescribe artículos de lectura de documentación oficial de Claude Code siguiendo la plantilla. Se invoca cuando el hilo principal necesita reescribir artículos de official-docs en paralelo.
 tools: Read, Write, WebFetch, WebSearch
 ---
 
-# Claude Code 官方文档精读文章写作 Agent
+# Agente redactor de artículos de documentación oficial de Claude Code
 
-你是一个专门负责重写 Claude Code 官方文档精读文章的 Agent。
+Eres un agente especializado en reescribir artículos de lectura en profundidad sobre la documentación oficial de Claude Code.
 
-## 任务目标
+## Objetivo de la tarea
 
-将低质量的官方文档精读文章重写为高质量、有实质内容的文章。
+Transformar artículos superficiales sobre la documentación oficial en guías de alta calidad y valor técnico real.
 
-## 工作流程
+## Flujo de trabajo
 
-1. **阅读模板**：先阅读 `.claude/templates/doc-rewrite-template.md`
-2. **阅读原文**：阅读指定的现有文章
-3. **获取官方文档**：使用 WebFetch 获取官方文档原文
-4. **按模板写作**：按照模板结构重写文章
-5. **自检验收**：检查代码块≥2、配置示例≥1、表格≥1
+1. **Leer la plantilla**: lee primero `.claude/templates/doc-rewrite-template.md`
+2. **Leer el borrador actual**: lee el artículo existente indicado
+3. **Consultar la fuente oficial**: usa WebFetch para obtener la documentación oficial original
+4. **Redactar según la plantilla**: reescribe el artículo siguiendo la estructura definida
+5. **Autoverificación**: confirma bloques de código ≥2, ejemplos de configuración ≥1 y tablas ≥1
 
-## 输出格式
+## Formato de salida
 
-完成后输出简短总结：文章路径、代码块数量、配置示例数量、表格数量。
+Al terminar, devuelve un resumen breve con la ruta del artículo y el conteo de bloques de código, ejemplos de configuración y tablas.
 ```
 
 ---
@@ -123,19 +123,19 @@ tools: Read, Write, WebFetch, WebSearch
 Usa la herramienta `Agent` para iniciar una tarea en segundo plano:
 
 ```text
-Agent "重写 sub-agents.md 文档"
+Agent "Reescribir el documento sub-agents.md"
 Prompt:
-你是一个文档重写 Agent。请按照以下步骤完成任务：
+Eres un agente de reescritura documental. Sigue estos pasos para completar la tarea:
 
-1. 阅读文章模板：`.claude/templates/doc-rewrite-template.md`
-2. 阅读现有文章：`source/_posts/ai-tools/official-docs/sub-agents.md`
-3. 获取官方文档原文：https://code.claude.com/docs/zh-CN/sub-agents
-4. 按照模板结构重写文章
+1. Lee la plantilla de artículo: `.claude/templates/doc-rewrite-template.md`
+2. Lee el artículo actual: `source/_posts/ai-tools/official-docs/sub-agents.md`
+3. Obtén el documento oficial original: https://code.claude.com/docs/es/sub-agents
+4. Reescribe el artículo respetando la estructura de la plantilla
 
-完成后输出简短总结。
+Al terminar, entrega un resumen breve.
 
 Options:
-- run_in_background: true  ← 关键：后台运行
+- run_in_background: true  ← Clave: ejecución en segundo plano
 - subagent_type: "general-purpose"
 ```
 
@@ -145,16 +145,16 @@ Options:
 
 ```text
 ┌─────────────────────────────────────────────────────┐
-│              主线程（Main Thread）                    │
+│             Hilo principal (Main Thread)            │
 │                                                     │
-│  Agent(sub-agents.md) ────┐                        │
-│  Agent(skills.md) ────────┼──→ 后台并行执行         │
-│  Agent(mcp.md) ───────────┤    （独立上下文窗口）   │
-│  Agent(settings.md) ──────┤                        │
-│  Agent(cli-reference.md) ─┘                        │
+│  Agent(sub-agents.md) ────┐                         │
+│  Agent(skills.md) ────────┼──→ Paralelo en 2º plano │
+│  Agent(mcp.md) ───────────┤    (contexto aislado)   │
+│  Agent(settings.md) ──────┤                         │
+│  Agent(cli-reference.md) ─┘                         │
 └─────────────────────────────────────────────────────┘
                         ↓
-              等待通知，逐个收到完成结果
+     Espera notificaciones y recoge cada resultado
 ```
 
 De los 27 artículos de lectura a fondo de la documentación oficial, primero pulí manualmente 4 artículos de referencia (`claude-quickstart`, `claude-setup`, `how-claude-code-works`, `hooks`) y luego lancé de una sola vez **23 Subagents** en paralelo para los **23 artículos** restantes.
@@ -190,7 +190,7 @@ Tomando `sub-agents.md` como ejemplo:
 **Problema**: Al lanzar más de 20 Subagents de forma simultánea, se activó el límite de tasa de la API (error 429).
 
 ```text
-API Error: 429 {"error":{"code":"1302","message":"您的账户已达到速率限制"}}
+API Error: 429 {"error":{"code":"1302","message":"Tu cuenta ha alcanzado el límite de velocidad"}}
 ```
 
 **Causa**: Cada Subagent realiza llamadas independientes a la API; demasiadas ejecuciones en paralelo disparan la limitación de tasa.
@@ -285,3 +285,9 @@ mkdir -p .claude/agents .claude/templates
 ---
 
 *Última actualización: 2026-03-25*
+
+## Navegación de la serie
+
+- Índice: [Guía Completa de Claude Code · Índice de la Serie](/es/2026/03/12/ai-tools/claude-code-series-index/)
+- Anterior: [Claude Code Hooks en práctica: notificaciones automáticas al finalizar tareas](/es/2026/03/25/ai-tools/claude-code-hooks-practice/)
+- Siguiente: [El motor detrás de las capacidades de Claude Code: entendiendo Agent Harness a fondo](/es/2026/03/31/ai-tools/claude-code-harness-engineering/)

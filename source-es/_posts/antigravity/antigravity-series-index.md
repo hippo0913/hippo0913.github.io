@@ -95,7 +95,7 @@ flowchart TD
 
 | # | Artículo | Módulos oficiales alineados y contenido principal | Estado |
 | :-: | :--- | :--- | :-: |
-| 10 | [Orquestación multi-agente: Subagents, `/swarm` y Python Workflows](/es/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/) | `subagents` / `/swarm` / `run_workflow`: criterios para elegir entre los tres modos de orquestación, aislamiento de espacios de trabajo `inherit`/`branch`/`share` y scripts de fan-out en práctica | ✅ Publicado |
+| 10 | [Orquestación multiagente: Subagents, `/swarm` y Python Workflows](/es/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/) | `subagents` / `/swarm` / `run_workflow`: criterios para elegir entre los tres modos de orquestación, aislamiento de espacios de trabajo `inherit`/`branch`/`share` y scripts de fan-out en práctica | ✅ Publicado |
 | 11 | [Sidecars y tareas programadas: `/schedule`, `/automation` y `sidecar.json`](/es/2026/11/28/antigravity/11-sidecars-schedule-and-automations/) | `sidecars` / `/schedule` / `/automation`: expresiones Cron y temporizadores únicos, configuración de servicios residentes en segundo plano y gestión de su ciclo de vida | ✅ Publicado |
 
 ### 4. Interfaces multiplataforma e integración con navegador
@@ -127,7 +127,7 @@ flowchart TD
 
 Si prefieres saltarte los fundamentos y pasar directamente a los scripts reales y análisis post-mortem sobre `agy` CLI en aislamiento multi-repositorio, SSH, proxy de carga diferida para MCP pesados, grupos de pestañas por sesión en Chrome y respaldo entre máquinas, puedes continuar con la serie hermana ya finalizada:
 
-- 👉 [Google Antigravity (AGY) Ingeniería en Práctica · Índice de la Serie (5 entregas)](/es/2026/11/28/antigravity/antigravity-advanced-series-index/)
+- 👉 [Google Antigravity (AGY) Ingeniería en Práctica · Índice de la Serie (6 entregas)](/es/2026/11/28/antigravity/antigravity-advanced-series-index/)
 
 👉 Primera entrega: [Primeros pasos con Google Antigravity (AGY): cuatro puntos de entrada, estructura de directorios y mecanismos clave](/es/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
 

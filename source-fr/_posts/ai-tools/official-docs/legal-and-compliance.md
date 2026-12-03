@@ -10,7 +10,7 @@ series: claude-code
 series_index: 27
 description: "Lecture approfondie de la documentation officielle de Claude Code sur les mentions légales et la conformité : conditions de licence, règles d'application des accords commerciaux, exigences BAA + ZDR pour le secteur de la santé et restrictions souvent méconnues sur l'authentification et les identifiants."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/legal-and-compliance
+source_url: https://code.claude.com/docs/fr/legal-and-compliance
 ---
 
 > 💬 hippo : Cet article fait partie de la série de lectures approfondies de la documentation officielle de Claude Code. Le sujet a une tonalité plutôt « juridique » et peut sembler aride au premier abord, mais si vous utilisez Claude Code en entreprise, ces règles déterminent directement si vous pouvez le déployer en toute conformité dans vos projets. Portez une attention particulière aux restrictions liées à l'authentification et aux identifiants : c'est le piège dans lequel les développeurs tombent le plus souvent.
@@ -126,19 +126,19 @@ J'ai déjà vu un cas concret : une personne avait extrait le jeton OAuth d'un c
 Si vous travaillez dans la santé ou la finance, passez en revue chaque élément ci-dessous avant de déployer Claude Code :
 
 ```markdown
-## Claude Code 合规信息摘要（可发给公司合规团队）
+## Résumé conformité Claude Code (à transmettre à l'équipe conformité)
 
-**服务提供商**: Anthropic PBC
-**授权模式**: 商业服务条款（非开源）
-  - Team/Enterprise/API 用户 → Anthropic 商业条款
-  - Free/Pro/Max 用户 → Anthropic 消费者服务条款
-**数据保留**: 支持 Zero Data Retention（需企业账户，按组织启用）
-**安全认证**: SOC 2 Type II 等（详见 trust.anthropic.com）
-**漏洞报告**: HackerOne 漏洞赏金计划
-**使用限制**:
-  - OAuth 令牌仅限 Claude Code 和 Claude.ai 使用
-  - 构建产品需使用 API 密钥认证
-  - 不允许用用户 Pro/Max 凭证代为路由请求
+**Fournisseur** : Anthropic PBC
+**Modèle de licence** : Conditions commerciales de service (non open source)
+  - Utilisateurs Team/Enterprise/API → Conditions commerciales Anthropic
+  - Utilisateurs Free/Pro/Max → Conditions grand public Anthropic
+**Rétention des données** : Zero Data Retention pris en charge (compte entreprise requis, activé par organisation)
+**Certifications sécurité** : SOC 2 Type II et autres (voir trust.anthropic.com)
+**Signalement de failles** : Programme de bug bounty HackerOne
+**Restrictions d'usage** :
+  - Les jetons OAuth sont strictement réservés à Claude Code et Claude.ai
+  - Tout produit bâti dessus doit utiliser une authentification par clé API
+  - Interdiction de router des requêtes via les identifiants Pro/Max d'un utilisateur
 ```
 
 ---
@@ -181,6 +181,6 @@ Le cadre juridique et de conformité de Claude Code se résume en trois points :
 
 ---
 
-*Article basé sur la lecture approfondie de [Mentions légales et conformité](https://code.claude.com/docs/zh-CN/legal-and-compliance)*
+*Article basé sur la lecture approfondie de [Mentions légales et conformité](https://code.claude.com/docs/fr/legal-and-compliance)*
 
 *Dernière mise à jour : 2026-03-31*

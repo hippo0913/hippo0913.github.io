@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Ingeniería Práctica
 categories:
-  - Ingeniería con Antigravity
+  - Guía Práctica de Antigravity
 series: antigravity-advanced
 series_index: 3
 description: "Implementación de ingeniería para repositorios reales con múltiples herramientas de IA: reglas en .agent/ con cero dependencias cruzadas, Hooks anti-escape de doble protocolo con análisis léxico estático, heredoc y AST de Python, y un plugin MCP local de solo lectura para PostgreSQL/Redis en K3s que mantiene las credenciales fuera de Git, ps aux y stderr."

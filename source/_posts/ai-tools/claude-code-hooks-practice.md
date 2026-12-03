@@ -320,3 +320,9 @@ curl -X POST "$FEISHU_WEBHOOK_URL" \
 ---
 
 *最后更新：2026-03-25*
+
+## 系列导航
+
+- 目录：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[Claude Code CLI 实战速查手册](/2026/04/03/ai-tools/claude-code-cli-cheatsheet/)
+- 下一篇：[Claude Code Subagent 实战：并行重写 20 篇博客](/2026/03/25/ai-tools/claude-code-subagent-practice/)

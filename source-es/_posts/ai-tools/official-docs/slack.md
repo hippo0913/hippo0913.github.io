@@ -10,7 +10,7 @@ series: claude-code
 series_index: 22
 description: "Menciona a @Claude directamente en Slack para que escriba código, corrija errores y cree PR por ti. Este artículo explica en detalle la detección automática de intención, la arquitectura de colaboración en dos extremos, la recopilación de contexto y los problemas reales de uso."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/slack
+source_url: https://code.claude.com/docs/es/slack
 ---
 
 > 💬 hippo: Este artículo forma parte de la serie de lectura a fondo de la documentación oficial de Claude Code.
@@ -45,17 +45,17 @@ La documentación oficial destaca 4 casos de uso típicos:
 El flujo completo consta de 6 pasos:
 
 ```text
-1. 你在 Slack @Claude 派活
+1. Mencionas a @Claude en Slack para asignar una tarea
    ↓
-2. Claude 分析消息意图
+2. Claude analiza la intención del mensaje
    ↓
-3. 判断为编码任务 → 在 claude.ai/code 创建 Session
+3. Si detecta una tarea de programación → crea una Session en claude.ai/code
    ↓
-4. Claude 在 Session 里干活，Slack 收到进度更新
+4. Claude trabaja en esa Session y envía actualizaciones de progreso a Slack
    ↓
-5. 干完了，@你 + 给你操作按钮
+5. Al terminar, te menciona (@tú) y muestra botones de acción
    ↓
-6. 你点按钮审查/建 PR，或去 Web 端继续对话
+6. Haces clic para revisar/crear el PR o continuar la conversación en la web
 ```
 
 El **mecanismo de detección automática** es la pieza clave aquí. Cuando mencionas a `@Claude`, no se limita a reenviar el mensaje a la web, sino que analiza primero su contenido:
@@ -315,6 +315,6 @@ Recuerda tres puntos clave:
 
 ---
 
-*Artículo basado en la lectura a fondo de [Claude Code in Slack - Claude Code Docs](https://code.claude.com/docs/zh-CN/slack)*
+*Artículo basado en la lectura a fondo de [Claude Code in Slack - Claude Code Docs](https://code.claude.com/docs/es/slack)*
 
 *Última actualización: 2026-03-31*

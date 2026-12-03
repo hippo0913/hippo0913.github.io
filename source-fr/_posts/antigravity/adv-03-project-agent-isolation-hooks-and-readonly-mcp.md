@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Ingénierie
 categories:
-  - Ingénierie Antigravity
+  - Guide Pratique Antigravity
 series: antigravity-advanced
 series_index: 3
 description: "Mise en œuvre en ingénierie dans un vrai dépôt métier où cohabitent plusieurs outils de programmation IA : règles .agent/ sans aucune dépendance inter-outils, Hooks double protocole anti-contournement par analyse lexicale/heredoc/AST Python, et plugin MCP local K3s PostgreSQL/Redis en lecture seule dont les identifiants n'entrent ni dans Git, ni dans ps aux, ni dans stderr."
@@ -34,23 +34,23 @@ Lorsque la racine d'un dépôt héberge plusieurs répertoires d'outils IA en pa
 
 ```text
 app-cloud/
-├── AGENTS.md                       # 仓库通用说明
-├── scripts/                        # 所有工具共用的确定性工程脚本
-│   ├── dev-runtime.py              # 统一进本机 K3s Pod 执行编译/lint/测试
-│   ├── k8s-local-host.py           # 解析本机物理网卡 LAN IP
-│   ├── hook-command-policy.py      # 双协议（--protocol codex|agy）禁宿主机编译
-│   └── hook-docs-sidebar.py        # 双协议按路径指纹增量同步文档侧边栏
-├── .agent/                         # AGY 专属，完全不依赖 .codex / .claude
-│   ├── hooks.json                  # 挂载根目录 scripts/hook-*.py --protocol agy
+├── AGENTS.md                       # Instructions générales du dépôt
+├── scripts/                        # Scripts d'ingénierie déterministes partagés par tous les outils
+│   ├── dev-runtime.py              # Exécution centralisée build/lint/tests dans les Pods K3s locaux
+│   ├── k8s-local-host.py           # Résolution de l'IP LAN de l'interface réseau physique locale
+│   ├── hook-command-policy.py      # Double protocole (--protocol codex|agy) bloquant le build sur l'hôte
+│   └── hook-docs-sidebar.py        # Double protocole synchronisant la barre latérale par empreinte de chemin
+├── .agent/                         # Dédié à AGY, aucune dépendance envers .codex / .claude
+│   ├── hooks.json                  # Monte les scripts racine scripts/hook-*.py --protocol agy
 │   ├── rules/
-│   │   ├── agy-workspace.md        # trigger: always_on，隔离边界与技能路由
-│   │   └── auto-lint-after-edit.md # trigger: always_on，改完代码串行 lint 门禁
-│   ├── skills/                     # 项目专属技能（proj-review / proj-jira 等）
+│   │   ├── agy-workspace.md        # trigger: always_on, frontières d'isolation et routage des skills
+│   │   └── auto-lint-after-edit.md # trigger: always_on, porte lint séquentielle après édition
+│   ├── skills/                     # Skills spécifiques au projet (proj-review / proj-jira, etc.)
 │   └── plugins/
-│       └── local-k3s-mcp/          # 项目级只读 PG / Redis MCP 插件
-├── .codex/                         # 同事维护，AGY 禁止读取与修改
-├── .claude/                        # 同事维护，AGY 禁止读取与修改
-└── .cursor/                        # 同事维护，AGY 禁止读取与修改
+│       └── local-k3s-mcp/          # Plugin MCP projet PG / Redis en lecture seule
+├── .codex/                         # Maintenu par les collègues, lecture/modification interdites à AGY
+├── .claude/                        # Maintenu par les collègues, lecture/modification interdites à AGY
+└── .cursor/                        # Maintenu par les collègues, lecture/modification interdites à AGY
 ```
 
 ### 1. Ancrer les règles d'isolation dans le contexte avec `trigger: always_on`
@@ -60,24 +60,24 @@ app-cloud/
 ```markdown
 ---
 trigger: always_on
-description: 项目下 Antigravity (AGY) 专属隔离边界与本地运行约束
+description: Frontières d'isolation dédiées à Antigravity (AGY) et contraintes d'exécution locales du projet
 ---
 
-# AGY 项目隔离与运行规则
+# Règles d'isolation et d'exécution AGY du projet
 
-1. **完全不依赖 Codex / Claude**：
-   - AGY 专属规则、技能、Hook 与插件统一维护在 `.agent/`，公共工程脚本统一调用 `scripts/`。
-   - 禁止读取、依赖或引用 `.codex/`、`.claude/` 中的任何脚本、Hook、技能或产物。
-   - 不擅自修改同事维护的 `.codex/`、`.claude/`、`.cursor/`。
-2. **本机运行环境（K3s 优先，文档 Docker 例外）**：
-   - 业务编译、lint、测试均通过 `python3 scripts/dev-runtime.py exec <service> ...` 在 K3s Pod 内执行；非文档用途禁止使用 Docker/Compose。
-3. **技能路由优先于全局通用技能**：
-   - 代码审查优先用项目技能 `proj-review`（高于全局 `code-review`）。
-   - 业务提交与 MR 优先用项目技能 `proj-jira`（高于全局 `git-commit`），遵守提交格式规范。
-4. **项目级 MCP（`local-k3s-mcp`）使用边界**：
-   - `local-k3s-mcp_db` 已强制只读且限 100 行；`local-k3s-mcp_redis` 默认仅执行只读查询（`get`、`list`）。
-5. **沙箱命令形态**：
-   - 保持固定字面前缀（如 `python3 scripts/dev-runtime.py exec ...`），避免不必要的 `$()`、变量展开或包装器，方便沙箱授权前缀复用、减少重复确认。
+1. **Aucune dépendance envers Codex / Claude** :
+   - Les règles, skills, Hooks et plugins propres à AGY sont centralisés dans `.agent/`, et les scripts d'ingénierie communs appellent `scripts/`.
+   - Interdiction de lire, référencer ou dépendre d'un quelconque script, Hook, skill ou artefact issu de `.codex/` ou `.claude/`.
+   - Ne jamais modifier `.codex/`, `.claude/` ou `.cursor/` maintenus par les collègues.
+2. **Environnement d'exécution local (K3s prioritaire, exception Docker pour la doc)** :
+   - Les builds, lints et tests métier s'exécutent dans les Pods K3s via `python3 scripts/dev-runtime.py exec <service> ...` ; Docker/Compose est interdit hors documentation.
+3. **Priorité du routage des skills projet sur les skills globaux** :
+   - Utiliser en priorité le skill projet `proj-review` pour la revue de code (avant le skill global `code-review`).
+   - Utiliser en priorité le skill projet `proj-jira` pour les commits et MR métier (avant le skill global `git-commit`), en respectant le format imposé.
+4. **Périmètre d'usage du MCP projet (`local-k3s-mcp`)** :
+   - `local-k3s-mcp_db` est strictement en lecture seule et limité à 100 lignes ; `local-k3s-mcp_redis` n'exécute par défaut que des lectures (`get`, `list`).
+5. **Forme des commandes en sandbox** :
+   - Conserver un préfixe littéral stable (ex. `python3 scripts/dev-runtime.py exec ...`) sans `$()`, expansions de variables ni wrappers inutiles afin de réutiliser les autorisations par préfixe et réduire les confirmations répétées.
 ```
 
 ### 2. Lancer immédiatement un lint séquentiel après chaque édition (`auto-lint-after-edit.md`)

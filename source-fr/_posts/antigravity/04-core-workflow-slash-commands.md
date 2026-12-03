@@ -80,7 +80,7 @@ flowchart TD
 Un détail pratique très efficace : si l'échange avec `/grill-me` s'est étendu sur une dizaine de tours avant d'aboutir, la conversation contient désormais quantité de pistes écartées. Juste avant de lancer `/plan`, passez cette commande :
 
 ```text
-/compact 只保留最终敲定的 5 条设计结论与接口约束，丢弃前面讨论过的备选方案
+/compact Ne conserve que les 5 décisions d'architecture finalisées et les contraintes d'interface, écarte les options alternatives discutées plus tôt
 ```
 
 Vous conservez ainsi intégralement les décisions validées tout en évitant que les options rejetées ne viennent perturber l'écriture du code par la suite.
@@ -127,11 +127,11 @@ De plus, `/goal` ne fixe pas de plafond strict au nombre d'itérations. Si l'obj
 Voici le modèle que j'applique tel quel pour mes tâches longues en autonomie :
 
 ```text
-/goal 将 src/orders/ 下所有同步状态更新重构为事件驱动，满足以下条件才算完成：
-1. 范围与终点：仅修改 src/orders/ 与 tests/orders/，补齐状态流转单元测试；
-2. 执行节奏：每迁完一个子模块跑一次对应单测，通过后再动下一个；
-3. 红线约束：禁止修改外部 API 响应字段、数据库 migration 文件和 package.json 依赖；
-4. 验收标准：运行 `pnpm test tests/orders`、`pnpm typecheck` 与 `pnpm lint` 全部退出码 0，且 `git diff --stat` 无无关文件变动。
+/goal Refactore toutes les mises à jour d'état synchrones sous src/orders/ vers une architecture orientée événements ; critères d'achèvement :
+1. Périmètre et objectif : modifier uniquement src/orders/ et tests/orders/, compléter les tests unitaires des transitions d'état ;
+2. Cadence d'exécution : exécuter les tests unitaires correspondants après chaque sous-module migré avant de passer au suivant ;
+3. Lignes rouges : interdiction de modifier les champs des réponses API externes, les fichiers de migration BDD et les dépendances package.json ;
+4. Validation : `pnpm test tests/orders`, `pnpm typecheck` et `pnpm lint` doivent tous retourner le code 0, et `git diff --stat` ne doit montrer aucun fichier hors périmètre.
 ```
 
 Relire d'abord le plan produit par `/plan`, puis confier l'exécution à `/goal` avec ces quatre garde-fous, augmente d'un ordre de grandeur le taux de réussite par rapport à un lancement à l'aveugle.

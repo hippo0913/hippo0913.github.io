@@ -10,7 +10,7 @@ series: claude-code
 series_index: 6
 description: Claude Code 最佳實踐官方文件精讀，圍繞 Context Window 管理這條主線，涵蓋驗證驅動開發、環境設定（CLAUDE.md、Skills、Hooks、MCP、Plugins）、工作階段管理、非互動模式與並行工作階段，以及避免常見失敗模式的實戰經驗。
 cover: /img/covers/claude-workflow.webp
-source_url: https://code.claude.com/docs/zh-CN/best-practices
+source_url: https://code.claude.com/docs/zh-TW/best-practices
 ---
 
 > hippo：這是 Claude Code 官方文件精讀系列的其中一篇。最佳實踐不是「必讀教材」，而是「速查手冊」——先通讀一遍，遇到問題時再回來查。
@@ -311,8 +311,8 @@ claude --resume      # 从最近对话中选择
 正確做法——一次只最佳化一個函式：
 
 ```text
-只优化 src/utils/debounce.ts 中的 debounce 函数。
-优化成功的标准：执行时间减少 50% 以上，且现有测试全部通过。
+只最佳化 src/utils/debounce.ts 中的 debounce 函式。
+最佳化成功的標準：執行時間減少 50% 以上，且現有測試全部通過。
 ```
 
 **踩坑 2：反覆在同一個工作階段中糾正**
@@ -359,6 +359,6 @@ Claude 犯錯 -> 我糾正 -> 它又犯錯 -> 我再糾正 -> context 全是錯�
 
 ---
 
-*本文精讀自 [Best Practices for Claude Code](https://code.claude.com/docs/zh-CN/best-practices)*
+*本文精讀自 [Best Practices for Claude Code](https://code.claude.com/docs/zh-TW/best-practices)*
 
 *最後更新：2026-03-31*

@@ -10,7 +10,7 @@ series: claude-code
 series_index: 10
 description: "Les Hooks sont les gardiens de Claude Code : ils déclenchent automatiquement les commandes shell que vous définissez à des moments clés (avant ou après l'exécution d'un outil, au démarrage ou à l'arrêt d'une session) pour sécuriser les opérations, automatiser les vérifications et envoyer des notifications."
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/hooks
+source_url: https://code.claude.com/docs/fr/hooks
 ---
 
 > 💬 hippo : Cet article fait partie de la série de lectures approfondies de la documentation officielle de Claude Code. Les Hooks sont la fonctionnalité que j'utilise le plus — et celle sur laquelle j'ai aussi rencontré le plus de pièges — car ils vous donnent un contrôle déterministe sur Claude Code.
@@ -540,6 +540,6 @@ Les Hooks constituent le mécanisme de garde-fou déterministe de Claude Code : 
 
 ---
 
-*Article basé sur la lecture approfondie de [Référence des Hooks - Claude Code Docs](https://code.claude.com/docs/zh-CN/hooks)*
+*Article basé sur la lecture approfondie de [Référence des Hooks - Claude Code Docs](https://code.claude.com/docs/fr/hooks)*
 
 *Dernière mise à jour : 2026-04-08*

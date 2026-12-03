@@ -103,13 +103,13 @@ Veamos dos ejemplos cotidianos que ahorran muchos tokens. Primero, una regla `gl
 ---
 trigger: glob
 globs: "**/src/components/**/*.tsx, **/src/styles/**/*.css"
-description: 前端组件与样式编写规范
+description: Convenciones para componentes frontend y hojas de estilo
 ---
 
-# 前端样式约束
+# Restricciones de estilos frontend
 
-- 样式变量统一复用 `src/styles/tokens.css`，不要硬编码十六进制色值。
-- 表格第一列固定 `white-space: nowrap`，防止窄屏下标题被拆成单字换行。
+- Reutiliza siempre las variables de estilo definidas en `src/styles/tokens.css`; no escribas colores hexadecimales hardcodeados.
+- Fija `white-space: nowrap` en la primera columna de las tablas para evitar que los encabezados se rompan carácter por carácter en pantallas estrechas.
 ```
 
 Y un segundo ejemplo con `model_decision`, pensado para que el modelo solo cargue el contenido completo cuando haya cambios de esquema de base de datos (`.agents/rules/db-migration.md`):
@@ -117,13 +117,13 @@ Y un segundo ejemplo con `model_decision`, pensado para que el modelo solo cargu
 ```markdown
 ---
 trigger: model_decision
-description: 修改数据库表结构、编写或审查 SQL migration 脚本时使用
+description: Usar al modificar esquemas de tablas o al escribir y revisar scripts de migración SQL
 ---
 
-# 数据库迁移约束
+# Restricciones de migraciones de base de datos
 
-- 禁止在单次发布里直接 `DROP COLUMN`，必须先停写一个版本再清理。
-- 所有 `ALTER TABLE` 必须附带可回滚的 down script 与影响行数估算。
+- Prohibido ejecutar `DROP COLUMN` directamente en una sola versión; detén primero la escritura durante un despliegue antes de limpiar la columna.
+- Todo `ALTER TABLE` debe incluir un down script reversible y una estimación de filas afectadas.
 ```
 
 {% note warning %}
@@ -135,10 +135,10 @@ description: 修改数据库表结构、编写或审查 SQL migration 脚本时�
 Si varios módulos del equipo comparten una especificación de códigos de error de API o una guía de estilo, no hace falta copiarla y pegarla en todas partes. Antigravity soporta la sintaxis `@[label](path)` dentro de los archivos de reglas:
 
 ```markdown
-# 后端服务规则
+# Reglas de servicios backend
 
-所有接口错误码定义与返回格式严格遵循公共文档：
-@[API 错误码规范](../../docs/api-error-codes.md)
+Todas las definiciones de códigos de error y formatos de respuesta deben seguir estrictamente la documentación común:
+@[Especificación de códigos de error de API](../../docs/api-error-codes.md)
 ```
 
 Al cargar la regla, el sistema **expande e incrusta automáticamente** el contenido del archivo referenciado dentro de la regla actual.
@@ -195,25 +195,25 @@ Su esqueleto anonimizado tiene este aspecto (solo principios de comportamiento v
 # AGENTS.md
 
 ## 0. Language & Communication
-- 默认使用中文与用户沟通（代码、命令、标识符、报错原文保留英文）。
+- Comunícate por defecto en chino con el usuario (conservando código, comandos, identificadores y mensajes de error originales en inglés).
 
 ## 1. Think Before Coding
-- 动手前显式列出假设；存在多种理解时先问清楚，不要默默替用户选。
+- Haz explícitas tus suposiciones antes de programar; si existen varias interpretaciones, pregunta primero en lugar de elegir en silencio.
 
 ## 2. Simplicity First
-- 只做要求范围内的最小改动，不提前抽象，不为不可能发生的场景堆防御代码。
+- Aplica el cambio mínimo dentro del alcance pedido; evita abstracciones prematuras y código defensivo para escenarios imposibles.
 
 ## 3. Surgical Changes
-- 只动任务直接相关的代码，不顺手重构旁边没坏的逻辑；自己改动产生的无用导入必须清理。
+- Toca solo el código directamente ligado a la tarea sin refactorizar lógica vecina que funciona; limpia cualquier importación huérfana creada por tus cambios.
 
 ## 4. Goal-Driven Execution
-- 先定义可验证的完成标准（先写复现/测试再修复），多步任务先列简短计划。
+- Define criterios de éxito verificables antes de actuar (reproduce o escribe pruebas primero) y plantea un plan breve para tareas de varios pasos.
 
 ## 5. Evidence-First & No Silent Failures
-- 声称完成前必须基于刚读过的文件或刚跑过的命令下结论；不吞掉 stderr 或非零退出码。
+- Basa toda conclusión en archivos recién leídos o comandos recién ejecutados; nunca ocultes stderr ni códigos de salida distintos de cero.
 
 ## 6. Persistent Memory (memory MCP)
-- 排查架构或老问题前先查记忆节点；只沉淀跨会话稳定的架构结论与偏好。
+- Consulta primero los nodos de memoria antes de investigar arquitectura o errores recurrentes; persiste solo conclusiones y preferencias estables entre sesiones.
 ```
 
 La diferencia práctica se nota de inmediato: son unas 80 líneas sin frases vacías del tipo «escribe código elegante»; cada regla es verificable directamente al revisar un diff.

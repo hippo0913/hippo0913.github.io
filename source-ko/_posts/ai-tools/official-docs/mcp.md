@@ -10,7 +10,7 @@ series: claude-code
 series_index: 12
 description: "MCP(Model Context Protocol)는 Claude Code와 외부 도구를 연결하는 오픈소스 표준 프로토콜입니다. 이 글에서는 공식 문서를 정독하며 세 가지 전송 방식, 설정 스코프, 동적 인증, 도구 검색, 엔터프라이즈 중앙 통제를 상세히 다룹니다."
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/mcp
+source_url: https://code.claude.com/docs/ko/mcp
 ---
 
 > 💬 hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다. MCP는 제가 가장 깊이 파고들고 싶었던 기능입니다. Claude Code를 단순한 "코드 어시스턴트"에서 "만능 비서"로 끌어올려 주는 핵심이기 때문입니다.
@@ -340,6 +340,6 @@ MCP는 표준 프로토콜을 통해 외부 도구와 연결되는 Claude Code�
 
 ---
 
-*이 글은 [MCP로 Claude Code를 외부 도구와 연결하기](https://code.claude.com/docs/zh-CN/mcp)를 정독하고 정리한 내용입니다.*
+*이 글은 [MCP로 Claude Code를 외부 도구와 연결하기](https://code.claude.com/docs/ko/mcp)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

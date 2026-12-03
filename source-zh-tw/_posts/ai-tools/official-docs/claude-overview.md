@@ -10,7 +10,7 @@ series: claude-code
 series_index: 2
 description: Claude Code 是 Anthropic 推出的代理式程式開發工具，支援終端機、VS Code、JetBrains 等五種環境，可透過 curl 一行指令安裝。本文精讀官方 Overview 文件，帶你快速了解它的定位與整合能力。
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/overview
+source_url: https://code.claude.com/docs/zh-TW/overview
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的第一篇。我從 Overview 開始，因為先搞懂工具的定位與能力邊界，比直接跳進具體功能更重要。
@@ -211,6 +211,6 @@ Claude Code 的核心定位是**代理式程式開發工具**——你描述需�
 
 ---
 
-*本文精讀自 [Claude Code 概述](https://code.claude.com/docs/zh-CN/overview)*
+*本文精讀自 [Claude Code 概述](https://code.claude.com/docs/zh-TW/overview)*
 
 *最後更新：2026-03-31*

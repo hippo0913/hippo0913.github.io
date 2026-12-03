@@ -10,7 +10,7 @@ series: claude-code
 series_index: 10
 description: Hooks 是 Claude Code 的守門員——在工具執行前後、會話啟停等關鍵時刻自動觸發你定義的 shell 指令，實現安全攔截、自動驗證與通知推送。
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/hooks
+source_url: https://code.claude.com/docs/zh-TW/hooks
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的其中一篇。Hooks 是我用得最多、踩坑也最多的功能——因為它讓你對 Claude Code 擁有了確定性的控制力。
@@ -540,6 +540,6 @@ Hooks 是 Claude Code 的確定性守衛機制——寫在 CLAUDE.md 裡的規�
 
 ---
 
-*本文精讀自 [Hooks 參考 - Claude Code Docs](https://code.claude.com/docs/zh-CN/hooks)*
+*本文精讀自 [Hooks 參考 - Claude Code Docs](https://code.claude.com/docs/zh-TW/hooks)*
 
 *最後更新：2026-04-08*

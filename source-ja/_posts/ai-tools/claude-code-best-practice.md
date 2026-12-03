@@ -73,25 +73,25 @@ Claude Code には 6 種類の拡張メカニズムが用意されています�
 新しい要件に直面したら、次の順番で自問してみてください。
 
 ```text
-这个需求需要 Claude 记住，每次 session 都生效？
-    ├── 是 → 写进 CLAUDE.md
-    └── 否 ↓
+この要件は Claude に覚えさせて、毎回のセッションで有効にしたい？
+    ├── はい → CLAUDE.md に書く
+    └── いいえ ↓
 
-这是一条"必须执行"的强制规则（安全/质量门禁）？
-    ├── 是 → 用 Hook（确定性保障）
-    └── 否 ↓
+これは「必ず実行すべき」強制ルール（セキュリティ／品質ゲート）？
+    ├── はい → Hook を使う（決定論的に保証）
+    └── いいえ ↓
 
-这是一个重复执行的流程或操作手册？
-    ├── 是，我来决定何时触发 → 手动触发的 Skill（/命令）
-    ├── 是，Claude 判断场景自动触发 → 自动触发的 Skill
-    └── 否 ↓
+これは繰り返し実行する手順や操作マニュアル？
+    ├── はい、実行タイミングは自分で決める → 手動トリガーの Skill（/コマンド）
+    ├── はい、Claude が状況を見て自動判断する → 自動トリガーの Skill
+    └── いいえ ↓
 
-这个任务需要独立的上下文，或者要并行执行？
-    ├── 是 → Subagent
-    └── 否 → 直接在主 session 里做，不需要特殊工具
+このタスクは独立したコンテキストが必要、または並列実行したい？
+    ├── はい → Subagent
+    └── いいえ → 特別なツールは不要、メインセッションでそのまま実行
 
-另外：需要访问外部服务（搜索/Notion/数据库）？→ MCP
-     需要跨项目复用一套配置？→ Plugin
+補足：外部サービス（検索／Notion／データベース）へのアクセスが必要？→ MCP
+     設定一式を複数プロジェクトで再利用したい？→ Plugin
 ```
 
 **早見まとめ：**
@@ -114,51 +114,51 @@ Claude Code は起動するたびにプロジェクトルート直下の `CLAUDE
 
 **第 1 層：マップ**（プロジェクトの全体像を伝える）
 ```markdown
-Hexo 博客，Butterfly 主题，部署在 GitHub Pages。
-文章在 source/_posts/，主题配置在 _config.butterfly.yml。
+Hexo ブログ、Butterfly テーマ、GitHub Pages にデプロイ。
+記事は source/_posts/、テーマ設定は _config.butterfly.yml。
 ```
 
 **第 2 層：意図**（なぜその設計になっているかを理解させる）
 ```markdown
-所有主题修改必须写在 _config.butterfly.yml 里，
-不能直接改 node_modules 里的主题文件，升级主题会覆盖。
+テーマの変更はすべて _config.butterfly.yml に記載すること。
+node_modules 内のテーマファイルは直接編集しない（テーマ更新時に上書きされる）。
 ```
 
 **第 3 層：運用マニュアル**（具体的な作業手順を示す）
 ```markdown
-本地预览：hexo clean && hexo server
-发布：git push（触发 GitHub Actions，执行前必须告知我）
+ローカルプレビュー：hexo clean && hexo server
+公開：git push（GitHub Actions が起動するため、実行前に必ず確認を取ること）
 ```
 
 ### 5 つの標準セクション
 
 ```markdown
-# 项目名 - Claude 指引
+# プロジェクト名 - Claude ガイド
 
-## Critical Rules（必须遵守）
-- 所有主题修改写在 _config.butterfly.yml，不要动 node_modules
-- git push 前必须等待我确认
-- 一次只做一件事，完成并确认后再继续
+## Critical Rules（厳守事項）
+- テーマの変更はすべて _config.butterfly.yml に書き、node_modules は触らない
+- git push の前に必ずユーザーの確認を待つ
+- 一度に 1 つのタスクだけ行い、完了と確認後に次へ進む
 
-## 项目概览
-- 技术栈：Hexo + Butterfly 主题，部署在 GitHub Pages
-- 关键目录：source/_posts/（文章），_config.butterfly.yml（主题配置）
-- 数据流：本地写作 → hexo build → GitHub Actions → GitHub Pages
+## プロジェクト概要
+- 技術スタック：Hexo + Butterfly テーマ、GitHub Pages にデプロイ
+- 主要ディレクトリ：source/_posts/（記事）、_config.butterfly.yml（テーマ設定）
+- データフロー：ローカル執筆 → hexo build → GitHub Actions → GitHub Pages
 
-## 工作方式
-- 本地预览：hexo clean && hexo server
-- 发布：git push
-- 新建文章：hexo new "标题"
+## 作業手順
+- ローカルプレビュー：hexo clean && hexo server
+- 公開：git push
+- 新規記事作成：hexo new "タイトル"
 
-## Claude 常犯的错误
-- 错误：修改 node_modules 里的文件
-  正确：所有配置改 _config.butterfly.yml
-- 错误：假设文章已发布，直接去验证线上效果
-  正确：先本地 hexo server 预览，确认后再 push
+## Claude がよく犯すミス
+- 誤り：node_modules 内のファイルを編集する
+  正解：すべての設定変更は _config.butterfly.yml で行う
+- 誤り：記事が公開済みと決めつけて本番環境を直接検証する
+  正解：まずローカルの hexo server でプレビューし、確認後に push する
 
-## 详细文档（按需读取）
-- 写作规范：.claude/docs/writing-style.md（写文章时读取）
-- Hexo 约定：.claude/docs/hexo-conventions.md（改配置时读取）
+## 詳細ドキュメント（必要に応じて参照）
+- 執筆規約：.claude/docs/writing-style.md（記事執筆時に参照）
+- Hexo 規約：.claude/docs/hexo-conventions.md（設定変更時に参照）
 ```
 
 ### 簡潔に保つ：200 行以内を目安に
@@ -183,14 +183,14 @@ Claude が同じ種類のミスを 2 回以上繰り返したら追記します�
 
 ❌ 禁止だけ書いて代替案を示さない：
 ```markdown
-永远不要直接调用 generate()
+generate() は絶対に直接呼び出さないこと
 ```
 この書き方には問題があります。Claude がどうしても生成処理を呼び出す必要がある場面で、どうすればよいか分からず立ち往生してしまうからです。
 
 ✅ 禁止 ＋ 代替案をセットで書く：
 ```markdown
-不要直接调用 generate()，改用 generate_with_system()，
-它会自动注入系统提示，签名相同，直接替换即可。
+generate() を直接呼ばず、代わりに generate_with_system() を使うこと。
+システムプロンプトが自動注入され、シグネチャも同じなのでそのまま置き換え可能。
 ```
 
 **ルールを Skill へ移すタイミング：**
@@ -202,9 +202,9 @@ Claude の実行プロセスを観察し、ルールに従っていないと気�
 ### CLAUDE.md の 3 つの階層
 
 ```text
-~/.claude/CLAUDE.md          ← 用户级：跨所有项目生效（个人偏好、工作风格）
-项目根目录/CLAUDE.md          ← 项目级：当前项目生效（最常用）
-src/CLAUDE.md                ← 子目录级：只在该目录生效（大型单体项目用）
+~/.claude/CLAUDE.md          ← ユーザーレベル：全プロジェクト共通で有効（個人の好み・作業スタイル）
+プロジェクトルート/CLAUDE.md  ← プロジェクトレベル：現在のプロジェクトで有効（最も一般的）
+src/CLAUDE.md                ← サブディレクトリレベル：その配下のみで有効（大規模モノレポ向け）
 ```
 
 優先順位は「サブディレクトリレベル ＞ プロジェクトレベル ＞ ユーザーレベル」です。
@@ -278,43 +278,43 @@ description: "当 Claude 修改了 backend/ 目录下的文件后，
 ```markdown
 ---
 name: new-post
-description: 创建新的博客文章。当用户说"写一篇文章"或"新建文章"时调用。
+description: 新しいブログ記事を作成する。ユーザーが「記事を書いて」または「新規記事を作成して」と指示したときに呼び出す。
 user-invocable: true
 disable-model-invocation: false
 ---
 
-# 新建文章
+# 新規記事作成
 
-## 执行步骤
-1. 询问文章标题和主题
-2. 列出文章大纲，等待确认
-3. 创建文件：`hexo new "标题"`
-4. 按大纲写内容
-5. 本地预览验证：`hexo server`
-6. 等待用户确认后再提交
+## 実行手順
+1. 記事のタイトルとテーマを確認する
+2. 記事の構成案を提示し、承認を待つ
+3. ファイルを作成する：`hexo new "タイトル"`
+4. 構成案に沿って本文を執筆する
+5. ローカルプレビューで確認する：`hexo server`
+6. ユーザーの確認を待ってからコミットする
 
-## Front Matter 模板
+## Front Matter テンプレート
 ---
-title: 文章标题
+title: 記事タイトル
 date: YYYY-MM-DD HH:mm:ss
-tags: [标签1, 标签2]
-categories: [分类]
-description: 100字以内摘要
+tags: [タグ1, タグ2]
+categories: [カテゴリ]
+description: 100 文字以内の要約
 ---
 
-## 写作规范
-（详细规范见 .claude/docs/writing-style.md）
+## 執筆規約
+（詳細な規約は .claude/docs/writing-style.md を参照）
 ```
 
 ### Skills のファイル構成
 
 ```text
 .claude/skills/
-  new-post/SKILL.md            # 写新文章（手动触发）
-  publish/SKILL.md             # 发布（手动触发，禁止自动）
-  front-matter-check/SKILL.md  # Front Matter 检查（自动触发）
+  new-post/SKILL.md            # 新規記事執筆（手動トリガー）
+  publish/SKILL.md             # 公開（手動トリガー、自動起動禁止）
+  front-matter-check/SKILL.md  # Front Matter チェック（自動トリガー）
 
-~/.claude/skills/              # 全局 Skills，跨所有项目生效
+~/.claude/skills/              # グローバル Skills（全プロジェクト共通で有効）
   code-review/SKILL.md
 ```
 
@@ -524,14 +524,14 @@ Plugins は、Skills・Hooks・MCP を 1 つにまとめて、複数プロジェ
 
 ❌ NG 例（実装手段を指定してしまっている）：
 ```text
-用 Python requests 库抓取网页，解析 HTML，提取正文，保存为 md 文件
+Python の requests ライブラリで Web ページを取得し、HTML を解析して本文を抽出し、md ファイルとして保存する
 ```
 
 ✅ 良い例（ゴール ＋ 制約 ＋ 受け入れ条件を明記する）：
 ```text
-目标：把 Claude Code 官方文档所有页面转成博客文章
-约束：每次只处理一个页面，进度要持久化保存，避免上下文过长
-验收：每篇文章有正确的 Front Matter，hexo server 能正常预览
+目標：Claude Code 公式ドキュメントの全ページをブログ記事に変換する
+制約：1 回につき 1 ページのみ処理し、進捗を永続化してコンテキスト肥大化を防ぐ
+検収：各記事に正しい Front Matter があり、hexo server で正常にプレビューできること
 ```
 
 どの言語やライブラリを使い、どう実装するかは Claude Code 自身の判断に任せます。
@@ -539,34 +539,34 @@ Plugins は、Skills・Hooks・MCP を 1 つにまとめて、複数プロジェ
 ### TASKS.md のフォーマット
 
 ```markdown
-# 任务列表
+# タスク一覧
 
 ## Session: claude-code-docs
-> 把 Claude Code 官方文档整理成博客系列文章
+> Claude Code 公式ドキュメントをブログ連載記事として整理する
 
-### Task 1: 获取所有文档页面 URL
-- 状态: ✅ 完成
-- 产出: state/session-claude-code-docs/task1-output.md
-- 目标: 从官方文档索引页提取所有子页面的 URL 列表
-- 验收: urls.txt 包含所有页面链接，格式正确
+### Task 1: 全ドキュメントページの URL を取得
+- 状態: ✅ 完了
+- 成果物: state/session-claude-code-docs/task1-output.md
+- 目標: 公式ドキュメントの目次ページから全サブページの URL 一覧を抽出する
+- 検収: urls.txt にすべてのページリンクが正しい形式で含まれていること
 
-### Task 2: 逐页转换为博客文章
-- 状态: 🔄 进行中
-- 依赖: Task 1
-- 目标: 每个 URL 对应生成一篇 Hexo 博客文章
-- 约束: 每次只处理一个页面，进度持久化
-- 回溯策略: guided
-- 验收: 通过 /front-matter-check skill 验证
+### Task 2: 1 ページずつブログ記事に変換
+- 状態: 🔄 進行中
+- 依存: Task 1
+- 目標: 各 URL に対応する Hexo ブログ記事を生成する
+- 制約: 1 回につき 1 ページのみ処理し、進捗を永続化する
+- バックトラック戦略: guided
+- 検収: /front-matter-check skill の検証を通過すること
 
---- milestone: 文档抓取完成 → 更新系列大纲，等待确认 ---
+--- milestone: ドキュメント取得完了 → シリーズ構成を更新し、確認待ち ---
 
-### Task 3: 生成系列大纲文章
-- 状态: ⏳ 待执行
-- 依赖: Task 2
-- 目标: 创建一篇索引文章，包含所有已发布文章的链接和简介
-- 验收: 所有链接可以正常跳转
+### Task 3: シリーズ目次記事を生成
+- 状態: ⏳ 未着手
+- 依存: Task 2
+- 目標: 公開済み全記事のリンクと概要をまとめたインデックス記事を作成する
+- 検収: すべてのリンクが正常に遷移すること
 
---- milestone: 全部完成 → 执行 /publish，等待确认 ---
+--- milestone: すべて完了 → /publish を実行し、確認待ち ---
 ```
 
 ### タスク完了の判定ルール
@@ -590,10 +590,10 @@ Plugins は、Skills・Hooks・MCP を 1 つにまとめて、複数プロジェ
 
 ```text
 state/
-  session-项目名/
-    manifest.json       ← 轻量：各任务状态、产出路径、关键参数
-    task1-output.md     ← 重量：task1 完整输出，按需读取
-    task2-output.md     ← task2 读取 task1-output.md 获取上下文
+  session-プロジェクト名/
+    manifest.json       ← 軽量：各タスクの状態・成果物パス・主要パラメータ
+    task1-output.md     ← 重量：task1 の完全な出力（必要時のみ読み込み）
+    task2-output.md     ← task2 は task1-output.md を読んでコンテキストを引き継ぐ
 ```
 
 Claude Code は起動時に軽量な `manifest.json` だけを読み込み、
@@ -633,16 +633,16 @@ Claude Code は起動時に軽量な `manifest.json` だけを読み込み、
 ### guided モードの典型的な流れ
 
 ```text
-前端（task3）运行，调用后端 API 失败
+フロントエンド（task3）を実行し、バックエンド API 呼び出しで失敗
     ↓
-Claude Code 分析错误
+Claude Code がエラー原因を分析
     ↓
-报告："判断是后端字段类型问题（task2），
-       打算修改 backend/models.py，是否继续？[y/n]"
+報告：「バックエンドのフィールド型不整合（task2）と判断しました。
+       backend/models.py を修正しますが、続行しますか？ [y/n]」
     ↓
-你确认
+ユーザーが承認
     ↓
-task2 自动修复 → 重新测试通过 → task3 继续执行 → 成功
+task2 を自動修正 → 再テスト通過 → task3 を続行 → 成功
 ```
 
 ### 2 つの安全原則
@@ -657,30 +657,30 @@ task2 自动修复 → 重新测试通过 → task3 继续执行 → 成功
 ```text
 logs/
   sessions/
-    session-claude-code-docs.md    ← 该系列所有任务的日志（含回溯记录）
+    session-claude-code-docs.md    ← そのシリーズの全タスクログ（バックトラック記録を含む）
     session-fullstack-project.md
   standalone/
-    2026-03-11-fix-login-bug.md    ← 一次性独立任务
+    2026-03-11-fix-login-bug.md    ← 単発の独立タスク
 ```
 
 ### 各タスクのログ構造
 
 ```markdown
-## Task2: 后端 API 开发
+## Task2: バックエンド API 開発
 
-### 📋 计划
-- 基于 task1 的 schema，生成 CRUD 接口
-- 步骤：读取 schema → 生成接口 → 写测试 → 验证
+### 📋 計画
+- task1 のスキーマをもとに CRUD エンドポイントを生成
+- 手順：スキーマ読み込み → API 生成 → テスト作成 → 検証
 
-### ⚙️ 执行记录
-- [10:23] 读取 task1-output.md ✅
-- [10:25] 运行测试，3 个失败
-- [10:26] 修复 bug：字段类型不匹配（int → string）
-- [10:27] 测试全部通过 ✅
+### ⚙️ 実行ログ
+- [10:23] task1-output.md を読み込み ✅
+- [10:25] テスト実行、3 件失敗
+- [10:26] バグ修正：フィールド型の不一致（int → string）
+- [10:27] 全テスト通過 ✅
 
-### ✅ 结果摘要
-- 产出：backend/main.py, backend/test_api.py
-- 传递给下个任务：API_BASE_URL=http://localhost:8000
+### ✅ 結果サマリー
+- 成果物：backend/main.py, backend/test_api.py
+- 次タスクへの引き継ぎ：API_BASE_URL=http://localhost:8000
 ```
 
 ---
@@ -715,30 +715,30 @@ logs/
 ## 14. プロジェクト構成の全体像
 
 ```text
-项目根目录/
-├── CLAUDE.md                        # ≤200行，核心规则 + 详细文档的索引
-├── TASKS.md                         # 当前任务列表
+プロジェクトルート/
+├── CLAUDE.md                        # 200 行以内、コアルール ＋ 詳細ドキュメント索引
+├── TASKS.md                         # 現在のタスク一覧
 │
-├── .mcp.json                        # 项目级 MCP 配置
+├── .mcp.json                        # プロジェクト単位の MCP 設定
 ├── .claude/
-│   ├── settings.json                # Hooks 与权限配置
+│   ├── settings.json                # Hooks と権限設定
 │   ├── hooks/
-│   │   └── block-dangerous.sh       # 危险命令拦截（确定性）
+│   │   └── block-dangerous.sh       # 危険コマンドのブロック（決定論的）
 │   ├── skills/
-│   │   ├── new-post/SKILL.md        # 写文章（手动触发）
-│   │   ├── publish/SKILL.md         # 发布（手动触发，禁止自动）
-│   │   └── front-matter-check/      # Front Matter 检查（自动触发）
+│   │   ├── new-post/SKILL.md        # 記事執筆（手動トリガー）
+│   │   ├── publish/SKILL.md         # 公開（手動トリガー、自動起動禁止）
+│   │   └── front-matter-check/      # Front Matter チェック（自動トリガー）
 │   │       SKILL.md
-│   └── docs/                        # 渐进式披露的详细文档
-│       ├── writing-style.md         # 写作风格（写文章时由 CLAUDE.md 引用）
-│       └── hexo-conventions.md      # Hexo 约定（改配置时引用）
+│   └── docs/                        # 段階的開示用の詳細ドキュメント
+│       ├── writing-style.md         # 執筆スタイル（記事作成時に CLAUDE.md から参照）
+│       └── hexo-conventions.md      # Hexo 規約（設定変更時に参照）
 │
-├── state/                           # 任务状态（两层结构）
+├── state/                           # タスク状態（2 層構造）
 │   └── session-xxx/
 │       ├── manifest.json
 │       └── task1-output.md
 │
-└── logs/                            # 执行日志（按 session 组织）
+└── logs/                            # 実行ログ（セッション単位で整理）
     ├── sessions/
     └── standalone/
 ```
@@ -800,3 +800,8 @@ logs/
 
 *本記事は、実際の運用で得た新しい知見をもとに継続的に更新しています。*
 *最終更新：2026-03-12*
+
+## シリーズナビゲーション
+
+- 目次：[Claude Code 入門ガイド · 目次](/ja/2026/03/12/ai-tools/claude-code-series-index/)
+- 次の記事：[公式ドキュメント精読：Claude Code 概要](/ja/2026/03/29/ai-tools/official-docs/claude-overview/)

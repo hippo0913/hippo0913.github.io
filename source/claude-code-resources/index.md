@@ -16,7 +16,7 @@ cover: /img/covers/claude-integrations.webp
 | 专栏 | 篇数 | 适合人群 |
 | --- | :-: | --- |
 | [Google Antigravity（AGY）实战笔记](/2026/11/28/antigravity/antigravity-series-index/) | 15 篇 | 想系统掌握 `agy` CLI、Rules/Skills/Hooks/MCP/Plugins、多 Agent 与 Python SDK 的开发者 |
-| [Google Antigravity（AGY）工程化实战](/2026/11/28/antigravity/antigravity-advanced-series-index/) | 5 篇 | 已用上 `agy`，想落地多仓库隔离、MCP 懒加载、Chrome 会话护栏与跨机一键备份的工程师 |
+| [Google Antigravity（AGY）工程化实战](/2026/11/28/antigravity/antigravity-advanced-series-index/) | 6 篇 | 已用上 `agy`，想落地多仓库隔离、MCP 懒加载、Chrome 会话护栏与跨机一键备份的工程师 |
 | [Claude Code 从入门到上手](/2026/03/12/ai-tools/claude-code-series-index/) | 32 篇 | 想结合官方文档精读快速上手 Claude Code 全家桶功能的开发者 |
 | [Claude Code 实战进阶](/2026/04/07/ai-tools/claude-code-advanced-series-index/) | 10 篇 | 想看真实项目踩坑、上下文生存指南、自定义状态栏与 Hooks 守卫工作流的实战派 |
 

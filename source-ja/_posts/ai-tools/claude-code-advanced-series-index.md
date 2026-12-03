@@ -1,7 +1,7 @@
 ---
 title: "Claude Code 実践応用 · 目次"
 date: 2026-04-07 10:00:00
-updated: 2026-04-07 10:00:00
+updated: 2026-04-21 10:00:00
 tags:
   - Claude Code
   - エンジニアリング実践

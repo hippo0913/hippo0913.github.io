@@ -320,3 +320,9 @@ Three lessons stood out from building this:
 ---
 
 *Last updated: 2026-03-25*
+
+## Series Navigation
+
+- Index: [Claude Code Complete Guide · Series Index](/en/2026/03/12/ai-tools/claude-code-series-index/)
+- Previous: [Claude Code CLI Cheatsheet](/en/2026/04/03/ai-tools/claude-code-cli-cheatsheet/)
+- Next: [Claude Code Subagents in Practice: Rewriting 20 Blog Posts in Parallel](/en/2026/03/25/ai-tools/claude-code-subagent-practice/)

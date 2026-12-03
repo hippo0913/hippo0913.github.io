@@ -10,7 +10,7 @@ series: claude-code
 series_index: 7
 description: 精讀 Claude Code 官方文件「常見工作流程」，涵蓋理解新程式碼庫、Plan Mode、Thinking Mode、Git Worktrees 並行開發、自訂斜線指令等 12 種日常開發情境的實戰指南。
 cover: /img/covers/claude-workflow.webp
-source_url: https://code.claude.com/docs/zh-CN/common-workflows
+source_url: https://code.claude.com/docs/zh-TW/common-workflows
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的一篇。Common Workflows 是我翻閱最多次的一頁文件——每次遇到「不知道怎麼讓 Claude 做這件事」的時候，答案幾乎都在這裡。
@@ -358,6 +358,6 @@ Common Workflows 是 Claude Code 使用頻率最高的文件之一。17 種工�
 
 ---
 
-*本文精讀自 [常見工作流程 - Claude Code Docs](https://code.claude.com/docs/zh-CN/common-workflows)*
+*本文精讀自 [常見工作流程 - Claude Code Docs](https://code.claude.com/docs/zh-TW/common-workflows)*
 
 *最後更新：2026-04-09*

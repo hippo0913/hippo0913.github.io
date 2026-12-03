@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Ingénierie
 categories:
-  - Ingénierie Antigravity
+  - Guide Pratique Antigravity
 series: antigravity-advanced
 series_index: 6
 description: "Lorsque la CLI Antigravity tourne simultanément sur un poste de développement local, un serveur cloud sans interface graphique et plusieurs dépôts métier, comment sécuriser la qualité du code grâce à une porte de contrôle Stop incrémentale en <1s avec prévention de boucle infinie via transcriptPath, découper la configuration en trois plugins natifs avec activation à la demande multi-hôtes par une seule ligne dans strip_keys, et évaluer pragmatiquement agy-usage ainsi qu'un Sidecar en lecture seule."

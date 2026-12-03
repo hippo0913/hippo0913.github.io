@@ -10,7 +10,7 @@ series: claude-code
 series_index: 27
 description: "Lectura a fondo de la documentación oficial de Claude Code sobre aspectos legales y cumplimiento: términos de licencia, reglas de aplicabilidad de acuerdos comerciales, condiciones de cumplimiento BAA para el sector salud y las restricciones de autenticación y credenciales que suelen pasarse por alto."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/legal-and-compliance
+source_url: https://code.claude.com/docs/es/legal-and-compliance
 ---
 
 > 💬 hippo: Este artículo forma parte de la serie de lectura a fondo de la documentación oficial de Claude Code. Aunque el contenido tiene un enfoque más «legal» y puede parecer árido a primera vista, si utilizas Claude Code en un entorno empresarial, esta información puede determinar directamente si puedes usarlo de forma legal y conforme a las normativas en tus proyectos. En particular, presta especial atención a las restricciones de autenticación y credenciales: es el punto donde los desarrolladores cometen errores con mayor frecuencia.
@@ -126,19 +126,19 @@ He visto un caso real: alguien extrajo el token OAuth de una cuenta Pro y lo int
 Si trabajas en el sector salud o financiero, revisa punto por punto lo siguiente antes de desplegar Claude Code:
 
 ```markdown
-## Claude Code 合规信息摘要（可发给公司合规团队）
+## Resumen de cumplimiento de Claude Code (listo para el equipo legal/compliance)
 
-**服务提供商**: Anthropic PBC
-**授权模式**: 商业服务条款（非开源）
-  - Team/Enterprise/API 用户 → Anthropic 商业条款
-  - Free/Pro/Max 用户 → Anthropic 消费者服务条款
-**数据保留**: 支持 Zero Data Retention（需企业账户，按组织启用）
-**安全认证**: SOC 2 Type II 等（详见 trust.anthropic.com）
-**漏洞报告**: HackerOne 漏洞赏金计划
-**使用限制**:
-  - OAuth 令牌仅限 Claude Code 和 Claude.ai 使用
-  - 构建产品需使用 API 密钥认证
-  - 不允许用用户 Pro/Max 凭证代为路由请求
+**Proveedor del servicio**: Anthropic PBC
+**Modelo de licencia**: Términos de servicio comerciales (no open source)
+  - Usuarios Team/Enterprise/API → Términos Comerciales de Anthropic
+  - Usuarios Free/Pro/Max → Términos de Servicio para Consumidores de Anthropic
+**Retención de datos**: Soporta Zero Data Retention (requiere cuenta Enterprise, habilitado por organización)
+**Certificaciones de seguridad**: SOC 2 Type II y otras (detalles en trust.anthropic.com)
+**Reporte de vulnerabilidades**: Programa de recompensas en HackerOne
+**Restricciones de uso**:
+  - Los tokens OAuth solo pueden usarse en Claude Code y Claude.ai
+  - Los productos construidos encima deben autenticarse con API keys
+  - Está prohibido enrutar peticiones usando credenciales Pro/Max de usuarios
 ```
 
 ---
@@ -181,6 +181,6 @@ El marco legal y de cumplimiento de Claude Code puede resumirse en tres ideas: d
 
 ---
 
-*Artículo basado en la lectura a fondo de [Aspectos legales y cumplimiento](https://code.claude.com/docs/zh-CN/legal-and-compliance)*
+*Artículo basado en la lectura a fondo de [Aspectos legales y cumplimiento](https://code.claude.com/docs/es/legal-and-compliance)*
 
 *Última actualización: 2026-03-31*

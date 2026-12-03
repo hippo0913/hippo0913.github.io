@@ -10,7 +10,7 @@ series: claude-code
 series_index: 13
 description: "Le système de paramètres de Claude Code s'appuie sur cinq niveaux de priorité pour concilier contrôle d'entreprise, collaboration en équipe et personnalisation individuelle. Cet article passe en revue la documentation officielle : portées de configuration, règles de permissions, isolation en sandbox et système de plugins."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/settings
+source_url: https://code.claude.com/docs/fr/settings
 ---
 
 > 💬 hippo : Cet article fait partie de la série de lectures approfondies de la documentation officielle de Claude Code.
@@ -380,6 +380,6 @@ Le système de paramètres de Claude Code concilie « contrôle d'entreprise + c
 
 ---
 
-*Article basé sur la lecture approfondie de [Paramètres de Claude Code — Documentation officielle de Claude Code](https://code.claude.com/docs/zh-CN/settings)*
+*Article basé sur la lecture approfondie de [Paramètres de Claude Code — Documentation officielle de Claude Code](https://code.claude.com/docs/fr/settings)*
 
 *Dernière mise à jour : 2026-04-09*

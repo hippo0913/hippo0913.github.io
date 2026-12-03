@@ -5,7 +5,7 @@ updated: 2026-11-28 18:20:00
 tags:
   - Antigravity
   - Gemini
-  - Contexte et Rules
+  - Contexte et règles
 categories:
   - Guide Pratique Antigravity
 series: antigravity
@@ -103,13 +103,13 @@ Voici deux exemples très efficaces pour économiser des tokens au quotidien. D'
 ---
 trigger: glob
 globs: "**/src/components/**/*.tsx, **/src/styles/**/*.css"
-description: 前端组件与样式编写规范
+description: Conventions d'écriture des composants et styles frontend
 ---
 
-# 前端样式约束
+# Contraintes de style frontend
 
-- 样式变量统一复用 `src/styles/tokens.css`，不要硬编码十六进制色值。
-- 表格第一列固定 `white-space: nowrap`，防止窄屏下标题被拆成单字换行。
+- Réutiliser les variables de style de `src/styles/tokens.css`, ne jamais coder de couleurs hexadécimales en dur.
+- Fixer `white-space: nowrap` sur la première colonne des tableaux pour éviter les retours à la ligne caractère par caractère sur écran étroit.
 ```
 
 Ensuite une règle `model_decision` que le modèle ne lit à la demande que lorsque la tâche touche au schéma de base de données (`.agents/rules/db-migration.md`) :
@@ -117,13 +117,13 @@ Ensuite une règle `model_decision` que le modèle ne lit à la demande que lors
 ```markdown
 ---
 trigger: model_decision
-description: 修改数据库表结构、编写或审查 SQL migration 脚本时使用
+description: À utiliser lors de la modification de schémas de base de données ou de la rédaction/revue de scripts de migration SQL
 ---
 
-# 数据库迁移约束
+# Contraintes de migration de base de données
 
-- 禁止在单次发布里直接 `DROP COLUMN`，必须先停写一个版本再清理。
-- 所有 `ALTER TABLE` 必须附带可回滚的 down script 与影响行数估算。
+- Interdiction de faire un `DROP COLUMN` direct dans une seule livraison : arrêter d'abord d'y écrire pendant une version avant de nettoyer.
+- Tout `ALTER TABLE` doit être accompagné d'un script de rollback (`down script`) et d'une estimation du nombre de lignes impactées.
 ```
 
 {% note warning %}
@@ -135,10 +135,10 @@ description: 修改数据库表结构、编写或审查 SQL migration 脚本时�
 Si plusieurs modules d'une même équipe partagent une spécification de codes d'erreur API ou un guide de style, inutile de copier-coller le texte partout. Antigravity prend en charge la syntaxe `@[label](path)` à l'intérieur des fichiers de règles :
 
 ```markdown
-# 后端服务规则
+# Règles des services backend
 
-所有接口错误码定义与返回格式严格遵循公共文档：
-@[API 错误码规范](../../docs/api-error-codes.md)
+Les définitions des codes d'erreur API et les formats de réponse suivent strictement la documentation commune :
+@[Spécification des codes d'erreur API](../../docs/api-error-codes.md)
 ```
 
 Au chargement, le système **développe et inclut directement** le contenu du fichier cible dans la règle courante.
@@ -195,25 +195,25 @@ Voici le squelette anonymisé de ce fichier (il ne conserve que les principes co
 # AGENTS.md
 
 ## 0. Language & Communication
-- 默认使用中文与用户沟通（代码、命令、标识符、报错原文保留英文）。
+- Communiquer par défaut en français avec l'utilisateur (conserver le code, les commandes, les identifiants et les erreurs brutes en anglais).
 
 ## 1. Think Before Coding
-- 动手前显式列出假设；存在多种理解时先问清楚，不要默默替用户选。
+- Formuler explicitement ses hypothèses avant d'agir ; en cas d'interprétations multiples, demander au lieu de choisir en silence.
 
 ## 2. Simplicity First
-- 只做要求范围内的最小改动，不提前抽象，不为不可能发生的场景堆防御代码。
+- Se limiter au strict minimum demandé, sans abstraction prématurée ni code défensif pour des cas impossibles.
 
 ## 3. Surgical Changes
-- 只动任务直接相关的代码，不顺手重构旁边没坏的逻辑；自己改动产生的无用导入必须清理。
+- Ne toucher qu'au code directement lié à la tâche sans refactorer le code sain alentour ; nettoyer les imports rendus inutiles par ses changements.
 
 ## 4. Goal-Driven Execution
-- 先定义可验证的完成标准（先写复现/测试再修复），多步任务先列简短计划。
+- Définir d'abord des critères de succès vérifiables (reproduction/test avant correctif) et esquisser un bref plan pour les tâches multi-étapes.
 
 ## 5. Evidence-First & No Silent Failures
-- 声称完成前必须基于刚读过的文件或刚跑过的命令下结论；不吞掉 stderr 或非零退出码。
+- S'appuyer uniquement sur des fichiers fraîchement lus ou des commandes fraîchement exécutées avant de conclure ; ne jamais masquer stderr ni les codes de sortie non nuls.
 
 ## 6. Persistent Memory (memory MCP)
-- 排查架构或老问题前先查记忆节点；只沉淀跨会话稳定的架构结论与偏好。
+- Consulter les nœuds de mémoire avant d'investiguer l'architecture ou un ancien problème ; ne persister que des conclusions et préférences durables inter-sessions.
 ```
 
 À l'usage, la différence est immédiate : environ 80 lignes au total, zéro formule creuse du genre « écrivez un code élégant », et chaque point peut être vérifié objectivement face au diff produit.

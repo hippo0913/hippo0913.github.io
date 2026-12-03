@@ -10,7 +10,7 @@ series: claude-code
 series_index: 13
 description: "El sistema de configuración de Claude Code equilibra el control empresarial, la colaboración en equipo y la personalización individual mediante cinco niveles de prioridad. Este artículo analiza a fondo mecanismos clave como los ámbitos de configuración, las reglas de permisos, el aislamiento con sandbox y el sistema de plugins."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/settings
+source_url: https://code.claude.com/docs/es/settings
 ---
 
 > 💬 hippo: Este artículo forma parte de la serie de lectura a fondo de la documentación oficial de Claude Code.
@@ -380,6 +380,6 @@ El sistema de configuración de Claude Code logra el equilibrio entre control em
 
 ---
 
-*Artículo basado en la lectura a fondo de [Configuración de Claude Code - Documentación oficial de Claude Code](https://code.claude.com/docs/zh-CN/settings)*
+*Artículo basado en la lectura a fondo de [Configuración de Claude Code - Documentación oficial de Claude Code](https://code.claude.com/docs/es/settings)*
 
 *Última actualización: 2026-04-09*

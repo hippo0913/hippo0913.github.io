@@ -10,7 +10,7 @@ series: claude-code
 series_index: 14
 description: "Claude Code Desktop은 CLI 버전의 그래픽 인터페이스 강화판으로, 시각적 diff 리뷰, 내장 앱 미리보기, PR 자동 수정 및 병합, 병렬 세션(Git worktree 격리), 예약 작업을 지원합니다. 이 글에서는 공식 빠른 시작 가이드를 정독하고 실전 시행착오 경험을 덧붙입니다."
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/desktop-quickstart
+source_url: https://code.claude.com/docs/ko/desktop-quickstart
 ---
 
 > hippo: 이 글은 Claude Code 공식 문서 정독 시리즈 중 한 편입니다. 이번 편에서는 CLI 버전을 그래픽 인터페이스로 감싼 데스크톱 클라이언트인 Desktop 앱을 다룹니다. 터미널에서 diff를 확인하는 것이 번거로운 분들에게 특히 잘 맞습니다.
@@ -249,7 +249,7 @@ A: 별도 마이그레이션이 필요하지 않습니다. 양쪽이 동일한 �
 
 | 설정 파일 | 위치 | 설명 |
 |---|---|---|
-| `CLAUDE.md` | 프로젝트 루트 디렉터리 | 프로젝트 수준 컨텍스트와 규칙 |
+| `CLAUDE.md` | 프로젝트 루트 디렉터리 | 프로젝트 수준 컨텍스트 및 규칙 |
 | `~/.claude.json` | 사용자 디렉터리 | 전역 MCP 서버 설정 |
 | `.mcp.json` | 프로젝트 루트 디렉터리 | 프로젝트 수준 MCP 서버 설정 |
 | `~/.claude/settings.json` | 사용자 디렉터리 | 전역 설정(권한 규칙, 허용 도구) |
@@ -276,6 +276,6 @@ Desktop은 CLI의 그래픽 강화판입니다. 엔진과 설정은 동일하면
 
 ---
 
-*이 글은 [데스크톱 앱 시작하기](https://code.claude.com/docs/zh-CN/desktop-quickstart)를 정독하고 정리한 내용입니다.*
+*이 글은 [데스크톱 앱 시작하기](https://code.claude.com/docs/ko/desktop-quickstart)를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

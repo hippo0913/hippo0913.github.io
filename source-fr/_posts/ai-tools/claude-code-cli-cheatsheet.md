@@ -262,3 +262,9 @@ Pour comprendre le fonctionnement détaillé des paramètres et consulter la lis
 ---
 
 *Rédigé à partir de Claude Code 2.1.91.*
+
+## Navigation de la série
+
+- Sommaire : [Guide Complet Claude Code — Sommaire](/fr/2026/03/12/ai-tools/claude-code-series-index/)
+- Précédent : [Lecture approfondie de la doc officielle : Scheduled Tasks — Exécuter des prompts de façon planifiée](/fr/2026/03/27/ai-tools/official-docs/scheduled-tasks/)
+- Suivant : [Claude Code Hooks en pratique : notifications automatiques de fin de tâche](/fr/2026/03/25/ai-tools/claude-code-hooks-practice/)

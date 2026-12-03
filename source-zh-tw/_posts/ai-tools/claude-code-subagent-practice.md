@@ -42,44 +42,44 @@ cover: /img/covers/claude-extensions.webp
 在 `.claude/templates/doc-rewrite-template.md` 中定義重寫標準：
 
 ```markdown
-# Claude Code 官方文档精读模板
+# Claude Code 官方文件精讀範本
 
-## 文章结构
+## 文章結構
 
-每篇文章必须包含以下部分：
+每篇文章必須包含以下部分：
 
 ### Front Matter
 
 \`\`\`yaml
 ---
-title: 精读官方文档：{主题名称}
+title: 精讀官方文件：{主題名稱}
 date: {YYYY-MM-DD HH:mm:ss}
-tags: [Claude Code, AI 工具, 官方文档精读]
+tags: [Claude Code, AI 工具, 官方文件精讀]
 categories: [AI 工具系列]
 series: claude-code
-series_index: {序号}
-description: {50-100字摘要，包含关键概念}
-source_url: {官方文档原链接}
+series_index: {序號}
+description: {50-100字摘要，包含關鍵概念}
+source_url: {官方文件原連結}
 ---
 \`\`\`
 
-## 验收标准
+## 驗收標準
 
-| 元素 | 要求 | 最低数量 |
+| 元素 | 要求 | 最低數量 |
 |------|------|---------|
-| 代码块 | 必须注明语言 | ≥2 个 |
-| 配置示例 | JSON/YAML/Bash，可复制使用 | ≥1 个 |
-| 表格 | 参数说明表，有表头 | ≥1 个 |
-| 官方概念解释 | 不是套话，有具体内容 | 每节都有 |
-| 个人经验 | 真实的踩坑或建议 | ≥1 条 |
-| 字数 | 不含 Front Matter | ≥1000 字 |
+| 程式碼區塊 | 必須註明語言 | ≥2 個 |
+| 設定範例 | JSON/YAML/Bash，可複製使用 | ≥1 個 |
+| 表格 | 參數說明表，有表頭 | ≥1 個 |
+| 官方概念解釋 | 不是套話，有具體內容 | 每節都有 |
+| 個人經驗 | 真實的踩坑或建議 | ≥1 條 |
+| 字數 | 不含 Front Matter | ≥1000 字 |
 
-## 禁止出现的空洞内容
+## 禁止出現的空洞內容
 
-❌ 以下内容视为不合格：
-- "这个功能是 Claude Code 功能体系中的重要组成部分"
-- "实践出真知，不如自己动手试一次"
-- "场景驱动学习，遇到具体问题时再查文档"
+❌ 以下內容視為不合格：
+- 「這個功能是 Claude Code 功能體系中的重要組成部分」
+- 「實踐出真知，不如自己動手試一次」
+- 「情境驅動學習，遇到具體問題時再查文件」
 ```
 
 ### 2.2 建立 Subagent 定義
@@ -89,29 +89,29 @@ source_url: {官方文档原链接}
 ```markdown
 ---
 name: doc-writer
-description: 负责按模板重写 Claude Code 官方文档精读文章。当主线程需要并行批量重写 official-docs 文章时调用。
+description: 負責依範本重寫 Claude Code 官方文件精讀文章。當主執行緒需要並行批次重寫 official-docs 文章時呼叫。
 tools: Read, Write, WebFetch, WebSearch
 ---
 
-# Claude Code 官方文档精读文章写作 Agent
+# Claude Code 官方文件精讀文章寫作 Agent
 
-你是一个专门负责重写 Claude Code 官方文档精读文章的 Agent。
+你是一個專門負責重寫 Claude Code 官方文件精讀文章的 Agent。
 
-## 任务目标
+## 任務目標
 
-将低质量的官方文档精读文章重写为高质量、有实质内容的文章。
+將低品質的官方文件精讀文章重寫為高品質、有實質內容的文章。
 
 ## 工作流程
 
-1. **阅读模板**：先阅读 `.claude/templates/doc-rewrite-template.md`
-2. **阅读原文**：阅读指定的现有文章
-3. **获取官方文档**：使用 WebFetch 获取官方文档原文
-4. **按模板写作**：按照模板结构重写文章
-5. **自检验收**：检查代码块≥2、配置示例≥1、表格≥1
+1. **閱讀範本**：先閱讀 `.claude/templates/doc-rewrite-template.md`
+2. **閱讀原文**：閱讀指定的現有文章
+3. **取得官方文件**：使用 WebFetch 取得官方文件原文
+4. **依範本寫作**：按照範本結構重寫文章
+5. **自檢驗收**：檢查程式碼區塊≥2、設定範例≥1、表格≥1
 
-## 输出格式
+## 輸出格式
 
-完成后输出简短总结：文章路径、代码块数量、配置示例数量、表格数量。
+完成後輸出簡短總結：文章路徑、程式碼區塊數量、設定範例數量、表格數量。
 ```
 
 ---
@@ -123,19 +123,19 @@ tools: Read, Write, WebFetch, WebSearch
 使用 `Agent` 工具啟動背景任務：
 
 ```text
-Agent "重写 sub-agents.md 文档"
+Agent "重寫 sub-agents.md 文件"
 Prompt:
-你是一个文档重写 Agent。请按照以下步骤完成任务：
+你是一個文件重寫 Agent。請按照以下步驟完成任務：
 
-1. 阅读文章模板：`.claude/templates/doc-rewrite-template.md`
-2. 阅读现有文章：`source/_posts/ai-tools/official-docs/sub-agents.md`
-3. 获取官方文档原文：https://code.claude.com/docs/zh-CN/sub-agents
-4. 按照模板结构重写文章
+1. 閱讀文章範本：`.claude/templates/doc-rewrite-template.md`
+2. 閱讀現有文章：`source/_posts/ai-tools/official-docs/sub-agents.md`
+3. 取得官方文件原文：https://code.claude.com/docs/zh-TW/sub-agents
+4. 按照範本結構重寫文章
 
-完成后输出简短总结。
+完成後輸出簡短總結。
 
 Options:
-- run_in_background: true  ← 关键：后台运行
+- run_in_background: true  ← 關鍵：背景執行
 - subagent_type: "general-purpose"
 ```
 
@@ -145,16 +145,16 @@ Options:
 
 ```text
 ┌─────────────────────────────────────────────────────┐
-│              主线程（Main Thread）                    │
+│              主執行緒（Main Thread）                  │
 │                                                     │
 │  Agent(sub-agents.md) ────┐                        │
-│  Agent(skills.md) ────────┼──→ 后台并行执行         │
-│  Agent(mcp.md) ───────────┤    （独立上下文窗口）   │
+│  Agent(skills.md) ────────┼──→ 背景並行執行         │
+│  Agent(mcp.md) ───────────┤    （獨立上下文視窗）   │
 │  Agent(settings.md) ──────┤                        │
 │  Agent(cli-reference.md) ─┘                        │
 └─────────────────────────────────────────────────────┘
                         ↓
-              等待通知，逐个收到完成结果
+              等待通知，逐個收到完成結果
 ```
 
 在 27 篇官方文件精讀中，我先手動打磨了 4 篇示範文章（`claude-quickstart`、`claude-setup`、`how-claude-code-works`、`hooks`），接著對剩下的 **23 篇**一次並行啟動了 **23 個 Subagent**。
@@ -190,7 +190,7 @@ Options:
 **問題**：同時啟動 20+ 個 Subagent，觸發了 API 速率限制（429 錯誤）。
 
 ```text
-API Error: 429 {"error":{"code":"1302","message":"您的账户已达到速率限制"}}
+API Error: 429 {"error":{"code":"1302","message":"您的帳戶已達到速率限制"}}
 ```
 
 **原因**：每個 Subagent 都是獨立的 API 呼叫，並行數量過高就會觸發限流。
@@ -285,3 +285,9 @@ mkdir -p .claude/agents .claude/templates
 ---
 
 *最後更新：2026-03-25*
+
+## 系列導覽
+
+- 目錄：[Claude Code 從入門到上手 · 目錄](/zh-tw/2026/03/12/ai-tools/claude-code-series-index/)
+- 上一篇：[Claude Code Hooks 實戰：任務完成自動通知](/zh-tw/2026/03/25/ai-tools/claude-code-hooks-practice/)
+- 下一篇：[Claude Code 的超能力引擎：深入理解 Agent Harness](/zh-tw/2026/03/31/ai-tools/claude-code-harness-engineering/)

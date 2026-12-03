@@ -10,7 +10,7 @@ series: claude-code
 series_index: 8
 description: Claude Code 內建兩套記憶系統：CLAUDE.md（你撰寫的指令）與自動記憶（Claude 自行整理的筆記）。理解兩者的差異與用法，能讓 Claude 跨工作階段維持對你專案與偏好的理解。
 cover: /img/covers/claude-workflow.webp
-source_url: https://code.claude.com/docs/zh-CN/memory
+source_url: https://code.claude.com/docs/zh-TW/memory
 ---
 
 > 💬 hippo：每個 Claude Code 工作階段都是從「零記憶」開始。想要 Claude 記住你的專案規範、撰寫程式碼的習慣與常用指令？這篇文章講的就是如何讓它「擁有記憶」。
@@ -53,12 +53,12 @@ Claude Code 會從目前工作目錄**向上走訪目錄樹**，載入沿途所�
 **HTML 註解的特殊行為**：區塊級 HTML 註解（`<!-- ... -->`）在注入 Claude 上下文之前會被剝離，但程式碼區塊內的註解會予以保留。這代表你可以在 CLAUDE.md 中留給人類維護者閱讀的備註，而不會消耗 Claude 的上下文 token：
 
 ```markdown
-<!-- 这是给人看的笔记，不会消耗 Claude 的上下文 token -->
-<!-- 可以写维护提醒、TODO 等，比如：这个文件上次更新于 2026-03 -->
+<!-- 這是給人看的筆記，不會消耗 Claude 的上下文 token -->
+<!-- 可以寫維護提醒、TODO 等，例如：這個檔案上次更新於 2026-03 -->
 
-## 构建命令
-- 开发：`npm run dev`
-- 测试：`npm test`
+## 建置指令
+- 開發：`npm run dev`
+- 測試：`npm test`
 ```
 
 #### 從其他目錄載入（--add-dir 旗標）
@@ -89,15 +89,15 @@ CLAUDE.md 是**上下文**，而非強制性的設定檔。它會作為使用者
 CLAUDE.md 支援透過 `@path` 語法匯入外部檔案：
 
 ```markdown
-# 项目概述
-参见 @README.md 了解项目背景
-参见 @package.json 了解可用命令
+# 專案概述
+參閱 @README.md 了解專案背景
+參閱 @package.json 了解可用指令
 
-# 详细规范
+# 詳細規範
 - Git 工作流：@docs/git-workflow.md
-- API 设计：@docs/api-design.md
+- API 設計：@docs/api-design.md
 
-# 个人偏好（不提交到 git）
+# 個人偏好（不提交到 git）
 - @~/.claude/my-preferences.md
 ```
 
@@ -174,10 +174,10 @@ paths:
 
 ```text
 ~/.claude/projects/<project>/memory/
-├── MEMORY.md          # 索引文件，每次会话加载前 200 行
-├── debugging.md       # 调试相关笔记
-├── api-conventions.md # API 约定
-└── patterns.md        # 发现的代码模式
+├── MEMORY.md          # 索引檔案，每次工作階段載入前 200 行
+├── debugging.md       # 除錯相關筆記
+├── api-conventions.md # API 約定
+└── patterns.md        # 發現的程式碼模式
 ```
 
 幾個關鍵重點：
@@ -296,6 +296,6 @@ claude --append-system-prompt "输出必须是 JSON 格式，不要包含 markdo
 
 ---
 
-*本文精讀自 [Claude 如何記住你的專案](https://code.claude.com/docs/zh-CN/memory)*
+*本文精讀自 [Claude 如何記住你的專案](https://code.claude.com/docs/zh-TW/memory)*
 
 *最後更新：2026-03-31*

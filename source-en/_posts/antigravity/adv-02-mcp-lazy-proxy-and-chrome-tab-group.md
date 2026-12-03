@@ -5,10 +5,9 @@ updated: 2026-11-28 17:35:00
 tags:
   - Antigravity
   - Gemini
-  - MCP
   - Engineering
 categories:
-  - Antigravity Engineering
+  - Antigravity
 series: antigravity-advanced
 series_index: 2
 description: "Eliminate cold-start overhead from Chrome DevTools and Jira Docker MCP servers in agy CLI with two zero-dependency Python stdio lazy-loading proxies, paired with the GetConversation RPC and a custom MV3 extension to auto-group browser tabs by session title."

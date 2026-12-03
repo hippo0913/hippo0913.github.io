@@ -122,8 +122,8 @@ Tout ne se passe pas toujours sans accroc. Dès qu'un problème survient, j'appl
 La majorité des soucis se règlent à ce stade. Claude a mal interprété le besoin ; il suffit de le recadrer explicitement :
 
 ```text
-你改的方向不太对。我需要的是在前端加过滤，不是在后端改查询。
-回退刚才的改动，只改 UserList.tsx 这一个文件。
+Tu ne vas pas dans la bonne direction. Je veux ajouter le filtre côté frontend, pas modifier la requête backend.
+Annule les modifications précédentes et modifie uniquement le fichier UserList.tsx.
 ```
 
 ### Niveau 2 : vider le contexte et repartir proprement
@@ -141,11 +141,11 @@ claude "只修改 UserList.tsx，在前端加一个搜索框过滤用户列表�
 Si Claude répète toujours la même faute — par exemple, mon projet impose des codes d'erreur métier à cinq chiffres mais il en génère systématiquement trois — ce n'est pas la faute de Claude : c'est que votre règle n'est pas écrite noir sur blanc.
 
 ```markdown
-# 在 CLAUDE.md 中新增
-## 错误码规范
-- 业务错误码格式：五位数字，前两位是模块编号
-- 示例：`40001`（用户模块）、`50012`（订单模块）
-- 不要用 HTTP 状态码作为业务错误码
+# À ajouter dans CLAUDE.md
+## Convention des codes d'erreur
+- Format des codes métier : 5 chiffres, les 2 premiers identifient le module
+- Exemples : `40001` (module utilisateur), `50012` (module commande)
+- Ne pas utiliser les codes HTTP comme codes d'erreur métier
 ```
 
 `CLAUDE.md` constitue une contrainte souple : Claude s'efforce de la suivre, mais rien ne garantit qu'il s'en souviendra à chaque coup.

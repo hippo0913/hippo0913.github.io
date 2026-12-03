@@ -10,7 +10,7 @@ series: claude-code
 series_index: 14
 description: "Claude Code Desktop は CLI 版を GUI で拡張したデスクトップクライアントで、ビジュアルな diff レビュー、組み込みアプリプレビュー、PR の自動修正・自動マージ、並列セッション（Git worktree 分離）、スケジュールタスクに対応しています。本記事では公式クイックスタートガイドを精読し、実践で踏んだ落とし穴と対処法を補足します。"
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/desktop-quickstart
+source_url: https://code.claude.com/docs/ja/desktop-quickstart
 ---
 
 > hippo：本記事は Claude Code 公式ドキュメント精読シリーズの 1 本です。今回は Desktop アプリを取り上げます。CLI 版をグラフィカルなデスクトップクライアントとしてラップしたもので、ターミナル上で diff を読みたくない方にぴったりです。
@@ -276,6 +276,6 @@ Desktop 版は CLI 版の GUI 拡張版であり、同じエンジン・同じ�
 
 ---
 
-*本記事は [デスクトップアプリを使い始める](https://code.claude.com/docs/zh-CN/desktop-quickstart) の精読をもとにまとめています*
+*本記事は [デスクトップアプリを使い始める](https://code.claude.com/docs/ja/desktop-quickstart) の精読をもとにまとめています*
 
 *最終更新：2026-03-31*

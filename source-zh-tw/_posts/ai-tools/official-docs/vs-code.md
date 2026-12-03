@@ -10,7 +10,7 @@ series: claude-code
 series_index: 15
 description: VS Code 擴充功能是 Claude Code 官方推薦的圖形化介面，支援 inline diffs、@-mentions 引用檔案、Plan 模式審核計畫、checkpoints 回溯、內建 IDE MCP 伺服器等功能。
 cover: /img/covers/claude-integrations.webp
-source_url: https://code.claude.com/docs/zh-CN/vs-code
+source_url: https://code.claude.com/docs/zh-TW/vs-code
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的其中一篇。
@@ -82,21 +82,21 @@ Claude Code 的 VS Code 擴充功能是官方推薦的圖形化使用方式。�
 `@` 符號是為 Claude 提供精確上下文的核心方式，支援多種引用寫法：
 
 ```markdown
-<!-- 模糊匹配文件名 -->
-> 解释 @auth 的逻辑
-<!-- 匹配 auth.js, AuthService.ts, authentication.py 等 -->
+<!-- 模糊比對檔名 -->
+> 解釋 @auth 的邏輯
+<!-- 比對 auth.js, AuthService.ts, authentication.py 等 -->
 
-<!-- 引用整个文件夹（末尾加斜杠） -->
-> @src/components/ 里有什么组件
+<!-- 引用整個資料夾（末尾加斜線） -->
+> @src/components/ 裡有什麼元件
 
-<!-- 指定行号范围 -->
-> @app.ts#5-10 这几行代码什么意思
+<!-- 指定行號範圍 -->
+> @app.ts#5-10 這幾行程式碼是什麼意思
 
-<!-- 引用大型 PDF 并指定页码 -->
-> @report.pdf#1-5 总结前 5 页内容
+<!-- 引用大型 PDF 並指定頁碼 -->
+> @report.pdf#1-5 總結前 5 頁內容
 
-<!-- 引用终端输出 -->
-> @terminal:build 看看构建报了什么错
+<!-- 引用終端機輸出 -->
+> @terminal:build 看看建置報了什麼錯
 ```
 
 **快捷操作：**
@@ -376,6 +376,6 @@ VS Code 擴充功能是 Claude Code 推薦的使用方式：視覺化 diff 讓�
 
 ---
 
-*本文精讀自 [在 VS Code 中使用 Claude Code](https://code.claude.com/docs/zh-CN/vs-code)*
+*本文精讀自 [在 VS Code 中使用 Claude Code](https://code.claude.com/docs/zh-TW/vs-code)*
 
 *最後更新：2026-03-31*

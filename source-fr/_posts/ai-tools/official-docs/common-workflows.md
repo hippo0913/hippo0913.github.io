@@ -10,7 +10,7 @@ series: claude-code
 series_index: 7
 description: "Lecture approfondie de la documentation officielle de Claude Code « Workflows courants » : guide pratique couvrant 12 scénarios de développement quotidiens, dont l'exploration d'une nouvelle base de code, le Plan Mode, le Thinking Mode, le développement parallèle avec Git Worktrees et les commandes slash personnalisées."
 cover: /img/covers/claude-workflow.webp
-source_url: https://code.claude.com/docs/zh-CN/common-workflows
+source_url: https://code.claude.com/docs/fr/common-workflows
 ---
 
 > 💬 hippo : Cet article fait partie de la série de lectures approfondies de la documentation officielle de Claude Code. Common Workflows est la page que je consulte le plus souvent — chaque fois que je me demande « comment faire pour que Claude réalise cette tâche ? », la réponse s'y trouve presque toujours.
@@ -358,6 +358,6 @@ Common Workflows fait partie des pages de documentation Claude Code les plus con
 
 ---
 
-*Article basé sur la lecture approfondie de [Common Workflows - Claude Code Docs](https://code.claude.com/docs/zh-CN/common-workflows)*
+*Article basé sur la lecture approfondie de [Common Workflows - Claude Code Docs](https://code.claude.com/docs/fr/common-workflows)*
 
 *Dernière mise à jour : 2026-04-09*

@@ -105,7 +105,7 @@ Muchas veces avanzas con fluidez usando un modelo ligero o equilibrado en la lí
 En esos casos no hace falta cambiar el modelo de la sesión y volverlo a cambiar después: basta con invocar un turno puntual con el prompt directamente en la entrada:
 
 ```text
-/model claude-opus-5-5-high 审查当前未提交的改动，重点看事务边界和并发竞态有没有隐患
+/model claude-opus-5-5-high Revisa los cambios sin confirmar actuales, poniendo foco en límites de transacciones y posibles condiciones de carrera
 ```
 
 Ese turno se ejecutará en exclusiva con `claude-opus-5-5-high` y, al terminar, tu sesión conservará automáticamente el modelo predeterminado que ya estabas usando.
@@ -182,7 +182,7 @@ No esperes a que el modelo empiece a olvidar restricciones o responder fuera de 
 - **Indica siempre qué debe conservarse**: ejecutar `/compact` a secas puede resumir en exceso las restricciones que más te importan; acostúmbrate a añadir una frase de retención:
 
 ```text
-/compact 保留 users 表新增字段的迁移约束、已确认的 API 响应格式，以及还未修复的 2 个集成测试路径
+/compact Conserva las restricciones de migración de los nuevos campos en la tabla users, el formato de respuesta de API ya acordado y las 2 rutas de pruebas de integración aún pendientes de corregir
 ```
 
 - **Usa `/btw` para consultas paralelas rápidas**: si en medio de una tarea quieres preguntar algo puntual como «¿qué versión de Node pide `package.json`?», no mezcles ese desvío en el hilo principal; usa `/btw` para una consulta lateral que no ensucie el historial principal.

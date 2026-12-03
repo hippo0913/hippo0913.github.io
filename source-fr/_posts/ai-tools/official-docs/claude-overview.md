@@ -10,7 +10,7 @@ series: claude-code
 series_index: 2
 description: "Claude Code est l'outil de codage agentique développé par Anthropic. Compatible avec cinq environnements (Terminal, VS Code, JetBrains, etc.) et installable en une seule commande curl, il fait ici l'objet d'une lecture approfondie de la documentation officielle Overview pour cerner son positionnement et ses capacités d'intégration."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/overview
+source_url: https://code.claude.com/docs/fr/overview
 ---
 
 > 💬 hippo : Voici le premier article de la série consacrée à la lecture approfondie de la documentation officielle de Claude Code. Je commence par la page Overview, car bien comprendre le positionnement de l'outil et les limites de ses capacités compte plus que de plonger tête baissée dans une fonctionnalité précise.
@@ -211,6 +211,6 @@ Quatre mots-clés à retenir :
 
 ---
 
-*Article basé sur la lecture approfondie de [Claude Code Overview](https://code.claude.com/docs/zh-CN/overview)*
+*Article basé sur la lecture approfondie de [Claude Code Overview](https://code.claude.com/docs/fr/overview)*
 
 *Dernière mise à jour : 2026-03-31*

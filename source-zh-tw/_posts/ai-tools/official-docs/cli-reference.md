@@ -10,7 +10,7 @@ series: claude-code
 series_index: 25
 description: Claude Code 命令列工具完整參考，涵蓋所有指令、40+ 參數旗標的用法，以及 CI/CD 整合、列印模式、工具權限控制的實戰經驗。
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/cli-reference
+source_url: https://code.claude.com/docs/zh-TW/cli-reference
 ---
 
 > 💬 hippo：這是 Claude Code 官方文件精讀系列的其中一篇。
@@ -336,6 +336,6 @@ CLI 是 Claude Code 的萬能入口。熟悉核心指令與旗標後，你可以
 
 ---
 
-*本文精讀自 [CLI 參考 - Claude Code Docs](https://code.claude.com/docs/zh-CN/cli-reference)*
+*本文精讀自 [CLI 參考 - Claude Code Docs](https://code.claude.com/docs/zh-TW/cli-reference)*
 
 *最後更新：2026-04-09*

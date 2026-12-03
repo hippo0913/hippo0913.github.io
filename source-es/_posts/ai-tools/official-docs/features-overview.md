@@ -10,7 +10,7 @@ series: claude-code
 series_index: 26
 description: "Las herramientas integradas de Claude Code cubren la mayoría de las tareas de programación, pero también puedes personalizarlo mediante capas de extensión como CLAUDE.md, Skills, Subagents, MCP, Hooks y Plugins. Esta guía aclara el rol, las diferencias, la prioridad y el costo de contexto de las 7 grandes funciones de extensión."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/features-overview
+source_url: https://code.claude.com/docs/es/features-overview
 ---
 
 > 💬 hippo: Este es el primer artículo de la serie de lectura a fondo de la documentación oficial de Claude Code. Entender primero la arquitectura general de las funciones de extensión te permitirá saber qué herramienta usar en cada situación.
@@ -282,6 +282,6 @@ R: Escribe `/` en la sesión para ver la lista de todos los Skills disponibles. 
 
 ---
 
-*Artículo basado en la lectura a fondo de [Extend Claude Code](https://code.claude.com/docs/zh-CN/features-overview)*
+*Artículo basado en la lectura a fondo de [Extend Claude Code](https://code.claude.com/docs/es/features-overview)*
 
 *Última actualización: 2026-03-31*

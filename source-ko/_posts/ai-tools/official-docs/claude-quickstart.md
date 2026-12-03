@@ -10,10 +10,10 @@ series: claude-code
 series_index: 3
 description: "Claude Code 빠른 시작 문서 정독: 세 가지 설치 방식 비교, 다섯 가지 계정 유형 선택, 대화형 모드와 일회성 명령어의 차이, 그리고 설치부터 첫 번째 작업 완료까지의 최단 경로를 정리합니다."
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/quickstart
+source_url: https://code.claude.com/docs/ko/quickstart
 ---
 
-> 💬 hippo: 이 글은 《Claude Code 공식 문서 정독》 시리즈의 두 번째 편입니다. 빠른 시작은 설치를 마친 뒤 가장 먼저 봐야 할 페이지로, 목표는 단 하나입니다. 5~10분 안에 실제 작업 하나를 끝까지 실행해 보며 감을 잡는 것입니다.
+> 💬 hippo: 이 글은 『Claude Code 공식 문서 정독』 시리즈의 두 번째 편입니다. 빠른 시작은 설치를 마친 뒤 가장 먼저 봐야 할 페이지로, 목표는 단 하나입니다. 5~10분 안에 실제 작업 하나를 끝까지 실행해 보며 감을 잡는 것입니다.
 
 ---
 
@@ -202,6 +202,6 @@ A: 가능합니다. Amazon Bedrock, Google Vertex AI, Microsoft Foundry를 지�
 
 ---
 
-*이 글은 [Claude Code 공식 문서 - 빠른 시작](https://code.claude.com/docs/zh-CN/quickstart)을 정독하고 정리한 내용입니다.*
+*이 글은 [Claude Code 공식 문서 - 빠른 시작](https://code.claude.com/docs/ko/quickstart)을 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-03-31*

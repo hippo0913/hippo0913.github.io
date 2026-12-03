@@ -10,10 +10,10 @@ series: claude-code
 series_index: 28
 description: "Claude Code의 Scheduled Tasks 기능을 깊이 이해하고, /loop 반복 실행, 일회성 알림, cron 스케줄링 도구 사용법부터 지터(Jitter) 메커니즘과 만료 정책까지 실전 세부 사항을 정리합니다."
 cover: /img/covers/claude-extensions.webp
-source_url: https://code.claude.com/docs/zh-CN/scheduled-tasks
+source_url: https://code.claude.com/docs/ko/scheduled-tasks
 ---
 
-> hippo: Claude Code 안에는 일종의 '시한폭탄'이 숨어 있습니다. 물론 진짜 폭탄이 아니라 경량 cron 예약 작업 시스템입니다. 몇 분마다 Claude가 배포 상태를 대신 확인하도록 시키거나, 오후 3시에 코드를 커밋하라고 알림을 보내도록 설정할 수 있습니다. 이 글은 [공식 문서: Run prompts on a schedule](https://code.claude.com/docs/zh-CN/scheduled-tasks)를 정독하고 정리한 내용입니다.
+> hippo: Claude Code 안에는 일종의 '시한폭탄'이 숨어 있습니다. 물론 진짜 폭탄이 아니라 경량 cron 예약 작업 시스템입니다. 몇 분마다 Claude가 배포 상태를 대신 확인하도록 시키거나, 오후 3시에 코드를 커밋하라고 알림을 보내도록 설정할 수 있습니다. 이 글은 [공식 문서: Run prompts on a schedule](https://code.claude.com/docs/ko/scheduled-tasks)를 정독하고 정리한 내용입니다.
 
 ---
 
@@ -28,7 +28,7 @@ Scheduled Tasks는 Claude Code에 내장된 예약 작업 기능입니다. Linux
 - **장시간 빌드 점검**: 시간이 오래 걸리는 컴파일 작업을 돌려두고 Claude에게 진행 상황을 지켜보게 합니다.
 - **일회성 알림 설정**: 오후 3시에 회의가 있을 때 Claude가 미리 알려주도록 설정합니다.
 
-> **hippo 추가 팁:** "배포가 실패했을 때 알림을 받고 싶다"는 시나리오라면 공식 문서에서 [Channels](https://code.claude.com/docs/zh-CN/channels) 기능도 함께 권장합니다. CI가 실패 정보를 세션으로 직접 푸시할 수 있어 폴링이 필요 없습니다. 폴링은 능동적인 푸시 기능이 없는 환경에 적합합니다.
+> **hippo 추가 팁:** "배포가 실패했을 때 알림을 받고 싶다"는 시나리오라면 공식 문서에서 [Channels](https://code.claude.com/docs/ko/channels) 기능도 함께 권장합니다. CI가 실패 정보를 세션으로 직접 푸시할 수 있어 폴링이 필요 없습니다. 폴링은 능동적인 푸시 기능이 없는 환경에 적합합니다.
 
 **핵심 제약 사항: 작업은 세션 범위로 제한됩니다.** 즉, 작업은 현재 실행 중인 Claude Code 프로세스 안에서만 살아 있으며 터미널을 종료하면 함께 사라집니다. 이는 전통적인 crontab과 다른 점입니다. crontab은 시스템 단위여서 재부팅 후에도 유지되고, GitHub Actions의 schedule 트리거 역시 영구적으로 유지됩니다. 반면 Scheduled Tasks는 가벼운 세션 내 임시 스케줄러로, "내가 작업하는 동안 Claude가 옆에서 잠시 상태를 지켜봐 주는 용도"에 가깝습니다.
 
@@ -267,6 +267,6 @@ Scheduled Tasks는 Claude Code 세션 안에서 동작하는 경량 예약 작�
 
 ---
 
-*이 글은 [Run prompts on a schedule](https://code.claude.com/docs/zh-CN/scheduled-tasks) 공식 문서를 정독하고 정리한 내용입니다.*
+*이 글은 [Run prompts on a schedule](https://code.claude.com/docs/ko/scheduled-tasks) 공식 문서를 정독하고 정리한 내용입니다.*
 
 *최종 업데이트: 2026-04-08*

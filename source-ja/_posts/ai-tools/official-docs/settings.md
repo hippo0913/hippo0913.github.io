@@ -10,7 +10,7 @@ series: claude-code
 series_index: 13
 description: "Claude Code の設定システムは、5 層の優先順位によって企業統制・チーム協業・個人カスタマイズのバランスを実現します。本記事では設定スコープ、権限ルール、サンドボックス分離、プラグインシステムなどのコアメカニズムを詳しく解説します。"
 cover: /img/covers/claude-core.webp
-source_url: https://code.claude.com/docs/zh-CN/settings
+source_url: https://code.claude.com/docs/ja/settings
 ---
 
 > 💬 hippo：本記事は Claude Code 公式ドキュメント精読シリーズの 1 本です。
@@ -380,6 +380,6 @@ Claude Code の設定システムは、5 層の優先順位によって「企業
 
 ---
 
-*本記事は [Claude Code 設定 - Claude Code 公式ドキュメント](https://code.claude.com/docs/zh-CN/settings) の精読をもとにまとめています*
+*本記事は [Claude Code 設定 - Claude Code 公式ドキュメント](https://code.claude.com/docs/ja/settings) の精読をもとにまとめています*
 
 *最終更新：2026-04-09*

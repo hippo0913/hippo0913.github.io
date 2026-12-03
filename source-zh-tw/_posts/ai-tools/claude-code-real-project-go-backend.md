@@ -28,28 +28,28 @@ cover: /img/covers/claude-practice.webp
 **反面 CLAUDE.md**（太籠統，Claude 會反覆追問你）：
 
 ```markdown
-# 项目
-Go 后端项目，代码写好一点。
+# 專案
+Go 後端專案，程式碼寫好一點。
 ```
 
 **正面 CLAUDE.md**（具體、可執行）：
 
 ```markdown
-# 项目信息
-- 语言: Go 1.22
+# 專案資訊
+- 語言: Go 1.22
 - 框架: Gin
-- 数据库: PostgreSQL (GORM)
-- 项目结构: 按 handler / service / repository / model 分层
+- 資料庫: PostgreSQL (GORM)
+- 專案結構: 依 handler / service / repository / model 分層
 
-# 代码规范
-- 错误处理: 使用 internal/errors 包的自定义错误类型
-- 日志: 使用 internal/logger，不直接用 fmt.Println
-- 命名: Go 标准命名规范，handler 用 XxxHandler，service 用 XxxService
+# 程式碼規範
+- 錯誤處理: 使用 internal/errors 套件的自訂錯誤型別
+- 日誌: 使用 internal/logger，不直接用 fmt.Println
+- 命名: Go 標準命名規範，handler 用 XxxHandler，service 用 XxxService
 
-# 注意事项
-- 所有 API 必须经过 auth 中间件
-- 数据库操作通过 repository 层，handler 不直接调 GORM
-- 配置项从环境变量读取，不硬编码
+# 注意事項
+- 所有 API 必須經過 auth 中介軟體
+- 資料庫操作透過 repository 層，handler 不直接呼叫 GORM
+- 設定項目從環境變數讀取，不硬編碼
 ```
 
 差別在於：泛泛的「寫好程式碼」沒用，具體的「所有 API 必須經過 auth 中介軟體」才能約束 Claude 的行為。這份 CLAUDE.md 花了我 10 分鐘，但後續每一步都省下了反覆溝通的時間。

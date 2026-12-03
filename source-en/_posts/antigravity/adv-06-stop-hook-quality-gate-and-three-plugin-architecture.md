@@ -7,7 +7,7 @@ tags:
   - Gemini
   - Engineering
 categories:
-  - Antigravity Engineering
+  - Antigravity
 series: antigravity-advanced
 series_index: 6
 description: "Running Antigravity CLI across a desktop devbox, headless Linux cloud hosts, and multiple repositories: enforcing code quality with a <1s incremental Stop gate and transcriptPath infinite-loop guard, splitting global config into three native plugins with one-line strip_keys per-host toggles, and evaluating agy-usage and read-only Sidecars with disciplined trade-offs."

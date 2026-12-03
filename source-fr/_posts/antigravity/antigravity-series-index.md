@@ -127,7 +127,7 @@ flowchart TD
 
 Si vous souhaitez passer les fondamentaux pour plonger directement dans les scripts réels et les retours post-mortem autour de la CLI `agy` — isolation multi-dépôts, SSH, proxy MCP à chargement différé pour serveurs lourds, groupes d'onglets Chrome par session et sauvegarde multi-machines —, poursuivez avec la série sœur déjà complète :
 
-- 👉 [Google Antigravity (AGY) · Ingénierie en pratique — Sommaire (5 articles)](/fr/2026/11/28/antigravity/antigravity-advanced-series-index/)
+- 👉 [Google Antigravity (AGY) · Ingénierie en pratique — Sommaire (6 articles)](/fr/2026/11/28/antigravity/antigravity-advanced-series-index/)
 
 👉 Premier article : [Prendre en main Google Antigravity (AGY) : quatre points d'entrée, structure des répertoires et mécanismes clés](/fr/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
 
