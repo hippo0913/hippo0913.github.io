@@ -16,6 +16,11 @@
       "source_sha256": "bc75a1b453d8f7f305122b4020053f28a16dacd494fb3d0534d7b7b7df71eb51",
       "target_sha256": "812a2f36520f5d27db2aea4b2f6704dbaa1596a00d95ff2b0d2c0d32f4a0af36",
       "synced_at": "2026-12-03T06:11:01Z"
+    },
+    "antigravity/antigravity-series-index.md": {
+      "source_sha256": "92cd0f45811a71ff26295701a51dbfff9c3cd3ba4b5bdc6fd0d6e64e14d3fd30",
+      "target_sha256": "12028ada189001a3a99911bf8bb6ccd982945e0c5a2ed4404bcdca9585f05ef0",
+      "synced_at": "2026-12-03T06:16:38Z"
     }
   }
 }
