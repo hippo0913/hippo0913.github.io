@@ -65,6 +65,12 @@ const LOCALES = [
       prevPage: '上一页',
       closeSearch: '关闭搜索',
       openDiagram: '在新标签页打开图表'
+    },
+    pageLabel: '第 {n} 页',
+    error404: {
+      title: '404 - 页面未找到 | 小河马的博客',
+      subtitle: '页面走丢了，回首页看看技术笔记吧',
+      backHome: '返回首页'
     }
   },
   {
@@ -105,6 +111,12 @@ const LOCALES = [
       prevPage: 'Previous page',
       closeSearch: 'Close search',
       openDiagram: 'Open diagram in new tab'
+    },
+    pageLabel: 'Page {n}',
+    error404: {
+      title: "404 - Page Not Found | Hippo's Tech Blog",
+      subtitle: 'This page could not be found. Return to the homepage to explore engineering notes.',
+      backHome: 'Back to Home'
     }
   },
   {
@@ -145,6 +157,12 @@ const LOCALES = [
       prevPage: '前のページ',
       closeSearch: '検索を閉じる',
       openDiagram: '新しいタブで図を開く'
+    },
+    pageLabel: '{n}ページ',
+    error404: {
+      title: '404 - ページが見つかりません | Hippoの技術ブログ',
+      subtitle: 'お探しのページは見つかりませんでした。ホームから技術記事をご覧ください。',
+      backHome: 'ホームに戻る'
     }
   },
   {
@@ -185,6 +203,12 @@ const LOCALES = [
       prevPage: '이전 페이지',
       closeSearch: '검색 닫기',
       openDiagram: '새 탭에서 다이어그램 열기'
+    },
+    pageLabel: '{n}페이지',
+    error404: {
+      title: '404 - 페이지를 찾을 수 없습니다 | Hippo의 기술 블로그',
+      subtitle: '요청하신 페이지를 찾을 수 없습니다. 홈으로 돌아가 기술 글을 확인해 보세요.',
+      backHome: '홈으로 돌아가기'
     }
   },
   {
@@ -225,6 +249,12 @@ const LOCALES = [
       prevPage: '上一頁',
       closeSearch: '關閉搜尋',
       openDiagram: '在新分頁開啟圖表'
+    },
+    pageLabel: '第 {n} 頁',
+    error404: {
+      title: '404 - 找不到頁面 | 小河馬的部落格',
+      subtitle: '頁面走丟了，回首頁看看技術筆記吧',
+      backHome: '返回首頁'
     }
   },
   {
@@ -266,6 +296,12 @@ const LOCALES = [
       prevPage: 'Página anterior',
       closeSearch: 'Cerrar búsqueda',
       openDiagram: 'Abrir diagrama en una nueva pestaña'
+    },
+    pageLabel: 'Página {n}',
+    error404: {
+      title: '404 - Página no encontrada | Blog Técnico de Hippo',
+      subtitle: 'No se pudo encontrar esta página. Vuelve al inicio para explorar las notas técnicas.',
+      backHome: 'Volver al inicio'
     }
   },
   {
@@ -307,6 +343,12 @@ const LOCALES = [
       prevPage: 'Page précédente',
       closeSearch: 'Fermer la recherche',
       openDiagram: 'Ouvrir le diagramme dans un nouvel onglet'
+    },
+    pageLabel: 'Page {n}',
+    error404: {
+      title: "404 - Page introuvable | Blog Technique d'Hippo",
+      subtitle: "Cette page est introuvable. Retournez à l'accueil pour parcourir les articles techniques.",
+      backHome: "Retour à l'accueil"
     }
   }
 ]

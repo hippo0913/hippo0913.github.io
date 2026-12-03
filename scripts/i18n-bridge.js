@@ -180,7 +180,7 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
   let seriesNavId = null
   html = html.replace(seriesNavHeadingRe, (match, idAttr, idVal, restAttrs, inner) => {
     const plain = inner.replace(/<[^>]+>/g, '').trim()
-    if (/^(系列导航|系列導覽|系列導航|Series Navigation|シリーズナビゲーション|シリーズ案内|シリーズ一覧|시리즈 내비게이션|시리즈 안내|Navegación (?:de|en) la serie|Navigation (?:de|dans) la série)$/i.test(plain)) {
+    if (/^(系列导航|系列導覽|系列導航|Series Navigation|シリーズナビゲーション|連載ナビゲーション|シリーズ案内|シリーズ一覧|시리즈 내비게이션|시리즈 탐색|시리즈 안내|Navegación (?:de|en) la serie|Navigation (?:de|dans) la série)$/i.test(plain)) {
       seriesNavId = idVal
       if (/class="/i.test(restAttrs)) {
         return `<h2${idAttr}${restAttrs.replace(/class="/i, 'class="series-nav-heading ')}>${inner}</h2>`
@@ -236,12 +236,13 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
         }
       }
       if (Object.keys(targetMap).length > 0) {
+        const safeTargetMap = JSON.stringify(targetMap).replace(/<\//g, '<\\/')
         autoRedirectBlock =
-          `if(!pref&&!/bot|crawl|spider|slurp|bingpreview|lighthouse|headless|facebookexternalhit|twitterbot|whatsapp|telegrambot|slackbot|duckduckbot|yandex|baiduspider|sogou|bytespider|gptbot|claudebot|google-inspectiontool/i.test(navigator.userAgent||'')){` +
-          `var M=${JSON.stringify(targetMap)},ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''],nonZh=false,dst='';` +
+          `if(!pref&&!/bot|crawl|spider|slurp|bingpreview|lighthouse|headless|facebookexternalhit|twitterbot|whatsapp|telegrambot|slackbot|duckduckbot|yandex|baiduspider|sogou|bytespider|gptbot|claudebot|google-inspectiontool|yeti|daum|line|kakao|micromessenger|wechat|pinterest|discordbot|embedly|oai-searchbot|perplexitybot|amazonbot/i.test(navigator.userAgent||'')){` +
+          `var M=${safeTargetMap},ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''],nonZh=false,dst='';` +
           `for(var i=0;i<ls.length;i++){var l=String(ls[i]||'').toLowerCase();if(!l)continue;` +
           `if(/^zh-(tw|hk|mo|hant)/.test(l)){if(M['zh-TW']){dst=M['zh-TW'];}break;}` +
-          `if(/^zh\\b|^zh-/.test(l)){break;}` +
+          `if(/^zh\\b|^zh-/.test(l)){nonZh=false;break;}` +
           `nonZh=true;` +
           `var p=l.split('-')[0];` +
           `if(M[p]){dst=M[p];break;}` +
@@ -252,9 +253,38 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
       }
     }
 
+    // 跨语种切换必须绕过 PJAX 强制整页跳转，确保 <html lang>、#local-search、#sidebar 与 GLOBAL_CONFIG 完整切换
     headParts.push(
-      `<script>(function(){try{var k='hippo_lang_pref',pref=localStorage.getItem(k);${autoRedirectBlock}document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-lang-switch]');if(a){try{localStorage.setItem(k,a.getAttribute('data-lang-switch'));}catch(_){}}},true);}catch(_){}})();</script>`
+      `<script>(function(){try{var k='hippo_lang_pref',pref=localStorage.getItem(k);${autoRedirectBlock}document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-lang-switch]');if(!a)return;try{localStorage.setItem(k,a.getAttribute('data-lang-switch'));}catch(_){}if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0&&a.href){e.preventDefault();e.stopImmediatePropagation();location.assign(a.href);}},true);}catch(_){}})();</script>`
     )
+
+    // 4. 根目录 404.html 多语种 SEO 修正 + 按访问路径前缀客户端本地化
+    if (curLoc.isDefault && relRoute === '/404.html') {
+      html = html
+        .replace(/<title>[\s\S]*?<\/title>/i, `<title>${curLoc.error404.title}</title>`)
+        .replace(/<link\s+rel="canonical"[^>]*>\s*/i, '')
+      headParts.push('<meta name="robots" content="noindex">')
+
+      const errMap = {}
+      for (const loc of LOCALES) {
+        errMap[loc.code] = {
+          prefix: loc.prefix,
+          home: buildLocalizedHref(loc, '/'),
+          title: loc.error404.title,
+          subtitle: loc.error404.subtitle,
+          backHome: loc.error404.backHome
+        }
+      }
+      const safeErrMap = JSON.stringify(errMap).replace(/<\//g, '<\\/')
+      html = html.replace(
+        /(<div class="error_subtitle">[\s\S]*?<\/div>)/i,
+        `$1<a class="error-home-btn" href="/">${curLoc.error404.backHome}</a>`
+      )
+      html = html.replace(
+        '</body>',
+        `<script>(function(){try{var E=${safeErrMap},p=location.pathname||'',code='zh-CN';for(var c in E){if(E[c].prefix&&(p===E[c].prefix||p.indexOf(E[c].prefix+'/')===0)){code=c;break;}}if(code==='zh-CN'){var pref=localStorage.getItem('hippo_lang_pref');if(pref&&E[pref]&&p.indexOf('/20')!==0)code=pref;}var cfg=E[code];if(!cfg)return;document.documentElement.lang=code;document.title=cfg.title;var sub=document.querySelector('.error_subtitle');if(sub)sub.textContent=cfg.subtitle;var btn=document.querySelector('.error-home-btn');if(btn){btn.textContent=cfg.backHome;btn.setAttribute('href',cfg.home);}}catch(_){}})();</script>\n</body>`
+      )
+    }
 
     html = html.replace('</head>', `${headParts.join('\n')}\n</head>`)
   }

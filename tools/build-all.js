@@ -4,7 +4,7 @@
 const fs = require('fs')
 const path = require('path')
 const { spawnSync } = require('child_process')
-const { LOCALES } = require('../scripts/i18n-locales')
+const { SITE_ORIGIN, LOCALES } = require('../scripts/i18n-locales')
 
 const REPO_ROOT = path.resolve(__dirname, '..')
 const HEXO_BIN = path.join(REPO_ROOT, 'node_modules', '.bin', 'hexo')
@@ -40,6 +40,18 @@ function runHexo(args) {
   }
 }
 
+function normalizeLocaleSitemap(loc) {
+  if (loc.isDefault || !loc.prefix) return
+  const sitemapPath = path.join(REPO_ROOT, loc.publicDir, 'sitemap.xml')
+  if (!fs.existsSync(sitemapPath)) return
+  const raw = fs.readFileSync(sitemapPath, 'utf8')
+  const bareLoc = `<loc>${SITE_ORIGIN}${loc.prefix}</loc>`
+  const fixedLoc = `<loc>${SITE_ORIGIN}${loc.prefix}/</loc>`
+  if (raw.includes(bareLoc)) {
+    fs.writeFileSync(sitemapPath, raw.split(bareLoc).join(fixedLoc), 'utf8')
+  }
+}
+
 function main() {
   const { langs, cleanOnly } = parseArgs(process.argv.slice(2))
   const targets = langs
@@ -59,6 +71,9 @@ function main() {
     const t0 = Date.now()
     console.log(`\n=== [${loc.code}] hexo ${args.join(' ')} ===`)
     runHexo(args)
+    if (!cleanOnly) {
+      normalizeLocaleSitemap(loc)
+    }
     const sec = ((Date.now() - t0) / 1000).toFixed(2)
     console.log(`=== [${loc.code}] done in ${sec}s ===`)
   }

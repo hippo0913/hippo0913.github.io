@@ -17,7 +17,12 @@ function safeJsonLd(obj) {
 }
 
 function escapeAttr(str) {
-  return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
 }
 
 /**
@@ -25,9 +30,10 @@ function escapeAttr(str) {
  * 1. 移除非首页/非文章页遗留的空 JSON-LD 标签；
  * 2. 为文章页 BlogPosting 补全 description/inLanguage/mainEntityOfPage/publisher，并注入 BreadcrumbList；
  * 3. 为首页前 2 张首屏封面解除 loading='lazy' 并标记 fetchpriority="high"；
- * 4. 补齐分页箭头、站内搜索输入框/关闭按钮及 Mermaid 按钮的 aria-label 与 id/name。
+ * 4. 补齐分页箭头、站内搜索输入框/关闭按钮及 Mermaid 按钮的 aria-label 与 id/name；
+ * 5. 对分页与年月归档薄内容页注入 noindex, follow 并在 <title> 追加本地化页码去重。
  */
-hexo.extend.filter.register('after_render:html', function (html) {
+hexo.extend.filter.register('after_render:html', function (html, data) {
   if (typeof html !== 'string' || !html) return html
 
   const curLoc = getLocaleByLanguage(hexo.config.language)
@@ -130,11 +136,33 @@ hexo.extend.filter.register('after_render:html', function (html) {
     /<button\s+class="search-close-button"(?![^>]*aria-label=)/gi,
     `<button class="search-close-button" aria-label="${escapeAttr(a11y.closeSearch)}"`
   )
-  const openDiagramJs = JSON.stringify(a11y.openDiagram)
+  const openDiagramJs = JSON.stringify(a11y.openDiagram).replace(/<\//g, '<\\/')
   html = html.replace(
     /btn\.className\s*=\s*'mermaid-open-btn'/g,
     `btn.className = 'mermaid-open-btn'; btn.setAttribute('aria-label', ${openDiagramJs}); btn.title = ${openDiagramJs}`
   )
+
+  // 5. 分页页（/page/N/）与年月归档页（/archives/YYYY/）注入 noindex, follow + 分页标题去重
+  const rawPath = String((data && data.path) || '').replace(/\\/g, '/').replace(/^\/+/, '')
+  const pageMatch = rawPath.match(/(?:^|\/)page\/(\d+)\//)
+  const isPaginated = Boolean(pageMatch && Number(pageMatch[1]) > 1)
+  const isDateArchive = /^archives\/\d{4}\//.test(rawPath)
+
+  if ((isPaginated || isDateArchive) && html.includes('</head>') && !/<meta\s+name="robots"/i.test(html)) {
+    html = html.replace('</head>', '<meta name="robots" content="noindex, follow">\n</head>')
+  }
+
+  if (isPaginated && curLoc.pageLabel) {
+    const pageSuffix = curLoc.pageLabel.replace('{n}', pageMatch[1])
+    html = html.replace(/<title>([\s\S]*?)<\/title>/i, (match, titleText) => {
+      if (titleText.includes(pageSuffix)) return match
+      const sepIdx = titleText.lastIndexOf(' | ')
+      if (sepIdx > 0) {
+        return `<title>${titleText.slice(0, sepIdx)} - ${pageSuffix}${titleText.slice(sepIdx)}</title>`
+      }
+      return `<title>${titleText} - ${pageSuffix}</title>`
+    })
+  }
 
   return html
 }, 20)

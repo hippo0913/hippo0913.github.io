@@ -37,6 +37,9 @@
   --search-bg: #161b22;
   --search-input-color: #e6edf3;
   --search-a-color: #e6edf3;
+  --btn-bg: #21262d;
+  --btn-color: #e6edf3;
+  --btn-hover-color: #2563eb;
   --card-box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   --card-hover-box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
   --blockquote-color: #9ca3af;
@@ -64,9 +67,11 @@
   border: 1px solid var(--card-border-color);
 }
 
-/* 固定导航栏微调：浅/暗色均保持通透冷灰底与极细底边 */
-#page-header.nav-fixed #nav {
+/* 固定导航栏微调：浅/暗色均保持通透冷灰底与极细底边，消除首屏未滚动跳变 */
+#page-header.nav-fixed #nav,
+#page-header.not-top-img #nav {
   background: rgba(248, 250, 252, 0.86);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(226, 232, 240, 0.85);
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
 }
@@ -74,8 +79,41 @@
 [data-theme="dark"] #page-header.nav-fixed #nav,
 [data-theme="dark"] #page-header.not-top-img #nav {
   background: rgba(13, 17, 23, 0.86);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid rgba(48, 54, 61, 0.85);
   box-shadow: none;
+}
+
+/* 顶部导航下拉菜单：修复浅色“蓝底黑字”与暗色无边框融底，并支持键盘 focus-within */
+#nav .menus_items .menus_item:focus-within .menus_item_child {
+  display: block;
+}
+
+#nav .menus_items .menus_item .menus_item_child {
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border-color);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.14);
+}
+
+#nav .menus_items .menus_item .menus_item_child li:hover {
+  background: rgba(37, 99, 235, 0.1);
+}
+
+#nav .menus_items .menus_item .menus_item_child li:hover a {
+  color: #2563eb !important;
+}
+
+[data-theme="dark"] #nav .menus_items .menus_item .menus_item_child {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+}
+
+[data-theme="dark"] #nav .menus_items .menus_item .menus_item_child li:hover {
+  background: rgba(59, 130, 246, 0.16);
+}
+
+[data-theme="dark"] #nav .menus_items .menus_item .menus_item_child li:hover a {
+  color: #93c5fd !important;
 }
 
 /* 侧边栏个人名片 GitHub 按钮：浅/暗色均保持清晰边框、高对比度与柔和悬停 */
@@ -288,15 +326,30 @@
   border-color: rgba(96, 165, 250, 0.42);
 }
 
-/* 精准高亮首页置顶的 4 篇系列目录卡片 */
+/* 精准高亮首页置顶的 4 篇系列目录卡片（伪元素盖在封面边缘之上，避免被 .post_cover 遮挡或移动端断层） */
 #recent-posts .recent-post-item:has(.article-title .sticky) {
+  position: relative;
   border-color: rgba(37, 99, 235, 0.28);
-  box-shadow: inset 3px 0 0 #2563eb, var(--card-box-shadow);
+}
+
+#recent-posts .recent-post-item:has(.article-title .sticky)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 3px;
+  background: #2563eb;
+  z-index: 2;
+  pointer-events: none;
 }
 
 [data-theme="dark"] #recent-posts .recent-post-item:has(.article-title .sticky) {
   border-color: rgba(59, 130, 246, 0.38);
-  box-shadow: inset 3px 0 0 #3b82f6, var(--card-box-shadow);
+}
+
+[data-theme="dark"] #recent-posts .recent-post-item:has(.article-title .sticky)::before {
+  background: #3b82f6;
 }
 
 #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky {
@@ -516,6 +569,103 @@ html[lang="fr"] #recent-posts .recent-post-item > .recent-post-info > .article-t
   color: #93c5fd;
 }
 
+[data-theme="dark"] #post .tag_share .post-meta__tags {
+  color: #60a5fa;
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+[data-theme="dark"] #post .tag_share .post-meta__tags:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+[data-theme="dark"] #post .post-copyright .post-copyright-meta {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] #post .post-copyright:hover {
+  box-shadow: none;
+  border-color: #484f58;
+}
+
+[data-theme="dark"] .search-dialog .search-nav,
+[data-theme="dark"] .search-dialog .search-result-list .search-result-title:hover,
+[data-theme="dark"] #recent-posts .recent-post-item > .recent-post-info > .article-title:hover,
+[data-theme="dark"] #aside-content .aside-list > .aside-list-item .content > .title:hover,
+[data-theme="dark"] .article-sort-item-title:hover {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] #rightside > div > button:hover,
+[data-theme="dark"] #rightside > div > a:hover,
+[data-theme="dark"] #pagination .page-number:hover {
+  color: #ffffff;
+}
+
+/* Mermaid 查看按钮高对比度重绘与移动端防竖向滚动劫持 */
+#article-container .mermaid-wrap .mermaid-open-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+#article-container .mermaid-wrap .mermaid-open-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+#article-container .mermaid-wrap .mermaid-open-btn:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] #article-container .mermaid-wrap .mermaid-open-btn {
+  background: #21262d;
+  color: #e6edf3;
+  border-color: #30363d;
+}
+
+[data-theme="dark"] #article-container .mermaid-wrap .mermaid-open-btn:hover {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #3b82f6;
+}
+
+/* 无上下篇（独立文章）时隐藏空翻页容器；404 返回首页按钮 */
+#pagination.pagination-post:empty {
+  display: none;
+}
+
+.error-content .error-home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 18px;
+  padding: 8px 20px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.94em;
+  font-weight: 500;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.error-content .error-home-btn:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
 /* ==========================================================================
    8. 文章页顶部 2px 极细阅读进度条
    ========================================================================== */
@@ -663,5 +813,14 @@ html[lang="fr"] #recent-posts .recent-post-item > .recent-post-info > .article-t
   #article-container h2#系列导航 + ul,
   #article-container h2.series-nav-heading + ul {
     padding: 4px 14px 12px;
+  }
+
+  #article-container .mermaid-wrap > svg {
+    touch-action: pan-y !important;
+  }
+
+  #article-container .mermaid-wrap .mermaid-open-btn {
+    width: 36px;
+    height: 36px;
   }
 }

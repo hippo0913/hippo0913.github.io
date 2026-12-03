@@ -43,13 +43,17 @@
   }
 }
 
-/* 对齐宽屏下顶部文章标题区与正文容器左右边缘 */
-html:not(.hide-aside) #body-wrap:has(#post) #page-header.post-bg #post-info {
-  max-width: min(94vw, 1320px);
-}
+/* 对齐宽屏下顶部文章标题区与正文容器左右边缘（Butterfly 的居中在 #post-info > * 上） */
+@media (min-width: 769px) {
+  html:not(.hide-aside) #body-wrap:has(#post) #page-header.post-bg #post-info > * {
+    max-width: min(94vw, 1320px) !important;
+    padding: 0 15px;
+  }
 
-html.hide-aside #body-wrap:has(#post) #page-header.post-bg #post-info {
-  max-width: min(92vw, 960px);
+  html.hide-aside #body-wrap:has(#post) #page-header.post-bg #post-info > * {
+    max-width: min(92vw, 960px) !important;
+    padding: 0 15px;
+  }
 }
 
 #body-wrap:has(#post) #article-container {

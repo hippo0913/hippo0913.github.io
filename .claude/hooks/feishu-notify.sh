@@ -38,50 +38,42 @@ if [ -z "$WEBHOOK_URL" ]; then
   exit 0
 fi
 
-curl -s -X POST "$WEBHOOK_URL" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "msg_type": "interactive",
-    "card": {
-      "config": {
-        "wide_screen_mode": true
+PAYLOAD=$(jq -n \
+  --arg timestamp "$TIMESTAMP" \
+  --arg tool_count "$TOOL_COUNT" \
+  --arg last_message "$LAST_MESSAGE" \
+  '{
+    msg_type: "interactive",
+    card: {
+      config: { wide_screen_mode: true },
+      header: {
+        title: { tag: "plain_text", content: "✅ Claude Code 任务完成" },
+        template: "green"
       },
-      "header": {
-        "title": {
-          "tag": "plain_text",
-          "content": "✅ Claude Code 任务完成"
-        },
-        "template": "green"
-      },
-      "elements": [
+      elements: [
         {
-          "tag": "div",
-          "fields": [
+          tag: "div",
+          fields: [
             {
-              "is_short": true,
-              "text": {
-                "tag": "lark_md",
-                "content": "**时间**\n'"$TIMESTAMP"'"
-              }
+              is_short: true,
+              text: { tag: "lark_md", content: ("**时间**\n" + $timestamp) }
             },
             {
-              "is_short": true,
-              "text": {
-                "tag": "lark_md",
-                "content": "**工具调用**\n'"$TOOL_COUNT"' 次"
-              }
+              is_short: true,
+              text: { tag: "lark_md", content: ("**工具调用**\n" + $tool_count + " 次") }
             }
           ]
         },
         {
-          "tag": "div",
-          "text": {
-            "tag": "lark_md",
-            "content": "**任务内容**\n'"$LAST_MESSAGE"'"
-          }
+          tag: "div",
+          text: { tag: "lark_md", content: ("**任务内容**\n" + $last_message) }
         }
       ]
     }
-  }' > /dev/null 2>&1
+  }')
+
+curl -s -X POST "$WEBHOOK_URL" \
+  -H "Content-Type: application/json" \
+  -d "$PAYLOAD" > /dev/null 2>&1
 
 exit 0
