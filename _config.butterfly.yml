@@ -29,6 +29,7 @@ menu:
   标签: /tags/ || fas fa-tags
   资源: /claude-code-resources/ || fas fa-compass
   关于: /about/ || fas fa-user
+  EN: /en/ || fas fa-globe
 
 # --------------------------------------
 # Code Blocks Settings

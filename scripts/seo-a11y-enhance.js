@@ -26,6 +26,8 @@ function safeJsonLd(obj) {
 hexo.extend.filter.register('after_render:html', function (html, data) {
   if (typeof html !== 'string' || !html) return html
 
+  const isEn = hexo.config.language === 'en'
+
   // 1. 移除空的 JSON-LD script 标签
   html = html.replace(/<script\s+type="application\/ld\+json">\s*<\/script>/gi, '')
 
@@ -43,7 +45,7 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
           if (ld['@type'] !== 'BlogPosting') return match
 
           if (description && !ld.description) ld.description = description
-          ld.inLanguage = 'zh-CN'
+          ld.inLanguage = isEn ? 'en' : 'zh-CN'
           if (ld.url) {
             ld.mainEntityOfPage = { '@type': 'WebPage', '@id': ld.url }
           }
@@ -56,7 +58,7 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
           }
 
           const items = [
-            { '@type': 'ListItem', position: 1, name: '首页', item: `${SITE_URL}/` }
+            { '@type': 'ListItem', position: 1, name: isEn ? 'Home' : '首页', item: isEn ? `${SITE_URL}/en/` : `${SITE_URL}/` }
           ]
           if (catMatch) {
             const catPath = catMatch[1].startsWith('http') ? catMatch[1] : `${SITE_URL}${catMatch[1]}`
@@ -108,23 +110,23 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
   // 4. 分页箭头、站内搜索框与 Mermaid 按钮的无障碍标签补齐
   html = html.replace(
     /<a\s+class="extend next"(?![^>]*aria-label=)/gi,
-    '<a class="extend next" aria-label="下一页"'
+    `<a class="extend next" aria-label="${isEn ? 'Next page' : '下一页'}"`
   )
   html = html.replace(
     /<a\s+class="extend prev"(?![^>]*aria-label=)/gi,
-    '<a class="extend prev" aria-label="上一页"'
+    `<a class="extend prev" aria-label="${isEn ? 'Previous page' : '上一页'}"`
   )
   html = html.replace(
-    /<input\s+placeholder="搜索文章"\s+type="text"\s*\/?>/gi,
-    '<input id="local-search-input" name="q" aria-label="搜索文章" placeholder="搜索文章" type="text"/>'
+    /<input\s+placeholder="([^"]+)"\s+type="text"\s*\/?>/gi,
+    '<input id="local-search-input" name="q" aria-label="$1" placeholder="$1" type="text"/>'
   )
   html = html.replace(
     /<button\s+class="search-close-button"(?![^>]*aria-label=)/gi,
-    '<button class="search-close-button" aria-label="关闭搜索"'
+    `<button class="search-close-button" aria-label="${isEn ? 'Close search' : '关闭搜索'}"`
   )
   html = html.replace(
     /btn\.className\s*=\s*'mermaid-open-btn'/g,
-    "btn.className = 'mermaid-open-btn'; btn.setAttribute('aria-label', '在新标签页打开图表'); btn.title = '在新标签页打开图表'"
+    `btn.className = 'mermaid-open-btn'; btn.setAttribute('aria-label', '${isEn ? 'Open diagram in new tab' : '在新标签页打开图表'}'); btn.title = '${isEn ? 'Open diagram in new tab' : '在新标签页打开图表'}'`
   )
 
   return html

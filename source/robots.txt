@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://hippo0913.com/sitemap.xml
+Sitemap: https://hippo0913.com/en/sitemap.xml

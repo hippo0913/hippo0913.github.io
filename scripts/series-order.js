@@ -1,23 +1,36 @@
 'use strict'
 
-const SERIES_TITLES = {
+const SERIES_TITLES_ZH = {
   'antigravity': 'Antigravity 实战笔记',
   'antigravity-advanced': 'Antigravity 工程化实战',
   'claude-code': 'Claude Code 入门到上手',
   'claude-code-advanced': 'Claude Code 实战进阶'
 }
 
+const SERIES_TITLES_EN = {
+  'antigravity': 'Antigravity Field Guide',
+  'antigravity-advanced': 'Antigravity Engineering',
+  'claude-code': 'Claude Code Complete Guide',
+  'claude-code-advanced': 'Claude Code in Practice'
+}
+
+function getSeriesTitles() {
+  return hexo.config.language === 'en' ? SERIES_TITLES_EN : SERIES_TITLES_ZH
+}
+
 function normalizeSeriesName(raw) {
-  return SERIES_TITLES[raw] || raw
+  const map = getSeriesTitles()
+  return map[raw] || raw
 }
 
 /**
- * 在文章渲染前将英文 series slug 映射为可读中文专栏名，
+ * 在文章渲染前将英文 series slug 映射为可读专栏名（按站点语言自适应），
  * 让 Butterfly 侧边栏 card_post_series 标题与分组键自动对齐。
  */
 hexo.extend.filter.register('before_post_render', data => {
-  if (data && data.series && SERIES_TITLES[data.series]) {
-    data.series = SERIES_TITLES[data.series]
+  const map = getSeriesTitles()
+  if (data && data.series && map[data.series]) {
+    data.series = map[data.series]
   }
   return data
 })

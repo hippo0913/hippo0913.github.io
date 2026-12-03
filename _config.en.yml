@@ -1,0 +1,73 @@
+# English Sub-site Configuration (merged on top of _config.yml via: hexo generate --config _config.yml,_config.en.yml)
+
+title: "Hippo's Tech Blog"
+subtitle: "AI Agent · Google Antigravity · Claude Code Engineering Notes"
+description: "Practical engineering notes on Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, and multi-agent workflows."
+keywords: "Google Antigravity, AGY, Claude Code, AI Agent, MCP, Skills, Hooks, Gemini, Engineering Notes"
+language: en
+
+url: https://hippo0913.com/en
+root: /en/
+source_dir: source-en
+public_dir: public/en
+
+sitemap:
+  path: sitemap.xml
+  rel: true
+
+feed:
+  enable: true
+  type: atom
+  path: atom.xml
+  limit: 30
+  content: false
+  content_limit: 200
+  order_by: -date
+
+search:
+  path: search.json
+  field: post
+  content: false
+
+theme_config:
+  error_404:
+    enable: false
+
+  noticeOutdate:
+    enable: true
+    style: flat
+    limit_day: 365
+    position: top
+    message_prev: "This article was last updated "
+    message_next: " days ago. Some details may have evolved."
+
+  footer:
+    custom_text: '<div class="footer-links"><a href="/en/atom.xml" target="_blank" rel="noopener"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a><a href="/en/sitemap.xml" target="_blank" rel="noopener"><i class="fas fa-sitemap" aria-hidden="true"></i> Sitemap</a><a href="https://github.com/hippo0913" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></div>'
+
+  aside:
+    card_author:
+      enable: true
+      description: "AI Agent Engineering Practitioner · Real-world Google Antigravity & Claude Code Workflows"
+      button:
+        enable: true
+        icon: fab fa-github
+        text: GitHub Profile
+        link: https://github.com/hippo0913
+    card_announcement:
+      enable: true
+      content: >-
+        <div class="announcement-intro">Real-world engineering notes on <strong>Google Antigravity (AGY)</strong> and <strong>Claude Code</strong>. English editions are rolling out progressively:</div>
+        <ul class="announcement-links">
+          <li><a href="/en/2026/11/28/antigravity/antigravity-advanced-series-index/">Antigravity Engineering (6-Part Index)</a></li>
+          <li><a href="/">Browse full 70-post Chinese archive →</a></li>
+        </ul>
+
+  giscus:
+    option:
+      data-lang: en
+
+  structured_data:
+    enable: true
+    alternate_name:
+      - Hippo Tech Blog
+      - hippo0913
