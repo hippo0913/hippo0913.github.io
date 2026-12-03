@@ -120,7 +120,8 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
       )
   }
 
-  // 2. 计算语言切换目标地址
+  // 2. 计算语言切换目标地址并标注 data-lang-switch
+  const targetLang = isEn ? 'zh' : 'en'
   const targetHref = isEn
     ? (isPaired ? relRoute : '/')
     : (isPaired ? (relRoute === '/' ? '/en/' : `/en${relRoute}`) : '/en/')
@@ -128,19 +129,32 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
   // 替换带 fa-globe 图标的语言切换链接（同时覆盖桌面顶栏和移动端侧栏）
   html = html.replace(
     /<a(\s+class="site-page[^"]*"\s+)href="[^"]*"([^>]*)>(\s*<i[^>]*fa-globe[^>]*><\/i>)/gi,
-    `<a$1href="${targetHref}"$2>$3`
+    `<a$1href="${targetHref}" data-lang-switch="${targetLang}"$2>$3`
   )
 
-  // 3. 注入 hreflang alternate 声明（仅对已成对存在的双语页面）
-  if (isPaired && html.includes('</head>')) {
-    const zhUrl = `${SITE_ORIGIN}${relRoute}`
-    const enUrl = relRoute === '/' ? `${SITE_ORIGIN}/en/` : `${SITE_ORIGIN}/en${relRoute}`
-    const hreflangTags = [
-      `<link rel="alternate" hreflang="zh-CN" href="${zhUrl}">`,
-      `<link rel="alternate" hreflang="en" href="${enUrl}">`,
-      `<link rel="alternate" hreflang="x-default" href="${zhUrl}">`
-    ].join('\n')
-    html = html.replace('</head>', `${hreflangTags}\n</head>`)
+  // 3. 注入 hreflang alternate 声明（仅对已成对存在的双语页面）以及首次访问自动语言分流脚本
+  if (html.includes('</head>')) {
+    const headParts = []
+
+    if (isPaired) {
+      const zhUrl = `${SITE_ORIGIN}${relRoute}`
+      const enUrl = relRoute === '/' ? `${SITE_ORIGIN}/en/` : `${SITE_ORIGIN}/en${relRoute}`
+      headParts.push(
+        `<link rel="alternate" hreflang="zh-CN" href="${zhUrl}">`,
+        `<link rel="alternate" hreflang="en" href="${enUrl}">`,
+        `<link rel="alternate" hreflang="x-default" href="${zhUrl}">`
+      )
+    }
+
+    const autoRedirectBlock = (!isEn && isPaired)
+      ? `if(!pref&&!/bot|crawl|spider|slurp|bingpreview|lighthouse|headless|facebookexternalhit|twitterbot|whatsapp|telegrambot|slackbot|duckduckbot|yandex|baiduspider|sogou|bytespider|gptbot|claudebot|google-inspectiontool/i.test(navigator.userAgent||'')){var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(l&&!/^zh/i.test(l)){location.replace(${JSON.stringify(targetHref)}+location.search+location.hash);return;}}`
+      : ''
+
+    headParts.push(
+      `<script>(function(){try{var k='hippo_lang_pref',pref=localStorage.getItem(k);${autoRedirectBlock}document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-lang-switch]');if(a){try{localStorage.setItem(k,a.getAttribute('data-lang-switch'));}catch(_){}}},true);}catch(_){}})();</script>`
+    )
+
+    html = html.replace('</head>', `${headParts.join('\n')}\n</head>`)
   }
 
   return html
