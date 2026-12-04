@@ -1,0 +1,178 @@
+---
+title: "Ubuntu Workstation Setup · Series Index"
+date: 2026-12-03 18:00:00
+updated: 2026-12-03 22:05:00
+tags:
+  - Linux
+categories:
+  - Linux Tools
+series: ubuntu-gnome
+series_index: 0
+sticky: 5
+description: "A 6-part series index for building an Ubuntu 22.04 / 24.04 daily-driver developer workstation from scratch: GNOME fundamentals, end-to-end dark frosted-glass theming, fonts/IME/terminal/Qt5/editor/Chrome unification, a seamless GRUB-to-lockscreen loop, and a vimplus + clangd terminal IDE."
+cover: /img/ubuntu-gnome/series-cover.webp
+---
+
+I previously published an introductory [Ubuntu 22.04 GNOME Desktop Configuration Guide](/en/2026/04/02/linux-tools/gnome-setup/) covering post-install essentials like extensions, themes, and basic ergonomics. Once you use Ubuntu as a daily-driver development machine for a while, though, a much more frustrating kind of polish gap shows up:
+
+- You enable dark frosted glass across the desktop, only to find Nautilus looking washed-out and over-transparent—completely out of sync with Nemo sitting right next to it.
+- You configure CJK/Latin mixed fonts, yet `fontconfig` keeps getting overridden by system defaults; once fonts finally stick, pressing `Ctrl+C` in Chrome's address bar mysteriously stops working.
+- You finally get GTK apps looking cohesive, then open a Qt5 tool, terminal app, or browser and everything goes off in its own visual direction again.
+- No matter how clean the desktop is, every reboot greets you with a harsh default GRUB menu, Ubuntu's purple GDM login screen, and a mismatched lockscreen—breaking the experience immediately.
+
+This **Ubuntu Workstation Setup** series (6 parts) is a complete engineering walkthrough built around **assembling a daily-driver Linux workstation from scratch: solid GNOME fundamentals, end-to-end visual unification, low-level troubleshooting, a terminal IDE stack, and full reproducibility with rollback**. Tested across both **Ubuntu 22.04 LTS** and **Ubuntu 24.04 LTS**, it covers initial GNOME extension and window-behavior setup, a cohesive **Dark Frosted Glass + day/night sunset-island** visual loop, and a terminal C/C++ environment powered by `vimplus` + `coc.nvim` + `clangd`. Every major change ships with automated backups and one-command `--restore` rollback.
+
+<!-- more -->
+
+---
+
+## At a Glance: Final Setup Recipe
+
+Here is the complete manifest of what lands on disk so you have a clear map of the full stack before making any changes:
+
+| Layer | Component / Area | Final Tested Recipe & Key Parameters | Part |
+| :--- | :--- | :--- | :-: |
+| **Dual-Machine Stack** | OS & Desktop Environment | Primary: Ubuntu 22.04.5 LTS + GNOME 42.9 (X11) + Blur my Shell v47<br>Secondary dev box: Ubuntu 24.04.5 LTS + GNOME 46.0 (X11) + Blur my Shell v78 | All |
+| **GNOME Base & Extensions** | Animations, Extensions & Window Habits | `GNOME_SHELL_SLOWDOWN_FACTOR=0.75`, `Extension Manager`, 14 essential extensions, `edge-tiling` / `center-new-windows` / `list-view`, and X11 vs. Wayland trade-offs | [#1](/en/2026/04/02/linux-tools/gnome-setup/) |
+| **GTK / Shell Theme** | Global Desktop Appearance | `Fluent-round-Dark` (paired with an opaque Nautilus CSS override to eliminate double translucency) | [#2](/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **Icon Theme** | Folders & System Icons | `Colloid-Dark` (classic sky-blue folders via `./install.sh -t default`) | [#2](/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **Cursor Theme** | Pointer Style & Size | `Bibata-Modern-Ice` (`cursor-size=32`, aligned across desktop session and GDM) | [#2](/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) / [#5](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **Dynamic Wallpaper** | Day/Night Transitions | Native GNOME XML `sunset-dynamic.xml` (zero background daemons): warm daytime sea `sunset-calm-sea.jpg` ↔ twilight blue-violet island `twilight-island-sea.jpg` | [#2](/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **Blur my Shell** | Cross-Version Blur Tuning | Allowlist mode `enable-all=false` (browsers excluded);<br>22.04 (v47): `opacity=190` / `brightness=1.0` / `sigma=30` / `hacks-level=3` + `blur-actor` naming fix;<br>24.04 (v78): `opacity=205` / `brightness=0.6` / `sigma=30` / `dynamic-opacity` off | [#2](/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **Dash to Dock** | Floating Bottom Dock | `dock-position='BOTTOM'`, `extend-height=false`, `dash-max-icon-size=36`, `transparency-mode='FIXED'`, `background-opacity=0.25`, `background-color='#141720'`, `running-indicator-style='DOTS'` | [#2](/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **Fonts & Sizes** | Mixed Typography & Rendering | Latin `Inter` (variable font) + CJK `HarmonyOS Sans SC` (4 weights) + monospace `Sarasa Term SC Nerd`; `fontconfig` `binding="strong"`; sizes: UI `Inter 11` / Document `Inter 12` / Titlebar `Inter Semi-Bold 11` / Monospace `13` / Terminator `14` | [#3](/en/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) |
+| **Input Method** | Chinese IME & Theme | `fcitx5` + `fcitx5-rime` (`keyboard-us` + `rime`), `Theme=macOS-dark`, `Font="Inter 11"`, `TriggerKeys=Control+space`, `PreeditEnabledByDefault=False` (fixes Chrome `Ctrl+C`) | [#3](/en/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) |
+| **Terminal CLI Suite** | Daily Shell Tooling | `Zsh + Powerlevel10k + Terminator`, rootless install under `~/.local/bin`: `eza`, `bat` (`OneHalfDark` + `catp`), `btop` (`adwaita-dark` transparent background), `fastfetch` (sky-blue verification dashboard) | [#4](/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **Qt5 Apps** | Cross-Toolkit Alignment | `QT_QPA_PLATFORMTHEME=qt5ct` + `Fusion` + `Colloid-Dark` + `standard_dialogs=gtk3` + 21-role `fluent-round-dark.conf` palette + rounded QSS | [#4](/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **VS Code / Cursor** | Editor Theme & Fonts | `Catppuccin Mocha` + `Material Icon Theme` + `Sarasa Term SC Nerd` (ligatures enabled, `fontWeight=400`), patched cleanly while preserving JSONC comments | [#4](/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **Chrome** | Dark Browser Unification | Offline-safe `apply-chrome-theme.sh`: verifies all Chrome processes are exited → backs up `Preferences` → writes `system_theme=1` (GTK), `color_scheme2=2` (dark), and three font families, with `--restore` | [#4](/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **GRUB** | Bootloader Menu | `vinceliuice/grub2-themes` (`Tela` 1080p, `/boot/grub/themes/tela-sunset/`) + darkened `1920x1080` baseline JPEG via Pillow (`~246 KB`, `progressive=False`) | [#5](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **Plymouth** | Boot Splash Animation | Minimal dark native `bgrt` (OEM motherboard logo + dark spinner) + `update-initramfs -u`, with `--keep-plymouth` and `--restore` flags | [#5](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **GDM** | System Login Screen | Unpacked Yaru rebuilt into standalone `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource`, registered cleanly via `update-alternatives` (priority `50`) + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **Lockscreen** | Session Lock Loop | `unlockDialogBackground` (pointing to `twilight-island-sea.jpg`) + `Blur my Shell` lockscreen blur (`blur=true`) | [#5](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **Terminal Vim IDE** | C/C++ & Markdown | `vimplus` base framework + `coc.nvim` + `clangd` replacing YCM + `markdown-preview.nvim` / `glow` | [#6](/en/2026/04/01/linux-tools/vimplus-setup/) |
+
+---
+
+## End-to-End Visual Layer Architecture
+
+Rather than piling on extensions ad hoc, this setup decouples customization along the boot and interaction lifecycle—every layer has clear boundaries, isolated config files, and its own rollback path:
+
+{% mermaid %}
+flowchart TD
+    PWR["Power On"] --> GRUB["GRUB Boot Menu: Tela 1080p + darkened baseline JPEG"]
+    GRUB --> PLY["Plymouth Splash: native minimal dark bgrt"]
+    PLY --> GDM["GDM Login: standalone gresource via update-alternatives"]
+
+    subgraph DESKTOP["Layer 1 · Desktop Visual Skeleton (#1)"]
+        SHELL["GNOME Shell 42 / 46 (X11) + Fluent-round-Dark"]
+        DOCK["Colloid-Dark Icons + Bibata-Modern-Ice Cursor + Dash to Dock"]
+        WALL["Native XML Day/Night Wallpaper (Zero Daemons)"]
+        BLUR["Blur my Shell Allowlist + Nautilus Opaque Fix"]
+        SHELL --- DOCK
+        WALL --> BLUR
+        SHELL --- BLUR
+    end
+
+    GDM --> SHELL
+
+    subgraph TEXT["Layer 2 · Typography & Input (#2)"]
+        FONT["fontconfig strong binding: Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd"]
+        IME["fcitx5 + Rime (macOS-dark / Preedit off for Ctrl+C fix)"]
+        FONT --> IME
+    end
+
+    SHELL --> FONT
+
+    subgraph ECO["Layer 3 · Full App Ecosystem Alignment (#3)"]
+        CLI["Terminal Suite: Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
+        QT5["Qt5 Alignment: qt5ct + Fusion + 21-Role Palette + Rounded QSS"]
+        EDITOR["Editors: VS Code / Cursor (Catppuccin Mocha + Ligatures)"]
+        CHROME["Chrome Dark Unification: offline script for GTK theme & fonts"]
+    end
+
+    IME --> CLI
+    IME --> QT5
+    IME --> EDITOR
+    IME --> CHROME
+
+    LOCK["Layer 4 · Lockscreen Loop (#4): unlockDialogBackground + Blur my Shell Lockscreen Blur"]
+    BLUR --> LOCK
+    LOCK -.->|"Unlock & return to desktop"| SHELL
+{% endmermaid %}
+
+---
+
+## Final Desktop Showcase
+
+![Finished Ubuntu GNOME dark frosted-glass desktop setup showing the sunset-island wallpaper, Terminator running fastfetch and eza, and Nautilus with corrected opaque-base blur](/img/ubuntu-gnome/00-desktop-hero.webp)
+
+---
+
+## Dual-Machine Baseline and Three Engineering Rules
+
+### 1. Dual-Machine Test Baseline
+
+Every step in this series was validated on both an **Ubuntu 22.04 LTS** primary workstation and an **Ubuntu 24.04 LTS** secondary dev box. Those two LTS releases span the shift from GTK3 to GTK4/libadwaita, GNOME Shell 42 to 46, and a major rewrite of `Blur my Shell`, so every article explicitly separates version-specific details:
+
+| Dimension | Primary Box (Env A) | Secondary Dev Box (Env B) | Key Differences & Handling |
+| :--- | :--- | :--- | :--- |
+| **OS Release** | Ubuntu 22.04.5 LTS (Jammy Jellyfish) | Ubuntu 24.04.5 LTS | Both tested on **X11** sessions |
+| **GNOME Shell** | `42.9` (Mutter) | `46.0` | Some extension APIs and dconf schema paths differ |
+| **Blur my Shell** | `v47` | `v78` | v47 requires fixing the `blur-actor` name; v78 switches to `pipeline_default` parameters |
+| **File Managers** | Nautilus 42 (GTK3) + Nemo | Nautilus 46 (GTK4 / libadwaita) + Nemo | `WM_CLASS` is `Org.gnome.Nautilus` (capital `O`) on 22.04 vs. `org.gnome.Nautilus` on 24.04; CSS overrides live in `gtk-3.0` vs. `gtk-4.0` |
+| **Terminal** | Terminator `2.1.1` | Terminator `2.1.3` | Fonts, colors, and `Zsh + P10k` configs synced across machines via `rsync` |
+
+### 2. Three Engineering Rules (Customize Without Breaking Your System)
+
+The worst outcome when customizing a Linux desktop is breaking your login screen after one bad tweak or an unattended system upgrade. From the very first command, this series enforces three guardrails:
+
+1. **Snapshot everything upfront and generate `restore.sh` automatically**
+   Before touching desktop settings, GTK CSS, Terminator, or `dconf`, snapshot the current state into `~/.local/share/desktop-theme-backup-<timestamp>/` alongside an executable `restore.sh` (which runs `dconf load` and restores `gtk-3.0`, `gtk-4.0`, and `terminator/config` in one shot). Never edit live config blindly.
+2. **Never overwrite package-managed system files; use official extension points and user-space isolation**
+   - For GDM, do not clobber `/usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource`. Compile a standalone resource bundle in `/usr/local/share/gnome-shell/` and register it via Ubuntu's native `update-alternatives` at priority `50`.
+   - On 24.04, never edit upstream theme files directly inside `~/.config/gtk-4.0/gtk.css`. Preserve the symlink backup, wrap the original CSS with `@import`, and append targeted overrides below it.
+   - Keep CLI tools and Qt5 palettes rootless inside user directories (`~/.local/bin`, `~/.config/qt5ct`) so `apt upgrade` never wipes out your customizations.
+3. **Wrap every invasive change with a built-in `--restore` flag**
+   Scripts touching Chrome's `Preferences`, GRUB/Plymouth boot assets, or GDM login themes all ship with automatic backups and a `--restore` mode. Even after a kernel upgrade—or if you decide to revert to stock Ubuntu—one command puts everything back cleanly.
+
+---
+
+## Series Table of Contents (6 Parts)
+
+The series is organized into two tracks—**Desktop Fundamentals & End-to-End Visual Unification** and **Terminal Development Suite**—following the natural progression from a fresh install to a full daily-driver workstation:
+
+### Part 1 · Desktop Fundamentals & End-to-End Visual Unification (#1–#5)
+
+| # | Article | Layer Covered & Key Engineering Pitfalls Solved | Status |
+| :-: | :--- | :--- | :-: |
+| 01 | [Ubuntu 22.04 GNOME Desktop Configuration Guide](/en/2026/04/02/linux-tools/gnome-setup/) | **Base Infrastructure Layer**: Fresh-install bootstrap—`GNOME_SHELL_SLOWDOWN_FACTOR` animation tuning, three ways to install extensions with `Extension Manager`, 14 go-to extensions, window-behavior `gsettings`, X11 vs. Wayland selection, and memory diagnostics | ✅ Published |
+| 02 | [Desktop Visual Foundation, Frosted Glass Blur, and Dual File Manager Pitfalls](/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) | **Desktop Skeleton Layer**: `Fluent-round-Dark` + `Colloid-Dark` + `Bibata-Modern-Ice` + `Dash to Dock` + native XML day/night wallpaper; cross-version `Blur my Shell` v47/v78 tuning (including `hacks-level=3`); deep dive into **Nautilus vs. Nemo blur opacity mismatch** (case-sensitive `WM_CLASS` + X11 `Depth 24` vs. `Depth 32` double translucency, verified quantitatively via `XGetImage` RGB sampling) | ✅ Published |
+| 03 | [Font Stack, Strict `fontconfig` Binding, `fcitx5`, and Shortcut Pitfalls](/en/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) | **Typography & Input Layer**: `Inter` + `HarmonyOS Sans SC` + `Sarasa Term SC Nerd` selection and sizing; fixing **Ubuntu's `64-language-selector-prefer.conf` overriding `<alias>`** (using `binding="strong"` while keeping color emoji intact); `fcitx5-rime` with `macOS-dark`; fixing **broken `Ctrl+C` in Chrome's address bar** (disabling Preedit) and **broken `Win+D` show-desktop**; `rsync` dual-machine sync | ✅ Published |
+| 04 | [Terminal CLI, Qt5 Unification, VS Code/Cursor, and Chrome Alignment](/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | **App Ecosystem Layer**: Rootless deployment of `eza`, `bat`, `btop`, and `fastfetch`; eliminating Qt5 visual mismatch via `qt5ct` + `Fusion` + 21-role palette + rounded QSS (verified alongside `fastfetch`); lossless `Catppuccin Mocha` and ligature sync for VS Code & Cursor without stripping JSONC comments; offline-safe `apply-chrome-theme.sh` that **prevents Chrome from overwriting `Preferences` on exit** (with `--restore`) | ✅ Published |
+| 05 | [End-to-End Boot and Lockscreen Loop: GRUB, Plymouth, GDM, and Lockscreen](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | **Boot & Lockscreen Layer**: GRUB `Tela` theme setup (avoiding **11 MB progressive JPEG render failures** by generating a darkened `246 KB` baseline JPEG with Pillow); minimal dark Plymouth `bgrt` transition; **non-destructive GDM theming** (rebuilt `.gresource` + `update-alternatives` + `gdm` permission isolation); Bash `set -euo pipefail` + `trap RETURN` unbound-variable pitfall; seamless lockscreen loop + **global rollback matrix & dual-machine verification checklist** | ✅ Published |
+
+### Part 2 · Terminal Development Suite (#6, Ongoing)
+
+| # | Article | Layer Covered & Core Engineering Highlights | Status |
+| :-: | :--- | :--- | :-: |
+| 06 | [Ubuntu vimplus Setup and Configuration Guide](/en/2026/04/01/linux-tools/vimplus-setup/) | **Terminal C/C++ IDE Layer**: Builds on the `vimplus` framework and keybindings, replaces legacy YCM with `coc.nvim` + `clangd` via custom plugin configs, and integrates `markdown-preview.nvim` + `glow` for terminal docs preview | ✅ Published |
+
+---
+
+## Reading & Replication Guide
+
+- **Setting up a fresh Ubuntu workstation from scratch**: Follow `#1 → #2 → #3 → #4 → #5` in order—configure GNOME extensions and window habits first, then layer on the desktop visuals, typography/IME, app ecosystem, and boot-to-lockscreen loop, and run through the dual-machine checklist at the end of `#5`. If you write C/C++ in the terminal, continue with `#6` (`vimplus`).
+- **Looking to fix one specific annoyance**: Skip straight to the chapter matching your symptom:
+  - **Fresh install—unsure which extensions to pick, X11 vs. Wayland, or high GNOME memory usage** → Go to [#1](/en/2026/04/02/linux-tools/gnome-setup/).
+  - **Mismatched blur opacity between Nautilus and Nemo, Nautilus not blurring on 22.04, or top-bar artifacts** → Go to [#2](/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) for `WM_CLASS` casing, X11 color depth, and `hacks-level=3`.
+  - **`fonts.conf` `<alias>` stuck falling back to `Noto Sans CJK SC`, blank color emoji, broken Chrome `Ctrl+C`, or broken `Win+D`** → Go to [#3](/en/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/).
+  - **Blinding white Qt5 apps, or Chrome reverting manual edits to `Preferences` on restart** → Go to [#4](/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) for the `qt5ct` palette and offline Chrome script.
+  - **Black screen after changing GRUB wallpaper, customizing GDM safely across updates, or Bash `trap RETURN` unbound-variable errors** → Go to [#5](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/).
+  - **Fast C/C++ + Markdown Vim environment without compiling YCM** → Go to [#6](/en/2026/04/01/linux-tools/vimplus-setup/).
+
+👉 Start with the fundamentals: [Ubuntu 22.04 GNOME Desktop Configuration Guide](/en/2026/04/02/linux-tools/gnome-setup/) | Or jump straight into visual unification: [Desktop Visual Foundation, Frosted Glass Blur, and Dual File Manager Pitfalls](/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)
+
+---
+
+*Changelog: On 2026-12-03, this series was expanded into "Ubuntu Workstation Setup", incorporating the GNOME Fundamentals guide (#1) and the vimplus terminal IDE guide (#6). All 6 parts have been verified on real hardware.*

@@ -351,6 +351,11 @@
       "source_sha256": "a6f83274ebed03cbffb4cb0065dad991c12b77e8a6219d2beaf1fc103a677398",
       "target_sha256": "dc234c7a873bf28f2f8bbea0898f2635a97b74ddbe709a3858997b34cfd6a621",
       "synced_at": "2026-12-04T01:48:18Z"
+    },
+    "linux-tools/ubuntu-gnome/ubuntu-gnome-series-index.md": {
+      "source_sha256": "32a78507b9b96b0a5b139571a1f8fac20102eec510f8e11cc106a58e42d1675b",
+      "target_sha256": "551251b173036f54e41f731a1acd491022a9860a17fa35390a59d09bbcf1d755",
+      "synced_at": "2026-12-04T01:55:07Z"
     }
   }
 }

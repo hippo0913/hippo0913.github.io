@@ -1,0 +1,178 @@
+---
+title: "Ubuntu 개발 워크스테이션 구축 · 목차"
+date: 2026-12-03 18:00:00
+updated: 2026-12-03 22:05:00
+tags:
+  - Linux 환경
+categories:
+  - Linux 도구
+series: ubuntu-gnome
+series_index: 0
+sticky: 5
+description: "Ubuntu 22.04 / 24.04 메인 개발 워크스테이션을 처음부터 구축하는 6편 연재 목차: GNOME 기본 설정, 다크 반투명 유리(Dark Frosted Glass) 풀체인 커스터마이징, 폰트/입력기/터미널/Qt5/에디터/Chrome 통합, GRUB부터 잠금 화면까지의 완결 루프, 그리고 vimplus + clangd 터미널 개발 환경을 다룹니다."
+cover: /img/ubuntu-gnome/series-cover.webp
+---
+
+이전에 입문 성격의 [Ubuntu 22.04 GNOME 데스크톱 환경 설정 가이드](/ko/2026/04/02/linux-tools/gnome-setup/)를 작성해 시스템 설치 직후 확장 설치, 테마 변경, 기본 작업 환경 구성 같은 초반 세팅 문제를 해결했습니다. 하지만 Ubuntu를 일상적인 메인 개발 머신으로 오래 사용하다 보면, 금세 훨씬 더 성가신 또 다른 종류의 경험 단절에 부딪히게 됩니다.
+
+- 데스크톱에 다크 반투명 블러를 적용했는데, Nautilus로 전환하면 배경이 하얗게 뜨고 지나치게 투명해져 옆의 Nemo와 투명도가 전혀 맞지 않습니다.
+- 영문·중문 혼합 폰트를 설정했는데도 `fontconfig` 우선순위를 시스템 기본 설정에 계속 빼앗기고, 폰트를 겨우 맞추고 나니 Chrome 주소창에서 `Ctrl+C`가 갑자기 먹통이 됩니다.
+- GTK 앱은 간신히 통일했지만, Qt5 프로그램과 터미널 도구, 브라우저를 열면 또 제각각 따로 놉니다.
+- 데스크톱을 아무리 정교하게 꾸며도 재부팅하는 순간 눈부신 기본 GRUB, 보라색 GDM 로그인 화면, 따로 노는 잠금 화면 배경이 튀어나오면서 일체감이 단번에 깨집니다.
+
+이 **Ubuntu 개발 워크스테이션 구축** 시리즈(본문 총 6편)는 **"처음부터 메인 Linux 개발 머신 완성하기: 기본 인프라 + 풀체인 시각 통일 + 저수준 엔지니어링 트러블슈팅 + 터미널 개발 도구 + 재현 및 롤백 가능"**을 중심으로 정리한 완전한 구축 포스트모텀입니다. **Ubuntu 22.04 LTS**와 **Ubuntu 24.04 LTS** 듀얼 머신 실측을 바탕으로, 신규 설치 직후의 GNOME 확장 및 창 동작 초기화부터 **다크 반투명 유리(Dark Frosted Glass) + 석양 섬 주야간 한난 톤 비주얼** 풀체인 완결 루프, 그리고 `vimplus` + `coc.nvim` + `clangd` 기반 터미널 C/C++ 개발 환경 구축까지 모두 다루며, 모든 핵심 변경 사항에는 백업과 `--restore` 원클릭 롤백 방안을 마련해 두었습니다.
+
+<!-- more -->
+
+---
+
+## 10초 만에 보는 최종 커스터마이징 레시피 총정리
+
+먼저 전체 솔루션의 최종 적용 목록을 한눈에 살펴보겠습니다. 작업을 시작하기 전에 풀체인 의존성 구조를 전체적으로 파악하는 데 도움이 됩니다.
+
+| 계층 | 컴포넌트 / 항목 | 최종 실측 레시피 및 핵심 파라미터 | 해당 편 |
+| :--- | :--- | :--- | :-: |
+| **듀얼 머신 환경** | 운영체제 및 데스크톱 스택 | 메인 머신: Ubuntu 22.04.5 LTS + GNOME 42.9 (X11) + Blur my Shell v47<br>보조 개발 머신: Ubuntu 24.04.5 LTS + GNOME 46.0 (X11) + Blur my Shell v78 | 전체 시리즈 |
+| **GNOME 기본 및 확장** | 애니메이션, 확장 및 창 습관 | `GNOME_SHELL_SLOWDOWN_FACTOR=0.75`, `Extension Manager`, 자주 쓰는 기능 확장 14종, `edge-tiling` / `center-new-windows` / `list-view` 및 X11/Wayland 선택 | [#1](/ko/2026/04/02/linux-tools/gnome-setup/) |
+| **GTK / Shell 테마** | 데스크톱 전역 외관 | `Fluent-round-Dark`(Nautilus 불투명 단색 배경 CSS 오버라이드를 병행해 이중 반투명 해결) | [#2](/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **아이콘 테마** | 폴더 및 시스템 아이콘 | `Colloid-Dark`(기본 클래식 스카이블루 폴더, `./install.sh -t default`) | [#2](/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **커서 테마** | 포인터 스타일 및 크기 | `Bibata-Modern-Ice`(`cursor-size=32`, 데스크톱과 GDM 전역 통일) | [#2](/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) / [#5](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **다이내믹 배경화면** | 주야간 자동 전환 | GNOME 네이티브 XML `sunset-dynamic.xml`(백그라운드 프로세스 없음): 낮에는 따뜻한 바다 `sunset-calm-sea.jpg` ↔ 밤에는 청보랏빛 섬 `twilight-island-sea.jpg` | [#2](/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **Blur my Shell** | 크로스 버전 블러 튜닝 | 화이트리스트 모드 `enable-all=false`(브라우저 제외);<br>22.04 (v47): `opacity=190` / `brightness=1.0` / `sigma=30` / `hacks-level=3` + `blur-actor` 명명 수정;<br>24.04 (v78): `opacity=205` / `brightness=0.6` / `sigma=30` / `dynamic-opacity` 비활성화 | [#2](/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **Dash to Dock** | 하단 플로팅 Dock | `dock-position='BOTTOM'`, `extend-height=false`, `dash-max-icon-size=36`, `transparency-mode='FIXED'`, `background-opacity=0.25`, `background-color='#141720'`, `running-indicator-style='DOTS'` | [#2](/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) |
+| **폰트 체계 및 크기** | 혼합 배치 및 렌더링 파라미터 | 영문 `Inter`(가변 폰트) + 중문 `HarmonyOS Sans SC`(4종 굵기) + 고정폭 `Sarasa Term SC Nerd`; `fontconfig` 강제 바인딩 `binding="strong"`; 크기: UI `Inter 11` / 문서 `Inter 12` / 제목 표시줄 `Inter Semi-Bold 11` / 고정폭 `13` / Terminator 본문 `14` | [#3](/ko/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) |
+| **입력기** | 중문 입력 및 테마 | `fcitx5` + `fcitx5-rime`(`keyboard-us` + `rime`), `Theme=macOS-dark`, `Font="Inter 11"`, `TriggerKeys=Control+space`, `PreeditEnabledByDefault=False`(Chrome `Ctrl+C` 오류 수정) | [#3](/ko/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) |
+| **터미널 CLI 도구** | 일상 Shell 생태계 | `Zsh + Powerlevel10k + Terminator`, `sudo` 없이 `~/.local/bin`에 배포: `eza`, `bat`(`OneHalfDark` + `catp`), `btop`(`adwaita-dark` 투명 배경), `fastfetch`(스카이블루 배색 검증 패널) | [#4](/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **Qt5 앱** | 크로스 툴킷 이질감 해소 | `QT_QPA_PLATFORMTHEME=qt5ct` + `Fusion` + `Colloid-Dark` + `standard_dialogs=gtk3` + 21색 팔레트 `fluent-round-dark.conf` + 둥근 모서리 QSS | [#4](/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **VS Code / Cursor** | 에디터 폰트 및 배색 | `Catppuccin Mocha` + `Material Icon Theme` + `Sarasa Term SC Nerd`(합자 활성화, `fontWeight=400`), 기존 JSONC 주석을 보존하는 무손실 수정 | [#4](/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **Chrome** | 브라우저 다크 통합 | 오프라인 안전 스크립트 `apply-chrome-theme.sh`: 프로세스 완전 종료 검증 → `Preferences` 백업 → `system_theme=1`(GTK), `color_scheme2=2`(다크 모드) 및 3종 폰트 패밀리 기록, `--restore` 지원 | [#4](/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **GRUB** | 부팅 로더 메뉴 | `vinceliuice/grub2-themes`(`Tela` 1080p, `/boot/grub/themes/tela-sunset/`) + Pillow로 밝기를 낮춰 변환한 `1920x1080` baseline JPEG(`~246 KB`, `progressive=False`) | [#5](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **Plymouth** | 부팅 전환 애니메이션 | 미니멀 다크 네이티브 `bgrt`(메인보드 로고 + 다크 로딩 스피너) + `update-initramfs -u`, 스크립트에서 `--keep-plymouth` 및 `--restore` 지원 | [#5](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **GDM** | 시스템 로그인 화면 | Yaru 언팩 후 독립 `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource` 재컴파일, `update-alternatives`(우선순위 `50`)로 무손실 마운트 + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **잠금 화면** | 세션 잠금 화면 루프 | `unlockDialogBackground`(`twilight-island-sea.jpg` 지정) + `Blur my Shell` 잠금 화면 블러(`blur=true`) | [#5](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
+| **터미널 Vim IDE** | C/C++ 및 Markdown | `vimplus` 프레임워크 기반 + YCM을 대체하는 `coc.nvim` + `clangd` + `markdown-preview.nvim` / `glow` | [#6](/ko/2026/04/01/linux-tools/vimplus-setup/) |
+
+---
+
+## 풀체인 시각 계층 아키텍처 다이어그램
+
+이 전체 커스터마이징은 플러그인을 무작정 쌓아 올린 것이 아니라, 부팅과 인터랙션 수명 주기에 따라 계층별로 디커플링한 구조입니다. 각 계층에는 명확한 경계, 독립적인 설정 파일, 그리고 대응하는 롤백 진입점이 있습니다.
+
+{% mermaid %}
+flowchart TD
+    PWR["전원 버튼 누름"] --> GRUB["GRUB 부팅 메뉴: Tela 1080p 및 밝기 낮춘 baseline JPEG"]
+    GRUB --> PLY["Plymouth 부팅 애니메이션: 네이티브 미니멀 다크 bgrt"]
+    PLY --> GDM["GDM 로그인 화면: update-alternatives로 독립 gresource 마운트"]
+
+    subgraph DESKTOP["1계층 · 데스크톱 시각 골격 (#1)"]
+        SHELL["GNOME Shell 42 / 46 (X11) + Fluent-round-Dark"]
+        DOCK["Colloid-Dark 아이콘 + Bibata-Modern-Ice 커서 + Dash to Dock"]
+        WALL["네이티브 XML 주야간 다이내믹 배경화면 (백그라운드 프로세스 없음)"]
+        BLUR["Blur my Shell 화이트리스트 블러 + Nautilus 단색 배경 수정"]
+        SHELL --- DOCK
+        WALL --> BLUR
+        SHELL --- BLUR
+    end
+
+    GDM --> SHELL
+
+    subgraph TEXT["2계층 · 텍스트 렌더링 및 입력 인터랙션 (#2)"]
+        FONT["fontconfig 강제 바인딩: Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd"]
+        IME["fcitx5 + Rime (macOS-dark / Preedit 비활성화로 Ctrl+C 충돌 방지)"]
+        FONT --> IME
+    end
+
+    SHELL --> FONT
+
+    subgraph ECO["3계층 · 풀스택 앱 생태계 정렬 (#3)"]
+        CLI["터미널 도구: Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
+        QT5["Qt5 이질감 해소: qt5ct + Fusion + 21색 팔레트 + 둥근 모서리 QSS"]
+        EDITOR["에디터 연동: VS Code / Cursor (Catppuccin Mocha + 합자)"]
+        CHROME["Chrome 다크 통합: 오프라인 스크립트로 GTK 테마 및 폰트 기록"]
+    end
+
+    IME --> CLI
+    IME --> QT5
+    IME --> EDITOR
+    IME --> CHROME
+
+    LOCK["4계층 · 잠금 화면 루프 (#4): unlockDialogBackground + Blur my Shell 잠금 화면 블러"]
+    BLUR --> LOCK
+    LOCK -.->|"절전 해제 및 잠금 해제로 데스크톱 복귀"| SHELL
+{% endmermaid %}
+
+---
+
+## 실기기 완성 화면 미리보기
+
+![Ubuntu GNOME 다크 반투명 블러 풀체인 커스터마이징 실기기 데스크톱 캡처 (석양 섬 배경화면 + Terminator fastfetch/eza + Nautilus 반투명 단색 배경)](/img/ubuntu-gnome/00-desktop-hero.webp)
+
+---
+
+## 듀얼 머신 정렬 기준선과 3가지 엔지니어링 철칙
+
+### 1. 듀얼 머신 실측 기준선 비교
+
+이 솔루션은 **Ubuntu 22.04 LTS** 메인 머신 한 대와 **Ubuntu 24.04 LTS** 보조 개발 머신 한 대에 동시에 적용해 검증했습니다. 두 LTS 버전 사이에는 GTK3에서 GTK4 / libadwaita로의 전환, GNOME Shell 42에서 46으로의 업그레이드, 그리고 `Blur my Shell`의 대규모 리팩터링이 걸쳐 있으므로, 이어지는 각 편에서 버전 차이가 발생하는 지점은 모두 명확히 구분해 설명합니다.
+
+| 비교 항목 | 메인 머신 (환경 A) | 보조 개발 머신 (환경 B) | 핵심 차이 및 처리 포인트 |
+| :--- | :--- | :--- | :--- |
+| **시스템 버전** | Ubuntu 22.04.5 LTS (Jammy Jellyfish) | Ubuntu 24.04.5 LTS | 모두 **X11** 세션 기반으로 실측 |
+| **GNOME Shell** | `42.9` (Mutter) | `46.0` | 일부 확장 API 및 dconf 키 경로 상이 |
+| **Blur my Shell** | `v47` | `v78` | v47은 `blur-actor` 명명 보완 필요; v78은 `pipeline_default` 파라미터 사용 |
+| **파일 관리자** | Nautilus 42 (GTK3) + Nemo | Nautilus 46 (GTK4 / libadwaita) + Nemo | 22.04의 창 클래스명은 `Org.gnome.Nautilus`(대문자 `O`), 24.04는 `org.gnome.Nautilus`; CSS 오버라이드는 각각 `gtk-3.0`과 `gtk-4.0`에 배치 |
+| **터미널 도구** | Terminator `2.1.1` | Terminator `2.1.3` | 폰트, 배색 및 `Zsh + P10k` 설정을 `rsync`로 머신 간 동기화 |
+
+### 2. 3가지 엔지니어링 철칙 (커스터마이징 실패 방지)
+
+Linux 데스크톱 커스터마이징에서 가장 우려되는 상황은 "수정할 때는 즐거웠는데, 시스템 업데이트나 한 번의 설정 실수로 데스크톱에 진입하지 못하게 되는 일"입니다. 이 시리즈는 첫 번째 명령어부터 3가지 엔지니어링 원칙을 고정했습니다.
+
+1. **수정 전 일괄 백업 및 `restore.sh` 자동 생성**
+   모든 데스크톱, GTK, 터미널 및 `dconf` 설정을 변경하기 전에 먼저 `~/.local/share/desktop-theme-backup-<timestamp>/` 디렉터리에 일괄 스냅샷을 남기고, 실행 가능한 `restore.sh`(원클릭 `dconf load` 및 `gtk-3.0` / `gtk-4.0` / `terminator/config` 복원)를 함께 생성합니다. 백업 없는 직접 수정은 절대 하지 않습니다.
+2. **시스템 패키지 파일 강제 덮어쓰기 금지, 공식 확장 포인트 및 사용자 공간 격리 활용**
+   - GDM 로그인 테마는 `/usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource`를 직접 덮어쓰지 않고, 독립 리소스 패키지를 컴파일해 `/usr/local/share/gnome-shell/`에 배치한 뒤 Ubuntu 네이티브 `update-alternatives`의 우선순위 `50`으로 적용합니다.
+   - 24.04의 `~/.config/gtk-4.0/gtk.css`는 원본 테마 파일을 훼손하지 않고 심볼릭 링크 백업을 유지한 채 `@import`로 원본 CSS를 감싸고 필요한 부분만 추가 오버라이드합니다.
+   - 터미널 CLI 도구와 Qt5 배색은 모두 `sudo` 없이 사용자 디렉터리(`~/.local/bin`, `~/.config/qt5ct`)에 배치하므로 시스템 업그레이드 시에도 커스터마이징이 초기화되지 않습니다.
+3. **핵심 변경 사항 전반에 `--restore` 원클릭 롤백 내장**
+   Chrome `Preferences`, GRUB/Plymouth 부팅 설정, GDM 로그인 화면을 다루는 스크립트에는 모두 전체 백업과 `--restore` 옵션을 내장했습니다. 커널을 업그레이드하거나 기본 데스크톱으로 되돌리고 싶을 때도 명령어 한 줄로 흔적 없이 원복할 수 있습니다.
+
+---
+
+## 본문 6편 연재 목차
+
+이 시리즈는 총 6편의 본문으로 구성되며, **"데스크톱 기반 및 풀체인 비주얼"**과 **"터미널 개발 도구"**의 두 모듈로 나뉘어 신규 설치부터 일상적인 메인 개발 환경까지의 흐름을 따라 단계적으로 전개됩니다.
+
+### 제1부 · 데스크톱 기반 및 풀체인 비주얼 (#1~#5)
+
+| # | 글 제목 | 해결 계층 및 핵심 엔지니어링 트러블슈팅 | 상태 |
+| :-: | :--- | :--- | :-: |
+| 01 | [Ubuntu 22.04 GNOME 데스크톱 환경 설정 가이드](/ko/2026/04/02/linux-tools/gnome-setup/) | **기본 인프라 계층**: 신규 설치 데스크톱 초기 세팅 — `GNOME_SHELL_SLOWDOWN_FACTOR` 애니메이션 가속, `Extension Manager` 확장 설치 3가지 방법, 자주 쓰는 기능 확장 14종 목록, 창 습관 `gsettings`, X11 vs Wayland 선택 및 메모리 점검 | ✅ 발행됨 |
+| 02 | [데스크톱 시각 기반, 반투명 블러 및 듀얼 파일 관리자 트러블슈팅](/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) | **데스크톱 골격 계층**: `Fluent-round-Dark` + `Colloid-Dark` + `Bibata-Modern-Ice` + `Dash to Dock` + 네이티브 XML 주야간 배경화면; `Blur my Shell` v47/v78 크로스 버전 튜닝(`hacks-level=3` 포함); **Nautilus vs Nemo 반투명 블러 투명도 불일치** 심층 분석(`WM_CLASS` 대소문자 구분 + X11 `Depth 24` vs `Depth 32` 이중 반투명, `XGetImage` RGB 정량 검증) | ✅ 발행됨 |
+| 03 | [폰트 체계, `fontconfig` 강제 바인딩, `fcitx5` 및 단축키 트러블슈팅](/ko/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) | **텍스트 및 인터랙션 계층**: `Inter` + `HarmonyOS Sans SC` + `Sarasa Term SC Nerd` 혼합 선정 및 쾌적한 폰트 크기 튜닝; **Ubuntu `64-language-selector-prefer.conf`로 인한 `<alias>` 무력화** 해결(`binding="strong"` 적용 + 컬러 Emoji 분리 보존); `fcitx5-rime` `macOS-dark` 적용; **Chrome 주소창 `Ctrl+C` 먹통**(Preedit 비활성화) 및 **`Win+D` 바탕화면 보기 먹통** 완전 해결; `rsync` 듀얼 머신 동기화 | ✅ 발행됨 |
+| 04 | [터미널 CLI, Qt5 이질감 해소, VS Code/Cursor 및 Chrome 통합](/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | **앱 생태계 계층**: `sudo` 없이 `eza` / `bat` / `btop` / `fastfetch` 모던 터미널 도구 배포; `qt5ct` + `Fusion` + 21색 팔레트 + 둥근 모서리 QSS로 Qt5 이질감 해소(`fastfetch` 정렬 검증); VS Code 및 Cursor 주석 보존 무손실 동기화로 `Catppuccin Mocha` 및 코딩 합자 적용; **Chrome 메모리 덮어쓰기 방지** 오프라인 안전 스크립트 `apply-chrome-theme.sh`(`--restore` 포함) | ✅ 발행됨 |
+| 05 | [GRUB, Plymouth, GDM부터 잠금 화면까지의 풀체인 완결 루프](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | **부팅 및 잠금 화면 계층**: GRUB `Tela` 테마 교체(**11MB progressive JPEG 렌더링 실패** 회피, Pillow로 밝기 낮춘 `246 KB` baseline JPEG 변환); Plymouth `bgrt` 미니멀 다크 전환; **무손실 GDM 커스터마이징**(`.gresource` 재컴파일 + `update-alternatives` + `gdm` 권한 격리); Bash `set -euo pipefail` 환경에서 `trap RETURN` 로컬 변수 오류 분석; 잠금 화면 완결 루프 + **전체 롤백 빠른 참조표 및 듀얼 머신 복제 최종 체크리스트** | ✅ 발행됨 |
+
+### 제2부 · 터미널 개발 도구 (#6, 지속 확장 예정)
+
+| # | 글 제목 | 해결 계층 및 핵심 엔지니어링 포인트 | 상태 |
+| :-: | :--- | :--- | :-: |
+| 06 | [Ubuntu vimplus 설치 및 설정 가이드](/ko/2026/04/01/linux-tools/vimplus-setup/) | **터미널 C/C++ IDE 계층**: `vimplus` 기본 프레임워크와 키 바인딩을 바탕으로 커스텀 플러그인 설정을 통해 오래된 YCM 대신 `coc.nvim` + `clangd`를 연동하고, `markdown-preview.nvim` + `glow` 터미널 문서 미리보기를 통합 | ✅ 발행됨 |
+
+---
+
+## 읽기 및 따라 하기 가이드
+
+- **Ubuntu를 막 설치해 메인 개발 워크스테이션 전체를 처음부터 세팅하려는 경우**: `#1 → #2 → #3 → #4 → #5` 순서로 진행하는 것을 권장합니다. 먼저 GNOME 확장과 창 습관을 잡아 둔 뒤 데스크톱 비주얼, 폰트와 입력기, 앱 생태계, 부팅/종료 완결 루프를 차례로 연결하고, 마지막에 `#5` 말미의 듀얼 머신 최종 체크리스트로 항목별 검증을 마치면 됩니다. 터미널에서 C/C++ 개발을 즐긴다면 `#6 vimplus`까지 이어서 구성하면 됩니다.
+- **당장 겪고 있는 특정 골칫거리 버그만 빠르게 해결하려는 경우**: 처음부터 전부 따라 할 필요 없이 증상에 맞는 편으로 바로 이동하면 됩니다.
+  - **시스템을 막 설치했는데 어떤 확장을 깔아야 할지, X11/Wayland 중 무엇을 고를지, GNOME 메모리 사용량이 높을 때** → 바로 [#1](/ko/2026/04/02/linux-tools/gnome-setup/)로 이동
+  - **Nautilus와 Nemo의 반투명 블러 농도가 다르거나, 22.04에서 Nautilus에 블러가 아예 안 먹거나 상단 바에 잔상이 남을 때** → 바로 [#2](/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)의 `WM_CLASS` 대소문자, X11 색 깊이 및 `hacks-level=3` 트러블슈팅으로 이동
+  - **`fonts.conf`에서 `<alias>`를 수정했는데도 계속 `Noto Sans CJK SC`로 폴백되거나 컬러 Emoji가 빈칸으로 깨지거나 Chrome `Ctrl+C` 또는 `Win+D`가 먹통일 때** → 바로 [#3](/ko/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/)로 이동
+  - **Qt5 프로그램이 여전히 눈부신 흰 배경으로 뜨거나, Chrome `Preferences`를 직접 수정해도 재시작하면 원상 복구될 때** → 바로 [#4](/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/)의 `qt5ct` 팔레트 방안 및 오프라인 스크립트로 이동
+  - **GRUB에 고해상도 배경화면을 넣었더니 검은 화면이 뜨거나, GDM을 바꾸고 싶지만 시스템 업데이트로 망가질까 걱정되거나, Shell 스크립트의 `trap RETURN`에서 미바인딩 변수 오류가 날 때** → 바로 [#5](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/)로 이동
+  - **YCM 컴파일 없이 빠르게 Vim C/C++ + Markdown 환경을 구축하고 싶을 때** → 바로 [#6](/ko/2026/04/01/linux-tools/vimplus-setup/)으로 이동
+
+👉 기초편부터 시작하기: [Ubuntu 22.04 GNOME 데스크톱 환경 설정 가이드](/ko/2026/04/02/linux-tools/gnome-setup/) | 또는 풀체인 심화로 바로 이동: [데스크톱 시각 기반, 반투명 블러 및 듀얼 파일 관리자 트러블슈팅](/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)
+
+---
+
+*업데이트 기록: 2026-12-03 시리즈를 "Ubuntu 개발 워크스테이션 구축"으로 개편하며 GNOME 기본 설정(#1)과 vimplus 터미널 개발 환경(#6)을 편입했습니다. 전체 시리즈 총 6편 본문 모두 실기기 검증을 완료했습니다.*
