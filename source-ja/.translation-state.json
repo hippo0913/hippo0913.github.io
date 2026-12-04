@@ -358,9 +358,9 @@
       "synced_at": "2026-12-04T02:23:22Z"
     },
     "linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur.md": {
-      "source_sha256": "fe5a4bf8946e8d73aee9e7f1cf429e85b165a416fb565130bd59a68f05581499",
-      "target_sha256": "1fc602466a79f212ea98f646d9040829953cff049356d71ce9d2801c86abf802",
-      "synced_at": "2026-12-04T02:05:59Z"
+      "source_sha256": "61c08fb76a303da8e085999f9d0934ca320fd6be9769d39bc17a67bade83e173",
+      "target_sha256": "2a89a2785248f07c26ccc9f5fcd33f38dfc6855bc81a239efd119e20e5f2453d",
+      "synced_at": "2026-12-04T03:04:50Z"
     }
   }
 }
