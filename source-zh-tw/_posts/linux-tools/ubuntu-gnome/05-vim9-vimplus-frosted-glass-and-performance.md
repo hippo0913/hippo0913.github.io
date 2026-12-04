@@ -70,10 +70,10 @@ git clone --depth=1 https://github.com/catppuccin/vim.git ~/.vim/plugged/catppuc
 
 ```vim
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 现代终端美化与性能优化（Catppuccin Mocha + 毛玻璃透底 + Buffer 级大文件保护）
+" 現代終端機美化與效能最佳化（Catppuccin Mocha + 毛玻璃透底 + Buffer 層級大檔案保護）
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-" 1. 24-bit 真彩色（兼容 tmux / screen 嵌套终端，避免色彩退化为 256 色）
+" 1. 24-bit 真彩色（相容 tmux / screen 巢狀終端機，避免色彩退化為 256 色）
 if has('termguicolors')
     if !empty($TMUX) || &term =~# '^screen\|^tmux'
         let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
@@ -82,7 +82,7 @@ if has('termguicolors')
     set termguicolors
 endif
 
-" 2. 分层透明策略：主编辑区透出终端毛玻璃，补全菜单与 coc 浮窗坚持深色实底
+" 2. 分層透明策略：主編輯區透出終端機毛玻璃，補全選單與 coc 浮動視窗維持深色實底
 function! s:ApplyTransparentCatppuccin() abort
     for l:grp in ['Normal', 'NonText', 'LineNr', 'SignColumn', 'EndOfBuffer', 'Folded', 'FoldColumn', 'StatusLineNC', 'TabLineFill']
         execute 'highlight ' . l:grp . ' ctermbg=NONE guibg=NONE'
@@ -93,7 +93,7 @@ function! s:ApplyTransparentCatppuccin() abort
     highlight LineNr guifg=#6c7086
     highlight SpecialKey guifg=#45475a
     highlight Whitespace guifg=#3b3d52
-    " 补全与 LSP 浮窗保留 Catppuccin Base 实底 + 天蓝边框，避免背景文字透出导致难读
+    " 補全與 LSP 浮動視窗保留 Catppuccin Base 實底 + 天藍邊框，避免背景文字透出導致難讀
     highlight Pmenu guibg=#1e1e2e guifg=#cdd6f4
     highlight PmenuSel guibg=#3584e4 guifg=#ffffff gui=bold
     highlight PmenuSbar guibg=#313244
@@ -103,13 +103,13 @@ function! s:ApplyTransparentCatppuccin() abort
     highlight FloatBorder guibg=#1e1e2e guifg=#89b4fa
 endfunction
 
-" 必须在执行 colorscheme 之前注册 ColorScheme 自动命令，才能在首次加载主题时立刻触发透底
+" 必須在執行 colorscheme 之前註冊 ColorScheme 自動命令，才能在首次載入主題時立刻觸發透底
 augroup ModernVimBeautify
     autocmd!
     autocmd ColorScheme * call s:ApplyTransparentCatppuccin()
 augroup END
 
-" 安全切换 Catppuccin Mocha：新机尚未装完插件时优雅回退到 onedark，避免启动报错中断
+" 安全切換 Catppuccin Mocha：新機尚未裝完外掛時優雅回退到 onedark，避免啟動報錯中斷
 try
     colorscheme catppuccin_mocha
     let g:airline_theme = 'catppuccin_mocha'
@@ -118,11 +118,11 @@ catch /^Vim\%((\a\+)\)\=:E185/
     let g:airline_theme = 'onedark'
 endtry
 
-" 3. 极简分屏竖线 & 去除文件末尾空行 ~ 波浪号
+" 3. 極簡分割視窗直線 & 去除檔案末尾空行 ~ 波浪號
 set fillchars+=eob:\ ,vert:│
 
-" 4. 圆角胶囊风 Airline 状态栏（需 Sarasa Term SC Nerd 等 Nerd Font）
-"    采用纯 ASCII Unicode 转义写法，网页复制零乱码，在 Vim 9 中与原字面量字节级等价
+" 4. 圓角膠囊風 Airline 狀態列（需 Sarasa Term SC Nerd 等 Nerd Font）
+"    採用純 ASCII Unicode 跳脫寫法，網頁複製零亂碼，在 Vim 9 中與原字面量位元組層級等價
 let g:airline_left_sep = "\ue0b4"
 let g:airline_left_alt_sep = "\ue0b5"
 let g:airline_right_sep = "\ue0b6"
@@ -130,12 +130,12 @@ let g:airline_right_alt_sep = "\ue0b7"
 let g:airline#extensions#tabline#left_sep = "\ue0b4"
 let g:airline#extensions#tabline#left_alt_sep = "\ue0b5"
 
-" 不同模式自动切换终端光标形状（Normal 块状 / Insert 细竖线 / Replace 下划线）
+" 不同模式自動切換終端機游標形狀（Normal 區塊 / Insert 細直線 / Replace 底線）
 let &t_SI = "\e[6 q"
 let &t_SR = "\e[4 q"
 let &t_EI = "\e[2 q"
 
-" 5. 交互手感与 Vim 9 原生细竖线缩进提示（零插件替代 indentLine）
+" 5. 互動手感與 Vim 9 原生細直線縮排提示（零外掛取代 indentLine）
 set ttimeoutlen=10
 set scrolloff=5
 set sidescrolloff=5
@@ -145,10 +145,10 @@ set norelativenumber
 set list
 set listchars=tab:▸\ ,trail:·,leadmultispace:│\ \ \ 
 
-" 如日后习惯相对行号跳转（如 6j / 8k），取消下方注释即可
+" 如日後習慣相對行號跳轉（如 6j / 8k），取消下方註解即可
 " set relativenumber
 
-" 6. 渲染性能与 >2MB 大文件 Buffer 级防卡死保护
+" 6. 渲染效能與 >2MB 大檔案 Buffer 層級防卡死保護
 set synmaxcol=300
 syntax sync maxlines=200
 let g:NERDTreeExactMatchHighlightFullName = 0
@@ -174,7 +174,7 @@ function! s:HandleLargeFilePre() abort
         if !exists('s:large_file_saved_ei')
             let s:large_file_saved_ei = &eventignore
         endif
-        " 仅在读入大文件瞬间屏蔽 FileType/Syntax，读完立刻恢复，绝不污染其他 Buffer
+        " 僅在讀入大檔案瞬間停用 FileType/Syntax，讀完立刻恢復，絕不汙染其他 Buffer
         set eventignore+=FileType,Syntax
         setlocal noswapfile undolevels=-1 bufhidden=unload
     endif
@@ -316,11 +316,11 @@ catppuccin_mocha 1 1 0
 動手前養成備份習慣，一行指令把涉及的 3 個使用者層檔案完整打個快照；隨時想退回原樣，一條指令無痕還原：
 
 ```bash
-# 一键备份
+# 一鍵備份
 mkdir -p ~/.local/share/vim-beautify-backup && \
 cp -a ~/.vimrc.custom.plugins ~/.vimrc.custom.config ~/.vim/coc-settings.json ~/.local/share/vim-beautify-backup/
 
-# 一键回滚（如需连插件目录一并清理，追加 rm -rf ~/.vim/plugged/catppuccin）
+# 一鍵回滾（如需連外掛目錄一併清理，附加 rm -rf ~/.vim/plugged/catppuccin）
 cp -a ~/.local/share/vim-beautify-backup/.vimrc.custom.plugins ~/.vimrc.custom.plugins && \
 cp -a ~/.local/share/vim-beautify-backup/.vimrc.custom.config ~/.vimrc.custom.config && \
 cp -a ~/.local/share/vim-beautify-backup/coc-settings.json ~/.vim/coc-settings.json

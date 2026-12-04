@@ -55,20 +55,20 @@ CLI(Command Line Interface, 커맨드라인 인터페이스)는 Claude Code의 �
 **가장 자주 사용하는 다섯 가지 실행 방식은 다음과 같습니다.**
 
 ```bash
-# 1. 直接交互
+# 1. 바로 대화형 실행
 claude
 
-# 2. 带问题启动，直奔主题
-claude "帮我分析项目架构"
+# 2. 질문과 함께 실행하여 바로 본론 진입
+claude "프로젝트 아키텍처를 분석해 줘"
 
-# 3. 非交互式，脚本用
-claude -p "列出所有 TypeScript 文件"
+# 3. 비대화형 모드(스크립트용)
+claude -p "모든 TypeScript 파일을 나열해 줘"
 
-# 4. 继续上次对话
+# 4. 이전 대화 이어가기
 claude -c
 
-# 5. 按名称恢复特定会话
-claude -r "auth-refactor" "继续完成认证模块"
+# 5. 이름으로 특정 세션 복원
+claude -r "auth-refactor" "인증 모듈 작업을 마저 완료해 줘"
 ```
 
 ### 2.2 Print Mode(출력 모드)
@@ -76,19 +76,19 @@ claude -r "auth-refactor" "继续完成认证模块"
 `-p` / `--print`는 SDK를 통해 쿼리를 실행한 뒤 즉시 종료하는 비대화형 모드의 핵심 플래그이며, 스크립트 자동화와 CI/CD 환경에 적합합니다.
 
 ```bash
-# 纯文本输出
-claude -p "解释这个函数"
+# 일반 텍스트 출력
+claude -p "이 함수를 설명해 줘"
 
-# JSON 输出，方便 jq 解析
-claude -p "分析代码结构" --output-format json
+# jq 파싱에 편리한 JSON 출력
+claude -p "코드 구조를 분석해 줘" --output-format json
 
-# 流式 JSON，适合实时处理
-claude -p "生成代码" --output-format stream-json
+# 실시간 처리에 적합한 스트리밍 JSON 출력
+claude -p "코드를 생성해 줘" --output-format stream-json
 
-# 限制轮次防止跑飞
-claude -p --max-turns 5 "重构这个模块"
+# 무한 루프 방지를 위한 턴 수 제한
+claude -p --max-turns 5 "이 모듈을 리팩터링해 줘"
 
-# 设预算上限（美元）
+# 예산 상한 설정(USD)
 claude -p --max-budget-usd 2.00 "review this code"
 ```
 
@@ -115,13 +115,13 @@ Claude의 시스템 프롬프트를 제어하는 플래그는 총 4가지이며,
 **핵심 규칙:** 이 4가지 플래그는 대화형 모드와 비대화형 모드 모두에서 사용할 수 있습니다. `--system-prompt`와 `--system-prompt-file`은 상호 배타적이며, 추가 플래그는 교체 플래그와 함께 조합할 수 있습니다. 대부분의 상황에서는 추가 플래그만으로도 충분합니다. Claude Code의 내장 기능을 그대로 유지할 수 있기 때문입니다. 시스템 프롬프트 전체를 완전히 직접 통제해야 할 때만 교체 플래그를 사용하는 것이 좋습니다.
 
 ```bash
-# 追加自定义规则（推荐）
+# 사용자 정의 규칙 추가(권장)
 claude --append-system-prompt "Always use TypeScript strict mode"
 
-# 从文件加载额外规则
+# 파일에서 추가 규칙 불러오기
 claude --append-system-prompt-file ./coding-style.txt
 
-# 完全替换（慎用，会丢掉内置功能）
+# 전체 교체(주의: 내장 기능이 모두 사라짐)
 claude --system-prompt "You are a Python expert"
 ```
 
@@ -130,10 +130,10 @@ claude --system-prompt "You are a Python expert"
 `--allowedTools`와 `--disallowedTools`를 사용하면 Claude가 호출할 수 있는 도구를 세밀하게 제어할 수 있습니다.
 
 ```bash
-# 预授权 git 操作，免确认
+# git 작업 사전 허용(확인 프롬프트 생략)
 claude --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read"
 
-# 禁止编辑文件（只读审查场景）
+# 파일 편집 금지(읽기 전용 리뷰 시나리오)
 claude --disallowedTools "Edit" "Write"
 ```
 
@@ -194,10 +194,10 @@ claude --disallowedTools "Edit" "Write"
 **worktree 격리 개발 예시:**
 
 ```bash
-# 在隔离的 worktree 中启动，不影响当前工作区
+# 현재 작업 공간에 영향을 주지 않도록 격리된 worktree에서 실행
 claude -w feature-auth
 
-# worktree 位于 <repo>/.claude/worktrees/feature-auth
+# worktree 위치: <repo>/.claude/worktrees/feature-auth
 ```
 
 ---
@@ -221,13 +221,13 @@ GitHub Actions에 Claude Code를 연동하면서 세 가지 대표적인 함정�
 위 문제를 해결하기 위해 정리한 CI 전용 명령어 템플릿입니다.
 
 ```bash
-# CI/CD 专用模板
+# CI/CD 전용 템플릿
 claude -p \
   --output-format json \
   --max-turns 3 \
   --max-budget-usd 5.00 \
   --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read" \
-  "检查代码质量，输出 JSON 报告"
+  "코드 품질을 검사하고 JSON 리포트를 출력해 줘"
 ```
 
 각 옵션의 역할은 다음과 같습니다.
@@ -240,8 +240,8 @@ claude -p \
 **더 엄격한 격리가 필요할 때는 bare mode를 사용합니다.**
 
 ```bash
-# bare mode：跳过 hooks、skills、plugins、MCP、auto memory、CLAUDE.md，只保留 Bash/文件读/文件写
-claude --bare -p --max-turns 1 "生成 commit message"
+# bare mode: hooks, skills, plugins, MCP, auto memory, CLAUDE.md를 건너뛰고 Bash/파일 읽기/파일 쓰기만 유지
+claude --bare -p --max-turns 1 "commit message를 생성해 줘"
 ```
 
 ### 3.3 스크립트에서 auth status 활용하기
@@ -250,13 +250,13 @@ claude --bare -p --max-turns 1 "生成 commit message"
 
 ```bash
 #!/bin/bash
-# CI 脚本开头检查登录状态
+# CI 스크립트 시작 시 로그인 상태 확인
 if ! claude auth status --text; then
-  echo "ERROR: 未登录 Claude Code，请配置 API Key"
+  echo "ERROR: Claude Code에 로그인되어 있지 않습니다. API Key를 설정하세요"
   exit 1
 fi
 
-# 登录正常，继续执行
+# 로그인 정상, 계속 실행
 claude -p "review this PR" --output-format json
 ```
 
@@ -278,7 +278,7 @@ A: 차이는 없습니다. `-c`는 `--continue`의 축약형이며, 둘 다 현�
 A: `--output-format json`을 `jq`와 함께 사용합니다.
 
 ```bash
-claude -p "分析代码" --output-format json | jq '.result'
+claude -p "코드를 분석해 줘" --output-format json | jq '.result'
 ```
 
 **Q: `--dangerously-skip-permissions`와 `--allowedTools` 중 무엇을 써야 합니까?**
@@ -311,7 +311,7 @@ A: `--remote`는 claude.ai에 원격 웹 세션을 생성해 원격 협업에 �
 A: `--json-schema`로 JSON Schema를 지정하면 출력이 해당 형식에 엄격하게 맞도록 보장할 수 있습니다(Print Mode 전용).
 
 ```bash
-claude -p --json-schema '{"type":"object","properties":{"summary":{"type":"string"}}}' "总结这段代码"
+claude -p --json-schema '{"type":"object","properties":{"summary":{"type":"string"}}}' "이 코드를 요약해 줘"
 ```
 
 ---

@@ -54,13 +54,13 @@ Antes de empezar, asegúrate de que tu entorno cumple las siguientes condiciones
 Ejecuta `claude remote-control` en el directorio del proyecto. El proceso permanecerá activo a la espera de conexiones remotas; la terminal mostrará la URL de la sesión y, si pulsas la barra espaciadora, se mostrará un código QR.
 
 ```bash
-# 服务器模式：进程保持运行等待远程连接
+# Modo servidor: el proceso sigue ejecutándose a la espera de conexiones remotas
 claude remote-control
 
-# 自定义会话名称
+# Nombre de sesión personalizado
 claude remote-control --name "My Project"
 
-# 使用 worktree 隔离并发会话
+# Usar worktree para aislar sesiones concurrentes
 claude remote-control --spawn worktree
 ```
 
@@ -79,11 +79,11 @@ Parámetros del modo servidor:
 Inicia una sesión interactiva normal con el control remoto habilitado al mismo tiempo. Puedes conversar con normalidad desde la terminal y, a la vez, conectarte desde el teléfono o el navegador.
 
 ```bash
-# 交互式会话 + 远程控制
+# Sesión interactiva + control remoto
 claude --remote-control
-# 或指定名称
+# O especificar un nombre
 claude --remote-control "My Project"
-# 简写
+# Forma abreviada
 claude --rc
 ```
 
@@ -92,11 +92,11 @@ claude --rc
 Si ya estás dentro de una sesión de Claude Code y quieres activar el control remoto sobre la marcha, solo tienes que introducir el comando correspondiente; la sesión remota heredará el historial de la conversación actual.
 
 ```bash
-# 从现有会话中开启远程控制
+# Activar el control remoto desde una sesión existente
 /remote-control
-# 简写
+# Forma abreviada
 /rc
-# 指定名称
+# Especificar un nombre
 /remote-control My Project
 ```
 
@@ -135,14 +135,14 @@ Si ya estás dentro de una sesión de Claude Code y quieres activar el control r
 La primera vez que probé Remote Control, apareció de inmediato el error `"Remote Control is not yet enabled for your account"`. Después de bastante depuración descubrí que la causa era la variable de entorno `DISABLE_TELEMETRY` que había definido antes. Esa variable bloquea la comunicación entre Claude Code y los servidores de Anthropic, impidiendo el registro de Remote Control.
 
 ```bash
-# 检查是否有这些环境变量
+# Comprobar si existen estas variables de entorno
 env | grep -E "CLAUDE_CODE_DISABLE|DISABLE_TELEMETRY|CLAUDE_CODE_USE_BEDROCK"
 
-# 取消设置后重试
+# Anular su definición y reintentar
 unset DISABLE_TELEMETRY
 unset CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC
 
-# 使用 verbose 模式调试
+# Depurar en modo verbose
 claude remote-control --verbose
 ```
 

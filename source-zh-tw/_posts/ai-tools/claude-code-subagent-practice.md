@@ -241,21 +241,21 @@ API Error: 429 {"error":{"code":"1302","message":"您的帳戶已達到速率限
 ### 啟動腳本（主執行緒）
 
 ```bash
-# 创建配置文件
+# 建立設定檔
 mkdir -p .claude/agents .claude/templates
 
-# 启动并行 Subagent（建议 5 个一批）
-# 注意：在单条消息中调用多个 Agent 工具
+# 啟動並行 Subagent（建議 5 個一批）
+# 注意：在單則訊息中呼叫多個 Agent 工具
 ```
 
 ```json
-// 示例：并行启动 5 个
+// 範例：平行啟動 5 個
 [
-  {"tool": "Agent", "description": "重写 article1.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article2.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article3.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article4.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article5.md", "prompt": "...", "run_in_background": true}
+  {"tool": "Agent", "description": "重寫 article1.md", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "重寫 article2.md", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "重寫 article3.md", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "重寫 article4.md", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "重寫 article5.md", "prompt": "...", "run_in_background": true}
 ]
 ```
 

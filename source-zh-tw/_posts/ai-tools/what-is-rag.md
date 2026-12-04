@@ -79,45 +79,45 @@ import anthropic
 import voyageai
 import numpy as np
 
-# 1. 准备知识库（一堆文档片段）
+# 1. 準備知識庫（一堆文件片段）
 documents = [
-    "RAG 是 Retrieval-Augmented Generation 的缩写。",
-    "向量化（Embedding）把文字变成数字数组，捕捉语义。",
-    "分块（Chunking）把长文档切成小段，便于精确检索。",
-    # ... 更多文档片段
+    "RAG 是 Retrieval-Augmented Generation 的縮寫。",
+    "向量化（Embedding）把文字變成數字陣列，捕捉語意。",
+    "分塊（Chunking）把長文件切成小段，便於精確檢索。",
+    # ... 更多文件片段
 ]
 
-# 2. 向量化并存入知识库（文档侧标注 input_type="document"）
+# 2. 向量化並存入知識庫（文件側標註 input_type="document"）
 vo = voyageai.Client()
 doc_embeddings = np.asarray(
     vo.embed(documents, model="voyage-3", input_type="document").embeddings,
     dtype=np.float32,
 )
-# 显式做 L2 归一化：只有单位向量的点积才严格等价于余弦相似度
+# 顯式做 L2 正規化：只有單位向量的點積才嚴格等同於餘弦相似度
 doc_embeddings = doc_embeddings / np.linalg.norm(doc_embeddings, axis=1, keepdims=True)
 
-# 3. 检索：把用户问题也向量化，找最相似的文档
+# 3. 檢索：把使用者問題也向量化，找最相似的文件
 def retrieve(query, top_k=2):
     query_vec = np.asarray(
         vo.embed([query], model="voyage-3", input_type="query").embeddings[0],
         dtype=np.float32,
     )
     query_vec = query_vec / np.linalg.norm(query_vec)
-    similarities = np.dot(doc_embeddings, query_vec)  # 单位向量点积 = 余弦相似度
+    similarities = np.dot(doc_embeddings, query_vec)  # 單位向量點積 = 餘弦相似度
     top_indices = np.argsort(similarities)[-top_k:][::-1]
     return [documents[i] for i in top_indices]
 
-# 4. 增强 + 生成：把检索结果塞进 prompt，让模型回答
+# 4. 增強 + 生成：把檢索結果塞進 prompt，讓模型回答
 client = anthropic.Anthropic()
 
 def answer(query):
     contexts = retrieve(query)
-    prompt = f"""基于以下参考资料回答问题。如果资料中没有答案，说"我不确定"。
+    prompt = f"""基於以下參考資料回答問題。如果資料中沒有答案，說"我不確定"。
 
-参考资料：
+參考資料：
 {chr(10).join(f'- {c}' for c in contexts)}
 
-问题：{query}"""
+問題：{query}"""
 
     response = client.messages.create(
         model="claude-sonnet-4-6",
@@ -126,8 +126,8 @@ def answer(query):
     )
     return response.content[0].text
 
-# 试试看
-print(answer("RAG 是什么？"))
+# 試試看
+print(answer("RAG 是什麼？"))
 ```
 
 三個關鍵步驟的對應關係：
@@ -164,15 +164,15 @@ print(answer("RAG 是什么？"))
 import re
 
 def rerank(query, candidates, top_k=3):
-    """用 Claude 对候选结果重新排序，并兼容模型输出格式波动"""
+    """用 Claude 對候選結果重新排序，並相容模型輸出格式波動"""
     if not candidates:
         return []
 
-    prompt = f"""对以下文档片段按与问题的相关性排序。
-问题：{query}
-候选片段：
+    prompt = f"""對以下文件片段按與問題的相關性排序。
+問題：{query}
+候選片段：
 {chr(10).join(f'{i+1}. {c}' for i, c in enumerate(candidates))}
-返回最相关的 {top_k} 个片段编号，用逗号分隔。只返回数字。"""
+回傳最相關的 {top_k} 個片段編號，用逗號分隔。只回傳數字。"""
 
     try:
         response = client.messages.create(
@@ -182,10 +182,10 @@ def rerank(query, candidates, top_k=3):
         )
         raw_text = response.content[0].text
     except Exception:
-        # API 失败时回退到粗排结果，避免阻塞主链路
+        # API 失敗時回退到粗排結果，避免阻塞主鏈路
         return candidates[:top_k]
 
-    # 用正则提取数字并做去重和越界校验，防止 LLM 多输出解释文字导致崩溃
+    # 用正規表達式擷取數字並做去重與越界驗證，防止 LLM 多輸出解釋文字導致崩潰
     seen = set()
     selected = []
     for num in re.findall(r"\d+", raw_text):
@@ -207,17 +207,17 @@ def rerank(query, candidates, top_k=3):
 
 ```python
 def contextualize(chunk, full_document):
-    """给分块加上下文"""
+    """給分塊加上下文"""
     prompt = f"""<document>
 {full_document}
 </document>
 
-这是文档中的一个片段：
+這是文件中的一個片段：
 <chunk>
 {chunk}
 </chunk>
 
-请用一两句话说明这个片段在整篇文档中的上下文。只返回上下文说明，不要其他内容。"""
+請用一兩句話說明這個片段在整篇文件中的上下文。只回傳上下文說明，不要其他內容。"""
 
     response = client.messages.create(
         model="claude-sonnet-4-6",
@@ -225,7 +225,7 @@ def contextualize(chunk, full_document):
         messages=[{"role": "user", "content": prompt}]
     )
     context = response.content[0].text
-    return f"{context}\n{chunk}"  # 上下文 + 原始分块
+    return f"{context}\n{chunk}"  # 上下文 + 原始分塊
 ```
 
 把 `上下文說明 + 原始分塊` 一起向量化，檢索精準度大幅提升。根據 Anthropic 的測試資料：**檢索失敗率降低 67%**。成本也很低——搭配 prompt caching，每百萬文件 token 只需 $1.02。

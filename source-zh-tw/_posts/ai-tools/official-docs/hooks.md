@@ -180,16 +180,16 @@ Claude Code 支援 **26 種 Hook 事件**，涵蓋從會話啟動到結束的完
 ```bash
 #!/bin/bash
 # .claude/hooks/block-rm.sh
-# 从 stdin 读取 JSON，提取要执行的命令
+# 從 stdin 讀取 JSON，擷取要執行的指令
 COMMAND=$(jq -r '.tool_input.command')
 
 if echo "$COMMAND" | grep -q 'rm -rf'; then
-  # 输出到 stderr 的内容会作为错误消息反馈给 Claude
+  # 輸出到 stderr 的內容會作為錯誤訊息回饋給 Claude
   echo "Blocked: rm -rf commands are not allowed" >&2
-  exit 2  # 退出码 2 = 阻止
+  exit 2  # 結束代碼 2 = 阻止
 fi
 
-exit 0  # 退出码 0 = 放行
+exit 0  # 結束代碼 0 = 放行
 ```
 
 這段腳本在每次執行 Bash 工具前都會被呼叫。stdin 收到的 JSON 大致長這樣：
@@ -256,11 +256,11 @@ Hook 的輸出方式決定了你能以多細緻的粒度控制 Claude Code 的�
 
 ```bash
 #!/bin/bash
-# 用 JSON 输出精细控制 PreToolUse
+# 用 JSON 輸出精細控制 PreToolUse
 COMMAND=$(jq -r '.tool_input.command')
 
 if echo "$COMMAND" | grep -q 'rm -rf'; then
-  # 输出 JSON，用 hookSpecificOutput 控制 PreToolUse 行为
+  # 輸出 JSON，用 hookSpecificOutput 控制 PreToolUse 行為
   jq -n '{
     hookSpecificOutput: {
       hookEventName: "PreToolUse",
@@ -269,7 +269,7 @@ if echo "$COMMAND" | grep -q 'rm -rf'; then
     }
   }'
 else
-  exit 0  # 无输出 = 放行
+  exit 0  # 無輸出 = 放行
 fi
 ```
 
@@ -417,7 +417,7 @@ hooks:
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "cd $CLAUDE_PROJECT_DIR && hexo clean && hexo generate 2>&1 | tail -5 || { echo 'Hexo 构建失败，禁止提交' >&2; exit 2; }"
+            "command": "cd $CLAUDE_PROJECT_DIR && hexo clean && hexo generate 2>&1 | tail -5 || { echo 'Hexo 建置失敗，禁止提交' >&2; exit 2; }"
           }
         ]
       }

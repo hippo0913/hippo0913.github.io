@@ -172,7 +172,7 @@ Beaucoup ignorent comment Chrome calcule l'identifiant d'une extension non empaq
 ```python
 import base64, hashlib, subprocess
 
-# 仅提取公钥写入 manifest.json，私钥不落盘直接丢弃
+# Extraire uniquement la clé publique dans manifest.json et rejeter la clé privée sans l'écrire sur disque
 priv = subprocess.check_output(["openssl", "genrsa", "2048"], stderr=subprocess.DEVNULL)
 pub_der = subprocess.check_output(["openssl", "rsa", "-pubout", "-outform", "DER"], input=priv, stderr=subprocess.DEVNULL)
 b64_key = base64.b64encode(pub_der).decode("ascii")
@@ -226,10 +226,10 @@ sequenceDiagram
 `init.sh` accepte les options `--target DIR` et `--skip-npm`, pensées exprès pour répéter des exercices de restauration à blanc dans un répertoire vide sous `/tmp` (**une sauvegarde jamais testée équivaut à une absence de sauvegarde**) :
 
 ```bash
-# 模拟一台已有本机工作区和主机名的 macOS 机器还原
+# Simuler la restauration sur une machine macOS disposant déjà d'un espace de travail et d'un nom d'hôte locaux
 python3 sync.py restore --target /tmp/test-cross-machine --node-bin /opt/homebrew/bin/node
 
-# 跑两遍 init.sh 确认幂等性（.zshrc 不会重复追加、权限 700/600/755 准确）
+# Exécuter init.sh deux fois pour vérifier l'idempotence (pas de doublon dans .zshrc, permissions 700/600/755 exactes)
 ./init.sh --target /tmp/test-restore --skip-npm
 ./init.sh --target /tmp/test-restore --skip-npm
 ```

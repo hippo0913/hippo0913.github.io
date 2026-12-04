@@ -31,16 +31,16 @@ GNOME は Ubuntu のデフォルトのデスクトップ環境です。標準状
 設定を始める前に、現在の環境を確認しておきます。ここで取得した情報は後続の手順で使用します。
 
 ```bash
-# 系统版本
+# システムバージョン
 lsb_release -a
 
-# GNOME 版本
+# GNOME バージョン
 gnome-shell --version
 
-# 会话类型（X11 或 Wayland，影响部分扩展兼容性）
+# セッション種別（X11 または Wayland。一部拡張機能の互換性に影響）
 echo $XDG_SESSION_TYPE
 
-# 已安装的扩展
+# インストール済み拡張機能
 gnome-extensions list
 ```
 
@@ -69,19 +69,19 @@ gsettings set org.gnome.desktop.interface enable-animations false
 ### 4.1 基本的な外観設定
 
 ```bash
-# GTK 主题（Ubuntu 自带的蓝色变体）
+# GTK テーマ（Ubuntu 標準のブルーバリエーション）
 gsettings set org.gnome.desktop.interface gtk-theme 'Yaru-blue'
 
-# 图标主题
+# アイコンテーマ
 gsettings set org.gnome.desktop.interface icon-theme 'Yaru-blue'
 
-# 暗色模式
+# ダークモード
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 
-# 窗口按钮布局（左上角：图标 + 最小化 + 最大化 + 关闭）
+# ウィンドウボタン配置（左上：アイコン + 最小化 + 最大化 + 閉じる）
 gsettings set org.gnome.desktop.wm.preferences button-layout 'icon:minimize,maximize,close'
 
-# 顶栏显示星期几和秒
+# トップバーに曜日と秒を表示
 gsettings set org.gnome.desktop.interface clock-show-weekday true
 gsettings set org.gnome.desktop.interface clock-show-seconds true
 ```
@@ -101,7 +101,7 @@ Adw-gtk や Catppuccin などのサードパーティ製テーマを使用する
 
 ```bash
 gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com
-gsettings set org.gnome.shell.extensions.user-theme name '主题名'
+gsettings set org.gnome.shell.extensions.user-theme name 'テーマ名'
 ```
 
 ---
@@ -133,32 +133,32 @@ sudo apt install chrome-gnome-shell
 **方法 3：コマンドラインから手動インストール**
 
 ```bash
-# 下载扩展 zip
+# 拡張機能の zip をダウンロード
 wget -O ext.zip "https://extensions.gnome.org/download-extension/UUID.shell-extension.zip?version_tag=TAG"
 
-# 解压到本地扩展目录
+# ローカル拡張機能ディレクトリへ展開
 mkdir -p ~/.local/share/gnome-shell/extensions/UUID
 unzip ext.zip -d ~/.local/share/gnome-shell/extensions/UUID
 
-# 重启 GNOME Shell（仅 X11 有效，Wayland 需注销重新登录）
+# GNOME Shell を再起動（X11 のみ有効。Wayland では再ログインが必要）
 killall -HUP gnome-shell
 
-# 启用
+# 有効化
 gnome-extensions enable UUID
 ```
 
 ### 5.2 拡張機能管理でよく使うコマンド
 
 ```bash
-gnome-extensions list              # 列出所有已安装扩展
-gnome-extensions list --enabled    # 只看已启用的
-gnome-extensions info <UUID>       # 查看扩展详情
-gnome-extensions enable <UUID>     # 启用
-gnome-extensions disable <UUID>    # 禁用
+gnome-extensions list              # インストール済み拡張機能をすべて表示
+gnome-extensions list --enabled    # 有効化済みのみ表示
+gnome-extensions info <UUID>       # 拡張機能の詳細を表示
+gnome-extensions enable <UUID>     # 有効化
+gnome-extensions disable <UUID>    # 無効化
 
-# 卸载：直接删除目录
-rm -rf ~/.local/share/gnome-shell/extensions/<UUID>     # 用户安装
-sudo rm -rf /usr/share/gnome-shell/extensions/<UUID>    # 系统安装
+# アンインストール：ディレクトリを直接削除
+rm -rf ~/.local/share/gnome-shell/extensions/<UUID>     # ユーザー単位インストール
+sudo rm -rf /usr/share/gnome-shell/extensions/<UUID>    # システム単位インストール
 ```
 
 ### 5.3 おすすめ拡張機能リスト
@@ -189,13 +189,13 @@ sudo rm -rf /usr/share/gnome-shell/extensions/<UUID>    # 系统安装
 ### 6.1 ウィンドウ管理
 
 ```bash
-# 窗口吸附（拖到屏幕边缘自动半屏/最大化）
+# ウィンドウスナップ（画面端へドラッグで自動半画面/最大化）
 gsettings set org.gnome.mutter edge-tiling true
 
-# 新窗口居中
+# 新規ウィンドウを中央配置
 gsettings set org.gnome.mutter center-new-windows true
 
-# 固定为 1 个工作区（不常用多工作区的话建议关掉动态工作区）
+# ワークスペースを 1 個に固定（複数ワークスペースを使わない場合は動的ワークスペース無効化を推奨）
 gsettings set org.gnome.mutter dynamic-workspaces false
 gsettings set org.gnome.desktop.wm.preferences num-workspaces 1
 ```
@@ -203,17 +203,17 @@ gsettings set org.gnome.desktop.wm.preferences num-workspaces 1
 ### 6.2 ファイルマネージャー（Nautilus）
 
 ```bash
-# 显示隐藏文件
+# 隠しファイルを表示
 gsettings set org.gnome.nautilus.preferences show-hidden-files true
 
-# 默认列表视图
+# デフォルトをリスト表示に設定
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view'
 ```
 
 ### 6.3 カスタムショートカットキーの例
 
 ```bash
-# Ctrl+Alt+T 打开终端
+# Ctrl+Alt+T でターミナルを起動
 gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings \
   "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']"
 gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ name 'Terminal'
@@ -228,12 +228,12 @@ gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/or
 ### 7.1 GNOME Shell のメモリ使用量が高すぎる場合
 
 ```bash
-# 查看内存占用
+# メモリ使用量を確認
 ps aux | grep gnome-shell
 
-# 扩展冲突排查：先全部禁用，再逐个启用
+# 拡張機能の競合切り分け：いったん全無効化してから 1 つずつ有効化
 gnome-extensions list --enabled | while read ext; do gnome-extensions disable "$ext"; done
-# 然后逐个启用，找到吃内存的那个
+# その後 1 つずつ有効化し、メモリ消費の大きい拡張を特定
 ```
 
 ### 7.2 X11 と Wayland の選択
@@ -258,10 +258,10 @@ Compiz 系の拡張機能を使う場合は、X11 に切り替えることをお
 カスタマイズが完了したら、`dconf dump` を使って GNOME の設定を丸ごとエクスポートしておきましょう。個別に `gsettings get` を実行するよりも網羅的でそのまま復元できるため、有効な拡張機能の一覧とあわせて保存しておくと便利です。
 
 ```bash
-# 导出当前启用的扩展列表
+# 現在有効な拡張機能一覧をエクスポート
 gnome-extensions list --enabled > ~/gnome-extensions.list
 
-# 完整导出 /org/gnome/ 下的桌面与扩展配置
+# /org/gnome/ 配下のデスクトップと拡張機能設定を丸ごとエクスポート
 dconf dump /org/gnome/ > ~/gnome-dconf.ini
 ```
 

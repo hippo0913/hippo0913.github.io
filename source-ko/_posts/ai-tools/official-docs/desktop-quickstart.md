@@ -47,7 +47,7 @@ Desktop 앱에는 역할이 다른 세 가지 탭이 있습니다.
 # macOS / Linux
 npm install -g @anthropic-ai/claude-code
 
-# macOS 也可以用 Homebrew
+# macOS에서는 Homebrew 사용도 가능
 brew install claude-code
 ```
 
@@ -200,10 +200,10 @@ Desktop에서 아직 지원하지 않는 기능으로는 `--print`(비대화형 
 처음에 병렬 세션 두 개를 띄웠을 때 양쪽 코드가 서로 달라서 버그인 줄 알았습니다. 실제로는 Desktop이 Git worktree로 격리하기 때문에 각 세션이 자기만의 worktree 안에서 작업하는 구조였습니다.
 
 ```bash
-# 查看当前 worktree 列表
+# 현재 worktree 목록 확인
 git worktree list
 
-# 输出示例：
+# 출력 예시:
 # /home/user/project                  abc123 [master]
 # /home/user/project/.claude/worktrees/xyz789  xyz789-feature
 # /home/user/project/.claude/worktrees/def456  def456-bugfix

@@ -34,12 +34,12 @@ Sa philosophie est très simple : **d'abord diagnostiquer (`/doctor`) → vérif
 L'équipe officielle **recommande désormais vivement l'installation native (Native Installation)**, qui ne dépend ni de npm ni de Node.js. Une seule commande suffit : le script détecte automatiquement votre système d'exploitation et l'architecture de votre processeur.
 
 ```bash
-# macOS / Linux / WSL 原生安装
+# Installation native macOS / Linux / WSL
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
 ```powershell
-# Windows PowerShell 原生安装
+# Installation native Windows PowerShell
 irm https://claude.ai/install.ps1 | iex
 ```
 
@@ -62,7 +62,7 @@ Comparatif des deux méthodes d'installation :
 **Pièges sous WSL** : l'environnement WSL présente plusieurs problèmes d'installation spécifiques — détection erronée de l'OS, Node introuvable ou conflits de versions avec nvm. La cause principale est que WSL importe par défaut le `PATH` de Windows, ce qui donne la priorité aux binaires nvm/npm de Windows sur ceux de Linux. La solution consiste à s'assurer que nvm est correctement chargé dans la configuration de votre shell :
 
 ```bash
-# 添加到 ~/.bashrc 或 ~/.zshrc
+# Ajouter dans ~/.bashrc ou ~/.zshrc
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
@@ -94,14 +94,14 @@ Si vous rencontrez une erreur `403 Forbidden` après connexion, il convient de d
 **Recherche inopérante** : c'est un problème très fréquent. La recherche dans Claude Code, les références `@file`, les agents personnalisés et les commandes slash personnalisées dépendent tous de `ripgrep`. Si la recherche ne fonctionne pas correctement, installez `ripgrep` au niveau système et définissez la variable d'environnement correspondante :
 
 ```bash
-# 各平台安装 ripgrep
+# Installer ripgrep sur chaque plateforme
 brew install ripgrep        # macOS
 sudo apt install ripgrep    # Ubuntu/Debian
 winget install BurntSushi.ripgrep.MSVC  # Windows
 ```
 
 ```bash
-# 告诉 Claude Code 使用系统 ripgrep 而非内置版本
+# Indiquer à Claude Code d'utiliser le ripgrep système plutôt que la version intégrée
 export USE_BUILTIN_RIPGREP=0
 ```
 
@@ -149,7 +149,7 @@ Lorsque l'on utilise Claude Code depuis la Chine continentale, le réseau est le
 Ma méthode consiste à définir les variables d'environnement de proxy dans le fichier de configuration du shell :
 
 ```bash
-# ~/.zshrc 或 ~/.bashrc 中添加
+# Ajouter dans ~/.zshrc ou ~/.bashrc
 export HTTP_PROXY=http://127.0.0.1:7890
 export HTTPS_PROXY=http://127.0.0.1:7890
 ```

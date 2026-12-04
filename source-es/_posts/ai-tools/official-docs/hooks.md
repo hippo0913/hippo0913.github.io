@@ -180,16 +180,16 @@ Cada evento añade sus propios campos adicionales. Tomemos `PreToolUse` como eje
 ```bash
 #!/bin/bash
 # .claude/hooks/block-rm.sh
-# 从 stdin 读取 JSON，提取要执行的命令
+# Leer JSON desde stdin y extraer el comando a ejecutar
 COMMAND=$(jq -r '.tool_input.command')
 
 if echo "$COMMAND" | grep -q 'rm -rf'; then
-  # 输出到 stderr 的内容会作为错误消息反馈给 Claude
+  # La salida en stderr se envía a Claude como mensaje de error
   echo "Blocked: rm -rf commands are not allowed" >&2
-  exit 2  # 退出码 2 = 阻止
+  exit 2  # Código de salida 2 = bloquear
 fi
 
-exit 0  # 退出码 0 = 放行
+exit 0  # Código de salida 0 = permitir
 ```
 
 Este script se invoca antes de cada ejecución de la herramienta Bash. El JSON recibido por `stdin` tiene una estructura similar a esta:
@@ -256,11 +256,11 @@ Salir con código `0` e imprimir un objeto JSON en `stdout` permite un control m
 
 ```bash
 #!/bin/bash
-# 用 JSON 输出精细控制 PreToolUse
+# Control fino de PreToolUse mediante salida JSON
 COMMAND=$(jq -r '.tool_input.command')
 
 if echo "$COMMAND" | grep -q 'rm -rf'; then
-  # 输出 JSON，用 hookSpecificOutput 控制 PreToolUse 行为
+  # Emitir JSON usando hookSpecificOutput para controlar el comportamiento de PreToolUse
   jq -n '{
     hookSpecificOutput: {
       hookEventName: "PreToolUse",
@@ -269,7 +269,7 @@ if echo "$COMMAND" | grep -q 'rm -rf'; then
     }
   }'
 else
-  exit 0  # 无输出 = 放行
+  exit 0  # Sin salida = permitir
 fi
 ```
 
@@ -417,7 +417,7 @@ Esta es la configuración real del archivo `.claude/settings.json` de mi proyect
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "cd $CLAUDE_PROJECT_DIR && hexo clean && hexo generate 2>&1 | tail -5 || { echo 'Hexo 构建失败，禁止提交' >&2; exit 2; }"
+            "command": "cd $CLAUDE_PROJECT_DIR && hexo clean && hexo generate 2>&1 | tail -5 || { echo 'Fallo en la compilación de Hexo, commit bloqueado' >&2; exit 2; }"
           }
         ]
       }

@@ -66,7 +66,7 @@ if [ -f "$BDIR/terminator/config" ]; then
   mkdir -p "$HOME/.config/terminator"
   cp -a "$BDIR/terminator/config" "$HOME/.config/terminator/config"
 fi
-echo "已从 $BDIR 恢复 GNOME / GTK / Terminator 配置，建议执行 nautilus -q 或重新登录。"
+echo "已從 $BDIR 還原 GNOME / GTK / Terminator 設定，建議執行 nautilus -q 或重新登入。"
 EOF
 
 chmod +x "$BDIR/restore.sh"
@@ -90,9 +90,9 @@ echo "快照完成：$BDIR"
 ```bash
 git clone --depth=1 https://github.com/vinceliuice/Fluent-gtk-theme.git /tmp/Fluent-gtk-theme
 cd /tmp/Fluent-gtk-theme
-# 22.04 安装圆角暗色主题到 ~/.themes/
+# 22.04 安裝圓角深色主題到 ~/.themes/
 ./install.sh -c dark --tweaks round
-# 24.04 如需同步接入 GTK4 / libadwaita，可追加 -l 参数
+# 24.04 如需同步接入 GTK4 / libadwaita，可附加 -l 參數
 ```
 
 **2. 圖示主題：`Colloid-Dark`（預設經典天藍資料夾）**
@@ -114,18 +114,18 @@ cd /tmp/Colloid-icon-theme
 三件套就位後，直接透過 `gsettings` 一次性切換佈景主題、圖示、游標和懸浮 Dock 形態：
 
 ```bash
-# 启用暗色偏好与三件套
+# 啟用深色偏好與三件套
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface gtk-theme 'Fluent-round-Dark'
 gsettings set org.gnome.desktop.interface icon-theme 'Colloid-Dark'
 gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice'
 gsettings set org.gnome.desktop.interface cursor-size 32
 
-# 启用 User Themes 并应用 Shell 主题
+# 啟用 User Themes 並套用 Shell 主題
 gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com
 gsettings set org.gnome.shell.extensions.user-theme name 'Fluent-round-Dark'
 
-# Dash to Dock 悬浮冷灰半透胶囊参数
+# Dash to Dock 懸浮冷灰半透膠囊參數
 DOCK="org.gnome.shell.extensions.dash-to-dock"
 gsettings set $DOCK dock-position 'BOTTOM'
 gsettings set $DOCK extend-height false
@@ -167,26 +167,26 @@ gsettings set $DOCK background-opacity 0.25
     <second>00</second>
   </starttime>
 
-  <!-- 06:00 - 17:30：白天暖色平静海面 (11.5h = 41400s) -->
+  <!-- 06:00 - 17:30：白天暖色平靜海面 (11.5h = 41400s) -->
   <static>
     <duration>41400.0</duration>
     <file>/home/<user>/Pictures/Wallpapers/Sunset/sunset-calm-sea.jpg</file>
   </static>
 
-  <!-- 17:30 - 18:30：黄昏日落平滑过渡 (1h = 3600s) -->
+  <!-- 17:30 - 18:30：黃昏日落平滑過渡 (1h = 3600s) -->
   <transition type="overlay">
     <duration>3600.0</duration>
     <from>/home/<user>/Pictures/Wallpapers/Sunset/sunset-calm-sea.jpg</from>
     <to>/home/<user>/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg</to>
   </transition>
 
-  <!-- 18:30 - 05:30：夜晚蓝紫暮色海岛 (11h = 39600s) -->
+  <!-- 18:30 - 05:30：夜晚藍紫暮色海島 (11h = 39600s) -->
   <static>
     <duration>39600.0</duration>
     <file>/home/<user>/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg</file>
   </static>
 
-  <!-- 05:30 - 06:00：清晨破晓过渡回白天 (0.5h = 1800s) -->
+  <!-- 05:30 - 06:00：清晨破曉過渡回白天 (0.5h = 1800s) -->
   <transition type="overlay">
     <duration>1800.0</duration>
     <from>/home/<user>/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg</from>
@@ -267,7 +267,7 @@ dconf write /org/gnome/shell/extensions/blur-my-shell/hacks-level 3
 # --- Ubuntu 24.04 (Blur my Shell v78) ---
 dconf write /org/gnome/shell/extensions/blur-my-shell/applications/opacity 205
 dconf write /org/gnome/shell/extensions/blur-my-shell/applications/dynamic-opacity false
-# v78 的 sigma=30 与 brightness=0.6 位于 Extension Manager -> Blur my Shell -> Pipelines -> pipeline_default
+# v78 的 sigma=30 與 brightness=0.6 位於 Extension Manager -> Blur my Shell -> Pipelines -> pipeline_default
 ```
 
 {% note info %}
@@ -284,13 +284,13 @@ dconf write /org/gnome/shell/extensions/blur-my-shell/applications/dynamic-opaci
 
 ```javascript
 // ~/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/components/applications.js
-// 确保创建模糊容器时与 set_window_opacity() 中的过滤名严格一致
+// 確保建立模糊容器時與 set_window_opacity() 中的過濾名稱嚴格一致
 let blur_actor = new Clutter.Actor({
     name: "blur-actor",
-    // ...保留原有属性
+    // ...保留原有屬性
 });
 
-// set_window_opacity() 内通过 child.name !== "blur-actor" 保护模糊层不被错误降透
+// set_window_opacity() 內透過 child.name !== "blur-actor" 保護模糊層不被錯誤降透
 ```
 
 改完後在 X11 工作階段下按 `Alt + F2` 輸入 `r` 按 Enter 熱重啟 GNOME Shell 即可生效（注意後續在 Extension Manager 升級擴充功能後需複查該處）。
@@ -313,10 +313,10 @@ let blur_actor = new Clutter.Actor({
 先別盲猜 CSS，拿三個 X11 底層工具直接看真相：
 
 ```bash
-# 1. 分别点击 Nautilus 和 Nemo 窗口，读取 X11 WM_CLASS（注意第二段 res_class）
+# 1. 分別點擊 Nautilus 與 Nemo 視窗，讀取 X11 WM_CLASS（注意第二段 res_class）
 xprop WM_CLASS
 
-# 2. 分别点击两个窗口，查看 X11 颜色深度（24-bit 实底 vs 32-bit ARGB 透明通道）
+# 2. 分別點擊兩個視窗，檢視 X11 色彩深度（24-bit 實底 vs 32-bit ARGB 透明通道）
 xwininfo | grep -E "Window id:|Depth:"
 ```
 
@@ -408,7 +408,7 @@ Ubuntu 24.04 的 Nautilus 46 基於 GTK4 / libadwaita，裝完 `Fluent-round-Dar
 正確做法是先備份符號連結，再改用一般檔案透過 `@import` 包裝原佈景主題 CSS，在末尾覆寫 `.nautilus-window` 各區域為不透明實底：
 
 ```bash
-# 先备份原软链接（若是软链则移走原链接，不动主题目录里的本体）
+# 先備份原符號連結（若是符號連結則移走原連結，不動主題目錄裡的本體）
 if [ -L "$HOME/.config/gtk-4.0/gtk.css" ]; then
   cp -P "$HOME/.config/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css.symlink.bak"
   rm "$HOME/.config/gtk-4.0/gtk.css"
@@ -420,7 +420,7 @@ fi
 ```css
 @import url("file:///home/<user>/.themes/Fluent-round-Dark/gtk-4.0/gtk.css");
 
-/* 覆写 Nautilus 46 半透底色为不透明实底，消除与 Blur my Shell 的双重透明叠加 */
+/* 覆寫 Nautilus 46 半透底色為不透明實底，消除與 Blur my Shell 的雙重透明疊加 */
 window.nautilus-window,
 window.nautilus-window.background {
   background-color: #303030;
@@ -474,7 +474,7 @@ nautilus -q
 如果某一步調校後想完整退回改動前的狀態，直接執行第一章產生的備份還原腳本即可：
 
 ```bash
-# 将 <timestamp> 替换为实际生成的备份时间戳目录
+# 將 <timestamp> 替換為實際產生的備份時間戳記目錄
 ~/.local/share/desktop-theme-backup-<timestamp>/restore.sh
 nautilus -q
 ```

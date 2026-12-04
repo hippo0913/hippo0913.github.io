@@ -195,7 +195,7 @@ Test Run が終わったら、実際に必要だった権限だけを以下の�
 {
   "DurationSeconds": 180,
   "TimerCondition": "<background-task-or-subagent-id>",
-  "Prompt": "后端回归任务已超过 3 分钟未返回，请检查它的最新日志并向我汇报卡点。"
+  "Prompt": "バックエンドのリグレッションタスクが 3 分以上返答していません。最新ログを確認し、詰まっている箇所を報告してください。"
 }
 ```
 
@@ -210,7 +210,7 @@ Test Run が終わったら、実際に必要だった権限だけを以下の�
   "MaxIterations": 6,
   "ExactTiming": false,
   "IsDaemon": false,
-  "Prompt": "检查当前分支最新的 GitHub Actions 状态：如果已通过或失败，汇报结论并用 manage_task 取消本轮询；仍在运行则等待下次检查。"
+  "Prompt": "現在のブランチの最新 GitHub Actions 状態を確認してください。成功または失敗していれば結果を報告し manage_task でこのポーリングを解除し、実行中なら次回チェックまで待機してください。"
 }
 ```
 

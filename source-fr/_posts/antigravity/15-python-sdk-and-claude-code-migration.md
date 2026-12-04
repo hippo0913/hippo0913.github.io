@@ -67,14 +67,14 @@ from google.antigravity import Agent, LocalAgentConfig, CapabilitiesConfig
 
 
 async def main() -> None:
-    # 默认只读；显式传入 CapabilitiesConfig() 才开启 edit_file / run_command 等写工具
+    # Lecture seule par défaut ; passer explicitement CapabilitiesConfig() pour activer les outils d'écriture comme edit_file / run_command
     config = LocalAgentConfig(
         system_instructions="You are an expert assistant for codebase navigation.",
         capabilities=CapabilitiesConfig(),
     )
 
     async with Agent(config) as agent:
-        # agent.chat() 会立即返回响应对象，不阻塞当前协程
+        # agent.chat() renvoie immédiatement l'objet réponse sans bloquer la coroutine courante
         response = await agent.chat("Write a short python script to list files.")
 
         async for token in response:
@@ -131,16 +131,16 @@ async def audit_tool_calls(response) -> list[dict]:
 
 
 async def run_ci_audit() -> None:
-    # 不传 capabilities：强制保持默认只读模式
+    # Ne pas passer capabilities : impose le mode lecture seule par défaut
     config = LocalAgentConfig(
         system_instructions=(
-            "你是 CI 安全巡检助手。仅读取仓库配置并输出风险清单，严禁修改文件。"
+            "Vous êtes un assistant d'audit de sécurité CI. Lisez uniquement la configuration du dépôt et produisez la liste des risques ; toute modification de fichier est strictement interdite."
         ),
     )
 
     async with Agent(config) as agent:
         response = await agent.chat(
-            "检查当前仓库的 CI 配置与脚本，列出存在高权限或凭据泄露风险的位置。"
+            "Inspecter la configuration et les scripts CI du dépôt courant, puis lister les endroits présentant des risques de privilèges élevés ou de fuite d'identifiants."
         )
         answer, thoughts, tool_calls = await asyncio.gather(
             stream_answer(response),
@@ -148,7 +148,7 @@ async def run_ci_audit() -> None:
             audit_tool_calls(response),
         )
 
-    # 持久化审计轨迹，便于评测回溯
+    # Persister la trace d'audit pour faciliter le rejeu et l'évaluation
     Path("audit-trace.json").write_text(
         json.dumps(
             {
@@ -162,10 +162,10 @@ async def run_ci_audit() -> None:
         encoding="utf-8",
     )
 
-    # 在测试套件中直接对强类型 tool_calls 做断言
+    # Effectuer directement des assertions sur les tool_calls fortement typés dans la suite de tests
     write_tools = {"edit_file", "write_file", "run_command"}
     violated = [c["name"] for c in tool_calls if c["name"] in write_tools]
-    assert not violated, f"只读巡检触发了非预期写工具: {violated}"
+    assert not violated, f"L'audit en lecture seule a déclenché des outils d'écriture inattendus : {violated}"
 
 
 if __name__ == "__main__":
@@ -184,7 +184,7 @@ from google.antigravity.utils.interactive import run_interactive_loop
 
 async def main() -> None:
     config = LocalAgentConfig(
-        system_instructions="你是本仓库发布值班助手，所有变更前先总结影响面。",
+        system_instructions="Vous êtes l'assistant d'astreinte de mise en production de ce dépôt ; résumez toujours le périmètre d'impact avant toute modification.",
         capabilities=CapabilitiesConfig(),
     )
     async with Agent(config) as agent:

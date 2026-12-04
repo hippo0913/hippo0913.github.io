@@ -225,19 +225,19 @@ Skills は Claude Code の中で最も誤用されやすい機能です。
 ### Skills の 2 つのトリガーモード
 
 ```yaml
-# 手动触发：你输入 /publish 才执行
+# 手動トリガー：/publish を入力したときのみ実行
 ---
 name: publish
-description: 发布博客文章到 GitHub Pages
+description: ブログ記事を GitHub Pages に公開する
 user-invocable: true
-disable-model-invocation: true   # 关键！有副作用的操作禁止自动触发
+disable-model-invocation: true   # 重要！副作用のある操作は自動トリガーを禁止
 ---
 
-# 自动触发：Claude 判断场景匹配时自动加载
+# 自動トリガー：Claude がシナリオに一致すると判断したときに自動ロード
 ---
 name: front-matter-check
-description: 当 Claude 写或编辑 source/_posts/ 下的 markdown 文件时，
-             自动检查 Front Matter 格式和必填字段是否完整
+description: Claude が source/_posts/ 配下の markdown ファイルを作成・編集したとき、
+             Front Matter のフォーマットと必須フィールドが揃っているか自動チェックする
 user-invocable: false
 ---
 ```
@@ -251,24 +251,24 @@ user-invocable: false
 
 ❌ 曖昧な記述 → JSON や設定ファイルを含むあらゆるファイルで発火してしまう：
 ```yaml
-description: "检查内容质量"
+description: "コンテンツ品質をチェック"
 ```
 
 ✅ 具体的な記述 → ブログ記事の執筆・編集時だけ発火する：
 ```yaml
-description: "当 Claude 写或编辑 source/_posts/ 下的 .md 文件时，
-             自动检查 Front Matter 格式和必填字段"
+description: "Claude が source/_posts/ 配下の .md ファイルを作成・編集したとき、
+             Front Matter のフォーマットと必須フィールドを自動チェックする"
 ```
 
 ❌ 曖昧な記述 → どんなコード変更でも毎回発火してしまう：
 ```yaml
-description: "运行测试"
+description: "テストを実行"
 ```
 
 ✅ 具体的な記述 → バックエンドの変更時だけ発火する：
 ```yaml
-description: "当 Claude 修改了 backend/ 目录下的文件后，
-             运行单元测试并报告结果"
+description: "Claude が backend/ ディレクトリ配下のファイルを変更した後、
+             ユニットテストを実行して結果を報告する"
 ```
 
 **コツ：** `description` の中に「対象ディレクトリ」「ファイル種別」「トリガーとなるアクション」を明記すると、Claude のマッチング精度が劇的に向上します。
@@ -372,7 +372,7 @@ DANGEROUS_PATTERNS=(
 for pattern in "${DANGEROUS_PATTERNS[@]}"; do
   if echo "$COMMAND" | grep -q "$pattern"; then
     echo "BLOCKED: $COMMAND" >&2
-    echo "该命令在危险列表中，已阻止执行。" >&2
+    echo "このコマンドは危険リストに含まれているため、実行をブロックしました。" >&2
     exit 2
   fi
 done
@@ -403,7 +403,7 @@ exit 0
         "hooks": [{
           "type": "command",
           "if": "Bash(git commit *)",
-          "command": "npm run test || { echo '测试未通过，禁止提交' >&2; exit 2; }"
+          "command": "npm run test || { echo 'テストが失敗したため、コミットを禁止します' >&2; exit 2; }"
         }]
       }
     ]
@@ -454,18 +454,18 @@ exit 0
 # .claude/agents/doc-processor.md
 ---
 name: doc-processor
-description: 处理单个文档页面，转换为博客文章格式。
-             当需要批量处理多个 URL 时由主 agent 调用。
+description: 単一のドキュメントページを処理し、ブログ記事形式に変換する。
+             複数 URL を一括処理する必要がある場合にメイン Agent から呼び出される。
 tools: Read, Write, Bash
-model: haiku     # 简单任务用便宜的模型
+model: haiku     # 単純なタスクは低コストなモデルを使用
 ---
 
-你是文档处理专员。给你一个 URL，你需要：
-1. 获取页面内容
-2. 转换为 Hexo 博客文章格式
-3. 添加正确的 Front Matter
-4. 保存到 source/_posts/claude-code-docs/ 目录
-5. 返回：文件路径 + 文章标题 + 是否成功
+あなたはドキュメント処理の担当者です。URL を 1 つ渡されたら、以下を実行してください：
+1. ページ内容を取得する
+2. Hexo ブログ記事形式に変換する
+3. 正しい Front Matter を追加する
+4. source/_posts/claude-code-docs/ ディレクトリに保存する
+5. 返す内容：ファイルパス + 記事タイトル + 成否
 ```
 
 ---
@@ -625,9 +625,9 @@ Claude Code は起動時に軽量な `manifest.json` だけを読み込み、
 ### 3 種類のバックトラック戦略
 
 ```yaml
-回溯策略: full      # 全自动，无限回溯直到成功（简单独立任务）
-回溯策略: guided    # 半自动，每次回溯前确认（推荐，复杂项目）
-回溯策略: manual    # 手动，失败就停下来等你决定
+バックトラック戦略: full      # 全自動、成功するまで無制限にバックトラック（単純な独立タスク向け）
+バックトラック戦略: guided    # 半自動、毎回バックトラック前に確認（推奨、複雑なプロジェクト向け）
+バックトラック戦略: manual    # 手動、失敗したら停止してユーザーの判断を待つ
 ```
 
 ### guided モードの典型的な流れ

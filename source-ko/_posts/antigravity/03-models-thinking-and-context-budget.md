@@ -66,10 +66,10 @@ cover: /img/antigravity/03-models-context-cover.webp
 `agy`에서는 시작할 때 `--effort` 옵션이나 모델명 접미사로 단계를 지정할 수 있고, 세션 진행 중에도 `/effort <단계>`를 입력해 실시간으로 바꿀 수 있습니다.
 
 ```bash
-# 方式一：拆开传 --model 和 --effort
+# 방법 1: --model과 --effort를 분리하여 전달
 agy --model gemini-4-neon --effort high
 
-# 方式二：直接用 agy models 里带档位后缀的完整 ID
+# 방법 2: agy models에 표시되는 등급 접미사가 포함된 전체 ID를 직접 사용
 agy --model gemini-4-neon-xhigh --mode plan
 ```
 

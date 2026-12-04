@@ -48,11 +48,11 @@ Claude Code の VS Code 拡張機能は、公式が推奨するグラフィカ�
 **インストール方法：**
 
 ```bash
-# 方式一：扩展市场搜索安装
-# Mac: Cmd+Shift+X → 搜索 "Claude Code"
-# Windows/Linux: Ctrl+Shift+X → 搜索 "Claude Code"
+# 方法 1：拡張機能マーケットプレイスから検索してインストール
+# Mac: Cmd+Shift+X → "Claude Code" を検索
+# Windows/Linux: Ctrl+Shift+X → "Claude Code" を検索
 
-# 方式二：直接点击链接
+# 方法 2：リンクを直接クリック
 # VS Code: https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code
 # Cursor: https://marketplace.cursorapi.com/items?itemName=anthropic.claude-code
 ```
@@ -199,15 +199,15 @@ VS Code 拡張機能の設定には 2 種類あります。
 `--worktree`（`-w`）を使うと、隔離された環境で Claude を起動でき、複数インスタンスが互いに干渉せずに作業を進められます。
 
 ```bash
-# 在独立 worktree 中开发认证功能
+# 独立した worktree で認証機能を開発
 claude --worktree feature-auth
-# 或简写
+# または省略形
 claude -w feature-auth
 
-# 终端 1：主分支修复 bug
+# ターミナル 1：メインブランチでバグ修正
 claude
 
-# 终端 2：新 worktree 开发支付功能
+# ターミナル 2：新しい worktree で決済機能を開発
 claude -w feature-payment
 ```
 
@@ -235,10 +235,10 @@ xdg-open "vscode://anthropic.claude-code/open"
 # Windows
 start "vscode://anthropic.claude-code/open"
 
-# 带 prompt 参数（URL 编码）
+# prompt パラメータ付き（URL エンコード）
 vscode://anthropic.claude-code/open?prompt=review%20my%20changes
 
-# 恢复指定会话
+# 指定セッションを再開
 vscode://anthropic.claude-code/open?session=abc123
 ```
 
@@ -318,10 +318,10 @@ rm -rf ~/.vscode/globalStorage/anthropic.claude-code
 高度な設定の一部は CLI でのみ実行できます。私の場合は、統合ターミナル上で `claude mcp add` を実行して MCP サーバーを追加し、その後の確認や管理は拡張機能内の `/mcp` から行う運用にしています。
 
 ```bash
-# 终端添加 MCP 服务器
+# ターミナルから MCP サーバーを追加
 claude mcp add --transport http github https://api.githubcopilot.com/mcp/
 
-# 然后在扩展里 /mcp 查看
+# その後、拡張機能内で /mcp を実行して確認
 ```
 
 ### 3.3 実践上のアドバイス

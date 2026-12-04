@@ -97,11 +97,11 @@ CLI의 영구 설정 파일은 `~/.gemini/antigravity-cli/settings.json`에 위�
 - **`--settings` 일회성 덮어쓰기**: 디스크의 `settings.json`은 그대로 두고 특정 실행에서만 임시로 설정을 바꾸고 싶다면 `--settings` 옵션을 전달하면 됩니다.
 
 ```bash
-# 临时切到只读规划模式，退出后不保存
+# 읽기 전용 계획 모드로 임시 전환, 종료 후 저장하지 않음
 agy --settings '{"agentMode":"plan"}'
 
-# 也可以传一份单独的 JSON 配置文件路径
-agy --settings ./ci-agy-settings.json -p "检查当前分支改动"
+# 별도의 JSON 설정 파일 경로를 직접 전달할 수도 있음
+agy --settings ./ci-agy-settings.json -p "현재 브랜치 변경 사항 점검"
 ```
 
 {% note warning %}
@@ -248,8 +248,8 @@ flowchart TD
 ### 3. CI에 넣을 때 반드시 추가해야 할 세 가지 안전장치 옵션
 
 ```bash
-# 示例：CI 里自动检查当前分支改动并输出结构化风险报告
-git diff origin/main...HEAD | agy -p "审查 stdin 中的代码改动，列出潜在 Bug 与回归风险" \
+# 예시: CI에서 현재 브랜치 변경 사항을 자동 점검하고 구조화된 리스크 보고서 출력
+git diff origin/main...HEAD | agy -p "stdin의 코드 변경 사항을 리뷰하고 잠재적 버그 및 회귀 리스크를 나열하세요" \
   --model gemini-3.8-flash-medium \
   --output-format json \
   --json-schema ./scripts/review-schema.json \

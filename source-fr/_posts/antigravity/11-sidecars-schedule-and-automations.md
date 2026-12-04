@@ -195,7 +195,7 @@ Configurez un minuteur ponctuel de 180 secondes avec `schedule`, en faisant poin
 {
   "DurationSeconds": 180,
   "TimerCondition": "<background-task-or-subagent-id>",
-  "Prompt": "后端回归任务已超过 3 分钟未返回，请检查它的最新日志并向我汇报卡点。"
+  "Prompt": "La tâche de régression backend n'a pas répondu depuis plus de 3 minutes ; vérifiez ses derniers logs et signalez-moi le point de blocage."
 }
 ```
 
@@ -210,7 +210,7 @@ Si vous attendez une CI externe qui n'émet aucun message interne capable d'annu
   "MaxIterations": 6,
   "ExactTiming": false,
   "IsDaemon": false,
-  "Prompt": "检查当前分支最新的 GitHub Actions 状态：如果已通过或失败，汇报结论并用 manage_task 取消本轮询；仍在运行则等待下次检查。"
+  "Prompt": "Vérifier le dernier statut GitHub Actions de la branche courante : s'il a réussi ou échoué, rapporter la conclusion et annuler ce polling avec manage_task ; s'il est encore en cours, attendre la prochaine vérification."
 }
 ```
 

@@ -113,7 +113,7 @@ build, test, deploy
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "hexo generate || { echo 'Hexo 构建失败，禁止提交' >&2; exit 2; }"
+            "command": "hexo generate || { echo 'Hexo 빌드 실패, 커밋이 금지되었습니다' >&2; exit 2; }"
           }
         ]
       }

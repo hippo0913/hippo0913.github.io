@@ -176,23 +176,23 @@ GUI가 없는 Linux 개발 머신이나 원격 클라우드 서버에서는 `agy
 먼저 로컬 `agy v1.5.19`에서 실측 확인한 세 가지 하위 명령어와 옵션입니다.
 
 ```bash
-# 查看子命令概览
+# 하위 명령 개요 확인
 agy remote-control --help
 # Available subcommands:
 #   start    Register and start the remote-control daemon
 #   status   Show the daemon's status
 #   stop     Stop the daemon and unregister it
 
-# 注册并启动守护进程（建议始终带 --name，多台机器时一眼分辨）
+# 데몬 등록 및 시작 (여러 머신을 한눈에 구분할 수 있도록 항상 --name 지정 권장)
 agy remote-control start --name office-linux-box
 
-# 仅在当前登录会话生效，注销即停（适合临时借用机器或短时测试）
+# 현재 로그인 세션에서만 유효하며 로그아웃 시 종료 (임시 대여 머신이나 단기 테스트에 적합)
 agy remote-control start --name temp-dev-box --session
 
-# 查看守护进程状态与实例名称
+# 데몬 상태 및 인스턴스 이름 확인
 agy remote-control status
 
-# 停止并注销守护进程
+# 데몬 중지 및 등록 해제
 agy remote-control stop
 ```
 
@@ -217,14 +217,14 @@ Instance name: not assigned yet; the daemon generates one on its first start.
 Linux 서버에서 이 데몬을 안정적으로 띄우려면 아래 세 단계로 점검하면 해결됩니다.
 
 ```bash
-# 1. 补齐当前用户的 systemd / D-Bus 环境变量（常见于精简 SSH 或 su 切换后的会话）
+# 1. 현재 사용자의 systemd / D-Bus 환경 변수 보완 (최소 SSH 또는 su 전환 후 세션에서 자주 발생)
 export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/bus"
 
-# 2. 开启 systemd linger，确保你断开 SSH 后用户级守护进程不会被系统自动回收
+# 2. systemd linger 활성화로 SSH 연결을 끊어도 사용자 레벨 데몬이 자동 회수되지 않도록 보장
 loginctl enable-linger "$USER"
 
-# 3. 启动守护进程并核对 systemd 日志
+# 3. 데몬 시작 및 systemd 로그 확인
 agy remote-control start --name office-linux-box
 agy remote-control status
 journalctl --user -u antigravity-cli-daemon.service -n 50
@@ -247,13 +247,13 @@ journalctl --user -u antigravity-cli-daemon.service -n 50
 `agy`에는 이를 전담 관리하는 `conversations` 하위 명령어가 내장되어 있으므로 1~2주에 한 번씩 가볍게 정리해 두는 것을 권장합니다.
 
 ```bash
-# 按占用体积降序列出本地保存的会话（默认前 20 条，--limit 0 查看全部）
+# 로컬에 저장된 세션을 용량 내림차순으로 나열 (기본 상위 20개, --limit 0으로 전체 확인)
 agy conversations list --sort size --limit 10
 
-# 先用 --dry-run 演练：预览清理 30 天前、且保留最近 10 条会话的结果
+# 먼저 --dry-run으로 시뮬레이션: 30일 이전 세션을 정리하되 최근 10개는 유지한 결과 미리보기
 agy conversations clean --older-than 30d --keep-recent 10 --dry-run
 
-# 确认无误后执行清理（也可按体积筛选，例如 --min-size 50MB）
+# 이상이 없으면 실제 정리 실행 (--min-size 50MB처럼 용량 기준 필터링도 가능)
 agy conversations clean --older-than 30d --keep-recent 10 --yes
 ```
 

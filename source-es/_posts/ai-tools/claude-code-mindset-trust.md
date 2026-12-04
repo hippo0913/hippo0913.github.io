@@ -36,15 +36,15 @@ Clasifico las tareas diarias de desarrollo en tres categorías y marco el nivel 
 Las tareas de luz verde siguen patrones bien definidos y ofrecen resultados predecibles. Por ejemplo, pedirle a Claude que genere un modelo de datos CRUD:
 
 ```bash
-# 典型绿灯任务的 prompt
-> 给我写一个 Go 的 User 模型，包含 ID、Name、Email、CreatedAt 字段，
-> 同时生成对应的 CRUD handler，用 Gin 框架。
+# Prompt típico de tarea luz verde
+> Escríbeme un modelo User en Go con los campos ID, Name, Email y CreatedAt,
+> y genera también el handler CRUD correspondiente usando el framework Gin.
 ```
 
 La definición del modelo y el registro de rutas que genera Claude rara vez fallan: es código altamente estandarizado y, si surge algún detalle menor, aparece de inmediato al compilar o ejecutar las pruebas. La verificación es igual de directa:
 
 ```bash
-# 绿灯任务快速验收：编译通过 + 测试通过就够了
+# Validación rápida de tarea luz verde: basta con que compile y pasen las pruebas
 go build ./... && go test ./... 
 ```
 
@@ -55,11 +55,11 @@ En tareas de luz verde prácticamente no reviso los detalles; solo compruebo que
 En tareas de luz amarilla dejo que Claude produzca la primera versión, pero al terminar reviso los cambios con atención mediante `git diff`. Por ejemplo, al modificar el esquema de la base de datos, reviso lo siguiente:
 
 ```bash
-# 查看完整 diff，确认改动范围
-git diff --stat                # 先看改了哪些文件
-git diff                       # 再看具体改动
+# Revisar el diff completo para confirmar el alcance de los cambios
+git diff --stat                # Ver primero qué archivos cambiaron
+git diff                       # Luego revisar los cambios concretos
 
-# 重点关注：字段类型、默认值、索引、是否误删了其他字段
+# Puntos clave a revisar: tipos de campos, valores predeterminados, índices y si se eliminó algún campo por error
 ```
 
 Al revisar una tarea de luz amarilla, el foco principal está en tres preguntas: ¿el alcance del cambio superó lo esperado?, ¿quedó algún caso límite sin cubrir? y ¿son correctos los valores de configuración?
@@ -69,9 +69,9 @@ Al revisar una tarea de luz amarilla, el foco principal está en tres preguntas:
 El ejemplo clásico de tarea de luz roja es el código relacionado con la seguridad. Piensa en la lógica de autenticación con JWT: Claude puede escribir código que funciona a la perfección, pero oculta vulnerabilidades críticas:
 
 ```go
-// Claude 可能生成这样的代码——功能正确但有隐患
+// Claude podría generar código como este: funciona, pero tiene riesgos ocultos
 token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
-    return []byte("my-secret-key"), nil  // 硬编码密钥，且未校验签名算法
+    return []byte("my-secret-key"), nil  // Clave secreta hardcodeada y sin validar el algoritmo de firma
 })
 ```
 
@@ -101,9 +101,9 @@ Supongamos una tarea: añadir al blog una función para generar automáticamente
 3. **Conclusión**: luz verde; dejo que Claude lo implemente y simplemente ejecuto `hexo server` para comprobar el resultado
 
 ```bash
-# 绿灯任务验收：本地预览确认效果
+# Validación de tarea luz verde: vista previa local para confirmar el resultado
 hexo clean && hexo server
-# 浏览器打开 http://localhost:4000 确认摘要生成正确
+# Abrir http://localhost:4000 en el navegador para confirmar que el resumen se generó correctamente
 ```
 
 Cambiemos de escenario: modificar un script de migración de base de datos para producción. La velocidad de recuperación es baja (un error en ejecución podría provocar pérdida de datos) y mi familiaridad con esa parte es media → **luz amarilla tendiendo a roja**: puedo pedirle a Claude un borrador inicial, pero debo validarlo exhaustivamente en un entorno de pruebas antes de llevarlo a producción.
@@ -138,24 +138,24 @@ En mi desarrollo diario, la distribución suele ser aproximadamente así:
 Esta proporción no es fija. Al inicio de un proyecto nuevo, el porcentaje de luz amarilla es mayor porque las convenciones aún no están consolidadas; a medida que maduran, la proporción de luz verde aumenta. También declaro explícitamente la política de confianza en el `CLAUDE.md` del proyecto para que el propio Claude sepa qué puede ejecutar con autonomía:
 
 ```yaml
-# 在项目 CLAUDE.md 中声明信任策略示例
+# Ejemplo de declaración de política de confianza en el CLAUDE.md del proyecto
 
-## 信任等级
+## Niveles de confianza
 
-### 绿灯（直接执行，无需确认）
-- 格式化代码、修复 lint 错误
-- 更新文档和注释
-- 从现有模式生成样板代码
+### Luz verde (ejecutar directamente sin confirmación)
+- Formatear código y corregir errores de lint
+- Actualizar documentación y comentarios
+- Generar código repetitivo (boilerplate) a partir de patrones existentes
 
-### 黄灯（执行后需要我看 diff）
-- 修改业务逻辑
-- 变更配置文件
-- 添加新的依赖
+### Luz amarilla (requiere revisión de diff tras ejecutar)
+- Modificar lógica de negocio
+- Cambiar archivos de configuración
+- Añadir nuevas dependencias
 
-### 红灯（必须我先确认再执行）
-- 修改认证/授权相关代码
-- 数据库 migration
-- 涉及支付或计费的逻辑
+### Luz roja (requiere confirmación previa obligatoria)
+- Modificar código de autenticación/autorización
+- Migraciones de base de datos (migration)
+- Lógica relacionada con pagos o facturación
 ```
 
 La clave está en **ajustar dinámicamente según tu capacidad de recuperación y tu grado de familiaridad**, en lugar de aplicar una regla rígida para todo. El objetivo de este marco de confianza no es limitar a Claude, sino concentrar tu esfuerzo de revisión donde realmente importa.

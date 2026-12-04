@@ -218,10 +218,10 @@ Provide specific line references and suggested fixes.
 CLI 工具是與外部服務互動時，context 效率最高的方式：
 
 ```bash
-# GitHub 集成
-brew install gh  # Claude 知道如何用 gh 创建 issue、PR、读取评论
+# GitHub 整合
+brew install gh  # Claude 知道如何用 gh 建立 issue、PR、讀取評論
 
-# 不熟悉的工具也可以让 Claude 自己学
+# 不熟悉的工具也可以讓 Claude 自己學
 # "Use 'foo-cli-tool --help' to learn about it, then use it to solve A, B, C."
 ```
 
@@ -261,18 +261,18 @@ Subagent 會在獨立的 context 中完成調查，只將摘要回傳給你—�
 ### 5.3 非互動模式與並行工作階段
 
 ```bash
-# 一次性查询
+# 一次性查詢
 cat error.log | claude -p "Explain these errors"
 
-# 结构化输出用于脚本集成
+# 結構化輸出用於腳本整合
 claude -p "List all API endpoints" --output-format json
 
-# 自动权限模式批量修复
+# 自動權限模式批次修復
 claude --permission-mode auto -p "fix all lint errors"
 
-# 恢复对话
-claude --continue    # 恢复最近的对话
-claude --resume      # 从最近对话中选择
+# 恢復對話
+claude --continue    # 恢復最近的對話
+claude --resume      # 從最近對話中選擇
 ```
 
 **多工作階段並行策略**：

@@ -241,21 +241,21 @@ API Error: 429 {"error":{"code":"1302","message":"アカウントがレート制
 ### 起動スクリプト（メインスレッド）
 
 ```bash
-# 创建配置文件
+# 設定ファイルを作成
 mkdir -p .claude/agents .claude/templates
 
-# 启动并行 Subagent（建议 5 个一批）
-# 注意：在单条消息中调用多个 Agent 工具
+# 並列 Subagent を起動（5 件ずつのバッチ実行を推奨）
+# 注意：1 回のメッセージで複数の Agent ツールを呼び出す
 ```
 
 ```json
-// 示例：并行启动 5 个
+// 例：5 件を並列起動
 [
-  {"tool": "Agent", "description": "重写 article1.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article2.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article3.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article4.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article5.md", "prompt": "...", "run_in_background": true}
+  {"tool": "Agent", "description": "article1.md をリライト", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "article2.md を書き直す", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "article3.md を書き直す", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "article4.md を書き直す", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "article5.md を書き直す", "prompt": "...", "run_in_background": true}
 ]
 ```
 

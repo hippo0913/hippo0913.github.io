@@ -116,9 +116,9 @@ paths:
   - "tests/**/*.test.ts"
 ---
 
-# TypeScript 开发规则
-- 所有公开函数必须有 JSDoc 注释
-- 使用严格空值检查
+# TypeScript 개발 규칙
+- 모든 공개 함수에는 JSDoc 주석 필수 작성
+- 엄격한 null 검사(strictNullChecks) 사용
 ```
 
 **glob 패턴 매칭 예시**:
@@ -190,7 +190,7 @@ paths:
 메모리 디렉터리를 별도로 지정하려면 정책, 로컬 또는 사용자 계층에서만 설정할 수 있습니다.
 
 ```json
-// ~/.claude/settings.local.json（本地设置）
+// ~/.claude/settings.local.json(로컬 설정)
 {
   "autoMemoryEnabled": true,
   "autoMemoryDirectory": "~/my-custom-memory-dir"
@@ -251,11 +251,11 @@ paths:
 Claude가 특정 지침을 "가급적" 따르는 수준이 아니라 **강제적으로** 따르게 해야 한다면 `--append-system-prompt` 플래그를 사용할 수 있습니다. 이 옵션은 전달한 내용을 시스템 프롬프트에 직접 추가하므로 스크립트와 자동화 시나리오에 적합합니다.
 
 ```bash
-# 在 CI 脚本中强制特定的代码风格
-claude --append-system-prompt "所有生成的代码必须使用 4 空格缩进"
+# CI 스크립트에서 특정 코드 스타일 강제
+claude --append-system-prompt "생성되는 모든 코드는 4칸 공백 들여쓰기를 사용해야 합니다"
 
-# 自动化任务中强制输出格式
-claude --append-system-prompt "输出必须是 JSON 格式，不要包含 markdown"
+# 자동화 작업에서 출력 형식 강제
+claude --append-system-prompt "출력은 반드시 JSON 형식이어야 하며 markdown을 포함하지 마세요"
 ```
 
 **사용 시나리오 비교**:

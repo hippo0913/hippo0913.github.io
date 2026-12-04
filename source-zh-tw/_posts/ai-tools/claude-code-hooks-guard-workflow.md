@@ -44,7 +44,7 @@ Hooks 在 `~/.claude/settings.json` 的 `hooks` 欄位設定，支援三個觸�
 ```python
 #!/usr/bin/env python3
 """
-PreToolUse hook: 拦截 Agent 工具被用于本地工具可直接完成的简单操作。
+PreToolUse hook: 攔截 Agent 工具被用於本機工具可直接完成的簡單操作。
 """
 
 import json
@@ -60,28 +60,28 @@ tool_input = hook_input.get("tool_input", {})
 prompt = tool_input.get("prompt", "").lower()
 subagent_type = tool_input.get("subagent_type", "")
 
-# Explore agent 一律拦截：本地代码探索用 Glob/Grep/Read 直接完成
+# Explore agent 一律攔截：本機程式碼探索用 Glob/Grep/Read 直接完成
 if subagent_type == "Explore":
     print(
-        "Explore agent 被拦截：本地代码探索应直接使用 Glob/Grep/Read 工具，"
-        "禁止通过子 Agent 中转（CLAUDE.md 规则）。",
+        "Explore agent 被攔截：本機程式碼探索應直接使用 Glob/Grep/Read 工具，"
+        "禁止透過子 Agent 中轉（CLAUDE.md 規則）。",
         file=sys.stderr,
     )
     sys.exit(2)
 
-# 简单操作关键词（命中则拦截）
+# 簡單操作關鍵字（命中則攔截）
 SIMPLE_PATTERNS = [
     "read the following", "read file", "return full content",
     "get the content", "fetch the file", "list files",
     "search for", "find files", "grep for",
-    "读取以下", "读取文件", "列出文件",
-    "搜索", "查找文件", "返回完整内容",
+    "讀取以下", "讀取檔案", "列出檔案",
+    "搜尋", "尋找檔案", "回傳完整內容",
 ]
 
-# 复杂操作关键词（命中则跳过拦截）
+# 複雜操作關鍵字（命中則跳過攔截）
 COMPLEX_PATTERNS = [
-    "分析", "对比", "理解", "设计", "实现", "评估",
-    "规划", "梳理", "报告",
+    "分析", "對比", "理解", "設計", "實作", "評估",
+    "規劃", "梳理", "報告",
     "analyze", "compare", "design", "implement", "evaluate", "report",
 ]
 
@@ -90,8 +90,8 @@ matched = [p for p in SIMPLE_PATTERNS if p in prompt]
 
 if matched and not complex_matched:
     print(
-        f"Agent 被拦截：匹配关键词「{matched[0]}」，"
-        f"请直接用 Read/Glob/Grep 完成。",
+        f"Agent 被攔截：匹配關鍵字「{matched[0]}」，"
+        f"請直接用 Read/Glob/Grep 完成。",
         file=sys.stderr,
     )
     sys.exit(2)
@@ -137,7 +137,7 @@ sys.exit(0)
 
 ```bash
 #!/bin/bash
-# PostToolUse hook: C++ 文件修改后自动运行 clang-format
+# PostToolUse hook: C++ 檔案修改後自動執行 clang-format
 
 INPUT=$(cat)
 
@@ -150,16 +150,16 @@ except Exception:
     print('')
 " 2>/dev/null)
 
-# 没拿到路径就退出
+# 沒拿到路徑就結束
 [ -z "$FILE_PATH" ] && exit 0
 
-# 只处理 C++ 文件
+# 只處理 C++ 檔案
 case "$FILE_PATH" in
     *.cpp|*.cc|*.cxx|*.c|*.h|*.hpp|*.hh)
         [ ! -f "$FILE_PATH" ] && exit 0
         clang-format -i "$FILE_PATH" 2>/dev/null
         if [ $? -eq 0 ]; then
-            echo "已自动格式化：$FILE_PATH"
+            echo "已自動格式化：$FILE_PATH"
         fi
         ;;
 esac
@@ -183,22 +183,22 @@ exit 0
 
 ```bash
 #!/bin/bash
-# PostToolUse Hook: 文章/配置修改后自动截图验证
+# PostToolUse Hook: 文章/設定修改後自動截圖驗證
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 INPUT=$(cat)
 
-# 提取 file_path（多种 fallback 方式）
+# 擷取 file_path（多種 fallback 方式）
 FILE_PATH=""
 FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty' 2>/dev/null)
 [ -z "$FILE_PATH" ] && FILE_PATH=$(echo "$INPUT" | jq -r '.. | objects | select(has("file_path")) | .file_path' 2>/dev/null | head -1)
 
 [ -z "$FILE_PATH" ] && exit 0
 
-# 只匹配博客文章和配置文件
+# 只匹配部落格文章和設定檔
 case "$FILE_PATH" in
   *source/_posts/*|*_config*.yml)
-    echo "📸 正在生成预览截图..."
+    echo "📸 正在產生預覽截圖..."
     node "$PROJECT_DIR/.claude/hooks/screenshot-verify.js" "$FILE_PATH" 2>&1
     ;;
 esac
@@ -227,22 +227,22 @@ esac
 
 ```bash
 #!/bin/bash
-# PreToolUse hook: git commit 前检查 hexo 构建
+# PreToolUse hook: git commit 前檢查 hexo 建置
 
 INPUT=$(cat)
 COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // ""' 2>/dev/null)
 
-# 只拦截 git commit
+# 只攔截 git commit
 echo "$COMMAND" | grep -q 'git commit' || exit 0
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 
-# 跑 hexo generate 检查构建
+# 執行 hexo generate 檢查建置
 cd "$PROJECT_DIR"
 hexo generate > /dev/null 2>&1
 
 if [ $? -ne 0 ]; then
-    echo "hexo generate 失败，请检查文章格式后再提交。" >&2
+    echo "hexo generate 失敗，請檢查文章格式後再提交。" >&2
     exit 2
 fi
 
@@ -288,7 +288,7 @@ exit 0
         "hooks": [
           {
             "type": "command",
-            "command": "bash 项目路径/.claude/hooks/screenshot-hook.sh"
+            "command": "bash 專案路徑/.claude/hooks/screenshot-hook.sh"
           }
         ]
       },

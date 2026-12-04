@@ -172,7 +172,7 @@ Chrome がパッケージ化されていない拡張機能の ID をどう決め
 ```python
 import base64, hashlib, subprocess
 
-# 仅提取公钥写入 manifest.json，私钥不落盘直接丢弃
+# 公開鍵のみを抽出して manifest.json に書き込み、秘密鍵はディスクに保存せず即破棄
 priv = subprocess.check_output(["openssl", "genrsa", "2048"], stderr=subprocess.DEVNULL)
 pub_der = subprocess.check_output(["openssl", "rsa", "-pubout", "-outform", "DER"], input=priv, stderr=subprocess.DEVNULL)
 b64_key = base64.b64encode(pub_der).decode("ascii")
@@ -226,10 +226,10 @@ sequenceDiagram
 `init.sh` は `--target DIR` と `--skip-npm` オプションを備えており、`/tmp` 配下の空ディレクトリで繰り返し復元リハーサルができるようにしています（**復元訓練をしていないバックアップは、バックアップしていないのと同じ**です）。
 
 ```bash
-# 模拟一台已有本机工作区和主机名的 macOS 机器还原
+# 既存のローカルワークスペースとホスト名を持つ macOS マシンでの復元をシミュレート
 python3 sync.py restore --target /tmp/test-cross-machine --node-bin /opt/homebrew/bin/node
 
-# 跑两遍 init.sh 确认幂等性（.zshrc 不会重复追加、权限 700/600/755 准确）
+# init.sh を 2 回実行して冪等性を確認（.zshrc に重複追記されず、権限 700/600/755 が正確であること）
 ./init.sh --target /tmp/test-restore --skip-npm
 ./init.sh --target /tmp/test-restore --skip-npm
 ```

@@ -61,21 +61,21 @@ source_url: https://code.claude.com/docs/zh-TW/third-party-integrations
 **Bedrock 設定範例：**
 
 ```bash
-# 方案一：Bedrock + 企业代理
+# 方案一：Bedrock + 企業代理
 export CLAUDE_CODE_USE_BEDROCK=1
 export AWS_REGION=us-east-1
 export HTTPS_PROXY='https://proxy.example.com:8080'
 
-# 方案二：Bedrock + LLM 网关
+# 方案二：Bedrock + LLM 閘道
 export CLAUDE_CODE_USE_BEDROCK=1
 export ANTHROPIC_BEDROCK_BASE_URL='https://your-llm-gateway.com/bedrock'
-export CLAUDE_CODE_SKIP_BEDROCK_AUTH=1  # 网关处理认证时跳过本地 AWS 认证
+export CLAUDE_CODE_SKIP_BEDROCK_AUTH=1  # 閘道處理認證時跳過本機 AWS 認證
 ```
 
 **Vertex AI 設定範例：**
 
 ```bash
-# Vertex AI + 企业代理
+# Vertex AI + 企業代理
 export CLAUDE_CODE_USE_VERTEX=1
 export CLOUD_ML_REGION=us-east5
 export ANTHROPIC_VERTEX_PROJECT_ID=your-project-id
@@ -85,7 +85,7 @@ export HTTPS_PROXY='https://proxy.example.com:8080'
 **Foundry 設定範例：**
 
 ```bash
-# Foundry + 企业代理
+# Foundry + 企業代理
 export CLAUDE_CODE_USE_FOUNDRY=1
 export ANTHROPIC_FOUNDRY_RESOURCE=your-resource
 export ANTHROPIC_FOUNDRY_API_KEY=your-api-key  # 或省略改用 Entra ID
@@ -118,7 +118,7 @@ export HTTPS_PROXY='https://proxy.example.com:8080'
 透過 Bedrock/Vertex/Foundry 部署時，**強烈建議固定模型版本**。不固定的話，Claude Code 的模型別名（如 `sonnet`）會解析為最新版本——當 Anthropic 發布新模型但你的雲端帳戶還沒啟用時，就會直接報錯。
 
 ```bash
-# 固定模型版本（防止新模型发布导致问题）
+# 固定模型版本（防止新模型發布導致問題）
 export ANTHROPIC_DEFAULT_OPUS_MODEL=your-opus-model-id
 export ANTHROPIC_DEFAULT_SONNET_MODEL=your-sonnet-model-id
 export ANTHROPIC_DEFAULT_HAIKU_MODEL=your-haiku-model-id

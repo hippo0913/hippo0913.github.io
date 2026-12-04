@@ -225,7 +225,7 @@ python3 -c 'cmd = ["doc" + "ker", "ps"]; import subprocess; subprocess.run(cmd)'
 ```python
 def extract_command(payload, protocol):
     if not isinstance(payload, dict):
-        raise ValueError("Hook 输入必须是 JSON 对象。")
+        raise ValueError("Hook 輸入必須是 JSON 物件。")
     if protocol == "agy":
         args = payload.get("toolCall", {}).get("args", {})
         command = args.get("CommandLine") if isinstance(args, dict) else None
@@ -233,7 +233,7 @@ def extract_command(payload, protocol):
         tool_input = payload.get("tool_input")
         command = tool_input.get("command") if isinstance(tool_input, dict) else None
     if not isinstance(command, str):
-        raise ValueError("无法解析命令 Hook 输入，拒绝放行。")
+        raise ValueError("無法解析命令 Hook 輸入，拒絕放行。")
     return command
 
 
@@ -268,7 +268,7 @@ def run_protocol(protocol):
 
 ```python
 def fingerprint(root):
-    """只比较排序后的相对文件路径，同数量改名也能识别。"""
+    """只比較排序後的相對檔案路徑，相同數量改名也能識別。"""
     entries = []
     for directory, dirs, files in os.walk(root / "docs", followlinks=False):
         base = Path(directory)
@@ -288,7 +288,7 @@ def synchronize(root, runner_root=None):
     cache.mkdir(parents=True, exist_ok=True)
     state_path = cache / "state.json"
     with (cache / "sync.lock").open("a") as lock:
-        # 5s 非阻塞轮询获取排他锁...
+        # 5s 非阻塞輪詢取得排他鎖...
         before = fingerprint(root)
         try:
             state = json.loads(state_path.read_text())
@@ -300,9 +300,9 @@ def synchronize(root, runner_root=None):
 
         result = subprocess.run(["bash", str(runner_root / "scripts/docs-sync.sh")], cwd=root, capture_output=True, text=True, timeout=40)
         if result.returncode:
-            raise RuntimeError(f"文档生成命令退出码 {result.returncode}")
+            raise RuntimeError(f"文件產生命令結束代碼 {result.returncode}")
         if fingerprint(root) != before:
-            raise RuntimeError("同步期间文档发生变化，需要重新同步")
+            raise RuntimeError("同步期間文件發生變化，需要重新同步")
 
         pending = state_path.with_suffix(".tmp")
         pending.write_text(json.dumps(expected) + "\n")
@@ -399,14 +399,14 @@ source = "default"
 用一支 11 行的 Node ESM 包裝器 `.agent/plugins/local-k3s-mcp/mcp-redis.mjs` 就能漂亮繞過：啟動時改由環境變數傳入，進入 Node 程序後在記憶體裡覆寫 `process.argv`，緊接著立刻 `delete process.env.APP_REDIS_URL`，最後再動態 `import` 真正的進入點模組：
 
 ```javascript
-// 上游 Redis MCP 仅支持通过 argv 传入 URL；
-// 在 Node 进程内注入后立即清除环境变量，避免凭据暴露在 OS 进程参数中。
+// 上游 Redis MCP 僅支援透過 argv 傳入 URL；
+// 在 Node 程序內注入後立即清除環境變數，避免憑證暴露在 OS 程序參數中。
 import { pathToFileURL } from 'node:url'
 
 const entry = process.env.APP_REDIS_ENTRY
 const url = process.env.APP_REDIS_URL
 if (!entry || !url) {
-  throw new Error('请通过 .agent/plugins/local-k3s-mcp/launcher.py redis 启动')
+  throw new Error('請透過 .agent/plugins/local-k3s-mcp/launcher.py redis 啟動')
 }
 process.argv = [process.execPath, entry, url]
 delete process.env.APP_REDIS_URL
@@ -427,7 +427,7 @@ await import(pathToFileURL(entry).href)
 
 ```python
 #!/usr/bin/env python3
-"""启动本机 K3s 的只读 PostgreSQL / Redis MCP 服务：凭据不入 Git、不进进程参数、不漏 stderr。"""
+"""啟動本機 K3s 的唯讀 PostgreSQL / Redis MCP 服務：憑證不入 Git、不進程序參數、不漏 stderr。"""
 import argparse, importlib.util, json, os, shutil, sys
 from pathlib import Path
 from urllib.parse import quote
@@ -456,7 +456,7 @@ def load_host_port(service_name, default_port):
 def load_secrets():
     secrets_path = ROOT / "tmp/k8s-local/secrets.json"
     if not secrets_path.is_file():
-        raise ValueError("缺少本机 K3s 私有凭据 tmp/k8s-local/secrets.json")
+        raise ValueError("缺少本機 K3s 私有憑證 tmp/k8s-local/secrets.json")
     return json.loads(secrets_path.read_text(encoding="utf-8"))
 
 
@@ -466,7 +466,7 @@ def launch_config(name):
     package_root = install_dir / "node_modules" / package
     pkg_json = package_root / "package.json"
     if not pkg_json.is_file() or json.loads(pkg_json.read_text(encoding="utf-8")).get("version") != version:
-        raise ValueError(f"请先在 {install_dir} 安装固定版本 {package}@{version}")
+        raise ValueError(f"請先在 {install_dir} 安裝固定版本 {package}@{version}")
 
     node = shutil.which("node")
     if not node:
@@ -500,14 +500,14 @@ def main():
     try:
         command, env = launch_config(args.server)
         if args.check:
-            print(f"{args.server}: K3s MCP 启动配置就绪（凭据已脱敏，未泄露至参数）")
+            print(f"{args.server}: K3s MCP 啟動設定就緒（憑證已遮罩，未外洩至參數）")
             return 0
-        # 上游服务端可能在 stderr 打印连接串，启动前重定向避免泄露凭据。
+        # 上游服務端可能在 stderr 印出連線字串，啟動前重新導向避免外洩憑證。
         with open(os.devnull, "w", encoding="utf-8") as sink:
             os.dup2(sink.fileno(), 2)
         os.execvpe(command[0], command, env)
     except (OSError, ValueError, KeyError) as error:
-        print(f"{args.server}: 启动配置失败（{error}）", file=sys.stderr)
+        print(f"{args.server}: 啟動設定失敗（{error}）", file=sys.stderr)
         return 1
 
 

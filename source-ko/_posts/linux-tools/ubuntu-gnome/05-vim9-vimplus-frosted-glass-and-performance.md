@@ -70,10 +70,10 @@ git clone --depth=1 https://github.com/catppuccin/vim.git ~/.vim/plugged/catppuc
 
 ```vim
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 现代终端美化与性能优化（Catppuccin Mocha + 毛玻璃透底 + Buffer 级大文件保护）
+" 현대 터미널 커스터마이징 및 성능 최적화 (Catppuccin Mocha + 프로스트 배경 투과 + Buffer 단위 대용량 파일 보호)
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-" 1. 24-bit 真彩色（兼容 tmux / screen 嵌套终端，避免色彩退化为 256 色）
+" 1. 24-bit 트루컬러 (tmux / screen 중첩 터미널 호환, 256색으로의 색상 저하 방지)
 if has('termguicolors')
     if !empty($TMUX) || &term =~# '^screen\|^tmux'
         let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
@@ -82,7 +82,7 @@ if has('termguicolors')
     set termguicolors
 endif
 
-" 2. 分层透明策略：主编辑区透出终端毛玻璃，补全菜单与 coc 浮窗坚持深色实底
+" 2. 계층형 투명 정책: 메인 편집 영역은 터미널 프로스트 배경을 투과하고, 자동완성 메뉴와 coc 팝업 창은 어두운 불투명 단색 유지
 function! s:ApplyTransparentCatppuccin() abort
     for l:grp in ['Normal', 'NonText', 'LineNr', 'SignColumn', 'EndOfBuffer', 'Folded', 'FoldColumn', 'StatusLineNC', 'TabLineFill']
         execute 'highlight ' . l:grp . ' ctermbg=NONE guibg=NONE'
@@ -93,7 +93,7 @@ function! s:ApplyTransparentCatppuccin() abort
     highlight LineNr guifg=#6c7086
     highlight SpecialKey guifg=#45475a
     highlight Whitespace guifg=#3b3d52
-    " 补全与 LSP 浮窗保留 Catppuccin Base 实底 + 天蓝边框，避免背景文字透出导致难读
+    " 자동완성과 LSP 팝업 창은 Catppuccin Base 불투명 배경 + 스카이블루 테두리를 유지해 배경 글자가 비쳐 가독성이 떨어지는 것을 방지
     highlight Pmenu guibg=#1e1e2e guifg=#cdd6f4
     highlight PmenuSel guibg=#3584e4 guifg=#ffffff gui=bold
     highlight PmenuSbar guibg=#313244
@@ -103,13 +103,13 @@ function! s:ApplyTransparentCatppuccin() abort
     highlight FloatBorder guibg=#1e1e2e guifg=#89b4fa
 endfunction
 
-" 必须在执行 colorscheme 之前注册 ColorScheme 自动命令，才能在首次加载主题时立刻触发透底
+" colorscheme 실행 전에 ColorScheme 자동 명령을 먼저 등록해야 최초 테마 로드 시 즉시 배경 투과가 적용됨
 augroup ModernVimBeautify
     autocmd!
     autocmd ColorScheme * call s:ApplyTransparentCatppuccin()
 augroup END
 
-" 安全切换 Catppuccin Mocha：新机尚未装完插件时优雅回退到 onedark，避免启动报错中断
+" Catppuccin Mocha 안전 전환: 새 머신에서 플러그인 설치가 아직 끝나지 않았을 때 onedark로 우아하게 폴백하여 시작 오류 중단 방지
 try
     colorscheme catppuccin_mocha
     let g:airline_theme = 'catppuccin_mocha'
@@ -118,11 +118,11 @@ catch /^Vim\%((\a\+)\)\=:E185/
     let g:airline_theme = 'onedark'
 endtry
 
-" 3. 极简分屏竖线 & 去除文件末尾空行 ~ 波浪号
+" 3. 미니멀 분할 세로선 & 파일 끝 빈 줄의 ~ 물결표 제거
 set fillchars+=eob:\ ,vert:│
 
-" 4. 圆角胶囊风 Airline 状态栏（需 Sarasa Term SC Nerd 等 Nerd Font）
-"    采用纯 ASCII Unicode 转义写法，网页复制零乱码，在 Vim 9 中与原字面量字节级等价
+" 4. 둥근 캡슐 스타일 Airline 상태 표시줄 (Sarasa Term SC Nerd 등 Nerd Font 필요)
+"    순수 ASCII Unicode 이스케이프 표기를 사용해 웹 복사 시 깨짐이 없으며, Vim 9에서 원본 리터럴과 바이트 단위로 동일
 let g:airline_left_sep = "\ue0b4"
 let g:airline_left_alt_sep = "\ue0b5"
 let g:airline_right_sep = "\ue0b6"
@@ -130,12 +130,12 @@ let g:airline_right_alt_sep = "\ue0b7"
 let g:airline#extensions#tabline#left_sep = "\ue0b4"
 let g:airline#extensions#tabline#left_alt_sep = "\ue0b5"
 
-" 不同模式自动切换终端光标形状（Normal 块状 / Insert 细竖线 / Replace 下划线）
+" 모드별 터미널 커서 모양 자동 전환 (Normal 블록 / Insert 얇은 세로선 / Replace 밑줄)
 let &t_SI = "\e[6 q"
 let &t_SR = "\e[4 q"
 let &t_EI = "\e[2 q"
 
-" 5. 交互手感与 Vim 9 原生细竖线缩进提示（零插件替代 indentLine）
+" 5. 인터랙션 감각 및 Vim 9 네이티브 얇은 세로선 들여쓰기 가이드 (플러그인 없이 indentLine 대체)
 set ttimeoutlen=10
 set scrolloff=5
 set sidescrolloff=5
@@ -145,10 +145,10 @@ set norelativenumber
 set list
 set listchars=tab:▸\ ,trail:·,leadmultispace:│\ \ \ 
 
-" 如日后习惯相对行号跳转（如 6j / 8k），取消下方注释即可
+" 추후 상대 줄 번호 점프(예: 6j / 8k)에 익숙해지면 아래 주석만 해제하면 됨
 " set relativenumber
 
-" 6. 渲染性能与 >2MB 大文件 Buffer 级防卡死保护
+" 6. 렌더링 성능 및 >2MB 대용량 파일 Buffer 단위 프리징 방지 보호
 set synmaxcol=300
 syntax sync maxlines=200
 let g:NERDTreeExactMatchHighlightFullName = 0
@@ -174,7 +174,7 @@ function! s:HandleLargeFilePre() abort
         if !exists('s:large_file_saved_ei')
             let s:large_file_saved_ei = &eventignore
         endif
-        " 仅在读入大文件瞬间屏蔽 FileType/Syntax，读完立刻恢复，绝不污染其他 Buffer
+        " 대용량 파일을 읽는 순간에만 FileType/Syntax를 차단하고 읽기 직후 복원하여 다른 Buffer를 절대 오염시키지 않음
         set eventignore+=FileType,Syntax
         setlocal noswapfile undolevels=-1 bufhidden=unload
     endif
@@ -316,11 +316,11 @@ catppuccin_mocha 1 1 0
 작업 전 백업 습관을 들여 두면 좋습니다. 명령어 한 줄로 사용자 계층 파일 3개의 스냅샷을 남기고, 언제든 원래 상태로 흔적 없이 되돌릴 수 있습니다.
 
 ```bash
-# 一键备份
+# 원클릭 백업
 mkdir -p ~/.local/share/vim-beautify-backup && \
 cp -a ~/.vimrc.custom.plugins ~/.vimrc.custom.config ~/.vim/coc-settings.json ~/.local/share/vim-beautify-backup/
 
-# 一键回滚（如需连插件目录一并清理，追加 rm -rf ~/.vim/plugged/catppuccin）
+# 원클릭 롤백 (플러그인 디렉터리까지 함께 정리하려면 rm -rf ~/.vim/plugged/catppuccin 추가)
 cp -a ~/.local/share/vim-beautify-backup/.vimrc.custom.plugins ~/.vimrc.custom.plugins && \
 cp -a ~/.local/share/vim-beautify-backup/.vimrc.custom.config ~/.vimrc.custom.config && \
 cp -a ~/.local/share/vim-beautify-backup/coc-settings.json ~/.vim/coc-settings.json

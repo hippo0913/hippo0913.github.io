@@ -241,21 +241,21 @@ API Error: 429 {"error":{"code":"1302","message":"Votre compte a atteint la limi
 ### Script de lancement (fil principal)
 
 ```bash
-# 创建配置文件
+# Créer le fichier de configuration
 mkdir -p .claude/agents .claude/templates
 
-# 启动并行 Subagent（建议 5 个一批）
-# 注意：在单条消息中调用多个 Agent 工具
+# Lancer des Subagents en parallèle (lots de 5 recommandés)
+# Remarque : invoquer plusieurs outils Agent dans un seul message
 ```
 
 ```json
-// 示例：并行启动 5 个
+// Exemple : lancement parallèle de 5 agents
 [
-  {"tool": "Agent", "description": "重写 article1.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article2.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article3.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article4.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article5.md", "prompt": "...", "run_in_background": true}
+  {"tool": "Agent", "description": "Réécrire article1.md", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "Réécrire article2.md", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "Réécrire article3.md", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "Réécrire article4.md", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "Réécrire article5.md", "prompt": "...", "run_in_background": true}
 ]
 ```
 

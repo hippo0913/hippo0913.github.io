@@ -62,15 +62,15 @@ Claude Code 不是開源軟體。它的使用受兩套條款約束，取決於�
 **BAA（Business Associate Agreement，業務夥伴協議）** 是 HIPAA（美國健康保險可攜性與責任法案）要求的文件，規範醫療資料如何由第三方服務商處理。要讓 BAA 涵蓋 Claude Code，必須同時滿足兩個條件：
 
 ```yaml
-# BAA 覆盖 Claude Code 的条件（官方原文翻译）
+# BAA 涵蓋 Claude Code 的條件（官方原文翻譯）
 conditions:
-  - 已签署 BAA: 与 Anthropic 签署了业务伙伴协议（Business Associate Agreement）
-  - ZDR 已激活: Zero Data Retention（零数据保留）已启用
-  # 注意：ZDR 按组织级别启用，每个组织必须单独开启
+  - 已簽署 BAA: 與 Anthropic 簽署了業務夥伴協議（Business Associate Agreement）
+  - ZDR 已啟用: Zero Data Retention（零資料保留）已啟用
+  # 注意：ZDR 按組織層級啟用，每個組織必須單獨開啟
 
 effect:
-  - BAA 自动扩展覆盖 Claude Code
-  - 覆盖通过 Claude Code 流转的 API 流量
+  - BAA 自動擴展涵蓋 Claude Code
+  - 涵蓋透過 Claude Code 流轉的 API 流量
 ```
 
 **ZDR 是什麼？** Zero Data Retention 是 Anthropic 提供的企業級功能，啟用後 Anthropic 不會保留你的 API 請求資料用於模型訓練。這是醫療、金融等敏感產業常見的合規要求。

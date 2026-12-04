@@ -81,12 +81,12 @@ Anthropic 的兩篇工程部落格文章展示了 Harness 的兩個演進階段�
 ```json
 {
   "category": "functional",
-  "description": "新建聊天按钮创建新的对话",
+  "description": "新增聊天按鈕建立新的對話",
   "steps": [
-    "导航到主界面",
-    "点击「新建聊天」按钮",
-    "验证新对话已创建",
-    "检查聊天区域显示欢迎状态"
+    "導覽到主介面",
+    "點擊「新增聊天」按鈕",
+    "驗證新對話已建立",
+    "檢查聊天區域顯示歡迎狀態"
   ],
   "passes": false
 }
@@ -98,17 +98,17 @@ Anthropic 的兩篇工程部落格文章展示了 Harness 的兩個演進階段�
 # 1. 先搞清楚自己在哪
 pwd
 
-# 2. 读交接文档和 git 日志
+# 2. 讀取交接文件與 git 日誌
 cat claude-progress.txt
 git log --oneline -20
 
-# 3. 读特性列表，选一个没做的
+# 3. 讀取功能清單，選一個還沒做的
 cat feature_list.json
 
-# 4. 启动开发服务器，验证基本功能没被搞坏
+# 4. 啟動開發伺服器，驗證基本功能沒被改壞
 bash init.sh
 
-# 5. 实现一个特性，测试通过后改 passes: false → true
+# 5. 實作一個功能，測試通過後改 passes: false → true
 ```
 
 這個看似簡單的架構解決了三個核心問題：

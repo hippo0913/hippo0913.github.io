@@ -76,7 +76,7 @@ sudo cp -r /tmp/grub2-themes/assets/assets-select/select-1080p/* /boot/grub/them
 
 ```bash
 file ~/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg
-# 若输出包含 "progressive"，直接扔给 GRUB 就大概率黑屏
+# 출력에 "progressive"가 포함되어 있으면 GRUB에 그대로 넣을 경우 높은 확률로 검은 화면 발생
 ```
 
 ### 3. Python Pillow 전처리: 크롭 + 밝기 낮추기 + Baseline 강제 출력
@@ -88,7 +88,7 @@ file ~/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg
 
 ```python
 #!/usr/bin/env python3
-"""将高清壁纸预处理为 GRUB 安全可读的 1080p Baseline JPEG。"""
+"""고해상도 배경화면을 GRUB에서 안전하게 읽을 수 있는 1080p Baseline JPEG로 전처리합니다."""
 import sys
 from pathlib import Path
 from PIL import Image, ImageEnhance, ImageOps
@@ -105,13 +105,13 @@ def prepare_grub_background(src: str, dst: str, size=(1920, 1080), brightness=0.
             format="JPEG",
             quality=88,
             optimize=True,
-            progressive=False,      # 关键：强制 Baseline JPEG，避免 GRUB 解码黑屏
+            progressive=False,      # 핵심: Baseline JPEG 강제로 GRUB 디코딩 검은 화면 방지
             subsampling="4:2:0",
         )
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        raise SystemExit("用法: prepare_grub_bg.py <源壁纸> <输出路径>")
+        raise SystemExit("사용법: prepare_grub_bg.py <원본 배경화면> <출력 경로>")
     prepare_grub_background(sys.argv[1], sys.argv[2])
 ```
 
@@ -178,21 +178,21 @@ THEME_SRC=""
 
 usage() {
   cat <<'EOF'
-用法:
-  sudo ./apply-boot-theme.sh --wallpaper <壁纸路径> --theme-src <tela主题目录> [--keep-plymouth]
+사용법:
+  sudo ./apply-boot-theme.sh --wallpaper <배경화면 경로> --theme-src <tela 테마 디렉터리> [--keep-plymouth]
   sudo ./apply-boot-theme.sh --restore
 
-参数:
-  --wallpaper <path>   源日落壁纸路径（自动压暗并转为 1080p baseline JPEG）
-  --theme-src <dir>    已准备好的 Tela 1080p 主题目录（含 theme.txt、icons/ 等）
-  --keep-plymouth      仅配置 GRUB，不修改当前 Plymouth 开机动画
-  --restore            一键回滚 GRUB 与 Plymouth 至修改前状态
+옵션:
+  --wallpaper <path>   원본 노을 배경화면 경로 (자동으로 어둡게 조정 후 1080p baseline JPEG 변환)
+  --theme-src <dir>    준비된 Tela 1080p 테마 디렉터리 (theme.txt, icons/ 등 포함)
+  --keep-plymouth      GRUB만 설정하고 현재 Plymouth 부팅 애니메이션은 변경하지 않음
+  --restore            GRUB와 Plymouth를 수정 전 상태로 원클릭 롤백
 EOF
 }
 
 require_root() {
   if [[ "${EUID}" -ne 0 ]]; then
-    echo "错误：请使用 sudo 运行本脚本。" >&2
+    echo "오류: 이 스크립트는 sudo로 실행해 주세요." >&2
     exit 1
   fi
 }
@@ -247,12 +247,12 @@ PY
 
 do_restore() {
   if [[ ! -f "${BACKUP_DIR}/grub.orig" ]]; then
-    echo "未找到备份文件 ${BACKUP_DIR}/grub.orig，跳过 GRUB 恢复。" >&2
+    echo "백업 파일 ${BACKUP_DIR}/grub.orig을(를) 찾을 수 없어 GRUB 복원을 건너뜁니다." >&2
   else
     cp -a "${BACKUP_DIR}/grub.orig" "${GRUB_DEFAULT}"
     rm -rf "${THEME_DIR}"
     update-grub
-    echo "[OK] GRUB 已恢复至备份状态。"
+    echo "[OK] GRUB가 백업 상태로 복원되었습니다."
   fi
 
   if [[ -f "${BACKUP_DIR}/plymouth.orig" ]]; then
@@ -264,17 +264,17 @@ do_restore() {
       update-alternatives --auto default.plymouth || true
     fi
     update-initramfs -u
-    echo "[OK] Plymouth 与 initramfs 已恢复。"
+    echo "[OK] Plymouth와 initramfs가 복원되었습니다."
   fi
 }
 
 do_apply() {
   if [[ -z "${WALLPAPER}" || ! -f "${WALLPAPER}" ]]; then
-    echo "错误：请通过 --wallpaper 指定有效的壁纸文件。" >&2
+    echo "오류: --wallpaper 옵션으로 유효한 배경화면 파일을 지정해 주세요." >&2
     exit 1
   fi
   if [[ -z "${THEME_SRC}" || ! -f "${THEME_SRC}/theme.txt" ]]; then
-    echo "错误：请通过 --theme-src 指定包含 theme.txt 的 Tela 主题目录。" >&2
+    echo "오류: --theme-src 옵션으로 theme.txt가 포함된 Tela 테마 디렉터리를 지정해 주세요." >&2
     exit 1
   fi
 
@@ -293,19 +293,19 @@ do_apply() {
   upsert_grub_kv "GRUB_THEME" "\"${THEME_DIR}/theme.txt\""
 
   update-grub
-  echo "[OK] GRUB Tela Sunset 主题已生效："
+  echo "[OK] GRUB Tela Sunset 테마가 적용되었습니다:"
   file "${THEME_DIR}/background.jpg"
 
   if [[ "${KEEP_PLYMOUTH}" == "false" ]]; then
     if [[ -f "${BGRT_PLYMOUTH}" ]]; then
       update-alternatives --set default.plymouth "${BGRT_PLYMOUTH}"
       update-initramfs -u
-      echo "[OK] Plymouth 已切换为极简暗黑 bgrt 并更新 initramfs。"
+      echo "[OK] Plymouth를 미니멀 다크 bgrt로 전환하고 initramfs를 업데이트했습니다."
     else
-      echo "提示：未检测到 ${BGRT_PLYMOUTH}，保留当前 Plymouth 主题。"
+      echo "안내: ${BGRT_PLYMOUTH}을(를) 찾지 못해 현재 Plymouth 테마를 유지합니다."
     fi
   else
-    echo "[SKIP] 已指定 --keep-plymouth，保留原开机动画。"
+    echo "[SKIP] --keep-plymouth가 지정되어 기존 부팅 애니메이션을 유지합니다."
   fi
 }
 
@@ -332,7 +332,7 @@ while [[ $# -gt 0 ]]; do
       exit 0
       ;;
     *)
-      echo "未知参数: $1" >&2
+      echo "알 수 없는 옵션: $1" >&2
       usage
       exit 1
       ;;
@@ -358,7 +358,7 @@ fi
 인터넷의 오래된 Ubuntu 로그인 화면 커스터마이징 글들을 보면 시작부터 아래와 같은 명령을 안내하는 경우가 많습니다.
 
 ```bash
-# ❌ 反面教材：千万别这么干！
+# ❌ 잘못된 예시: 절대 이렇게 하지 마세요!
 sudo cp custom.gresource /usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource
 ```
 
@@ -375,7 +375,7 @@ sudo cp custom.gresource /usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gre
 GDM 스타일은 바이너리 형식의 GResource(GLib 바이너리 리소스 아카이브)로 묶여 있습니다. 시스템 기본 `gresource` 도구로 원본 `/usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource`를 임시 디렉터리에 모두 풀고, 전처리한 석양 섬 이미지 `gdm-sunset-bg.jpg`를 추가한 다음, 스타일시트 끝에 `#lockDialogGroup`과 `.login-dialog` 다크 반투명 규칙을 덧붙입니다.
 
 ```css
-/* 追加至解包后的 GDM 主题样式表末尾 */
+/* 언패킹된 GDM 테마 스타일시트 끝에 추가 */
 #lockDialogGroup {
   background: #141720 url(resource:///org/gnome/shell/theme/gdm-sunset-bg.jpg);
   background-repeat: no-repeat;
@@ -424,13 +424,13 @@ update-alternatives --display gdm-theme.gresource
 자동 모드가 `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource`를 가리키면서 원본 `15`와 `10`도 온전히 남아 있으면 정상입니다.
 
 ```text
-gdm-theme.gresource - 自动模式
-  最佳链接版本为 /usr/local/share/gnome-shell/gdm-sunset-theme.gresource。
- 链接目前指向 /usr/local/share/gnome-shell/gdm-sunset-theme.gresource
-  链接 gdm-theme.gresource 指向 /usr/share/gnome-shell/gdm-theme.gresource
-/usr/local/share/gnome-shell/gdm-sunset-theme.gresource - 优先级 50
-/usr/share/gnome-shell/gnome-shell-theme.gresource - 优先级 10
-/usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource - 优先级 15
+gdm-theme.gresource - 자동 모드
+  최적 링크 버전은 /usr/local/share/gnome-shell/gdm-sunset-theme.gresource입니다.
+ 링크는 현재 /usr/local/share/gnome-shell/gdm-sunset-theme.gresource을(를) 가리킵니다
+  링크 gdm-theme.gresource은(는) /usr/share/gnome-shell/gdm-theme.gresource을(를) 가리킵니다
+/usr/local/share/gnome-shell/gdm-sunset-theme.gresource - 우선순위 50
+/usr/share/gnome-shell/gnome-shell-theme.gresource - 우선순위 10
+/usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource - 우선순위 15
 ```
 
 #### 3단계: 권한 격리 해결 + GDM 독립 dconf 데이터베이스
@@ -460,12 +460,12 @@ font-hinting='slight'
 **발생 현상**: 엔지니어링 관례에 따라 스크립트 상단에 엄격 모드 `set -euo pipefail`을 켜 두고, `.gresource`를 컴파일하는 함수 안에 그럴듯해 보이는 임시 디렉터리 자동 정리 코드를 넣었습니다.
 
 ```bash
-# ❌ 踩坑写法：函数退出后容易触发 "workdir: 未绑定的变量"
+# ❌ 시행착오 패턴: 함수 종료 후 "workdir: 바인딩되지 않은 변수" 오류가 발생하기 쉬움
 build_gresource() {
   local workdir
   workdir="$(mktemp -d)"
   trap 'rm -rf "$workdir"' RETURN
-  # ... 解包、注样式、编译 ...
+  # ... 언패킹, 스타일 주입, 컴파일 ...
 }
 
 build_gresource && install_alternative && update_gdm_dconf
@@ -474,7 +474,7 @@ build_gresource && install_alternative && update_gdm_dconf
 막상 실행해 보니 `build_gresource` 자체는 `.gresource`를 정상 컴파일했는데도, 이어지는 다음 함수가 반환되는 시점에 스크립트 전체가 갑작스럽게 오류를 내며 종료되었습니다.
 
 ```text
-./apply-gdm-theme.sh: line 42: workdir: 未绑定的变量
+./apply-gdm-theme.sh: line 42: workdir: 바인딩되지 않은 변수
 ```
 
 영문 로케일에서는 `workdir: unbound variable`로 출력되며, 뒤따르는 `&& install_alternative && update_gdm_dconf` 체인 전체를 중간에 끊어 버립니다.
@@ -489,7 +489,7 @@ build_gresource && install_alternative && update_gdm_dconf
 - **대안 (꼭 지역 `RETURN` trap을 써야 하는 경우)**: 정리 구문에 방어적 확장 `${workdir:-}`를 사용하고, 첫 실행 직후 `trap - RETURN`으로 스스로를 해제해야 합니다.
 
 ```bash
-# ✅ 推荐写法：脚本级全局变量 + EXIT 兜底，不踩 RETURN trap 作用域坑
+# ✅ 권장 패턴: 스크립트 레벨 전역 변수 + EXIT 폴백으로 RETURN trap 스코프 함정 회피
 WORK_DIR=""
 cleanup() {
   if [[ -n "${WORK_DIR:-}" && -d "${WORK_DIR}" ]]; then
@@ -500,7 +500,7 @@ trap cleanup EXIT
 
 build_gresource() {
   WORK_DIR="$(mktemp -d)"
-  # ... 解包、注样式、编译 ...
+  # ... 언패킹, 스타일 주입, 컴파일 ...
   rm -rf "${WORK_DIR}"
   WORK_DIR=""
 }
@@ -542,20 +542,20 @@ trap cleanup EXIT
 
 usage() {
   cat <<'EOF'
-用法:
-  sudo ./apply-gdm-theme.sh --wallpaper <壁纸路径> [--user-home <用户家目录>]
+사용법:
+  sudo ./apply-gdm-theme.sh --wallpaper <배경화면 경로> [--user-home <사용자 홈 디렉터리>]
   sudo ./apply-gdm-theme.sh --restore
 
-说明:
-  - 不修改任何系统包自带的 .gresource 文件；
-  - 产物写入 /usr/local/share/gnome-shell/gdm-sunset-theme.gresource，并通过 update-alternatives 挂载；
-  - 自动复制 Bibata-Modern-Ice 光标与 Inter / HarmonyOS Sans SC 字体到系统只读目录解决 gdm 权限隔离。
+설명:
+  - 시스템 패키지에 기본 포함된 어떤 .gresource 파일도 수정하지 않습니다.
+  - 빌드 결과물을 /usr/local/share/gnome-shell/gdm-sunset-theme.gresource에 기록하고 update-alternatives로 마운트합니다.
+  - Bibata-Modern-Ice 커서와 Inter / HarmonyOS Sans SC 폰트를 시스템 읽기 전용 디렉터리로 자동 복사해 gdm 권한 격리 문제를 해결합니다.
 EOF
 }
 
 require_root() {
   if [[ "${EUID}" -ne 0 ]]; then
-    echo "错误：请使用 sudo 运行本脚本。" >&2
+    echo "오류: 이 스크립트는 sudo로 실행해 주세요." >&2
     exit 1
   fi
 }
@@ -564,7 +564,7 @@ check_deps() {
   local cmd
   for cmd in gresource glib-compile-resources update-alternatives dconf fc-cache python3; do
     if ! command -v "${cmd}" >/dev/null 2>&1; then
-      echo "缺少依赖命令: ${cmd}（请先安装 libglib2.0-dev-bin、dconf-cli、fontconfig、python3-pil）" >&2
+      echo "필수 의존 명령이 없습니다: ${cmd} (먼저 libglib2.0-dev-bin, dconf-cli, fontconfig, python3-pil을 설치해 주세요)" >&2
       exit 1
     fi
   done
@@ -600,7 +600,7 @@ PY
 
 build_gresource() {
   if [[ ! -f "${YARU_GRESOURCE}" ]]; then
-    echo "错误：未找到基础 Yaru 资源文件 ${YARU_GRESOURCE}" >&2
+    echo "오류: 기본 Yaru 리소스 파일 ${YARU_GRESOURCE}을(를) 찾을 수 없습니다" >&2
     exit 1
   fi
 
@@ -680,7 +680,7 @@ CSS
 sync_gdm_assets() {
   resolve_user_home
 
-  # 1. 同步光标主题到系统目录，突破 gdm 对 /home/<user> 的访问限制
+  # 1. 커서 테마를 시스템 디렉터리로 동기화하여 gdm의 /home/<user> 접근 제한 우회
   local src_cursor=""
   if [[ -d "${USER_HOME}/.local/share/icons/Bibata-Modern-Ice" ]]; then
     src_cursor="${USER_HOME}/.local/share/icons/Bibata-Modern-Ice"
@@ -693,7 +693,7 @@ sync_gdm_assets() {
     chmod -R a+rX "${SYS_ICON_DIR}"
   fi
 
-  # 2. 同步 Inter (2 个可变字体) 与 HarmonyOS Sans SC (4 字重) 到系统字体目录
+  # 2. Inter(가변 폰트 2종)와 HarmonyOS Sans SC(4개 굵기)를 시스템 폰트 디렉터리로 동기화
   local src_fonts="${USER_HOME}/.local/share/fonts"
   if [[ -d "${src_fonts}" ]]; then
     mkdir -p "${GDM_FONT_DIR}"
@@ -734,7 +734,7 @@ EOF
 
 do_apply() {
   if [[ -z "${WALLPAPER}" || ! -f "${WALLPAPER}" ]]; then
-    echo "错误：请通过 --wallpaper 指定有效的壁纸文件。" >&2
+    echo "오류: --wallpaper 옵션으로 유효한 배경화면 파일을 지정해 주세요." >&2
     exit 1
   fi
 
@@ -745,7 +745,7 @@ do_apply() {
   sync_gdm_assets
   apply_gdm_dconf
 
-  echo "[OK] GDM 无损日落磨砂主题已部署完成："
+  echo "[OK] GDM 무손실 노을 프로스트 테마 배포가 완료되었습니다:"
   update-alternatives --display "${ALT_NAME}"
 }
 
@@ -764,7 +764,7 @@ do_restore() {
     fc-cache -fv >/dev/null
   fi
 
-  echo "[OK] GDM 已无损回滚至系统默认 Yaru 主题："
+  echo "[OK] GDM이 시스템 기본 Yaru 테마로 무손실 롤백되었습니다:"
   update-alternatives --display "${ALT_NAME}" || true
 }
 
@@ -787,7 +787,7 @@ while [[ $# -gt 0 ]]; do
       exit 0
       ;;
     *)
-      echo "未知参数: $1" >&2
+      echo "알 수 없는 옵션: $1" >&2
       usage
       exit 1
       ;;
@@ -863,7 +863,7 @@ dconf dump /org/gnome/shell/extensions/blur-my-shell/lockscreen/
 **Ubuntu 22.04.5 LTS (GNOME 42.9 + Blur my Shell v47 + GTK3 Nautilus)**든 **Ubuntu 24.04.5 LTS (GNOME 46.0 + Blur my Shell v78 + GTK4 Nautilus)**든 복제를 마친 뒤 아래 읽기 전용 점검 명령 세트를 한 번 실행하면 모든 핵심 상태를 한눈에 확인할 수 있습니다.
 
 ```bash
-# 1. 桌面外观、光标与字体 gsettings 基线
+# 1. 데스크톱 외관, 커서 및 폰트 gsettings 기준선
 gsettings get org.gnome.desktop.interface gtk-theme
 gsettings get org.gnome.desktop.interface icon-theme
 gsettings get org.gnome.desktop.interface cursor-theme
@@ -871,24 +871,24 @@ gsettings get org.gnome.desktop.interface font-name
 gsettings get org.gnome.desktop.interface monospace-font-name
 gsettings get org.gnome.desktop.wm.keybindings show-desktop
 
-# 2. fontconfig 强绑定与彩色 Emoji 保留验收（确认 Inter + HarmonyOS Sans SC 与 Sarasa 排首位，Noto Color Emoji 保持 embeddedbitmap=True）
+# 2. fontconfig 강제 바인딩 및 컬러 Emoji 유지 검증 (Inter + HarmonyOS Sans SC와 Sarasa가 1순위이고 Noto Color Emoji가 embeddedbitmap=True인지 확인)
 fc-match -s sans-serif | head -n 6
 fc-match -s monospace | head -n 6
 fc-match -s "Inter:lang=zh-cn" | head -n 5
 fc-match -v "Noto Color Emoji" | grep -E 'color:|embeddedbitmap:'
 
-# 3. GTK / Qt5 一体化验收仪表盘
+# 3. GTK / Qt5 통합 검증 대시보드
 fastfetch
 
-# 4. 锁屏扩展与锁屏模糊状态
+# 4. 잠금 화면 확장 및 잠금 화면 블러 상태
 dconf dump /org/gnome/shell/extensions/unlock-dialog-background/
 dconf dump /org/gnome/shell/extensions/blur-my-shell/lockscreen/
 
-# 5. GDM 无损挂载与独立 dconf 验收
+# 5. GDM 무손실 마운트 및 독립 dconf 검증
 update-alternatives --display gdm-theme.gresource
 cat /etc/dconf/db/gdm.d/01-custom-theme
 
-# 6. GRUB 主题、Baseline JPEG 编码与 Plymouth 验收
+# 6. GRUB 테마, Baseline JPEG 인코딩 및 Plymouth 검증
 grep -E '^GRUB_(TIMEOUT_STYLE|TIMEOUT|GFXMODE|THEME)=' /etc/default/grub
 file /boot/grub/themes/tela-sunset/background.jpg
 update-alternatives --display default.plymouth | head -n 5

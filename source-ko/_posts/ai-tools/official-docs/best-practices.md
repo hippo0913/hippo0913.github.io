@@ -218,10 +218,10 @@ Provide specific line references and suggested fixes.
 CLI 도구는 외부 서비스와 상호 작용할 때 컨텍스트를 가장 효율적으로 사용하는 수단입니다.
 
 ```bash
-# GitHub 集成
-brew install gh  # Claude 知道如何用 gh 创建 issue、PR、读取评论
+# GitHub 연동
+brew install gh  # Claude는 gh로 issue, PR 생성 및 댓글 조회 방법을 알고 있음
 
-# 不熟悉的工具也可以让 Claude 自己学
+# 익숙하지 않은 도구도 Claude가 스스로 학습하도록 할 수 있음
 # "Use 'foo-cli-tool --help' to learn about it, then use it to solve A, B, C."
 ```
 
@@ -261,18 +261,18 @@ Subagent가 독립된 컨텍스트에서 조사를 마친 뒤 요약 결과만 �
 ### 5.3 비대화형 모드와 병렬 세션
 
 ```bash
-# 一次性查询
+# 단발성 쿼리
 cat error.log | claude -p "Explain these errors"
 
-# 结构化输出用于脚本集成
+# 스크립트 연동을 위한 구조화 출력
 claude -p "List all API endpoints" --output-format json
 
-# 自动权限模式批量修复
+# 자동 권한 모드로 일괄 수정
 claude --permission-mode auto -p "fix all lint errors"
 
-# 恢复对话
-claude --continue    # 恢复最近的对话
-claude --resume      # 从最近对话中选择
+# 대화 재개
+claude --continue    # 가장 최근 대화 재개
+claude --resume      # 최근 대화 목록에서 선택
 ```
 
 **다중 세션 병렬 전략**:

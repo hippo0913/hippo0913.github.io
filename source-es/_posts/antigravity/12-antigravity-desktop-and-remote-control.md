@@ -176,23 +176,23 @@ En estaciones Linux sin entorno gráfico o servidores remotos en la nube, puedes
 Primero veamos los tres subcomandos y parámetros verificados en local con `agy v1.5.19`:
 
 ```bash
-# 查看子命令概览
+# Ver resumen de subcomandos
 agy remote-control --help
 # Available subcommands:
 #   start    Register and start the remote-control daemon
 #   status   Show the daemon's status
 #   stop     Stop the daemon and unregister it
 
-# 注册并启动守护进程（建议始终带 --name，多台机器时一眼分辨）
+# Registrar e iniciar el demonio (se recomienda incluir siempre --name para distinguirlo fácilmente con varias máquinas)
 agy remote-control start --name office-linux-box
 
-# 仅在当前登录会话生效，注销即停（适合临时借用机器或短时测试）
+# Válido solo en la sesión de inicio actual; se detiene al cerrar sesión (útil en equipos prestados o pruebas breves)
 agy remote-control start --name temp-dev-box --session
 
-# 查看守护进程状态与实例名称
+# Consultar el estado del demonio y el nombre de la instancia
 agy remote-control status
 
-# 停止并注销守护进程
+# Detener y anular el registro del demonio
 agy remote-control stop
 ```
 
@@ -217,14 +217,14 @@ El propio mensaje revela el funcionamiento interno: en Linux, `agy remote-contro
 Para dejar este daemon funcionando de forma estable en un servidor Linux, sigue estos tres pasos:
 
 ```bash
-# 1. 补齐当前用户的 systemd / D-Bus 环境变量（常见于精简 SSH 或 su 切换后的会话）
+# 1. Completar las variables de entorno de systemd / D-Bus del usuario actual (habitual en sesiones SSH mínimas o tras cambiar con su)
 export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/bus"
 
-# 2. 开启 systemd linger，确保你断开 SSH 后用户级守护进程不会被系统自动回收
+# 2. Habilitar systemd linger para evitar que los demonios de usuario se detengan automáticamente al cerrar SSH
 loginctl enable-linger "$USER"
 
-# 3. 启动守护进程并核对 systemd 日志
+# 3. Iniciar el demonio y verificar los registros de systemd
 agy remote-control start --name office-linux-box
 agy remote-control status
 journalctl --user -u antigravity-cli-daemon.service -n 50
@@ -247,13 +247,13 @@ Cuando empiezas a utilizar con soltura la aplicación de escritorio y Remote Con
 `agy` incorpora el subcomando `conversations` precisamente para gestionar esto; merece la pena pasar una limpieza cada una o dos semanas:
 
 ```bash
-# 按占用体积降序列出本地保存的会话（默认前 20 条，--limit 0 查看全部）
+# Listar las sesiones guardadas localmente ordenadas de mayor a menor tamaño (por defecto las 20 primeras; --limit 0 muestra todas)
 agy conversations list --sort size --limit 10
 
-# 先用 --dry-run 演练：预览清理 30 天前、且保留最近 10 条会话的结果
+# Simular primero con --dry-run: previsualizar la limpieza de sesiones con más de 30 días conservando las 10 más recientes
 agy conversations clean --older-than 30d --keep-recent 10 --dry-run
 
-# 确认无误后执行清理（也可按体积筛选，例如 --min-size 50MB）
+# Ejecutar la limpieza tras confirmar (también se puede filtrar por tamaño, p. ej., --min-size 50MB)
 agy conversations clean --older-than 30d --keep-recent 10 --yes
 ```
 

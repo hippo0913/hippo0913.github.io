@@ -180,16 +180,16 @@ Chaque événement possède en outre ses propres champs additionnels. Prenons l'
 ```bash
 #!/bin/bash
 # .claude/hooks/block-rm.sh
-# 从 stdin 读取 JSON，提取要执行的命令
+# Lire le JSON depuis stdin et extraire la commande à exécuter
 COMMAND=$(jq -r '.tool_input.command')
 
 if echo "$COMMAND" | grep -q 'rm -rf'; then
-  # 输出到 stderr 的内容会作为错误消息反馈给 Claude
+  # Le contenu écrit sur stderr est renvoyé à Claude comme message d'erreur
   echo "Blocked: rm -rf commands are not allowed" >&2
-  exit 2  # 退出码 2 = 阻止
+  exit 2  # Code de sortie 2 = bloquer
 fi
 
-exit 0  # 退出码 0 = 放行
+exit 0  # Code de sortie 0 = autoriser
 ```
 
 Ce script est invoqué avant chaque exécution de l'outil Bash. Le JSON reçu sur stdin ressemble à ceci :
@@ -256,11 +256,11 @@ En retournant le code `0` et en imprimant un objet JSON sur stdout, vous obtenez
 
 ```bash
 #!/bin/bash
-# 用 JSON 输出精细控制 PreToolUse
+# Contrôler finement PreToolUse via une sortie JSON
 COMMAND=$(jq -r '.tool_input.command')
 
 if echo "$COMMAND" | grep -q 'rm -rf'; then
-  # 输出 JSON，用 hookSpecificOutput 控制 PreToolUse 行为
+  # Produire du JSON et utiliser hookSpecificOutput pour contrôler le comportement de PreToolUse
   jq -n '{
     hookSpecificOutput: {
       hookEventName: "PreToolUse",
@@ -269,7 +269,7 @@ if echo "$COMMAND" | grep -q 'rm -rf'; then
     }
   }'
 else
-  exit 0  # 无输出 = 放行
+  exit 0  # Aucune sortie = autoriser
 fi
 ```
 
@@ -417,7 +417,7 @@ Voici la configuration réelle (simplifiée) issue du fichier `.claude/settings.
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "cd $CLAUDE_PROJECT_DIR && hexo clean && hexo generate 2>&1 | tail -5 || { echo 'Hexo 构建失败，禁止提交' >&2; exit 2; }"
+            "command": "cd $CLAUDE_PROJECT_DIR && hexo clean && hexo generate 2>&1 | tail -5 || { echo 'Échec du build Hexo, commit bloqué' >&2; exit 2; }"
           }
         ]
       }

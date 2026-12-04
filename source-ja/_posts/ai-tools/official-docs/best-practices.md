@@ -218,10 +218,10 @@ Provide specific line references and suggested fixes.
 外部サービスと連携する際、コンテキスト効率が最も高いのは CLI ツールを活用する方法です。
 
 ```bash
-# GitHub 集成
-brew install gh  # Claude 知道如何用 gh 创建 issue、PR、读取评论
+# GitHub 連携
+brew install gh  # Claude は gh で Issue・PR の作成やコメント取得を行える
 
-# 不熟悉的工具也可以让 Claude 自己学
+# 馴染みのないツールも Claude に自分で学ばせられる
 # "Use 'foo-cli-tool --help' to learn about it, then use it to solve A, B, C."
 ```
 
@@ -261,18 +261,18 @@ Subagent は独立したコンテキストで調査を完了し、要約だけ�
 ### 5.3 非対話モードと並列セッション
 
 ```bash
-# 一次性查询
+# 単発クエリ
 cat error.log | claude -p "Explain these errors"
 
-# 结构化输出用于脚本集成
+# スクリプト連携向けの構造化出力
 claude -p "List all API endpoints" --output-format json
 
-# 自动权限模式批量修复
+# 自動権限モードで一括修正
 claude --permission-mode auto -p "fix all lint errors"
 
-# 恢复对话
-claude --continue    # 恢复最近的对话
-claude --resume      # 从最近对话中选择
+# 対話を復元
+claude --continue    # 直近の対話を再開
+claude --resume      # 最近の対話から選択して再開
 ```
 
 **マルチセッション並列戦略**：

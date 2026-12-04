@@ -97,11 +97,11 @@ Conviene destacar algunos campos fáciles de pasar por alto pero muy prácticos:
 - **Sobrescritura puntual con `--settings`**: si solo quieres cambiar la configuración para una ejecución concreta sin tocar el `settings.json` en disco, pasa `--settings`:
 
 ```bash
-# 临时切到只读规划模式，退出后不保存
+# Cambiar temporalmente al modo de planificación de solo lectura sin guardar al salir
 agy --settings '{"agentMode":"plan"}'
 
-# 也可以传一份单独的 JSON 配置文件路径
-agy --settings ./ci-agy-settings.json -p "检查当前分支改动"
+# También se puede pasar la ruta de un archivo de configuración JSON independiente
+agy --settings ./ci-agy-settings.json -p "Revisa los cambios de la rama actual"
 ```
 
 {% note warning %}
@@ -248,8 +248,8 @@ Fíjate en dos campos especialmente útiles de la respuesta:
 ### 3. Tres parámetros de seguridad imprescindibles en CI
 
 ```bash
-# 示例：CI 里自动检查当前分支改动并输出结构化风险报告
-git diff origin/main...HEAD | agy -p "审查 stdin 中的代码改动，列出潜在 Bug 与回归风险" \
+# Ejemplo: revisar automáticamente los cambios de la rama actual en CI y generar un informe estructurado de riesgos
+git diff origin/main...HEAD | agy -p "Revisa los cambios de código en stdin y enumera posibles errores y riesgos de regresión" \
   --model gemini-3.8-flash-medium \
   --output-format json \
   --json-schema ./scripts/review-schema.json \

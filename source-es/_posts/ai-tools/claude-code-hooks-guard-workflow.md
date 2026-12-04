@@ -44,7 +44,7 @@ Cada hook es un script que recibe por `stdin` la información de la invocación 
 ```python
 #!/usr/bin/env python3
 """
-PreToolUse hook: 拦截 Agent 工具被用于本地工具可直接完成的简单操作。
+PreToolUse hook: bloquea el uso de la herramienta Agent para operaciones simples que pueden resolverse directamente con herramientas locales.
 """
 
 import json
@@ -60,28 +60,28 @@ tool_input = hook_input.get("tool_input", {})
 prompt = tool_input.get("prompt", "").lower()
 subagent_type = tool_input.get("subagent_type", "")
 
-# Explore agent 一律拦截：本地代码探索用 Glob/Grep/Read 直接完成
+# Bloquear siempre Explore agent: la exploración local de código se hace directamente con Glob/Grep/Read
 if subagent_type == "Explore":
     print(
-        "Explore agent 被拦截：本地代码探索应直接使用 Glob/Grep/Read 工具，"
-        "禁止通过子 Agent 中转（CLAUDE.md 规则）。",
+        "Explore agent bloqueado: la exploración local de código debe usar directamente las herramientas Glob/Grep/Read, "
+        "no se permite delegar mediante un subagent (regla de CLAUDE.md).",
         file=sys.stderr,
     )
     sys.exit(2)
 
-# 简单操作关键词（命中则拦截）
+# Palabras clave de operaciones simples (se bloquea si coincide)
 SIMPLE_PATTERNS = [
     "read the following", "read file", "return full content",
     "get the content", "fetch the file", "list files",
     "search for", "find files", "grep for",
-    "读取以下", "读取文件", "列出文件",
-    "搜索", "查找文件", "返回完整内容",
+    "leer lo siguiente", "leer archivo", "listar archivos",
+    "buscar", "encontrar archivo", "devolver contenido completo",
 ]
 
-# 复杂操作关键词（命中则跳过拦截）
+# Palabras clave de operaciones complejas (omite el bloqueo si coincide)
 COMPLEX_PATTERNS = [
-    "分析", "对比", "理解", "设计", "实现", "评估",
-    "规划", "梳理", "报告",
+    "analizar", "comparar", "entender", "diseñar", "implementar", "evaluar",
+    "planificar", "organizar", "informe",
     "analyze", "compare", "design", "implement", "evaluate", "report",
 ]
 
@@ -90,8 +90,8 @@ matched = [p for p in SIMPLE_PATTERNS if p in prompt]
 
 if matched and not complex_matched:
     print(
-        f"Agent 被拦截：匹配关键词「{matched[0]}」，"
-        f"请直接用 Read/Glob/Grep 完成。",
+        f"Agent bloqueado: coincide con la palabra clave «{matched[0]}», "
+        f"usa Read/Glob/Grep directamente.",
         file=sys.stderr,
     )
     sys.exit(2)
@@ -137,7 +137,7 @@ sys.exit(0)
 
 ```bash
 #!/bin/bash
-# PostToolUse hook: C++ 文件修改后自动运行 clang-format
+# PostToolUse hook: ejecutar clang-format automáticamente tras modificar archivos C++
 
 INPUT=$(cat)
 
@@ -150,16 +150,16 @@ except Exception:
     print('')
 " 2>/dev/null)
 
-# 没拿到路径就退出
+# Salir si no se obtuvo la ruta
 [ -z "$FILE_PATH" ] && exit 0
 
-# 只处理 C++ 文件
+# Procesar solo archivos C++
 case "$FILE_PATH" in
     *.cpp|*.cc|*.cxx|*.c|*.h|*.hpp|*.hh)
         [ ! -f "$FILE_PATH" ] && exit 0
         clang-format -i "$FILE_PATH" 2>/dev/null
         if [ $? -eq 0 ]; then
-            echo "已自动格式化：$FILE_PATH"
+            echo "Formateado automáticamente: $FILE_PATH"
         fi
         ;;
 esac
@@ -183,22 +183,22 @@ exit 0
 
 ```bash
 #!/bin/bash
-# PostToolUse Hook: 文章/配置修改后自动截图验证
+# PostToolUse Hook: captura de pantalla automática de verificación tras modificar artículos/configuración
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 INPUT=$(cat)
 
-# 提取 file_path（多种 fallback 方式）
+# Extraer file_path (con varios métodos de fallback)
 FILE_PATH=""
 FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty' 2>/dev/null)
 [ -z "$FILE_PATH" ] && FILE_PATH=$(echo "$INPUT" | jq -r '.. | objects | select(has("file_path")) | .file_path' 2>/dev/null | head -1)
 
 [ -z "$FILE_PATH" ] && exit 0
 
-# 只匹配博客文章和配置文件
+# Coincidir solo con artículos del blog y archivos de configuración
 case "$FILE_PATH" in
   *source/_posts/*|*_config*.yml)
-    echo "📸 正在生成预览截图..."
+    echo "📸 Generando captura de vista previa..."
     node "$PROJECT_DIR/.claude/hooks/screenshot-verify.js" "$FILE_PATH" 2>&1
     ;;
 esac
@@ -227,22 +227,22 @@ esac
 
 ```bash
 #!/bin/bash
-# PreToolUse hook: git commit 前检查 hexo 构建
+# PreToolUse hook: verificar la compilación de hexo antes de git commit
 
 INPUT=$(cat)
 COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // ""' 2>/dev/null)
 
-# 只拦截 git commit
+# Interceptar solo git commit
 echo "$COMMAND" | grep -q 'git commit' || exit 0
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 
-# 跑 hexo generate 检查构建
+# Ejecutar hexo generate para verificar la compilación
 cd "$PROJECT_DIR"
 hexo generate > /dev/null 2>&1
 
 if [ $? -ne 0 ]; then
-    echo "hexo generate 失败，请检查文章格式后再提交。" >&2
+    echo "hexo generate falló, revisa el formato del artículo antes de hacer commit." >&2
     exit 2
 fi
 
@@ -288,7 +288,7 @@ exit 0
         "hooks": [
           {
             "type": "command",
-            "command": "bash 项目路径/.claude/hooks/screenshot-hook.sh"
+            "command": "bash ruta-del-proyecto/.claude/hooks/screenshot-hook.sh"
           }
         ]
       },

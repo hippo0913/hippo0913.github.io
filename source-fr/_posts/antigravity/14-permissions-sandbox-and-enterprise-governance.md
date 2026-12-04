@@ -121,10 +121,10 @@ Quel que soit le système, le périmètre par défaut suit la même logique : au
 En ligne de commande, deux options se révèlent particulièrement pratiques pour le débogage :
 
 ```bash
-# 启动 CLI 时显式强制开启终端沙盒
+# Activer explicitement le sandbox de terminal au lancement de la CLI
 agy --sandbox
 
-# 仅对当前会话临时覆写配置，不修改也不污染本机 settings.json
+# Surcharger la configuration uniquement pour la session courante, sans modifier ni polluer le settings.json local
 agy --settings ./strict-sandbox-settings.json
 ```
 
@@ -192,13 +192,13 @@ Deux catégories de commandes dépendent réellement de l'état de la machine h�
 Face à des commandes qui exigent réellement des identifiants hôtes ou un accès réseau, appliquez strictement le **principe de découpage et d'élévation minimale** :
 
 ```bash
-# 错误示范：用 && 串成一条整链绕过沙盒，构建脚本也顺手脱笼了
+# Mauvaise pratique : chaîner avec && pour contourner le sandbox libère aussi le script de build
 yarn build && git add . && git commit -m "post" && git push origin main
 
-# 正确做法：构建与渲染全留在沙盒，只把单条必要命令单独提权
-./node_modules/.bin/hexo generate        # 沙盒内执行
-git push origin main                     # 仅此单条申请审批放行
-gh run list --limit 3                    # 仅此单条申请审批放行
+# Bonne pratique : garder le build et le rendu dans le sandbox, n'élever individuellement que chaque commande indispensable
+./node_modules/.bin/hexo generate        # Exécuté dans le sandbox
+git push origin main                     # Demande d'approbation uniquement pour cette commande
+gh run list --limit 3                    # Demande d'approbation uniquement pour cette commande
 ```
 
 Ne voyez pas ce découpage comme une contrainte superflue. Enchaîner « préparation + build + push » en une seule commande hors sandbox revient à libérer tous les scripts de build tiers et leur logique `postinstall` hors de la cage ; en découpant, 95 % des opérations se déroulent automatiquement dans la sandbox, et seule la dernière commande littérale, simple et auditable, demande un clic d'approbation.

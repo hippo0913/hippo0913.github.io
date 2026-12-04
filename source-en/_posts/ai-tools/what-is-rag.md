@@ -79,45 +79,45 @@ import anthropic
 import voyageai
 import numpy as np
 
-# 1. 准备知识库（一堆文档片段）
+# 1. Prepare the knowledge base (a collection of document chunks)
 documents = [
-    "RAG 是 Retrieval-Augmented Generation 的缩写。",
-    "向量化（Embedding）把文字变成数字数组，捕捉语义。",
-    "分块（Chunking）把长文档切成小段，便于精确检索。",
-    # ... 更多文档片段
+    "RAG stands for Retrieval-Augmented Generation.",
+    "Embedding converts text into numerical vectors that capture semantics.",
+    "Chunking splits long documents into smaller segments for precise retrieval.",
+    # ... more document chunks
 ]
 
-# 2. 向量化并存入知识库（文档侧标注 input_type="document"）
+# 2. Embed and store in the knowledge base (mark documents with input_type="document")
 vo = voyageai.Client()
 doc_embeddings = np.asarray(
     vo.embed(documents, model="voyage-3", input_type="document").embeddings,
     dtype=np.float32,
 )
-# 显式做 L2 归一化：只有单位向量的点积才严格等价于余弦相似度
+# Explicitly apply L2 normalization: dot product equals cosine similarity only for unit vectors
 doc_embeddings = doc_embeddings / np.linalg.norm(doc_embeddings, axis=1, keepdims=True)
 
-# 3. 检索：把用户问题也向量化，找最相似的文档
+# 3. Retrieve: embed the user query and find the most similar documents
 def retrieve(query, top_k=2):
     query_vec = np.asarray(
         vo.embed([query], model="voyage-3", input_type="query").embeddings[0],
         dtype=np.float32,
     )
     query_vec = query_vec / np.linalg.norm(query_vec)
-    similarities = np.dot(doc_embeddings, query_vec)  # 单位向量点积 = 余弦相似度
+    similarities = np.dot(doc_embeddings, query_vec)  # dot product of unit vectors = cosine similarity
     top_indices = np.argsort(similarities)[-top_k:][::-1]
     return [documents[i] for i in top_indices]
 
-# 4. 增强 + 生成：把检索结果塞进 prompt，让模型回答
+# 4. Augment + Generate: inject retrieved chunks into the prompt for the model to answer
 client = anthropic.Anthropic()
 
 def answer(query):
     contexts = retrieve(query)
-    prompt = f"""基于以下参考资料回答问题。如果资料中没有答案，说"我不确定"。
+    prompt = f"""Answer the question based on the reference material below. If the answer is not in the material, say "I'm not sure".
 
-参考资料：
+Reference material:
 {chr(10).join(f'- {c}' for c in contexts)}
 
-问题：{query}"""
+Question: {query}"""
 
     response = client.messages.create(
         model="claude-sonnet-4-6",
@@ -126,8 +126,8 @@ def answer(query):
     )
     return response.content[0].text
 
-# 试试看
-print(answer("RAG 是什么？"))
+# Try it out
+print(answer("What is RAG?"))
 ```
 
 How the three stages map directly to the code:
@@ -164,15 +164,15 @@ A minimal pipeline works, but retrieval quality is rarely production-ready out o
 import re
 
 def rerank(query, candidates, top_k=3):
-    """用 Claude 对候选结果重新排序，并兼容模型输出格式波动"""
+    """Rerank candidate chunks with Claude while handling variations in model output format"""
     if not candidates:
         return []
 
-    prompt = f"""对以下文档片段按与问题的相关性排序。
-问题：{query}
-候选片段：
+    prompt = f"""Rank the following document chunks by relevance to the question.
+Question: {query}
+Candidate chunks:
 {chr(10).join(f'{i+1}. {c}' for i, c in enumerate(candidates))}
-返回最相关的 {top_k} 个片段编号，用逗号分隔。只返回数字。"""
+Return the {top_k} most relevant chunk numbers, separated by commas. Return numbers only."""
 
     try:
         response = client.messages.create(
@@ -182,10 +182,10 @@ def rerank(query, candidates, top_k=3):
         )
         raw_text = response.content[0].text
     except Exception:
-        # API 失败时回退到粗排结果，避免阻塞主链路
+        # Fall back to initial retrieval order on API failure to avoid blocking the main path
         return candidates[:top_k]
 
-    # 用正则提取数字并做去重和越界校验，防止 LLM 多输出解释文字导致崩溃
+    # Extract numbers via regex, deduplicate, and bounds-check to handle extra LLM explanation text
     seen = set()
     selected = []
     for num in re.findall(r"\d+", raw_text):
@@ -207,17 +207,17 @@ Naive chunking slices text blindly—once a passage is cut out, everything befor
 
 ```python
 def contextualize(chunk, full_document):
-    """给分块加上下文"""
+    """Add context to a chunk"""
     prompt = f"""<document>
 {full_document}
 </document>
 
-这是文档中的一个片段：
+Here is a chunk from the document:
 <chunk>
 {chunk}
 </chunk>
 
-请用一两句话说明这个片段在整篇文档中的上下文。只返回上下文说明，不要其他内容。"""
+Provide a succinct 1-2 sentence context situating this chunk within the overall document. Return only the context and nothing else."""
 
     response = client.messages.create(
         model="claude-sonnet-4-6",
@@ -225,7 +225,7 @@ def contextualize(chunk, full_document):
         messages=[{"role": "user", "content": prompt}]
     )
     context = response.content[0].text
-    return f"{context}\n{chunk}"  # 上下文 + 原始分块
+    return f"{context}\n{chunk}"  # context + original chunk
 ```
 
 Embedding the combined `context summary + raw chunk` dramatically improves retrieval accuracy. According to Anthropic's evaluation, **retrieval failure rates drop by 67%**—at a cost of just $1.02 per million document tokens when paired with prompt caching.

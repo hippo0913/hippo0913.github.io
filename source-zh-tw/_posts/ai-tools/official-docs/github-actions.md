@@ -213,15 +213,15 @@ jobs:
 **成本控制三招**：
 
 ```yaml
-# 1. 限制迭代轮数
+# 1. 限制迭代輪數
 claude_args: "--max-turns 5"
 
-# 2. 设置 workflow 超时
+# 2. 設定 workflow 逾時
 jobs:
   claude:
     timeout-minutes: 10
 
-# 3. 并发控制，同一 PR 只跑一个 Claude 任务
+# 3. 並行控制，同一 PR 只跑一個 Claude 任務
 concurrency:
   group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
   cancel-in-progress: true

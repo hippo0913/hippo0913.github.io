@@ -97,7 +97,7 @@ sequenceDiagram
 - **ハード遮断**：もしモデルが注釈を無視して他セッション所有の `pageId` に対し `click`、`fill`、`navigate_page`、`close_page` などのツールを呼び出しても、プロキシ層がリクエストを短絡遮断して MCP エラーを返します。
 
 ```python
-# chrome-devtools-mcp-lazy.py 核心拦截段（脱敏精简）
+# chrome-devtools-mcp-lazy.py の中核インターセプト処理（マスク済み抜粋）
 page_id = arguments.get("pageId")
 if isinstance(page_id, int) and tool_name not in {"new_page", "list_pages"}:
     blocking_pid = registry.check_blocking_owner(page_id)
@@ -155,12 +155,12 @@ if tool_name == "select_page" and not allow_focus and arguments.get("bringToFron
 スクリプトでは `shlex.shlex(..., punctuation_chars=";&|(){}\n")` を使って文区切りごとにサブコマンドを切り出し、`env`、`sudo`、`timeout`、`nice` などのラッパー接頭辞を剥がした上で、**実際に実行される実行ファイル名だけ**を検査します（`bash -c "..."` や `python3 -c "import pyautogui; ..."` も再帰的に展開して判定します）。
 
 ```python
-# 命中的例子：
+# 一致する例：
 #   xdotool mousemove 100 200
 #   env DISPLAY=:0 timeout 5 wmctrl -a Chrome
 #   python3 -c "import pyautogui; pyautogui.click()"
 #
-# 零误判放行的例子：
+# 誤検知ゼロで通過する例：
 #   grep -n xdotool ~/.gemini/config/hooks/ui-action-state.py
 #   echo "don't run xdotool"
 ```
@@ -246,7 +246,7 @@ if tool_name == "select_page" and not allow_focus and arguments.get("bringToFron
    - `Stop` Hook で状態ファイルを即時削除し、さらに `title.py` 側でも `idle`（`not is_busy`）を検知した時点で強制的に `🟢` を点灯させるため、「タスクが終わったのにオレンジ色のまま残る」事態は起きません。
 
 ```python
-# title.py 核心判断逻辑
+# title.py の中核判定ロジック
 UI_HOLD_SECONDS = 15.0
 UI_ACTIVE_STALE_SECONDS = 180.0
 

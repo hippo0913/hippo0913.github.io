@@ -66,11 +66,11 @@ if [ -f "$BDIR/terminator/config" ]; then
   mkdir -p "$HOME/.config/terminator"
   cp -a "$BDIR/terminator/config" "$HOME/.config/terminator/config"
 fi
-echo "已从 $BDIR 恢复 GNOME / GTK / Terminator 配置，建议执行 nautilus -q 或重新登录。"
+echo "$BDIR 경로에서 GNOME / GTK / Terminator 설정을 복원했습니다. nautilus -q 실행 또는 재로그인을 권장합니다."
 EOF
 
 chmod +x "$BDIR/restore.sh"
-echo "快照完成：$BDIR"
+echo "스냅샷 완료: $BDIR"
 ```
 
 위 내용을 `backup-desktop.sh`로 저장해 한 번 실행해 두면, 언제든 원래 상태로 되돌릴 수 있는 안전줄을 확보한 셈입니다.
@@ -90,9 +90,9 @@ echo "快照完成：$BDIR"
 ```bash
 git clone --depth=1 https://github.com/vinceliuice/Fluent-gtk-theme.git /tmp/Fluent-gtk-theme
 cd /tmp/Fluent-gtk-theme
-# 22.04 安装圆角暗色主题到 ~/.themes/
+# 22.04: 둥근 모서리 다크 테마를 ~/.themes/에 설치
 ./install.sh -c dark --tweaks round
-# 24.04 如需同步接入 GTK4 / libadwaita，可追加 -l 参数
+# 24.04: GTK4 / libadwaita까지 함께 적용하려면 -l 옵션 추가
 ```
 
 **2. 아이콘 테마: `Colloid-Dark` (기본 클래식 스카이블루 폴더)**
@@ -114,18 +114,18 @@ cd /tmp/Colloid-icon-theme
 3종 세트가 준비되었다면 `gsettings`로 테마, 아이콘, 커서, 플로팅 Dock 구성을 한 번에 적용합니다.
 
 ```bash
-# 启用暗色偏好与三件套
+# 다크 선호 설정 및 3종 테마 세트 활성화
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface gtk-theme 'Fluent-round-Dark'
 gsettings set org.gnome.desktop.interface icon-theme 'Colloid-Dark'
 gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice'
 gsettings set org.gnome.desktop.interface cursor-size 32
 
-# 启用 User Themes 并应用 Shell 主题
+# User Themes 활성화 및 Shell 테마 적용
 gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com
 gsettings set org.gnome.shell.extensions.user-theme name 'Fluent-round-Dark'
 
-# Dash to Dock 悬浮冷灰半透胶囊参数
+# Dash to Dock 플로팅 쿨그레이 반투명 캡슐 파라미터
 DOCK="org.gnome.shell.extensions.dash-to-dock"
 gsettings set $DOCK dock-position 'BOTTOM'
 gsettings set $DOCK extend-height false
@@ -167,26 +167,26 @@ gsettings set $DOCK background-opacity 0.25
     <second>00</second>
   </starttime>
 
-  <!-- 06:00 - 17:30：白天暖色平静海面 (11.5h = 41400s) -->
+  <!-- 06:00 - 17:30: 낮 시간대의 따뜻한 잔잔한 바다 (11.5h = 41400s) -->
   <static>
     <duration>41400.0</duration>
     <file>/home/<user>/Pictures/Wallpapers/Sunset/sunset-calm-sea.jpg</file>
   </static>
 
-  <!-- 17:30 - 18:30：黄昏日落平滑过渡 (1h = 3600s) -->
+  <!-- 17:30 - 18:30: 황혼 노을 부드러운 전환 (1h = 3600s) -->
   <transition type="overlay">
     <duration>3600.0</duration>
     <from>/home/<user>/Pictures/Wallpapers/Sunset/sunset-calm-sea.jpg</from>
     <to>/home/<user>/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg</to>
   </transition>
 
-  <!-- 18:30 - 05:30：夜晚蓝紫暮色海岛 (11h = 39600s) -->
+  <!-- 18:30 - 05:30: 밤 시간대의 청보랏빛 황혼 섬 (11h = 39600s) -->
   <static>
     <duration>39600.0</duration>
     <file>/home/<user>/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg</file>
   </static>
 
-  <!-- 05:30 - 06:00：清晨破晓过渡回白天 (0.5h = 1800s) -->
+  <!-- 05:30 - 06:00: 이른 새벽에서 낮으로 부드럽게 전환 (0.5h = 1800s) -->
   <transition type="overlay">
     <duration>1800.0</duration>
     <from>/home/<user>/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg</from>
@@ -267,7 +267,7 @@ dconf write /org/gnome/shell/extensions/blur-my-shell/hacks-level 3
 # --- Ubuntu 24.04 (Blur my Shell v78) ---
 dconf write /org/gnome/shell/extensions/blur-my-shell/applications/opacity 205
 dconf write /org/gnome/shell/extensions/blur-my-shell/applications/dynamic-opacity false
-# v78 的 sigma=30 与 brightness=0.6 位于 Extension Manager -> Blur my Shell -> Pipelines -> pipeline_default
+# v78의 sigma=30과 brightness=0.6은 Extension Manager -> Blur my Shell -> Pipelines -> pipeline_default에 위치
 ```
 
 {% note info %}
@@ -284,13 +284,13 @@ Ubuntu 22.04 + `Blur my Shell` v47 환경에서 앱 창 블러를 검증하다�
 
 ```javascript
 // ~/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/components/applications.js
-// 确保创建模糊容器时与 set_window_opacity() 中的过滤名严格一致
+// 블러 컨테이너 생성 시 set_window_opacity()의 필터 이름과 엄격히 일치하도록 보장
 let blur_actor = new Clutter.Actor({
     name: "blur-actor",
-    // ...保留原有属性
+    // ...기존 속성 유지
 });
 
-// set_window_opacity() 内通过 child.name !== "blur-actor" 保护模糊层不被错误降透
+// set_window_opacity() 내부에서 child.name !== "blur-actor"로 블러 레이어의 투명도가 잘못 낮아지지 않도록 보호
 ```
 
 수정 후 X11 세션에서 `Alt + F2`를 누르고 `r`을 입력한 뒤 Enter를 눌러 GNOME Shell을 핫 리스타트하면 즉시 반영됩니다(추후 Extension Manager에서 확장을 업데이트한 뒤에는 이 부분을 다시 점검해야 합니다).
@@ -313,10 +313,10 @@ let blur_actor = new Clutter.Actor({
 CSS를 감으로 추측하기 전에 X11 저수준 도구부터 꺼내 사실 관계를 확인했습니다.
 
 ```bash
-# 1. 分别点击 Nautilus 和 Nemo 窗口，读取 X11 WM_CLASS（注意第二段 res_class）
+# 1. Nautilus와 Nemo 창을 각각 클릭해 X11 WM_CLASS 확인 (두 번째 항목인 res_class 주의)
 xprop WM_CLASS
 
-# 2. 分别点击两个窗口，查看 X11 颜色深度（24-bit 实底 vs 32-bit ARGB 透明通道）
+# 2. 두 창을 각각 클릭해 X11 색상 깊이 확인 (24-bit 불투명 배경 vs 32-bit ARGB 알파 채널)
 xwininfo | grep -E "Window id:|Depth:"
 ```
 
@@ -408,7 +408,7 @@ Ubuntu 24.04의 Nautilus 46은 GTK4 / libadwaita 기반이며, `Fluent-round-Dar
 올바른 방법은 먼저 기존 심볼릭 링크를 백업한 뒤, 일반 파일을 새로 만들어 `@import`로 원본 테마 CSS를 불러오고 파일 끝부분에서 `.nautilus-window` 각 영역만 불투명 단색 배경으로 덮어쓰는 것입니다.
 
 ```bash
-# 先备份原软链接（若是软链则移走原链接，不动主题目录里的本体）
+# 먼저 기존 심볼릭 링크 백업 (심볼릭 링크라면 링크만 이동하고 테마 디렉터리의 원본은 건드리지 않음)
 if [ -L "$HOME/.config/gtk-4.0/gtk.css" ]; then
   cp -P "$HOME/.config/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css.symlink.bak"
   rm "$HOME/.config/gtk-4.0/gtk.css"
@@ -420,7 +420,7 @@ fi
 ```css
 @import url("file:///home/<user>/.themes/Fluent-round-Dark/gtk-4.0/gtk.css");
 
-/* 覆写 Nautilus 46 半透底色为不透明实底，消除与 Blur my Shell 的双重透明叠加 */
+/* Nautilus 46의 반투명 배경색을 불투명 단색으로 덮어써 Blur my Shell과의 이중 투명 중첩 제거 */
 window.nautilus-window,
 window.nautilus-window.background {
   background-color: #303030;
@@ -474,7 +474,7 @@ nautilus -q
 어느 단계에서든 튜닝 결과를 작업 전 상태로 완전히 되돌리고 싶다면, 1장에서 생성해 둔 백업 복원 스크립트를 실행하면 됩니다.
 
 ```bash
-# 将 <timestamp> 替换为实际生成的备份时间戳目录
+# <timestamp>를 실제로 생성된 백업 타임스탬프 디렉터리로 치환
 ~/.local/share/desktop-theme-backup-<timestamp>/restore.sh
 nautilus -q
 ```

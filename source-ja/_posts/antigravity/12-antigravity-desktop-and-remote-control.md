@@ -176,23 +176,23 @@ GUI のない Linux 開発機やリモートクラウドサーバーでは、`ag
 まず、ローカル環境の `agy v1.5.19` で実測確認した 3 つのサブコマンドとオプションは次のとおりです。
 
 ```bash
-# 查看子命令概览
+# サブコマンド一覧を表示
 agy remote-control --help
 # Available subcommands:
 #   start    Register and start the remote-control daemon
 #   status   Show the daemon's status
 #   stop     Stop the daemon and unregister it
 
-# 注册并启动守护进程（建议始终带 --name，多台机器时一眼分辨）
+# デーモンを登録して起動（複数マシン環境で判別しやすいよう常に --name 指定を推奨）
 agy remote-control start --name office-linux-box
 
-# 仅在当前登录会话生效，注销即停（适合临时借用机器或短时测试）
+# 現在のログインセッション中のみ有効で、ログアウト時に停止（一時的な端末や短期テスト向け）
 agy remote-control start --name temp-dev-box --session
 
-# 查看守护进程状态与实例名称
+# デーモンの稼働状態とインスタンス名を確認
 agy remote-control status
 
-# 停止并注销守护进程
+# デーモンを停止して登録解除
 agy remote-control stop
 ```
 
@@ -217,14 +217,14 @@ Instance name: not assigned yet; the daemon generates one on its first start.
 Linux サーバー上でこのデーモンを安定稼働させるには、以下の 3 ステップで確認・設定すれば解決します。
 
 ```bash
-# 1. 补齐当前用户的 systemd / D-Bus 环境变量（常见于精简 SSH 或 su 切换后的会话）
+# 1. 現在ユーザーの systemd / D-Bus 環境変数を補完（軽量 SSH や su 切り替え後のセッションでよく必要）
 export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/bus"
 
-# 2. 开启 systemd linger，确保你断开 SSH 后用户级守护进程不会被系统自动回收
+# 2. systemd linger を有効化し、SSH 切断後にユーザーデーモンが自動終了されないようにする
 loginctl enable-linger "$USER"
 
-# 3. 启动守护进程并核对 systemd 日志
+# 3. デーモンを起動して systemd ログを確認
 agy remote-control start --name office-linux-box
 agy remote-control status
 journalctl --user -u antigravity-cli-daemon.service -n 50
@@ -247,13 +247,13 @@ journalctl --user -u antigravity-cli-daemon.service -n 50
 `agy` にはこの用途専用の `conversations` サブコマンドが組み込まれているため、1〜2 週間おきに軽く掃除しておくのがおすすめです。
 
 ```bash
-# 按占用体积降序列出本地保存的会话（默认前 20 条，--limit 0 查看全部）
+# ローカル保存済みセッションを占有サイズ降順で一覧表示（デフォルト上位 20 件、--limit 0 で全件表示）
 agy conversations list --sort size --limit 10
 
-# 先用 --dry-run 演练：预览清理 30 天前、且保留最近 10 条会话的结果
+# 先に --dry-run で試行：30 日より前で直近 10 件を残して削除した結果をプレビュー
 agy conversations clean --older-than 30d --keep-recent 10 --dry-run
 
-# 确认无误后执行清理（也可按体积筛选，例如 --min-size 50MB）
+# 問題なければ削除を実行（--min-size 50MB のようにサイズ条件での絞り込みも可能）
 agy conversations clean --older-than 30d --keep-recent 10 --yes
 ```
 

@@ -195,7 +195,7 @@ flowchart TD
 {
   "DurationSeconds": 180,
   "TimerCondition": "<background-task-or-subagent-id>",
-  "Prompt": "后端回归任务已超过 3 分钟未返回，请检查它的最新日志并向我汇报卡点。"
+  "Prompt": "後端回歸任務已超過 3 分鐘未回傳，請檢查它的最新日誌並向我回報卡點。"
 }
 ```
 
@@ -210,7 +210,7 @@ flowchart TD
   "MaxIterations": 6,
   "ExactTiming": false,
   "IsDaemon": false,
-  "Prompt": "检查当前分支最新的 GitHub Actions 状态：如果已通过或失败，汇报结论并用 manage_task 取消本轮询；仍在运行则等待下次检查。"
+  "Prompt": "檢查目前分支最新的 GitHub Actions 狀態：如果已通過或失敗，回報結論並用 manage_task 取消本輪詢；仍在執行則等待下次檢查。"
 }
 ```
 

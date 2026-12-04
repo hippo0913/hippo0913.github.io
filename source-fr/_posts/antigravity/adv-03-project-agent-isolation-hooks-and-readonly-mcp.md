@@ -225,7 +225,7 @@ Le point d'entrée double protocole dans `scripts/hook-command-policy.py` reste 
 ```python
 def extract_command(payload, protocol):
     if not isinstance(payload, dict):
-        raise ValueError("Hook 输入必须是 JSON 对象。")
+        raise ValueError("L'entrée du Hook doit être un objet JSON.")
     if protocol == "agy":
         args = payload.get("toolCall", {}).get("args", {})
         command = args.get("CommandLine") if isinstance(args, dict) else None
@@ -233,7 +233,7 @@ def extract_command(payload, protocol):
         tool_input = payload.get("tool_input")
         command = tool_input.get("command") if isinstance(tool_input, dict) else None
     if not isinstance(command, str):
-        raise ValueError("无法解析命令 Hook 输入，拒绝放行。")
+        raise ValueError("Impossible de parser l'entrée du Hook de commande ; exécution refusée.")
     return command
 
 
@@ -268,7 +268,7 @@ Extrait clé :
 
 ```python
 def fingerprint(root):
-    """只比较排序后的相对文件路径，同数量改名也能识别。"""
+    """Comparer uniquement les chemins relatifs triés, afin de détecter aussi les renommages à nombre égal."""
     entries = []
     for directory, dirs, files in os.walk(root / "docs", followlinks=False):
         base = Path(directory)
@@ -288,7 +288,7 @@ def synchronize(root, runner_root=None):
     cache.mkdir(parents=True, exist_ok=True)
     state_path = cache / "state.json"
     with (cache / "sync.lock").open("a") as lock:
-        # 5s 非阻塞轮询获取排他锁...
+        # Sondage non bloquant pendant 5 s pour acquérir le verrou exclusif...
         before = fingerprint(root)
         try:
             state = json.loads(state_path.read_text())
@@ -300,9 +300,9 @@ def synchronize(root, runner_root=None):
 
         result = subprocess.run(["bash", str(runner_root / "scripts/docs-sync.sh")], cwd=root, capture_output=True, text=True, timeout=40)
         if result.returncode:
-            raise RuntimeError(f"文档生成命令退出码 {result.returncode}")
+            raise RuntimeError(f"La commande de génération de documentation a quitté avec le code {result.returncode}")
         if fingerprint(root) != before:
-            raise RuntimeError("同步期间文档发生变化，需要重新同步")
+            raise RuntimeError("La documentation a changé pendant la synchronisation ; une nouvelle synchronisation est requise")
 
         pending = state_path.with_suffix(".tmp")
         pending.write_text(json.dumps(expected) + "\n")
@@ -399,14 +399,14 @@ Ainsi, même si l'Agent oublie une clause `LIMIT`, la requête renvoie au maximu
 Un wrapper Node ESM de 11 lignes, `.agent/plugins/local-k3s-mcp/mcp-redis.mjs`, règle proprement le problème : l'URL est transmise au lancement via une variable d'environnement, injectée en mémoire dans `process.argv` dès l'entrée dans Node, immédiatement effacée par `delete process.env.APP_REDIS_URL`, avant l'`import` dynamique du véritable module d'entrée :
 
 ```javascript
-// 上游 Redis MCP 仅支持通过 argv 传入 URL；
-// 在 Node 进程内注入后立即清除环境变量，避免凭据暴露在 OS 进程参数中。
+// Le serveur Redis MCP amont n'accepte l'URL que via argv ;
+// Effacer la variable d'environnement immédiatement après injection dans le processus Node afin d'éviter d'exposer les identifiants dans les arguments OS.
 import { pathToFileURL } from 'node:url'
 
 const entry = process.env.APP_REDIS_ENTRY
 const url = process.env.APP_REDIS_URL
 if (!entry || !url) {
-  throw new Error('请通过 .agent/plugins/local-k3s-mcp/launcher.py redis 启动')
+  throw new Error('Veuillez démarrer via .agent/plugins/local-k3s-mcp/launcher.py redis')
 }
 process.argv = [process.execPath, entry, url]
 delete process.env.APP_REDIS_URL
@@ -427,7 +427,7 @@ Regardons enfin `.agent/plugins/local-k3s-mcp/launcher.py` :
 
 ```python
 #!/usr/bin/env python3
-"""启动本机 K3s 的只读 PostgreSQL / Redis MCP 服务：凭据不入 Git、不进进程参数、不漏 stderr。"""
+"""Démarrer les serveurs MCP PostgreSQL / Redis locaux en lecture seule sur K3s : identifiants hors Git, hors arguments de processus et hors stderr."""
 import argparse, importlib.util, json, os, shutil, sys
 from pathlib import Path
 from urllib.parse import quote
@@ -456,7 +456,7 @@ def load_host_port(service_name, default_port):
 def load_secrets():
     secrets_path = ROOT / "tmp/k8s-local/secrets.json"
     if not secrets_path.is_file():
-        raise ValueError("缺少本机 K3s 私有凭据 tmp/k8s-local/secrets.json")
+        raise ValueError("Identifiants privés K3s locaux manquants : tmp/k8s-local/secrets.json")
     return json.loads(secrets_path.read_text(encoding="utf-8"))
 
 
@@ -466,11 +466,11 @@ def launch_config(name):
     package_root = install_dir / "node_modules" / package
     pkg_json = package_root / "package.json"
     if not pkg_json.is_file() or json.loads(pkg_json.read_text(encoding="utf-8")).get("version") != version:
-        raise ValueError(f"请先在 {install_dir} 安装固定版本 {package}@{version}")
+        raise ValueError(f"Veuillez d'abord installer la version figée {package}@{version} dans {install_dir}")
 
     node = shutil.which("node")
     if not node:
-        raise ValueError("Node.js 不可用")
+        raise ValueError("Node.js n'est pas disponible")
 
     address, secrets = load_lan_address(), load_secrets()
     env = os.environ.copy()
@@ -500,14 +500,14 @@ def main():
     try:
         command, env = launch_config(args.server)
         if args.check:
-            print(f"{args.server}: K3s MCP 启动配置就绪（凭据已脱敏，未泄露至参数）")
+            print(f"{args.server}: configuration de démarrage K3s MCP prête (identifiants masqués, non exposés dans les arguments)")
             return 0
-        # 上游服务端可能在 stderr 打印连接串，启动前重定向避免泄露凭据。
+        # Le serveur amont peut afficher la chaîne de connexion sur stderr ; rediriger avant le lancement pour éviter toute fuite d'identifiants.
         with open(os.devnull, "w", encoding="utf-8") as sink:
             os.dup2(sink.fileno(), 2)
         os.execvpe(command[0], command, env)
     except (OSError, ValueError, KeyError) as error:
-        print(f"{args.server}: 启动配置失败（{error}）", file=sys.stderr)
+        print(f"{args.server}: échec de la configuration de démarrage ({error})", file=sys.stderr)
         return 1
 
 

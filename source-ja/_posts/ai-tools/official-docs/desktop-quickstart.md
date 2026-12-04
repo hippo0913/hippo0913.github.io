@@ -47,7 +47,7 @@ Desktop アプリには役割の異なる 3 つのタブがあります。
 # macOS / Linux
 npm install -g @anthropic-ai/claude-code
 
-# macOS 也可以用 Homebrew
+# macOS では Homebrew も利用可能
 brew install claude-code
 ```
 
@@ -200,10 +200,10 @@ Desktop 版と CLI 版は同一のエンジンで動いているため、ほと�
 最初に 2 つの並列セッションを同時に開いたとき、双方で見えているコードが違うためバグかと思いました。実際には Desktop が Git worktree でセッションを分離しており、各セッションがそれぞれ専用の worktree 内で作業する仕組みになっています。
 
 ```bash
-# 查看当前 worktree 列表
+# 現在の worktree 一覧を表示
 git worktree list
 
-# 输出示例：
+# 出力例：
 # /home/user/project                  abc123 [master]
 # /home/user/project/.claude/worktrees/xyz789  xyz789-feature
 # /home/user/project/.claude/worktrees/def456  def456-bugfix

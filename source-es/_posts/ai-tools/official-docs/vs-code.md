@@ -48,11 +48,11 @@ La extensión y la CLI comparten el historial de conversaciones y la configuraci
 **Métodos de instalación:**
 
 ```bash
-# 方式一：扩展市场搜索安装
-# Mac: Cmd+Shift+X → 搜索 "Claude Code"
-# Windows/Linux: Ctrl+Shift+X → 搜索 "Claude Code"
+# Opción 1: buscar e instalar desde el marketplace de extensiones
+# Mac: Cmd+Shift+X → buscar "Claude Code"
+# Windows/Linux: Ctrl+Shift+X → buscar "Claude Code"
 
-# 方式二：直接点击链接
+# Opción 2: hacer clic directamente en el enlace
 # VS Code: https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code
 # Cursor: https://marketplace.cursorapi.com/items?itemName=anthropic.claude-code
 ```
@@ -199,15 +199,15 @@ Pide directamente a Claude en la conversación que haga commit de cambios, cree 
 Usa `--worktree` (`-w`) para iniciar Claude en un entorno aislado, de modo que varias instancias no interfieran entre sí:
 
 ```bash
-# 在独立 worktree 中开发认证功能
+# Desarrollar la funcionalidad de autenticación en un worktree independiente
 claude --worktree feature-auth
-# 或简写
+# O forma abreviada
 claude -w feature-auth
 
-# 终端 1：主分支修复 bug
+# Terminal 1: corregir un bug en la rama principal
 claude
 
-# 终端 2：新 worktree 开发支付功能
+# Terminal 2: desarrollar la funcionalidad de pagos en un nuevo worktree
 claude -w feature-payment
 ```
 
@@ -235,10 +235,10 @@ xdg-open "vscode://anthropic.claude-code/open"
 # Windows
 start "vscode://anthropic.claude-code/open"
 
-# 带 prompt 参数（URL 编码）
+# Con parámetro prompt (codificado en URL)
 vscode://anthropic.claude-code/open?prompt=review%20my%20changes
 
-# 恢复指定会话
+# Reanudar una sesión específica
 vscode://anthropic.claude-code/open?session=abc123
 ```
 
@@ -318,10 +318,10 @@ Suelo arrastrar Claude a la barra lateral secundaria (segunda columna a la derec
 Algunas funciones avanzadas solo se pueden ejecutar desde la CLI. Mi flujo consiste en ejecutar `claude mcp add` en la terminal integrada para añadir servidores MCP y luego usar `/mcp` en la extensión para verlos y gestionarlos.
 
 ```bash
-# 终端添加 MCP 服务器
+# Añadir un servidor MCP desde la terminal
 claude mcp add --transport http github https://api.githubcopilot.com/mcp/
 
-# 然后在扩展里 /mcp 查看
+# Luego revisar con /mcp dentro de la extensión
 ```
 
 ### 3.3 Mis recomendaciones

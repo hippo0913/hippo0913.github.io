@@ -165,7 +165,7 @@ Coordinator 手上有四個協作工具：
 ```python
 import json
 
-# 1. 先检查本次工作流启动前主对话里是否有报错的命令，省得重复跑
+# 1. 先檢查本次工作流啟動前主對話裡是否有報錯的命令，省得重複執行
 phase("Discover")
 failed_steps = await trajectory(tools=["run_command"], last=15)
 recent_errors = [
@@ -176,7 +176,7 @@ log(f"Captured {len(recent_errors)} failed command output(s) from trajectory")
 
 target_dir = args.get("dir", "src/")
 files = await agent(
-    f"列出 {target_dir} 下与当前改动直接相关的核心源码文件路径，最多 12 个，仅返回路径数组。",
+    f"列出 {target_dir} 下與目前變動直接相關的核心原始碼檔案路徑，最多 12 個，僅回傳路徑陣列。",
     schema={"type": "array", "items": {"type": "string"}},
     role="Discover changed files",
     type_name="research",
@@ -184,7 +184,7 @@ files = await agent(
 )
 log(f"Discovered {len(files)} file(s): {files}")
 
-# 2. 按文件并发扇出审查：用 flash 控成本，强制结构化 JSON 输出
+# 2. 依檔案並行扇出審查：用 flash 控制成本，強制結構化 JSON 輸出
 phase("Review")
 review_schema = {
     "type": "object",
@@ -199,7 +199,7 @@ review_schema = {
 reviews = await parallel(
     files,
     lambda f: agent(
-        f"审查文件 {f} 的并发安全、错误处理和边界条件。没有问题时 severity 填 none、issues 填空数组。",
+        f"審查檔案 {f} 的並行安全、錯誤處理與邊界條件。沒有問題時 severity 填 none、issues 填空陣列。",
         schema=review_schema,
         role=f"Review {f}",
         type_name="research",
@@ -210,17 +210,17 @@ reviews = await parallel(
 high_risk = [r for r in reviews if r["severity"] == "high"]
 log(f"High-severity files: {len(high_risk)} / {len(reviews)}")
 
-# 3. 有状态主审：同一上下文里先聚合高危项，再结合报错日志给修复优先级
+# 3. 有狀態主審：同一上下文中先彙整高風險項目，再結合報錯日誌給出修復優先順序
 phase("Verify")
 reviewer = agent(
-    "你是资深代码评审负责人，只关注可复现的真实缺陷，不提风格吹毛求疵。",
+    "你是資深程式碼審查負責人，只關注可重現的真實缺陷，不對風格吹毛求疵。",
     role="Lead Reviewer",
     type_name="research",
 )
 
 summary = await reviewer(
-    f"以下是各文件审查结果：{json.dumps(high_risk, ensure_ascii=False)}\n"
-    f"请去重合并真正阻断发布的缺陷清单。",
+    f"以下是各檔案審查結果：{json.dumps(high_risk, ensure_ascii=False)}\n"
+    f"請去重合併真正阻斷發布的缺陷清單。",
     schema={
         "type": "object",
         "properties": {
@@ -233,8 +233,8 @@ summary = await reviewer(
 
 if not summary["pass_gate"] and recent_errors:
     plan = await reviewer(
-        f"结合主对话最近的命令报错日志：{recent_errors}\n"
-        "给出按优先级排序的最小修复步骤。",
+        f"結合主對話最近的命令報錯日誌：{recent_errors}\n"
+        "給出依優先順序排序的最小修復步驟。",
         schema={"type": "array", "items": {"type": "string"}},
     )
     log("Recommended fix order:", json.dumps(plan, ensure_ascii=False))

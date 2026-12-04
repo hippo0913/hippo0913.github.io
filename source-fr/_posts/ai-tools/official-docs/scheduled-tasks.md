@@ -61,13 +61,13 @@ La distinction clé : Cloud n'exige pas que votre ordinateur reste allumé (exé
 **Trois syntaxes possibles :**
 
 ```bash
-# 写法一：前导间隔——间隔放在最前面
+# Syntaxe 1 : intervalle en tête — l'intervalle est placé au tout début
 /loop 5m check if the deployment finished and tell me what happened
 
-# 写法二：尾部 every 子句——间隔放在最后面
+# Syntaxe 2 : clause every en fin — l'intervalle est placé à la toute fin
 /loop check the build every 2 hours
 
-# 写法三：省略间隔——默认每 10 分钟执行一次
+# Syntaxe 3 : intervalle omis — exécution toutes les 10 minutes par défaut
 /loop check the build status
 ```
 
@@ -86,7 +86,7 @@ Unités prises en charge : `s` (secondes), `m` (minutes), `h` (heures), `d` (jou
 **Exécuter en boucle une autre commande ou un Skill :**
 
 ```bash
-# 每 20 分钟自动 review 一次指定 PR
+# Faire automatiquement la revue d'une PR précise toutes les 20 minutes
 /loop 20m /review-pr 1234
 ```
 
@@ -97,10 +97,10 @@ Unités prises en charge : `s` (secondes), `m` (minutes), `h` (heures), `d` (jou
 Pour un rappel unique, inutile d'utiliser `/loop` : formulez simplement votre demande en langage naturel. Claude crée une tâche à déclenchement unique qui se supprime automatiquement après exécution.
 
 ```bash
-# 写法一：指定具体时间
+# Syntaxe 1 : spécifier une heure précise
 remind me at 3pm to push the release branch
 
-# 写法二：指定相对时间
+# Syntaxe 2 : spécifier un délai relatif
 in 45 minutes, check whether the integration tests passed
 ```
 
@@ -111,18 +111,18 @@ Claude traduit l'horaire en une expression cron fixée à l'heure et à la minut
 La gestion des tâches reste tout aussi simple en langage naturel :
 
 ```bash
-# 查看当前所有计划任务
+# Voir toutes les tâches planifiées en cours
 what scheduled tasks do I have?
 
-# 取消某个任务（用描述性语言就行）
+# Annuler une tâche (en langage naturel)
 cancel the deploy check job
 ```
 
 Sous le capot, Claude s'appuie sur trois outils dédiés, que vous pouvez aussi invoquer directement :
 
 ```bash
-# 直接用 CronCreate 创建一个任务，精确控制 cron 表达式
-# 每天早上 9:07 检查 CI 状态
+# Créer directement une tâche avec CronCreate pour contrôler précisément l'expression cron
+# Vérifier l'état de la CI chaque matin à 9h07
 CronCreate with cron: "7 9 * * *" prompt: "check CI status" recurring: true
 ```
 
@@ -184,7 +184,7 @@ Dans le champ jour de la semaine, `0` et `7` désignent tous deux le dimanche, e
 **Comment désactiver le planificateur :**
 
 ```bash
-# 完全禁用 cron 调度器
+# Désactiver complètement le planificateur cron
 export CLAUDE_CODE_DISABLE_CRON=1
 ```
 

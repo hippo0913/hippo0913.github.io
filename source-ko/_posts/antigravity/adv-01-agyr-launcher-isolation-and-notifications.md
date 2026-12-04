@@ -511,7 +511,7 @@ def main() -> int:
     if action == "set":
         for k in keys:
             (STATE_DIR / f"{k}.flag").write_text("1\n")
-        send_desktop_notification(f"🔵 Antigravity 等待选择 ({label})", "Agent 提出了问题，请回到终端确认选项。")
+        send_desktop_notification(f"🔵 Antigravity 선택 대기 ({label})", "Agent가 질문을 남겼습니다. 터미널로 돌아가 옵션을 확인해 주세요.")
         print('{"decision": "allow"}')
     elif action == "clear":
         for k in keys:
@@ -521,9 +521,9 @@ def main() -> int:
             fully_idle = payload.get("fullyIdle", True)
             tk = keys[0] if keys else "global"
             if reason == "ERROR" and not should_throttle(tk):
-                send_desktop_notification(f"🔴 Antigravity 执行出错 ({label})", "会话因错误中止，请回到终端查看详情。", "critical")
+                send_desktop_notification(f"🔴 Antigravity 실행 오류 ({label})", "오류로 인해 세션이 중단되었습니다. 터미널로 돌아가 상세 내용을 확인해 주세요.", "critical")
             elif reason == "NO_TOOL_CALL" and fully_idle and not should_throttle(tk):
-                send_desktop_notification(f"🟢 Antigravity 已完成 ({label})", "当前任务已回复完毕。", "low")
+                send_desktop_notification(f"🟢 Antigravity 완료 ({label})", "현재 작업의 응답이 완료되었습니다.", "low")
         print("{}")
     return 0
 

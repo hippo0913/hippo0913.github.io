@@ -70,10 +70,10 @@ Voici le bloc complet prêt à être ajouté en fin de `~/.vimrc.custom.config` 
 
 ```vim
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 现代终端美化与性能优化（Catppuccin Mocha + 毛玻璃透底 + Buffer 级大文件保护）
+" Esthétique moderne du terminal et optimisation des performances (Catppuccin Mocha + fond verre dépoli + protection par buffer pour les gros fichiers)
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-" 1. 24-bit 真彩色（兼容 tmux / screen 嵌套终端，避免色彩退化为 256 色）
+" 1. Couleurs vraies 24 bits (compatible avec les terminaux imbriqués tmux / screen, évite la dégradation en 256 couleurs)
 if has('termguicolors')
     if !empty($TMUX) || &term =~# '^screen\|^tmux'
         let &t_8f = "\<Esc>[38;2;%lu;%lu;%lum"
@@ -82,7 +82,7 @@ if has('termguicolors')
     set termguicolors
 endif
 
-" 2. 分层透明策略：主编辑区透出终端毛玻璃，补全菜单与 coc 浮窗坚持深色实底
+" 2. Stratégie de transparence par couches : zone d'édition principale translucide sur le terminal, menu de complétion et fenêtres flottantes coc sur fond sombre opaque
 function! s:ApplyTransparentCatppuccin() abort
     for l:grp in ['Normal', 'NonText', 'LineNr', 'SignColumn', 'EndOfBuffer', 'Folded', 'FoldColumn', 'StatusLineNC', 'TabLineFill']
         execute 'highlight ' . l:grp . ' ctermbg=NONE guibg=NONE'
@@ -93,7 +93,7 @@ function! s:ApplyTransparentCatppuccin() abort
     highlight LineNr guifg=#6c7086
     highlight SpecialKey guifg=#45475a
     highlight Whitespace guifg=#3b3d52
-    " 补全与 LSP 浮窗保留 Catppuccin Base 实底 + 天蓝边框，避免背景文字透出导致难读
+    " Conserver le fond opaque Catppuccin Base + bordure bleu ciel pour la complétion et les popups LSP afin d'éviter la transparence du texte d'arrière-plan
     highlight Pmenu guibg=#1e1e2e guifg=#cdd6f4
     highlight PmenuSel guibg=#3584e4 guifg=#ffffff gui=bold
     highlight PmenuSbar guibg=#313244
@@ -103,13 +103,13 @@ function! s:ApplyTransparentCatppuccin() abort
     highlight FloatBorder guibg=#1e1e2e guifg=#89b4fa
 endfunction
 
-" 必须在执行 colorscheme 之前注册 ColorScheme 自动命令，才能在首次加载主题时立刻触发透底
+" Enregistrer l'autocommande ColorScheme avant d'exécuter colorscheme afin d'appliquer immédiatement la transparence dès le premier chargement du thème
 augroup ModernVimBeautify
     autocmd!
     autocmd ColorScheme * call s:ApplyTransparentCatppuccin()
 augroup END
 
-" 安全切换 Catppuccin Mocha：新机尚未装完插件时优雅回退到 onedark，避免启动报错中断
+" Bascule sécurisée vers Catppuccin Mocha : repli élégant sur onedark si les plugins ne sont pas encore installés sur une nouvelle machine, sans erreur bloquante au démarrage
 try
     colorscheme catppuccin_mocha
     let g:airline_theme = 'catppuccin_mocha'
@@ -118,11 +118,11 @@ catch /^Vim\%((\a\+)\)\=:E185/
     let g:airline_theme = 'onedark'
 endtry
 
-" 3. 极简分屏竖线 & 去除文件末尾空行 ~ 波浪号
+" 3. Séparateur vertical minimaliste et suppression des tildes ~ sur les lignes vides en fin de fichier
 set fillchars+=eob:\ ,vert:│
 
-" 4. 圆角胶囊风 Airline 状态栏（需 Sarasa Term SC Nerd 等 Nerd Font）
-"    采用纯 ASCII Unicode 转义写法，网页复制零乱码，在 Vim 9 中与原字面量字节级等价
+" 4. Barre d'état Airline en capsules arrondies (requiert une Nerd Font telle que Sarasa Term SC Nerd)
+"    Utilise des séquences d'échappement Unicode purement ASCII : copier-coller web sans corruption, strictement équivalent octet par octet au littéral dans Vim 9
 let g:airline_left_sep = "\ue0b4"
 let g:airline_left_alt_sep = "\ue0b5"
 let g:airline_right_sep = "\ue0b6"
@@ -130,12 +130,12 @@ let g:airline_right_alt_sep = "\ue0b7"
 let g:airline#extensions#tabline#left_sep = "\ue0b4"
 let g:airline#extensions#tabline#left_alt_sep = "\ue0b5"
 
-" 不同模式自动切换终端光标形状（Normal 块状 / Insert 细竖线 / Replace 下划线）
+" Adapter automatiquement la forme du curseur terminal selon le mode (Normal bloc / Insert barre fine / Replace souligné)
 let &t_SI = "\e[6 q"
 let &t_SR = "\e[4 q"
 let &t_EI = "\e[2 q"
 
-" 5. 交互手感与 Vim 9 原生细竖线缩进提示（零插件替代 indentLine）
+" 5. Ergonomie interactive et guides d'indentation fins natifs de Vim 9 (remplace indentLine sans plugin)
 set ttimeoutlen=10
 set scrolloff=5
 set sidescrolloff=5
@@ -145,10 +145,10 @@ set norelativenumber
 set list
 set listchars=tab:▸\ ,trail:·,leadmultispace:│\ \ \ 
 
-" 如日后习惯相对行号跳转（如 6j / 8k），取消下方注释即可
+" Si vous préférez les sauts en numéros de ligne relatifs (ex. 6j / 8k), décommentez simplement la ligne ci-dessous
 " set relativenumber
 
-" 6. 渲染性能与 >2MB 大文件 Buffer 级防卡死保护
+" 6. Performances de rendu et protection anti-gel au niveau Buffer pour les fichiers > 2 Mo
 set synmaxcol=300
 syntax sync maxlines=200
 let g:NERDTreeExactMatchHighlightFullName = 0
@@ -174,7 +174,7 @@ function! s:HandleLargeFilePre() abort
         if !exists('s:large_file_saved_ei')
             let s:large_file_saved_ei = &eventignore
         endif
-        " 仅在读入大文件瞬间屏蔽 FileType/Syntax，读完立刻恢复，绝不污染其他 Buffer
+        " Désactiver FileType/Syntax uniquement le temps de charger un gros fichier, puis réactiver aussitôt sans polluer les autres buffers
         set eventignore+=FileType,Syntax
         setlocal noswapfile undolevels=-1 bufhidden=unload
     endif
@@ -316,11 +316,11 @@ Sur **Ubuntu 22.04** et **Ubuntu 24.04**, des fichiers `.cpp` de plus de 3 Mo et
 Prenez l'habitude de créer un instantané des 3 fichiers utilisateur avant modification ; un retour à l'état antérieur se fait ensuite sans laisser de trace :
 
 ```bash
-# 一键备份
+# Sauvegarde en une commande
 mkdir -p ~/.local/share/vim-beautify-backup && \
 cp -a ~/.vimrc.custom.plugins ~/.vimrc.custom.config ~/.vim/coc-settings.json ~/.local/share/vim-beautify-backup/
 
-# 一键回滚（如需连插件目录一并清理，追加 rm -rf ~/.vim/plugged/catppuccin）
+# Rollback en une commande (pour supprimer aussi le répertoire du plugin, ajouter rm -rf ~/.vim/plugged/catppuccin)
 cp -a ~/.local/share/vim-beautify-backup/.vimrc.custom.plugins ~/.vimrc.custom.plugins && \
 cp -a ~/.local/share/vim-beautify-backup/.vimrc.custom.config ~/.vimrc.custom.config && \
 cp -a ~/.local/share/vim-beautify-backup/coc-settings.json ~/.vim/coc-settings.json

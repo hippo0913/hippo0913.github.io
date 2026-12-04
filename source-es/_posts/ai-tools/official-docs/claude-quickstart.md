@@ -53,7 +53,7 @@ Una vez instalado, verifica la versión:
 
 ```bash
 claude --version
-# 输出类似: claude version 1.x.x
+# Salida similar a: claude version 1.x.x
 ```
 
 > Nota para usuarios de Windows: Claude Code depende de Git, por lo que primero debes instalar [Git for Windows](https://git-scm.com/download/win).
@@ -99,10 +99,10 @@ El flujo para que Claude modifique código funciona así: describes el requisito
 Una de las funciones de Claude Code que más me sorprendió es el Git conversacional. Ya no hace falta memorizar toda la secuencia de `git add` y `git commit -m`:
 
 ```bash
-"创建一个提交"           # 它自动分析 diff，生成 commit message
-"创建分支 feature/xxx"   # 等价于 git checkout -b
-"查看最近 5 次提交"      # 等价于 git log --oneline -5
-"撤销上次提交"           # 等价于 git reset --soft HEAD~1
+"Crea un commit"                        # Analiza el diff automáticamente y genera el commit message
+"Crea la rama feature/xxx"              # Equivalente a git checkout -b
+"Muestra los últimos 5 commits"         # Equivalente a git log --oneline -5
+"Deshaz el último commit"               # Equivalente a git reset --soft HEAD~1
 ```
 
 **Referencia rápida de flujos de trabajo habituales:**
@@ -153,8 +153,8 @@ Para el primer día, la práctica que más recomiendo no es «escribir un hello 
 `claude -p` resulta especialmente útil en scripts de CI:
 
 ```bash
-# 在 CI 中自动检查代码质量
-claude -p "审查最近一次提交的代码质量，只输出问题列表"
+# Comprobar la calidad del código automáticamente en CI
+claude -p "Revisa la calidad del código del último commit y muestra solo la lista de problemas"
 ```
 
 El modo `-p` no entra en la interfaz interactiva y devuelve texto plano, por lo que puedes encadenarlo mediante tuberías con otros comandos.

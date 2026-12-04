@@ -59,8 +59,8 @@ CLAUDE.md 裡寫了「錯誤回傳採用統一格式」，但它突然開始用�
 # 第 1 步：清空上下文
 /clear
 
-# 第 2 步：在新会话里用一两句话描述当前状态和下一步目标
-# 不要重复之前的所有对话，只说"到哪了"+"接下来做什么"
+# 第 2 步：在新會話裡用一兩句話描述目前狀態和下一步目標
+# 不要重複之前的所有對話，只說"到哪了"+"接下來做什麼"
 ```
 
 恢復用的提示詞範本：
@@ -81,12 +81,12 @@ CLAUDE.md 裡寫了「錯誤回傳採用統一格式」，但它突然開始用�
 
 ```json
 {
-  "task": "重写官方文档系列",
+  "task": "重寫官方文件系列",
   "total": 20,
   "completed": ["overview.md", "quickstart.md", "setup.md"],
   "in_progress": "best-practices.md",
   "failed": {
-    "hooks.md": "文件截断，需要重新处理"
+    "hooks.md": "檔案截斷，需要重新處理"
   }
 }
 ```
@@ -142,14 +142,14 @@ CLAUDE.md 裡寫了「錯誤回傳採用統一格式」，但它突然開始用�
 啟動任務時設定輪次上限，強制控制上下文消耗：
 
 ```bash
-# 单文件小修改：3-5 轮够用（--max-turns 需配合 -p 非交互模式使用）
-claude -p --max-turns 5 "修复 login.js 中的空指针异常"
+# 單檔小修改：3-5 輪夠用（--max-turns 需搭配 -p 非互動模式使用）
+claude -p --max-turns 5 "修復 login.js 中的空指標例外"
 
-# 中等任务：10 轮
-claude -p --max-turns 10 "给 Device 模型加软删除功能"
+# 中等任務：10 輪
+claude -p --max-turns 10 "為 Device 模型加上軟刪除功能"
 
-# 复杂任务：15 轮，超出说明任务需要拆分
-claude -p --max-turns 15 "重构 user 模块的数据层"
+# 複雜任務：15 輪，超出表示任務需要拆分
+claude -p --max-turns 15 "重構 user 模組的資料層"
 ```
 
 如果任務在設定的輪次內沒做完，代表任務本身需要拆分，而不是給它更多輪次。
@@ -200,13 +200,13 @@ claude -p --max-turns 15 "重构 user 模块的数据层"
 最終的架構如下：
 
 ```bash
-# 编排器（Orchestrator）：主会话只做调度，不处理具体文章
-# 读取进度文件 → 启动 Subagent → 检查结果 → 更新进度
+# 編排器（Orchestrator）：主會話只做排程，不處理具體文章
+# 讀取進度檔 → 啟動 Subagent → 檢查結果 → 更新進度
 
-# 每篇文章一个独立 Subagent
-claude -p --max-turns 20 "按 .claude/scoring/profiles/official-doc.yaml 标准
-重写 source/_posts/ai-tools/official-docs/hooks.md。
-完成后更新 .claude/scoring/progress/official-doc.json 中的状态。"
+# 每篇文章一個獨立 Subagent
+claude -p --max-turns 20 "依 .claude/scoring/profiles/official-doc.yaml 標準
+重寫 source/_posts/ai-tools/official-docs/hooks.md。
+完成後更新 .claude/scoring/progress/official-doc.json 中的狀態。"
 ```
 
 核心思路：主工作階段只負責排程調度，完全不碰檔案內容。每個 Subagent 獨立處理一篇文章，各自擁有完整的上下文，彼此互不干擾。這樣一來，20 篇文章並行處理，單次成功率從 60% 提升到 95% 以上。

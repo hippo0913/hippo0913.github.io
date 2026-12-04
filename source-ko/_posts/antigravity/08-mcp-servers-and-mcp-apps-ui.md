@@ -93,13 +93,13 @@ JSON 파일을 직접 수정하기 번거롭다면 `agy mcp`의 5개 하위 명�
 실무에서 가장 자주 쓰는 세 가지 패턴은 다음과 같습니다.
 
 ```bash
-# 1. 本地 Stdio：用 npx 拉起文件系统 MCP
+# 1. 로컬 Stdio: npx로 파일 시스템 MCP 실행
 agy mcp add fs npx -y @modelcontextprotocol/server-filesystem /work
 
-# 2. 远程 Streamable HTTP：-H 必须写在 <name> 前面，https 自动识别为 http 类型
+# 2. 원격 Streamable HTTP: -H는 반드시 <name> 앞에 위치해야 하며, https는 자동으로 http 타입으로 인식됨
 agy mcp add -H "Authorization: Bearer YOUR_TOKEN" api https://example.com/mcp
 
-# 3. 带环境变量的容器化 Stdio：-e 在前，命令参数含 -i 时用 -- 隔离
+# 3. 환경 변수가 포함된 컨테이너화 Stdio: -e를 앞에 두고, 명령 인자에 -i가 포함되면 --로 구분
 agy mcp add -e GITHUB_TOKEN=ghp_xxx gh -- docker run -i ghcr.io/github/mcp
 ```
 
@@ -186,10 +186,10 @@ Python FastMCP 스타일 코드로 대화 내 인라인 뷰, 보조 사이드 �
 ```python
 APP_URI = "ui://tasks/app.html"
 
-# 1. 仅在对话流中内嵌渲染
+# 1. 대화 스트림 내 인라인 렌더링만 허용
 INLINE = {"ui": {"resourceUri": APP_URI}}
 
-# 2. 同时挂载到侧边栏 "+" 菜单与左侧全局导航
+# 2. 사이드바 "+" 메뉴와 좌측 전역 내비게이션에 동시 마운트
 PANE = {
     "ui": {"resourceUri": APP_URI},
     "com.google.antigravity/ui": {
@@ -200,7 +200,7 @@ PANE = {
     },
 }
 
-# 3. 仅允许前端 UI 回调，对模型完全隐藏
+# 3. 프론트엔드 UI 콜백만 허용하며 모델에는 완전히 숨김
 APP_ONLY = {"ui": {"visibility": ["app"]}}
 
 mcp.tool(title="Create a task board", meta=INLINE)(create_board)
@@ -250,7 +250,7 @@ import {
 
 const app = new App({ name: 'Tasks', version: '1.0.0' }, {});
 
-// 必须在 connect() 之前注册，否则握手完成后瞬间推送的入参和结果会漏接
+// 반드시 connect() 이전에 등록해야 함. 그렇지 않으면 핸드셰이크 직후 푸시되는 입력 인자와 결과를 놓칠 수 있음
 app.ontoolinput = ({ arguments: args }) => renderLoading(args);
 app.ontoolresult = (result) => render(result.structuredContent);
 app.onhostcontextchanged = (ctx) => {

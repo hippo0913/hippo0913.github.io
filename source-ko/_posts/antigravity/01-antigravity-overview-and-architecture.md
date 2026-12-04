@@ -169,30 +169,30 @@ sequenceDiagram
 ### 1. 일상 실행 및 세션 이어가기
 
 ```bash
-# 在项目根目录启动
+# 프로젝트 루트 디렉터리에서 시작
 agy
 
-# 继续上一次对话（--continue 的缩写）
+# 이전 대화 이어가기(--continue의 축약형)
 agy -c
 
-# 按会话 ID 恢复历史对话
+# 세션 ID로 과거 대화 복원
 agy -r <conversation-id>
 
-# 启动直接进规划模式，把推理档位调高
+# 시작 즉시 계획 모드로 진입하고 추론 강도를 높임
 agy --mode plan --effort high
 
-# 顺手把关联仓库也挂进上下文（可以写多个）
+# 연관 저장소도 함께 컨텍스트에 마운트(여러 개 지정 가능)
 agy --add-dir ../shared-proto
 ```
 
 ### 2. 스크립트 작성 및 CI 연동 (비대화형 모드)
 
 ```bash
-# 单次跑完直接输出结果，不进交互界面
-agy -p "检查当前分支相对 main 的改动，列出可能的回归风险"
+# 대화형 인터페이스 없이 단발 실행 후 바로 결과 출력
+agy -p "현재 브랜치의 main 대비 변경 사항을 점검하고 잠재적 회귀 리스크를 나열해 줘"
 
-# 强制按 JSON Schema 返回，方便后面用 jq 或脚本解析
-agy -p "检查 package.json 依赖风险" \
+# jq나 스크립트로 후속 파싱하기 쉽도록 JSON Schema 형식 응답 강제
+agy -p "package.json 의존성 리스크 점검" \
   --output-format json \
   --json-schema ./audit-schema.json
 ```
@@ -209,10 +209,10 @@ agy -p "检查 package.json 依赖风险" \
 ### 4. 확장 관리 서브커맨드
 
 ```bash
-agy mcp list        # 看当前连了哪些 MCP 服务
-agy plugin list     # 看已装插件和启停状态
-agy models          # 看可用模型
-agy agents          # 看自定义 Agent 列表
+agy mcp list        # 현재 연결된 MCP 서비스 목록 확인
+agy plugin list     # 설치된 플러그인 및 활성화 상태 확인
+agy models          # 사용 가능한 모델 확인
+agy agents          # 커스텀 Agent 목록 확인
 ```
 
 ---

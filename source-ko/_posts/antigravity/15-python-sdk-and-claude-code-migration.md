@@ -67,14 +67,14 @@ from google.antigravity import Agent, LocalAgentConfig, CapabilitiesConfig
 
 
 async def main() -> None:
-    # 默认只读；显式传入 CapabilitiesConfig() 才开启 edit_file / run_command 等写工具
+    # 기본값은 읽기 전용. CapabilitiesConfig()를 명시적으로 전달해야 edit_file / run_command 등 쓰기 도구 활성화
     config = LocalAgentConfig(
         system_instructions="You are an expert assistant for codebase navigation.",
         capabilities=CapabilitiesConfig(),
     )
 
     async with Agent(config) as agent:
-        # agent.chat() 会立即返回响应对象，不阻塞当前协程
+        # agent.chat()은 즉시 응답 객체를 반환하며 현재 코루틴을 블로킹하지 않음
         response = await agent.chat("Write a short python script to list files.")
 
         async for token in response:
@@ -131,16 +131,16 @@ async def audit_tool_calls(response) -> list[dict]:
 
 
 async def run_ci_audit() -> None:
-    # 不传 capabilities：强制保持默认只读模式
+    # capabilities 미전달: 기본 읽기 전용 모드 강제 유지
     config = LocalAgentConfig(
         system_instructions=(
-            "你是 CI 安全巡检助手。仅读取仓库配置并输出风险清单，严禁修改文件。"
+            "당신은 CI 보안 점검 어시스턴트입니다. 저장소 설정만 읽고 리스크 목록을 출력하며, 파일 수정은 절대 금지합니다."
         ),
     )
 
     async with Agent(config) as agent:
         response = await agent.chat(
-            "检查当前仓库的 CI 配置与脚本，列出存在高权限或凭据泄露风险的位置。"
+            "현재 저장소의 CI 설정과 스크립트를 점검하여 과도한 권한이나 자격 증명 유출 위험이 있는 위치를 나열하세요."
         )
         answer, thoughts, tool_calls = await asyncio.gather(
             stream_answer(response),
@@ -148,7 +148,7 @@ async def run_ci_audit() -> None:
             audit_tool_calls(response),
         )
 
-    # 持久化审计轨迹，便于评测回溯
+    # 평가 및 추적을 위해 감사 추적 로그 영구 저장
     Path("audit-trace.json").write_text(
         json.dumps(
             {
@@ -162,10 +162,10 @@ async def run_ci_audit() -> None:
         encoding="utf-8",
     )
 
-    # 在测试套件中直接对强类型 tool_calls 做断言
+    # 테스트 스위트에서 강타입 tool_calls에 대해 직접 어서션 수행
     write_tools = {"edit_file", "write_file", "run_command"}
     violated = [c["name"] for c in tool_calls if c["name"] in write_tools]
-    assert not violated, f"只读巡检触发了非预期写工具: {violated}"
+    assert not violated, f"읽기 전용 점검 중 예기치 않은 쓰기 도구가 호출됨: {violated}"
 
 
 if __name__ == "__main__":
@@ -184,7 +184,7 @@ from google.antigravity.utils.interactive import run_interactive_loop
 
 async def main() -> None:
     config = LocalAgentConfig(
-        system_instructions="你是本仓库发布值班助手，所有变更前先总结影响面。",
+        system_instructions="당신은 이 저장소의 배포 온콜 어시스턴트입니다. 모든 변경 전에 먼저 영향 범위를 요약하세요.",
         capabilities=CapabilitiesConfig(),
     )
     async with Agent(config) as agent:

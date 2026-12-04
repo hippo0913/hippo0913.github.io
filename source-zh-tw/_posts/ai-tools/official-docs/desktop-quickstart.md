@@ -200,10 +200,10 @@ Desktop 目前暫不支援的功能包括：`--print`（非互動式輸出）、
 一開始同時開了兩個並行工作階段，發現兩邊看到的程式碼不一樣，還以為遇到 bug 了。其實這是因為 Desktop 透過 Git worktree 實作隔離——每個工作階段都在各自的 worktree 裡作業：
 
 ```bash
-# 查看当前 worktree 列表
+# 檢視目前 worktree 清單
 git worktree list
 
-# 输出示例：
+# 輸出範例：
 # /home/user/project                  abc123 [master]
 # /home/user/project/.claude/worktrees/xyz789  xyz789-feature
 # /home/user/project/.claude/worktrees/def456  def456-bugfix

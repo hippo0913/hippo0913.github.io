@@ -511,7 +511,7 @@ def main() -> int:
     if action == "set":
         for k in keys:
             (STATE_DIR / f"{k}.flag").write_text("1\n")
-        send_desktop_notification(f"🔵 Antigravity 等待选择 ({label})", "Agent 提出了问题，请回到终端确认选项。")
+        send_desktop_notification(f"🔵 Antigravity Awaiting Choice ({label})", "The agent asked a question. Return to the terminal to confirm your choice.")
         print('{"decision": "allow"}')
     elif action == "clear":
         for k in keys:
@@ -521,9 +521,9 @@ def main() -> int:
             fully_idle = payload.get("fullyIdle", True)
             tk = keys[0] if keys else "global"
             if reason == "ERROR" and not should_throttle(tk):
-                send_desktop_notification(f"🔴 Antigravity 执行出错 ({label})", "会话因错误中止，请回到终端查看详情。", "critical")
+                send_desktop_notification(f"🔴 Antigravity Error ({label})", "The session stopped due to an error. Return to the terminal for details.", "critical")
             elif reason == "NO_TOOL_CALL" and fully_idle and not should_throttle(tk):
-                send_desktop_notification(f"🟢 Antigravity 已完成 ({label})", "当前任务已回复完毕。", "low")
+                send_desktop_notification(f"🟢 Antigravity Complete ({label})", "The current task has finished responding.", "low")
         print("{}")
     return 0
 

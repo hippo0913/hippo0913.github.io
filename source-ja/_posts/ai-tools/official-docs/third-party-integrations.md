@@ -61,21 +61,21 @@ source_url: https://code.claude.com/docs/ja/third-party-integrations
 **Bedrock の設定例：**
 
 ```bash
-# 方案一：Bedrock + 企业代理
+# 案 1：Bedrock + 企業プロキシ
 export CLAUDE_CODE_USE_BEDROCK=1
 export AWS_REGION=us-east-1
 export HTTPS_PROXY='https://proxy.example.com:8080'
 
-# 方案二：Bedrock + LLM 网关
+# 案 2：Bedrock + LLM ゲートウェイ
 export CLAUDE_CODE_USE_BEDROCK=1
 export ANTHROPIC_BEDROCK_BASE_URL='https://your-llm-gateway.com/bedrock'
-export CLAUDE_CODE_SKIP_BEDROCK_AUTH=1  # 网关处理认证时跳过本地 AWS 认证
+export CLAUDE_CODE_SKIP_BEDROCK_AUTH=1  # ゲートウェイ側で認証する場合はローカル AWS 認証をスキップ
 ```
 
 **Vertex AI の設定例：**
 
 ```bash
-# Vertex AI + 企业代理
+# Vertex AI + 企業プロキシ
 export CLAUDE_CODE_USE_VERTEX=1
 export CLOUD_ML_REGION=us-east5
 export ANTHROPIC_VERTEX_PROJECT_ID=your-project-id
@@ -85,10 +85,10 @@ export HTTPS_PROXY='https://proxy.example.com:8080'
 **Foundry の設定例：**
 
 ```bash
-# Foundry + 企业代理
+# Foundry + 企業プロキシ
 export CLAUDE_CODE_USE_FOUNDRY=1
 export ANTHROPIC_FOUNDRY_RESOURCE=your-resource
-export ANTHROPIC_FOUNDRY_API_KEY=your-api-key  # 或省略改用 Entra ID
+export ANTHROPIC_FOUNDRY_API_KEY=your-api-key  # または省略して Entra ID を使用
 export HTTPS_PROXY='https://proxy.example.com:8080'
 ```
 
@@ -118,7 +118,7 @@ export HTTPS_PROXY='https://proxy.example.com:8080'
 Bedrock / Vertex / Foundry 経由で導入する場合は、**モデルバージョンを固定することを強く推奨します**。固定しない場合、`sonnet` などのモデルエイリアスが最新バージョンに自動解決されるため、Anthropic が新モデルをリリースした際にクラウドアカウント側でまだ有効化されていないと、そのままエラーになってしまいます。
 
 ```bash
-# 固定模型版本（防止新模型发布导致问题）
+# モデルバージョンを固定（新モデル公開時の予期せぬ影響を防止）
 export ANTHROPIC_DEFAULT_OPUS_MODEL=your-opus-model-id
 export ANTHROPIC_DEFAULT_SONNET_MODEL=your-sonnet-model-id
 export ANTHROPIC_DEFAULT_HAIKU_MODEL=your-haiku-model-id

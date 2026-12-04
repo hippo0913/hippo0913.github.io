@@ -30,9 +30,9 @@ Le pedí a Claude que limpiara los «archivos sin usar» del proyecto y ejecutó
 **Rescate**: por suerte lo había confirmado previamente en Git, así que un solo comando lo trajo de vuelta:
 
 ```bash
-# 恢复被误删的文件或目录
+# Restaurar un archivo o directorio eliminado por error
 git restore path/to/deleted-file
-# 或者恢复整个目录
+# O restaurar el directorio completo
 git restore path/to/deprecated-config/
 ```
 
@@ -61,8 +61,8 @@ De este modo, cuando Claude intente ejecutar `rm -rf`, quedará bloqueado de for
 Añade además una regla estricta en `CLAUDE.md`:
 
 ```yaml
-# CLAUDE.md 中加入：
-- 不可逆操作必须确认（删除、覆写不可恢复的内容）
+# Añadir en CLAUDE.md:
+- Las operaciones irreversibles requieren confirmación (eliminación o sobrescritura de contenido irrecuperable)
 ```
 
 ### Fallo 2: Trabajar en el directorio del proyecto equivocado
@@ -72,15 +72,15 @@ Tenía dos terminales abiertas al mismo tiempo: una en el proyecto del blog y ot
 **Prevención**: indica el nombre del proyecto al principio de `CLAUDE.md`, ya que Claude lo lee al arrancar y lo tiene presente de forma continua:
 
 ```yaml
-# CLAUDE.md 开头：
-# 项目名称：小河马的博客（hippo0913.github.io）
-# 本地路径：~/hippo/blog/hippo0913.github.io
+# Al inicio de CLAUDE.md:
+# Nombre del proyecto: Blog de Hippo (hippo0913.github.io)
+# Ruta local: ~/hippo/blog/hippo0913.github.io
 ```
 
 Además, adquiere el hábito de comprobar el directorio actual antes de iniciar Claude:
 
 ```bash
-# 确认当前目录再启动 claude
+# Confirmar el directorio actual antes de iniciar claude
 pwd && ls package.json _config.yml 2>/dev/null && claude
 ```
 
@@ -97,21 +97,21 @@ En una sesión larga le pedí a Claude que modificara el archivo de configuraci�
 **Comandos clave**:
 
 ```bash
-# 上下文 50-70%：压缩，保留关键信息
+# Contexto al 50-70%: compactar conservando la información clave
 /compact
 
-# 上下文超过 70%：直接清空，开新会话
+# Contexto por encima del 70%: limpiar directamente y abrir una nueva sesión
 /clear
 ```
 
 Otro hábito muy práctico: **incluye siempre la ruta completa del archivo en el prompt**. Compara estos dos ejemplos:
 
 ```bash
-# 容易出错：只说"改那个配置文件"
-"把配置文件里的端口改成 8080"
+# Propenso a errores: decir solo "cambia ese archivo de configuración"
+"Cambia el puerto en el archivo de configuración a 8080"
 
-# 不容易出错：带完整路径
-"修改 /home/user/hippo/blog/hippo0913.github.io/_config.yml，把 port 从 4000 改成 8080"
+# Menos propenso a errores: incluir la ruta completa
+"Modifica /home/user/hippo/blog/hippo0913.github.io/_config.yml y cambia port de 4000 a 8080"
 ```
 
 ### Fallo 4: Claude atrapado en un bucle infinito
@@ -121,8 +121,8 @@ Le pedí a Claude que corrigiera un fallo en las pruebas y entró en el ciclo: b
 **Prevención**: fija un límite máximo de turnos al lanzar tareas no interactivas:
 
 ```bash
-# 限制单次非交互任务最多 10 轮工具调用（--max-turns 需配合 -p 使用）
-claude -p --max-turns 10 "修复 src/auth.test.ts 的测试失败"
+# Limitar una tarea no interactiva a un máximo de 10 rondas de herramientas (--max-turns requiere -p)
+claude -p --max-turns 10 "Corrige las pruebas fallidas en src/auth.test.ts"
 ```
 
 Al mismo tiempo, guía el prompt para que analice antes de editar:
@@ -145,13 +145,13 @@ Le pedí a Claude que escribiera un script de notificaciones para Feishu; dejó 
 **Ejemplo incorrecto vs. correcto**:
 
 ```javascript
-// 错误：硬编码 webhook 地址
+// Incorrecto: hardcodear la URL del webhook
 const FEISHU_WEBHOOK = "https://open.feishu.cn/open-apis/bot/v2/hook/xxxxxxxx";
 
-// 正确：从环境变量读取
+// Correcto: leer desde variable de entorno
 const FEISHU_WEBHOOK = process.env.FEISHU_WEBHOOK_URL;
 if (!FEISHU_WEBHOOK) {
-  console.error("缺少环境变量 FEISHU_WEBHOOK_URL");
+  console.error("Falta la variable de entorno FEISHU_WEBHOOK_URL");
   process.exit(1);
 }
 ```
@@ -159,17 +159,17 @@ if (!FEISHU_WEBHOOK) {
 **Reglas de seguridad en `CLAUDE.md`**: dejarlo por escrito es mucho más fiable que esperar que Claude lo recuerde por sí solo:
 
 ```yaml
-## 安全规则
-- 所有密钥、token、webhook URL 必须放在环境变量中，禁止硬编码
-- 禁止将 .env、credentials.json 等文件加入 git
-- 推送前必须检查 git diff，确认没有敏感信息
+## Reglas de seguridad
+- Todas las claves, tokens y URLs de webhook deben ir en variables de entorno; prohibido hardcodear
+- Prohibido añadir .env, credentials.json u otros archivos sensibles a git
+- Revisar git diff antes de hacer push para confirmar que no hay información sensible
 ```
 
 **Comando de verificación previo al push**:
 
 ```bash
-# 推送前检查最近的改动是否包含敏感信息
-git --no-pager diff HEAD~1 | grep -iE '(api_key|secret|token|password|webhook)' && echo "WARNING: 可能包含敏感信息！" || echo "OK"
+# Comprobar antes del push si los cambios recientes contienen información sensible
+git --no-pager diff HEAD~1 | grep -iE '(api_key|secret|token|password|webhook)' && echo "WARNING: ¡Posible información sensible detectada!" || echo "OK"
 ```
 
 ---
@@ -206,9 +206,9 @@ Ejecuta la reescritura por lotes de artículos. Reglas:
 **Prevención 3: ejecución por lotes**:
 
 ```bash
-# 分批执行，每批 3 个，避免速率限制
+# Ejecutar en lotes de 3 para evitar límites de velocidad (rate limit)
 for i in {1..7}; do
-  claude -p --max-turns 15 "处理第 $i 批文章重写，参考 .claude/progress.json"
+  claude -p --max-turns 15 "Procesa el lote $i de reescritura de artículos consultando .claude/progress.json"
   sleep 60
 done
 ```

@@ -113,7 +113,7 @@ Hook 的實際設定格式（`.claude/settings.json`）：
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "hexo generate || { echo 'Hexo 构建失败，禁止提交' >&2; exit 2; }"
+            "command": "hexo generate || { echo 'Hexo 建置失敗，禁止提交' >&2; exit 2; }"
           }
         ]
       }

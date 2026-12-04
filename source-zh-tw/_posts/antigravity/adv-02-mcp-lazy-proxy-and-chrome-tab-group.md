@@ -299,7 +299,7 @@ JIRA_IMAGE = os.environ.get(
 DOCKER_BIN = os.environ.get("AGY_DOCKER_BIN", "/usr/bin/docker")
 INIT_INTERNAL_ID = "__agy_jira_lazy_init__"
 
-# 预录只读工具 Schema（jira_get_issue / jira_search），避免冷启动容器
+# 預錄唯讀工具 Schema（jira_get_issue / jira_search），避免冷啟動容器
 TOOLS = [
     {"name": "jira_get_issue", "description": "Get details of a specific Jira issue.", "inputSchema": {"type": "object", "required": ["issue_key"], "properties": {"issue_key": {"type": "string"}}}},
     {"name": "jira_search", "description": "Search Jira issues using JQL.", "inputSchema": {"type": "object", "required": ["jql"], "properties": {"jql": {"type": "string"}}}},
@@ -377,7 +377,7 @@ class LazyJiraProxy:
         proc = subprocess.Popen(backend_command(), stdin=subprocess.PIPE, stdout=subprocess.PIPE)
         assert proc.stdin is not None and proc.stdout is not None
 
-        # 用内部 ID 重放 initialize，吞掉容器回包后再发 notifications/initialized
+        # 用內部 ID 重播 initialize，吸收容器回傳封包後再送出 notifications/initialized
         init_req = {"jsonrpc": "2.0", "id": INIT_INTERNAL_ID, "method": "initialize", "params": self.init_params}
         proc.stdin.write((json.dumps(init_req, separators=(",", ":")) + "\n").encode("utf-8"))
         proc.stdin.flush()

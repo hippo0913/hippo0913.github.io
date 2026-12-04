@@ -48,11 +48,11 @@ L'extension et le CLI partagent le même historique de conversation ainsi que la
 **Méthodes d'installation :**
 
 ```bash
-# 方式一：扩展市场搜索安装
-# Mac: Cmd+Shift+X → 搜索 "Claude Code"
-# Windows/Linux: Ctrl+Shift+X → 搜索 "Claude Code"
+# Méthode 1 : rechercher et installer via le marketplace d'extensions
+# Mac : Cmd+Shift+X → rechercher "Claude Code"
+# Windows/Linux : Ctrl+Shift+X → rechercher "Claude Code"
 
-# 方式二：直接点击链接
+# Méthode 2 : cliquer directement sur le lien
 # VS Code: https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code
 # Cursor: https://marketplace.cursorapi.com/items?itemName=anthropic.claude-code
 ```
@@ -199,15 +199,15 @@ Demandez directement à Claude dans la conversation de créer un commit, d'ouvri
 Utilisez `--worktree` (`-w`) pour lancer Claude dans un environnement isolé afin que plusieurs instances travaillent sans interférer entre elles :
 
 ```bash
-# 在独立 worktree 中开发认证功能
+# Développer la fonctionnalité d'authentification dans un worktree dédié
 claude --worktree feature-auth
-# 或简写
+# Ou en version courte
 claude -w feature-auth
 
-# 终端 1：主分支修复 bug
+# Terminal 1 : corriger un bug sur la branche principale
 claude
 
-# 终端 2：新 worktree 开发支付功能
+# Terminal 2 : développer la fonctionnalité de paiement dans un nouveau worktree
 claude -w feature-payment
 ```
 
@@ -235,10 +235,10 @@ xdg-open "vscode://anthropic.claude-code/open"
 # Windows
 start "vscode://anthropic.claude-code/open"
 
-# 带 prompt 参数（URL 编码）
+# Avec paramètre prompt (encodé en URL)
 vscode://anthropic.claude-code/open?prompt=review%20my%20changes
 
-# 恢复指定会话
+# Reprendre une session spécifique
 vscode://anthropic.claude-code/open?session=abc123
 ```
 
@@ -318,10 +318,10 @@ J'ai l'habitude de glisser Claude dans la barre latérale secondaire (la seconde
 Certaines fonctionnalités avancées ne sont disponibles que dans le CLI. Mon approche : j'exécute `claude mcp add` dans le terminal intégré pour ajouter un serveur MCP, puis j'utilise `/mcp` dans l'extension pour le consulter et le gérer.
 
 ```bash
-# 终端添加 MCP 服务器
+# Ajouter un serveur MCP depuis le terminal
 claude mcp add --transport http github https://api.githubcopilot.com/mcp/
 
-# 然后在扩展里 /mcp 查看
+# Puis vérifier avec /mcp dans l'extension
 ```
 
 ### 3.3 Mes conseils

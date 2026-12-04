@@ -36,12 +36,12 @@ Common Workflows（常見工作流程）是 Anthropic 官方整理的 Claude Cod
 剛加入一個新專案時，最快的上手方式是讓 Claude 幫你「畫地圖」。官方推薦的提問策略是**由寬到窄**——先問整體架構，再深入特定模組。
 
 ```bash
-# 第一步：全局概览
+# 第一步：全域概覽
 claude
 > give me an overview of this codebase
 > explain the main architecture patterns used here
 
-# 第二步：定位特定功能的代码
+# 第二步：定位特定功能的程式碼
 > find the files that handle user authentication
 > how do these authentication files work together?
 > trace the login process from front-end to database
@@ -60,13 +60,13 @@ Plan Mode（計畫模式）讓 Claude 唯讀不寫，先分析程式碼再擬定
 **啟動方式有三種：**
 
 ```bash
-# 方式 1：启动时直接指定
+# 方式 1：啟動時直接指定
 claude --permission-mode plan
 
-# 方式 2：headless 模式（适合脚本）
+# 方式 2：headless 模式（適合腳本）
 claude --permission-mode plan -p "Analyze the auth system and suggest improvements"
 
-# 方式 3：在会话中按 Shift+Tab 两次
+# 方式 3：在工作階段中按 Shift+Tab 兩次
 # Normal Mode → Auto-Accept Mode → Plan Mode
 ```
 
@@ -104,7 +104,7 @@ Opus 4.6 與 Sonnet 4.6 支援**自適應推理**——模型會依你的努力�
 **舊模型**則採用固定 token 預算，由輸出配額中分配，各模型上限不同，可透過 `MAX_THINKING_TOKENS` 限制，或經由 `/config` 與快捷鍵完全停用。
 
 ```bash
-# ultrathink 使用示例——在提示中任意位置包含这个词即可
+# ultrathink 使用範例——在提示中任意位置包含這個詞即可
 > ultrathink analyze the security implications of this authentication refactor
 ```
 
@@ -113,12 +113,12 @@ Opus 4.6 與 Sonnet 4.6 支援**自適應推理**——模型會依你的努力�
 Worktrees（工作樹）允許將同一個儲存庫的不同分支檢出到不同目錄，每個 Claude 工作階段都有獨立的檔案空間，修改互不衝突。
 
 ```bash
-# 用 --worktree / -w 标志自动创建（推荐）
-claude --worktree feature-auth    # 创建 .claude/worktrees/feature-auth/
-claude -w bugfix-123              # -w 是 --worktree 的短标志
-claude --worktree                 # 省略名称，自动生成随机名
+# 用 --worktree / -w 旗標自動建立（推薦）
+claude --worktree feature-auth    # 建立 .claude/worktrees/feature-auth/
+claude -w bugfix-123              # -w 是 --worktree 的短旗標
+claude --worktree                 # 省略名稱，自動產生隨機名稱
 
-# 手动创建（需要更多控制时）
+# 手動建立（需要更多控制時）
 git worktree add ../project-feature-a -b feature-a
 git worktree add ../project-bugfix bugfix-123
 cd ../project-feature-a && claude
@@ -127,7 +127,7 @@ cd ../project-feature-a && claude
 **關於基準分支**：Worktree 會從 `origin/HEAD` 指向的遠端預設分支建立。`origin/HEAD` 是複製（clone）時 Git 儲存在本機 `.git` 中的參照，若遠端預設分支後來有更動，本機仍會指向舊分支。同步方法如下：
 
 ```bash
-git remote set-head origin -a    # 自动同步远程默认分支
+git remote set-head origin -a    # 自動同步遠端預設分支
 ```
 
 **Worktree 清理機制：**
@@ -166,7 +166,7 @@ config/secrets.json
 Claude Code 支援管線操作，可輕鬆整合進腳本與 CI 流程中。
 
 ```json
-// package.json - 当 linter 用
+// package.json - 當 linter 用
 {
   "scripts": {
     "lint:claude": "claude -p 'you are a linter. please look at the changes vs. main and report any issues related to typos. report the filename and line number on one line, and a description of the issue on the second line. do not return any other text.'"
@@ -175,7 +175,7 @@ Claude Code 支援管線操作，可輕鬆整合進腳本與 CI 流程中。
 ```
 
 ```bash
-# 管道操作
+# 管線操作
 cat build-error.txt | claude -p 'concisely explain the root cause' > output.txt
 cat data.txt | claude -p 'summarize' --output-format text > summary.txt
 ```
@@ -242,7 +242,7 @@ claude --permission-mode plan
 **現在**：
 
 ```bash
-# 另开终端，完全隔离
+# 另開終端機，完全隔離
 claude --worktree hotfix-123
 > fix the login timeout issue described in ticket #123
 ```
@@ -254,7 +254,7 @@ claude --worktree hotfix-123
 遇到微服務拆分、資料庫選型這類需要權衡多方因素的決策時，就在提示詞裡加上 `ultrathink`：
 
 ```bash
-> ultrathink 帮我分析把用户系统从单体拆成独立服务的方案，考虑数据一致性、迁移成本和运维复杂度
+> ultrathink 幫我分析把使用者系統從單體拆成獨立服務的方案，考慮資料一致性、遷移成本和維運複雜度
 ```
 
 Claude 會以最高努力層級進行推理，產出更全面的分析。例如做快取選型時，它會從讀寫效能、記憶體效率、高可用性與維運成本四個面向比較 Redis Cluster 與 Memcached，比自己逐一查資料快上許多。

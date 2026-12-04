@@ -92,13 +92,13 @@ plugins/<plugin_name>/
 {
   "name": "release-guard",
   "displayName": "Release Guard",
-  "description": "发布前变更检查、工单状态核验与回滚脚本生成，适合后端与 SRE 团队。",
+  "description": "リリース前の変更チェック、チケット状態確認、ロールバックスクリプト生成。バックエンドおよび SRE チーム向け。",
   "version": "1.2.0",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "检查当前分支相对 main 的数据库变更和破坏性接口改动",
-    "核对本次发布清单里所有关联 Jira 工单的测试通过状态",
-    "为当前发布版本生成一键回滚步骤与验证命令"
+    "現在のブランチの main に対する DB 変更と破壊的 API 変更を確認",
+    "今回のリリース一覧に紐づく全 Jira チケットのテスト合格状況を確認",
+    "現在のリリースバージョン向けにワンクリックのロールバック手順と検証コマンドを生成"
   ],
   "author": {
     "name": "Platform Team",

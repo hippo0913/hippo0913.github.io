@@ -54,13 +54,13 @@ Remote Control의 세 가지 핵심 장점은 다음과 같습니다.
 프로젝트 디렉터리에서 `claude remote-control`을 실행하면 프로세스가 계속 실행된 상태로 원격 연결을 대기합니다. 터미널에 세션 URL이 표시되며, 스페이스바를 누르면 QR 코드를 확인할 수 있습니다.
 
 ```bash
-# 服务器模式：进程保持运行等待远程连接
+# 서버 모드: 원격 연결을 대기하며 프로세스 유지
 claude remote-control
 
-# 自定义会话名称
+# 세션 이름 사용자 지정
 claude remote-control --name "My Project"
 
-# 使用 worktree 隔离并发会话
+# worktree로 동시 세션 격리
 claude remote-control --spawn worktree
 ```
 
@@ -79,11 +79,11 @@ claude remote-control --spawn worktree
 일반적인 대화형 세션을 시작하면서 동시에 원격 제어를 활성화합니다. 터미널에서 평소처럼 대화를 나누는 동시에 스마트폰이나 브라우저에서도 접속할 수 있습니다.
 
 ```bash
-# 交互式会话 + 远程控制
+# 대화형 세션 + 원격 제어
 claude --remote-control
-# 或指定名称
+# 또는 이름 지정
 claude --remote-control "My Project"
-# 简写
+# 축약형
 claude --rc
 ```
 
@@ -92,11 +92,11 @@ claude --rc
 이미 실행 중인 Claude Code 세션에서 임시로 원격 제어를 켜고 싶다면 명령어를 바로 입력하면 됩니다. 현재 대화 기록이 그대로 이어집니다.
 
 ```bash
-# 从现有会话中开启远程控制
+# 기존 세션에서 원격 제어 활성화
 /remote-control
-# 简写
+# 축약형
 /rc
-# 指定名称
+# 이름 지정
 /remote-control My Project
 ```
 
@@ -135,14 +135,14 @@ claude --rc
 처음 Remote Control을 사용했을 때 곧바로 'Remote Control is not yet enabled for your account' 오류가 발생했습니다. 한참을 헤맨 끝에 원인이 이전에 설정해 둔 `DISABLE_TELEMETRY` 환경 변수에 있다는 것을 알아냈습니다. 이 변수가 설정되어 있으면 Claude Code와 Anthropic 서버 간의 통신이 차단되어 원격 제어 기능을 등록할 수 없게 됩니다.
 
 ```bash
-# 检查是否有这些环境变量
+# 해당 환경 변수가 설정되어 있는지 확인
 env | grep -E "CLAUDE_CODE_DISABLE|DISABLE_TELEMETRY|CLAUDE_CODE_USE_BEDROCK"
 
-# 取消设置后重试
+# 설정 해제 후 다시 시도
 unset DISABLE_TELEMETRY
 unset CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC
 
-# 使用 verbose 模式调试
+# verbose 모드로 디버깅
 claude remote-control --verbose
 ```
 

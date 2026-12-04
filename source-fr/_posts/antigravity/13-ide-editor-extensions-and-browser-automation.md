@@ -186,7 +186,7 @@ Connecter Chrome DevTools MCP à votre navigateur Chrome habituel fait très vit
 La solution que j'ai déployée en local combine un Skill léger (placé dans `~/.gemini/config/skills/browser-tab-group/`), une petite extension Chrome locale et le script `session-tab-url.py` :
 
 ```bash
-# 1. 先解析当前 Antigravity 会话标题，生成带分组参数的本地扩展跳转 URL
+# 1. Résoudre d'abord le titre de la session Antigravity courante et générer l'URL de redirection d'extension locale avec paramètres de groupe
 python3 ~/.gemini/config/skills/browser-tab-group/scripts/session-tab-url.py \
   --url "http://127.0.0.1:4000/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/"
 ```

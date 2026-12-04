@@ -387,7 +387,7 @@ VS Code 與 Cursor 各自維護獨立的擴充套件目錄，用 CLI 一次性�
 code --install-extension catppuccin.catppuccin-vsc
 code --install-extension pkief.material-icon-theme
 
-# Cursor（如已安装 cursor CLI）
+# Cursor（如已安裝 cursor CLI）
 cursor --install-extension catppuccin.catppuccin-vsc
 cursor --install-extension pkief.material-icon-theme
 ```
@@ -403,7 +403,7 @@ VS Code 的使用者設定位於 `~/.config/Code/User/settings.json`，Cursor �
 最穩妥的做法是先備份一份原檔案，再在編輯器內直接合併以下實測設定（保留原有註解和外掛項目不動）：
 
 ```bash
-# 改前顺手备份
+# 修改前順手備份
 cp ~/.config/Code/User/settings.json ~/.config/Code/User/settings.json.bak 2>/dev/null || true
 cp ~/.config/Cursor/User/settings.json ~/.config/Cursor/User/settings.json.bak 2>/dev/null || true
 ```
@@ -619,10 +619,10 @@ echo "     $0 --restore --profile $PROFILE"
 ```bash
 chmod +x ~/.local/bin/apply-chrome-theme.sh
 
-# 1. 先完全关闭 Chrome，再执行应用
+# 1. 先完全關閉 Chrome，再執行套用
 ~/.local/bin/apply-chrome-theme.sh
 
-# 如需随时回滚（同样先关闭 Chrome）
+# 如需隨時回滾（同樣先關閉 Chrome）
 ~/.local/bin/apply-chrome-theme.sh --restore
 ```
 

@@ -56,11 +56,11 @@ cover: /img/covers/claude-workflow.webp
 적용 시나리오: 단순한 컨텍스트 오버플로이며, 작업 자체의 단계가 많지 않은 경우입니다.
 
 ```bash
-# 第 1 步：清空上下文
+# 1단계: 컨텍스트 비우기
 /clear
 
-# 第 2 步：在新会话里用一两句话描述当前状态和下一步目标
-# 不要重复之前的所有对话，只说"到哪了"+"接下来做什么"
+# 2단계: 새 세션에서 현재 상태와 다음 목표를 한두 문장으로 설명
+# 이전 대화를 전부 반복하지 말고 "어디까지 했는지" + "다음에 무엇을 할지"만 전달
 ```
 
 복구용 프롬프트 템플릿:
@@ -81,12 +81,12 @@ cover: /img/covers/claude-workflow.webp
 
 ```json
 {
-  "task": "重写官方文档系列",
+  "task": "공식 문서 시리즈 재작성",
   "total": 20,
   "completed": ["overview.md", "quickstart.md", "setup.md"],
   "in_progress": "best-practices.md",
   "failed": {
-    "hooks.md": "文件截断，需要重新处理"
+    "hooks.md": "파일이 잘려서 재처리 필요"
   }
 }
 ```
@@ -142,14 +142,14 @@ cover: /img/covers/claude-workflow.webp
 작업을 시작할 때 턴(turn) 상한을 걸어 컨텍스트 소모를 강제로 제어할 수 있습니다.
 
 ```bash
-# 单文件小修改：3-5 轮够用（--max-turns 需配合 -p 非交互模式使用）
-claude -p --max-turns 5 "修复 login.js 中的空指针异常"
+# 단일 파일 소규모 수정: 3-5턴이면 충분 (--max-turns는 -p 비대화형 모드와 함께 사용)
+claude -p --max-turns 5 "login.js의 널 포인터 예외 수정"
 
-# 中等任务：10 轮
-claude -p --max-turns 10 "给 Device 模型加软删除功能"
+# 중간 규모 작업: 10턴
+claude -p --max-turns 10 "Device 모델에 소프트 삭제 기능 추가"
 
-# 复杂任务：15 轮，超出说明任务需要拆分
-claude -p --max-turns 15 "重构 user 模块的数据层"
+# 복잡한 작업: 15턴, 초과 시 작업 분할 필요
+claude -p --max-turns 15 "user 모듈의 데이터 계층 리팩터링"
 ```
 
 설정한 턴 안에 작업이 끝나지 않는다면 턴을 더 늘릴 일이 아니라, 작업 자체를 더 잘게 쪼개야 한다는 신호입니다.
@@ -200,13 +200,13 @@ claude -p --max-turns 15 "重构 user 模块的数据层"
 최종 아키텍처는 다음과 같습니다.
 
 ```bash
-# 编排器（Orchestrator）：主会话只做调度，不处理具体文章
-# 读取进度文件 → 启动 Subagent → 检查结果 → 更新进度
+# 오케스트레이터 (Orchestrator): 메인 세션은 스케줄링만 담당하고 개별 글은 직접 처리하지 않음
+# 진행 파일 읽기 → Subagent 실행 → 결과 확인 → 진행 상황 업데이트
 
-# 每篇文章一个独立 Subagent
-claude -p --max-turns 20 "按 .claude/scoring/profiles/official-doc.yaml 标准
-重写 source/_posts/ai-tools/official-docs/hooks.md。
-完成后更新 .claude/scoring/progress/official-doc.json 中的状态。"
+# 글마다 독립적인 Subagent 할당
+claude -p --max-turns 20 ".claude/scoring/profiles/official-doc.yaml 기준에 따라
+source/_posts/ai-tools/official-docs/hooks.md를 재작성해 줘.
+완료 후 .claude/scoring/progress/official-doc.json의 상태를 업데이트해 줘."
 ```
 
 핵심 아이디어는 메인 세션이 스케줄링만 담당하고 개별 파일 내용에는 손을 대지 않는 것입니다. 각 Subagent가 온전한 자기만의 컨텍스트로 문서 한 편씩 독립 처리하니 서로 간섭할 일이 없습니다. 이렇게 20편을 병렬 처리한 결과, 1회 실행 성공률이 60%에서 95% 이상으로 뛰어올랐습니다.

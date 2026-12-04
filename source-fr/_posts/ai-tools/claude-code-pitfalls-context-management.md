@@ -56,11 +56,11 @@ Les modifications destinées au fichier A se retrouvent écrites dans le fichier
 Cas d'usage : saturation simple du contexte sur une tâche qui comporte peu d'étapes.
 
 ```bash
-# 第 1 步：清空上下文
+# Étape 1 : vider le contexte
 /clear
 
-# 第 2 步：在新会话里用一两句话描述当前状态和下一步目标
-# 不要重复之前的所有对话，只说"到哪了"+"接下来做什么"
+# Étape 2 : résumer l'état actuel et l'objectif suivant en une ou deux phrases dans la nouvelle session
+# Ne pas répéter tout l'historique : indiquer seulement "où l'on en est" + "ce qu'il reste à faire"
 ```
 
 Modèle de prompt de reprise :
@@ -81,12 +81,12 @@ Commencez par concevoir un fichier de progression au format JSON :
 
 ```json
 {
-  "task": "重写官方文档系列",
+  "task": "Réécrire la série de documentation officielle",
   "total": 20,
   "completed": ["overview.md", "quickstart.md", "setup.md"],
   "in_progress": "best-practices.md",
   "failed": {
-    "hooks.md": "文件截断，需要重新处理"
+    "hooks.md": "Fichier tronqué, à retraiter"
   }
 }
 ```
@@ -142,14 +142,14 @@ Trois granularités de découpage, à choisir selon le besoin :
 Fixez un plafond de tours dès le lancement d'une tâche afin de borner strictement la consommation de contexte :
 
 ```bash
-# 单文件小修改：3-5 轮够用（--max-turns 需配合 -p 非交互模式使用）
-claude -p --max-turns 5 "修复 login.js 中的空指针异常"
+# Petite modification sur un fichier : 3 à 5 tours suffisent (--max-turns s'utilise en mode non interactif -p)
+claude -p --max-turns 5 "Corriger le déréférencement nul dans login.js"
 
-# 中等任务：10 轮
-claude -p --max-turns 10 "给 Device 模型加软删除功能"
+# Tâche moyenne : 10 tours
+claude -p --max-turns 10 "Ajouter la suppression logique (soft delete) au modèle Device"
 
-# 复杂任务：15 轮，超出说明任务需要拆分
-claude -p --max-turns 15 "重构 user 模块的数据层"
+# Tâche complexe : 15 tours ; au-delà, découper la tâche
+claude -p --max-turns 15 "Refactoriser la couche de données du module user"
 ```
 
 Si la tâche n'est pas terminée dans la limite de tours fixée, cela signifie qu'elle doit être découpée, et non qu'il lui faut davantage de tours.
@@ -200,13 +200,13 @@ J'ai introduit un fichier de progression JSON (exactement la structure de l'opti
 Voici l'architecture finale :
 
 ```bash
-# 编排器（Orchestrator）：主会话只做调度，不处理具体文章
-# 读取进度文件 → 启动 Subagent → 检查结果 → 更新进度
+# Orchestrateur : la session principale se limite à l'ordonnancement, sans traiter les articles elle-même
+# Lire le fichier d'avancement → Lancer un Subagent → Vérifier le résultat → Mettre à jour l'avancement
 
-# 每篇文章一个独立 Subagent
-claude -p --max-turns 20 "按 .claude/scoring/profiles/official-doc.yaml 标准
-重写 source/_posts/ai-tools/official-docs/hooks.md。
-完成后更新 .claude/scoring/progress/official-doc.json 中的状态。"
+# Un Subagent indépendant par article
+claude -p --max-turns 20 "Selon les critères de .claude/scoring/profiles/official-doc.yaml,
+réécrire source/_posts/ai-tools/official-docs/hooks.md.
+Une fois terminé, mettre à jour le statut dans .claude/scoring/progress/official-doc.json."
 ```
 
 L'idée directrice : la session principale se limite à l'orchestration et ne touche jamais au contenu des articles. Chaque Subagent traite un seul document de façon isolée, avec son propre contexte complet et sans aucune interférence. En traitant ainsi les 20 documents en parallèle, le taux de réussite du premier coup est passé de 60 % à plus de 95 %.

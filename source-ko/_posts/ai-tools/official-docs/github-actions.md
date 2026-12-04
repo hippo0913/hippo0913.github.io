@@ -213,15 +213,15 @@ jobs:
 **비용 절감을 위한 3가지 핵심 설정**:
 
 ```yaml
-# 1. 限制迭代轮数
+# 1. 반복 턴 수 제한
 claude_args: "--max-turns 5"
 
-# 2. 设置 workflow 超时
+# 2. workflow 타임아웃 설정
 jobs:
   claude:
     timeout-minutes: 10
 
-# 3. 并发控制，同一 PR 只跑一个 Claude 任务
+# 3. 동시성 제어: 동일 PR에서는 하나의 Claude 작업만 실행
 concurrency:
   group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
   cancel-in-progress: true

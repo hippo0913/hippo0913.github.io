@@ -54,15 +54,15 @@ cover: /img/covers/claude-practice.webp
 
 ```yaml
 ---
-title: 文章标题
+title: 글 제목
 date: 2026-04-07 13:30:00
 updated: 2026-04-07 13:30:00
 tags:
-  - 标签1
+  - 태그1
 categories:
-  - 分类名
-description: 100字以内的文章摘要，会显示在首页卡片和SEO描述中
-cover: /img/covers/你的封面图.webp
+  - 카테고리명
+description: 100자 이내의 글 요약으로, 홈 카드와 SEO 설명에 표시됩니다
+cover: /img/covers/커버-이미지.webp
 ---
 ```
 
@@ -119,7 +119,7 @@ XXX에 대한 글을 쓰고 싶습니다. 먼저 개요부터 짜서 보여 주�
         "hooks": [{
           "type": "command",
           "if": "Bash(git commit *)",
-          "command": "hexo clean && hexo generate 2>&1 | tail -5 || { echo '构建失败，禁止提交' >&2; exit 2; }"
+          "command": "hexo clean && hexo generate 2>&1 | tail -5 || { echo '빌드 실패, 커밋이 금지되었습니다' >&2; exit 2; }"
         }]
       },
       {
@@ -152,18 +152,18 @@ XXX에 대한 글을 쓰고 싶습니다. 먼저 개요부터 짜서 보여 주�
 
 ```bash
 DANGEROUS_LIST="
-rm -rf|递归强制删除
-git push --force|强制推送
-git reset --hard|硬重置
-git clean -fd|清理未跟踪文件
-DROP TABLE|删除数据表
-mkfs|格式化文件系统
+rm -rf|재귀적 강제 삭제
+git push --force|강제 푸시
+git reset --hard|하드 리셋
+git clean -fd|미추적 파일 정리
+DROP TABLE|데이터 테이블 삭제
+mkfs|파일 시스템 포맷
 "
 
 while IFS='|' read -r pattern desc; do
   if echo "$COMMAND" | grep -qE "(^|;|&&|\|\|)\s*${pattern}"; then
-    echo "危险命令被拦截: $desc — 如需执行请手动操作"
-    exit 2  # exit 2 = 阻断
+    echo "위험 명령이 차단되었습니다: $desc — 실행이 필요하면 수동으로 진행하세요"
+    exit 2  # exit 2 = 차단
   fi
 done <<< "$DANGEROUS_LIST"
 ```
@@ -222,27 +222,27 @@ planner(계획 수립기) → executor(실행기) → scorer(채점기)
 quantitative:
   weight: 0.3
   checks:
-    - id: codeBlocks      # 代码块 >= 2 个，20 分
+    - id: codeBlocks      # 코드 블록 >= 2개, 20점
       threshold: 2
       score: 20
-    - id: configExamples  # 配置示例 >= 1 个，15 分
+    - id: configExamples  # 설정 예시 >= 1개, 15점
       threshold: 1
       score: 15
-    - id: tables          # 表格 >= 1 个，15 分
+    - id: tables          # 표 >= 1개, 15점
       threshold: 1
       score: 15
-    - id: wordCount       # 中文字数 >= 1000，20 分
+    - id: wordCount       # 본문 글자 수 >= 1000, 20점
       threshold: 1000
       score: 20
-    - id: platitudes      # 空话数量 <= 0，15 分
-      patterns: ['空话模式A', '空话模式B']  # 示例：实际使用时替换为要检测的空话模式
+    - id: platitudes      # 상투적 표현 수 <= 0, 15점
+      patterns: ['상투적 표현 패턴 A', '상투적 표현 패턴 B']  # 예시: 실제 사용 시 탐지할 상투적 표현 패턴으로 교체
       score: 15
 qualitative:
   weight: 0.7
   dimensions:
-    - id: contentDepth      # 内容实质度，25 分
-    - id: codeUsability     # 代码实用性，25 分
-    - id: personalExperience # 个人经验真实性，20 分
+    - id: contentDepth      # 콘텐츠 충실도, 25점
+    - id: codeUsability     # 코드 실용성, 25점
+    - id: personalExperience # 개인 경험의 진정성, 20점
 pass:
   threshold: 70
   maxIterations: 3
@@ -341,7 +341,7 @@ Skill의 본질은 구조화된 프롬프트입니다. 특정 명령을 받았�
         "hooks": [{
           "type": "command",
           "if": "Bash(git commit *)",
-          "command": "cd \"$CLAUDE_PROJECT_DIR\" && your-build-command 2>&1 || { echo '构建失败，禁止提交' >&2; exit 2; }"
+          "command": "cd \"$CLAUDE_PROJECT_DIR\" && your-build-command 2>&1 || { echo '빌드 실패, 커밋이 금지되었습니다' >&2; exit 2; }"
         }]
       }
     ]

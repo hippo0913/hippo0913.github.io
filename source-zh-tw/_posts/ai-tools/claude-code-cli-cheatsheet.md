@@ -24,20 +24,20 @@ cover: /img/covers/claude-core.webp
 開啟終端機寫程式碼時，依需求選擇合適的啟動方式：
 
 ```bash
-# 1. 随便聊聊，探索代码
+# 1. 隨便聊聊，探索程式碼
 claude
 
-# 2. 带着问题启动，直奔主题
-claude "分析这个项目的认证模块"
+# 2. 帶著問題啟動，直奔主題
+claude "分析這個專案的認證模組"
 
-# 3. 接着上次聊
+# 3. 接著上次聊
 claude -c
 
-# 4. 恢复特定会话（需要之前用 -n 命名过）
-claude -r "auth-refactor" "继续完成认证模块"
+# 4. 恢復特定會話（需要之前用 -n 命名過）
+claude -r "auth-refactor" "繼續完成認證模組"
 
-# 5. 快速提问就走
-claude -p "这个函数干嘛的"
+# 5. 快速提問就走
+claude -p "這個函式在做什麼"
 ```
 
 > **習慣建議**：幫重要的工作階段命名（`-n`），方便後續用 `-r` 還原。例如 `claude -n "auth-refactor"`。
@@ -49,17 +49,17 @@ claude -p "这个函数干嘛的"
 不同任務需要不同的「腦力投入」，簡單問題用較快的模型省 token，複雜決策用較強的模型保品質。
 
 ```bash
-# 简单查询，快速响应
-claude -p --effort low "这个变量名合理吗"
+# 簡單查詢，快速回應
+claude -p --effort low "這個變數名稱合理嗎"
 
-# 日常开发（默认级别）
+# 日常開發（預設層級）
 claude --effort medium
 
-# 复杂重构，深度思考
-claude --effort high "重构认证模块，确保向后兼容"
+# 複雜重構，深度思考
+claude --effort high "重構認證模組，確保向下相容"
 
-# 最强推理，用 Opus 开满
-claude --model opus --effort max "分析这个微服务的拆分方案"
+# 最強推理，用 Opus 開滿
+claude --model opus --effort max "分析這個微服務的拆分方案"
 ```
 
 | effort 層級 | 適用情境 | 說明 |
@@ -76,17 +76,17 @@ claude --model opus --effort max "分析这个微服务的拆分方案"
 本機開發時一直被權限確認提示打斷？依情境挑選對應策略。
 
 ```bash
-# 预授权只读操作，日常开发基本不弹窗
+# 預授權唯讀操作，日常開發基本不彈窗
 claude --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read" "Glob" "Grep"
 
-# 只读审查模式，禁止编辑文件
+# 唯讀審查模式，禁止編輯檔案
 claude --disallowedTools "Edit" "Write" "Bash(npm publish *)"
 
-# Plan 模式 —— 只看不动，先出方案
+# Plan 模式 —— 只看不改，先出方案
 claude --permission-mode plan
 
-# 全自动（仅限 Docker/CI 等受控环境！）
-claude --permission-mode bypassPermissions -p "批量重命名文件"
+# 全自動（僅限 Docker/CI 等受控環境！）
+claude --permission-mode bypassPermissions -p "批次重新命名檔案"
 ```
 
 > **安全提醒**：`bypassPermissions` 會略過所有安全確認，僅限於沙箱環境使用。
@@ -98,13 +98,13 @@ claude --permission-mode bypassPermissions -p "批量重命名文件"
 在 shell 腳本、Makefile、npm scripts 中呼叫 Claude，核心在於使用 `-p` 進行非互動式輸出。
 
 ```bash
-# 管道输入 + JSON 输出，方便 jq 解析
+# 管線輸入 + JSON 輸出，方便 jq 解析
 cat error.log | claude -p "分析根因" --output-format json | jq '.result'
 
-# 限制轮次和预算，防止跑飞
-claude -p --max-turns 3 --max-budget-usd 1.00 "review 这段代码"
+# 限制輪次與預算，防止失控
+claude -p --max-turns 3 --max-budget-usd 1.00 "review 這段程式碼"
 
-# 结构化输出，用 JSON Schema 约束格式
+# 結構化輸出，用 JSON Schema 約束格式
 claude -p --json-schema '{
   "type": "object",
   "properties": {
@@ -112,10 +112,10 @@ claude -p --json-schema '{
     "issues": {"type": "array", "items": {"type": "string"}}
   },
   "required": ["score", "issues"]
-}' "给代码质量打分"
+}' "為程式碼品質打分"
 
-# bare 模式 —— 跳过 hooks/plugins/MCP，启动更快
-claude --bare -p "生成 commit message"
+# bare 模式 —— 跳過 hooks/plugins/MCP，啟動更快
+claude --bare -p "產生 commit message"
 ```
 
 | 輸出格式 | 用途 | 說明 |
@@ -131,14 +131,14 @@ claude --bare -p "生成 commit message"
 在 GitHub Actions、GitLab CI 中執行 Claude，核心要求是：零互動、有備援機制、可重試。
 
 ```bash
-# CI 专用命令模板（直接抄）
+# CI 專用指令範本（直接套用）
 claude -p \
   --output-format json \
   --max-turns 5 \
   --max-budget-usd 5.00 \
   --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read" \
   --fallback-model sonnet \
-  "检查代码质量，输出 JSON 报告"
+  "檢查程式碼品質，輸出 JSON 報告"
 ```
 
 逐行說明：
@@ -152,13 +152,13 @@ claude -p \
 **前置檢查**：
 
 ```bash
-# 确认登录状态（退出码 0 = 已登录）
+# 確認登入狀態（結束碼 0 = 已登入）
 claude auth status
 
-# 健康检查
+# 健康檢查
 claude doctor
 
-# CI 环境注入 MCP 配置（严格模式，只加载指定配置）
+# CI 環境注入 MCP 設定（嚴格模式，只載入指定設定）
 claude -p --mcp-config ./ci-mcp.json --strict-mcp-config "query"
 ```
 
@@ -169,16 +169,16 @@ claude -p --mcp-config ./ci-mcp.json --strict-mcp-config "query"
 同時處理多項任務（功能開發 + 緊急修復）時，需要互不干擾的隔離環境。
 
 ```bash
-# 开一个隔离 worktree 做新功能
+# 開一個隔離 worktree 做新功能
 claude --worktree feature-auth
 
-# 另开一个修 bug
+# 另開一個修 bug
 claude --worktree hotfix-123
 
-# 不指定名称，自动生成
+# 不指定名稱，自動產生
 claude --worktree
 
-# 加额外目录上下文（比如共享库）
+# 加入額外目錄上下文（例如共享函式庫）
 claude --worktree feature-auth --add-dir ../shared-libs
 ```
 
@@ -191,19 +191,19 @@ claude --worktree feature-auth --add-dir ../shared-libs
 讓 Claude 依照特定風格運作，或是連接外部工具。
 
 ```bash
-# 追加编码规范（推荐，保留内置能力）
+# 追加編碼規範（推薦，保留內建能力）
 claude --append-system-prompt "Always use TypeScript strict mode"
 
-# 从文件加载团队规范
+# 從檔案載入團隊規範
 claude --append-system-prompt-file ./team-conventions.md
 
-# 指定 MCP 配置文件
+# 指定 MCP 設定檔
 claude --mcp-config ./mcp-servers.json
 
-# 严格模式：只用指定的 MCP，忽略其他配置
+# 嚴格模式：只用指定的 MCP，忽略其他設定
 claude --mcp-config ./mcp.json --strict-mcp-config "query"
 
-# 加载本地插件测试
+# 載入本機外掛測試
 claude --plugin-dir ./my-plugin
 ```
 
@@ -216,20 +216,20 @@ claude --plugin-dir ./my-plugin
 指令無效、輸出異常，或是需要檢視內部細節時使用。
 
 ```bash
-# 看完整思考过程
+# 查看完整思考過程
 claude --verbose
 
-# 调试模式，看底层 API 通信（可按类别过滤）
+# 除錯模式，查看底層 API 通訊（可依類別過濾）
 claude --debug -p "test"
 claude --debug "api,hooks" -p "test"
 
-# 调试日志写入文件
+# 除錯日誌寫入檔案
 claude --debug-file ./claude-debug.log -p "test"
 
-# 健康检查（检查自动更新、MCP 服务器等）
+# 健康檢查（檢查自動更新、MCP 伺服器等）
 claude doctor
 
-# 查看认证状态
+# 查看認證狀態
 claude auth status
 ```
 

@@ -36,12 +36,12 @@ Common Workflows(주요 워크플로우)는 Anthropic이 공식적으로 정리�
 새로운 프로젝트에 합류했을 때 가장 빠르게 적응하는 방법은 Claude에게 "지도"를 그리게 하는 것입니다. 공식 문서에서 권장하는 질문 전략은 **넓은 범위에서 좁은 범위로 좁혀 들어가기**입니다. 전체 아키텍처를 먼저 파악한 뒤 구체적인 모듈로 파고듭니다.
 
 ```bash
-# 第一步：全局概览
+# 1단계: 전체 구조 개요 파악
 claude
 > give me an overview of this codebase
 > explain the main architecture patterns used here
 
-# 第二步：定位特定功能的代码
+# 2단계: 특정 기능의 코드 위치 찾기
 > find the files that handle user authentication
 > how do these authentication files work together?
 > trace the login process from front-end to database
@@ -60,13 +60,13 @@ Plan Mode(계획 모드)는 Claude가 파일을 수정하지 않고 읽기 전�
 **실행 방법은 세 가지입니다.**
 
 ```bash
-# 方式 1：启动时直接指定
+# 방법 1: 실행 시 직접 지정
 claude --permission-mode plan
 
-# 方式 2：headless 模式（适合脚本）
+# 방법 2: headless 모드(스크립트에 적합)
 claude --permission-mode plan -p "Analyze the auth system and suggest improvements"
 
-# 方式 3：在会话中按 Shift+Tab 两次
+# 방법 3: 세션 중 Shift+Tab 두 번 누르기
 # Normal Mode → Auto-Accept Mode → Plan Mode
 ```
 
@@ -104,7 +104,7 @@ Opus 4.6과 Sonnet 4.6은 **적응형 추론(Adaptive Thinking)**을 지원합�
 **이전 세대 모델**은 출력 할당량에서 차감되는 고정 토큰 예산을 사용하며, 모델마다 상한이 다릅니다. `MAX_THINKING_TOKENS`로 제한하거나 `/config` 및 단축키로 완전히 비활성화할 수 있습니다.
 
 ```bash
-# ultrathink 使用示例——在提示中任意位置包含这个词即可
+# ultrathink 사용 예시 — 프롬프트의 아무 위치에나 이 단어를 포함하면 됨
 > ultrathink analyze the security implications of this authentication refactor
 ```
 
@@ -113,12 +113,12 @@ Opus 4.6과 Sonnet 4.6은 **적응형 추론(Adaptive Thinking)**을 지원합�
 Worktrees(워크트리)는 동일한 저장소의 서로 다른 브랜치를 별도 디렉터리로 체크아웃할 수 있게 해 줍니다. 각 Claude 세션이 독립된 파일 공간을 갖게 되므로 수정 사항이 충돌하지 않습니다.
 
 ```bash
-# 用 --worktree / -w 标志自动创建（推荐）
-claude --worktree feature-auth    # 创建 .claude/worktrees/feature-auth/
-claude -w bugfix-123              # -w 是 --worktree 的短标志
-claude --worktree                 # 省略名称，自动生成随机名
+# --worktree / -w 플래그로 자동 생성(권장)
+claude --worktree feature-auth    # .claude/worktrees/feature-auth/ 생성
+claude -w bugfix-123              # -w 는 --worktree 의 짧은 플래그
+claude --worktree                 # 이름 생략 시 무작위 이름 자동 생성
 
-# 手动创建（需要更多控制时）
+# 수동 생성(더 세밀한 제어가 필요할 때)
 git worktree add ../project-feature-a -b feature-a
 git worktree add ../project-bugfix bugfix-123
 cd ../project-feature-a && claude
@@ -127,7 +127,7 @@ cd ../project-feature-a && claude
 **기준 브랜치 안내**: Worktree는 `origin/HEAD`가 가리키는 원격 기본 브랜치를 기준으로 생성됩니다. `origin/HEAD`는 클론 시점에 Git이 로컬 `.git`에 저장해 둔 참조이므로, 이후 원격 기본 브랜치가 변경되면 로컬에서는 여전히 이전 브랜치를 가리킬 수 있습니다. 동기화 방법은 다음과 같습니다.
 
 ```bash
-git remote set-head origin -a    # 自动同步远程默认分支
+git remote set-head origin -a    # 원격 기본 브랜치 자동 동기화
 ```
 
 **Worktree 정리 메커니즘:**
@@ -166,7 +166,7 @@ config/secrets.json
 Claude Code는 파이프 연산을 지원하므로 스크립트와 CI 파이프라인에 손쉽게 통합할 수 있습니다.
 
 ```json
-// package.json - 当 linter 用
+// package.json - linter 용도로 활용
 {
   "scripts": {
     "lint:claude": "claude -p 'you are a linter. please look at the changes vs. main and report any issues related to typos. report the filename and line number on one line, and a description of the issue on the second line. do not return any other text.'"
@@ -175,7 +175,7 @@ Claude Code는 파이프 연산을 지원하므로 스크립트와 CI 파이프�
 ```
 
 ```bash
-# 管道操作
+# 파이프라인 작업
 cat build-error.txt | claude -p 'concisely explain the root cause' > output.txt
 cat data.txt | claude -p 'summarize' --output-format text > summary.txt
 ```
@@ -240,7 +240,7 @@ Plan Mode에서 방향을 충분히 합의한 뒤에야 모드를 빠져나와 �
 **현재 방식**:
 
 ```bash
-# 另开终端，完全隔离
+# 별도 터미널 실행으로 완전 격리
 claude --worktree hotfix-123
 > fix the login timeout issue described in ticket #123
 ```
@@ -252,7 +252,7 @@ claude --worktree hotfix-123
 마이크로서비스 분리나 데이터베이스 선정처럼 여러 요소를 종합적으로 저울질해야 하는 의사결정에서는 프롬프트에 `ultrathink`를 추가합니다.
 
 ```bash
-> ultrathink 帮我分析把用户系统从单体拆成独立服务的方案，考虑数据一致性、迁移成本和运维复杂度
+> ultrathink 사용자 시스템을 모놀리스에서 독립 서비스로 분리하는 방안을 데이터 정합성, 마이그레이션 비용, 운영 복잡도 관점에서 분석해 줘
 ```
 
 Claude가 최고 노력 수준으로 추론해 훨씬 포괄적인 분석 결과를 제시합니다. 실제로 캐시 솔루션 선정 작업을 진행할 때 읽기·쓰기 성능, 메모리 효율, 고가용성, 운영 비용이라는 네 가지 관점에서 Redis Cluster와 Memcached를 비교해 주었는데, 자료를 따로 찾아보는 것보다 훨씬 빨랐습니다.

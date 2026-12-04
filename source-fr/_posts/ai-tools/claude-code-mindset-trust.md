@@ -36,15 +36,15 @@ Je classe mes tâches de développement quotidiennes en trois catégories, assoc
 Les tâches « feu vert » se caractérisent par des schémas bien établis et un résultat prévisible. Prenons par exemple la génération d'un modèle de données CRUD par Claude :
 
 ```bash
-# 典型绿灯任务的 prompt
-> 给我写一个 Go 的 User 模型，包含 ID、Name、Email、CreatedAt 字段，
-> 同时生成对应的 CRUD handler，用 Gin 框架。
+# Exemple de prompt pour une tâche feu vert
+> Écris un modèle Go User avec les champs ID, Name, Email et CreatedAt,
+> et génère le handler CRUD correspondant avec le framework Gin.
 ```
 
 La définition du modèle et l'enregistrement des routes produits par Claude comportent rarement des erreurs : ce type de code est très standardisé et, même en cas de petit défaut, la compilation ou les tests le révèlent immédiatement. La validation est tout aussi simple :
 
 ```bash
-# 绿灯任务快速验收：编译通过 + 测试通过就够了
+# Validation rapide d'une tâche feu vert : compilation + tests verts suffisent
 go build ./... && go test ./... 
 ```
 
@@ -55,11 +55,11 @@ Pour une tâche feu vert, je n'entre pratiquement jamais dans le détail du code
 Sur une tâche « feu orange », je laisse Claude produire une première version, mais j'examine ensuite soigneusement les changements avec `git diff`. Par exemple, lors d'une modification de schéma de base de données, je vérifie les points suivants :
 
 ```bash
-# 查看完整 diff，确认改动范围
-git diff --stat                # 先看改了哪些文件
-git diff                       # 再看具体改动
+# Consulter le diff complet pour vérifier le périmètre modifié
+git diff --stat                # Voir d'abord quels fichiers ont changé
+git diff                       # Puis inspecter le détail des changements
 
-# 重点关注：字段类型、默认值、索引、是否误删了其他字段
+# Points d'attention : types de champs, valeurs par défaut, index, suppression accidentelle d'autres champs
 ```
 
 Les points essentiels à vérifier sur une tâche feu orange : le périmètre des modifications dépasse-t-il ce qui était attendu ? Des cas limites ont-ils été oubliés ? Les valeurs de configuration sont-elles exactes ?
@@ -69,9 +69,9 @@ Les points essentiels à vérifier sur une tâche feu orange : le périmètre de
 L'exemple le plus parlant de tâche « feu rouge » est le code lié à la sécurité. Prenez une logique d'authentification JWT : Claude peut parfaitement générer du code qui fonctionne, tout en contenant des failles de sécurité :
 
 ```go
-// Claude 可能生成这样的代码——功能正确但有隐患
+// Claude peut générer un code comme celui-ci — fonctionnel mais risqué
 token, err := jwt.Parse(tokenString, func(token *jwt.Token) (interface{}, error) {
-    return []byte("my-secret-key"), nil  // 硬编码密钥，且未校验签名算法
+    return []byte("my-secret-key"), nil  // Clé codée en dur, sans vérification de l'algorithme de signature
 })
 ```
 
@@ -101,9 +101,9 @@ Prenons une tâche concrète : ajouter au blog une fonctionnalité de générati
 3. **Conclusion** : feu vert — je laisse Claude l'écrire, et je lance simplement `hexo server` pour vérifier le rendu
 
 ```bash
-# 绿灯任务验收：本地预览确认效果
+# Validation d'une tâche feu vert : aperçu local pour vérifier le rendu
 hexo clean && hexo server
-# 浏览器打开 http://localhost:4000 确认摘要生成正确
+# Ouvrir http://localhost:4000 dans le navigateur pour vérifier le résumé généré
 ```
 
 Prenons maintenant une autre tâche : modifier un script de migration de base de données destiné à la production. La récupération est lente (une erreur à l'exécution peut entraîner une perte de données) et mon niveau de maîtrise sur cette partie est moyen → **feu orange tirant vers le rouge** : je laisse Claude rédiger une première ébauche, mais elle doit impérativement être testée et validée à plusieurs reprises en environnement de test avant toute mise en production.
@@ -138,24 +138,24 @@ Dans mon développement quotidien, la répartition ressemble à peu près à cec
 Ce ratio n'est pas figé. Au début d'un nouveau projet, la part de feu orange est plus élevée (les conventions ne sont pas encore posées) ; une fois les règles bien établies, la proportion de feu vert augmente naturellement. Je déclare ma politique de confiance directement dans le `CLAUDE.md` du projet, afin que Claude sache lui aussi ce qu'il peut exécuter en autonomie :
 
 ```yaml
-# 在项目 CLAUDE.md 中声明信任策略示例
+# Exemple de déclaration de politique de confiance dans CLAUDE.md
 
-## 信任等级
+## Niveaux de confiance
 
-### 绿灯（直接执行，无需确认）
-- 格式化代码、修复 lint 错误
-- 更新文档和注释
-- 从现有模式生成样板代码
+### Feu vert (exécution directe sans confirmation)
+- Formatage du code, correction d'erreurs de lint
+- Mise à jour de la documentation et des commentaires
+- Génération de code répétitif à partir des motifs existants
 
-### 黄灯（执行后需要我看 diff）
-- 修改业务逻辑
-- 变更配置文件
-- 添加新的依赖
+### Feu orange (revue du diff requise après exécution)
+- Modification de la logique métier
+- Modification des fichiers de configuration
+- Ajout de nouvelles dépendances
 
-### 红灯（必须我先确认再执行）
-- 修改认证/授权相关代码
-- 数据库 migration
-- 涉及支付或计费的逻辑
+### Feu rouge (confirmation obligatoire avant exécution)
+- Modification du code d'authentification/autorisation
+- Migration de base de données
+- Logique liée aux paiements ou à la facturation
 ```
 
 L'essentiel est d'**ajuster ce curseur dynamiquement selon votre capacité de récupération et votre maîtrise du sujet**, plutôt que d'appliquer une règle rigide. L'objectif de ce cadre de confiance n'est pas de brider Claude, mais de concentrer votre temps de revue là où il a le plus d'impact.

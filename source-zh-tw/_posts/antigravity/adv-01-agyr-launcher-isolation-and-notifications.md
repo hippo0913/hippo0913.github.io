@@ -76,7 +76,7 @@ flowchart TD
 解法分兩步：在 `~/.zshrc` 裡補齊執行期匯流排路徑，但**絕不在外層 Shell 全域 `unset SSH_*`**（否則會破壞終端機提示字元、剪貼簿判斷與其他工具的 SSH 偵測），只在啟動 `agy` 子程序的那一行暫時移除這三個變數：
 
 ```zsh
-# SSH 登录时复用本机已解锁的桌面 Keyring (D-Bus) 与显示环境，避免 agy 重复认证
+# SSH 登入時複用本機已解鎖的桌面 Keyring (D-Bus) 與顯示環境，避免 agy 重複驗證
 if [[ -z "${XDG_RUNTIME_DIR:-}" && -d "/run/user/$(id -u)" ]]; then
     export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 fi
@@ -87,7 +87,7 @@ if [[ -n "${SSH_CONNECTION:-}" && -z "${DISPLAY:-}" ]]; then
     export DISPLAY=":1"
 fi
 
-# 上下文涨到 80% 时提前自动压缩，避免逼近上限才临时抢救
+# 上下文成長到 80% 時提前自動壓縮，避免逼近上限才臨時搶救
 export AGY_CLI_AUTO_COMPACT_OVERRIDE="80%"
 ```
 
@@ -99,12 +99,12 @@ agyr() {
     local -a agyr_defaults
     local -a agyr_cmd=(command agy)
 
-    # agy 检测到 SSH_* 变量后会绕开本机桌面 Keyring；本机桌面总线可用时仅为 agy 子进程清除它们
+    # agy 偵測到 SSH_* 變數後會繞過本機桌面 Keyring；本機桌面匯流排可用時僅為 agy 子程序清除它們
     if [[ -S "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/bus" && ( -n "${SSH_CONNECTION:-}" || -n "${SSH_CLIENT:-}" || -n "${SSH_TTY:-}" ) ]]; then
         agyr_cmd=(env -u SSH_CONNECTION -u SSH_CLIENT -u SSH_TTY agy)
     fi
 
-    # 交互式无参数启动，或无参数的 -r/--resume：弹出仅当前目录/仓库的会话选择器
+    # 互動式無參數啟動，或無參數的 -r/--resume：彈出僅限目前目錄/儲存庫的對話選擇器
     if [[ -t 0 && -t 1 ]]; then
         if (( $# == 0 )); then
             local picked
@@ -123,7 +123,7 @@ agyr() {
         fi
     fi
 
-    # 子命令或查看帮助/版本时直接透传，不附加会话参数
+    # 子命令或檢視說明/版本時直接透傳，不附加對話參數
     case "${1:-}" in
         acp|agent|agents|changelog|conversations|help|install|mcp|mic-serve|models|plugin|plugins|remote-control|update)
             "${agyr_cmd[@]}" "$@"
@@ -139,10 +139,10 @@ agyr() {
         esac
     done
 
-    # 本机个人开发习惯可按需加上权限预设；若希望走默认沙盒可留空
+    # 本機個人開發習慣可依需求加上權限預設；若希望走預設沙盒可留空
     agyr_defaults=()
 
-    # 若已显式指定项目或恢复会话参数，则不覆盖 --project
+    # 若已明確指定專案或恢復對話參數，則不覆寫 --project
     local has_project_or_resume=0
     for agyr_arg in "$@"; do
         case "$agyr_arg" in
@@ -152,7 +152,7 @@ agyr() {
         esac
     done
 
-    # 按当前仓库/目录自动推导并确保对应原生 Project 存在
+    # 依目前儲存庫/目錄自動推導並確保對應的原生 Project 存在
     if (( ! has_project_or_resume )); then
         local auto_project
         auto_project="$(python3 "$HOME/.gemini/bin/agy-project.py" 2>/dev/null)" || auto_project=""
@@ -329,7 +329,7 @@ def load_conversations(cwd: str) -> list[dict]:
         targets.add(os.path.normpath(git_root))
         targets.add(git_root)
 
-    # 只读 URI 打开，绝不干扰 agy 主进程的 SQLite WAL 写入
+    # 以唯讀 URI 開啟，絕不干擾 agy 主程序的 SQLite WAL 寫入
     conn = sqlite3.connect(f"file:{DB_PATH}?mode=ro", uri=True, timeout=2.0)
     try:
         rows = conn.execute("""
@@ -511,7 +511,7 @@ def main() -> int:
     if action == "set":
         for k in keys:
             (STATE_DIR / f"{k}.flag").write_text("1\n")
-        send_desktop_notification(f"🔵 Antigravity 等待选择 ({label})", "Agent 提出了问题，请回到终端确认选项。")
+        send_desktop_notification(f"🔵 Antigravity 等待選擇 ({label})", "Agent 提出了問題，請回到終端機確認選項。")
         print('{"decision": "allow"}')
     elif action == "clear":
         for k in keys:
@@ -521,9 +521,9 @@ def main() -> int:
             fully_idle = payload.get("fullyIdle", True)
             tk = keys[0] if keys else "global"
             if reason == "ERROR" and not should_throttle(tk):
-                send_desktop_notification(f"🔴 Antigravity 执行出错 ({label})", "会话因错误中止，请回到终端查看详情。", "critical")
+                send_desktop_notification(f"🔴 Antigravity 執行出錯 ({label})", "對話因錯誤中止，請回到終端機檢視詳情。", "critical")
             elif reason == "NO_TOOL_CALL" and fully_idle and not should_throttle(tk):
-                send_desktop_notification(f"🟢 Antigravity 已完成 ({label})", "当前任务已回复完毕。", "low")
+                send_desktop_notification(f"🟢 Antigravity 已完成 ({label})", "目前任務已回覆完畢。", "low")
         print("{}")
     return 0
 
@@ -539,7 +539,7 @@ if __name__ == "__main__":
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 单次 jq 解析实时会话状态 JSON；按行读出避免空字段被 IFS 折叠错位
+# 單次 jq 解析即時對話狀態 JSON；逐行讀出避免空欄位被 IFS 摺疊錯位
 mapfile -t FIELDS < <(
   jq -r '[
     (.agent_state // "idle"),

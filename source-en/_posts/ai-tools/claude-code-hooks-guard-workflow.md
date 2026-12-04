@@ -74,14 +74,14 @@ SIMPLE_PATTERNS = [
     "read the following", "read file", "return full content",
     "get the content", "fetch the file", "list files",
     "search for", "find files", "grep for",
-    "读取以下", "读取文件", "列出文件",
-    "搜索", "查找文件", "返回完整内容",
+    "read the following", "read file", "list files",
+    "search", "find files", "return full content",
 ]
 
 # Complex operation keywords (skip blocking on match)
 COMPLEX_PATTERNS = [
-    "分析", "对比", "理解", "设计", "实现", "评估",
-    "规划", "梳理", "报告",
+    "analyze", "compare", "understand", "design", "implement", "evaluate",
+    "plan", "organize", "report",
     "analyze", "compare", "design", "implement", "evaluate", "report",
 ]
 

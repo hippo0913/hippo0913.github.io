@@ -218,10 +218,10 @@ Los **Plugins** ofrecen extensiones de capacidades preempaquetadas y listas para
 Las herramientas CLI son la forma más eficiente en consumo de contexto para interactuar con servicios externos:
 
 ```bash
-# GitHub 集成
-brew install gh  # Claude 知道如何用 gh 创建 issue、PR、读取评论
+# Integración con GitHub
+brew install gh  # Claude sabe usar gh para crear issues, PRs y leer comentarios
 
-# 不熟悉的工具也可以让 Claude 自己学
+# También puedes pedirle a Claude que aprenda herramientas desconocidas por sí mismo
 # "Use 'foo-cli-tool --help' to learn about it, then use it to solve A, B, C."
 ```
 
@@ -261,18 +261,18 @@ El Subagent completa la investigación en un contexto independiente y solo devue
 ### 5.3 Modo no interactivo y sesiones en paralelo
 
 ```bash
-# 一次性查询
+# Consulta puntual
 cat error.log | claude -p "Explain these errors"
 
-# 结构化输出用于脚本集成
+# Salida estructurada para integración en scripts
 claude -p "List all API endpoints" --output-format json
 
-# 自动权限模式批量修复
+# Corrección por lotes en modo de permisos automáticos
 claude --permission-mode auto -p "fix all lint errors"
 
-# 恢复对话
-claude --continue    # 恢复最近的对话
-claude --resume      # 从最近对话中选择
+# Reanudar conversación
+claude --continue    # Reanudar la conversación más reciente
+claude --resume      # Seleccionar entre conversaciones recientes
 ```
 
 **Estrategias de paralelismo con múltiples sesiones:**

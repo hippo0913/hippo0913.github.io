@@ -48,11 +48,11 @@ Claude Code의 VS Code 확장 프로그램은 공식에서 권장하는 그래�
 **설치 방법:**
 
 ```bash
-# 方式一：扩展市场搜索安装
-# Mac: Cmd+Shift+X → 搜索 "Claude Code"
-# Windows/Linux: Ctrl+Shift+X → 搜索 "Claude Code"
+# 방법 1: 확장 마켓플레이스에서 검색 후 설치
+# Mac: Cmd+Shift+X → "Claude Code" 검색
+# Windows/Linux: Ctrl+Shift+X → "Claude Code" 검색
 
-# 方式二：直接点击链接
+# 방법 2: 링크 직접 클릭
 # VS Code: https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code
 # Cursor: https://marketplace.cursorapi.com/items?itemName=anthropic.claude-code
 ```
@@ -199,15 +199,15 @@ VS Code 확장 프로그램에는 두 종류의 설정이 있습니다.
 `--worktree`(`-w`) 옵션을 사용하면 격리된 환경에서 Claude를 실행할 수 있어 여러 인스턴스가 서로 간섭하지 않습니다.
 
 ```bash
-# 在独立 worktree 中开发认证功能
+# 독립된 worktree에서 인증 기능 개발
 claude --worktree feature-auth
-# 或简写
+# 또는 축약형
 claude -w feature-auth
 
-# 终端 1：主分支修复 bug
+# 터미널 1: 메인 브랜치에서 bug 수정
 claude
 
-# 终端 2：新 worktree 开发支付功能
+# 터미널 2: 새 worktree에서 결제 기능 개발
 claude -w feature-payment
 ```
 
@@ -235,10 +235,10 @@ xdg-open "vscode://anthropic.claude-code/open"
 # Windows
 start "vscode://anthropic.claude-code/open"
 
-# 带 prompt 参数（URL 编码）
+# prompt 파라미터 포함(URL 인코딩)
 vscode://anthropic.claude-code/open?prompt=review%20my%20changes
 
-# 恢复指定会话
+# 지정한 세션 복원
 vscode://anthropic.claude-code/open?session=abc123
 ```
 
@@ -318,10 +318,10 @@ Plan 모드를 처음 사용했을 때 Claude가 계획을 작성해 주었지�
 일부 고급 기능은 CLI에서만 처리할 수 있습니다. 저는 통합 터미널에서 `claude mcp add`로 MCP 서버를 추가한 다음, 확장 프로그램 안에서 `/mcp`로 조회하고 관리하는 방식을 사용합니다.
 
 ```bash
-# 终端添加 MCP 服务器
+# 터미널에서 MCP 서버 추가
 claude mcp add --transport http github https://api.githubcopilot.com/mcp/
 
-# 然后在扩展里 /mcp 查看
+# 이후 확장 프로그램에서 /mcp로 확인
 ```
 
 ### 3.3 나의 조언

@@ -186,7 +186,7 @@ flowchart TD
 我本機落地的方案是寫了一個輕量 Skill（放在 `~/.gemini/config/skills/browser-tab-group/`），搭配本機小擴充功能和 `session-tab-url.py` 腳本：
 
 ```bash
-# 1. 先解析当前 Antigravity 会话标题，生成带分组参数的本地扩展跳转 URL
+# 1. 先解析目前 Antigravity 對話標題，產生帶群組參數的本機擴充功能跳轉 URL
 python3 ~/.gemini/config/skills/browser-tab-group/scripts/session-tab-url.py \
   --url "http://127.0.0.1:4000/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/"
 ```

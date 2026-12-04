@@ -51,7 +51,7 @@ Todas las fuentes en espacio de usuario se guardan bajo `~/.local/share/fonts/` 
 
 ```bash
 mkdir -p ~/.local/share/fonts/{Inter,HarmonyOS-Sans-SC,Sarasa-Term-SC-Nerd}
-# 将下载好的对应 .ttf 文件分别放入上述目录后，先校验文件到位
+# Tras colocar los archivos .ttf descargados en los directorios anteriores, verificar primero que estén presentes
 ls -lh ~/.local/share/fonts/Inter ~/.local/share/fonts/HarmonyOS-Sans-SC
 ```
 
@@ -72,10 +72,10 @@ Tras instalar las tres familias, sigues la receta clásica y añades `<alias><pr
 
 ```bash
 fc-match sans-serif
-# 依然回落到 Noto Sans CJK SC / DejaVu Sans
+# Sigue recurriendo a Noto Sans CJK SC / DejaVu Sans
 
 fc-match monospace
-# 依然回落到 DejaVu Sans Mono
+# Sigue recurriendo a DejaVu Sans Mono
 ```
 
 La sintaxis XML es válida, los permisos son correctos y `fc-list` encuentra las nuevas fuentes. Entonces, ¿por qué no se aplican?
@@ -119,7 +119,7 @@ A continuación tienes el archivo `~/.config/fontconfig/fonts.conf` completo val
 <?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
 <fontconfig>
-  <!-- 抗锯齿与次像素渲染调优 -->
+  <!-- Ajuste fino de suavizado (antialiasing) y renderizado de subpíxeles -->
   <match target="font">
     <edit name="antialias" mode="assign"><bool>true</bool></edit>
     <edit name="hinting" mode="assign"><bool>true</bool></edit>
@@ -128,7 +128,7 @@ A continuación tienes el archivo `~/.config/fontconfig/fonts.conf` completo val
     <edit name="lcdfilter" mode="assign"><const>lcddefault</const></edit>
   </match>
 
-  <!-- 仅对非彩色字体禁用内置点阵，保留 Noto Color Emoji 等彩色位图字体 -->
+  <!-- Desactivar mapas de bits integrados solo para fuentes no coloreadas, preservando fuentes bitmap a color como Noto Color Emoji -->
   <match target="font">
     <test name="color" compare="eq"><bool>false</bool></test>
     <edit name="embeddedbitmap" mode="assign"><bool>false</bool></edit>
@@ -138,7 +138,7 @@ A continuación tienes el archivo `~/.config/fontconfig/fonts.conf` completo val
     <edit name="embeddedbitmap" mode="assign"><bool>true</bool></edit>
   </match>
 
-  <!-- 当应用指定 Inter 时，中文自动优先回退到 HarmonyOS Sans SC -->
+  <!-- Cuando una app especifica Inter, usar HarmonyOS Sans SC como respaldo prioritario para glifos chinos -->
   <match target="pattern">
     <test name="family" qual="any"><string>Inter</string></test>
     <edit name="family" mode="append" binding="strong">
@@ -146,7 +146,7 @@ A continuación tienes el archivo `~/.config/fontconfig/fonts.conf` completo val
     </edit>
   </match>
 
-  <!-- 全局 sans-serif：strong 绑定覆盖 Ubuntu language-selector 默认规则 -->
+  <!-- sans-serif global: enlace strong para sobrescribir las reglas predeterminadas de language-selector en Ubuntu -->
   <match target="pattern">
     <test name="family" qual="any"><string>sans-serif</string></test>
     <edit name="family" mode="prepend" binding="strong">
@@ -155,7 +155,7 @@ A continuación tienes el archivo `~/.config/fontconfig/fonts.conf` completo val
     </edit>
   </match>
 
-  <!-- 全局 system-ui 映射 -->
+  <!-- Mapeo global de system-ui -->
   <match target="pattern">
     <test name="family" qual="any"><string>system-ui</string></test>
     <edit name="family" mode="prepend" binding="strong">
@@ -164,7 +164,7 @@ A continuación tienes el archivo `~/.config/fontconfig/fonts.conf` completo val
     </edit>
   </match>
 
-  <!-- 全局 monospace：Sarasa Term SC Nerd (更纱等宽 + Nerd 图标 + 中英 2:1) -->
+  <!-- monospace global: Sarasa Term SC Nerd (monoespaciada Sarasa + iconos Nerd + proporción CJK/latín 2:1) -->
   <match target="pattern">
     <test name="family" qual="any"><string>monospace</string></test>
     <edit name="family" mode="prepend" binding="strong">
@@ -187,16 +187,16 @@ Tras guardar `~/.config/fontconfig/fonts.conf`, reconstruye la caché de fuentes
 ```bash
 fc-cache -fv
 
-# 1. 验证全局 sans-serif 首位与中文回退
+# 1. Verificar la fuente principal de sans-serif global y su respaldo CJK
 fc-match -s sans-serif | head -n 6
 
-# 2. 验证全局 monospace 首位
+# 2. Verificar la fuente principal de monospace global
 fc-match -s monospace | head -n 6
 
-# 3. 验证显式指定 Inter 且带中文语言标记时的回退链
+# 3. Verificar la cadena de respaldo al especificar explícitamente Inter con etiqueta de idioma chino
 fc-match -s "Inter:lang=zh-cn" | head -n 5
 
-# 4. 验证 Noto Color Emoji 未被点阵规则误伤（color 与 embeddedbitmap 应均为 True）
+# 4. Verificar que Noto Color Emoji no se vea afectada por la regla de mapas de bits (color y embeddedbitmap deben ser True)
 fc-match -v "Noto Color Emoji" | grep -E 'color:|embeddedbitmap:'
 ```
 
@@ -264,10 +264,10 @@ Si, como en mi caso, mantienes a la vez una estación principal (Ubuntu 22.04) y
 Sustituye `<user>@<ubuntu-2404-host>` en los siguientes comandos por el usuario SSH y el host o IP reales del equipo destino:
 
 ```bash
-# 1. 确保目标机对应目录存在
+# 1. Asegurar que existan los directorios correspondientes en la máquina de destino
 ssh <user>@<ubuntu-2404-host> "mkdir -p ~/.local/share/fonts ~/.local/share/icons ~/.config/fontconfig"
 
-# 2. 同步用户级字体、Colloid 图标集与 fontconfig 规则
+# 2. Sincronizar fuentes de usuario, conjunto de iconos Colloid y reglas de fontconfig
 rsync -avz --delete ~/.local/share/fonts/ <user>@<ubuntu-2404-host>:~/.local/share/fonts/
 rsync -avz --delete ~/.local/share/icons/Colloid* <user>@<ubuntu-2404-host>:~/.local/share/icons/
 rsync -avz ~/.config/fontconfig/fonts.conf <user>@<ubuntu-2404-host>:~/.config/fontconfig/fonts.conf
@@ -282,7 +282,7 @@ ssh <user>@<ubuntu-2404-host> '
     [ -f "$d/index.theme" ] && gtk-update-icon-cache -f -t "$d"
   done
 
-  # 同步 GNOME 字体字号设定
+  # Sincronizar configuración de fuentes y tamaños de GNOME
   gsettings set org.gnome.desktop.interface font-name "Inter 11"
   gsettings set org.gnome.desktop.interface document-font-name "Inter 12"
   gsettings set org.gnome.desktop.interface monospace-font-name "Sarasa Term SC Nerd 13"
@@ -290,7 +290,7 @@ ssh <user>@<ubuntu-2404-host> '
   gsettings set org.gnome.desktop.interface font-antialiasing "rgba"
   gsettings set org.gnome.desktop.interface font-hinting "slight"
 
-  # 双重验收
+  # Doble verificación
   echo "=== fc-match ==="
   fc-match -s sans-serif | head -n 4
   fc-match -s monospace | head -n 3
@@ -442,7 +442,7 @@ Guarda y recarga la configuración del método de entrada; si Chrome ya estaba a
 
 ```bash
 fcitx5-remote -r
-# 如已打开的 Chrome 窗口仍残留旧状态，执行下面一行重启 fcitx5：
+# Si alguna ventana de Chrome abierta conserva el estado antiguo, ejecuta esta línea para reiniciar fcitx5:
 fcitx5 -dr
 ```
 
@@ -455,10 +455,10 @@ fcitx5 -dr
 - **Solución**: comprueba primero el valor actual y añade `<Super>d` junto con las combinaciones tradicionales `<Primary><Alt>d` y `<Primary><Super>d`:
 
 ```bash
-# 查看当前绑定
+# Ver los atajos asignados actualmente
 gsettings get org.gnome.desktop.wm.keybindings show-desktop
 
-# 一次性补全 Win+D 与常用备用组合
+# Completar de una vez Win+D y combinaciones alternativas habituales
 gsettings set org.gnome.desktop.wm.keybindings show-desktop "['<Super>d', '<Primary><Alt>d', '<Primary><Super>d']"
 ```
 
@@ -476,11 +476,11 @@ Esta distribución mantiene una frontera completamente limpia respecto a `Trigge
 Siguiendo el principio de toda la serie de que «cada cambio debe poder revertirse en un paso», todo lo modificado en este artículo vive en directorios del usuario y el coste de reversión es mínimo:
 
 ```bash
-# 1. 回滚 fontconfig 强绑定（或用备份文件覆盖回来）
+# 1. Revertir el enlace fuerte de fontconfig (o restaurar desde el archivo de respaldo)
 mv ~/.config/fontconfig/fonts.conf ~/.config/fontconfig/fonts.conf.bak
 fc-cache -fv
 
-# 2. 回滚 GNOME 字体、渲染与显示桌面快捷键到发行版默认
+# 2. Restablecer fuentes de GNOME, renderizado y atajo de mostrar escritorio a los valores predeterminados de la distribución
 gsettings reset org.gnome.desktop.interface font-name
 gsettings reset org.gnome.desktop.interface document-font-name
 gsettings reset org.gnome.desktop.interface monospace-font-name
@@ -489,7 +489,7 @@ gsettings reset org.gnome.desktop.interface font-antialiasing
 gsettings reset org.gnome.desktop.interface font-hinting
 gsettings reset org.gnome.desktop.wm.keybindings show-desktop
 
-# 3. 回滚 fcitx5 配置（前提是修改前按第 1 篇规范做过目录备份）
+# 3. Revertir la configuración de fcitx5 (suponiendo que respaldaste el directorio según la parte 1 antes de editar)
 # cp -a ~/.local/share/desktop-theme-backup-<timestamp>/fcitx5/* ~/.config/fcitx5/
 # fcitx5-remote -r
 ```

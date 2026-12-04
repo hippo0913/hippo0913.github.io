@@ -34,12 +34,12 @@ Troubleshooting 頁面是 Claude Code 官方的疑難排解指南，涵蓋了安
 官方目前**強烈推薦原生安裝（Native Installation）**，這是一種不依賴 npm/Node.js 的安裝方式，用一行指令就能搞定，安裝腳本會自動辨識你的作業系統與 CPU 架構。
 
 ```bash
-# macOS / Linux / WSL 原生安装
+# macOS / Linux / WSL 原生安裝
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
 ```powershell
-# Windows PowerShell 原生安装
+# Windows PowerShell 原生安裝
 irm https://claude.ai/install.ps1 | iex
 ```
 
@@ -62,7 +62,7 @@ claude /migrate
 **WSL 的坑**：WSL 環境有幾個特有的安裝問題——OS 偵測錯誤、找不到 Node、nvm 版本衝突。核心原因是 WSL 預設會匯入 Windows 的 PATH，導致 Windows 的 nvm/npm 優先於 Linux 版本。解決方法是在 shell 設定中確保 nvm 正確載入：
 
 ```bash
-# 添加到 ~/.bashrc 或 ~/.zshrc
+# 加入到 ~/.bashrc 或 ~/.zshrc
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
@@ -94,14 +94,14 @@ claude
 **搜尋無法運作**：這是一個常見的高頻問題。Claude Code 的搜尋功能、`@file` 參照、自訂 agent 與自訂 slash 指令都依賴 ripgrep。如果搜尋功能異常，請安裝系統層級的 ripgrep 並設定環境變數：
 
 ```bash
-# 各平台安装 ripgrep
+# 各平台安裝 ripgrep
 brew install ripgrep        # macOS
 sudo apt install ripgrep    # Ubuntu/Debian
 winget install BurntSushi.ripgrep.MSVC  # Windows
 ```
 
 ```bash
-# 告诉 Claude Code 使用系统 ripgrep 而非内置版本
+# 告訴 Claude Code 使用系統 ripgrep 而非內建版本
 export USE_BUILTIN_RIPGREP=0
 ```
 
@@ -149,7 +149,7 @@ networkingMode=mirrored
 我的設定方式是在 shell 組態檔中設定代理環境變數：
 
 ```bash
-# ~/.zshrc 或 ~/.bashrc 中添加
+# ~/.zshrc 或 ~/.bashrc 中加入
 export HTTP_PROXY=http://127.0.0.1:7890
 export HTTPS_PROXY=http://127.0.0.1:7890
 ```

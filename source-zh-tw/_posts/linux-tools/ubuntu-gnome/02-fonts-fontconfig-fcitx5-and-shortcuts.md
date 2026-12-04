@@ -51,7 +51,7 @@ cover: /img/ubuntu-gnome/02-fonts-cover.webp
 
 ```bash
 mkdir -p ~/.local/share/fonts/{Inter,HarmonyOS-Sans-SC,Sarasa-Term-SC-Nerd}
-# 将下载好的对应 .ttf 文件分别放入上述目录后，先校验文件到位
+# 將下載好的對應 .ttf 檔案分別放入上述目錄後，先驗證檔案到位
 ls -lh ~/.local/share/fonts/Inter ~/.local/share/fonts/HarmonyOS-Sans-SC
 ```
 
@@ -72,10 +72,10 @@ ls -lh ~/.local/share/fonts/Inter ~/.local/share/fonts/HarmonyOS-Sans-SC
 
 ```bash
 fc-match sans-serif
-# 依然回落到 Noto Sans CJK SC / DejaVu Sans
+# 依然回退到 Noto Sans CJK SC / DejaVu Sans
 
 fc-match monospace
-# 依然回落到 DejaVu Sans Mono
+# 依然回退到 DejaVu Sans Mono
 ```
 
 明明檔案語法沒錯、權限正常、`fc-list` 也能查到新裝的字型，為什麼就是不生效？
@@ -119,7 +119,7 @@ flowchart TD
 <?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
 <fontconfig>
-  <!-- 抗锯齿与次像素渲染调优 -->
+  <!-- 反鋸齒與次像素渲染調校 -->
   <match target="font">
     <edit name="antialias" mode="assign"><bool>true</bool></edit>
     <edit name="hinting" mode="assign"><bool>true</bool></edit>
@@ -128,7 +128,7 @@ flowchart TD
     <edit name="lcdfilter" mode="assign"><const>lcddefault</const></edit>
   </match>
 
-  <!-- 仅对非彩色字体禁用内置点阵，保留 Noto Color Emoji 等彩色位图字体 -->
+  <!-- 僅對非彩色字型停用內建點陣，保留 Noto Color Emoji 等彩色點陣圖字型 -->
   <match target="font">
     <test name="color" compare="eq"><bool>false</bool></test>
     <edit name="embeddedbitmap" mode="assign"><bool>false</bool></edit>
@@ -138,7 +138,7 @@ flowchart TD
     <edit name="embeddedbitmap" mode="assign"><bool>true</bool></edit>
   </match>
 
-  <!-- 当应用指定 Inter 时，中文自动优先回退到 HarmonyOS Sans SC -->
+  <!-- 當應用程式指定 Inter 時，中文自動優先回退到 HarmonyOS Sans SC -->
   <match target="pattern">
     <test name="family" qual="any"><string>Inter</string></test>
     <edit name="family" mode="append" binding="strong">
@@ -146,7 +146,7 @@ flowchart TD
     </edit>
   </match>
 
-  <!-- 全局 sans-serif：strong 绑定覆盖 Ubuntu language-selector 默认规则 -->
+  <!-- 全域 sans-serif：strong 綁定覆蓋 Ubuntu language-selector 預設規則 -->
   <match target="pattern">
     <test name="family" qual="any"><string>sans-serif</string></test>
     <edit name="family" mode="prepend" binding="strong">
@@ -155,7 +155,7 @@ flowchart TD
     </edit>
   </match>
 
-  <!-- 全局 system-ui 映射 -->
+  <!-- 全域 system-ui 對應 -->
   <match target="pattern">
     <test name="family" qual="any"><string>system-ui</string></test>
     <edit name="family" mode="prepend" binding="strong">
@@ -164,7 +164,7 @@ flowchart TD
     </edit>
   </match>
 
-  <!-- 全局 monospace：Sarasa Term SC Nerd (更纱等宽 + Nerd 图标 + 中英 2:1) -->
+  <!-- 全域 monospace：Sarasa Term SC Nerd (更紗等寬 + Nerd 圖示 + 中英 2:1) -->
   <match target="pattern">
     <test name="family" qual="any"><string>monospace</string></test>
     <edit name="family" mode="prepend" binding="strong">
@@ -187,16 +187,16 @@ flowchart TD
 ```bash
 fc-cache -fv
 
-# 1. 验证全局 sans-serif 首位与中文回退
+# 1. 驗證全域 sans-serif 首位與中文回退
 fc-match -s sans-serif | head -n 6
 
-# 2. 验证全局 monospace 首位
+# 2. 驗證全域 monospace 首位
 fc-match -s monospace | head -n 6
 
-# 3. 验证显式指定 Inter 且带中文语言标记时的回退链
+# 3. 驗證明確指定 Inter 且帶中文語言標記時的回退鏈
 fc-match -s "Inter:lang=zh-cn" | head -n 5
 
-# 4. 验证 Noto Color Emoji 未被点阵规则误伤（color 与 embeddedbitmap 应均为 True）
+# 4. 驗證 Noto Color Emoji 未被點陣規則誤傷（color 與 embeddedbitmap 應均為 True）
 fc-match -v "Noto Color Emoji" | grep -E 'color:|embeddedbitmap:'
 ```
 
@@ -264,10 +264,10 @@ gsettings set org.gnome.desktop.interface font-hinting 'slight'
 下面指令中的 `<user>@<ubuntu-2404-host>` 請替換為目標機器的實際 SSH 使用者名稱與主機名稱／位址：
 
 ```bash
-# 1. 确保目标机对应目录存在
+# 1. 確保目標機對應目錄存在
 ssh <user>@<ubuntu-2404-host> "mkdir -p ~/.local/share/fonts ~/.local/share/icons ~/.config/fontconfig"
 
-# 2. 同步用户级字体、Colloid 图标集与 fontconfig 规则
+# 2. 同步使用者層級字型、Colloid 圖示集與 fontconfig 規則
 rsync -avz --delete ~/.local/share/fonts/ <user>@<ubuntu-2404-host>:~/.local/share/fonts/
 rsync -avz --delete ~/.local/share/icons/Colloid* <user>@<ubuntu-2404-host>:~/.local/share/icons/
 rsync -avz ~/.config/fontconfig/fonts.conf <user>@<ubuntu-2404-host>:~/.config/fontconfig/fonts.conf
@@ -282,7 +282,7 @@ ssh <user>@<ubuntu-2404-host> '
     [ -f "$d/index.theme" ] && gtk-update-icon-cache -f -t "$d"
   done
 
-  # 同步 GNOME 字体字号设定
+  # 同步 GNOME 字型與字級設定
   gsettings set org.gnome.desktop.interface font-name "Inter 11"
   gsettings set org.gnome.desktop.interface document-font-name "Inter 12"
   gsettings set org.gnome.desktop.interface monospace-font-name "Sarasa Term SC Nerd 13"
@@ -290,7 +290,7 @@ ssh <user>@<ubuntu-2404-host> '
   gsettings set org.gnome.desktop.interface font-antialiasing "rgba"
   gsettings set org.gnome.desktop.interface font-hinting "slight"
 
-  # 双重验收
+  # 雙重驗收
   echo "=== fc-match ==="
   fc-match -s sans-serif | head -n 4
   fc-match -s monospace | head -n 3
@@ -442,7 +442,7 @@ PreeditEnabledByDefault=False
 
 ```bash
 fcitx5-remote -r
-# 如已打开的 Chrome 窗口仍残留旧状态，执行下面一行重启 fcitx5：
+# 如已開啟的 Chrome 視窗仍殘留舊狀態，執行下面一行重啟 fcitx5：
 fcitx5 -dr
 ```
 
@@ -455,10 +455,10 @@ fcitx5 -dr
 - **解法**：先檢視目前綁定值，再把 `<Super>d` 與傳統的 `<Primary><Alt>d`、`<Primary><Super>d` 一起寫齊：
 
 ```bash
-# 查看当前绑定
+# 檢視目前綁定
 gsettings get org.gnome.desktop.wm.keybindings show-desktop
 
-# 一次性补全 Win+D 与常用备用组合
+# 一次性補齊 Win+D 與常用備用組合
 gsettings set org.gnome.desktop.wm.keybindings show-desktop "['<Super>d', '<Primary><Alt>d', '<Primary><Super>d']"
 ```
 
@@ -476,11 +476,11 @@ gsettings set org.gnome.desktop.wm.keybindings show-desktop "['<Super>d', '<Prim
 延續全系列「所有改動都可一鍵撤回」的原則，本篇涉及的改動全部落在使用者級目錄，還原成本極低：
 
 ```bash
-# 1. 回滚 fontconfig 强绑定（或用备份文件覆盖回来）
+# 1. 回滾 fontconfig 強綁定（或用備份檔案覆蓋回來）
 mv ~/.config/fontconfig/fonts.conf ~/.config/fontconfig/fonts.conf.bak
 fc-cache -fv
 
-# 2. 回滚 GNOME 字体、渲染与显示桌面快捷键到发行版默认
+# 2. 回滾 GNOME 字型、渲染與顯示桌面快速鍵至發行版預設
 gsettings reset org.gnome.desktop.interface font-name
 gsettings reset org.gnome.desktop.interface document-font-name
 gsettings reset org.gnome.desktop.interface monospace-font-name
@@ -489,7 +489,7 @@ gsettings reset org.gnome.desktop.interface font-antialiasing
 gsettings reset org.gnome.desktop.interface font-hinting
 gsettings reset org.gnome.desktop.wm.keybindings show-desktop
 
-# 3. 回滚 fcitx5 配置（前提是修改前按第 1 篇规范做过目录备份）
+# 3. 回滾 fcitx5 設定（前提是修改前已依第 1 篇規範做過目錄備份）
 # cp -a ~/.local/share/desktop-theme-backup-<timestamp>/fcitx5/* ~/.config/fcitx5/
 # fcitx5-remote -r
 ```

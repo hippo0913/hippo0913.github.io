@@ -97,7 +97,7 @@ La tabla compartida reside dentro del directorio del Profile de depuración (`~/
 - **Bloqueo duro**: si el modelo ignora el aviso e intenta invocar `click`, `fill`, `navigate_page`, `close_page` o cualquier otra herramienta sobre un `pageId` perteneciente a otra sesión activa, la capa del proxy intercepta y cortocircuita la llamada devolviendo un error MCP:
 
 ```python
-# chrome-devtools-mcp-lazy.py 核心拦截段（脱敏精简）
+# Bloque principal de interceptación de chrome-devtools-mcp-lazy.py (simplificado y saneado)
 page_id = arguments.get("pageId")
 if isinstance(page_id, int) and tool_name not in {"new_page", "list_pages"}:
     blocking_pid = registry.check_blocking_owner(page_id)
@@ -155,12 +155,12 @@ Nunca conviene usar una simple expresión regular de subcadena sobre `CommandLin
 El script emplea `shlex.shlex(..., punctuation_chars=";&|(){}\n")` para segmentar cada subcomando por separadores de sentencia, elimina envoltorios prefijo como `env`, `sudo`, `timeout` o `nice`, y **comprueba únicamente el nombre real del ejecutable invocado** (descomponiendo además de forma recursiva `bash -c "..."` y `python3 -c "import pyautogui; ..."`):
 
 ```python
-# 命中的例子：
+# Ejemplos que coinciden:
 #   xdotool mousemove 100 200
 #   env DISPLAY=:0 timeout 5 wmctrl -a Chrome
 #   python3 -c "import pyautogui; pyautogui.click()"
 #
-# 零误判放行的例子：
+# Ejemplos permitidos sin falsos positivos:
 #   grep -n xdotool ~/.gemini/config/hooks/ui-action-state.py
 #   echo "don't run xdotool"
 ```
@@ -246,7 +246,7 @@ Por ello dividí la transición de estado en tres fases:
    - El Hook `Stop` borra de inmediato el archivo de estado y, además, en cuanto `title.py` detecta `idle` (`not is_busy`), fuerza el cambio a `🟢`, evitando por completo que el indicador se quede en naranja tras finalizar la tarea.
 
 ```python
-# title.py 核心判断逻辑
+# Lógica principal de decisión de title.py
 UI_HOLD_SECONDS = 15.0
 UI_ACTIVE_STALE_SECONDS = 180.0
 

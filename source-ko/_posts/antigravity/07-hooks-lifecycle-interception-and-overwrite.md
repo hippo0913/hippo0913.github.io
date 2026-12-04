@@ -227,10 +227,10 @@ args = tool.get("args", {})
 cmd = args.get("CommandLine", "")
 cwd = payload.get("cwd", "")
 
-# 1. 高危命令直接阻断
+# 1. 고위험 명령 즉시 차단
 DENY_PATTERNS = [
-    (r"(^|[;&|]\s*)rm\s+-rf\s+(/|~|\$HOME|\*)(\s|$)", "禁止对根目录、家目录或通配符执行 rm -rf"),
-    (r"\bgit\s+push\b.*(--force|-f\b)", "禁止直接 git push --force，请先确认分支保护策略"),
+    (r"(^|[;&|]\s*)rm\s+-rf\s+(/|~|\$HOME|\*)(\s|$)", "루트 디렉터리, 홈 디렉터리 또는 와일드카드에 대한 rm -rf 실행 금지"),
+    (r"\bgit\s+push\b.*(--force|-f\b)", "직접 git push --force 실행 금지, 먼저 브랜치 보호 정책을 확인하세요"),
 ]
 for pattern, reason in DENY_PATTERNS:
     if re.search(pattern, cmd):
@@ -238,15 +238,15 @@ for pattern, reason in DENY_PATTERNS:
         print(json.dumps({"decision": "deny", "reason": reason}, ensure_ascii=False))
         sys.exit(0)
 
-# 2. 高影响操作强制人工确认（忽略 Always Allow 缓存）
+# 2. 고영향 작업은 수동 확인 강제 (Always Allow 캐시 무시)
 if re.search(r"\b(git\s+push|kubectl\s+apply|npm\s+publish)\b", cmd):
     print(json.dumps({
         "decision": "force_ask",
-        "reason": f"检测到外部副作用命令，需人工逐次确认：{cmd}"
+        "reason": f"외부 부작용 명령 감지, 매번 수동 확인 필요: {cmd}"
     }, ensure_ascii=False))
     sys.exit(0)
 
-# 3. 安全参数改写（shallow top-level overwrite）
+# 3. 안전한 파라미터 재작성 (shallow top-level overwrite)
 if re.match(r"^\s*pytest(\s|$)", cmd) and "--tb=" not in cmd:
     rewritten = f"{cmd.strip()} --tb=short -q"
     print(f"[pre-tool-guard] OVERWRITE: {cmd!r} -> {rewritten!r}", file=sys.stderr)
@@ -262,22 +262,22 @@ print(json.dumps({"decision": "allow"}))
 로컬에서 `stdin` 테스트 케이스 3개를 직접 흘려 넣어 검증한 결과는 다음과 같습니다.
 
 ```bash
-# 1) 命中高危强推 -> deny
+# 1) 고위험 강제 푸시 일치 -> deny
 $ echo '{"hookEventName":"PreToolUse","cwd":"/home/user/demo-app","stepIdx":12,"toolCall":{"id":"toolu_01","name":"run_command","args":{"CommandLine":"git push origin main --force"}}}' \
   | python3 .agents/scripts/pre-tool-guard.py
 [pre-tool-guard] DENY step=12 cwd=/home/user/demo-app cmd=git push origin main --force
-{"decision": "deny", "reason": "禁止直接 git push --force，请先确认分支保护策略"}
+{"decision": "deny", "reason": "직접 git push --force 실행 금지, 먼저 브랜치 보호 정책을 확인하세요"}
 
-# 2) 命中裸 pytest -> allow + overwrite
+# 2) 옵션 없는 pytest 일치 -> allow + overwrite
 $ echo '{"hookEventName":"PreToolUse","cwd":"/home/user/demo-app","stepIdx":15,"toolCall":{"id":"toolu_02","name":"run_command","args":{"CommandLine":"pytest tests/api"}}}' \
   | python3 .agents/scripts/pre-tool-guard.py
 [pre-tool-guard] OVERWRITE: 'pytest tests/api' -> 'pytest tests/api --tb=short -q'
 {"decision": "allow", "overwrite": {"CommandLine": "pytest tests/api --tb=short -q"}}
 
-# 3) 普通 push -> force_ask
+# 3) 일반 push -> force_ask
 $ echo '{"hookEventName":"PreToolUse","cwd":"/home/user/demo-app","stepIdx":18,"toolCall":{"id":"toolu_03","name":"run_command","args":{"CommandLine":"git push origin feat/hooks"}}}' \
   | python3 .agents/scripts/pre-tool-guard.py
-{"decision": "force_ask", "reason": "检测到外部副作用命令，需人工逐次确认：git push origin feat/hooks"}
+{"decision": "force_ask", "reason": "외부 부작용 명령 감지, 매번 수동 확인 필요: git push origin feat/hooks"}
 ```
 
 `overwrite`에는 반드시 기억해야 할 두 가지 런타임 동작이 있습니다.
@@ -303,33 +303,33 @@ TOOL_ERR="$(jq -r '.error // ""' <<<"$PAYLOAD")"
 CWD="$(jq -r '.cwd // ""' <<<"$PAYLOAD")"
 TARGET="$(jq -r '.toolCall.args.Path // ""' <<<"$PAYLOAD")"
 
-# 1. 工具本身失败时只记日志，不盲跑 lint
+# 1. 도구 자체가 실패한 경우 로그만 기록하고 lint를 무조건 실행하지 않음
 if [[ -n "$TOOL_ERR" ]]; then
   echo "[post-lint] skip failed call id=$TOOL_ID tool=$TOOL_NAME err=$TOOL_ERR" >&2
   printf '{}\n'
   exit 0
 fi
 
-# 2. 切到 payload 里的 cwd（而非 hooks.json 所在目录），所有输出打到 stderr
+# 2. (hooks.json 위치가 아닌) payload의 cwd로 이동하고, 모든 출력을 stderr로 전송
 if [[ -n "$CWD" && -d "$CWD" && "$TARGET" == *.py ]]; then
   echo "[post-lint] checking $TARGET in $CWD (id=$TOOL_ID)" >&2
   (cd "$CWD" && ruff check --fix "$TARGET" >&2) || true
 fi
 
-# 3. PostToolUse 协议要求 stdout 严格返回空 JSON 对象
+# 3. PostToolUse 프로토콜은 stdout에 빈 JSON 객체만 엄격히 반환할 것을 요구
 printf '{}\n'
 ```
 
 로컬에서 테스트 이벤트 2건을 입력해 `stdout`이 오염되지 않는지 검증합니다.
 
 ```bash
-# 工具正常完成
+# 도구 정상 완료
 $ echo '{"hookEventName":"PostToolUse","cwd":"/home/user/demo-app","stepIdx":6,"toolCall":{"id":"toolu_04","name":"edit_file","args":{"Path":"src/app.py"}}}' \
   | .agents/scripts/post-tool-lint.sh
 [post-lint] checking src/app.py in /home/user/demo-app (id=toolu_04)
 {}
 
-# 工具报错（带 error 字段）
+# 도구 오류 발생 (error 필드 포함)
 $ echo '{"hookEventName":"PostToolUse","cwd":"/home/user/demo-app","stepIdx":7,"error":"exit status 1","toolCall":{"id":"toolu_05","name":"run_command","args":{"CommandLine":"npm test"}}}' \
   | .agents/scripts/post-tool-lint.sh
 [post-lint] skip failed call id=toolu_05 tool=run_command err=exit status 1
@@ -358,25 +358,25 @@ CONT="$(jq -r '.continuationActive // false' <<<"$PAYLOAD")"
 EXEC_NUM="$(jq -r '.executionNum // 0' <<<"$PAYLOAD")"
 CWD="$(jq -r '.cwd // ""' <<<"$PAYLOAD")"
 
-# 1. 非正常结束（用户取消、报错、超限、其他 hook 终止）直接放行
+# 1. 비정상 종료(사용자 취소, 오류, 한도 초과, 다른 hook에 의한 중단) 시 즉시 통과
 if [[ "$REASON" != "NO_TOOL_CALL" ]]; then
   echo "[stop-gate] skip: terminationReason=$REASON" >&2
   jq -nc '{"decision":"stop"}'
   exit 0
 fi
 
-# 2. 防死循环：本轮已经由 Stop hook 续跑过，立刻放行
+# 2. 무한 루프 방지: 이번 턴이 이미 Stop hook으로 이어 실행된 경우 즉시 통과
 if [[ "$CONT" == "true" ]]; then
   echo "[stop-gate] skip: continuationActive=true (executionNum=$EXEC_NUM)" >&2
   jq -nc '{"decision":"stop"}'
   exit 0
 fi
 
-# 3. 切到 Agent 的 cwd 跑快速单测（所有输出重定向到 stderr）
+# 3. Agent의 cwd로 이동하여 빠른 단위 테스트 실행 (모든 출력을 stderr로 리다이렉션)
 if [[ -n "$CWD" && -d "$CWD" ]]; then
   if ! (cd "$CWD" && pytest -q --tb=short >&2); then
     echo "[stop-gate] test check failed in $CWD" >&2
-    jq -nc --arg r "验收门禁失败：单元测试未通过，请先定位并修复失败用例后再结束本轮。" \
+    jq -nc --arg r "검증 게이트 실패: 단위 테스트를 통과하지 못했습니다. 실패한 케이스를 먼저 파악하고 수정한 뒤 이번 턴을 종료하세요." \
       '{"decision":"continue","reason":$r}'
     exit 0
   fi
@@ -388,19 +388,19 @@ jq -nc '{"decision":"stop"}'
 세 가지 상태(최초 실패 시 가로채기, 재실행 후 서킷 브레이커 통과, 사용자 취소 시 통과)를 실측한 결과입니다.
 
 ```bash
-# 1) 首次正常结束但测试失败 -> 拦住并注入 reason 续跑
+# 1) 최초 정상 종료 시 테스트 실패 -> 차단하고 reason을 주입해 이어 실행
 $ echo '{"hookEventName":"Stop","cwd":"/tmp/demo","executionNum":0,"terminationReason":"NO_TOOL_CALL","fullyIdle":true,"continuationActive":false}' \
   | .agents/scripts/stop-test-gate.sh
 [stop-gate] test check failed in /tmp/demo
-{"decision":"continue","reason":"验收门禁失败：单元测试未通过，请先定位并修复失败用例后再结束本轮。"}
+{"decision":"continue","reason":"검증 게이트 실패: 단위 테스트를 통과하지 못했습니다. 실패한 케이스를 먼저 파악하고 수정한 뒤 이번 턴을 종료하세요."}
 
-# 2) 续跑一轮后再次走到 Stop（continuationActive: true）-> 熔断放行
+# 2) 한 턴 이어 실행한 뒤 다시 Stop 도달 (continuationActive: true) -> 서킷 브레이커로 통과
 $ echo '{"hookEventName":"Stop","cwd":"/tmp/demo","executionNum":1,"terminationReason":"NO_TOOL_CALL","fullyIdle":true,"continuationActive":true}' \
   | .agents/scripts/stop-test-gate.sh
 [stop-gate] skip: continuationActive=true (executionNum=1)
 {"decision":"stop"}
 
-# 3) 用户主动中断（USER_CANCELED）-> 绝不强行续跑
+# 3) 사용자가 직접 중단 (USER_CANCELED) -> 절대 강제로 이어 실행하지 않음
 $ echo '{"hookEventName":"Stop","cwd":"/tmp/demo","executionNum":0,"terminationReason":"USER_CANCELED","fullyIdle":true,"continuationActive":false}' \
   | .agents/scripts/stop-test-gate.sh
 [stop-gate] skip: terminationReason=USER_CANCELED

@@ -61,13 +61,13 @@ Scheduled Tasks는 Claude Code에 내장된 예약 작업 기능입니다. Linux
 **세 가지 작성법:**
 
 ```bash
-# 写法一：前导间隔——间隔放在最前面
+# 작성법 1: 선행 간격 — 주기를 맨 앞에 배치
 /loop 5m check if the deployment finished and tell me what happened
 
-# 写法二：尾部 every 子句——间隔放在最后面
+# 작성법 2: 후행 every 절 — 주기를 맨 뒤에 배치
 /loop check the build every 2 hours
 
-# 写法三：省略间隔——默认每 10 分钟执行一次
+# 작성법 3: 간격 생략 — 기본값으로 10분마다 실행
 /loop check the build status
 ```
 
@@ -86,7 +86,7 @@ Claude는 입력된 간격을 파싱해 cron 표현식으로 변환한 뒤, 실�
 **다른 명령어나 스킬을 반복 실행하기:**
 
 ```bash
-# 每 20 分钟自动 review 一次指定 PR
+# 20분마다 지정한 PR을 자동으로 review
 /loop 20m /review-pr 1234
 ```
 
@@ -97,10 +97,10 @@ Claude는 입력된 간격을 파싱해 cron 표현식으로 변환한 뒤, 실�
 일회성 알림에는 `/loop`를 쓸 필요 없이 자연어로 바로 요청하면 됩니다. Claude는 단 한 번만 실행되는 작업을 생성하고, 실행이 끝나면 자동으로 삭제합니다.
 
 ```bash
-# 写法一：指定具体时间
+# 작성법 1: 구체적인 시각 지정
 remind me at 3pm to push the release branch
 
-# 写法二：指定相对时间
+# 작성법 2: 상대 시간 지정
 in 45 minutes, check whether the integration tests passed
 ```
 
@@ -111,18 +111,18 @@ Claude는 cron 표현식을 사용해 트리거 시각을 정확한 시와 분�
 작업 관리 역시 자연어로 간편하게 할 수 있습니다.
 
 ```bash
-# 查看当前所有计划任务
+# 현재 예약된 모든 작업 조회
 what scheduled tasks do I have?
 
-# 取消某个任务（用描述性语言就行）
+# 특정 작업 취소(자연어로 설명하면 됨)
 cancel the deploy check job
 ```
 
 내부적으로 Claude는 세 가지 도구를 사용해 작업을 관리합니다. 원한다면 이 도구들을 직접 호출할 수도 있습니다.
 
 ```bash
-# 直接用 CronCreate 创建一个任务，精确控制 cron 表达式
-# 每天早上 9:07 检查 CI 状态
+# CronCreate로 작업을 직접 생성하여 cron 표현식 정밀 제어
+# 매일 오전 9:07에 CI 상태 확인
 CronCreate with cron: "7 9 * * *" prompt: "check CI status" recurring: true
 ```
 
@@ -184,7 +184,7 @@ CronCreate with cron: "7 9 * * *" prompt: "check CI status" recurring: true
 **비활성화 방법:**
 
 ```bash
-# 完全禁用 cron 调度器
+# cron 스케줄러 완전 비활성화
 export CLAUDE_CODE_DISABLE_CRON=1
 ```
 

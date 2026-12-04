@@ -40,7 +40,7 @@ cover: /img/ubuntu-gnome/06-devtools-cover.webp
 
 ```jsonc
 {
-  // 1. 主题与作用域限定高亮（用 "[Catppuccin Mocha]" 锁死作用域，避免日后切主题串色）
+  // 1. 테마 및 스코프 한정 하이라이트 ("[Catppuccin Mocha]"로 스코프를 고정해 추후 테마 전환 시 색상 간섭 방지)
   "workbench.colorTheme": "Catppuccin Mocha",
   "workbench.iconTheme": "material-icon-theme",
   "catppuccin.accentColor": "blue",
@@ -51,7 +51,7 @@ cover: /img/ubuntu-gnome/06-devtools-cover.webp
     }
   },
 
-  // 2. 排版、光标动效与大文件保护
+  // 2. 타이포그래피, 커서 애니메이션 및 대용량 파일 보호
   "editor.fontFamily": "'Sarasa Term SC Nerd', 'JetBrains Mono', Consolas, monospace",
   "editor.fontLigatures": true,
   "editor.fontSize": 16,
@@ -63,15 +63,15 @@ cover: /img/ubuntu-gnome/06-devtools-cover.webp
   "editor.renderWhitespace": "boundary",
   "editor.largeFileOptimizations": true,
 
-  // 3. 内置终端性能与对比度兜底
+  // 3. 내장 터미널 성능 및 대비 안전장치
   "terminal.integrated.fontFamily": "'Sarasa Term SC Nerd', monospace",
   "terminal.integrated.gpuAcceleration": "on",
   "terminal.integrated.minimumContrastRatio": 4.5,
 
-  // 4. Markdown 预览暗色对齐（如安装了 Markdown Preview Enhanced）
+  // 4. Markdown 미리보기 다크 테마 정렬 (Markdown Preview Enhanced 설치 시)
   "markdown-preview-enhanced.previewTheme": "github-dark.css",
 
-  // 5. 双端 C/C++ 统一交由 clangd + clang-format（禁用 C_Cpp 内置引擎避免双份诊断打架）
+  // 5. 양쪽 환경의 C/C++을 clangd + clang-format으로 통일 (이중 진단 충돌 방지를 위해 C_Cpp 내장 엔진 비활성화)
   "C_Cpp.intelliSenseEngine": "disabled",
   "C_Cpp.autocomplete": "disabled",
   "C_Cpp.formatting": "disabled",
@@ -103,13 +103,13 @@ cover: /img/ubuntu-gnome/06-devtools-cover.webp
 `tmux`를 꾸미기 위해 TPM과 수많은 Shell 플러그인을 얹는 경우가 많지만, 유지보수 계층이 하나 더 늘어나고 상태 바를 갱신할 때마다 여러 자식 프로세스를 fork하게 됩니다. 사실 순수 네이티브 `~/.tmux.conf` 파일 하나만으로(외부 플러그인 없음, 기동 오버헤드 없음, **tmux 3.2a / 3.4** 호환) **Catppuccin Mocha 캡슐형 상태 바 + Vim 9 트루컬러/물결 밑줄 패스스루 + 로컬/SSH 듀얼 채널 클립보드**를 모두 구현할 수 있습니다.
 
 ```tmux
-# ~/.tmux.conf（零插件原生方案，兼容 tmux 3.2a / 3.4）
+# ~/.tmux.conf (무플러그인 네이티브 구성, tmux 3.2a / 3.4 호환)
 
-# ─── 前缀键 ───────────────────────────────────────────────
+# ─── 프리픽스 키 ─────────────────────────────────────────────
 set -g prefix C-b
 bind C-b send-prefix
 
-# ─── 基础与真彩色 / 弯波浪线透传（确保 tmux 内 Vim 9 + coc.nvim 零降级）───
+# ─── 기본 설정 및 트루컬러 / 물결 밑줄 패스스루 (tmux 내부 Vim 9 + coc.nvim 무손실 보장) ───
 set -g default-terminal "tmux-256color"
 set -as terminal-features ",xterm-256color:RGB"
 set -ga terminal-overrides ",*256col*:Tc"
@@ -125,8 +125,8 @@ setw -g pane-base-index 1
 set -g renumber-windows on
 set -g set-titles on
 
-# ─── 高频分屏与无前缀切换快捷键 ────────────────────────────
-bind r source-file ~/.tmux.conf \; display "tmux 配置已重载"
+# ─── 자주 쓰는 화면 분할 및 프리픽스 없는 전환 단축키 ────────────
+bind r source-file ~/.tmux.conf \; display "tmux 설정을 다시 불러왔습니다"
 bind | split-window -h -c "#{pane_current_path}"
 bind - split-window -v -c "#{pane_current_path}"
 bind c new-window -c "#{pane_current_path}"
@@ -143,7 +143,7 @@ bind -n M-Down select-pane -D
 bind -n S-Left previous-window
 bind -n S-Right next-window
 
-# ─── 复制模式与系统剪贴板双通道兼容（本地 X11 走 xclip，SSH 无 $DISPLAY 回退 OSC 52）───
+# ─── 복사 모드 및 시스템 클립보드 이중 채널 호환 (로컬 X11은 xclip, SSH 무 $DISPLAY 환경은 OSC 52 폴백) ───
 setw -g mode-keys vi
 set -g set-clipboard on
 bind -T copy-mode-vi v send-keys -X begin-selection
@@ -151,7 +151,7 @@ if-shell "command -v xclip >/dev/null 2>&1 && [ -n \"\$DISPLAY\" ]" \
   "bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel 'xclip -in -selection clipboard'" \
   "bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel"
 
-# ─── Catppuccin Mocha 原生胶囊状态栏（需 Nerd Font，按下 Ctrl+B 时左侧胶囊变桃橙色 #fab387）───
+# ─── Catppuccin Mocha 네이티브 캡슐 상태 표시줄 (Nerd Font 필요, Ctrl+B 입력 시 좌측 캡슐이 피치 오렌지 #fab387로 변경) ───
 set -g status-position bottom
 set -g status-interval 5
 set -g status-justify left
@@ -167,7 +167,7 @@ set -g window-status-separator " "
 setw -g window-status-format "#[fg=#313244,bg=#181825]#[fg=#a6adc8,bg=#313244]#I:#W#[fg=#313244,bg=#181825]"
 setw -g window-status-current-format "#[fg=#a6e3a1,bg=#181825]#[fg=#1e1e2e,bg=#a6e3a1,bold]#I:#W#[fg=#a6e3a1,bg=#181825]"
 
-# ─── 面板边框与命令行提示样式 ──────────────────────────────
+# ─── 패널 테두리 및 명령줄 프롬프트 스타일 ────────────────────
 set -g pane-border-style "fg=#313244"
 set -g pane-active-border-style "fg=#89b4fa"
 set -g message-style "bg=#313244,fg=#89b4fa,bold"
@@ -184,10 +184,10 @@ setw -g mode-style "bg=#45475a,fg=#cdd6f4,bold"
 **빠른 검증**:
 
 ```bash
-# 重载配置（或在 tmux 内按 Ctrl+B 后按 r）
+# 설정 다시 불러오기 (또는 tmux 내부에서 Ctrl+B 후 r 입력)
 tmux source-file ~/.tmux.conf
 
-# 在 tmux 内验证 24-bit 真彩色与红色弯波浪下划线透传
+# tmux 내부에서 24-bit 트루컬러 및 빨간색 물결 밑줄 패스스루 검증
 printf '\x1b[4:3m\x1b[58:2::243:139:168mCurly Undercurl OK\x1b[59m\x1b[4:0m\n'
 ```
 
@@ -206,11 +206,11 @@ Ubuntu 22.04 / 24.04 공식 `apt` 저장소의 터미널 도구들은 버전이 
 ```bash
 mkdir -p ~/.local/bin ~/.config/delta ~/.config/bat
 
-# 下载官方 Catppuccin delta 配色清单
+# 공식 Catppuccin delta 테마 팔레트 다운로드
 curl -fsSL https://raw.githubusercontent.com/catppuccin/delta/main/catppuccin.gitconfig \
   -o ~/.config/delta/catppuccin.gitconfig
 
-# 统一 bat 主题为内置 Catppuccin Mocha（与 delta 的 syntax-theme 严丝合缝）
+# bat 테마를 내장 Catppuccin Mocha로 통일 (delta의 syntax-theme과 완벽히 일치)
 cat > ~/.config/bat/config << 'EOF'
 # Modern dark bat configuration
 --theme="Catppuccin Mocha"
@@ -286,7 +286,7 @@ if command -v fzf >/dev/null 2>&1; then
 fi
 
 if command -v zoxide >/dev/null 2>&1; then
-  # 先清掉 Oh-My-Zsh 旧 zsh-z 插件可能遗留的 alias z='zshz 2>&1'，避免遮蔽 zoxide 函数
+  # Oh-My-Zsh 구형 zsh-z 플러그인이 남긴 alias z='zshz 2>&1'을 먼저 제거하여 zoxide 함수 가림 방지
   unalias z 2>/dev/null
   eval "$(zoxide init zsh)"
 fi
@@ -307,9 +307,9 @@ fi
 
 ```bash
 source ~/.zshrc
-# 确认 z 由 zoxide 函数接管（预期输出 z: function，而不是 alias）
+# z가 zoxide 함수로 제어되는지 확인 (alias가 아닌 z: function 출력이 정상)
 whence -w z
-# 在任意有改动的 Git 仓库验证 delta 生效
+# 변경 사항이 있는 임의의 Git 저장소에서 delta 적용 여부 검증
 git diff
 ```
 
@@ -328,7 +328,7 @@ git diff
 @import url('./catppuccin/catppuccin-base.css');
 @import url('./catppuccin/mocha.css');
 
-/* 对齐系统桌面与代码字体：Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd */
+/* 시스템 데스크톱 및 코드 폰트 정렬: Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd */
 :root {
   --font-family-sans: "Inter", "HarmonyOS Sans SC", "Noto Sans CJK SC", sans-serif;
   --font-family-mono: "Sarasa Term SC Nerd", "JetBrains Mono", monospace;
@@ -408,7 +408,7 @@ dconf write /org/gnome/gedit/preferences/editor/scheme "'catppuccin-mocha'"
 ### 1. 변경 전 원클릭 스냅샷 및 무손실 롤백
 
 ```bash
-# 一键备份
+# 원클릭 백업
 BACKUP_DIR=~/.local/share/devtools-beautify-backup
 mkdir -p "$BACKUP_DIR"
 cp -a ~/.tmux.conf ~/.gitconfig ~/.zshrc ~/.config/bat/config "$BACKUP_DIR/" 2>/dev/null || true
@@ -417,7 +417,7 @@ cp -a ~/.config/Cursor/User/settings.json "$BACKUP_DIR/cursor-settings.json" 2>/
 dconf dump /apps/guake/ > "$BACKUP_DIR/guake.dconf" 2>/dev/null || true
 dconf dump /org/gnome/gedit/ > "$BACKUP_DIR/gedit.dconf" 2>/dev/null || true
 
-# 需要局部或整体回滚时，按需还原对应文件与 dconf 即可：
+# 부분 또는 전체 롤백이 필요할 때 해당 파일과 dconf만 선택적으로 복원하면 됨:
 # cp -a "$BACKUP_DIR/.tmux.conf" ~/.tmux.conf && tmux source-file ~/.tmux.conf
 # dconf load /apps/guake/ < "$BACKUP_DIR/guake.dconf"
 # dconf load /org/gnome/gedit/ < "$BACKUP_DIR/gedit.dconf"
@@ -428,7 +428,7 @@ dconf dump /org/gnome/gedit/ > "$BACKUP_DIR/gedit.dconf" 2>/dev/null || true
 정적 바이너리(`~/.local/bin/{delta,fzf,fd,zoxide,bat}`)와 모든 설정 파일이 사용자 디렉터리에 있고 `~/.tmux.conf` 역시 **tmux 3.2a (22.04)**와 **tmux 3.4 (24.04)** 사이에서 차이 없이 호환되므로, 머신을 교체하거나 두 대를 맞출 때는 아래 경로들만 동기화하고 `source ~/.zshrc`를 실행하면 끝납니다.
 
 ```bash
-# 示例：保持家目录相对层级同步到另一台 Ubuntu 开发机（将 <remote-host> 替换为目标主机名）
+# 예시: 홈 디렉터리 상대 구조를 유지한 채 다른 Ubuntu 개발 머신으로 동기화 (<remote-host>를 대상 호스트명으로 치환)
 (cd ~ && rsync -avzR \
   .tmux.conf \
   .gitconfig \

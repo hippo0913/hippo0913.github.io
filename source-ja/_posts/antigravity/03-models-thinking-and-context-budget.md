@@ -66,10 +66,10 @@ cover: /img/antigravity/03-models-context-cover.webp
 `agy` では起動時に `--effort` またはモデル名のサフィックスで指定できるほか、セッションの途中でも `/effort <レベル>` を入力してリアルタイムに切り替えられます。
 
 ```bash
-# 方式一：拆开传 --model 和 --effort
+# 方法1：--model と --effort を分けて指定
 agy --model gemini-4-neon --effort high
 
-# 方式二：直接用 agy models 里带档位后缀的完整 ID
+# 方法2：agy models に表示されるレベル接尾辞付きの完全な ID をそのまま指定
 agy --model gemini-4-neon-xhigh --mode plan
 ```
 

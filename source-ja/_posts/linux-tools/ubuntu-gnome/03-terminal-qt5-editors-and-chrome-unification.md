@@ -387,7 +387,7 @@ VS Code と Cursor はそれぞれ独立した拡張機能ディレクトリを�
 code --install-extension catppuccin.catppuccin-vsc
 code --install-extension pkief.material-icon-theme
 
-# Cursor（如已安装 cursor CLI）
+# Cursor（cursor CLI をインストール済みの場合）
 cursor --install-extension catppuccin.catppuccin-vsc
 cursor --install-extension pkief.material-icon-theme
 ```
@@ -403,7 +403,7 @@ VS Code のユーザー設定は `~/.config/Code/User/settings.json`、Cursor �
 最も安全な方法は、まず元ファイルをバックアップしたうえで、エディタ内から以下の検証済み項目だけをマージすることです（既存のコメントや他プラグイン設定は一切触りません）。
 
 ```bash
-# 改前顺手备份
+# 変更前についでにバックアップ
 cp ~/.config/Code/User/settings.json ~/.config/Code/User/settings.json.bak 2>/dev/null || true
 cp ~/.config/Cursor/User/settings.json ~/.config/Cursor/User/settings.json.bak 2>/dev/null || true
 ```
@@ -619,10 +619,10 @@ echo "     $0 --restore --profile $PROFILE"
 ```bash
 chmod +x ~/.local/bin/apply-chrome-theme.sh
 
-# 1. 先完全关闭 Chrome，再执行应用
+# 1. 先に Chrome を完全終了してから適用を実行
 ~/.local/bin/apply-chrome-theme.sh
 
-# 如需随时回滚（同样先关闭 Chrome）
+# いつでもロールバック可能（同様に先に Chrome を終了）
 ~/.local/bin/apply-chrome-theme.sh --restore
 ```
 

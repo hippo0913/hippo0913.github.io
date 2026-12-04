@@ -66,11 +66,11 @@ if [ -f "$BDIR/terminator/config" ]; then
   mkdir -p "$HOME/.config/terminator"
   cp -a "$BDIR/terminator/config" "$HOME/.config/terminator/config"
 fi
-echo "已从 $BDIR 恢复 GNOME / GTK / Terminator 配置，建议执行 nautilus -q 或重新登录。"
+echo "Configuration GNOME / GTK / Terminator restaurée depuis $BDIR ; il est conseillé d'exécuter nautilus -q ou de vous reconnecter."
 EOF
 
 chmod +x "$BDIR/restore.sh"
-echo "快照完成：$BDIR"
+echo "Instantané terminé : $BDIR"
 ```
 
 Enregistrez ce script sous le nom `backup-desktop.sh` et exécutez-le une première fois : vous disposez désormais d'un filet de sécurité pour revenir en arrière à tout moment.
@@ -90,9 +90,9 @@ Issu du dépôt `vinceliuice/Fluent-gtk-theme`, ses coins arrondis et ses fins l
 ```bash
 git clone --depth=1 https://github.com/vinceliuice/Fluent-gtk-theme.git /tmp/Fluent-gtk-theme
 cd /tmp/Fluent-gtk-theme
-# 22.04 安装圆角暗色主题到 ~/.themes/
+# Ubuntu 22.04 : installer le thème sombre aux coins arrondis dans ~/.themes/
 ./install.sh -c dark --tweaks round
-# 24.04 如需同步接入 GTK4 / libadwaita，可追加 -l 参数
+# Ubuntu 24.04 : ajouter l'option -l pour synchroniser également GTK4 / libadwaita
 ```
 
 **2. Thème d'icônes : `Colloid-Dark` (dossiers bleu ciel classiques par défaut)**
@@ -114,18 +114,18 @@ Téléchargez `Bibata-Modern-Ice.tar.xz` depuis les Releases de `ful1e5/Bibata_C
 Une fois les trois composants installés, appliquez d'un seul bloc le thème sombre, les icônes, le curseur et la configuration du Dock flottant avec `gsettings` :
 
 ```bash
-# 启用暗色偏好与三件套
+# Activer la préférence sombre et le trio de thèmes
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface gtk-theme 'Fluent-round-Dark'
 gsettings set org.gnome.desktop.interface icon-theme 'Colloid-Dark'
 gsettings set org.gnome.desktop.interface cursor-theme 'Bibata-Modern-Ice'
 gsettings set org.gnome.desktop.interface cursor-size 32
 
-# 启用 User Themes 并应用 Shell 主题
+# Activer User Themes et appliquer le thème Shell
 gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com
 gsettings set org.gnome.shell.extensions.user-theme name 'Fluent-round-Dark'
 
-# Dash to Dock 悬浮冷灰半透胶囊参数
+# Paramètres de la capsule flottante gris froid semi-transparente pour Dash to Dock
 DOCK="org.gnome.shell.extensions.dash-to-dock"
 gsettings set $DOCK dock-position 'BOTTOM'
 gsettings set $DOCK extend-height false
@@ -167,26 +167,26 @@ Créez ensuite `~/Pictures/Wallpapers/Sunset/sunset-dynamic.xml` dans le même r
     <second>00</second>
   </starttime>
 
-  <!-- 06:00 - 17:30：白天暖色平静海面 (11.5h = 41400s) -->
+  <!-- 06:00 - 17:30 : mer calme aux tons chauds de jour (11.5h = 41400s) -->
   <static>
     <duration>41400.0</duration>
     <file>/home/<user>/Pictures/Wallpapers/Sunset/sunset-calm-sea.jpg</file>
   </static>
 
-  <!-- 17:30 - 18:30：黄昏日落平滑过渡 (1h = 3600s) -->
+  <!-- 17:30 - 18:30 : transition douce au coucher du soleil (1h = 3600s) -->
   <transition type="overlay">
     <duration>3600.0</duration>
     <from>/home/<user>/Pictures/Wallpapers/Sunset/sunset-calm-sea.jpg</from>
     <to>/home/<user>/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg</to>
   </transition>
 
-  <!-- 18:30 - 05:30：夜晚蓝紫暮色海岛 (11h = 39600s) -->
+  <!-- 18:30 - 05:30 : île nocturne aux tons bleu-violet (11h = 39600s) -->
   <static>
     <duration>39600.0</duration>
     <file>/home/<user>/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg</file>
   </static>
 
-  <!-- 05:30 - 06:00：清晨破晓过渡回白天 (0.5h = 1800s) -->
+  <!-- 05:30 - 06:00 : transition de l'aube vers le jour (0.5h = 1800s) -->
   <transition type="overlay">
     <duration>1800.0</duration>
     <from>/home/<user>/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg</from>
@@ -267,7 +267,7 @@ dconf write /org/gnome/shell/extensions/blur-my-shell/hacks-level 3
 # --- Ubuntu 24.04 (Blur my Shell v78) ---
 dconf write /org/gnome/shell/extensions/blur-my-shell/applications/opacity 205
 dconf write /org/gnome/shell/extensions/blur-my-shell/applications/dynamic-opacity false
-# v78 的 sigma=30 与 brightness=0.6 位于 Extension Manager -> Blur my Shell -> Pipelines -> pipeline_default
+# Dans la v78, sigma=30 et brightness=0.6 se trouvent dans Extension Manager -> Blur my Shell -> Pipelines -> pipeline_default
 ```
 
 {% note info %}
@@ -284,13 +284,13 @@ Si, dans votre copie locale de la v47, l'instanciation `new Clutter.Actor({ ... 
 
 ```javascript
 // ~/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/components/applications.js
-// 确保创建模糊容器时与 set_window_opacity() 中的过滤名严格一致
+// Veiller à utiliser exactement le même nom de filtre que dans set_window_opacity() lors de la création du conteneur de flou
 let blur_actor = new Clutter.Actor({
     name: "blur-actor",
-    // ...保留原有属性
+    // ... conserver les propriétés existantes
 });
 
-// set_window_opacity() 内通过 child.name !== "blur-actor" 保护模糊层不被错误降透
+// Dans set_window_opacity(), child.name !== "blur-actor" empêche de réduire à tort l'opacité de la couche de flou
 ```
 
 Après modification, sous session X11, appuyez sur `Alt + F2`, tapez `r` puis `Entrée` pour recharger à chaud GNOME Shell (pensez à revérifier ce fichier après toute mise à jour de l'extension dans Extension Manager).
@@ -313,10 +313,10 @@ J'utilise quotidiennement deux gestionnaires de fichiers : **Nautilus** (simple 
 Plutôt que de deviner à l'aveugle dans le CSS, interrogeons directement la pile X11 avec trois outils bas niveau :
 
 ```bash
-# 1. 分别点击 Nautilus 和 Nemo 窗口，读取 X11 WM_CLASS（注意第二段 res_class）
+# 1. Cliquer successivement sur les fenêtres Nautilus et Nemo pour lire le WM_CLASS X11 (observer le second segment res_class)
 xprop WM_CLASS
 
-# 2. 分别点击两个窗口，查看 X11 颜色深度（24-bit 实底 vs 32-bit ARGB 透明通道）
+# 2. Cliquer sur les deux fenêtres pour vérifier la profondeur de couleur X11 (fond opaque 24 bits vs canal alpha ARGB 32 bits)
 xwininfo | grep -E "Window id:|Depth:"
 ```
 
@@ -408,7 +408,7 @@ Sous Ubuntu 24.04, Nautilus 46 repose sur GTK4 / libadwaita ; après installatio
 La bonne pratique consiste à sauvegarder le lien symbolique, puis à le remplacer par un fichier standard qui importe le CSS d'origine via `@import` avant d'appliquer les surcharges opaques sur `.nautilus-window` :
 
 ```bash
-# 先备份原软链接（若是软链则移走原链接，不动主题目录里的本体）
+# Sauvegarder d'abord le lien symbolique d'origine (déplacer le lien sans toucher à la cible dans le répertoire du thème)
 if [ -L "$HOME/.config/gtk-4.0/gtk.css" ]; then
   cp -P "$HOME/.config/gtk-4.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css.symlink.bak"
   rm "$HOME/.config/gtk-4.0/gtk.css"
@@ -420,7 +420,7 @@ Créez ensuite `~/.config/gtk-4.0/gtk.css` (là encore, `@import url()` en CSS n
 ```css
 @import url("file:///home/<user>/.themes/Fluent-round-Dark/gtk-4.0/gtk.css");
 
-/* 覆写 Nautilus 46 半透底色为不透明实底，消除与 Blur my Shell 的双重透明叠加 */
+/* Remplacer le fond semi-transparent de Nautilus 46 par un fond opaque afin d'éliminer la double transparence avec Blur my Shell */
 window.nautilus-window,
 window.nautilus-window.background {
   background-color: #303030;
@@ -474,7 +474,7 @@ Le rendu passe de `RGB(241, 185, 158)` à `RGB(90, 77, 71)`, quasi confondu avec
 Si un réglage ne vous convient pas et que vous souhaitez retrouver exactement l'état antérieur, exécutez simplement le script de restauration généré à la section 1 :
 
 ```bash
-# 将 <timestamp> 替换为实际生成的备份时间戳目录
+# Remplacer <timestamp> par le nom réel du répertoire de sauvegarde horodaté
 ~/.local/share/desktop-theme-backup-<timestamp>/restore.sh
 nautilus -q
 ```

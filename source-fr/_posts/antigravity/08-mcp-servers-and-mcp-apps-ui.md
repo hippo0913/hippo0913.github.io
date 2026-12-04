@@ -93,13 +93,13 @@ Deux autres subtilités bien pratiques à retenir :
 Voici trois commandes réelles parmi les plus utiles :
 
 ```bash
-# 1. 本地 Stdio：用 npx 拉起文件系统 MCP
+# 1. Stdio local : lancer le serveur MCP système de fichiers via npx
 agy mcp add fs npx -y @modelcontextprotocol/server-filesystem /work
 
-# 2. 远程 Streamable HTTP：-H 必须写在 <name> 前面，https 自动识别为 http 类型
+# 2. Streamable HTTP distant : -H doit précéder <name>, et https est automatiquement détecté comme type http
 agy mcp add -H "Authorization: Bearer YOUR_TOKEN" api https://example.com/mcp
 
-# 3. 带环境变量的容器化 Stdio：-e 在前，命令参数含 -i 时用 -- 隔离
+# 3. Stdio conteneurisé avec variables d'environnement : -e en premier, séparer avec -- si la commande contient -i
 agy mcp add -e GITHUB_TOKEN=ghp_xxx gh -- docker run -i ghcr.io/github/mcp
 ```
 
@@ -186,10 +186,10 @@ Prenons un exemple en style Python FastMCP regroupant au même endroit l'intégr
 ```python
 APP_URI = "ui://tasks/app.html"
 
-# 1. 仅在对话流中内嵌渲染
+# 1. Rendu intégré uniquement dans le fil de conversation
 INLINE = {"ui": {"resourceUri": APP_URI}}
 
-# 2. 同时挂载到侧边栏 "+" 菜单与左侧全局导航
+# 2. Monter simultanément dans le menu "+" de la barre latérale et la navigation globale à gauche
 PANE = {
     "ui": {"resourceUri": APP_URI},
     "com.google.antigravity/ui": {
@@ -200,7 +200,7 @@ PANE = {
     },
 }
 
-# 3. 仅允许前端 UI 回调，对模型完全隐藏
+# 3. Autoriser uniquement les callbacks UI frontend, totalement masqué au modèle
 APP_ONLY = {"ui": {"visibility": ["app"]}}
 
 mcp.tool(title="Create a task board", meta=INLINE)(create_board)
@@ -250,7 +250,7 @@ import {
 
 const app = new App({ name: 'Tasks', version: '1.0.0' }, {});
 
-// 必须在 connect() 之前注册，否则握手完成后瞬间推送的入参和结果会漏接
+// Doit être enregistré avant connect(), sinon les arguments et résultats poussés juste après le handshake seront manqués
 app.ontoolinput = ({ arguments: args }) => renderLoading(args);
 app.ontoolresult = (result) => render(result.structuredContent);
 app.onhostcontextchanged = (ctx) => {

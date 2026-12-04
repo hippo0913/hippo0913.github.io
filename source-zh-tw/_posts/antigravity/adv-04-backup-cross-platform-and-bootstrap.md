@@ -172,7 +172,7 @@ def restore_file(src: Path, dest: Path, *, templated: bool, replacements: list[t
 ```python
 import base64, hashlib, subprocess
 
-# 仅提取公钥写入 manifest.json，私钥不落盘直接丢弃
+# 僅擷取公鑰寫入 manifest.json，私鑰不落磁碟直接丟棄
 priv = subprocess.check_output(["openssl", "genrsa", "2048"], stderr=subprocess.DEVNULL)
 pub_der = subprocess.check_output(["openssl", "rsa", "-pubout", "-outform", "DER"], input=priv, stderr=subprocess.DEVNULL)
 b64_key = base64.b64encode(pub_der).decode("ascii")
@@ -226,10 +226,10 @@ sequenceDiagram
 `init.sh` 支援 `--target DIR` 和 `--skip-npm`，專門用來在 `/tmp` 空目錄裡反覆演練驗證（**沒演練過的備份等於沒備份**）：
 
 ```bash
-# 模拟一台已有本机工作区和主机名的 macOS 机器还原
+# 模擬一台已有本機工作區與主機名稱的 macOS 機器還原
 python3 sync.py restore --target /tmp/test-cross-machine --node-bin /opt/homebrew/bin/node
 
-# 跑两遍 init.sh 确认幂等性（.zshrc 不会重复追加、权限 700/600/755 准确）
+# 執行兩次 init.sh 確認冪等性（.zshrc 不會重複附加、權限 700/600/755 準確）
 ./init.sh --target /tmp/test-restore --skip-npm
 ./init.sh --target /tmp/test-restore --skip-npm
 ```

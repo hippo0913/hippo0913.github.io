@@ -417,7 +417,7 @@ Here is a simplified version of the `.claude/settings.json` I use in this blog r
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "cd $CLAUDE_PROJECT_DIR && hexo clean && hexo generate 2>&1 | tail -5 || { echo 'Hexo 构建失败，禁止提交' >&2; exit 2; }"
+            "command": "cd $CLAUDE_PROJECT_DIR && hexo clean && hexo generate 2>&1 | tail -5 || { echo 'Hexo build failed; commit blocked' >&2; exit 2; }"
           }
         ]
       }

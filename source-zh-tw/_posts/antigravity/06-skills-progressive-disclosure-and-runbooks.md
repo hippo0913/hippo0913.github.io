@@ -203,7 +203,7 @@ description: >-
 #!/usr/bin/env bash
 set -euo pipefail
 
-# 用仓库根目录定位，避免在不同子目录调用时路径失效
+# 以儲存庫根目錄定位，避免在不同子目錄呼叫時路徑失效
 REPO_ROOT="$(git rev-parse --show-toplevel)"
 MIG_DIR="${REPO_ROOT}/migrations"
 

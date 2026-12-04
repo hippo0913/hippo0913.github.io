@@ -165,7 +165,7 @@ Voici un script Python Workflow directement adaptable. Il commence par récupér
 ```python
 import json
 
-# 1. 先检查本次工作流启动前主对话里是否有报错的命令，省得重复跑
+# 1. Vérifier d'abord si la conversation principale contient des commandes en erreur avant de lancer ce workflow, pour éviter de les relancer
 phase("Discover")
 failed_steps = await trajectory(tools=["run_command"], last=15)
 recent_errors = [
@@ -176,7 +176,7 @@ log(f"Captured {len(recent_errors)} failed command output(s) from trajectory")
 
 target_dir = args.get("dir", "src/")
 files = await agent(
-    f"列出 {target_dir} 下与当前改动直接相关的核心源码文件路径，最多 12 个，仅返回路径数组。",
+    f"Lister les chemins des fichiers sources principaux dans {target_dir} directement liés aux changements actuels (12 max), en renvoyant uniquement un tableau de chemins.",
     schema={"type": "array", "items": {"type": "string"}},
     role="Discover changed files",
     type_name="research",
@@ -184,7 +184,7 @@ files = await agent(
 )
 log(f"Discovered {len(files)} file(s): {files}")
 
-# 2. 按文件并发扇出审查：用 flash 控成本，强制结构化 JSON 输出
+# 2. Revue parallèle par fichier (fan-out) : utiliser flash pour maîtriser les coûts et imposer une sortie JSON structurée
 phase("Review")
 review_schema = {
     "type": "object",
@@ -199,7 +199,7 @@ review_schema = {
 reviews = await parallel(
     files,
     lambda f: agent(
-        f"审查文件 {f} 的并发安全、错误处理和边界条件。没有问题时 severity 填 none、issues 填空数组。",
+        f"Examiner le fichier {f} pour la sûreté concurrentielle, la gestion des erreurs et les cas limites. S'il n'y a aucun problème, définir severity sur none et issues sur un tableau vide.",
         schema=review_schema,
         role=f"Review {f}",
         type_name="research",
@@ -210,17 +210,17 @@ reviews = await parallel(
 high_risk = [r for r in reviews if r["severity"] == "high"]
 log(f"High-severity files: {len(high_risk)} / {len(reviews)}")
 
-# 3. 有状态主审：同一上下文里先聚合高危项，再结合报错日志给修复优先级
+# 3. Relecteur principal avec état : agréger d'abord les points critiques dans un même contexte, puis prioriser les correctifs selon les logs d'erreur
 phase("Verify")
 reviewer = agent(
-    "你是资深代码评审负责人，只关注可复现的真实缺陷，不提风格吹毛求疵。",
+    "Vous êtes responsable senior de revue de code : concentrez-vous uniquement sur les défauts réels et reproductibles, sans pinailler sur le style.",
     role="Lead Reviewer",
     type_name="research",
 )
 
 summary = await reviewer(
-    f"以下是各文件审查结果：{json.dumps(high_risk, ensure_ascii=False)}\n"
-    f"请去重合并真正阻断发布的缺陷清单。",
+    f"Voici les résultats de revue par fichier : {json.dumps(high_risk, ensure_ascii=False)}\n"
+    f"Veuillez dédupliquer et fusionner la liste des défauts réellement bloquants pour la mise en production.",
     schema={
         "type": "object",
         "properties": {
@@ -233,8 +233,8 @@ summary = await reviewer(
 
 if not summary["pass_gate"] and recent_errors:
     plan = await reviewer(
-        f"结合主对话最近的命令报错日志：{recent_errors}\n"
-        "给出按优先级排序的最小修复步骤。",
+        f"En tenant compte des récents logs d'erreur de commande de la conversation principale : {recent_errors}\n"
+        "Fournir les étapes de correction minimales triées par priorité.",
         schema={"type": "array", "items": {"type": "string"}},
     )
     log("Recommended fix order:", json.dumps(plan, ensure_ascii=False))

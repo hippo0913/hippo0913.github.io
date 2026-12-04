@@ -97,8 +97,8 @@ apk add libgcc libstdc++ ripgrep
 **驗證安裝是否成功：**
 
 ```bash
-claude          # 启动交互式界面
-claude doctor   # 详细检查安装和配置状态
+claude          # 啟動互動式介面
+claude doctor   # 詳細檢查安裝與設定狀態
 ```
 
 `claude doctor` 會檢查二進位檔完整性、Shell 設定、網路連線狀態、驗證狀態等，是排除問題的第一步。
@@ -137,9 +137,9 @@ claude doctor   # 详细检查安装和配置状态
 **手動更新與安裝特定版本：**
 
 ```bash
-claude update                                          # 手动更新到最新
-curl -fsSL https://claude.ai/install.sh | bash -s stable   # 安装 stable 渠道版本
-curl -fsSL https://claude.ai/install.sh | bash -s 1.0.58   # 安装指定版本号
+claude update                                          # 手動更新到最新
+curl -fsSL https://claude.ai/install.sh | bash -s stable   # 安裝 stable 通道版本
+curl -fsSL https://claude.ai/install.sh | bash -s 1.0.58   # 安裝指定版本號
 ```
 
 **二進位檔完整性驗證：** 每個版本發布時都會附上 `manifest.json`，包含所有平台二進位檔的 SHA256 校驗碼。該 manifest 使用 Anthropic 的 GPG 金鑰簽章，驗證簽章即可間接確認所有二進位檔的完整性。各平台也支援原生程式碼簽章驗證：
@@ -151,28 +151,28 @@ curl -fsSL https://claude.ai/install.sh | bash -s 1.0.58   # 安装指定版本�
 **解除安裝：**
 
 ```bash
-# 原生安装卸载（macOS / Linux / WSL）
+# 原生安裝移除（macOS / Linux / WSL）
 rm -f ~/.local/bin/claude && rm -rf ~/.local/share/claude
 
 # Windows PowerShell
 Remove-Item -Path "$env:USERPROFILE\.local\bin\claude.exe" -Force
 Remove-Item -Path "$env:USERPROFILE\.local\share\claude" -Recurse -Force
 
-# Homebrew 卸载
+# Homebrew 移除
 brew uninstall --cask claude-code
 
-# WinGet 卸载
+# WinGet 移除
 winget uninstall Anthropic.ClaudeCode
 
-# 如果之前用过 npm，也要清掉
+# 如果之前用過 npm，也要清掉
 npm uninstall -g @anthropic-ai/claude-code
 ```
 
 如果想徹底清除所有設定檔（包含對話紀錄、自訂 prompt、專案層級設定），還需額外刪除：
 
 ```bash
-rm -rf ~/.claude ~/.claude.json   # 全局配置和对话历史
-rm -rf .claude .mcp.json          # 项目级配置（在项目目录下执行）
+rm -rf ~/.claude ~/.claude.json   # 全域設定與對話歷史
+rm -rf .claude .mcp.json          # 專案級設定（在專案目錄下執行）
 ```
 
 **注意：** `~/.claude/` 目錄裡存放了你的所有對話紀錄、自訂指令與權限設定。解除安裝前若需保留，請先備份再刪除。
@@ -190,14 +190,14 @@ rm -rf .claude .mcp.json          # 项目级配置（在项目目录下执行�
 解決步驟：
 
 ```bash
-# 1. 先装原生版本
+# 1. 先裝原生版本
 curl -fsSL https://claude.ai/install.sh | bash
 
-# 2. 彻底卸载 npm 版本
+# 2. 徹底移除 npm 版本
 npm uninstall -g @anthropic-ai/claude-code
 
-# 3. 验证指向正确
-which claude   # 应该输出 ~/.local/bin/claude
+# 3. 驗證指向正確
+which claude   # 應該輸出 ~/.local/bin/claude
 claude --version
 ```
 
@@ -206,12 +206,12 @@ claude --version
 **快速遷移方法**：官方新增了 `claude install` 指令，可以在已有 npm 安裝的環境下直接安裝原生二進位檔（兩者並存），之後再移除 npm 版本即可。這裡附上一份完整的遷移檢查清單：
 
 ```bash
-# 完整迁移步骤
-npm uninstall -g @anthropic-ai/claude-code  # 1. 卸 npm 版
-rm -rf ~/.npm/_npx/                          # 2. 清 npm 缓存
-curl -fsSL https://claude.ai/install.sh | bash  # 3. 装原生版
-which claude   # 4. 确认路径是 ~/.local/bin/claude
-claude --version  # 5. 确认版本号正确
+# 完整遷移步驟
+npm uninstall -g @anthropic-ai/claude-code  # 1. 移除 npm 版
+rm -rf ~/.npm/_npx/                          # 2. 清 npm 快取
+curl -fsSL https://claude.ai/install.sh | bash  # 3. 裝原生版
+which claude   # 4. 確認路徑是 ~/.local/bin/claude
+claude --version  # 5. 確認版本號正確
 ```
 
 ### 3.2 stable vs latest 通道的真實差異

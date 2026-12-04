@@ -31,16 +31,16 @@ GNOME은 Ubuntu의 기본 데스크톱 환경으로, 설치 직후 바로 사용
 작업을 시작하기 전에 먼저 현재 환경 정보를 확인합니다. 이후 단계에서 이 값들을 참고하게 됩니다.
 
 ```bash
-# 系统版本
+# OS 버전
 lsb_release -a
 
-# GNOME 版本
+# GNOME 버전
 gnome-shell --version
 
-# 会话类型（X11 或 Wayland，影响部分扩展兼容性）
+# 세션 타입 (X11 또는 Wayland, 일부 확장 호환성에 영향)
 echo $XDG_SESSION_TYPE
 
-# 已安装的扩展
+# 설치된 확장 목록
 gnome-extensions list
 ```
 
@@ -69,19 +69,19 @@ gsettings set org.gnome.desktop.interface enable-animations false
 ### 4.1 기본 외관 설정
 
 ```bash
-# GTK 主题（Ubuntu 自带的蓝色变体）
+# GTK 테마 (Ubuntu 기본 내장 블루 변형)
 gsettings set org.gnome.desktop.interface gtk-theme 'Yaru-blue'
 
-# 图标主题
+# 아이콘 테마
 gsettings set org.gnome.desktop.interface icon-theme 'Yaru-blue'
 
-# 暗色模式
+# 다크 모드
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 
-# 窗口按钮布局（左上角：图标 + 最小化 + 最大化 + 关闭）
+# 창 버튼 레이아웃 (좌측 상단: 아이콘 + 최소화 + 최대화 + 닫기)
 gsettings set org.gnome.desktop.wm.preferences button-layout 'icon:minimize,maximize,close'
 
-# 顶栏显示星期几和秒
+# 상단 바에 요일과 초 표시
 gsettings set org.gnome.desktop.interface clock-show-weekday true
 gsettings set org.gnome.desktop.interface clock-show-seconds true
 ```
@@ -101,7 +101,7 @@ Adw-gtk, Catppuccin 같은 서드파티 테마를 사용하려면 먼저 User Th
 
 ```bash
 gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com
-gsettings set org.gnome.shell.extensions.user-theme name '主题名'
+gsettings set org.gnome.shell.extensions.user-theme name '테마 이름'
 ```
 
 ---
@@ -133,32 +133,32 @@ sudo apt install chrome-gnome-shell
 **방법 3: 명령줄 수동 설치**
 
 ```bash
-# 下载扩展 zip
+# 확장 zip 다운로드
 wget -O ext.zip "https://extensions.gnome.org/download-extension/UUID.shell-extension.zip?version_tag=TAG"
 
-# 解压到本地扩展目录
+# 로컬 확장 디렉터리에 압축 해제
 mkdir -p ~/.local/share/gnome-shell/extensions/UUID
 unzip ext.zip -d ~/.local/share/gnome-shell/extensions/UUID
 
-# 重启 GNOME Shell（仅 X11 有效，Wayland 需注销重新登录）
+# GNOME Shell 재시작 (X11에서만 유효, Wayland는 로그아웃 후 재로그인 필요)
 killall -HUP gnome-shell
 
-# 启用
+# 활성화
 gnome-extensions enable UUID
 ```
 
 ### 5.2 자주 쓰는 확장 관리 명령
 
 ```bash
-gnome-extensions list              # 列出所有已安装扩展
-gnome-extensions list --enabled    # 只看已启用的
-gnome-extensions info <UUID>       # 查看扩展详情
-gnome-extensions enable <UUID>     # 启用
-gnome-extensions disable <UUID>    # 禁用
+gnome-extensions list              # 설치된 모든 확장 나열
+gnome-extensions list --enabled    # 활성화된 확장만 표시
+gnome-extensions info <UUID>       # 확장 상세 정보 확인
+gnome-extensions enable <UUID>     # 활성화
+gnome-extensions disable <UUID>    # 비활성화
 
-# 卸载：直接删除目录
-rm -rf ~/.local/share/gnome-shell/extensions/<UUID>     # 用户安装
-sudo rm -rf /usr/share/gnome-shell/extensions/<UUID>    # 系统安装
+# 제거: 디렉터리 직접 삭제
+rm -rf ~/.local/share/gnome-shell/extensions/<UUID>     # 사용자 설치
+sudo rm -rf /usr/share/gnome-shell/extensions/<UUID>    # 시스템 설치
 ```
 
 ### 5.3 추천 확장 목록
@@ -189,13 +189,13 @@ sudo rm -rf /usr/share/gnome-shell/extensions/<UUID>    # 系统安装
 ### 6.1 창 관리
 
 ```bash
-# 窗口吸附（拖到屏幕边缘自动半屏/最大化）
+# 창 스냅 (화면 가장자리로 드래그 시 자동 반화면/최대화)
 gsettings set org.gnome.mutter edge-tiling true
 
-# 新窗口居中
+# 새 창 중앙 배치
 gsettings set org.gnome.mutter center-new-windows true
 
-# 固定为 1 个工作区（不常用多工作区的话建议关掉动态工作区）
+# 작업 공간 1개로 고정 (다중 작업 공간을 자주 쓰지 않으면 동적 작업 공간 해제 권장)
 gsettings set org.gnome.mutter dynamic-workspaces false
 gsettings set org.gnome.desktop.wm.preferences num-workspaces 1
 ```
@@ -203,17 +203,17 @@ gsettings set org.gnome.desktop.wm.preferences num-workspaces 1
 ### 6.2 파일 관리자(Nautilus)
 
 ```bash
-# 显示隐藏文件
+# 숨김 파일 표시
 gsettings set org.gnome.nautilus.preferences show-hidden-files true
 
-# 默认列表视图
+# 기본 목록 보기
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view'
 ```
 
 ### 6.3 사용자 지정 단축키 예시
 
 ```bash
-# Ctrl+Alt+T 打开终端
+# Ctrl+Alt+T로 터미널 열기
 gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings \
   "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']"
 gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ name 'Terminal'
@@ -228,12 +228,12 @@ gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/or
 ### 7.1 GNOME Shell 메모리 점유율이 과도하게 높을 때
 
 ```bash
-# 查看内存占用
+# 메모리 점유량 확인
 ps aux | grep gnome-shell
 
-# 扩展冲突排查：先全部禁用，再逐个启用
+# 확장 충돌 점검: 먼저 모두 비활성화한 뒤 하나씩 활성화
 gnome-extensions list --enabled | while read ext; do gnome-extensions disable "$ext"; done
-# 然后逐个启用，找到吃内存的那个
+# 이후 하나씩 활성화하며 메모리를 많이 점유하는 확장 식별
 ```
 
 ### 7.2 X11 vs Wayland
@@ -258,10 +258,10 @@ Compiz 계열 확장을 사용한다면 X11로 전환하는 것을 권장합니�
 설정을 마친 뒤에는 `dconf dump`로 GNOME 설정 전체를 한 번에 내보내고(개별적으로 `gsettings get`을 실행하는 것보다 완전하며 바로 다시 불러올 수 있습니다), 확장 목록과 함께 보관해 둡니다.
 
 ```bash
-# 导出当前启用的扩展列表
+# 현재 활성화된 확장 목록 내보내기
 gnome-extensions list --enabled > ~/gnome-extensions.list
 
-# 完整导出 /org/gnome/ 下的桌面与扩展配置
+# /org/gnome/ 아래의 데스크톱 및 확장 설정 전체 내보내기
 dconf dump /org/gnome/ > ~/gnome-dconf.ini
 ```
 

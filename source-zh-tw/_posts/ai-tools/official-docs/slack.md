@@ -66,15 +66,15 @@ source_url: https://code.claude.com/docs/zh-TW/slack
 **但自動偵測不見得每次都準確。** 有時你想讓 Claude 寫程式碼，但它卻誤判為一般聊天——這時就可以使用 **Retry as Code** 按鈕。點擊後，Claude 會強制把這則訊息重新當作程式開發任務處理，並在 Web 端建立 Session。
 
 ```slack
-# 自动检测为编码任务（包含文件名+操作动词）
-@Claude 帮我在 api/handler.go 加个 user_id 校验，空值时返回 400
+# 自動偵測為編碼任務（包含檔名+操作動詞）
+@Claude 幫我在 api/handler.go 加個 user_id 驗證，空值時回傳 400
 
-# 自动检测为聊天（纯知识问答）
-@Claude Go 语言的 error handling 最佳实践是什么？
+# 自動偵測為聊天（純知識問答）
+@Claude Go 語言的 error handling 最佳實踐是什麼？
 
-# 手动触发编码任务（意图模糊时）
-@Claude 帮我处理一下刚才讨论的那个问题
-→ Claude 以聊天回复了？点 "Retry as Code" 强制作为编码任务
+# 手動觸發編碼任務（意圖模糊時）
+@Claude 幫我處理一下剛才討論的那個問題
+→ Claude 以聊天回覆了？點 "Retry as Code" 強制作為編碼任務
 ```
 
 > 💬 hippo：Retry as Code 是個很容易被忽略的按鈕。如果你確定自己的需求是程式開發任務，但 Claude 只給了文字回覆，先別急著重新輸入，直接試試看這個按鈕。
@@ -100,11 +100,11 @@ source_url: https://code.claude.com/docs/zh-TW/slack
 
 ```bash
 # 在 Slack 中操作
-1. 左侧边栏 → Apps → Claude
-2. 打开 Claude App Home 选项卡
-3. 点击 "Connect Account" 按钮
-4. 浏览器跳转到 claude.ai，登录并授权
-5. 返回 Slack，确认显示 "Connected" 状态
+1. 左側邊欄 → Apps → Claude
+2. 開啟 Claude App Home 分頁
+3. 點擊 "Connect Account" 按鈕
+4. 瀏覽器跳轉到 claude.ai，登入並授權
+5. 返回 Slack，確認顯示 "Connected" 狀態
 ```
 
 > 💬 hippo：App Home 不只是連結入口，也是後續疑難排解的起點。遇到問題時，先到這裡確認連線狀態。
@@ -130,10 +130,10 @@ Claude 是如何理解你的需求的？主要仰賴兩種上下文收集機制�
 **討論串模式**：你在某個討論串裡 @Claude，它會讀取整個討論串的對話歷史。這是官方推薦的使用方式——先在討論串裡討論問題、累積上下文，最後再 @Claude 派發任務。
 
 ```slack
-👤 同事A: 这个 API 返回 500 了，日志显示 user_id 为空
-👤 同事B: 应该是 /api/user/:id 没做参数校验
-👤 你: @Claude 帮我在 api/handler.go 加个 user_id 校验，
-        空值时返回 400 而不是继续查库
+👤 同事A: 這個 API 回傳 500 了，日誌顯示 user_id 為空
+👤 同事B: 應該是 /api/user/:id 沒做參數驗證
+👤 你: @Claude 幫我在 api/handler.go 加個 user_id 驗證，
+        空值時回傳 400 而不是繼續查資料庫
 ```
 
 Claude 會理解「500 錯誤」、「user_id 為空」、「參數驗證」這些上下文，寫出符合討論意圖的驗證程式碼。
@@ -143,8 +143,8 @@ Claude 會理解「500 錯誤」、「user_id 為空」、「參數驗證」這�
 **儲存庫自動選擇**：Claude 會根據對話內容自動比對儲存庫。如果同時符合多個儲存庫，會跳出下拉選單讓你選擇。你也可以直接指定儲存庫名稱避免選錯：
 
 ```slack
-@Claude 在 myorg/web-admin 仓库里，帮我在 auth.ts 的 login 函数加日志，
-记录用户名、登录时间、IP 地址，用 winston 的 info 级别，完成后不要创建 PR
+@Claude 在 myorg/web-admin 儲存庫裡，幫我在 auth.ts 的 login 函式加日誌，
+記錄使用者名稱、登入時間、IP 位址，用 winston 的 info 級別，完成後不要建立 PR
 ```
 
 ### 2.4 權限、按鈕與雙端存取比較
@@ -195,11 +195,11 @@ Claude 會理解「500 錯誤」、「user_id 為空」、「參數驗證」這�
 解決方法是**在請求中寫出完整的 org/repo-name**：
 
 ```slack
-# ❌ 容易选错
-@Claude 改一下 web 项目的登录页
+# ❌ 容易選錯
+@Claude 改一下 web 專案的登入頁
 
-# ✅ 明确指定
-@Claude 在 myorg/web-admin 仓库，改登录页的验证逻辑
+# ✅ 明確指定
+@Claude 在 myorg/web-admin 儲存庫，改登入頁的驗證邏輯
 ```
 
 ### 3.2 上下文遺失問題
@@ -209,12 +209,12 @@ Claude 會理解「500 錯誤」、「user_id 為空」、「參數驗證」這�
 解決方法是**把關鍵資訊直接寫進請求裡**，不要指望它從歷史訊息中完整拼湊：
 
 ```slack
-# ❌ 依赖历史上下文
-@Claude 帮我修一下那个 bug
+# ❌ 依賴歷史上下文
+@Claude 幫我修一下那個 bug
 
-# ✅ 在请求里带上关键信息
-@Claude 帮我修 user.service.ts 里的空指针 bug，问题出在
-getUserById 没处理 id 为 null 的情况，应该返回 404 而不是抛异常
+# ✅ 在請求裡帶上關鍵資訊
+@Claude 幫我修 user.service.ts 裡的空指標 bug，問題出在
+getUserById 沒處理 id 為 null 的情況，應該回傳 404 而不是拋出例外
 ```
 
 ### 3.3 我的建議
@@ -229,11 +229,11 @@ getUserById 没处理 id 为 null 的情况，应该返回 404 而不是抛异�
 
 ```slack
 # ❌ 模糊
-@Claude 加个日志
+@Claude 加個日誌
 
-# ✅ 明确
-@Claude 在 auth.ts 的 login 函数加日志，记录用户名、登录时间、
-IP 地址，用 winston 的 info 级别，完成后不要创建 PR
+# ✅ 明確
+@Claude 在 auth.ts 的 login 函式加日誌，記錄使用者名稱、登入時間、
+IP 位址，用 winston 的 info 級別，完成後不要建立 PR
 ```
 
 **3. 養成點擊 View Session 的習慣**
@@ -260,13 +260,13 @@ Slack 裡只會顯示「我完成了 xxx」的摘要，看不到實際修改了�
 **症狀**：提示驗證失敗、無法建立工作階段。
 
 ```bash
-# 故障排除步骤
-1. 打开 Slack → Apps → Claude → App Home
-2. 点击 Disconnect 断开连接
-3. 刷新页面
-4. 点击 Connect Account 重新连接
-5. 在浏览器确认登录正确的 Claude 账号
-6. 如果仍失败，检查 claude.ai → Settings → Plan 确认套餐权限
+# 故障排除步驟
+1. 開啟 Slack → Apps → Claude → App Home
+2. 點擊 Disconnect 中斷連線
+3. 重新整理頁面
+4. 點擊 Connect Account 重新連線
+5. 在瀏覽器確認登入正確的 Claude 帳號
+6. 如果仍失敗，檢查 claude.ai → Settings → Plan 確認方案權限
 ```
 
 > 💬 hippo：多帳號使用者特別容易踩坑——瀏覽器登入的是個人帳號，但 Slack 綁定的卻是工作帳號。請務必確認兩邊使用的是同一個帳號。

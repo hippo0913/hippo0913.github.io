@@ -82,12 +82,12 @@ La lista de funcionalidades se guarda en JSON en lugar de Markdown, ya que los m
 ```json
 {
   "category": "functional",
-  "description": "新建聊天按钮创建新的对话",
+  "description": "El botón Nuevo chat crea una nueva conversación",
   "steps": [
-    "导航到主界面",
-    "点击「新建聊天」按钮",
-    "验证新对话已创建",
-    "检查聊天区域显示欢迎状态"
+    "Navegar a la interfaz principal",
+    "Hacer clic en el botón 'Nuevo chat'",
+    "Verificar que se haya creado una nueva conversación",
+    "Comprobar que el área de chat muestre el estado de bienvenida"
   ],
   "passes": false
 }
@@ -96,20 +96,20 @@ La lista de funcionalidades se guarda en JSON en lugar de Markdown, ya que los m
 El flujo de trabajo de cada turno del Coding Agent es el siguiente:
 
 ```bash
-# 1. 先搞清楚自己在哪
+# 1. Primero ubica en qué directorio estás
 pwd
 
-# 2. 读交接文档和 git 日志
+# 2. Leer el documento de traspaso y el historial de git
 cat claude-progress.txt
 git log --oneline -20
 
-# 3. 读特性列表，选一个没做的
+# 3. Leer la lista de funcionalidades y elegir una pendiente
 cat feature_list.json
 
-# 4. 启动开发服务器，验证基本功能没被搞坏
+# 4. Iniciar el servidor de desarrollo y verificar que las funciones básicas no se rompieron
 bash init.sh
 
-# 5. 实现一个特性，测试通过后改 passes: false → true
+# 5. Implementar una funcionalidad y, tras pasar las pruebas, cambiar passes: false → true
 ```
 
 Esta arquitectura aparentemente sencilla resuelve tres problemas fundamentales:

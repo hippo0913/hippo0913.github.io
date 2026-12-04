@@ -97,7 +97,7 @@ sequenceDiagram
 - **하드 차단**: 만약 모델이 안내를 무시하고 다른 활성 세션이 소유한 `pageId`에 `click`, `fill`, `navigate_page`, `close_page` 등 어떤 도구라도 호출하면, 프록시 계층이 즉시 가로채 단락(short-circuit) 처리하고 MCP 오류를 반환합니다.
 
 ```python
-# chrome-devtools-mcp-lazy.py 核心拦截段（脱敏精简）
+# chrome-devtools-mcp-lazy.py 핵심 인터셉트 구간 (민감 정보 제거 및 축약)
 page_id = arguments.get("pageId")
 if isinstance(page_id, int) and tool_name not in {"new_page", "list_pages"}:
     blocking_pid = registry.check_blocking_owner(page_id)
@@ -155,12 +155,12 @@ if tool_name == "select_page" and not allow_focus and arguments.get("bringToFron
 스크립트는 `shlex.shlex(..., punctuation_chars=";&|(){}\n")`로 구문 구분자에 따라 각 하위 명령어를 분리한 뒤 `env`, `sudo`, `timeout`, `nice` 같은 접두 래퍼를 벗겨 내고, **실제로 실행되는 실행 파일 이름만 검사**합니다(`bash -c "..."`와 `python3 -c "import pyautogui; ..."`도 재귀적으로 분해합니다).
 
 ```python
-# 命中的例子：
+# 일치(차단) 예시:
 #   xdotool mousemove 100 200
 #   env DISPLAY=:0 timeout 5 wmctrl -a Chrome
 #   python3 -c "import pyautogui; pyautogui.click()"
 #
-# 零误判放行的例子：
+# 오탐 없이 통과하는 예시:
 #   grep -n xdotool ~/.gemini/config/hooks/ui-action-state.py
 #   echo "don't run xdotool"
 ```
@@ -246,7 +246,7 @@ if tool_name == "select_page" and not allow_focus and arguments.get("bringToFron
    - `Stop` Hook이 상태 파일을 즉시 삭제하며, `title.py`도 `idle`(`not is_busy`)을 감지하는 즉시 `🟢`를 강제 표시하므로 "작업이 끝났는데도 주황불이 계속 켜져 있는" 민망한 상황은 절대 생기지 않습니다.
 
 ```python
-# title.py 核心判断逻辑
+# title.py 핵심 판별 로직
 UI_HOLD_SECONDS = 15.0
 UI_ACTIVE_STALE_SECONDS = 180.0
 

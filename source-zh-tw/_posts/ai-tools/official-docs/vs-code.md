@@ -48,11 +48,11 @@ Claude Code 的 VS Code 擴充功能是官方推薦的圖形化使用方式。�
 **安裝方式：**
 
 ```bash
-# 方式一：扩展市场搜索安装
-# Mac: Cmd+Shift+X → 搜索 "Claude Code"
-# Windows/Linux: Ctrl+Shift+X → 搜索 "Claude Code"
+# 方式一：擴充功能市集搜尋安裝
+# Mac: Cmd+Shift+X → 搜尋 "Claude Code"
+# Windows/Linux: Ctrl+Shift+X → 搜尋 "Claude Code"
 
-# 方式二：直接点击链接
+# 方式二：直接點擊連結
 # VS Code: https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code
 # Cursor: https://marketplace.cursorapi.com/items?itemName=anthropic.claude-code
 ```
@@ -199,15 +199,15 @@ VS Code 擴充功能有兩類設定：
 使用 `--worktree`（`-w`）在隔離環境中啟動 Claude，多個執行個體互不干擾：
 
 ```bash
-# 在独立 worktree 中开发认证功能
+# 在獨立 worktree 中開發認證功能
 claude --worktree feature-auth
-# 或简写
+# 或簡寫
 claude -w feature-auth
 
-# 终端 1：主分支修复 bug
+# 終端機 1：主分支修復 bug
 claude
 
-# 终端 2：新 worktree 开发支付功能
+# 終端機 2：新 worktree 開發支付功能
 claude -w feature-payment
 ```
 
@@ -235,10 +235,10 @@ xdg-open "vscode://anthropic.claude-code/open"
 # Windows
 start "vscode://anthropic.claude-code/open"
 
-# 带 prompt 参数（URL 编码）
+# 帶 prompt 參數（URL 編碼）
 vscode://anthropic.claude-code/open?prompt=review%20my%20changes
 
-# 恢复指定会话
+# 恢復指定工作階段
 vscode://anthropic.claude-code/open?session=abc123
 ```
 
@@ -318,10 +318,10 @@ rm -rf ~/.vscode/globalStorage/anthropic.claude-code
 有些進階功能只能透過 CLI 完成。我的做法是：在整合式終端機裡執行 `claude mcp add` 新增 MCP 伺服器，再到擴充功能裡用 `/mcp` 檢視與管理。
 
 ```bash
-# 终端添加 MCP 服务器
+# 終端機新增 MCP 伺服器
 claude mcp add --transport http github https://api.githubcopilot.com/mcp/
 
-# 然后在扩展里 /mcp 查看
+# 然後在擴充功能裡 /mcp 檢視
 ```
 
 ### 3.3 我的建議

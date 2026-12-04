@@ -34,12 +34,12 @@ Troubleshooting 페이지는 Claude Code 공식 문제 해결 가이드로, 설�
 공식 문서에서는 현재 **네이티브 설치(Native Installation)를 강력히 권장합니다.** npm이나 Node.js에 의존하지 않는 방식으로, 한 줄의 명령어만으로 설치할 수 있으며 설치 스크립트가 운영체제와 CPU 아키텍처를 자동으로 인식합니다.
 
 ```bash
-# macOS / Linux / WSL 原生安装
+# macOS / Linux / WSL 네이티브 설치
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
 ```powershell
-# Windows PowerShell 原生安装
+# Windows PowerShell 네이티브 설치
 irm https://claude.ai/install.ps1 | iex
 ```
 
@@ -62,7 +62,7 @@ claude /migrate
 **WSL 환경의 함정**: WSL 환경에서는 OS 감지 오류, Node 미인식, nvm 버전 충돌 같은 특유의 설치 문제가 발생합니다. 핵심 원인은 WSL이 기본적으로 Windows의 PATH를 그대로 가져오기 때문에 Windows 쪽 nvm/npm이 Linux 버전보다 우선순위를 차지하기 때문입니다. 해결 방법은 셸 설정 파일에서 nvm이 올바르게 로드되도록 구성하는 것입니다.
 
 ```bash
-# 添加到 ~/.bashrc 或 ~/.zshrc
+# ~/.bashrc 또는 ~/.zshrc에 추가
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
@@ -94,14 +94,14 @@ claude
 **검색 기능 미작동**: 매우 자주 발생하는 문제입니다. Claude Code의 검색 기능, `@file` 참조, 커스텀 에이전트, 커스텀 슬래시 명령어는 모두 ripgrep에 의존합니다. 검색 기능이 정상적으로 동작하지 않는다면 시스템 레벨에 ripgrep을 설치하고 환경 변수를 설정해야 합니다.
 
 ```bash
-# 各平台安装 ripgrep
+# 플랫폼별 ripgrep 설치
 brew install ripgrep        # macOS
 sudo apt install ripgrep    # Ubuntu/Debian
 winget install BurntSushi.ripgrep.MSVC  # Windows
 ```
 
 ```bash
-# 告诉 Claude Code 使用系统 ripgrep 而非内置版本
+# Claude Code가 내장 버전 대신 시스템 ripgrep을 사용하도록 지정
 export USE_BUILTIN_RIPGREP=0
 ```
 
@@ -149,7 +149,7 @@ Windows IDE 통합 문제를 공식 채널에 제보할 때는 다음 정보를 
 저는 셸 설정 파일에 프록시 환경 변수를 지정해 두고 사용합니다.
 
 ```bash
-# ~/.zshrc 或 ~/.bashrc 中添加
+# ~/.zshrc 또는 ~/.bashrc에 추가
 export HTTP_PROXY=http://127.0.0.1:7890
 export HTTPS_PROXY=http://127.0.0.1:7890
 ```

@@ -72,7 +72,7 @@ build、test、deploy
 抽象的なルールは、具体的な操作指示へ置き換えます。
 
 ```markdown
-# 抽象 → 具体
+# 抽象から具体へ
 "コードをきれいに保つ"       → "すべての公開関数に godoc コメントを付け、非公開関数には不要"
 "高品質なコードを書く"       → "すべての関数は 50 行以内に収め、超えたら分割する"
 "ベストプラクティスに従う"   → "エラー処理は internal/errors パッケージの Wrap を使い、生の error を返さない"
@@ -113,7 +113,7 @@ Hook の実際の設定フォーマット（`.claude/settings.json`）は次の�
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "hexo generate || { echo 'Hexo 构建失败，禁止提交' >&2; exit 2; }"
+            "command": "hexo generate || { echo 'Hexo ビルドに失敗したため、コミットを禁止します' >&2; exit 2; }"
           }
         ]
       }

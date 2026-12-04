@@ -186,7 +186,7 @@ Chrome DevTools MCP를 평소 사용 중인 Chrome에 연결해 쓰다 보면 �
 저는 이를 해결하기 위해 가벼운 Skill(`~/.gemini/config/skills/browser-tab-group/`)을 만들고, 로컬 소형 확장 프로그램과 `session-tab-url.py` 스크립트를 함께 연동했습니다.
 
 ```bash
-# 1. 先解析当前 Antigravity 会话标题，生成带分组参数的本地扩展跳转 URL
+# 1. 현재 Antigravity 세션 제목을 먼저 파싱하여 그룹 파라미터가 포함된 로컬 확장 리다이렉트 URL 생성
 python3 ~/.gemini/config/skills/browser-tab-group/scripts/session-tab-url.py \
   --url "http://127.0.0.1:4000/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/"
 ```

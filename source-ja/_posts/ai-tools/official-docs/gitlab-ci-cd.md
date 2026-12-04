@@ -116,7 +116,7 @@ claude-bedrock:
     - apk add --no-cache bash curl jq git python3 py3-pip
     - pip install --no-cache-dir awscli
     - curl -fsSL https://claude.ai/install.sh | bash
-    # 用 GitLab OIDC 令牌换 AWS 临时凭证
+    # GitLab OIDC トークンを AWS 一時認証情報と交換
     - export AWS_WEB_IDENTITY_TOKEN_FILE="${CI_JOB_JWT_FILE:-/tmp/oidc_token}"
     - if [ -n "${CI_JOB_JWT_V2}" ]; then printf "%s" "$CI_JOB_JWT_V2" > "$AWS_WEB_IDENTITY_TOKEN_FILE"; fi
     - >

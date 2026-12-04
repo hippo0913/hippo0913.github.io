@@ -195,7 +195,7 @@ Configura un temporizador único de 180 segundos con `schedule` apuntando `Timer
 {
   "DurationSeconds": 180,
   "TimerCondition": "<background-task-or-subagent-id>",
-  "Prompt": "后端回归任务已超过 3 分钟未返回，请检查它的最新日志并向我汇报卡点。"
+  "Prompt": "La tarea de regresión del backend lleva más de 3 minutos sin responder; revisa sus registros más recientes e infórmame del cuello de botella."
 }
 ```
 
@@ -210,7 +210,7 @@ Cuando esperas un CI externo sin mensajes internos que cancelen la espera, utili
   "MaxIterations": 6,
   "ExactTiming": false,
   "IsDaemon": false,
-  "Prompt": "检查当前分支最新的 GitHub Actions 状态：如果已通过或失败，汇报结论并用 manage_task 取消本轮询；仍在运行则等待下次检查。"
+  "Prompt": "Comprueba el estado más reciente de GitHub Actions en la rama actual: si ya pasó o falló, informa la conclusión y cancela este sondeo con manage_task; si sigue en ejecución, espera a la próxima comprobación."
 }
 ```
 

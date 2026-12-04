@@ -66,15 +66,15 @@ source_url: https://code.claude.com/docs/ko/slack
 **하지만 자동 감지가 항상 정확한 것은 아닙니다.** 코드를 작성해 달라고 요청했는데 Claude가 일반 대화로 인식하는 경우도 생깁니다. 이때 사용하는 것이 **Retry as Code** 버튼입니다. 이 버튼을 클릭하면 Claude가 해당 메시지를 강제로 코딩 작업으로 재처리하고 웹 환경에 세션을 생성합니다.
 
 ```slack
-# 自动检测为编码任务（包含文件名+操作动词）
-@Claude 帮我在 api/handler.go 加个 user_id 校验，空值时返回 400
+# 코딩 작업으로 자동 감지(파일명 + 동작 동사 포함)
+@Claude api/handler.go에 user_id 검증을 추가하고 빈 값일 때 400을 반환하게 해 줘
 
-# 自动检测为聊天（纯知识问答）
-@Claude Go 语言的 error handling 最佳实践是什么？
+# 일반 채팅으로 자동 감지(순수 지식 질의)
+@Claude Go 언어의 error handling 모범 사례가 뭐야?
 
-# 手动触发编码任务（意图模糊时）
-@Claude 帮我处理一下刚才讨论的那个问题
-→ Claude 以聊天回复了？点 "Retry as Code" 强制作为编码任务
+# 코딩 작업 수동 트리거(의도가 모호할 때)
+@Claude 방금 논의한 그 문제 좀 처리해 줘
+→ Claude가 일반 채팅으로 답했다면? "Retry as Code"를 클릭해 코딩 작업으로 강제 실행
 ```
 
 > 💬 hippo: Retry as Code는 의외로 놓치기 쉬운 버튼입니다. 코딩 작업이 분명한데 Claude가 텍스트로만 답변했다면 메시지를 다시 입력하기 전에 먼저 이 버튼을 눌러 보시기 바랍니다.
@@ -99,12 +99,12 @@ Slack 워크스페이스 관리자가 Slack App Directory에서 "Claude"를 검�
 **2단계: 계정 연결(App Home)**
 
 ```bash
-# 在 Slack 中操作
-1. 左侧边栏 → Apps → Claude
-2. 打开 Claude App Home 选项卡
-3. 点击 "Connect Account" 按钮
-4. 浏览器跳转到 claude.ai，登录并授权
-5. 返回 Slack，确认显示 "Connected" 状态
+# Slack에서 진행
+1. 왼쪽 사이드바 → Apps → Claude
+2. Claude App Home 탭 열기
+3. "Connect Account" 버튼 클릭
+4. 브라우저가 claude.ai로 이동하면 로그인 및 권한 승인
+5. Slack으로 돌아와 "Connected" 상태 표시 확인
 ```
 
 > 💬 hippo: App Home은 계정 연결 창구일 뿐만 아니라, 이후 문제가 생겼을 때 가장 먼저 확인해야 하는 점검 지점입니다. 동작이 이상하면 여기서 연결 상태부터 확인하십시오.
@@ -130,10 +130,10 @@ Claude는 사용자의 요구 사항을 어떻게 이해합니까? 두 가지 �
 **스레드 모드**: 특정 스레드 안에서 `@Claude`를 멘션하면 해당 스레드의 전체 대화 기록을 읽어 들입니다. 가장 권장하는 사용 방식입니다. 스레드에서 팀원들과 문제를 논의하며 컨텍스트를 충분히 쌓은 뒤, 마지막에 `@Claude`를 멘션해 작업을 맡기면 됩니다.
 
 ```slack
-👤 同事A: 这个 API 返回 500 了，日志显示 user_id 为空
-👤 同事B: 应该是 /api/user/:id 没做参数校验
-👤 你: @Claude 帮我在 api/handler.go 加个 user_id 校验，
-        空值时返回 400 而不是继续查库
+👤 동료 A: 이 API가 500을 반환하고 있어요. 로그에 user_id가 비어 있다고 나오네요
+👤 동료 B: /api/user/:id에서 파라미터 검증을 안 하는 것 같습니다
+👤 나: @Claude api/handler.go에 user_id 검증을 추가해 줘,
+        빈 값이면 DB 조회를 계속하지 말고 400을 반환하도록
 ```
 
 이처럼 요청하면 Claude가 "500 오류", "user_id 누락", "파라미터 검증 필요" 같은 대화 맥락을 이해하고 논의 의도에 맞는 검증 코드를 작성합니다.
@@ -143,8 +143,8 @@ Claude는 사용자의 요구 사항을 어떻게 이해합니까? 두 가지 �
 **저장소 자동 선택**: Claude는 대화 내용을 바탕으로 적합한 저장소를 자동으로 매칭합니다. 여러 저장소가 후보로 일치하면 드롭다운 목록을 띄워 직접 선택하도록 안내합니다. 오탐을 방지하려면 요청 메시지에 저장소 이름을 명시적으로 적어 주는 것이 좋습니다.
 
 ```slack
-@Claude 在 myorg/web-admin 仓库里，帮我在 auth.ts 的 login 函数加日志，
-记录用户名、登录时间、IP 地址，用 winston 的 info 级别，完成后不要创建 PR
+@Claude myorg/web-admin 저장소의 auth.ts에 있는 login 함수에 로그를 추가해 줘,
+사용자명, 로그인 시각, IP 주소를 winston의 info 레벨로 기록하고 완료 후 PR은 생성하지 마
 ```
 
 ### 2.4 권한, 작업 버튼 및 양쪽 환경 비교
@@ -195,11 +195,11 @@ Claude는 사용자의 요구 사항을 어떻게 이해합니까? 두 가지 �
 해결책은 **요청 문장에 `org/repo-name` 전체 이름을 명시하는 것**입니다.
 
 ```slack
-# ❌ 容易选错
-@Claude 改一下 web 项目的登录页
+# ❌ 잘못 선택하기 쉬움
+@Claude web 프로젝트의 로그인 페이지를 수정해 줘
 
-# ✅ 明确指定
-@Claude 在 myorg/web-admin 仓库，改登录页的验证逻辑
+# ✅ 명확하게 지정
+@Claude myorg/web-admin 저장소에서 로그인 페이지의 검증 로직을 수정해 줘
 ```
 
 ### 3.2 컨텍스트 유실 문제
@@ -209,12 +209,12 @@ Claude는 사용자의 요구 사항을 어떻게 이해합니까? 두 가지 �
 해결책은 **핵심 정보를 요청 메시지에 직접 담는 것**입니다. 과거 메시지에서 모든 맥락을 완벽히 찾아낼 것이라고 기대하지 않는 편이 안전합니다.
 
 ```slack
-# ❌ 依赖历史上下文
-@Claude 帮我修一下那个 bug
+# ❌ 이전 컨텍스트에 의존
+@Claude 그 bug 좀 고쳐 줘
 
-# ✅ 在请求里带上关键信息
-@Claude 帮我修 user.service.ts 里的空指针 bug，问题出在
-getUserById 没处理 id 为 null 的情况，应该返回 404 而不是抛异常
+# ✅ 요청에 핵심 정보를 포함
+@Claude user.service.ts의 null 포인터 bug를 수정해 줘. 원인은
+getUserById에서 id가 null인 경우를 처리하지 않아 예외가 발생하는데, 404를 반환해야 해
 ```
 
 ### 3.3 실전 활용 팁
@@ -228,12 +228,12 @@ getUserById 没处理 id 为 null 的情况，应该返回 404 而不是抛异�
 모호한 지시 대신 Claude에게 기대하는 결과물의 기준을 구체적으로 알려 주십시오.
 
 ```slack
-# ❌ 模糊
-@Claude 加个日志
+# ❌ 모호함
+@Claude 로그 좀 추가해 줘
 
-# ✅ 明确
-@Claude 在 auth.ts 的 login 函数加日志，记录用户名、登录时间、
-IP 地址，用 winston 的 info 级别，完成后不要创建 PR
+# ✅ 명확함
+@Claude auth.ts의 login 함수에 로그를 추가해 줘. 사용자명, 로그인 시각,
+IP 주소를 winston의 info 레벨로 기록하고 완료 후 PR은 생성하지 마
 ```
 
 **3. View Session으로 확인하는 습관 들이기**
@@ -260,13 +260,13 @@ Slack에는 "xxx 작업을 완료했습니다" 수준의 요약만 표시되며,
 **증상**: 인증 실패 메시지가 뜨거나 세션을 생성할 수 없습니다.
 
 ```bash
-# 故障排除步骤
-1. 打开 Slack → Apps → Claude → App Home
-2. 点击 Disconnect 断开连接
-3. 刷新页面
-4. 点击 Connect Account 重新连接
-5. 在浏览器确认登录正确的 Claude 账号
-6. 如果仍失败，检查 claude.ai → Settings → Plan 确认套餐权限
+# 문제 해결 절차
+1. Slack → Apps → Claude → App Home 열기
+2. Disconnect를 클릭해 연결 해제
+3. 페이지 새로고침
+4. Connect Account를 클릭해 다시 연결
+5. 브라우저에서 올바른 Claude 계정으로 로그인되었는지 확인
+6. 여전히 실패하면 claude.ai → Settings → Plan에서 요금제 권한 확인
 ```
 
 > 💬 hippo: 계정을 여러 개 쓰는 분들이 자주 겪는 함정입니다. 브라우저에는 개인 계정이 로그인되어 있는데 Slack에는 업무 계정이 연동되어 있는 경우가 많습니다. 양쪽 계정이 동일한지 반드시 확인하십시오.

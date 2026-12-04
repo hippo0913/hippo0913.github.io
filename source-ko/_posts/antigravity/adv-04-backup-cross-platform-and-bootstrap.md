@@ -172,7 +172,7 @@ Chrome의 압축 해제(unpacked) 확장 프로그램 ID가 어떻게 계산되�
 ```python
 import base64, hashlib, subprocess
 
-# 仅提取公钥写入 manifest.json，私钥不落盘直接丢弃
+# 공개키만 추출해 manifest.json에 기록하고 개인키는 디스크에 저장하지 않고 즉시 폐기
 priv = subprocess.check_output(["openssl", "genrsa", "2048"], stderr=subprocess.DEVNULL)
 pub_der = subprocess.check_output(["openssl", "rsa", "-pubout", "-outform", "DER"], input=priv, stderr=subprocess.DEVNULL)
 b64_key = base64.b64encode(pub_der).decode("ascii")
@@ -226,10 +226,10 @@ sequenceDiagram
 `init.sh`는 `--target DIR`과 `--skip-npm` 옵션을 지원하므로 `/tmp` 빈 디렉터리에서 얼마든지 반복 리허설을 돌릴 수 있습니다(**복원 훈련을 거치지 않은 백업은 백업이 아닙니다**).
 
 ```bash
-# 模拟一台已有本机工作区和主机名的 macOS 机器还原
+# 기존 로컬 워크스페이스와 호스트명이 있는 macOS 머신 복원 시뮬레이션
 python3 sync.py restore --target /tmp/test-cross-machine --node-bin /opt/homebrew/bin/node
 
-# 跑两遍 init.sh 确认幂等性（.zshrc 不会重复追加、权限 700/600/755 准确）
+# init.sh를 두 번 실행해 멱등성 확인 (.zshrc 중복 추가 없음, 권한 700/600/755 정확)
 ./init.sh --target /tmp/test-restore --skip-npm
 ./init.sh --target /tmp/test-restore --skip-npm
 ```

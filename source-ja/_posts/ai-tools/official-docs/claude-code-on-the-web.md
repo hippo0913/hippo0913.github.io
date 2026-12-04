@@ -54,7 +54,7 @@ Claude Code Web 版（claude.ai/code）は、ブラウザやスマートフォ�
 **ターミナルから Web へ（--remote）：**
 
 ```bash
-# 在云端启动新会话
+# クラウド上で新しいセッションを開始
 claude --remote "Fix the authentication bug in src/auth/login.ts"
 ```
 
@@ -71,25 +71,25 @@ claude --remote "Refactor the logger to use structured output"
 **応用テクニック：ローカルで計画を立て、リモートで実行する。**
 
 ```bash
-# 第一步：本地进入计划模式
+# ステップ 1：ローカルでプランモードに入る
 claude --permission-mode plan
-# 第二步：满意后交给云端执行
+# ステップ 2：問題なければクラウド実行に引き継ぐ
 claude --remote "Execute the migration plan in docs/migration-plan.md"
 ```
 
 **Web からターミナルへ（/teleport）：** Web セッションはパソコンを閉じていても動き続けるため、手元で引き継ぎたくなったタイミングでターミナルへ取り込めます。方法は次の 4 通りです。
 
 ```bash
-# 方式一：Claude Code 内部（交互式选择）
-/teleport    # 或简写 /tp
+# 方法 1：Claude Code 内部（対話形式で選択）
+/teleport    # または省略形 /tp
 
-# 方式二：命令行交互式选择
+# 方法 2：CLI から対話形式で選択
 claude --teleport
 
-# 方式三：命令行直接恢复特定会话
+# 方法 3：CLI から特定セッションを直接再開
 claude --teleport <session-id>
 
-# 方式四：/tasks 列表中按 t 传送
+# 方法 4：/tasks 一覧で t キーを押して転送
 ```
 
 **テレポート（転送）の 4 つの前提条件：**
@@ -137,7 +137,7 @@ claude --teleport <session-id>
 
 ```bash
 #!/bin/bash
-# 安装 gh CLI —— 注意非关键命令加 || true
+# gh CLI をインストール —— 必須でないコマンドには || true を付与
 apt update && apt install -y gh
 ```
 
@@ -195,8 +195,8 @@ exit 0
 ```bash
 #!/bin/bash
 apt update
-apt install -y gh || true        # 即使安装失败也继续
-npm install                       # 关键命令，不加 || true
+apt install -y gh || true        # インストール失敗時も続行
+npm install                       # 重要コマンドのため || true は付けない
 ```
 
 **2 つ目**、`CLAUDE_CODE_REMOTE` という環境変数が非常に重要です。最初は判定を入れずに書いてしまい、ローカルで Claude Code を起動するたびに依存関係のインストールが走ってしまいました。スクリプトの先頭で必ず `if [ "$CLAUDE_CODE_REMOTE" != "true" ]; then exit 0; fi` をチェックするようにしてください。

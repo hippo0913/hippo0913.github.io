@@ -61,13 +61,13 @@ Scheduled Tasks 就是 Claude Code 內建的排程任務功能。如果你用過
 **三種寫法：**
 
 ```bash
-# 写法一：前导间隔——间隔放在最前面
+# 寫法一：前導間隔——間隔放在最前面
 /loop 5m check if the deployment finished and tell me what happened
 
-# 写法二：尾部 every 子句——间隔放在最后面
+# 寫法二：尾部 every 子句——間隔放在最後面
 /loop check the build every 2 hours
 
-# 写法三：省略间隔——默认每 10 分钟执行一次
+# 寫法三：省略間隔——預設每 10 分鐘執行一次
 /loop check the build status
 ```
 
@@ -86,7 +86,7 @@ Claude 會解析間隔、轉換為 cron 表達式，並確認執行頻率與任�
 **循環執行其他指令或技能：**
 
 ```bash
-# 每 20 分钟自动 review 一次指定 PR
+# 每 20 分鐘自動 review 一次指定 PR
 /loop 20m /review-pr 1234
 ```
 
@@ -97,10 +97,10 @@ Claude 會解析間隔、轉換為 cron 表達式，並確認執行頻率與任�
 一次性提醒不需要 `/loop`，直接用自然語言描述即可。Claude 會建立一個單次觸發的任務，執行後自動刪除。
 
 ```bash
-# 写法一：指定具体时间
+# 寫法一：指定具體時間
 remind me at 3pm to push the release branch
 
-# 写法二：指定相对时间
+# 寫法二：指定相對時間
 in 45 minutes, check whether the integration tests passed
 ```
 
@@ -111,18 +111,18 @@ Claude 會用 cron 表達式把觸發時間固定到具體的分鐘與小時，�
 管理任務同樣很簡單，直接用自然語言即可：
 
 ```bash
-# 查看当前所有计划任务
+# 檢視目前所有排程任務
 what scheduled tasks do I have?
 
-# 取消某个任务（用描述性语言就行）
+# 取消某個任務（用描述性語言就行）
 cancel the deploy check job
 ```
 
 底層 Claude 會透過三個工具來管理任務，你也可以直接呼叫這些工具：
 
 ```bash
-# 直接用 CronCreate 创建一个任务，精确控制 cron 表达式
-# 每天早上 9:07 检查 CI 状态
+# 直接用 CronCreate 建立一個任務，精確控制 cron 表達式
+# 每天早上 9:07 檢查 CI 狀態
 CronCreate with cron: "7 9 * * *" prompt: "check CI status" recurring: true
 ```
 
@@ -184,7 +184,7 @@ CronCreate with cron: "7 9 * * *" prompt: "check CI status" recurring: true
 **停用方式：**
 
 ```bash
-# 完全禁用 cron 调度器
+# 完全停用 cron 排程器
 export CLAUDE_CODE_DISABLE_CRON=1
 ```
 

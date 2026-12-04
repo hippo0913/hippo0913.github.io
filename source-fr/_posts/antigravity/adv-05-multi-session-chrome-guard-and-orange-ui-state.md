@@ -97,7 +97,7 @@ La table d'appartenance partagée réside dans le répertoire du profil de débo
 - **Blocage strict** : si le modèle ignore l'avertissement et appelle tout de même `click`, `fill`, `navigate_page`, `close_page` ou tout autre outil sur un `pageId` détenu par une autre session active, le proxy coupe court immédiatement et renvoie une erreur MCP :
 
 ```python
-# chrome-devtools-mcp-lazy.py 核心拦截段（脱敏精简）
+# Section principale d'interception de chrome-devtools-mcp-lazy.py (simplifiée et anonymisée)
 page_id = arguments.get("pageId")
 if isinstance(page_id, int) and tool_name not in {"new_page", "list_pages"}:
     blocking_pid = registry.check_blocking_owner(page_id)
@@ -155,12 +155,12 @@ Surtout, ne vous contentez jamais d'une simple expression régulière de sous-ch
 Le script utilise `shlex.shlex(..., punctuation_chars=";&|(){}\n")` pour découper chaque sous-commande selon les séparateurs d'instructions, retire les préfixes enveloppants comme `env`, `sudo`, `timeout` ou `nice`, puis **vérifie uniquement le nom de l'exécutable réellement lancé** (en décomposant récursivement `bash -c "..."` et `python3 -c "import pyautogui; ..."`) :
 
 ```python
-# 命中的例子：
+# Exemples bloqués :
 #   xdotool mousemove 100 200
 #   env DISPLAY=:0 timeout 5 wmctrl -a Chrome
 #   python3 -c "import pyautogui; pyautogui.click()"
 #
-# 零误判放行的例子：
+# Exemples autorisés sans faux positif :
 #   grep -n xdotool ~/.gemini/config/hooks/ui-action-state.py
 #   echo "don't run xdotool"
 ```
@@ -246,7 +246,7 @@ La transition d'état est donc découpée en trois phases :
    - le Hook `Stop` supprime immédiatement le fichier d'état, et dès que `title.py` détecte l'état `idle` (`not is_busy`), il force `🟢`, éliminant tout risque d'un voyant resté coincé en orange une fois la tâche terminée.
 
 ```python
-# title.py 核心判断逻辑
+# Logique principale de décision dans title.py
 UI_HOLD_SECONDS = 15.0
 UI_ACTIVE_STALE_SECONDS = 180.0
 

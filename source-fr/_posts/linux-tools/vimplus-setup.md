@@ -38,21 +38,21 @@ Cet article adopte donc une approche d'ingénierie **« socle framework + surcha
 Commençons par installer en une fois la chaîne de compilation, l'indexation de symboles, Node.js (runtime de `coc.nvim`), `clangd` ainsi que le moteur de rendu Markdown en terminal `glow` :
 
 ```bash
-# 1. 基础系统依赖
+# 1. Dépendances système de base
 sudo apt update
 sudo apt install -y \
     build-essential cmake python3-dev \
     fontconfig universal-ctags ack-grep \
     git vim clangd terminator
 
-# 2. Node.js 22 LTS（coc.nvim 与 markdown-preview.nvim 运行时）
+# 2. Node.js 22 LTS (runtime pour coc.nvim et markdown-preview.nvim)
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 
-# 3. yarn（构建 markdown-preview.nvim 所需）
+# 3. yarn (requis pour compiler markdown-preview.nvim)
 sudo npm install -g yarn
 
-# 4. glow（终端内直接渲染 Markdown）
+# 4. glow (rendu Markdown directement dans le terminal)
 sudo snap install glow
 ```
 
@@ -70,7 +70,7 @@ Profitez-en pour vérifier les versions juste après l'installation :
 
 ```bash
 vim --version | head -n 1
-node --version    # 期望 v22.x
+node --version    # v22.x attendu
 yarn --version
 clangd --version
 glow --version
@@ -98,10 +98,10 @@ Ouvrez `~/.vimrc.custom.plugins`, désactivez le YCM d'origine et branchez `coc.
 
 ```vim
 " ~/.vimrc.custom.plugins
-" 禁用重型且难编译的 YouCompleteMe，改由 coc.nvim + clangd 接管
+" Désactiver YouCompleteMe (lourd et difficile à compiler) au profit de coc.nvim + clangd
 UnPlug 'ycm-core/YouCompleteMe'
 
-" 现代 LSP 客户端与浏览器 Markdown 实时预览
+" Client LSP moderne et aperçu Markdown en temps réel dans le navigateur
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && yarn install' }
 ```
@@ -129,14 +129,14 @@ Beaucoup d'utilisateurs qui installent `coc.nvim` ont l'impression qu'« appuyer
 " ~/.vimrc.custom.config
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 1. coc.nvim 补全、跳转与诊断体验增强
+" 1. Amélioration de la complétion, navigation et diagnostics coc.nvim
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 始终保留左侧标记列，避免诊断红/黄图标出现时代码左右抖动
+" Garder toujours la colonne de signes à gauche pour éviter que le code ne saute horizontalement à l'apparition des icônes rouge/jaune
 set signcolumn=yes
-" 将 CursorHold 触发时间从默认 4000ms 降到 300ms，诊断与高亮更跟手
+" Réduire le délai CursorHold de 4000ms par défaut à 300ms pour des diagnostics et surlignages plus réactifs
 set updatetime=300
 
-" Tab / Shift-Tab 切换补全候选项，Enter 确认选中项
+" Tab / Shift-Tab pour parcourir les propositions de complétion, Entrée pour valider la sélection
 inoremap <silent><expr> <TAB>
       \ coc#pum#visible() ? coc#pum#next(1) :
       \ CheckBackspace() ? "\<Tab>" :
@@ -150,7 +150,7 @@ function! CheckBackspace() abort
   return !col || getline('.')[col - 1]  =~# '\s'
 endfunction
 
-" K 查看光标下符号的悬浮文档（无 LSP 时自动退回 Vim 内置帮助）
+" K pour afficher la documentation flottante du symbole sous le curseur (repli automatique sur l'aide intégrée de Vim sans LSP)
 nnoremap <silent> K :call <SID>show_documentation()<CR>
 function! s:show_documentation()
   if CocAction('hasProvider', 'hover')
@@ -160,25 +160,25 @@ function! s:show_documentation()
   endif
 endfunction
 
-" 符号重命名（,rn）与一键修复建议（,qf）
+" Renommage de symbole (,rn) et correctif rapide en une touche (,qf)
 nmap <leader>rn <Plug>(coc-rename)
 nmap <leader>qf <Plug>(coc-fix-current)
 
-" 在 VimEnter 阶段再绑定 gd/gy/gi/gr，避免被 vimplus 默认键位抢占
+" Lier gd/gy/gi/gr lors de VimEnter pour éviter qu'ils ne soient écrasés par les raccourcis par défaut de vimplus
 autocmd VimEnter * nmap <silent> gd <Plug>(coc-definition)
 autocmd VimEnter * nmap <silent> gy <Plug>(coc-type-definition)
 autocmd VimEnter * nmap <silent> gi <Plug>(coc-implementation)
 autocmd VimEnter * nmap <silent> gr <Plug>(coc-references)
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 2. Markdown 双模式预览（浏览器实时同步 + glow 终端渲染）
+" 2. Aperçu Markdown double mode (synchronisation temps réel dans le navigateur + rendu terminal glow)
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" <F7> 启动浏览器实时预览，<F8> 停止
+" <F7> démarre l'aperçu temps réel dans le navigateur, <F8> l'arrête
 nmap <silent> <F7> <Plug>MarkdownPreview
 nmap <silent> <F8> <Plug>MarkdownPreviewStop
 
-" 仅在 Markdown 文件中生效的 glow 终端预览（默认 leader 为逗号 ,）
-" ,mp：弹出独立 Terminator 窗口阅读；,mv：在 Vim 9 内置 :terminal 分屏预览
+" Aperçu terminal glow actif uniquement pour les fichiers Markdown (leader par défaut : virgule ,)
+" ,mp : ouvre une fenêtre Terminator dédiée pour la lecture ; ,mv : aperçu en panneau partagé dans le :terminal intégré de Vim 9
 autocmd FileType markdown nnoremap <buffer> <leader>mp :silent !terminator -x 'cd %:h && glow %:t'<CR>
 autocmd FileType markdown nnoremap <buffer> <leader>mv :terminal glow %:p<CR>A
 ```
@@ -259,10 +259,10 @@ Pour étendre la prise en charge à Python, JSON, Shell ou aux langages front-en
 L'ensemble de vos personnalisations tient dans 3 fichiers utilisateur plus le répertoire `~/.vimplus`, ce qui rend la sauvegarde et la restauration très légères :
 
 ```bash
-# 备份
+# Sauvegarde
 tar czf ~/vimplus-backup.tar.gz -C ~ .vimplus .vimrc.custom.plugins .vimrc.custom.config .vim/coc-settings.json
 
-# 新机还原（先装好系统依赖、Node.js 与 clangd）
+# Restauration sur une nouvelle machine (installer d'abord les dépendances système, Node.js et clangd)
 tar xzf ~/vimplus-backup.tar.gz -C ~
 ln -sf ~/.vimplus/.vimrc ~/.vimrc
 mkdir -p ~/.vim

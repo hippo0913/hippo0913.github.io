@@ -75,16 +75,16 @@ Un gros prompt vaut moins que trois petits prompts. Non pas parce que Claude ne 
 Prenons l'exemple d'un « refactoring du module utilisateur », découpé en trois étapes :
 
 ```bash
-# 第一步：只分析，不改代码
-> 看一下 internal/service/user.go，当前 800 行。
-> 列出你认为应该拆分的方法和拆分方案，不要改代码。
+# Étape 1 : analyser uniquement, ne pas modifier le code
+> Examine internal/service/user.go, actuellement long de 800 lignes.
+> Liste les méthodes à extraire et propose un plan de découpage, sans modifier le code.
 
-# 第二步：确认后只改模型层
-> 按上一步的方案，把认证方法提取到 auth.go。
-> 只改模型层，不动 API，确保编译通过。
+# Étape 2 : après validation, modifier uniquement la couche modèle
+> Selon le plan précédent, extrais les méthodes d'authentification dans auth.go.
+> Modifie uniquement la couche modèle sans toucher à l'API, et vérifie que la compilation réussit.
 
-# 第三步：模型改完后更新上层
-> 基于 new model 更新 API 层和测试。确保所有测试通过。
+# Étape 3 : une fois le modèle prêt, mettre à jour les couches supérieures
+> Mets à jour la couche API et les tests d'après le nouveau modèle. Vérifie que tous les tests passent.
 ```
 
 ---
@@ -109,16 +109,16 @@ Ce tableau récapitulatif vous permet de comparer rapidement les quatre principe
 Répéter les mêmes contraintes dans chaque prompt devient vite fastidieux. Inscrivez vos règles transverses dans le fichier `CLAUDE.md` du projet : Claude les chargera automatiquement à chaque démarrage. Voici par exemple les contraintes de mon propre dépôt de blog :
 
 ```yaml
-# CLAUDE.md 片段
-## 核心约束
-- 不可逆操作必须确认（删除、覆写不可恢复的内容）
-- 只做被要求的事，不自行扩展范围
-- 不确定时问我，不猜
+# Extrait de CLAUDE.md
+## Contraintes principales
+- Toute opération irréversible exige une confirmation (suppression, écrasement de contenu irrécupérable)
+- Faire uniquement ce qui est demandé, ne pas élargir le périmètre de sa propre initiative
+- En cas de doute, demander au lieu de deviner
 
-## 文章规范
-- 每篇文章最多 2 个标签
-- 代码块必须指定语言
-- 修改后自动 commit + push
+## Normes éditoriales
+- Maximum 2 tags par article
+- Chaque bloc de code doit spécifier son langage
+- Commit + push automatique après modification
 ```
 
 Ainsi, chaque fois que vous demandez « écris un article », Claude respecte automatiquement ces règles sans qu'il soit nécessaire de les rappeler dans le prompt.
@@ -140,9 +140,9 @@ Inutile de décrire avec des mots à quoi ressemble votre code : demandez direct
 Pour toute opération sensible, indiquez explicitement à Claude ce qu'il n'a pas le droit de toucher :
 
 ```bash
-> 给 user API 加分页功能。
-> 约束：只改 internal/handler/user.go 和 internal/service/user.go，
-> 不动数据库 schema，不改前端。
+> Ajouter la pagination à l'API user.
+> Contrainte : modifier uniquement internal/handler/user.go et internal/service/user.go,
+> sans toucher au schéma de base de données ni au frontend.
 ```
 
 Cette approche par « liste blanche » est infiniment plus efficace qu'un vague « fais attention ».
@@ -154,19 +154,19 @@ Cette approche par « liste blanche » est infiniment plus efficace qu'un vague 
 Au quotidien, la majorité de vos prompts peuvent suivre cette structure :
 
 ```bash
-# === Prompt 模板 ===
-# 【目标】要做什么（一句话说清楚）
-# 【上下文】相关文件路径、当前状态
-# 【约束】什么不能变、什么必须满足
-# 【参考】参照哪个文件/风格（可选）
-# 【验收】怎么算做完（测试通过？手动验证？）
+# === Modèle de prompt ===
+# [Objectif] Que faire (formulé clairement en une phrase)
+# [Contexte] Chemins de fichiers concernés, état actuel
+# [Contraintes] Ce qui ne doit pas changer, ce qui doit être respecté
+# [Référence] Fichier ou style à suivre (optionnel)
+# [Validation] Critères d'achèvement (tests verts ? vérification manuelle ?)
 
-# === 实际使用示例 ===
-# 【目标】给用户列表 API 加分页
-# 【上下文】internal/handler/user.go 的 ListUsers 方法
-# 【约束】不改数据库 schema，保持现有返回格式
-# 【参考】参考 internal/handler/order.go 的 ListOrders 分页实现
-# 【验收】单元测试通过 + 手动验证返回数据正确
+# === Exemple concret ===
+# [Objectif] Ajouter la pagination à l'API de liste des utilisateurs
+# [Contexte] Méthode ListUsers dans internal/handler/user.go
+# [Contraintes] Ne pas modifier le schéma BDD, conserver le format de réponse existant
+# [Référence] S'inspirer de la pagination de ListOrders dans internal/handler/order.go
+# [Validation] Tests unitaires verts + vérification manuelle des données retournées
 ```
 
 Vous n'êtes pas obligé de remplir chaque rubrique à chaque fois, mais **l'objectif doit toujours figurer en première ligne**, **immédiatement suivi des contraintes**. Prenez cette habitude, et vous constaterez une nette hausse de qualité dans les sorties de Claude Code.

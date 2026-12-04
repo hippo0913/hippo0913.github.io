@@ -116,9 +116,9 @@ paths:
   - "tests/**/*.test.ts"
 ---
 
-# TypeScript 开发规则
-- 所有公开函数必须有 JSDoc 注释
-- 使用严格空值检查
+# Reglas de desarrollo en TypeScript
+- Todas las funciones públicas deben tener comentarios JSDoc
+- Usar comprobación estricta de nulos (strict null checks)
 ```
 
 **Ejemplos de coincidencia de patrones glob**:
@@ -190,7 +190,7 @@ Puntos clave:
 Si necesitas personalizar el directorio de memoria, solo puedes configurarlo a nivel de política, local o de usuario:
 
 ```json
-// ~/.claude/settings.local.json（本地设置）
+// ~/.claude/settings.local.json (configuración local)
 {
   "autoMemoryEnabled": true,
   "autoMemoryDirectory": "~/my-custom-memory-dir"
@@ -251,11 +251,11 @@ Ejecuta `/memory`, elige abrir la carpeta de memoria y revisa directamente `MEMO
 Si necesitas que Claude cumpla ciertas instrucciones de forma **estricta** (en lugar de «en la medida de lo posible»), puedes usar la bandera `--append-system-prompt`. Esta opción añade el contenido directamente al prompt del sistema y es ideal para scripts y automatización:
 
 ```bash
-# 在 CI 脚本中强制特定的代码风格
-claude --append-system-prompt "所有生成的代码必须使用 4 空格缩进"
+# Forzar un estilo de código específico en scripts de CI
+claude --append-system-prompt "Todo el código generado debe usar sangría de 4 espacios"
 
-# 自动化任务中强制输出格式
-claude --append-system-prompt "输出必须是 JSON 格式，不要包含 markdown"
+# Forzar el formato de salida en tareas automatizadas
+claude --append-system-prompt "La salida debe estar en formato JSON, sin incluir markdown"
 ```
 
 **Comparativa de escenarios de uso**:

@@ -53,7 +53,7 @@ irm https://claude.ai/install.ps1 | iex
 
 ```bash
 claude --version
-# 输出类似: claude version 1.x.x
+# 출력 예시: claude version 1.x.x
 ```
 
 > Windows 사용자 참고: Claude Code는 Git에 의존하므로 먼저 [Git for Windows](https://git-scm.com/download/win)를 설치해야 합니다.
@@ -99,10 +99,10 @@ Claude에게 코드 수정을 맡기는 흐름은 다음과 같습니다. 자연
 Claude Code에서 가장 인상적이었던 기능 중 하나는 대화형 Git입니다. 이제 `git add`, `git commit -m` 같은 명령어를 일일이 외우지 않아도 됩니다.
 
 ```bash
-"创建一个提交"           # 它自动分析 diff，生成 commit message
-"创建分支 feature/xxx"   # 等价于 git checkout -b
-"查看最近 5 次提交"      # 等价于 git log --oneline -5
-"撤销上次提交"           # 等价于 git reset --soft HEAD~1
+"커밋을 만들어 줘"           # diff를 자동 분석해 commit message 생성
+"feature/xxx 브랜치를 만들어 줘"   # git checkout -b 와 동일
+"최근 커밋 5개 보여 줘"      # git log --oneline -5 와 동일
+"직전 커밋을 취소해 줘"           # git reset --soft HEAD~1 과 동일
 ```
 
 **주요 워크플로우 요약:**
@@ -153,8 +153,8 @@ bash ~/Downloads/install.sh
 `claude -p`는 CI 스크립트에서 특히 유용합니다.
 
 ```bash
-# 在 CI 中自动检查代码质量
-claude -p "审查最近一次提交的代码质量，只输出问题列表"
+# CI에서 코드 품질 자동 검사
+claude -p "가장 최근 커밋의 코드 품질을 리뷰하고 문제 목록만 출력해 줘"
 ```
 
 `-p` 모드는 대화형 인터페이스로 진입하지 않고 순수 텍스트만 출력하므로, 다른 명령어와 파이프로 조합할 수 있습니다.

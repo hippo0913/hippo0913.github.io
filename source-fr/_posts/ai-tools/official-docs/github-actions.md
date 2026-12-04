@@ -213,15 +213,15 @@ Point commun aux deux approches : il faut ajouter `id-token: write` dans le bloc
 **Trois leviers essentiels pour maîtriser les coûts** :
 
 ```yaml
-# 1. 限制迭代轮数
+# 1. Limiter le nombre d'itérations
 claude_args: "--max-turns 5"
 
-# 2. 设置 workflow 超时
+# 2. Définir un délai d'expiration (timeout) pour le workflow
 jobs:
   claude:
     timeout-minutes: 10
 
-# 3. 并发控制，同一 PR 只跑一个 Claude 任务
+# 3. Contrôle de concurrence : une seule tâche Claude par PR
 concurrency:
   group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
   cancel-in-progress: true

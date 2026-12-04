@@ -113,7 +113,7 @@ Formato real de configuración de Hooks (`.claude/settings.json`):
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "hexo generate || { echo 'Hexo 构建失败，禁止提交' >&2; exit 2; }"
+            "command": "hexo generate || { echo 'La compilación de Hexo falló, commit bloqueado' >&2; exit 2; }"
           }
         ]
       }

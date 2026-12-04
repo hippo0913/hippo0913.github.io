@@ -132,11 +132,11 @@ VS Code ユーザーは拡張機能マーケットプレイスで「Claude Code�
 中国本土などのネットワーク環境では、公式スクリプトを直接実行するとタイムアウトすることがよくあります。解決策は、プロキシ経由で実行するか、スクリプトを手動でダウンロードしてからローカルで実行することです。
 
 ```bash
-# 代理方式（如果有代理）
+# プロキシ経由（プロキシがある場合）
 export https_proxy=http://127.0.0.1:7890
 curl -fsSL https://claude.ai/install.sh | bash
 
-# 或者直接浏览器下载 install.sh，然后本地执行
+# またはブラウザから install.sh を直接ダウンロードし、ローカルで実行
 bash ~/Downloads/install.sh
 ```
 

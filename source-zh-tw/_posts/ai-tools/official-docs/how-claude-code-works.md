@@ -67,8 +67,8 @@ Claude Code 不是單純的程式碼補全工具，而是一個**代理框架（
 Claude Code 使用 Claude 模型來理解程式碼並進行任務推理。目前提供多種模型，各有取捨：**Sonnet** 足以流暢處理大多數程式開發任務，而 **Opus** 則在複雜架構決策上具備更強的推理能力。
 
 ```bash
-claude --model <name>    # 启动时指定模型
-/model                   # 会话中切换模型
+claude --model <name>    # 啟動時指定模型
+/model                   # 工作階段中切換模型
 ```
 
 > hippo：日常開發用 Sonnet 就很夠用了，遇到複雜重構或架構設計時再切換成 Opus，性價比更高。
@@ -103,16 +103,16 @@ Claude Code 提供三種執行環境，底層皆採用相同的代理迴圈：
 **工作階段彼此獨立**：每個新工作階段都會從全新的上下文視窗開始，不帶入歷史對話。跨工作階段的持久化仰賴兩樣機制——**CLAUDE.md**（專案規則檔）與**自動記憶**（`MEMORY.md` 前 200 行或 25KB，以先達到者為準，在工作階段開始時自動載入）。
 
 ```bash
-# 会话恢复与分叉
-claude --continue              # 恢复同 ID 会话
+# 工作階段恢復與分岔
+claude --continue              # 恢復同 ID 工作階段
 claude --resume                # 同上
-claude --continue --fork-session  # 分叉为新 ID，保留历史但互不干扰
+claude --continue --fork-session  # 分岔為新 ID，保留歷史但互不干擾
 
 # 上下文管理
-/context                       # 查看上下文占用
-/compact                       # 手动压缩
-/compact focus on the API changes  # 带焦点压缩，保留指定内容
-/mcp                            # 查看 MCP server 的上下文成本
+/context                       # 檢視上下文佔用
+/compact                       # 手動壓縮
+/compact focus on the API changes  # 帶焦點壓縮，保留指定內容
+/mcp                            # 檢視 MCP server 的上下文成本
 ```
 
 **跨分支作業：** 每個 Claude Code 對話都是綁定在目前目錄的工作階段，恢復時只會看到該目錄底下的紀錄。Claude 讀取的是目前分支的檔案——切換分支後檔案內容會跟著變，但對話歷史不會改變，Claude 依然記得先前討論的脈絡。
@@ -150,7 +150,7 @@ claude --continue --fork-session  # 分叉为新 ID，保留历史但互不干�
 | **自動模式** | 自動 | 自動 | 研究預覽版，高風險 |
 
 ```json
-// .claude/settings.json - 允许特定命令免确认
+// .claude/settings.json - 允許特定指令免確認
 {
   "permissions": {
     "allow": [
@@ -163,10 +163,10 @@ claude --continue --fork-session  # 分叉为新 ID，保留历史但互不干�
 ```
 
 ```bash
-# 命令行指定权限模式
+# 命令列指定權限模式
 claude --permission-mode plan      # Plan Mode
-claude --permission-mode accept    # 自动接受编辑
-claude --permission-mode default   # 默认
+claude --permission-mode accept    # 自動接受編輯
+claude --permission-mode default   # 預設
 ```
 
 權限設定分為三個作用域：組織級（`~/.claude/settings.json`） < 專案級（`.claude/settings.json`） < 命令列（`--permission-mode`），後者會覆蓋前者。

@@ -44,7 +44,7 @@ Hooks는 `~/.claude/settings.json`의 `hooks` 필드에 설정하며, 다음 세
 ```python
 #!/usr/bin/env python3
 """
-PreToolUse hook: 拦截 Agent 工具被用于本地工具可直接完成的简单操作。
+PreToolUse hook: 로컬 도구로 바로 처리할 수 있는 단순 작업에 Agent 도구가 사용되는 것을 차단합니다.
 """
 
 import json
@@ -60,28 +60,28 @@ tool_input = hook_input.get("tool_input", {})
 prompt = tool_input.get("prompt", "").lower()
 subagent_type = tool_input.get("subagent_type", "")
 
-# Explore agent 一律拦截：本地代码探索用 Glob/Grep/Read 直接完成
+# Explore agent 일괄 차단: 로컬 코드 탐색은 Glob/Grep/Read로 직접 수행
 if subagent_type == "Explore":
     print(
-        "Explore agent 被拦截：本地代码探索应直接使用 Glob/Grep/Read 工具，"
-        "禁止通过子 Agent 中转（CLAUDE.md 规则）。",
+        "Explore agent가 차단되었습니다: 로컬 코드 탐색은 Glob/Grep/Read 도구를 직접 사용해야 하며, "
+        "서브 에이전트를 경유하는 것은 금지됩니다 (CLAUDE.md 규칙).",
         file=sys.stderr,
     )
     sys.exit(2)
 
-# 简单操作关键词（命中则拦截）
+# 단순 작업 키워드 (일치 시 차단)
 SIMPLE_PATTERNS = [
     "read the following", "read file", "return full content",
     "get the content", "fetch the file", "list files",
     "search for", "find files", "grep for",
-    "读取以下", "读取文件", "列出文件",
-    "搜索", "查找文件", "返回完整内容",
+    "다음 파일 읽기", "파일 읽기", "파일 목록",
+    "검색", "파일 찾기", "전체 내용 반환",
 ]
 
-# 复杂操作关键词（命中则跳过拦截）
+# 복합 작업 키워드 (일치 시 차단 건너뜀)
 COMPLEX_PATTERNS = [
-    "分析", "对比", "理解", "设计", "实现", "评估",
-    "规划", "梳理", "报告",
+    "분석", "비교", "이해", "설계", "구현", "평가",
+    "기획", "정리", "리포트",
     "analyze", "compare", "design", "implement", "evaluate", "report",
 ]
 
@@ -90,8 +90,8 @@ matched = [p for p in SIMPLE_PATTERNS if p in prompt]
 
 if matched and not complex_matched:
     print(
-        f"Agent 被拦截：匹配关键词「{matched[0]}」，"
-        f"请直接用 Read/Glob/Grep 完成。",
+        f"Agent가 차단되었습니다: 키워드 '{matched[0]}' 일치, "
+        f"Read/Glob/Grep으로 직접 처리하세요.",
         file=sys.stderr,
     )
     sys.exit(2)
@@ -137,7 +137,7 @@ sys.exit(0)
 
 ```bash
 #!/bin/bash
-# PostToolUse hook: C++ 文件修改后自动运行 clang-format
+# PostToolUse hook: C++ 파일 수정 후 clang-format 자동 실행
 
 INPUT=$(cat)
 
@@ -150,16 +150,16 @@ except Exception:
     print('')
 " 2>/dev/null)
 
-# 没拿到路径就退出
+# 경로를 얻지 못하면 종료
 [ -z "$FILE_PATH" ] && exit 0
 
-# 只处理 C++ 文件
+# C++ 파일만 처리
 case "$FILE_PATH" in
     *.cpp|*.cc|*.cxx|*.c|*.h|*.hpp|*.hh)
         [ ! -f "$FILE_PATH" ] && exit 0
         clang-format -i "$FILE_PATH" 2>/dev/null
         if [ $? -eq 0 ]; then
-            echo "已自动格式化：$FILE_PATH"
+            echo "자동 포맷팅 완료: $FILE_PATH"
         fi
         ;;
 esac
@@ -183,22 +183,22 @@ exit 0
 
 ```bash
 #!/bin/bash
-# PostToolUse Hook: 文章/配置修改后自动截图验证
+# PostToolUse Hook: 글/설정 수정 후 자동 스크린샷 검증
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 INPUT=$(cat)
 
-# 提取 file_path（多种 fallback 方式）
+# file_path 추출 (다양한 fallback 방식 지원)
 FILE_PATH=""
 FILE_PATH=$(echo "$INPUT" | jq -r '.tool_input.file_path // empty' 2>/dev/null)
 [ -z "$FILE_PATH" ] && FILE_PATH=$(echo "$INPUT" | jq -r '.. | objects | select(has("file_path")) | .file_path' 2>/dev/null | head -1)
 
 [ -z "$FILE_PATH" ] && exit 0
 
-# 只匹配博客文章和配置文件
+# 블로그 글과 설정 파일만 매칭
 case "$FILE_PATH" in
   *source/_posts/*|*_config*.yml)
-    echo "📸 正在生成预览截图..."
+    echo "📸 미리보기 스크린샷 생성 중..."
     node "$PROJECT_DIR/.claude/hooks/screenshot-verify.js" "$FILE_PATH" 2>&1
     ;;
 esac
@@ -227,22 +227,22 @@ esac
 
 ```bash
 #!/bin/bash
-# PreToolUse hook: git commit 前检查 hexo 构建
+# PreToolUse hook: git commit 전 hexo 빌드 검사
 
 INPUT=$(cat)
 COMMAND=$(echo "$INPUT" | jq -r '.tool_input.command // ""' 2>/dev/null)
 
-# 只拦截 git commit
+# git commit만 차단 대상
 echo "$COMMAND" | grep -q 'git commit' || exit 0
 
 PROJECT_DIR="${CLAUDE_PROJECT_DIR:-$(pwd)}"
 
-# 跑 hexo generate 检查构建
+# hexo generate를 실행해 빌드 검증
 cd "$PROJECT_DIR"
 hexo generate > /dev/null 2>&1
 
 if [ $? -ne 0 ]; then
-    echo "hexo generate 失败，请检查文章格式后再提交。" >&2
+    echo "hexo generate 실패, 글 형식을 확인한 후 다시 커밋하세요." >&2
     exit 2
 fi
 
@@ -288,7 +288,7 @@ exit 0
         "hooks": [
           {
             "type": "command",
-            "command": "bash 项目路径/.claude/hooks/screenshot-hook.sh"
+            "command": "bash 프로젝트-경로/.claude/hooks/screenshot-hook.sh"
           }
         ]
       },

@@ -93,13 +93,13 @@ cover: /img/antigravity/08-mcp-apps-cover.webp
 看三條最常用的真實寫法：
 
 ```bash
-# 1. 本地 Stdio：用 npx 拉起文件系统 MCP
+# 1. 本機 Stdio：用 npx 啟動檔案系統 MCP
 agy mcp add fs npx -y @modelcontextprotocol/server-filesystem /work
 
-# 2. 远程 Streamable HTTP：-H 必须写在 <name> 前面，https 自动识别为 http 类型
+# 2. 遠端 Streamable HTTP：-H 必須寫在 <name> 前面，https 自動識別為 http 類型
 agy mcp add -H "Authorization: Bearer YOUR_TOKEN" api https://example.com/mcp
 
-# 3. 带环境变量的容器化 Stdio：-e 在前，命令参数含 -i 时用 -- 隔离
+# 3. 帶環境變數的容器化 Stdio：-e 在前，命令參數含 -i 時用 -- 隔離
 agy mcp add -e GITHUB_TOKEN=ghp_xxx gh -- docker run -i ghcr.io/github/mcp
 ```
 
@@ -186,10 +186,10 @@ sequenceDiagram
 ```python
 APP_URI = "ui://tasks/app.html"
 
-# 1. 仅在对话流中内嵌渲染
+# 1. 僅在對話流中內嵌渲染
 INLINE = {"ui": {"resourceUri": APP_URI}}
 
-# 2. 同时挂载到侧边栏 "+" 菜单与左侧全局导航
+# 2. 同時掛載到側邊欄 "+" 選單與左側全域導覽
 PANE = {
     "ui": {"resourceUri": APP_URI},
     "com.google.antigravity/ui": {
@@ -200,7 +200,7 @@ PANE = {
     },
 }
 
-# 3. 仅允许前端 UI 回调，对模型完全隐藏
+# 3. 僅允許前端 UI 回呼，對模型完全隱藏
 APP_ONLY = {"ui": {"visibility": ["app"]}}
 
 mcp.tool(title="Create a task board", meta=INLINE)(create_board)
@@ -250,7 +250,7 @@ import {
 
 const app = new App({ name: 'Tasks', version: '1.0.0' }, {});
 
-// 必须在 connect() 之前注册，否则握手完成后瞬间推送的入参和结果会漏接
+// 必須在 connect() 之前註冊，否則交握完成後瞬間推送的輸入參數與結果會漏接
 app.ontoolinput = ({ arguments: args }) => renderLoading(args);
 app.ontoolresult = (result) => render(result.structuredContent);
 app.onhostcontextchanged = (ctx) => {

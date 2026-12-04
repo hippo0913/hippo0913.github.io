@@ -67,17 +67,17 @@ Redémarrez Claude Code pour que la configuration prenne effet. Le script dépen
 
 ```bash
 #!/bin/bash
-# Claude Code 状态栏脚本
-# 依赖：jq
+# Script de barre d'état Claude Code
+# Dépendance : jq
 
-# --- 读取 JSON，一次提取全部字段 ---
-# 用 SOH(\x01) 做分隔符，不用 tab（bash read 会合并连续空白导致空字段丢失）
+# --- Lire le JSON et extraire tous les champs en une passe ---
+# Utiliser SOH(\x01) comme séparateur au lieu de tab (bash read fusionne les espaces consécutifs et perd les champs vides)
 input=$(cat)
 IFS=$'\001' read -r model session_id session_name cwd used ctx_size \
     input_tokens output_tokens cache_creation cache_read \
     duration_ms api_duration_ms lines_add lines_del <<< \
     "$(echo "$input" | jq -j '[
-        .model.display_name // "未知",
+        .model.display_name // "Inconnu",
         .session_id // "default",
         .session_name // "",
         .workspace.current_dir // .cwd // "",
@@ -93,7 +93,7 @@ IFS=$'\001' read -r model session_id session_name cwd used ctx_size \
         .cost.total_lines_removed // 0
     ] | join("\u0001")')"
 
-# --- 读取模型槽位配置并判断 ---
+# --- Lire la configuration des emplacements de modèle et évaluer ---
 model_id=$(echo "$input" | jq -r '.model.id // ""')
 _haiku=$(jq -r '.env.ANTHROPIC_DEFAULT_HAIKU_MODEL // ""' ~/.claude/settings.json 2>/dev/null)
 _sonnet=$(jq -r '.env.ANTHROPIC_DEFAULT_SONNET_MODEL // ""' ~/.claude/settings.json 2>/dev/null)
@@ -103,14 +103,14 @@ slot=""
 [ "$model_id" = "$_sonnet" ] && [ "$model_id" != "$_opus" ] && slot="Sonnet"
 [ "$model_id" = "$_haiku" ] && slot="Haiku"
 
-# --- 颜色定义 ---
+# --- Définition des couleurs ---
 CYAN='\033[36m'; GREEN='\033[32m'; YELLOW='\033[33m'; RED='\033[31m'
 MAGENTA='\033[35m'; BOLD='\033[1m'; DIM='\033[2m'; RESET='\033[0m'
 
-# --- 缓存文件自动清理（1% 概率触发，避免每次 find） ---
+# --- Nettoyage auto des fichiers de cache (probabilité 1 %, évite un find à chaque appel) ---
 [ $(( RANDOM % 100 )) -eq 0 ] && find /tmp -maxdepth 1 -name 'claude_statusline_*' -mtime +1 -delete 2>/dev/null
 
-# --- 会话时长 ---
+# --- Durée de la session ---
 if [ "$duration_ms" -gt 0 ]; then
     total_sec=$((duration_ms / 1000))
     hrs=$((total_sec / 3600)); mins=$(( (total_sec % 3600) / 60 )); secs=$((total_sec % 60))
@@ -119,7 +119,7 @@ else
     time_str="0m 0s"
 fi
 
-# --- Token 速度 ---
+# --- Vitesse de génération de tokens ---
 total_tokens=$((input_tokens + output_tokens))
 token_speed=0
 [ "$duration_ms" -gt 0 ] && duration_sec=$((duration_ms / 1000))
@@ -130,8 +130,8 @@ else
     speed_str="${token_speed}/m"
 fi
 
-# --- 缓存命中率（累加机制，跨整个会话） ---
-# 用 total_tokens 变化判断是否有新请求，变化则累加 current_usage 的缓存数据
+# --- Taux de succès du cache (mécanisme cumulatif sur toute la session) ---
+# Détecter une nouvelle requête via la variation de total_tokens, puis cumuler les données de cache de current_usage
 CACHE_ACC_FILE="/tmp/claude_statusline_cache_${session_id}"
 if [ -f "$CACHE_ACC_FILE" ]; then
     IFS='|' read -r acc_read acc_creation last_total < "$CACHE_ACC_FILE"
@@ -146,15 +146,15 @@ fi
 cache_total=$((acc_read + acc_creation))
 [ "$cache_total" -gt 0 ] && cache_hit=$((acc_read * 100 / cache_total)) || cache_hit=-1
 
-# --- API 等待占比 ---
+# --- Part d'attente API ---
 [ "$duration_ms" -gt 0 ] && api_pct=$((api_duration_ms * 100 / duration_ms)) || api_pct=0
 
-# --- 上下文容量标签 ---
+# --- Étiquette de capacité de contexte ---
 if [ "$ctx_size" -ge 1000000 ]; then ctx_label="1M"
 elif [ "$ctx_size" -ge 1000 ]; then ctx_label="$((ctx_size / 1000))K"
 else ctx_label=""; fi
 
-# --- Git 信息（5 秒缓存） ---
+# --- Infos Git (cache de 5 secondes) ---
 CACHE_FILE="/tmp/claude_statusline_git_${session_id}"
 CACHE_TTL=5
 if [ -f "$CACHE_FILE" ]; then
@@ -173,7 +173,7 @@ if [ "$cache_age" -gt "$CACHE_TTL" ]; then
         untracked=$(git -C "$cwd" --no-optional-locks ls-files --others --exclude-standard 2>/dev/null | wc -l | tr -d ' ')
         remote_url=$(git -C "$cwd" --no-optional-locks remote get-url origin 2>/dev/null \
             | sed -E 's|git@([^:]+):(.+)\.git$|https://\1/\2|; s|\.git$||')
-        # git diff 累计增删行数（暂存 + 未暂存），一次 awk 同时统计
+        # Cumul des lignes ajoutées/supprimées via git diff (indexées + non indexées), comptées en un seul appel awk
         diff_stats=$( ( git -C "$cwd" --no-optional-locks diff --cached --numstat 2>/dev/null; \
                         git -C "$cwd" --no-optional-locks diff --numstat 2>/dev/null ) | \
                       awk '{add+=$1; del+=$2} END {print add+0"|"del+0}' )
@@ -194,7 +194,7 @@ else
     untracked=$(echo "$cache_line" | cut -d'|' -f9)
 fi
 
-# --- 第一行：模型 + Git + 时长 + 代码变更 ---
+# --- Ligne 1 : Modèle + Git + Durée + Diff de code ---
 if [ -n "$slot" ]; then
     line1="${BOLD}[${model} ${DIM}${slot}${RESET}${BOLD}]${RESET}"
 else
@@ -220,7 +220,7 @@ line1="${line1} ${DIM}|${RESET}"
 line1="${line1} ${time_str} ${DIM}|${RESET}"
 line1="${line1} ${GREEN}+${diff_add}${RESET} ${RED}-${diff_del}${RESET}"
 
-# --- 第二行：进度条 + 指标 + 警告 ---
+# --- Ligne 2 : Barre de progression + Métriques + Alertes ---
 BAR_WIDTH=20
 if [ -n "$used" ]; then
     used_int=$(printf '%.0f' "$used")
@@ -265,18 +265,18 @@ if [ -n "$used" ]; then
     else api_part=" ${DIM}|${RESET} ⏳${GREEN}${api_pct}%${RESET}"; fi
 
     if [ "$used_int" -ge 84 ]; then
-        warn="${RED}[危险 → 立即 /compact 保留当前任务进度和关键决策]${RESET}"
+        warn="${RED}[Critique → /compact immédiat en conservant l'avancement et les décisions clés]${RESET}"
     elif [ "$used_int" -ge 75 ]; then
-        warn="${YELLOW}[较高 → /compact 保留当前任务进度和关键决策]${RESET}"
+        warn="${YELLOW}[Élevé → /compact en conservant l'avancement et les décisions clés]${RESET}"
     elif [ "$used_int" -ge 60 ]; then
-        warn="${YELLOW}[偏高 → /compact 保留当前任务进度和关键决策]${RESET}"
+        warn="${YELLOW}[Modéré → /compact en conservant l'avancement et les décisions clés]${RESET}"
     else
-        warn="${GREEN}[正常]${RESET}"
+        warn="${GREEN}[Normal]${RESET}"
     fi
 
     line2="${emoji} ${bar} ${pct_color}${used_int}%${RESET}${size_part} ${warn}${speed_part}${cache_part}${api_part}"
 else
-    line2="🟢 \033[38;2;60;60;60m░░░░░░░░░░░░░░░░░░░░${RESET} --% ${GREEN}[正常]${RESET}"
+    line2="🟢 \033[38;2;60;60;60m░░░░░░░░░░░░░░░░░░░░${RESET} --% ${GREEN}[Normal]${RESET}"
 fi
 
 printf '%b\n' "$line1"

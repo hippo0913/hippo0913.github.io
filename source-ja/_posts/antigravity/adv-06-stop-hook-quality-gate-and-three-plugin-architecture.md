@@ -79,7 +79,7 @@ MUTATING_TOOLS = {
 }
 
 def inspect_current_turn(payload: dict) -> tuple[bool, bool, bool]:
-    """返回 (has_transcript, already_blocked_this_turn, has_mutating_tool)."""
+    """(has_transcript, already_blocked_this_turn, has_mutating_tool) を返す。"""
     raw = str(payload.get("transcriptPath") or payload.get("transcript_path") or "").strip()
     tp = Path(raw) if raw else None
     if not tp or not tp.is_file():
@@ -89,7 +89,7 @@ def inspect_current_turn(payload: dict) -> tuple[bool, bool, bool]:
     with tp.open("rb") as f:
         if size > 262144:
             f.seek(size - 262144)
-            f.readline()  # 对齐下一条完整 JSON 行
+            f.readline()  # 次の完全な JSON 行の先頭へ位置合わせ
         chunk = f.read().decode("utf-8", errors="ignore")
 
     already_blocked = False

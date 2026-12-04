@@ -40,7 +40,7 @@ Una vez instalados `Catppuccin Mocha` y `Material Icon Theme` en el artículo n.
 
 ```jsonc
 {
-  // 1. 主题与作用域限定高亮（用 "[Catppuccin Mocha]" 锁死作用域，避免日后切主题串色）
+  // 1. Tema y resaltado restringido por ámbito (bloquear con "[Catppuccin Mocha]" para evitar mezclas de colores al cambiar de tema)
   "workbench.colorTheme": "Catppuccin Mocha",
   "workbench.iconTheme": "material-icon-theme",
   "catppuccin.accentColor": "blue",
@@ -51,7 +51,7 @@ Una vez instalados `Catppuccin Mocha` y `Material Icon Theme` en el artículo n.
     }
   },
 
-  // 2. 排版、光标动效与大文件保护
+  // 2. Tipografía, animación del cursor y protección para archivos grandes
   "editor.fontFamily": "'Sarasa Term SC Nerd', 'JetBrains Mono', Consolas, monospace",
   "editor.fontLigatures": true,
   "editor.fontSize": 16,
@@ -63,15 +63,15 @@ Una vez instalados `Catppuccin Mocha` y `Material Icon Theme` en el artículo n.
   "editor.renderWhitespace": "boundary",
   "editor.largeFileOptimizations": true,
 
-  // 3. 内置终端性能与对比度兜底
+  // 3. Rendimiento del terminal integrado y respaldo de contraste
   "terminal.integrated.fontFamily": "'Sarasa Term SC Nerd', monospace",
   "terminal.integrated.gpuAcceleration": "on",
   "terminal.integrated.minimumContrastRatio": 4.5,
 
-  // 4. Markdown 预览暗色对齐（如安装了 Markdown Preview Enhanced）
+  // 4. Alineación oscura de la vista previa de Markdown (si está instalado Markdown Preview Enhanced)
   "markdown-preview-enhanced.previewTheme": "github-dark.css",
 
-  // 5. 双端 C/C++ 统一交由 clangd + clang-format（禁用 C_Cpp 内置引擎避免双份诊断打架）
+  // 5. Unificar C/C++ en ambos entornos bajo clangd + clang-format (deshabilitar el motor integrado de C_Cpp para evitar diagnósticos duplicados)
   "C_Cpp.intelliSenseEngine": "disabled",
   "C_Cpp.autocomplete": "disabled",
   "C_Cpp.formatting": "disabled",
@@ -103,13 +103,13 @@ Tres decisiones de detalle con impacto inmediato:
 Muchos usuarios instalan TPM junto con varios plugins de Shell solo para estilizar `tmux`, añadiendo mantenimiento extra y lanzando múltiples subprocesos en cada refresco de la barra de estado. Con un único archivo nativo `~/.tmux.conf` (cero plugins externos, cero sobrecarga al iniciar y totalmente compatible con **tmux 3.2a / 3.4**) puedes obtener **barra de estado en cápsula Catppuccin Mocha + paso transparente de color verdadero/subrayado ondulado para Vim 9 + portapapeles de doble canal local/SSH**:
 
 ```tmux
-# ~/.tmux.conf（零插件原生方案，兼容 tmux 3.2a / 3.4）
+# ~/.tmux.conf (enfoque nativo sin plugins, compatible con tmux 3.2a / 3.4)
 
-# ─── 前缀键 ───────────────────────────────────────────────
+# ─── Tecla prefijo ─────────────────────────────────────────
 set -g prefix C-b
 bind C-b send-prefix
 
-# ─── 基础与真彩色 / 弯波浪线透传（确保 tmux 内 Vim 9 + coc.nvim 零降级）───
+# ─── Base, color verdadero y subrayado ondulado (garantiza cero degradación en Vim 9 + coc.nvim dentro de tmux) ───
 set -g default-terminal "tmux-256color"
 set -as terminal-features ",xterm-256color:RGB"
 set -ga terminal-overrides ",*256col*:Tc"
@@ -125,8 +125,8 @@ setw -g pane-base-index 1
 set -g renumber-windows on
 set -g set-titles on
 
-# ─── 高频分屏与无前缀切换快捷键 ────────────────────────────
-bind r source-file ~/.tmux.conf \; display "tmux 配置已重载"
+# ─── Atajos frecuentes de división de paneles y cambio sin prefijo ───
+bind r source-file ~/.tmux.conf \; display "Configuración de tmux recargada"
 bind | split-window -h -c "#{pane_current_path}"
 bind - split-window -v -c "#{pane_current_path}"
 bind c new-window -c "#{pane_current_path}"
@@ -143,7 +143,7 @@ bind -n M-Down select-pane -D
 bind -n S-Left previous-window
 bind -n S-Right next-window
 
-# ─── 复制模式与系统剪贴板双通道兼容（本地 X11 走 xclip，SSH 无 $DISPLAY 回退 OSC 52）───
+# ─── Modo copia y portapapeles de doble canal (xclip en X11 local; respaldo OSC 52 por SSH sin $DISPLAY) ───
 setw -g mode-keys vi
 set -g set-clipboard on
 bind -T copy-mode-vi v send-keys -X begin-selection
@@ -151,7 +151,7 @@ if-shell "command -v xclip >/dev/null 2>&1 && [ -n \"\$DISPLAY\" ]" \
   "bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel 'xclip -in -selection clipboard'" \
   "bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel"
 
-# ─── Catppuccin Mocha 原生胶囊状态栏（需 Nerd Font，按下 Ctrl+B 时左侧胶囊变桃橙色 #fab387）───
+# ─── Barra de estado nativa tipo cápsula Catppuccin Mocha (requiere Nerd Font; al pulsar Ctrl+B la cápsula izquierda cambia a melocotón #fab387) ───
 set -g status-position bottom
 set -g status-interval 5
 set -g status-justify left
@@ -167,7 +167,7 @@ set -g window-status-separator " "
 setw -g window-status-format "#[fg=#313244,bg=#181825]#[fg=#a6adc8,bg=#313244]#I:#W#[fg=#313244,bg=#181825]"
 setw -g window-status-current-format "#[fg=#a6e3a1,bg=#181825]#[fg=#1e1e2e,bg=#a6e3a1,bold]#I:#W#[fg=#a6e3a1,bg=#181825]"
 
-# ─── 面板边框与命令行提示样式 ──────────────────────────────
+# ─── Bordes de panel y estilo de la línea de comandos ───────
 set -g pane-border-style "fg=#313244"
 set -g pane-active-border-style "fg=#89b4fa"
 set -g message-style "bg=#313244,fg=#89b4fa,bold"
@@ -184,10 +184,10 @@ setw -g mode-style "bg=#45475a,fg=#cdd6f4,bold"
 **Verificación rápida**:
 
 ```bash
-# 重载配置（或在 tmux 内按 Ctrl+B 后按 r）
+# Recargar configuración (o pulsar Ctrl+B y luego r dentro de tmux)
 tmux source-file ~/.tmux.conf
 
-# 在 tmux 内验证 24-bit 真彩色与红色弯波浪下划线透传
+# Verificar color verdadero de 24-bit y subrayado ondulado rojo dentro de tmux
 printf '\x1b[4:3m\x1b[58:2::243:139:168mCurly Undercurl OK\x1b[59m\x1b[4:0m\n'
 ```
 
@@ -206,11 +206,11 @@ Tomando como referencia las versiones validadas en equipo real (`delta 0.23.0`, 
 ```bash
 mkdir -p ~/.local/bin ~/.config/delta ~/.config/bat
 
-# 下载官方 Catppuccin delta 配色清单
+# Descargar la paleta oficial de Catppuccin para delta
 curl -fsSL https://raw.githubusercontent.com/catppuccin/delta/main/catppuccin.gitconfig \
   -o ~/.config/delta/catppuccin.gitconfig
 
-# 统一 bat 主题为内置 Catppuccin Mocha（与 delta 的 syntax-theme 严丝合缝）
+# Unificar el tema de bat a Catppuccin Mocha integrado (coincidencia exacta con syntax-theme de delta)
 cat > ~/.config/bat/config << 'EOF'
 # Modern dark bat configuration
 --theme="Catppuccin Mocha"
@@ -286,7 +286,7 @@ if command -v fzf >/dev/null 2>&1; then
 fi
 
 if command -v zoxide >/dev/null 2>&1; then
-  # 先清掉 Oh-My-Zsh 旧 zsh-z 插件可能遗留的 alias z='zshz 2>&1'，避免遮蔽 zoxide 函数
+  # Eliminar primero el alias z='zshz 2>&1' residual del antiguo plugin zsh-z de Oh-My-Zsh para no ocultar la función zoxide
   unalias z 2>/dev/null
   eval "$(zoxide init zsh)"
 fi
@@ -307,9 +307,9 @@ Con esto desbloqueas al instante 4 atajos de uso diario:
 
 ```bash
 source ~/.zshrc
-# 确认 z 由 zoxide 函数接管（预期输出 z: function，而不是 alias）
+# Confirmar que z esté gestionado por la función de zoxide (se espera z: function y no alias)
 whence -w z
-# 在任意有改动的 Git 仓库验证 delta 生效
+# Verificar que delta funcione en cualquier repositorio Git con cambios
 git diff
 ```
 
@@ -328,7 +328,7 @@ Por último, alineamos también las tres utilidades de escritorio que abrimos de
 @import url('./catppuccin/catppuccin-base.css');
 @import url('./catppuccin/mocha.css');
 
-/* 对齐系统桌面与代码字体：Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd */
+/* Alinear fuentes de escritorio y código: Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd */
 :root {
   --font-family-sans: "Inter", "HarmonyOS Sans SC", "Noto Sans CJK SC", sans-serif;
   --font-family-mono: "Sarasa Term SC Nerd", "JetBrains Mono", monospace;
@@ -408,7 +408,7 @@ Todos los cambios de este artículo viven al 100 % dentro del directorio persona
 ### 1. Instantánea previa y reversión sin pérdidas
 
 ```bash
-# 一键备份
+# Copia de seguridad en un comando
 BACKUP_DIR=~/.local/share/devtools-beautify-backup
 mkdir -p "$BACKUP_DIR"
 cp -a ~/.tmux.conf ~/.gitconfig ~/.zshrc ~/.config/bat/config "$BACKUP_DIR/" 2>/dev/null || true
@@ -417,7 +417,7 @@ cp -a ~/.config/Cursor/User/settings.json "$BACKUP_DIR/cursor-settings.json" 2>/
 dconf dump /apps/guake/ > "$BACKUP_DIR/guake.dconf" 2>/dev/null || true
 dconf dump /org/gnome/gedit/ > "$BACKUP_DIR/gedit.dconf" 2>/dev/null || true
 
-# 需要局部或整体回滚时，按需还原对应文件与 dconf 即可：
+# Para revertir de forma parcial o total, restaura los archivos correspondientes y dconf según necesites:
 # cp -a "$BACKUP_DIR/.tmux.conf" ~/.tmux.conf && tmux source-file ~/.tmux.conf
 # dconf load /apps/guake/ < "$BACKUP_DIR/guake.dconf"
 # dconf load /org/gnome/gedit/ < "$BACKUP_DIR/gedit.dconf"
@@ -428,7 +428,7 @@ dconf dump /org/gnome/gedit/ > "$BACKUP_DIR/gedit.dconf" 2>/dev/null || true
 Como tanto los binarios estáticos (`~/.local/bin/{delta,fzf,fd,zoxide,bat}`) como todos los archivos de configuración residen en `$HOME`, y `~/.tmux.conf` es totalmente compatible entre **tmux 3.2a (22.04)** y **tmux 3.4 (24.04)** sin cambios, para replicar el entorno en otra estación Ubuntu basta sincronizar estas rutas y ejecutar `source ~/.zshrc`:
 
 ```bash
-# 示例：保持家目录相对层级同步到另一台 Ubuntu 开发机（将 <remote-host> 替换为目标主机名）
+# Ejemplo: sincronizar manteniendo la jerarquía relativa del home hacia otra máquina de desarrollo Ubuntu (reemplaza <remote-host> por el host destino)
 (cd ~ && rsync -avzR \
   .tmux.conf \
   .gitconfig \

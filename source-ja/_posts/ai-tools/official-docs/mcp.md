@@ -39,14 +39,14 @@ source_url: https://code.claude.com/docs/ja/mcp
 Claude Code は、MCP サーバーとの接続に 3 つのトランスポート方式をサポートしています。
 
 ```bash
-# HTTP 方式（推荐云服务，最广泛支持）
+# HTTP 方式（クラウドサービス推奨・最も広くサポート）
 claude mcp add --transport http notion https://mcp.notion.com/mcp
 
-# 带 Bearer Token 认证
+# Bearer Token 認証付き
 claude mcp add --transport http secure-api https://api.example.com/mcp \
   --header "Authorization: Bearer your-token"
 
-# Stdio 方式（本地进程，直接访问系统资源）
+# Stdio 方式（ローカルプロセス・システムリソースへ直接アクセス）
 claude mcp add --transport stdio --env AIRTABLE_API_KEY=YOUR_KEY airtable \
   -- npx -y airtable-mcp-server
 ```
@@ -62,11 +62,11 @@ claude mcp add --transport stdio --env AIRTABLE_API_KEY=YOUR_KEY airtable \
 **日常的な管理コマンド：**
 
 ```bash
-claude mcp list              # 列出所有已配置的服务器
-claude mcp get github        # 查看特定服务器详情
-claude mcp remove github     # 删除服务器
-claude mcp add-json <名称> '<JSON配置>'        # 从 JSON 配置导入
-claude mcp add-from-claude-desktop             # 从 Claude Desktop 一键导入
+claude mcp list              # 設定済みの全サーバーを一覧表示
+claude mcp get github        # 特定サーバーの詳細を表示
+claude mcp remove github     # サーバーを削除
+claude mcp add-json <名前> '<JSON設定>'        # JSON 設定からインポート
+claude mcp add-from-claude-desktop             # Claude Desktop からワンクリックでインポート
 ```
 
 Claude Code のセッション内では、`/mcp` コマンドですべてのサーバーの接続状態を確認できます。
@@ -102,8 +102,8 @@ MCP サーバーは 3 つの異なるスコープで設定できます。
 | User | `~/.claude.json` | ローカルマシンの全プロジェクト | 個人がプロジェクト横断でよく使うツール |
 
 ```bash
-# 添加不同作用域的服务器
-claude mcp add --transport http stripe https://mcp.stripe.com              # 默认 Local
+# 異なるスコープのサーバーを追加
+claude mcp add --transport http stripe https://mcp.stripe.com              # デフォルトは Local
 claude mcp add --transport http github --scope project https://api.githubcopilot.com/mcp/
 claude mcp add --transport http hubspot --scope user https://mcp.hubspot.com/anthropic
 ```
@@ -139,10 +139,10 @@ Project スコープは初回利用時に確認プロンプトが表示され、
 多くのクラウド MCP サーバーでは認証が必要であり、Claude Code には OAuth 2.0 サポートが組み込まれています。よく使われる 3 つの設定パターンを見てみましょう。
 
 ```bash
-# 固定回调端口（匹配预注册的重定向 URI）
+# コールバックポートを固定（事前登録済みリダイレクト URI に一致させる）
 claude mcp add --transport http --callback-port 8080 my-server https://mcp.example.com/mcp
 
-# 预配置客户端 ID（服务器不支持动态客户端注册时）
+# クライアント ID を事前設定（サーバーが動的クライアント登録に非対応の場合）
 claude mcp add --transport http --client-id <YOUR_CLIENT_ID> --callback-port 8080 \
   my-server https://mcp.example.com/mcp
 ```
@@ -207,8 +207,8 @@ MCP の出力はデフォルトで 25,000 トークンに制限されており�
 | `false` | 無効（すべてのツールを事前読み込み） |
 
 ```bash
-ENABLE_TOOL_SEARCH=auto:5 claude  # 自定义 5% 阈值
-ENABLE_TOOL_SEARCH=false claude   # 完全禁用
+ENABLE_TOOL_SEARCH=auto:5 claude  # 5% のカスタムしきい値
+ENABLE_TOOL_SEARCH=false claude   # 完全に無効化
 ```
 
 ツール検索には Sonnet 4+ または Opus 4+ モデルが必要であり、Haiku ではサポートされていません。
@@ -272,7 +272,7 @@ ENABLE_TOOL_SEARCH=false claude   # 完全禁用
 チームプロジェクトで最もおすすめなのは、`.mcp.json` 内で環境変数を参照し、安全に Git へコミットしたうえで各自が自分の環境変数を設定する運用です。
 
 ```bash
-# 每人在 .zshrc 中设置
+# 各メンバーの .zshrc に設定
 export NOTION_API_KEY="secret_xxx"
 export SENTRY_AUTH_TOKEN="xxx"
 ```

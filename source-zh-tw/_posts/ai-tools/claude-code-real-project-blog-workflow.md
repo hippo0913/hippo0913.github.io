@@ -54,15 +54,15 @@ cover: /img/covers/claude-practice.webp
 
 ```yaml
 ---
-title: 文章标题
+title: 文章標題
 date: 2026-04-07 13:30:00
 updated: 2026-04-07 13:30:00
 tags:
-  - 标签1
+  - 標籤1
 categories:
-  - 分类名
-description: 100字以内的文章摘要，会显示在首页卡片和SEO描述中
-cover: /img/covers/你的封面图.webp
+  - 分類名稱
+description: 100字以內的文章摘要，會顯示在首頁卡片和SEO描述中
+cover: /img/covers/你的封面圖.webp
 ---
 ```
 
@@ -119,7 +119,7 @@ Claude 會參考 CLAUDE.md 裡的風格規則：輕鬆語氣、術語要解釋�
         "hooks": [{
           "type": "command",
           "if": "Bash(git commit *)",
-          "command": "hexo clean && hexo generate 2>&1 | tail -5 || { echo '构建失败，禁止提交' >&2; exit 2; }"
+          "command": "hexo clean && hexo generate 2>&1 | tail -5 || { echo '建置失敗，禁止提交' >&2; exit 2; }"
         }]
       },
       {
@@ -152,18 +152,18 @@ Claude 會參考 CLAUDE.md 裡的風格規則：輕鬆語氣、術語要解釋�
 
 ```bash
 DANGEROUS_LIST="
-rm -rf|递归强制删除
-git push --force|强制推送
+rm -rf|遞迴強制刪除
+git push --force|強制推送
 git reset --hard|硬重置
-git clean -fd|清理未跟踪文件
-DROP TABLE|删除数据表
-mkfs|格式化文件系统
+git clean -fd|清理未追蹤檔案
+DROP TABLE|刪除資料表
+mkfs|格式化檔案系統
 "
 
 while IFS='|' read -r pattern desc; do
   if echo "$COMMAND" | grep -qE "(^|;|&&|\|\|)\s*${pattern}"; then
-    echo "危险命令被拦截: $desc — 如需执行请手动操作"
-    exit 2  # exit 2 = 阻断
+    echo "危險指令被攔截: $desc — 如需執行請手動操作"
+    exit 2  # exit 2 = 阻斷
   fi
 done <<< "$DANGEROUS_LIST"
 ```
@@ -222,27 +222,27 @@ planner（規劃器）→ executor（執行器）→ scorer（評分器）
 quantitative:
   weight: 0.3
   checks:
-    - id: codeBlocks      # 代码块 >= 2 个，20 分
+    - id: codeBlocks      # 程式碼區塊 >= 2 個，20 分
       threshold: 2
       score: 20
-    - id: configExamples  # 配置示例 >= 1 个，15 分
+    - id: configExamples  # 設定範例 >= 1 個，15 分
       threshold: 1
       score: 15
-    - id: tables          # 表格 >= 1 个，15 分
+    - id: tables          # 表格 >= 1 個，15 分
       threshold: 1
       score: 15
-    - id: wordCount       # 中文字数 >= 1000，20 分
+    - id: wordCount       # 中文字數 >= 1000，20 分
       threshold: 1000
       score: 20
-    - id: platitudes      # 空话数量 <= 0，15 分
-      patterns: ['空话模式A', '空话模式B']  # 示例：实际使用时替换为要检测的空话模式
+    - id: platitudes      # 空話數量 <= 0，15 分
+      patterns: ['空話模式A', '空話模式B']  # 範例：實際使用時替換為要偵測的空話模式
       score: 15
 qualitative:
   weight: 0.7
   dimensions:
-    - id: contentDepth      # 内容实质度，25 分
-    - id: codeUsability     # 代码实用性，25 分
-    - id: personalExperience # 个人经验真实性，20 分
+    - id: contentDepth      # 內容實質度，25 分
+    - id: codeUsability     # 程式碼實用性，25 分
+    - id: personalExperience # 個人經驗真實性，20 分
 pass:
   threshold: 70
   maxIterations: 3
@@ -341,7 +341,7 @@ Skill 本質上就是一份結構化的 prompt，告訴 Claude 遇到這個命�
         "hooks": [{
           "type": "command",
           "if": "Bash(git commit *)",
-          "command": "cd \"$CLAUDE_PROJECT_DIR\" && your-build-command 2>&1 || { echo '构建失败，禁止提交' >&2; exit 2; }"
+          "command": "cd \"$CLAUDE_PROJECT_DIR\" && your-build-command 2>&1 || { echo '建置失敗，禁止提交' >&2; exit 2; }"
         }]
       }
     ]

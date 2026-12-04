@@ -98,7 +98,7 @@ El acceso a herramientas de un Subagent dispone de tres mecanismos que pueden co
 ```yaml
 ---
 name: safe-researcher
-description: 只读研究代理
+description: Agente de investigación de solo lectura
 tools: Read, Grep, Glob, Bash
 ---
 ```
@@ -110,7 +110,7 @@ Esta configuración habilita únicamente `Read`, `Grep`, `Glob` y `Bash`, impidi
 ```yaml
 ---
 name: no-writes
-description: 继承所有工具，除了文件写入
+description: Hereda todas las herramientas excepto la escritura de archivos
 disallowedTools: Write, Edit
 ---
 ```
@@ -175,14 +175,14 @@ Al activar `memory`, el Subagent recibe automáticamente las herramientas `Read`
 **Dos formatos para `mcpServers`**:
 
 ```yaml
-# 内联定义：限定此 subagent，启动时连接，完成时断开
+# Definición en línea: limitada a este subagent, se conecta al iniciar y se desconecta al terminar
 mcpServers:
   - playwright:
       type: stdio
       command: npx
       args: ["-y", "@playwright/mcp@latest"]
 
-# 字符串引用：共享父会话已有的 MCP 连接
+# Referencia por cadena: comparte la conexión MCP existente de la sesión padre
 mcpServers:
   - github
 ```

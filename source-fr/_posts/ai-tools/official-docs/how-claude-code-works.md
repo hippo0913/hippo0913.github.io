@@ -67,8 +67,8 @@ Au-dessus de ces outils fondamentaux s'ajoutent quatre couches d'extension : **S
 Claude Code s'appuie sur les modèles Claude pour comprendre le code et raisonner sur vos tâches. Plusieurs modèles sont disponibles, chacun avec ses compromis : **Sonnet** gère très bien la majorité des tâches de codage, tandis qu'**Opus** offre une capacité de raisonnement supérieure pour les décisions d'architecture complexes.
 
 ```bash
-claude --model <name>    # 启动时指定模型
-/model                   # 会话中切换模型
+claude --model <name>    # Spécifier le modèle au démarrage
+/model                   # Changer de modèle pendant la session
 ```
 
 > hippo : Au quotidien, Sonnet suffit largement ; basculez sur Opus lors d'un refactoring complexe ou d'une conception d'architecture, le rapport coût/efficacité est nettement meilleur.
@@ -103,16 +103,16 @@ Côté interfaces, outre le terminal, on retrouve l'application Desktop, les ext
 **Les sessions sont indépendantes** : chaque nouvelle session démarre avec une fenêtre de contexte vierge, sans historique de conversation. La persistance entre sessions repose sur deux mécanismes : **`CLAUDE.md`** (fichier de règles du projet) et la **mémoire automatique** (les 200 premières lignes ou 25 Ko de `MEMORY.md`, selon la limite atteinte en premier, chargés automatiquement au début de la session).
 
 ```bash
-# 会话恢复与分叉
-claude --continue              # 恢复同 ID 会话
-claude --resume                # 同上
-claude --continue --fork-session  # 分叉为新 ID，保留历史但互不干扰
+# Reprise et bifurcation (fork) de session
+claude --continue              # Reprendre la session avec le même ID
+claude --resume                # Idem
+claude --continue --fork-session  # Bifurquer vers un nouvel ID en conservant l'historique sans interférence
 
-# 上下文管理
-/context                       # 查看上下文占用
-/compact                       # 手动压缩
-/compact focus on the API changes  # 带焦点压缩，保留指定内容
-/mcp                            # 查看 MCP server 的上下文成本
+# Gestion du contexte
+/context                       # Voir l'occupation du contexte
+/compact                       # Compresser manuellement
+/compact focus on the API changes  # Compression ciblée, en conservant le contenu spécifié
+/mcp                            # Voir le coût en contexte des serveurs MCP
 ```
 
 **Travailler sur plusieurs branches :** chaque conversation Claude Code est une session liée au répertoire courant. Lors d'une reprise, seules les sessions de ce répertoire sont visibles. Claude voit les fichiers de la branche active : si vous changez de branche, les fichiers changent, mais l'historique de conversation reste intact et Claude se souvient toujours des échanges précédents.
@@ -150,7 +150,7 @@ Les **points de contrôle (checkpoints)** sont le filet de sécurité de Claude 
 | **Mode automatique** | Automatique | Automatique | Préversion de recherche, risque élevé |
 
 ```json
-// .claude/settings.json - 允许特定命令免确认
+// .claude/settings.json - autoriser certaines commandes sans confirmation
 {
   "permissions": {
     "allow": [
@@ -163,10 +163,10 @@ Les **points de contrôle (checkpoints)** sont le filet de sécurité de Claude 
 ```
 
 ```bash
-# 命令行指定权限模式
+# Spécifier le mode de permissions en ligne de commande
 claude --permission-mode plan      # Plan Mode
-claude --permission-mode accept    # 自动接受编辑
-claude --permission-mode default   # 默认
+claude --permission-mode accept    # Accepter automatiquement les modifications
+claude --permission-mode default   # Par défaut
 ```
 
 La configuration des permissions suit trois portées : niveau organisation (`~/.claude/settings.json`) < niveau projet (`.claude/settings.json`) < ligne de commande (`--permission-mode`), chaque niveau supérieur prenant le pas sur le précédent.

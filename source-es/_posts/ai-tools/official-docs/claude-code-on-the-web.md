@@ -54,7 +54,7 @@ Esta es la funcionalidad central de la versión web. El cambio de sesión es **u
 **De la terminal a la web (`--remote`):**
 
 ```bash
-# 在云端启动新会话
+# Iniciar una nueva sesión en la nube
 claude --remote "Fix the authentication bug in src/auth/login.ts"
 ```
 
@@ -71,25 +71,25 @@ claude --remote "Refactor the logger to use structured output"
 **Técnica avanzada: planificar en local primero y ejecutar en remoto después.**
 
 ```bash
-# 第一步：本地进入计划模式
+# Paso 1: entrar en modo de planificación localmente
 claude --permission-mode plan
-# 第二步：满意后交给云端执行
+# Paso 2: cuando estés conforme, enviarlo a ejecutar en la nube
 claude --remote "Execute the migration plan in docs/migration-plan.md"
 ```
 
 **De la web a la terminal (`/teleport`):** las sesiones web siguen ejecutándose aunque apagues el equipo; cuando quieras tomar el control, puedes traerlas a tu terminal. Hay cuatro maneras de hacerlo:
 
 ```bash
-# 方式一：Claude Code 内部（交互式选择）
-/teleport    # 或简写 /tp
+# Opción 1: dentro de Claude Code (selección interactiva)
+/teleport    # o abreviado /tp
 
-# 方式二：命令行交互式选择
+# Opción 2: selección interactiva desde la línea de comandos
 claude --teleport
 
-# 方式三：命令行直接恢复特定会话
+# Opción 3: reanudar directamente una sesión específica desde la CLI
 claude --teleport <session-id>
 
-# 方式四：/tasks 列表中按 t 传送
+# Opción 4: pulsar t en la lista de /tasks para teletransportar
 ```
 
 **Cuatro requisitos previos para teletransportar una sesión:**
@@ -137,7 +137,7 @@ Son las dos vías para preparar el entorno en la nube, y sus diferencias son imp
 
 ```bash
 #!/bin/bash
-# 安装 gh CLI —— 注意非关键命令加 || true
+# Instalar gh CLI — añade || true en comandos no críticos
 apt update && apt install -y gh
 ```
 
@@ -195,8 +195,8 @@ Dos lecciones clave:
 ```bash
 #!/bin/bash
 apt update
-apt install -y gh || true        # 即使安装失败也继续
-npm install                       # 关键命令，不加 || true
+apt install -y gh || true        # Continuar incluso si falla la instalación
+npm install                       # Comando crítico, sin || true
 ```
 
 **Segunda**: la variable `CLAUDE_CODE_REMOTE` es fundamental. Al principio no añadí esta comprobación y cada vez que abría Claude Code en local también se disparaba la instalación de dependencias. Asegúrate siempre de verificar al principio del script: `if [ "$CLAUDE_CODE_REMOTE" != "true" ]; then exit 0; fi`.

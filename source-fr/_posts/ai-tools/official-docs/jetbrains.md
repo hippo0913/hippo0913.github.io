@@ -63,7 +63,7 @@ Le **contexte de sélection** fait également gagner un temps précieux : il suf
 **Prérequis** : installez d'abord le CLI Claude Code.
 
 ```bash
-# 安装 Claude Code CLI
+# Installer Claude Code CLI
 npm install -g @anthropic-ai/claude-code
 ```
 
@@ -72,11 +72,11 @@ npm install -g @anthropic-ai/claude-code
 Il existe deux façons de démarrer Claude Code ; la première est recommandée :
 
 ```bash
-# 方式一：从 IDE 内置终端启动（推荐）
-# 打开 IDE 的内置终端，确保在项目根目录，然后运行：
+# Méthode 1 : démarrer depuis le terminal intégré de l'IDE (recommandé)
+# Ouvrir le terminal intégré de l'IDE, s'assurer d'être à la racine du projet, puis exécuter :
 claude
 
-# 方式二：从外部终端连接 IDE
+# Méthode 2 : se connecter à l'IDE depuis un terminal externe
 claude
 > /ide
 ```
@@ -92,7 +92,7 @@ Pour que la visionneuse de diff fonctionne, définissez `diff tool` sur `auto` a
 ```bash
 claude
 > /config
-# 将 diff tool 设置为 auto
+# Définir le diff tool sur auto
 ```
 
 **Configuration côté plugin**
@@ -174,7 +174,7 @@ Vérifiez les points suivants dans l'ordre :
 Si un clic sur l'icône Claude affiche « command not found », cela signifie que le CLI n'est pas installé ou n'est pas présent dans le `PATH` :
 
 ```bash
-# 验证 CLI 是否已安装
+# Vérifier que le CLI est installé
 npm list -g @anthropic-ai/claude-code
 ```
 

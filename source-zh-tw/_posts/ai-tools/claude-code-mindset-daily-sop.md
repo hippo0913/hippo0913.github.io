@@ -30,7 +30,7 @@ cover: /img/covers/claude-workflow.webp
 多專案並行開發時最容易翻車——你以為在改後端 API，其實改到部落格主題。
 
 ```bash
-# 养成习惯，第一条命令永远是这个
+# 養成習慣，第一條指令永遠是這個
 pwd
 # /home/user/workspace/projects/l4_cloud/backend
 ```
@@ -42,11 +42,11 @@ pwd
 好的 prompt 和差的 prompt，效果天差地遠：
 
 ```bash
-# 反面案例：模糊、多目标
-claude "优化一下用户体验"
+# 反面案例：模糊、多目標
+claude "最佳化一下使用者體驗"
 
-# 正面案例：明确、单一、有边界
-claude "给用户列表页加搜索框，支持按姓名和邮箱模糊搜索，参考现有的分页组件实现"
+# 正面案例：明確、單一、有邊界
+claude "在使用者清單頁加上搜尋框，支援依姓名和信箱模糊搜尋，參考現有的分頁元件實作"
 ```
 
 關鍵原則：**做什麼** + **做到什麼程度** + **參考什麼**。三個要素齊全，Claude 就不會自由發揮。
@@ -56,8 +56,8 @@ claude "给用户列表页加搜索框，支持按姓名和邮箱模糊搜索，
 跳過這一步是我踩過最多次的坑。Claude 沒看過現有實作就直接動手，結果不是重複造輪子，就是改到不該改的地方。
 
 ```bash
-# 如果是修改现有代码，第一条指令永远是这样
-claude "先看一下当前的用户列表实现（src/pages/UserList.tsx），告诉我你打算怎么改，不要直接改代码。"
+# 如果是修改現有程式碼，第一條指令永遠是這樣
+claude "先看一下目前的使用者清單實作（src/pages/UserList.tsx），告訴我你打算怎麼改，不要直接改程式碼。"
 ```
 
 它回傳的修改計畫就是你的審查依據。覺得計畫不對，調整後再讓它動手；計畫合理，一句「照這個計畫執行」就行。投資 30 秒，就能避免半小時的重工。
@@ -88,8 +88,8 @@ claude "先看一下当前的用户列表实现（src/pages/UserList.tsx），�
 ### 怎麼審查
 
 ```bash
-git --no-pager diff           # 看整体改动范围
-git --no-pager diff --stat    # 快速看改了几个文件、每个文件改了几行
+git --no-pager diff           # 查看整體改動範圍
+git --no-pager diff --stat    # 快速看改了幾個檔案、每個檔案改了幾行
 ```
 
 審查清單：
@@ -132,8 +132,8 @@ git --no-pager diff --stat    # 快速看改了几个文件、每个文件改了
 
 ```bash
 /clear
-# 用更精确的 prompt 重新开始
-claude "只修改 UserList.tsx，在前端加一个搜索框过滤用户列表。不要改后端代码。"
+# 用更精確的 prompt 重新開始
+claude "只修改 UserList.tsx，在前端加一個搜尋框過濾使用者清單。不要改後端程式碼。"
 ```
 
 ### Level 3：寫入規則
@@ -164,7 +164,7 @@ CLAUDE.md 是軟約束——Claude 會盡量遵守，但不保證每次都記得
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "cd /path/to/project && go test ./... || { echo '测试未通过，禁止提交' >&2; exit 2; }"
+            "command": "cd /path/to/project && go test ./... || { echo '測試未通過，禁止提交' >&2; exit 2; }"
           }
         ]
       }
@@ -182,8 +182,8 @@ CLAUDE.md 是軟約束——Claude 會盡量遵守，但不保證每次都記得
 ### 1. 審查最終 diff
 
 ```bash
-git --no-pager diff           # 完整看所有改动
-git --no-pager diff --stat    # 改动统计
+git --no-pager diff           # 完整查看所有改動
+git --no-pager diff --stat    # 改動統計
 ```
 
 這是最後一道防線。重點看三個問題：
@@ -206,8 +206,8 @@ git --no-pager diff --stat    # 改动统计
 ### 3. 提交推送
 
 ```bash
-git add src/pages/UserList.tsx          # 只 add 相关文件
-git commit -m "feat: 用户列表页加搜索功能"
+git add src/pages/UserList.tsx          # 只 add 相關檔案
+git commit -m "feat: 使用者清單頁新增搜尋功能"
 git push
 ```
 
@@ -229,7 +229,7 @@ git push
 ### 審查 CLAUDE.md
 
 ```bash
-wc -l CLAUDE.md   # 看总行数
+wc -l CLAUDE.md   # 查看總行數
 ```
 
 檢查清單：
@@ -246,9 +246,9 @@ wc -l CLAUDE.md   # 看总行数
 ### 清理殘留
 
 ```bash
-# 检查是否有遗留的临时文件
+# 檢查是否有遺留的暫存檔
 git status
-# 删掉不需要的文件，更新进度记录
+# 刪掉不需要的檔案，更新進度紀錄
 ```
 
 ---

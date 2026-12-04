@@ -195,7 +195,7 @@ flowchart TD
 {
   "DurationSeconds": 180,
   "TimerCondition": "<background-task-or-subagent-id>",
-  "Prompt": "后端回归任务已超过 3 分钟未返回，请检查它的最新日志并向我汇报卡点。"
+  "Prompt": "백엔드 회귀 테스트 작업이 3분 넘게 응답이 없습니다. 최신 로그를 확인하고 병목 지점을 보고해 주세요."
 }
 ```
 
@@ -210,7 +210,7 @@ flowchart TD
   "MaxIterations": 6,
   "ExactTiming": false,
   "IsDaemon": false,
-  "Prompt": "检查当前分支最新的 GitHub Actions 状态：如果已通过或失败，汇报结论并用 manage_task 取消本轮询；仍在运行则等待下次检查。"
+  "Prompt": "현재 브랜치의 최신 GitHub Actions 상태를 확인하세요. 통과했거나 실패했다면 결론을 보고하고 manage_task로 이 폴링을 취소하세요. 아직 실행 중이면 다음 확인을 기다리세요."
 }
 ```
 

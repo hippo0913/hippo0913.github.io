@@ -51,7 +51,7 @@ Linux のフォント調整では、1 種類入れるたびに `gsettings` を�
 
 ```bash
 mkdir -p ~/.local/share/fonts/{Inter,HarmonyOS-Sans-SC,Sarasa-Term-SC-Nerd}
-# 将下载好的对应 .ttf 文件分别放入上述目录后，先校验文件到位
+# ダウンロードした各 .ttf ファイルを上記ディレクトリに配置した後、ファイル存在を先に確認
 ls -lh ~/.local/share/fonts/Inter ~/.local/share/fonts/HarmonyOS-Sans-SC
 ```
 
@@ -72,10 +72,10 @@ ls -lh ~/.local/share/fonts/Inter ~/.local/share/fonts/HarmonyOS-Sans-SC
 
 ```bash
 fc-match sans-serif
-# 依然回落到 Noto Sans CJK SC / DejaVu Sans
+# 依然として Noto Sans CJK SC / DejaVu Sans へフォールバック
 
 fc-match monospace
-# 依然回落到 DejaVu Sans Mono
+# 依然として DejaVu Sans Mono へフォールバック
 ```
 
 XML の構文ミスもなく、ファイル権限も正常で、`fc-list` にも新フォントが表示されるのに、なぜ反映されないのでしょうか。
@@ -119,7 +119,7 @@ Ubuntu 22.04 / 24.04 の 2 台の実機で検証済みの `~/.config/fontconfig/
 <?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
 <fontconfig>
-  <!-- 抗锯齿与次像素渲染调优 -->
+  <!-- アンチエイリアスとサブピクセルレンダリングの最適化 -->
   <match target="font">
     <edit name="antialias" mode="assign"><bool>true</bool></edit>
     <edit name="hinting" mode="assign"><bool>true</bool></edit>
@@ -128,7 +128,7 @@ Ubuntu 22.04 / 24.04 の 2 台の実機で検証済みの `~/.config/fontconfig/
     <edit name="lcdfilter" mode="assign"><const>lcddefault</const></edit>
   </match>
 
-  <!-- 仅对非彩色字体禁用内置点阵，保留 Noto Color Emoji 等彩色位图字体 -->
+  <!-- 非カラーフォントのみ埋め込みビットマップを無効化し、Noto Color Emoji 等のカラービットマップフォントは維持 -->
   <match target="font">
     <test name="color" compare="eq"><bool>false</bool></test>
     <edit name="embeddedbitmap" mode="assign"><bool>false</bool></edit>
@@ -138,7 +138,7 @@ Ubuntu 22.04 / 24.04 の 2 台の実機で検証済みの `~/.config/fontconfig/
     <edit name="embeddedbitmap" mode="assign"><bool>true</bool></edit>
   </match>
 
-  <!-- 当应用指定 Inter 时，中文自动优先回退到 HarmonyOS Sans SC -->
+  <!-- アプリが Inter を指定した際、中国語グリフを優先的に HarmonyOS Sans SC へフォールバック -->
   <match target="pattern">
     <test name="family" qual="any"><string>Inter</string></test>
     <edit name="family" mode="append" binding="strong">
@@ -146,7 +146,7 @@ Ubuntu 22.04 / 24.04 の 2 台の実機で検証済みの `~/.config/fontconfig/
     </edit>
   </match>
 
-  <!-- 全局 sans-serif：strong 绑定覆盖 Ubuntu language-selector 默认规则 -->
+  <!-- グローバル sans-serif：strong バインディングで Ubuntu language-selector のデフォルト規則を上書き -->
   <match target="pattern">
     <test name="family" qual="any"><string>sans-serif</string></test>
     <edit name="family" mode="prepend" binding="strong">
@@ -155,7 +155,7 @@ Ubuntu 22.04 / 24.04 の 2 台の実機で検証済みの `~/.config/fontconfig/
     </edit>
   </match>
 
-  <!-- 全局 system-ui 映射 -->
+  <!-- グローバル system-ui マッピング -->
   <match target="pattern">
     <test name="family" qual="any"><string>system-ui</string></test>
     <edit name="family" mode="prepend" binding="strong">
@@ -164,7 +164,7 @@ Ubuntu 22.04 / 24.04 の 2 台の実機で検証済みの `~/.config/fontconfig/
     </edit>
   </match>
 
-  <!-- 全局 monospace：Sarasa Term SC Nerd (更纱等宽 + Nerd 图标 + 中英 2:1) -->
+  <!-- グローバル monospace：Sarasa Term SC Nerd（更紗等幅 + Nerd アイコン + 全角/半角 2:1） -->
   <match target="pattern">
     <test name="family" qual="any"><string>monospace</string></test>
     <edit name="family" mode="prepend" binding="strong">
@@ -187,16 +187,16 @@ Ubuntu 22.04 / 24.04 の 2 台の実機で検証済みの `~/.config/fontconfig/
 ```bash
 fc-cache -fv
 
-# 1. 验证全局 sans-serif 首位与中文回退
+# 1. グローバル sans-serif の最優先フォントと CJK フォールバックを検証
 fc-match -s sans-serif | head -n 6
 
-# 2. 验证全局 monospace 首位
+# 2. グローバル monospace の最優先フォントを検証
 fc-match -s monospace | head -n 6
 
-# 3. 验证显式指定 Inter 且带中文语言标记时的回退链
+# 3. Inter 明示指定＋中国語ロケールタグ時のフォールバックチェーンを検証
 fc-match -s "Inter:lang=zh-cn" | head -n 5
 
-# 4. 验证 Noto Color Emoji 未被点阵规则误伤（color 与 embeddedbitmap 应均为 True）
+# 4. Noto Color Emoji がビットマップ無効化規則に巻き込まれていないか検証（color と embeddedbitmap が共に True であること）
 fc-match -v "Noto Color Emoji" | grep -E 'color:|embeddedbitmap:'
 ```
 
@@ -264,10 +264,10 @@ gsettings set org.gnome.desktop.interface font-hinting 'slight'
 以下のコマンド内の `<user>@<ubuntu-2404-host>` は、対象マシンの実際の SSH ユーザー名とホスト名／IP アドレスに置き換えてください。
 
 ```bash
-# 1. 确保目标机对应目录存在
+# 1. 転送先マシンの対象ディレクトリが存在することを確認
 ssh <user>@<ubuntu-2404-host> "mkdir -p ~/.local/share/fonts ~/.local/share/icons ~/.config/fontconfig"
 
-# 2. 同步用户级字体、Colloid 图标集与 fontconfig 规则
+# 2. ユーザーフォント、Colloid アイコンセット、fontconfig ルールを同期
 rsync -avz --delete ~/.local/share/fonts/ <user>@<ubuntu-2404-host>:~/.local/share/fonts/
 rsync -avz --delete ~/.local/share/icons/Colloid* <user>@<ubuntu-2404-host>:~/.local/share/icons/
 rsync -avz ~/.config/fontconfig/fonts.conf <user>@<ubuntu-2404-host>:~/.config/fontconfig/fonts.conf
@@ -282,7 +282,7 @@ ssh <user>@<ubuntu-2404-host> '
     [ -f "$d/index.theme" ] && gtk-update-icon-cache -f -t "$d"
   done
 
-  # 同步 GNOME 字体字号设定
+  # GNOME フォントとフォントサイズ設定を同期
   gsettings set org.gnome.desktop.interface font-name "Inter 11"
   gsettings set org.gnome.desktop.interface document-font-name "Inter 12"
   gsettings set org.gnome.desktop.interface monospace-font-name "Sarasa Term SC Nerd 13"
@@ -290,7 +290,7 @@ ssh <user>@<ubuntu-2404-host> '
   gsettings set org.gnome.desktop.interface font-antialiasing "rgba"
   gsettings set org.gnome.desktop.interface font-hinting "slight"
 
-  # 双重验收
+  # 二重受け入れ検証
   echo "=== fc-match ==="
   fc-match -s sans-serif | head -n 4
   fc-match -s monospace | head -n 3
@@ -442,7 +442,7 @@ PreeditEnabledByDefault=False
 
 ```bash
 fcitx5-remote -r
-# 如已打开的 Chrome 窗口仍残留旧状态，执行下面一行重启 fcitx5：
+# 既に開いている Chrome ウィンドウに古い状態が残る場合、以下で fcitx5 を再起動：
 fcitx5 -dr
 ```
 
@@ -455,10 +455,10 @@ fcitx5 -dr
 - **解決策**：現在の割り当てを確認したうえで、`<Super>d` と従来の `<Primary><Alt>d`、`<Primary><Super>d` をまとめて登録します。
 
 ```bash
-# 查看当前绑定
+# 現在のキーバインドを確認
 gsettings get org.gnome.desktop.wm.keybindings show-desktop
 
-# 一次性补全 Win+D 与常用备用组合
+# Win+D とよく使う代替ショートカットを一括設定
 gsettings set org.gnome.desktop.wm.keybindings show-desktop "['<Super>d', '<Primary><Alt>d', '<Primary><Super>d']"
 ```
 
@@ -476,11 +476,11 @@ gsettings set org.gnome.desktop.wm.keybindings show-desktop "['<Super>d', '<Prim
 本連載の「すべての変更をワンコマンドで元に戻せる」原則どおり、今回の変更はすべてユーザーディレクトリ配下に収まっており、ロールバックも極めて簡単です。
 
 ```bash
-# 1. 回滚 fontconfig 强绑定（或用备份文件覆盖回来）
+# 1. fontconfig の強バインディングをロールバック（またはバックアップファイルで上書き復元）
 mv ~/.config/fontconfig/fonts.conf ~/.config/fontconfig/fonts.conf.bak
 fc-cache -fv
 
-# 2. 回滚 GNOME 字体、渲染与显示桌面快捷键到发行版默认
+# 2. GNOME のフォント・描画・デスクトップ表示ショートカットをディストリ標準へ戻す
 gsettings reset org.gnome.desktop.interface font-name
 gsettings reset org.gnome.desktop.interface document-font-name
 gsettings reset org.gnome.desktop.interface monospace-font-name
@@ -489,7 +489,7 @@ gsettings reset org.gnome.desktop.interface font-antialiasing
 gsettings reset org.gnome.desktop.interface font-hinting
 gsettings reset org.gnome.desktop.wm.keybindings show-desktop
 
-# 3. 回滚 fcitx5 配置（前提是修改前按第 1 篇规范做过目录备份）
+# 3. fcitx5 設定をロールバック（変更前に第 1 回の手順通りディレクトリをバックアップ済みであることが前提）
 # cp -a ~/.local/share/desktop-theme-backup-<timestamp>/fcitx5/* ~/.config/fcitx5/
 # fcitx5-remote -r
 ```

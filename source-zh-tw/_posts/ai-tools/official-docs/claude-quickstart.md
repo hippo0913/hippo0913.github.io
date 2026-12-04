@@ -53,7 +53,7 @@ irm https://claude.ai/install.ps1 | iex
 
 ```bash
 claude --version
-# 输出类似: claude version 1.x.x
+# 輸出類似: claude version 1.x.x
 ```
 
 > Windows 使用者注意：Claude Code 相依於 Git，需先安裝 [Git for Windows](https://git-scm.com/download/win)。
@@ -99,10 +99,10 @@ claude
 Claude Code 最讓我驚喜的功能之一就是對話式 Git。你不用再背 `git add`、`git commit -m` 那套指令了：
 
 ```bash
-"创建一个提交"           # 它自动分析 diff，生成 commit message
-"创建分支 feature/xxx"   # 等价于 git checkout -b
-"查看最近 5 次提交"      # 等价于 git log --oneline -5
-"撤销上次提交"           # 等价于 git reset --soft HEAD~1
+"建立一個提交"           # 它自動分析 diff，產生 commit message
+"建立分支 feature/xxx"   # 等同於 git checkout -b
+"檢視最近 5 次提交"      # 等同於 git log --oneline -5
+"復原上次提交"           # 等同於 git reset --soft HEAD~1
 ```
 
 **常見工作流程速查：**
@@ -153,8 +153,8 @@ bash ~/Downloads/install.sh
 `claude -p` 在 CI 腳本裡特別好用：
 
 ```bash
-# 在 CI 中自动检查代码质量
-claude -p "审查最近一次提交的代码质量，只输出问题列表"
+# 在 CI 中自動檢查程式碼品質
+claude -p "審查最近一次提交的程式碼品質，只輸出問題清單"
 ```
 
 `-p` 模式不會進入互動介面，直接輸出純文字，很適合和其他指令透過管線組合使用。

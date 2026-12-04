@@ -241,21 +241,21 @@ API Error: 429 {"error":{"code":"1302","message":"계정이 속도 제한(Rate L
 ### 실행 스크립트(메인 스레드)
 
 ```bash
-# 创建配置文件
+# 설정 파일 생성
 mkdir -p .claude/agents .claude/templates
 
-# 启动并行 Subagent（建议 5 个一批）
-# 注意：在单条消息中调用多个 Agent 工具
+# 병렬 Subagent 실행 (한 번에 5개 권장)
+# 주의: 단일 메시지에서 여러 Agent 도구를 동시에 호출
 ```
 
 ```json
-// 示例：并行启动 5 个
+// 예시: 5개 병렬 실행
 [
-  {"tool": "Agent", "description": "重写 article1.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article2.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article3.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article4.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article5.md", "prompt": "...", "run_in_background": true}
+  {"tool": "Agent", "description": "article1.md 재작성", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "article2.md 재작성", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "article3.md 다시 작성", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "article4.md 다시 작성", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "article5.md 다시 작성", "prompt": "...", "run_in_background": true}
 ]
 ```
 

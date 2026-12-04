@@ -75,16 +75,16 @@ Un prompt gigante rinde peor que tres prompts pequeños. No porque Claude no pue
 Tomemos como ejemplo «refactorizar el módulo de usuarios», dividido en tres pasos:
 
 ```bash
-# 第一步：只分析，不改代码
-> 看一下 internal/service/user.go，当前 800 行。
-> 列出你认为应该拆分的方法和拆分方案，不要改代码。
+# Paso 1: solo analizar, sin modificar código
+> Revisa internal/service/user.go, actualmente tiene 800 líneas.
+> Lista los métodos que deberían dividirse y el plan de separación, sin modificar código.
 
-# 第二步：确认后只改模型层
-> 按上一步的方案，把认证方法提取到 auth.go。
-> 只改模型层，不动 API，确保编译通过。
+# Paso 2: tras confirmar, modificar solo la capa de modelo
+> Siguiendo el plan del paso anterior, extrae los métodos de autenticación a auth.go.
+> Modifica solo la capa de modelo sin tocar la API, y asegura que compile.
 
-# 第三步：模型改完后更新上层
-> 基于 new model 更新 API 层和测试。确保所有测试通过。
+# Paso 3: una vez listo el modelo, actualizar las capas superiores
+> Actualiza la capa de API y las pruebas con base en el new model. Asegura que todas las pruebas pasen.
 ```
 
 ---
@@ -109,16 +109,16 @@ Esta tabla resume los cuatro principios de un vistazo para que puedas consultarl
 Repetir las mismas restricciones en cada prompt resulta agotador. Anota las reglas generales en el archivo `CLAUDE.md` del proyecto y Claude las cargará automáticamente cada vez que inicie sesión. Por ejemplo, estas son las restricciones de mi proyecto de blog:
 
 ```yaml
-# CLAUDE.md 片段
-## 核心约束
-- 不可逆操作必须确认（删除、覆写不可恢复的内容）
-- 只做被要求的事，不自行扩展范围
-- 不确定时问我，不猜
+# Fragmento de CLAUDE.md
+## Restricciones clave
+- Las operaciones irreversibles requieren confirmación (eliminación o sobrescritura de contenido irrecuperable)
+- Hacer solo lo solicitado, sin expandir el alcance por cuenta propia
+- Preguntar cuando haya dudas, no adivinar
 
-## 文章规范
-- 每篇文章最多 2 个标签
-- 代码块必须指定语言
-- 修改后自动 commit + push
+## Normas de artículos
+- Máximo 2 etiquetas por artículo
+- Los bloques de código deben especificar el lenguaje
+- Ejecutar commit + push automáticamente tras los cambios
 ```
 
 Así, cada vez que pides «escribe un artículo», Claude aplica estas reglas de forma automática sin que tengas que recordarlas en cada prompt.
@@ -140,9 +140,9 @@ No describas con palabras cómo es el código o dónde podría estar; indica la 
 Ante operaciones con cierto riesgo, indica explícitamente qué no debe tocar Claude:
 
 ```bash
-> 给 user API 加分页功能。
-> 约束：只改 internal/handler/user.go 和 internal/service/user.go，
-> 不动数据库 schema，不改前端。
+> Añade paginación a la user API.
+> Restricciones: modifica solo internal/handler/user.go e internal/service/user.go,
+> no toques el schema de base de datos ni el frontend.
 ```
 
 Este tipo de restricción en formato de «lista blanca» es mucho más eficaz que un vago «ten cuidado».
@@ -154,19 +154,19 @@ Este tipo de restricción en formato de «lista blanca» es mucho más eficaz qu
 En el trabajo diario, la mayoría de los prompts pueden seguir esta estructura:
 
 ```bash
-# === Prompt 模板 ===
-# 【目标】要做什么（一句话说清楚）
-# 【上下文】相关文件路径、当前状态
-# 【约束】什么不能变、什么必须满足
-# 【参考】参照哪个文件/风格（可选）
-# 【验收】怎么算做完（测试通过？手动验证？）
+# === Plantilla de Prompt ===
+# [Objetivo] Qué hacer (resumido en una frase clara)
+# [Contexto] Rutas de archivos relevantes y estado actual
+# [Restricciones] Qué no puede cambiar y qué debe cumplirse
+# [Referencia] Archivo o estilo a seguir (opcional)
+# [Aceptación] Cómo validar que está terminado (¿pruebas pasando? ¿verificación manual?)
 
-# === 实际使用示例 ===
-# 【目标】给用户列表 API 加分页
-# 【上下文】internal/handler/user.go 的 ListUsers 方法
-# 【约束】不改数据库 schema，保持现有返回格式
-# 【参考】参考 internal/handler/order.go 的 ListOrders 分页实现
-# 【验收】单元测试通过 + 手动验证返回数据正确
+# === Ejemplo de uso real ===
+# [Objetivo] Añadir paginación a la API de lista de usuarios
+# [Contexto] Método ListUsers en internal/handler/user.go
+# [Restricciones] No cambiar el schema de base de datos, mantener el formato de respuesta actual
+# [Referencia] Tomar como referencia la paginación de ListOrders en internal/handler/order.go
+# [Aceptación] Pruebas unitarias pasando + verificación manual de los datos devueltos
 ```
 
 No es obligatorio rellenar todos los apartados en cada ocasión, pero **el objetivo siempre va en la primera línea** y **las restricciones justo después**. Si adoptas este hábito, notarás de inmediato una mejora sustancial en la calidad de las respuestas de Claude Code.

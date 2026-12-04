@@ -132,11 +132,11 @@ J'ai croisé plusieurs problèmes concrets lors de l'installation :
 Dans un environnement réseau restreint (notamment en Chine), l'exécution directe du script officiel expire souvent. La solution consiste à passer par un proxy ou à télécharger le script manuellement avant de l'exécuter :
 
 ```bash
-# 代理方式（如果有代理）
+# Via un proxy (si vous en utilisez un)
 export https_proxy=http://127.0.0.1:7890
 curl -fsSL https://claude.ai/install.sh | bash
 
-# 或者直接浏览器下载 install.sh，然后本地执行
+# Ou télécharger install.sh directement depuis le navigateur, puis l'exécuter en local
 bash ~/Downloads/install.sh
 ```
 

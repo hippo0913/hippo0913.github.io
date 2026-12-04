@@ -51,11 +51,12 @@ def split_fm(text: str) -> tuple[dict, str]:
     return fm, body
 
 
-def analyze_body(body: str, lang: str) -> dict:
+def analyze_body(body: str, lang: str, zh_code_lines: set[str] | None = None) -> dict:
     in_fence = False
     fences: list[dict] = []
     cur_lang = ""
     cur_lines = 0
+    code_lines_set: set[str] = set()
     images: list[str] = []
     h2_count = 0
     mermaid_open = 0
@@ -63,6 +64,7 @@ def analyze_body(body: str, lang: str) -> dict:
     note_open = 0
     note_close = 0
     leaked_lines: list[tuple[int, str]] = []
+    leaked_code_lines: list[tuple[int, str]] = []
     kana_count = 0
     hangul_count = 0
 
@@ -79,6 +81,25 @@ def analyze_body(body: str, lang: str) -> dict:
             continue
         if in_fence:
             cur_lines += 1
+            code_lines_set.add(line)
+            if lang in ("en", "es", "fr", "ko"):
+                if len(CJK_RE.findall(line)) >= 2:
+                    leaked_code_lines.append((lineno, stripped[:100]))
+            elif lang == "zh-tw":
+                simp_hits = [ch for ch in line if ch in STRICT_SIMP_ONLY]
+                if len(simp_hits) >= 1:
+                    leaked_code_lines.append((lineno, f"[{''.join(simp_hits[:6])}] {stripped[:85]}"))
+            elif lang == "ja":
+                simp_hits = [ch for ch in line if ch in JA_FORBIDDEN_SIMP]
+                if len(simp_hits) >= 1:
+                    leaked_code_lines.append((lineno, f"[{''.join(simp_hits[:6])}] {stripped[:85]}"))
+                elif (
+                    zh_code_lines
+                    and line in zh_code_lines
+                    and len(CJK_RE.findall(line)) >= 4
+                    and not KANA_RE.search(line)
+                ):
+                    leaked_code_lines.append((lineno, f"[untranslated-zh-code] {stripped[:80]}"))
             continue
 
         if stripped.startswith("{% mermaid"):
@@ -116,6 +137,7 @@ def analyze_body(body: str, lang: str) -> dict:
     return {
         "unclosed_fence": in_fence,
         "fences": fences,
+        "code_lines_set": code_lines_set,
         "images": images,
         "h2_count": h2_count,
         "mermaid_open": mermaid_open,
@@ -123,6 +145,7 @@ def analyze_body(body: str, lang: str) -> dict:
         "note_open": note_open,
         "note_close": note_close,
         "leaked_lines": leaked_lines,
+        "leaked_code_lines": leaked_code_lines,
         "kana_count": kana_count,
         "hangul_count": hangul_count,
     }
@@ -187,7 +210,7 @@ def verify_pair(zh_path: Path, lang: str) -> list[str]:
 
     # 2. Structural & code fidelity checks
     z = analyze_body(zh_body, "zh")
-    t = analyze_body(t_body, lang)
+    t = analyze_body(t_body, lang, zh_code_lines=z["code_lines_set"])
 
     if t["unclosed_fence"]:
         errors.append(f"Unclosed fenced code block in [{lang}] post")
@@ -221,6 +244,10 @@ def verify_pair(zh_path: Path, lang: str) -> list[str]:
     if t["leaked_lines"]:
         sample = "; ".join(f"L{ln}: {txt}" for ln, txt in t["leaked_lines"][:5])
         errors.append(f"Leaked Simplified/CJK prose outside code blocks ({len(t['leaked_lines'])} lines): {sample}")
+
+    if t["leaked_code_lines"]:
+        sample = "; ".join(f"L{ln}: {txt}" for ln, txt in t["leaked_code_lines"][:5])
+        errors.append(f"Untranslated Simplified/CJK inside code blocks ({len(t['leaked_code_lines'])} lines): {sample}")
 
     return errors
 

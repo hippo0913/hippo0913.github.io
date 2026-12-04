@@ -62,15 +62,15 @@ Para los clientes del sector salud, este es un requisito de cumplimiento crític
 El **BAA (Business Associate Agreement, Acuerdo de Asociado Comercial)** es un documento exigido por HIPAA (Ley de Portabilidad y Responsabilidad del Seguro Médico de Estados Unidos) que regula cómo los proveedores de servicios externos tratan los datos sanitarios. Para que el BAA cubra Claude Code, deben cumplirse simultáneamente dos condiciones:
 
 ```yaml
-# BAA 覆盖 Claude Code 的条件（官方原文翻译）
+# Condiciones para que el BAA cubra Claude Code (traducción oficial)
 conditions:
-  - 已签署 BAA: 与 Anthropic 签署了业务伙伴协议（Business Associate Agreement）
-  - ZDR 已激活: Zero Data Retention（零数据保留）已启用
-  # 注意：ZDR 按组织级别启用，每个组织必须单独开启
+  - BAA firmado: Business Associate Agreement firmado con Anthropic
+  - ZDR activado: Zero Data Retention (retención cero de datos) habilitado
+  # Nota: ZDR se activa a nivel de organización; cada organización debe habilitarlo por separado
 
 effect:
-  - BAA 自动扩展覆盖 Claude Code
-  - 覆盖通过 Claude Code 流转的 API 流量
+  - El BAA se extiende automáticamente para cubrir Claude Code
+  - Cubre el tráfico de API que fluye a través de Claude Code
 ```
 
 **¿Qué es ZDR?** Zero Data Retention (retención cero de datos) es una funcionalidad empresarial ofrecida por Anthropic. Una vez activada, Anthropic no conserva los datos de tus solicitudes a la API para el entrenamiento de modelos. Se trata de un requisito de cumplimiento habitual en sectores sensibles como salud y finanzas.

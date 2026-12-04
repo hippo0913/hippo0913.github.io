@@ -121,10 +121,10 @@ Antigravity 並不是只管終端機指令，它把 Agent 能碰到的所有能�
 在命令列下，還有兩個很實用的開關可以搭配除錯：
 
 ```bash
-# 启动 CLI 时显式强制开启终端沙盒
+# 啟動 CLI 時明確強制開啟終端機沙盒
 agy --sandbox
 
-# 仅对当前会话临时覆写配置，不修改也不污染本机 settings.json
+# 僅對目前工作階段暫時覆寫設定，不修改也不汙染本機 settings.json
 agy --settings ./strict-sandbox-settings.json
 ```
 
@@ -192,13 +192,13 @@ node render.js
 遇到這種確實需要宿主機憑證或網路存取的指令，一定要守住**拆鏈最小化提權原則**：
 
 ```bash
-# 错误示范：用 && 串成一条整链绕过沙盒，构建脚本也顺手脱笼了
+# 錯誤示範：用 && 串成一整條命令鏈繞過沙盒，建置腳本也一併脫離沙盒
 yarn build && git add . && git commit -m "post" && git push origin main
 
-# 正确做法：构建与渲染全留在沙盒，只把单条必要命令单独提权
-./node_modules/.bin/hexo generate        # 沙盒内执行
-git push origin main                     # 仅此单条申请审批放行
-gh run list --limit 3                    # 仅此单条申请审批放行
+# 正確做法：建置與渲染全留在沙盒，只把單一必要命令單獨提權
+./node_modules/.bin/hexo generate        # 沙盒內執行
+git push origin main                     # 僅此單一命令申請核准放行
+gh run list --limit 3                    # 僅此單一命令申請核准放行
 ```
 
 不要嫌多拆一步麻煩。把「準備 + 建置 + 推送」綁在一條指令裡放行，等於把未知的第三方建置腳本連同 `postinstall` 邏輯一起放出了籠子；拆開之後，95% 的動作都在沙盒裡自動完成，只有最後那一條簡單字面量指令需要你點一下確認。

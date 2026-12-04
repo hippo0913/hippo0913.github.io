@@ -170,30 +170,30 @@ sequenceDiagram
 ### 1. 日常の起動とセッション再開
 
 ```bash
-# 在项目根目录启动
+# プロジェクトルートで起動
 agy
 
-# 继续上一次对话（--continue 的缩写）
+# 前回の対話を再開（--continue の省略形）
 agy -c
 
-# 按会话 ID 恢复历史对话
+# セッション ID を指定して過去の対話を再開
 agy -r <conversation-id>
 
-# 启动直接进规划模式，把推理档位调高
+# 起動と同時にプランモードへ入り、推論レベルを引き上げる
 agy --mode plan --effort high
 
-# 顺手把关联仓库也挂进上下文（可以写多个）
+# ついでに関連リポジトリもコンテキストに追加（複数指定可能）
 agy --add-dir ../shared-proto
 ```
 
 ### 2. スクリプト作成や CI 組み込み（非対話モード）
 
 ```bash
-# 单次跑完直接输出结果，不进交互界面
-agy -p "检查当前分支相对 main 的改动，列出可能的回归风险"
+# 1 回実行して結果を直接出力し、対話画面には入らない
+agy -p "現在のブランチの main に対する変更を確認し、考えられるリグレッションリスクを列挙してください"
 
-# 强制按 JSON Schema 返回，方便后面用 jq 或脚本解析
-agy -p "检查 package.json 依赖风险" \
+# jq やスクリプトで後続解析しやすいよう、JSON Schema での返却を強制
+agy -p "package.json の依存リスクを確認してください" \
   --output-format json \
   --json-schema ./audit-schema.json
 ```
@@ -210,10 +210,10 @@ agy -p "检查 package.json 依赖风险" \
 ### 4. 拡張機能を管理するサブコマンド
 
 ```bash
-agy mcp list        # 看当前连了哪些 MCP 服务
-agy plugin list     # 看已装插件和启停状态
-agy models          # 看可用模型
-agy agents          # 看自定义 Agent 列表
+agy mcp list        # 現在接続中の MCP サーバー一覧を確認
+agy plugin list     # インストール済みプラグインと有効/無効状態を確認
+agy models          # 利用可能なモデル一覧を確認
+agy agents          # カスタム Agent 一覧を確認
 ```
 
 ---

@@ -97,7 +97,7 @@ sequenceDiagram
 - **硬攔截**：如果模型無視提示，依然對其他活躍工作階段擁有的 `pageId` 呼叫 `click`、`fill`、`navigate_page`、`close_page` 等任意工具，代理層直接攔截短路並回傳 MCP 錯誤：
 
 ```python
-# chrome-devtools-mcp-lazy.py 核心拦截段（脱敏精简）
+# chrome-devtools-mcp-lazy.py 核心攔截段（去敏精簡）
 page_id = arguments.get("pageId")
 if isinstance(page_id, int) and tool_name not in {"new_page", "list_pages"}:
     blocking_pid = registry.check_blocking_owner(page_id)
@@ -155,12 +155,12 @@ if tool_name == "select_page" and not allow_focus and arguments.get("bringToFron
 腳本使用 `shlex.shlex(..., punctuation_chars=";&|(){}\n")` 依語句分隔符號切出每個子指令，去除 `env`、`sudo`、`timeout`、`nice` 等前綴包裝器後，**只檢查真正執行的可執行檔名稱**（並遞迴拆解 `bash -c "..."` 與 `python3 -c "import pyautogui; ..."`）：
 
 ```python
-# 命中的例子：
+# 命中的範例：
 #   xdotool mousemove 100 200
 #   env DISPLAY=:0 timeout 5 wmctrl -a Chrome
 #   python3 -c "import pyautogui; pyautogui.click()"
 #
-# 零误判放行的例子：
+# 零誤判放行的範例：
 #   grep -n xdotool ~/.gemini/config/hooks/ui-action-state.py
 #   echo "don't run xdotool"
 ```
@@ -250,7 +250,7 @@ if tool_name == "select_page" and not allow_focus and arguments.get("bringToFron
    - `Stop` 鉤子立即刪除狀態檔，且 `title.py` 只要偵測到 `idle`（`not is_busy`）就強制亮 `🟢`，絕不會出現「任務停了燈還一直亮橙色」的尷尬。
 
 ```python
-# title.py 核心判断逻辑
+# title.py 核心判斷邏輯
 UI_HOLD_SECONDS = 15.0
 UI_ACTIVE_STALE_SECONDS = 180.0
 

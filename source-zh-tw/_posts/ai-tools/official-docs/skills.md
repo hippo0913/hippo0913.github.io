@@ -79,11 +79,11 @@ my-monorepo/
 **建立流程三步驟：**
 
 ```bash
-# 第一步：创建 Skill 目录
+# 第一步：建立 Skill 目錄
 mkdir -p .claude/skills/my-skill
 
-# 第二步：编写 SKILL.md（frontmatter + markdown 内容）
-# 第三步：测试（自动调用或 /my-skill 手动触发）
+# 第二步：撰寫 SKILL.md（frontmatter + markdown 內容）
+# 第三步：測試（自動呼叫或 /my-skill 手動觸發）
 ```
 
 一個完整的 Skill 範例——部署至正式環境：
@@ -192,14 +192,14 @@ Summarize this pull request, focusing on:
 在 `/permissions` 中可以精確控管允許執行的 Skills：
 
 ```yaml
-# 禁用所有 Skills
+# 停用所有 Skills
 Skill
 
-# 只允许特定 Skills
+# 只允許特定 Skills
 Skill(commit)
 Skill(review-pr *)
 
-# 拒绝特定 Skills
+# 拒絕特定 Skills
 Skill(deploy *)
 ```
 

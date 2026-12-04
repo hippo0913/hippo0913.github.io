@@ -30,9 +30,9 @@ cover: /img/covers/claude-practice.webp
 **急救**：還好先前有 commit 過，一行指令就能救回來：
 
 ```bash
-# 恢复被误删的文件或目录
+# 還原被誤刪的檔案或目錄
 git restore path/to/deleted-file
-# 或者恢复整个目录
+# 或者還原整個目錄
 git restore path/to/deprecated-config/
 ```
 
@@ -62,7 +62,7 @@ git restore path/to/deprecated-config/
 
 ```yaml
 # CLAUDE.md 中加入：
-- 不可逆操作必须确认（删除、覆写不可恢复的内容）
+- 不可逆操作必須確認（刪除、覆寫不可復原的內容）
 ```
 
 ### 翻車 2：在錯誤的專案目錄裡作業
@@ -72,15 +72,15 @@ git restore path/to/deprecated-config/
 **預防**：在 CLAUDE.md 開頭寫明專案名稱，Claude 啟動時會讀取並反覆提及：
 
 ```yaml
-# CLAUDE.md 开头：
-# 项目名称：小河马的博客（hippo0913.github.io）
-# 本地路径：~/hippo/blog/hippo0913.github.io
+# CLAUDE.md 開頭：
+# 專案名稱：小河馬的部落格（hippo0913.github.io）
+# 本機路徑：~/hippo/blog/hippo0913.github.io
 ```
 
 另外，啟動 Claude 前養成先確認目錄的習慣：
 
 ```bash
-# 确认当前目录再启动 claude
+# 確認目前目錄再啟動 claude
 pwd && ls package.json _config.yml 2>/dev/null && claude
 ```
 
@@ -97,21 +97,21 @@ pwd && ls package.json _config.yml 2>/dev/null && claude
 **關鍵操作**：
 
 ```bash
-# 上下文 50-70%：压缩，保留关键信息
+# 上下文 50-70%：壓縮，保留關鍵資訊
 /compact
 
-# 上下文超过 70%：直接清空，开新会话
+# 上下文超過 70%：直接清空，開新會話
 /clear
 ```
 
 另一個實用的習慣：**在 prompt 裡附上完整檔案路徑**。對照範例：
 
 ```bash
-# 容易出错：只说"改那个配置文件"
-"把配置文件里的端口改成 8080"
+# 容易出錯：只說"改那個設定檔"
+"把設定檔裡的埠號改成 8080"
 
-# 不容易出错：带完整路径
-"修改 /home/user/hippo/blog/hippo0913.github.io/_config.yml，把 port 从 4000 改成 8080"
+# 不容易出錯：帶完整路徑
+"修改 /home/user/hippo/blog/hippo0913.github.io/_config.yml，把 port 從 4000 改成 8080"
 ```
 
 ### 翻車 4：Claude 陷入無限迴圈
@@ -121,8 +121,8 @@ pwd && ls package.json _config.yml 2>/dev/null && claude
 **預防**：啟動時設定輪次上限：
 
 ```bash
-# 限制单次非交互任务最多 10 轮工具调用（--max-turns 需配合 -p 使用）
-claude -p --max-turns 10 "修复 src/auth.test.ts 的测试失败"
+# 限制單次非互動任務最多 10 輪工具呼叫（--max-turns 需搭配 -p 使用）
+claude -p --max-turns 10 "修復 src/auth.test.ts 的測試失敗"
 ```
 
 同時在 prompt 裡引導它先分析再動手：
@@ -145,13 +145,13 @@ claude -p --max-turns 10 "修复 src/auth.test.ts 的测试失败"
 **錯誤 vs 正確寫法對照**：
 
 ```javascript
-// 错误：硬编码 webhook 地址
+// 錯誤：硬編碼 webhook 位址
 const FEISHU_WEBHOOK = "https://open.feishu.cn/open-apis/bot/v2/hook/xxxxxxxx";
 
-// 正确：从环境变量读取
+// 正確：從環境變數讀取
 const FEISHU_WEBHOOK = process.env.FEISHU_WEBHOOK_URL;
 if (!FEISHU_WEBHOOK) {
-  console.error("缺少环境变量 FEISHU_WEBHOOK_URL");
+  console.error("缺少環境變數 FEISHU_WEBHOOK_URL");
   process.exit(1);
 }
 ```
@@ -159,17 +159,17 @@ if (!FEISHU_WEBHOOK) {
 **CLAUDE.md 裡的安全規則**，白紙黑字寫清楚比指望 Claude 自己記得可靠多了：
 
 ```yaml
-## 安全规则
-- 所有密钥、token、webhook URL 必须放在环境变量中，禁止硬编码
-- 禁止将 .env、credentials.json 等文件加入 git
-- 推送前必须检查 git diff，确认没有敏感信息
+## 安全規則
+- 所有金鑰、token、webhook URL 必須放在環境變數中，禁止硬編碼
+- 禁止將 .env、credentials.json 等檔案加入 git
+- 推送前必須檢查 git diff，確認沒有敏感資訊
 ```
 
 **推送前的檢查指令**：
 
 ```bash
-# 推送前检查最近的改动是否包含敏感信息
-git --no-pager diff HEAD~1 | grep -iE '(api_key|secret|token|password|webhook)' && echo "WARNING: 可能包含敏感信息！" || echo "OK"
+# 推送前檢查最近的改動是否包含敏感資訊
+git --no-pager diff HEAD~1 | grep -iE '(api_key|secret|token|password|webhook)' && echo "WARNING: 可能包含敏感資訊！" || echo "OK"
 ```
 
 ---
@@ -206,9 +206,9 @@ git --no-pager diff HEAD~1 | grep -iE '(api_key|secret|token|password|webhook)' 
 **預防方案三：分批執行**：
 
 ```bash
-# 分批执行，每批 3 个，避免速率限制
+# 分批執行，每批 3 個，避免速率限制
 for i in {1..7}; do
-  claude -p --max-turns 15 "处理第 $i 批文章重写，参考 .claude/progress.json"
+  claude -p --max-turns 15 "處理第 $i 批文章重寫，參考 .claude/progress.json"
   sleep 60
 done
 ```

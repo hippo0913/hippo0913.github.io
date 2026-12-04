@@ -113,7 +113,7 @@ Format de configuration réel d'un Hook (`.claude/settings.json`) :
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "hexo generate || { echo 'Hexo 构建失败，禁止提交' >&2; exit 2; }"
+            "command": "hexo generate || { echo 'Échec du build Hexo, commit bloqué' >&2; exit 2; }"
           }
         ]
       }

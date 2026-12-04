@@ -54,13 +54,13 @@ Remote Control 的三大優勢：
 在專案目錄下執行 `claude remote-control`，程序會保持執行並等待遠端連線，終端機會顯示工作階段 URL，按空白鍵可以顯示 QR Code。
 
 ```bash
-# 服务器模式：进程保持运行等待远程连接
+# 伺服器模式：程序保持執行等待遠端連線
 claude remote-control
 
-# 自定义会话名称
+# 自訂工作階段名稱
 claude remote-control --name "My Project"
 
-# 使用 worktree 隔离并发会话
+# 使用 worktree 隔離並行工作階段
 claude remote-control --spawn worktree
 ```
 
@@ -79,11 +79,11 @@ claude remote-control --spawn worktree
 啟動一個正常的互動式工作階段，同時開啟遠端控制。你可以在終端機裡正常對話，也能從手機或瀏覽器接入。
 
 ```bash
-# 交互式会话 + 远程控制
+# 互動式工作階段 + 遠端控制
 claude --remote-control
-# 或指定名称
+# 或指定名稱
 claude --remote-control "My Project"
-# 简写
+# 簡寫
 claude --rc
 ```
 
@@ -92,11 +92,11 @@ claude --rc
 已經在 Claude Code 工作階段中了，想臨時開啟遠端控制，直接輸入指令即可，會繼承目前的對話紀錄。
 
 ```bash
-# 从现有会话中开启远程控制
+# 從現有工作階段中開啟遠端控制
 /remote-control
-# 简写
+# 簡寫
 /rc
-# 指定名称
+# 指定名稱
 /remote-control My Project
 ```
 
@@ -135,14 +135,14 @@ claude --rc
 第一次用 Remote Control 時，直接回報「Remote Control is not yet enabled for your account」。查了半天才發現是因為我之前設定了 `DISABLE_TELEMETRY` 環境變數。這個變數會阻止 Claude Code 與 Anthropic 伺服器通訊，導致遠端控制功能無法註冊。
 
 ```bash
-# 检查是否有这些环境变量
+# 檢查是否有這些環境變數
 env | grep -E "CLAUDE_CODE_DISABLE|DISABLE_TELEMETRY|CLAUDE_CODE_USE_BEDROCK"
 
-# 取消设置后重试
+# 取消設定後重試
 unset DISABLE_TELEMETRY
 unset CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC
 
-# 使用 verbose 模式调试
+# 使用 verbose 模式除錯
 claude remote-control --verbose
 ```
 

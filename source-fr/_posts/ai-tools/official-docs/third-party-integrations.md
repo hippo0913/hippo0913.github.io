@@ -61,21 +61,21 @@ Les deux peuvent être combinés : le trafic passe d'abord par le proxy d'entrep
 **Exemple de configuration Bedrock :**
 
 ```bash
-# 方案一：Bedrock + 企业代理
+# Option 1 : Bedrock + proxy d'entreprise
 export CLAUDE_CODE_USE_BEDROCK=1
 export AWS_REGION=us-east-1
 export HTTPS_PROXY='https://proxy.example.com:8080'
 
-# 方案二：Bedrock + LLM 网关
+# Option 2 : Bedrock + passerelle LLM
 export CLAUDE_CODE_USE_BEDROCK=1
 export ANTHROPIC_BEDROCK_BASE_URL='https://your-llm-gateway.com/bedrock'
-export CLAUDE_CODE_SKIP_BEDROCK_AUTH=1  # 网关处理认证时跳过本地 AWS 认证
+export CLAUDE_CODE_SKIP_BEDROCK_AUTH=1  # Ignorer l'authentification AWS locale quand la passerelle gère l'auth
 ```
 
 **Exemple de configuration Vertex AI :**
 
 ```bash
-# Vertex AI + 企业代理
+# Vertex AI + proxy d'entreprise
 export CLAUDE_CODE_USE_VERTEX=1
 export CLOUD_ML_REGION=us-east5
 export ANTHROPIC_VERTEX_PROJECT_ID=your-project-id
@@ -85,10 +85,10 @@ export HTTPS_PROXY='https://proxy.example.com:8080'
 **Exemple de configuration Foundry :**
 
 ```bash
-# Foundry + 企业代理
+# Foundry + proxy d'entreprise
 export CLAUDE_CODE_USE_FOUNDRY=1
 export ANTHROPIC_FOUNDRY_RESOURCE=your-resource
-export ANTHROPIC_FOUNDRY_API_KEY=your-api-key  # 或省略改用 Entra ID
+export ANTHROPIC_FOUNDRY_API_KEY=your-api-key  # Ou omettre pour utiliser Entra ID
 export HTTPS_PROXY='https://proxy.example.com:8080'
 ```
 
@@ -118,7 +118,7 @@ Notez que les variables `CLAUDE_CODE_SKIP_*_AUTH` s'utilisent uniquement avec un
 Lors d'un déploiement via Bedrock, Vertex AI ou Foundry, il est **fortement recommandé de figer les versions de modèles**. Sans épinglage, les alias de modèles de Claude Code (comme `sonnet`) sont résolus vers la dernière version : dès qu'Anthropic publie un nouveau modèle qui n'est pas encore activé sur votre compte cloud, une erreur survient immédiatement.
 
 ```bash
-# 固定模型版本（防止新模型发布导致问题）
+# Figer la version du modèle (évite les régressions lors de la sortie de nouveaux modèles)
 export ANTHROPIC_DEFAULT_OPUS_MODEL=your-opus-model-id
 export ANTHROPIC_DEFAULT_SONNET_MODEL=your-sonnet-model-id
 export ANTHROPIC_DEFAULT_HAIKU_MODEL=your-haiku-model-id

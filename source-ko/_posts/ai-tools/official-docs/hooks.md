@@ -180,16 +180,16 @@ Claude Code는 세션 시작부터 종료까지 전체 라이프사이클을 포
 ```bash
 #!/bin/bash
 # .claude/hooks/block-rm.sh
-# 从 stdin 读取 JSON，提取要执行的命令
+# stdin에서 JSON을 읽어 실행할 명령 추출
 COMMAND=$(jq -r '.tool_input.command')
 
 if echo "$COMMAND" | grep -q 'rm -rf'; then
-  # 输出到 stderr 的内容会作为错误消息反馈给 Claude
+  # stderr로 출력된 내용은 에러 메시지로 Claude에 피드백됨
   echo "Blocked: rm -rf commands are not allowed" >&2
-  exit 2  # 退出码 2 = 阻止
+  exit 2  # 종료 코드 2 = 차단
 fi
 
-exit 0  # 退出码 0 = 放行
+exit 0  # 종료 코드 0 = 허용
 ```
 
 이 스크립트는 Bash 도구가 실행되기 직전마다 호출됩니다. 이때 stdin으로 전달되는 JSON은 대략 다음과 같은 형태입니다.
@@ -256,11 +256,11 @@ Hook의 출력 방식에 따라 Claude Code의 동작을 얼마나 정밀하게 
 
 ```bash
 #!/bin/bash
-# 用 JSON 输出精细控制 PreToolUse
+# JSON 출력으로 PreToolUse 세밀하게 제어
 COMMAND=$(jq -r '.tool_input.command')
 
 if echo "$COMMAND" | grep -q 'rm -rf'; then
-  # 输出 JSON，用 hookSpecificOutput 控制 PreToolUse 行为
+  # JSON을 출력하여 hookSpecificOutput으로 PreToolUse 동작 제어
   jq -n '{
     hookSpecificOutput: {
       hookEventName: "PreToolUse",
@@ -269,7 +269,7 @@ if echo "$COMMAND" | grep -q 'rm -rf'; then
     }
   }'
 else
-  exit 0  # 无输出 = 放行
+  exit 0  # 출력 없음 = 허용
 fi
 ```
 
@@ -417,7 +417,7 @@ hooks:
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "cd $CLAUDE_PROJECT_DIR && hexo clean && hexo generate 2>&1 | tail -5 || { echo 'Hexo 构建失败，禁止提交' >&2; exit 2; }"
+            "command": "cd $CLAUDE_PROJECT_DIR && hexo clean && hexo generate 2>&1 | tail -5 || { echo 'Hexo 빌드 실패, 커밋이 차단되었습니다' >&2; exit 2; }"
           }
         ]
       }

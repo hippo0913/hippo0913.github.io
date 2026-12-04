@@ -97,11 +97,11 @@ CLI 的持久化組態檔位於 `~/.gemini/antigravity-cli/settings.json`。可�
 - **`--settings` 單次暫時覆寫**：如果只想某一次啟動換個設定、又不想改動磁碟上的 `settings.json`，直接傳入 `--settings`：
 
 ```bash
-# 临时切到只读规划模式，退出后不保存
+# 暫時切換到唯讀規劃模式，離開後不儲存
 agy --settings '{"agentMode":"plan"}'
 
-# 也可以传一份单独的 JSON 配置文件路径
-agy --settings ./ci-agy-settings.json -p "检查当前分支改动"
+# 也可以傳入一份獨立的 JSON 設定檔路徑
+agy --settings ./ci-agy-settings.json -p "檢查目前分支變動"
 ```
 
 {% note warning %}
@@ -248,8 +248,8 @@ flowchart TD
 ### 3. 放進 CI 時必加的三個保險參數
 
 ```bash
-# 示例：CI 里自动检查当前分支改动并输出结构化风险报告
-git diff origin/main...HEAD | agy -p "审查 stdin 中的代码改动，列出潜在 Bug 与回归风险" \
+# 範例：在 CI 中自動檢查目前分支變動並輸出結構化風險報告
+git diff origin/main...HEAD | agy -p "審查 stdin 中的程式碼變動，列出潛在 Bug 與回歸風險" \
   --model gemini-3.8-flash-medium \
   --output-format json \
   --json-schema ./scripts/review-schema.json \

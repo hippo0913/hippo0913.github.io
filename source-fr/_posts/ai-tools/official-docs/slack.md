@@ -66,15 +66,15 @@ Le **mécanisme de détection automatique** est la clé de voûte de ce fonction
 **La détection automatique n'est toutefois pas infaillible.** Il arrive que vous souhaitiez confier une tâche de code à Claude, mais qu'il l'interprète comme une simple discussion : c'est précisément le rôle du bouton **Retry as Code**. En cliquant dessus, vous forcez Claude à retraiter le message comme une tâche de développement et à ouvrir une session sur le Web.
 
 ```slack
-# 自动检测为编码任务（包含文件名+操作动词）
-@Claude 帮我在 api/handler.go 加个 user_id 校验，空值时返回 400
+# Détecté automatiquement comme tâche de codage (nom de fichier + verbe d'action)
+@Claude Aide-moi à ajouter une validation de user_id dans api/handler.go et renvoyer 400 s'il est vide
 
-# 自动检测为聊天（纯知识问答）
-@Claude Go 语言的 error handling 最佳实践是什么？
+# Détecté automatiquement comme discussion (simple question de connaissance)
+@Claude Quelles sont les bonnes pratiques d'error handling en Go ?
 
-# 手动触发编码任务（意图模糊时）
-@Claude 帮我处理一下刚才讨论的那个问题
-→ Claude 以聊天回复了？点 "Retry as Code" 强制作为编码任务
+# Déclenchement manuel en tâche de codage (quand l'intention est ambiguë)
+@Claude Aide-moi à traiter le problème dont on vient de discuter
+→ Claude a répondu en mode discussion ? Clique sur "Retry as Code" pour forcer une tâche de codage
 ```
 
 > 💬 hippo : On passe très facilement à côté du bouton **Retry as Code**. Si vous êtes certain que votre demande relève du développement mais que Claude se contente d'une réponse textuelle, inutile de tout retaper : essayez d'abord ce bouton.
@@ -99,12 +99,12 @@ Demandez à un administrateur de votre espace de travail Slack de rechercher « 
 **Étape 2 : Connecter votre compte (App Home)**
 
 ```bash
-# 在 Slack 中操作
-1. 左侧边栏 → Apps → Claude
-2. 打开 Claude App Home 选项卡
-3. 点击 "Connect Account" 按钮
-4. 浏览器跳转到 claude.ai，登录并授权
-5. 返回 Slack，确认显示 "Connected" 状态
+# Actions dans Slack
+1. Barre latérale gauche → Apps → Claude
+2. Ouvrir l'onglet Claude App Home
+3. Cliquer sur le bouton "Connect Account"
+4. Le navigateur redirige vers claude.ai, se connecter et autoriser
+5. Revenir dans Slack et vérifier que l'état affiche "Connected"
 ```
 
 > 💬 hippo : L'onglet App Home ne sert pas uniquement à la connexion initiale : c'est aussi le premier endroit à vérifier en cas de dysfonctionnement. Dès qu'un souci survient, commencez par contrôler l'état de connexion ici.
@@ -130,10 +130,10 @@ Comment Claude comprend-il votre besoin ? Il s'appuie sur deux modes de collecte
 **Mode fil de discussion (thread)** : lorsque vous mentionnez `@Claude` à l'intérieur d'un fil, il lit l'historique complet des échanges de ce fil. C'est le mode recommandé : discutez du problème dans un thread pour accumuler le contexte, puis mentionnez `@Claude` à la fin pour lancer la tâche.
 
 ```slack
-👤 同事A: 这个 API 返回 500 了，日志显示 user_id 为空
-👤 同事B: 应该是 /api/user/:id 没做参数校验
-👤 你: @Claude 帮我在 api/handler.go 加个 user_id 校验，
-        空值时返回 400 而不是继续查库
+👤 Collègue A : Cette API renvoie 500, les logs montrent que user_id est vide
+👤 Collègue B : /api/user/:id ne valide probablement pas les paramètres
+👤 Vous : @Claude Aide-moi à ajouter une validation de user_id dans api/handler.go,
+        et renvoie 400 s'il est vide au lieu de continuer à interroger la base
 ```
 
 Claude exploite alors le contexte (« erreur 500 », « `user_id` vide », « validation de paramètre ») pour écrire une vérification fidèle à ce qui a été décidé dans la discussion.
@@ -143,8 +143,8 @@ Claude exploite alors le contexte (« erreur 500 », « `user_id` vide », « va
 **Sélection automatique du dépôt** : Claude choisit automatiquement le dépôt correspondant au contenu de l'échange. Si plusieurs dépôts correspondent, une liste déroulante s'affiche pour vous laisser trancher. Vous pouvez aussi indiquer explicitement le nom du dépôt afin d'éviter toute erreur :
 
 ```slack
-@Claude 在 myorg/web-admin 仓库里，帮我在 auth.ts 的 login 函数加日志，
-记录用户名、登录时间、IP 地址，用 winston 的 info 级别，完成后不要创建 PR
+@Claude Dans le dépôt myorg/web-admin, ajoute des logs à la fonction login dans auth.ts,
+enregistre le nom d'utilisateur, l'heure de connexion et l'adresse IP au niveau info de winston, et ne crée pas de PR une fois terminé
 ```
 
 ### 2.4 Permissions, boutons d'action et comparaison Slack vs Web
@@ -195,11 +195,11 @@ J'ai plusieurs projets frontend aux noms très proches (`web-app`, `web-admin`, 
 La solution consiste à **indiquer le nom complet `org/repo-name` dans la demande** :
 
 ```slack
-# ❌ 容易选错
-@Claude 改一下 web 项目的登录页
+# ❌ Risque de mauvaise sélection
+@Claude Modifie la page de connexion du projet web
 
-# ✅ 明确指定
-@Claude 在 myorg/web-admin 仓库，改登录页的验证逻辑
+# ✅ Spécifié explicitement
+@Claude Dans le dépôt myorg/web-admin, modifie la logique de validation de la page de connexion
 ```
 
 ### 3.2 Perte de contexte dans les longs fils
@@ -209,12 +209,12 @@ Dans un fil de discussion sur un bug contenant plus de 50 messages, mentionner `
 La solution est d'**inclure les informations clés directement dans votre message**, sans compter sur lui pour reconstituer tout l'historique :
 
 ```slack
-# ❌ 依赖历史上下文
-@Claude 帮我修一下那个 bug
+# ❌ Dépend du contexte historique
+@Claude Aide-moi à corriger ce bug
 
-# ✅ 在请求里带上关键信息
-@Claude 帮我修 user.service.ts 里的空指针 bug，问题出在
-getUserById 没处理 id 为 null 的情况，应该返回 404 而不是抛异常
+# ✅ Inclure les informations clés dans la demande
+@Claude Aide-moi à corriger le bug de pointeur nul dans user.service.ts : le problème vient de
+getUserById qui ne gère pas id == null et devrait renvoyer 404 au lieu de lever une exception
 ```
 
 ### 3.3 Mes recommandations
@@ -228,12 +228,12 @@ Modifier une ligne de configuration ou ajouter un champ se prête très bien à 
 Précisez à Claude le livrable attendu plutôt que de formuler une consigne vague :
 
 ```slack
-# ❌ 模糊
-@Claude 加个日志
+# ❌ Vague
+@Claude Ajoute des logs
 
-# ✅ 明确
-@Claude 在 auth.ts 的 login 函数加日志，记录用户名、登录时间、
-IP 地址，用 winston 的 info 级别，完成后不要创建 PR
+# ✅ Précis
+@Claude Ajoute des logs à la fonction login dans auth.ts pour enregistrer le nom d'utilisateur, l'heure de connexion
+et l'adresse IP au niveau info de winston, et ne crée pas de PR une fois terminé
 ```
 
 **3. Prendre le réflexe de cliquer sur View Session**
@@ -260,13 +260,13 @@ Slack n'affiche qu'un résumé du type « J'ai terminé xxx », sans montrer pr�
 **Symptôme** : un message signale un échec d'authentification et la session ne peut pas être créée.
 
 ```bash
-# 故障排除步骤
-1. 打开 Slack → Apps → Claude → App Home
-2. 点击 Disconnect 断开连接
-3. 刷新页面
-4. 点击 Connect Account 重新连接
-5. 在浏览器确认登录正确的 Claude 账号
-6. 如果仍失败，检查 claude.ai → Settings → Plan 确认套餐权限
+# Étapes de dépannage
+1. Ouvrir Slack → Apps → Claude → App Home
+2. Cliquer sur Disconnect pour se déconnecter
+3. Rafraîchir la page
+4. Cliquer sur Connect Account pour se reconnecter
+5. Vérifier dans le navigateur que le bon compte Claude est connecté
+6. Si le problème persiste, vérifier claude.ai → Settings → Plan pour confirmer les droits de l'abonnement
 ```
 
 > 💬 hippo : Les utilisateurs multi-comptes tombent souvent dans ce piège : le navigateur est connecté au compte personnel alors que Slack est relié au compte professionnel. Assurez-vous d'utiliser le même compte des deux côtés.

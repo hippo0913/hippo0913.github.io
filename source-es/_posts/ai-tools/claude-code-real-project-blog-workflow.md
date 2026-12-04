@@ -54,15 +54,15 @@ La plantilla del Front Matter es fija y todos los artículos deben incluirla:
 
 ```yaml
 ---
-title: 文章标题
+title: Título del artículo
 date: 2026-04-07 13:30:00
 updated: 2026-04-07 13:30:00
 tags:
-  - 标签1
+  - Etiqueta1
 categories:
-  - 分类名
-description: 100字以内的文章摘要，会显示在首页卡片和SEO描述中
-cover: /img/covers/你的封面图.webp
+  - NombreDeCategoría
+description: Resumen del artículo de menos de 100 caracteres, mostrado en tarjetas de inicio y descripción SEO
+cover: /img/covers/tu-imagen-de-portada.webp
 ---
 ```
 
@@ -119,7 +119,7 @@ Aunque el flujo de escritura parece sencillo, hay varios puntos donde algo puede
         "hooks": [{
           "type": "command",
           "if": "Bash(git commit *)",
-          "command": "hexo clean && hexo generate 2>&1 | tail -5 || { echo '构建失败，禁止提交' >&2; exit 2; }"
+          "command": "hexo clean && hexo generate 2>&1 | tail -5 || { echo 'La compilación falló, commit bloqueado' >&2; exit 2; }"
         }]
       },
       {
@@ -152,18 +152,18 @@ En una ocasión, Claude intentó ejecutar `rm -rf node_modules` para limpiar la 
 
 ```bash
 DANGEROUS_LIST="
-rm -rf|递归强制删除
-git push --force|强制推送
-git reset --hard|硬重置
-git clean -fd|清理未跟踪文件
-DROP TABLE|删除数据表
-mkfs|格式化文件系统
+rm -rf|Eliminación recursiva forzada
+git push --force|Push forzado
+git reset --hard|Reinicio duro (hard reset)
+git clean -fd|Limpieza de archivos sin seguimiento
+DROP TABLE|Eliminación de tabla de base de datos
+mkfs|Formateo del sistema de archivos
 "
 
 while IFS='|' read -r pattern desc; do
   if echo "$COMMAND" | grep -qE "(^|;|&&|\|\|)\s*${pattern}"; then
-    echo "危险命令被拦截: $desc — 如需执行请手动操作"
-    exit 2  # exit 2 = 阻断
+    echo "Comando peligroso bloqueado: $desc — ejecútalo manualmente si es necesario"
+    exit 2  # exit 2 = bloqueo
   fi
 done <<< "$DANGEROUS_LIST"
 ```
@@ -222,27 +222,27 @@ Los criterios de evaluación están definidos en `.claude/scoring/profiles/offic
 quantitative:
   weight: 0.3
   checks:
-    - id: codeBlocks      # 代码块 >= 2 个，20 分
+    - id: codeBlocks      # Bloques de código >= 2, 20 puntos
       threshold: 2
       score: 20
-    - id: configExamples  # 配置示例 >= 1 个，15 分
+    - id: configExamples  # Ejemplos de configuración >= 1, 15 puntos
       threshold: 1
       score: 15
-    - id: tables          # 表格 >= 1 个，15 分
+    - id: tables          # Tablas >= 1, 15 puntos
       threshold: 1
       score: 15
-    - id: wordCount       # 中文字数 >= 1000，20 分
+    - id: wordCount       # Conteo de palabras >= 1000, 20 puntos
       threshold: 1000
       score: 20
-    - id: platitudes      # 空话数量 <= 0，15 分
-      patterns: ['空话模式A', '空话模式B']  # 示例：实际使用时替换为要检测的空话模式
+    - id: platitudes      # Frases de relleno <= 0, 15 puntos
+      patterns: ['Patrón de relleno A', 'Patrón de relleno B']  # Ejemplo: reemplaza con los patrones de relleno a detectar
       score: 15
 qualitative:
   weight: 0.7
   dimensions:
-    - id: contentDepth      # 内容实质度，25 分
-    - id: codeUsability     # 代码实用性，25 分
-    - id: personalExperience # 个人经验真实性，20 分
+    - id: contentDepth      # Profundidad del contenido, 25 puntos
+    - id: codeUsability     # Utilidad práctica del código, 25 puntos
+    - id: personalExperience # Autenticidad de experiencia personal, 20 puntos
 pass:
   threshold: 70
   maxIterations: 3
@@ -341,7 +341,7 @@ El Hook más útil para empezar es la «verificación de compilación», que com
         "hooks": [{
           "type": "command",
           "if": "Bash(git commit *)",
-          "command": "cd \"$CLAUDE_PROJECT_DIR\" && your-build-command 2>&1 || { echo '构建失败，禁止提交' >&2; exit 2; }"
+          "command": "cd \"$CLAUDE_PROJECT_DIR\" && your-build-command 2>&1 || { echo 'La compilación falló, commit bloqueado' >&2; exit 2; }"
         }]
       }
     ]

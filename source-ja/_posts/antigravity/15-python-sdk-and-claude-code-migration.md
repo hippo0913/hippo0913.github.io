@@ -67,14 +67,14 @@ from google.antigravity import Agent, LocalAgentConfig, CapabilitiesConfig
 
 
 async def main() -> None:
-    # 默认只读；显式传入 CapabilitiesConfig() 才开启 edit_file / run_command 等写工具
+    # デフォルトは読み取り専用。CapabilitiesConfig() を明示的に渡した場合のみ edit_file / run_command 等の書き込みツールを有効化
     config = LocalAgentConfig(
         system_instructions="You are an expert assistant for codebase navigation.",
         capabilities=CapabilitiesConfig(),
     )
 
     async with Agent(config) as agent:
-        # agent.chat() 会立即返回响应对象，不阻塞当前协程
+        # agent.chat() は即座にレスポンスオブジェクトを返し、現在のコルーチンをブロックしない
         response = await agent.chat("Write a short python script to list files.")
 
         async for token in response:
@@ -131,16 +131,16 @@ async def audit_tool_calls(response) -> list[dict]:
 
 
 async def run_ci_audit() -> None:
-    # 不传 capabilities：强制保持默认只读模式
+    # capabilities を渡さない：デフォルトの読み取り専用モードを強制維持
     config = LocalAgentConfig(
         system_instructions=(
-            "你是 CI 安全巡检助手。仅读取仓库配置并输出风险清单，严禁修改文件。"
+            "あなたは CI セキュリティ巡回アシスタントです。リポジトリ設定の読み取りとリスク一覧の出力のみ行い、ファイルの変更は厳禁です。"
         ),
     )
 
     async with Agent(config) as agent:
         response = await agent.chat(
-            "检查当前仓库的 CI 配置与脚本，列出存在高权限或凭据泄露风险的位置。"
+            "現在のリポジトリの CI 設定とスクリプトを確認し、過剰な権限や認証情報漏洩リスクのある箇所を列挙してください。"
         )
         answer, thoughts, tool_calls = await asyncio.gather(
             stream_answer(response),
@@ -148,7 +148,7 @@ async def run_ci_audit() -> None:
             audit_tool_calls(response),
         )
 
-    # 持久化审计轨迹，便于评测回溯
+    # 評価時の追跡のため監査トレースを永続化
     Path("audit-trace.json").write_text(
         json.dumps(
             {
@@ -162,10 +162,10 @@ async def run_ci_audit() -> None:
         encoding="utf-8",
     )
 
-    # 在测试套件中直接对强类型 tool_calls 做断言
+    # テストスイート内で型付きの tool_calls を直接アサート
     write_tools = {"edit_file", "write_file", "run_command"}
     violated = [c["name"] for c in tool_calls if c["name"] in write_tools]
-    assert not violated, f"只读巡检触发了非预期写工具: {violated}"
+    assert not violated, f"読み取り専用巡回で想定外の書き込みツールが呼び出されました: {violated}"
 
 
 if __name__ == "__main__":
@@ -184,7 +184,7 @@ from google.antigravity.utils.interactive import run_interactive_loop
 
 async def main() -> None:
     config = LocalAgentConfig(
-        system_instructions="你是本仓库发布值班助手，所有变更前先总结影响面。",
+        system_instructions="あなたはこのリポジトリのリリース当番アシスタントです。すべての変更前に影響範囲を要約してください。",
         capabilities=CapabilitiesConfig(),
     )
     async with Agent(config) as agent:

@@ -97,8 +97,8 @@ apk add libgcc libstdc++ ripgrep
 **설치 정상 여부 확인:**
 
 ```bash
-claude          # 启动交互式界面
-claude doctor   # 详细检查安装和配置状态
+claude          # 대화형 인터페이스 시작
+claude doctor   # 설치 및 설정 상태 정밀 진단
 ```
 
 `claude doctor`는 바이너리 무결성, Shell 설정, 네트워크 연결 상태, 인증 상태 등을 점검하므로 문제 해결의 첫 단계로 유용합니다.
@@ -137,9 +137,9 @@ Claude Code 안에서 `/config`를 입력한 뒤 "자동 업데이트 채널" �
 **수동 업데이트 및 특정 버전 설치:**
 
 ```bash
-claude update                                          # 手动更新到最新
-curl -fsSL https://claude.ai/install.sh | bash -s stable   # 安装 stable 渠道版本
-curl -fsSL https://claude.ai/install.sh | bash -s 1.0.58   # 安装指定版本号
+claude update                                          # 최신 버전으로 수동 업데이트
+curl -fsSL https://claude.ai/install.sh | bash -s stable   # stable 채널 버전 설치
+curl -fsSL https://claude.ai/install.sh | bash -s 1.0.58   # 특정 버전 지정 설치
 ```
 
 **바이너리 무결성 검증:** 모든 릴리스에는 각 플랫폼 바이너리의 SHA256 체크섬이 담긴 `manifest.json`이 함께 제공됩니다. 이 manifest는 Anthropic의 GPG 키로 서명되어 있으므로, 서명을 검증하면 모든 바이너리의 무결성을 간접적으로 확인할 수 있습니다. 각 플랫폼별 네이티브 코드 서명 검증도 지원합니다.
@@ -151,28 +151,28 @@ curl -fsSL https://claude.ai/install.sh | bash -s 1.0.58   # 安装指定版本�
 **제거:**
 
 ```bash
-# 原生安装卸载（macOS / Linux / WSL）
+# 네이티브 설치 제거(macOS / Linux / WSL)
 rm -f ~/.local/bin/claude && rm -rf ~/.local/share/claude
 
 # Windows PowerShell
 Remove-Item -Path "$env:USERPROFILE\.local\bin\claude.exe" -Force
 Remove-Item -Path "$env:USERPROFILE\.local\share\claude" -Recurse -Force
 
-# Homebrew 卸载
+# Homebrew로 제거
 brew uninstall --cask claude-code
 
-# WinGet 卸载
+# WinGet으로 제거
 winget uninstall Anthropic.ClaudeCode
 
-# 如果之前用过 npm，也要清掉
+# 이전에 npm으로 설치했다면 함께 제거
 npm uninstall -g @anthropic-ai/claude-code
 ```
 
 대화 기록, 커스텀 프롬프트, 프로젝트 단위 설정을 포함한 모든 설정 파일을 완전히 정리하려면 아래 경로까지 추가로 삭제합니다.
 
 ```bash
-rm -rf ~/.claude ~/.claude.json   # 全局配置和对话历史
-rm -rf .claude .mcp.json          # 项目级配置（在项目目录下执行）
+rm -rf ~/.claude ~/.claude.json   # 전역 설정 및 대화 기록
+rm -rf .claude .mcp.json          # 프로젝트 수준 설정(프로젝트 디렉터리에서 실행)
 ```
 
 **주의:** `~/.claude/` 디렉터리에는 모든 대화 기록, 커스텀 지침, 권한 설정이 저장되어 있습니다. 유지해야 할 데이터가 있다면 제거하기 전에 반드시 백업하시기 바랍니다.
@@ -190,14 +190,14 @@ rm -rf .claude .mcp.json          # 项目级配置（在项目目录下执行�
 해결 절차는 다음과 같습니다.
 
 ```bash
-# 1. 先装原生版本
+# 1. 먼저 네이티브 버전 설치
 curl -fsSL https://claude.ai/install.sh | bash
 
-# 2. 彻底卸载 npm 版本
+# 2. npm 버전 완전 제거
 npm uninstall -g @anthropic-ai/claude-code
 
-# 3. 验证指向正确
-which claude   # 应该输出 ~/.local/bin/claude
+# 3. 경로가 올바르게 가리키는지 확인
+which claude   # ~/.local/bin/claude 가 출력되어야 함
 claude --version
 ```
 
@@ -206,12 +206,12 @@ claude --version
 **빠른 마이그레이션 방법**: 공식 도구에 `claude install` 명령이 추가되어, 기존 npm 설치가 있는 상태에서도 네이티브 바이너리를 바로 함께 설치한 뒤 npm 버전을 제거할 수 있습니다. 전체 마이그레이션 체크리스트는 다음과 같습니다.
 
 ```bash
-# 完整迁移步骤
-npm uninstall -g @anthropic-ai/claude-code  # 1. 卸 npm 版
-rm -rf ~/.npm/_npx/                          # 2. 清 npm 缓存
-curl -fsSL https://claude.ai/install.sh | bash  # 3. 装原生版
-which claude   # 4. 确认路径是 ~/.local/bin/claude
-claude --version  # 5. 确认版本号正确
+# 전체 마이그레이션 절차
+npm uninstall -g @anthropic-ai/claude-code  # 1. npm 버전 제거
+rm -rf ~/.npm/_npx/                          # 2. npm 캐시 정리
+curl -fsSL https://claude.ai/install.sh | bash  # 3. 네이티브 버전 설치
+which claude   # 4. 경로가 ~/.local/bin/claude 인지 확인
+claude --version  # 5. 버전 번호가 정상인지 확인
 ```
 
 ### 3.2 stable vs latest 채널의 실제 차이

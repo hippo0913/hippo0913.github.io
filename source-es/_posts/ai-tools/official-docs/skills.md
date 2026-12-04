@@ -79,11 +79,11 @@ Al editar archivos dentro de `packages/frontend/`, Claude carga simultáneamente
 **Proceso de creación en tres pasos:**
 
 ```bash
-# 第一步：创建 Skill 目录
+# Paso 1: crear el directorio del Skill
 mkdir -p .claude/skills/my-skill
 
-# 第二步：编写 SKILL.md（frontmatter + markdown 内容）
-# 第三步：测试（自动调用或 /my-skill 手动触发）
+# Paso 2: redactar SKILL.md (frontmatter + contenido Markdown)
+# Paso 3: probar (invocación automática o manual con /my-skill)
 ```
 
 Un ejemplo completo de Skill para desplegar a producción:
@@ -192,14 +192,14 @@ Ambos pueden colaborar de forma anidada: un Skill puede invocar a un Subagent me
 Desde `/permissions` puedes controlar con precisión qué Skills tienen permitido ejecutarse:
 
 ```yaml
-# 禁用所有 Skills
+# Deshabilitar todos los Skills
 Skill
 
-# 只允许特定 Skills
+# Permitir solo Skills específicos
 Skill(commit)
 Skill(review-pr *)
 
-# 拒绝特定 Skills
+# Denegar Skills específicos
 Skill(deploy *)
 ```
 

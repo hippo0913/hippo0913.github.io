@@ -60,12 +60,12 @@ Formato de tarjeta interactiva que incluye:
 
 ```bash
 #!/bin/bash
-# Claude Code 桌面通知 Hook
+# Hook de notificación de escritorio para Claude Code
 
 INPUT=$(cat)
 TRANSCRIPT_PATH=$(echo "$INPUT" | jq -r '.transcript_path // ""')
 
-# 从 transcript 中提取最后一条用户消息
+# Extraer el último mensaje del usuario desde el transcript
 get_last_user_message() {
   if [ -f "$TRANSCRIPT_PATH" ]; then
     grep '"type":"user"' "$TRANSCRIPT_PATH" 2>/dev/null | \
@@ -76,7 +76,7 @@ get_last_user_message() {
   fi
 }
 
-# 统计工具使用次数
+# Contar el número de llamadas a herramientas
 get_tool_count() {
   if [ -f "$TRANSCRIPT_PATH" ]; then
     grep -c '"type":"tool_use"' "$TRANSCRIPT_PATH" 2>/dev/null || echo "0"
@@ -87,19 +87,19 @@ get_tool_count() {
 
 LAST_MESSAGE=$(get_last_user_message)
 if [ -z "$LAST_MESSAGE" ] || [ "$LAST_MESSAGE" = "null" ]; then
-  LAST_MESSAGE="任务完成"
+  LAST_MESSAGE="Tarea completada"
 fi
 
 TOOL_COUNT=$(get_tool_count)
 
-# macOS 通知
+# Notificación en macOS
 if command -v osascript &> /dev/null; then
-  osascript -e "display notification \"$LAST_MESSAGE\n工具调用: $TOOL_COUNT 次\" with title \"✅ Claude Code 完成\"" 2>/dev/null
+  osascript -e "display notification \"$LAST_MESSAGE\nLlamadas a herramientas: $TOOL_COUNT\" with title \"✅ Claude Code completado\"" 2>/dev/null
 fi
 
-# Linux 通知 (notify-send)
+# Notificación en Linux (notify-send)
 if command -v notify-send &> /dev/null; then
-  notify-send "✅ Claude Code 完成" "$LAST_MESSAGE\n工具调用: $TOOL_COUNT 次" 2>/dev/null
+  notify-send "✅ Claude Code completado" "$LAST_MESSAGE\nLlamadas a herramientas: $TOOL_COUNT" 2>/dev/null
 fi
 
 exit 0
@@ -109,21 +109,21 @@ exit 0
 
 ```bash
 #!/bin/bash
-# Claude Code 飞书通知 Hook
+# Hook de notificación de Feishu para Claude Code
 
 INPUT=$(cat)
 TRANSCRIPT_PATH=$(echo "$INPUT" | jq -r '.transcript_path // ""')
 
-# 从环境变量读取 Webhook（避免硬编码到仓库里）
+# Leer el Webhook desde variables de entorno (evitar hardcodearlo en el repositorio)
 WEBHOOK_URL="${FEISHU_WEBHOOK_URL:-}"
 [ -z "$WEBHOOK_URL" ] && exit 0
 
-# 提取用户消息与工具调用次数（复用 notify.sh 的函数）
+# Extraer el mensaje del usuario y el conteo de llamadas a herramientas (reutiliza funciones de notify.sh)
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
-LAST_MESSAGE="${LAST_MESSAGE:-任务完成}"
+LAST_MESSAGE="${LAST_MESSAGE:-Tarea completada}"
 TOOL_COUNT="${TOOL_COUNT:-0}"
 
-# 用 jq 构造 JSON，避免消息中包含双引号或换行导致请求失败
+# Construir JSON con jq para evitar fallos si el mensaje contiene comillas dobles o saltos de línea
 PAYLOAD=$(jq -n \
   --arg ts "$TIMESTAMP" \
   --arg count "$TOOL_COUNT" \
@@ -133,20 +133,20 @@ PAYLOAD=$(jq -n \
     card: {
       config: { wide_screen_mode: true },
       header: {
-        title: { tag: "plain_text", content: "✅ Claude Code 任务完成" },
+        title: { tag: "plain_text", content: "✅ Tarea de Claude Code completada" },
         template: "green"
       },
       elements: [
         {
           tag: "div",
           fields: [
-            { is_short: true, text: { tag: "lark_md", content: ("**时间**\n" + $ts) } },
-            { is_short: true, text: { tag: "lark_md", content: ("**工具调用**\n" + $count + " 次") } }
+            { is_short: true, text: { tag: "lark_md", content: ("**Hora**\n" + $ts) } },
+            { is_short: true, text: { tag: "lark_md", content: ("**Llamadas a herramientas**\n" + $count) } }
           ]
         },
         {
           tag: "div",
-          text: { tag: "lark_md", content: ("**任务内容**\n" + $msg) }
+          text: { tag: "lark_md", content: ("**Contenido de la tarea**\n" + $msg) }
         }
       ]
     }
@@ -284,7 +284,7 @@ Se trata de un mecanismo de seguridad oficial:
 ### Probar el script manualmente
 
 ```bash
-# 模拟 Stop 事件输入
+# Simular entrada de evento Stop
 echo '{"hook_event_name": "Stop", "transcript_path": "/path/to/transcript.jsonl"}' | \
   bash .claude/hooks/notify.sh
 ```
@@ -292,10 +292,10 @@ echo '{"hook_event_name": "Stop", "transcript_path": "/path/to/transcript.jsonl"
 ### Comprobar el Webhook de Feishu
 
 ```bash
-export FEISHU_WEBHOOK_URL="https://open.feishu.cn/open-apis/bot/v2/hook/你的webhook地址"
+export FEISHU_WEBHOOK_URL="https://open.feishu.cn/open-apis/bot/v2/hook/tu-webhook-url"
 curl -X POST "$FEISHU_WEBHOOK_URL" \
   -H "Content-Type: application/json" \
-  -d '{"msg_type":"text","content":{"text":"测试消息"}}'
+  -d '{"msg_type":"text","content":{"text":"Mensaje de prueba"}}'
 ```
 
 Si devuelve `{"StatusCode":0}`, significa que funcionó correctamente.

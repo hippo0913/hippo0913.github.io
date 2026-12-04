@@ -176,23 +176,23 @@ flowchart LR
 先看本機 `agy v1.5.19` 實測支援的三個子指令與參數：
 
 ```bash
-# 查看子命令概览
+# 檢視子命令概覽
 agy remote-control --help
 # Available subcommands:
 #   start    Register and start the remote-control daemon
 #   status   Show the daemon's status
 #   stop     Stop the daemon and unregister it
 
-# 注册并启动守护进程（建议始终带 --name，多台机器时一眼分辨）
+# 註冊並啟動背景常駐程序（建議一律加上 --name，多台機器時一眼分辨）
 agy remote-control start --name office-linux-box
 
-# 仅在当前登录会话生效，注销即停（适合临时借用机器或短时测试）
+# 僅在目前登入工作階段生效，登出即停（適合暫時借用機器或短時間測試）
 agy remote-control start --name temp-dev-box --session
 
-# 查看守护进程状态与实例名称
+# 檢視背景常駐程序狀態與執行個體名稱
 agy remote-control status
 
-# 停止并注销守护进程
+# 停止並註銷背景常駐程序
 agy remote-control stop
 ```
 
@@ -217,14 +217,14 @@ Instance name: not assigned yet; the daemon generates one on its first start.
 在 Linux 伺服器上要把這個守護程序穩穩跑起來，按下面三步排查即可：
 
 ```bash
-# 1. 补齐当前用户的 systemd / D-Bus 环境变量（常见于精简 SSH 或 su 切换后的会话）
+# 1. 補齊目前使用者的 systemd / D-Bus 環境變數（常見於精簡 SSH 或 su 切換後的工作階段）
 export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/bus"
 
-# 2. 开启 systemd linger，确保你断开 SSH 后用户级守护进程不会被系统自动回收
+# 2. 開啟 systemd linger，確保你中斷 SSH 後使用者層級常駐程序不會被系統自動回收
 loginctl enable-linger "$USER"
 
-# 3. 启动守护进程并核对 systemd 日志
+# 3. 啟動背景常駐程序並核對 systemd 日誌
 agy remote-control start --name office-linux-box
 agy remote-control status
 journalctl --user -u antigravity-cli-daemon.service -n 50
@@ -247,13 +247,13 @@ journalctl --user -u antigravity-cli-daemon.service -n 50
 `agy` 內建了 `conversations` 子指令專門處理這件事，建議每隔一兩週順手清一次：
 
 ```bash
-# 按占用体积降序列出本地保存的会话（默认前 20 条，--limit 0 查看全部）
+# 依佔用容量由大到小列出本機儲存的工作階段（預設前 20 筆，--limit 0 檢視全部）
 agy conversations list --sort size --limit 10
 
-# 先用 --dry-run 演练：预览清理 30 天前、且保留最近 10 条会话的结果
+# 先用 --dry-run 演練：預覽清理 30 天前、且保留最近 10 筆工作階段的結果
 agy conversations clean --older-than 30d --keep-recent 10 --dry-run
 
-# 确认无误后执行清理（也可按体积筛选，例如 --min-size 50MB）
+# 確認無誤後執行清理（也可依容量篩選，例如 --min-size 50MB）
 agy conversations clean --older-than 30d --keep-recent 10 --yes
 ```
 

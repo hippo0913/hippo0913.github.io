@@ -76,7 +76,7 @@ La commande `file` permet de vérifier instantanément l'encodage :
 
 ```bash
 file ~/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg
-# 若输出包含 "progressive"，直接扔给 GRUB 就大概率黑屏
+# Si la sortie contient "progressive", le passer tel quel à GRUB provoquera très probablement un écran noir
 ```
 
 ### 3. Prétraitement Python Pillow : recadrage + assombrissement + sortie Baseline forcée
@@ -88,7 +88,7 @@ La méthode la plus fiable consiste à standardiser l'image en trois étapes à 
 
 ```python
 #!/usr/bin/env python3
-"""将高清壁纸预处理为 GRUB 安全可读的 1080p Baseline JPEG。"""
+"""Prétraiter un fond d'écran HD en JPEG Baseline 1080p lisible en toute sécurité par GRUB."""
 import sys
 from pathlib import Path
 from PIL import Image, ImageEnhance, ImageOps
@@ -105,13 +105,13 @@ def prepare_grub_background(src: str, dst: str, size=(1920, 1080), brightness=0.
             format="JPEG",
             quality=88,
             optimize=True,
-            progressive=False,      # 关键：强制 Baseline JPEG，避免 GRUB 解码黑屏
+            progressive=False,      # Critique : forcer le JPEG Baseline pour éviter un écran noir au décodage GRUB
             subsampling="4:2:0",
         )
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        raise SystemExit("用法: prepare_grub_bg.py <源壁纸> <输出路径>")
+        raise SystemExit("Usage : prepare_grub_bg.py <fond-source> <chemin-sortie>")
     prepare_grub_background(sys.argv[1], sys.argv[2])
 ```
 
@@ -178,21 +178,21 @@ THEME_SRC=""
 
 usage() {
   cat <<'EOF'
-用法:
-  sudo ./apply-boot-theme.sh --wallpaper <壁纸路径> --theme-src <tela主题目录> [--keep-plymouth]
+Usage :
+  sudo ./apply-boot-theme.sh --wallpaper <chemin-fond> --theme-src <repertoire-theme-tela> [--keep-plymouth]
   sudo ./apply-boot-theme.sh --restore
 
-参数:
-  --wallpaper <path>   源日落壁纸路径（自动压暗并转为 1080p baseline JPEG）
-  --theme-src <dir>    已准备好的 Tela 1080p 主题目录（含 theme.txt、icons/ 等）
-  --keep-plymouth      仅配置 GRUB，不修改当前 Plymouth 开机动画
-  --restore            一键回滚 GRUB 与 Plymouth 至修改前状态
+Options :
+  --wallpaper <path>   Chemin du fond d'écran coucher de soleil source (assombri et converti automatiquement en JPEG baseline 1080p)
+  --theme-src <dir>    Répertoire du thème Tela 1080p préparé (contenant theme.txt, icons/, etc.)
+  --keep-plymouth      Configurer uniquement GRUB sans modifier l'animation de démarrage Plymouth actuelle
+  --restore            Restaurer GRUB et Plymouth dans leur état antérieur en une commande
 EOF
 }
 
 require_root() {
   if [[ "${EUID}" -ne 0 ]]; then
-    echo "错误：请使用 sudo 运行本脚本。" >&2
+    echo "Erreur : veuillez exécuter ce script avec sudo." >&2
     exit 1
   fi
 }
@@ -247,12 +247,12 @@ PY
 
 do_restore() {
   if [[ ! -f "${BACKUP_DIR}/grub.orig" ]]; then
-    echo "未找到备份文件 ${BACKUP_DIR}/grub.orig，跳过 GRUB 恢复。" >&2
+    echo "Fichier de sauvegarde ${BACKUP_DIR}/grub.orig introuvable ; restauration GRUB ignorée." >&2
   else
     cp -a "${BACKUP_DIR}/grub.orig" "${GRUB_DEFAULT}"
     rm -rf "${THEME_DIR}"
     update-grub
-    echo "[OK] GRUB 已恢复至备份状态。"
+    echo "[OK] GRUB restauré à son état sauvegardé."
   fi
 
   if [[ -f "${BACKUP_DIR}/plymouth.orig" ]]; then
@@ -264,17 +264,17 @@ do_restore() {
       update-alternatives --auto default.plymouth || true
     fi
     update-initramfs -u
-    echo "[OK] Plymouth 与 initramfs 已恢复。"
+    echo "[OK] Plymouth et initramfs restaurés."
   fi
 }
 
 do_apply() {
   if [[ -z "${WALLPAPER}" || ! -f "${WALLPAPER}" ]]; then
-    echo "错误：请通过 --wallpaper 指定有效的壁纸文件。" >&2
+    echo "Erreur : veuillez indiquer un fichier de fond d'écran valide via --wallpaper." >&2
     exit 1
   fi
   if [[ -z "${THEME_SRC}" || ! -f "${THEME_SRC}/theme.txt" ]]; then
-    echo "错误：请通过 --theme-src 指定包含 theme.txt 的 Tela 主题目录。" >&2
+    echo "Erreur : veuillez indiquer un répertoire de thème Tela contenant theme.txt via --theme-src." >&2
     exit 1
   fi
 
@@ -293,19 +293,19 @@ do_apply() {
   upsert_grub_kv "GRUB_THEME" "\"${THEME_DIR}/theme.txt\""
 
   update-grub
-  echo "[OK] GRUB Tela Sunset 主题已生效："
+  echo "[OK] Thème GRUB Tela Sunset activé :"
   file "${THEME_DIR}/background.jpg"
 
   if [[ "${KEEP_PLYMOUTH}" == "false" ]]; then
     if [[ -f "${BGRT_PLYMOUTH}" ]]; then
       update-alternatives --set default.plymouth "${BGRT_PLYMOUTH}"
       update-initramfs -u
-      echo "[OK] Plymouth 已切换为极简暗黑 bgrt 并更新 initramfs。"
+      echo "[OK] Plymouth basculé sur le thème minimal sombre bgrt et initramfs mis à jour."
     else
-      echo "提示：未检测到 ${BGRT_PLYMOUTH}，保留当前 Plymouth 主题。"
+      echo "Info : ${BGRT_PLYMOUTH} introuvable ; thème Plymouth actuel conservé."
     fi
   else
-    echo "[SKIP] 已指定 --keep-plymouth，保留原开机动画。"
+    echo "[SKIP] --keep-plymouth spécifié ; animation de démarrage d'origine conservée."
   fi
 }
 
@@ -332,7 +332,7 @@ while [[ $# -gt 0 ]]; do
       exit 0
       ;;
     *)
-      echo "未知参数: $1" >&2
+      echo "Argument inconnu : $1" >&2
       usage
       exit 1
       ;;
@@ -358,7 +358,7 @@ fi
 De nombreux tutoriels anciens proposent, pour personnaliser l'écran de connexion d'Ubuntu, d'exécuter directement :
 
 ```bash
-# ❌ 反面教材：千万别这么干！
+# ❌ Contre-exemple : ne faites surtout pas cela !
 sudo cp custom.gresource /usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource
 ```
 
@@ -375,7 +375,7 @@ Or Ubuntu fournit déjà le mécanisme standard **`update-alternatives`** dédi�
 Les styles de GDM sont empaquetés dans une archive binaire GResource (GLib). À l'aide de l'outil natif `gresource`, nous extrayons l'intégralité de `/usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource` dans un répertoire temporaire, nous y ajoutons notre fond d'écran traité `gdm-sunset-bg.jpg`, puis nous ajoutons en fin de feuille de style nos règles sombres dépolies pour `#lockDialogGroup` et `.login-dialog` :
 
 ```css
-/* 追加至解包后的 GDM 主题样式表末尾 */
+/* Ajouter à la fin de la feuille de style du thème GDM décompressé */
 #lockDialogGroup {
   background: #141720 url(resource:///org/gnome/shell/theme/gdm-sunset-bg.jpg);
   background-repeat: no-repeat;
@@ -424,13 +424,13 @@ update-alternatives --display gdm-theme.gresource
 La sortie doit confirmer que le mode automatique pointe vers `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource`, tandis que les entrées d'usine (`15` et `10`) restent intactes :
 
 ```text
-gdm-theme.gresource - 自动模式
-  最佳链接版本为 /usr/local/share/gnome-shell/gdm-sunset-theme.gresource。
- 链接目前指向 /usr/local/share/gnome-shell/gdm-sunset-theme.gresource
-  链接 gdm-theme.gresource 指向 /usr/share/gnome-shell/gdm-theme.gresource
-/usr/local/share/gnome-shell/gdm-sunset-theme.gresource - 优先级 50
-/usr/share/gnome-shell/gnome-shell-theme.gresource - 优先级 10
-/usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource - 优先级 15
+gdm-theme.gresource - mode automatique
+  le meilleur lien de version est /usr/local/share/gnome-shell/gdm-sunset-theme.gresource.
+ le lien pointe actuellement vers /usr/local/share/gnome-shell/gdm-sunset-theme.gresource
+  le lien gdm-theme.gresource pointe vers /usr/share/gnome-shell/gdm-theme.gresource
+/usr/local/share/gnome-shell/gdm-sunset-theme.gresource - priorité 50
+/usr/share/gnome-shell/gnome-shell-theme.gresource - priorité 10
+/usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource - priorité 15
 ```
 
 #### Étape 3 : gérer l'isolation des permissions et la base `dconf` dédiée à GDM
@@ -460,12 +460,12 @@ Lors de l'automatisation de cette chaîne GDM, j'ai rencontré un piège Bash pa
 **Symptôme** : le script débute par le mode strict habituel `set -euo pipefail`. Dans la sous-fonction chargée de compiler le `.gresource`, j'avais écrit un nettoyage automatique du répertoire temporaire en apparence très élégant :
 
 ```bash
-# ❌ 踩坑写法：函数退出后容易触发 "workdir: 未绑定的变量"
+# ❌ Piège à éviter : la sortie de fonction déclenche facilement "workdir: variable sans liaison"
 build_gresource() {
   local workdir
   workdir="$(mktemp -d)"
   trap 'rm -rf "$workdir"' RETURN
-  # ... 解包、注样式、编译 ...
+  # ... extraction, injection de style, compilation ...
 }
 
 build_gresource && install_alternative && update_gdm_dconf
@@ -474,7 +474,7 @@ build_gresource && install_alternative && update_gdm_dconf
 À l'exécution, `build_gresource` compilait bien le `.gresource`, mais le script plantait brutalement au retour d'une fonction suivante :
 
 ```text
-./apply-gdm-theme.sh: line 42: workdir: 未绑定的变量
+./apply-gdm-theme.sh: line 42: workdir: variable sans liaison
 ```
 
 (soit `workdir: unbound variable` en locale anglaise), interrompant net toute la chaîne `&& install_alternative && update_gdm_dconf`.
@@ -489,7 +489,7 @@ build_gresource && install_alternative && update_gdm_dconf
 - **Alternative (si vous tenez absolument à `trap RETURN`)** : utiliser une expansion défensive `${workdir:-}` et désarmer le trap immédiatement au premier déclenchement via `trap - RETURN`.
 
 ```bash
-# ✅ 推荐写法：脚本级全局变量 + EXIT 兜底，不踩 RETURN trap 作用域坑
+# ✅ Approche recommandée : variable globale au script + trap EXIT, évite le piège de portée du trap RETURN
 WORK_DIR=""
 cleanup() {
   if [[ -n "${WORK_DIR:-}" && -d "${WORK_DIR}" ]]; then
@@ -500,7 +500,7 @@ trap cleanup EXIT
 
 build_gresource() {
   WORK_DIR="$(mktemp -d)"
-  # ... 解包、注样式、编译 ...
+  # ... extraction, injection de style, compilation ...
   rm -rf "${WORK_DIR}"
   WORK_DIR=""
 }
@@ -542,20 +542,20 @@ trap cleanup EXIT
 
 usage() {
   cat <<'EOF'
-用法:
-  sudo ./apply-gdm-theme.sh --wallpaper <壁纸路径> [--user-home <用户家目录>]
+Usage :
+  sudo ./apply-gdm-theme.sh --wallpaper <chemin-fond> [--user-home <repertoire-utilisateur>]
   sudo ./apply-gdm-theme.sh --restore
 
-说明:
-  - 不修改任何系统包自带的 .gresource 文件；
-  - 产物写入 /usr/local/share/gnome-shell/gdm-sunset-theme.gresource，并通过 update-alternatives 挂载；
-  - 自动复制 Bibata-Modern-Ice 光标与 Inter / HarmonyOS Sans SC 字体到系统只读目录解决 gdm 权限隔离。
+Description :
+  - Ne modifie aucun fichier .gresource fourni par les paquets système ;
+  - Écrit le résultat dans /usr/local/share/gnome-shell/gdm-sunset-theme.gresource et le monte via update-alternatives ;
+  - Copie automatiquement le curseur Bibata-Modern-Ice et les polices Inter / HarmonyOS Sans SC dans un répertoire système en lecture seule pour contourner l'isolation des permissions de gdm.
 EOF
 }
 
 require_root() {
   if [[ "${EUID}" -ne 0 ]]; then
-    echo "错误：请使用 sudo 运行本脚本。" >&2
+    echo "Erreur : veuillez exécuter ce script avec sudo." >&2
     exit 1
   fi
 }
@@ -564,7 +564,7 @@ check_deps() {
   local cmd
   for cmd in gresource glib-compile-resources update-alternatives dconf fc-cache python3; do
     if ! command -v "${cmd}" >/dev/null 2>&1; then
-      echo "缺少依赖命令: ${cmd}（请先安装 libglib2.0-dev-bin、dconf-cli、fontconfig、python3-pil）" >&2
+      echo "Commande requise manquante : ${cmd} (installez d'abord libglib2.0-dev-bin, dconf-cli, fontconfig, python3-pil)" >&2
       exit 1
     fi
   done
@@ -600,7 +600,7 @@ PY
 
 build_gresource() {
   if [[ ! -f "${YARU_GRESOURCE}" ]]; then
-    echo "错误：未找到基础 Yaru 资源文件 ${YARU_GRESOURCE}" >&2
+    echo "Erreur : fichier ressource Yaru de base introuvable : ${YARU_GRESOURCE}" >&2
     exit 1
   fi
 
@@ -680,7 +680,7 @@ CSS
 sync_gdm_assets() {
   resolve_user_home
 
-  # 1. 同步光标主题到系统目录，突破 gdm 对 /home/<user> 的访问限制
+  # 1. Synchroniser le thème de curseur dans le répertoire système pour contourner la restriction d'accès de gdm à /home/<user>
   local src_cursor=""
   if [[ -d "${USER_HOME}/.local/share/icons/Bibata-Modern-Ice" ]]; then
     src_cursor="${USER_HOME}/.local/share/icons/Bibata-Modern-Ice"
@@ -693,7 +693,7 @@ sync_gdm_assets() {
     chmod -R a+rX "${SYS_ICON_DIR}"
   fi
 
-  # 2. 同步 Inter (2 个可变字体) 与 HarmonyOS Sans SC (4 字重) 到系统字体目录
+  # 2. Synchroniser Inter (2 polices variables) et HarmonyOS Sans SC (4 graisses) dans le répertoire des polices système
   local src_fonts="${USER_HOME}/.local/share/fonts"
   if [[ -d "${src_fonts}" ]]; then
     mkdir -p "${GDM_FONT_DIR}"
@@ -734,7 +734,7 @@ EOF
 
 do_apply() {
   if [[ -z "${WALLPAPER}" || ! -f "${WALLPAPER}" ]]; then
-    echo "错误：请通过 --wallpaper 指定有效的壁纸文件。" >&2
+    echo "Erreur : veuillez indiquer un fichier de fond d'écran valide via --wallpaper." >&2
     exit 1
   fi
 
@@ -745,7 +745,7 @@ do_apply() {
   sync_gdm_assets
   apply_gdm_dconf
 
-  echo "[OK] GDM 无损日落磨砂主题已部署完成："
+  echo "[OK] Thème GDM coucher de soleil verre dépoli (sans perte) déployé :"
   update-alternatives --display "${ALT_NAME}"
 }
 
@@ -764,7 +764,7 @@ do_restore() {
     fc-cache -fv >/dev/null
   fi
 
-  echo "[OK] GDM 已无损回滚至系统默认 Yaru 主题："
+  echo "[OK] GDM restauré sans perte vers le thème système Yaru par défaut :"
   update-alternatives --display "${ALT_NAME}" || true
 }
 
@@ -787,7 +787,7 @@ while [[ $# -gt 0 ]]; do
       exit 0
       ;;
     *)
-      echo "未知参数: $1" >&2
+      echo "Argument inconnu : $1" >&2
       usage
       exit 1
       ;;
@@ -863,7 +863,7 @@ Au fil de ces quatre volets d'ingénierie, nous avons couvert le bureau, les pol
 Que vous veniez de reproduire cette série sur **Ubuntu 22.04.5 LTS (GNOME 42.9 + Blur my Shell v47 + Nautilus GTK3)** ou sur **Ubuntu 24.04.5 LTS (GNOME 46.0 + Blur my Shell v78 + Nautilus GTK4)**, cette batterie de commandes en lecture seule permet de contrôler d'un coup d'œil tous les points critiques :
 
 ```bash
-# 1. 桌面外观、光标与字体 gsettings 基线
+# 1. Ligne de base gsettings pour l'apparence du bureau, le curseur et les polices
 gsettings get org.gnome.desktop.interface gtk-theme
 gsettings get org.gnome.desktop.interface icon-theme
 gsettings get org.gnome.desktop.interface cursor-theme
@@ -871,24 +871,24 @@ gsettings get org.gnome.desktop.interface font-name
 gsettings get org.gnome.desktop.interface monospace-font-name
 gsettings get org.gnome.desktop.wm.keybindings show-desktop
 
-# 2. fontconfig 强绑定与彩色 Emoji 保留验收（确认 Inter + HarmonyOS Sans SC 与 Sarasa 排首位，Noto Color Emoji 保持 embeddedbitmap=True）
+# 2. Validation de la liaison forte fontconfig et de la préservation des Emoji couleur (vérifier Inter + HarmonyOS Sans SC et Sarasa en tête, et embeddedbitmap=True pour Noto Color Emoji)
 fc-match -s sans-serif | head -n 6
 fc-match -s monospace | head -n 6
 fc-match -s "Inter:lang=zh-cn" | head -n 5
 fc-match -v "Noto Color Emoji" | grep -E 'color:|embeddedbitmap:'
 
-# 3. GTK / Qt5 一体化验收仪表盘
+# 3. Tableau de bord de validation unifié GTK / Qt5
 fastfetch
 
-# 4. 锁屏扩展与锁屏模糊状态
+# 4. Extension d'écran de verrouillage et état du flou sur l'écran de verrouillage
 dconf dump /org/gnome/shell/extensions/unlock-dialog-background/
 dconf dump /org/gnome/shell/extensions/blur-my-shell/lockscreen/
 
-# 5. GDM 无损挂载与独立 dconf 验收
+# 5. Validation du montage sans perte de GDM et de la base dconf dédiée
 update-alternatives --display gdm-theme.gresource
 cat /etc/dconf/db/gdm.d/01-custom-theme
 
-# 6. GRUB 主题、Baseline JPEG 编码与 Plymouth 验收
+# 6. Validation du thème GRUB, de l'encodage JPEG Baseline et de Plymouth
 grep -E '^GRUB_(TIMEOUT_STYLE|TIMEOUT|GFXMODE|THEME)=' /etc/default/grub
 file /boot/grub/themes/tela-sunset/background.jpg
 update-alternatives --display default.plymouth | head -n 5

@@ -79,45 +79,45 @@ import anthropic
 import voyageai
 import numpy as np
 
-# 1. 准备知识库（一堆文档片段）
+# 1. ナレッジベースを準備（ドキュメント断片のリスト）
 documents = [
-    "RAG 是 Retrieval-Augmented Generation 的缩写。",
-    "向量化（Embedding）把文字变成数字数组，捕捉语义。",
-    "分块（Chunking）把长文档切成小段，便于精确检索。",
-    # ... 更多文档片段
+    "RAG は Retrieval-Augmented Generation の略称です。",
+    "ベクトル化（Embedding）はテキストを数値配列に変換し、意味を捉えます。",
+    "チャンク分割（Chunking）は長いドキュメントを小さな断片に分け、高精度な検索を可能にします。",
+    # ... その他のドキュメント断片
 ]
 
-# 2. 向量化并存入知识库（文档侧标注 input_type="document"）
+# 2. ベクトル化してナレッジベースに格納（ドキュメント側は input_type="document" を指定）
 vo = voyageai.Client()
 doc_embeddings = np.asarray(
     vo.embed(documents, model="voyage-3", input_type="document").embeddings,
     dtype=np.float32,
 )
-# 显式做 L2 归一化：只有单位向量的点积才严格等价于余弦相似度
+# 明示的に L2 正規化を実施：単位ベクトルの内積のみがコサイン類似度と厳密に等価
 doc_embeddings = doc_embeddings / np.linalg.norm(doc_embeddings, axis=1, keepdims=True)
 
-# 3. 检索：把用户问题也向量化，找最相似的文档
+# 3. 検索：ユーザーの質問もベクトル化し、最も類似したドキュメントを取得
 def retrieve(query, top_k=2):
     query_vec = np.asarray(
         vo.embed([query], model="voyage-3", input_type="query").embeddings[0],
         dtype=np.float32,
     )
     query_vec = query_vec / np.linalg.norm(query_vec)
-    similarities = np.dot(doc_embeddings, query_vec)  # 单位向量点积 = 余弦相似度
+    similarities = np.dot(doc_embeddings, query_vec)  # 単位ベクトルの内積 = コサイン類似度
     top_indices = np.argsort(similarities)[-top_k:][::-1]
     return [documents[i] for i in top_indices]
 
-# 4. 增强 + 生成：把检索结果塞进 prompt，让模型回答
+# 4. 拡張 + 生成：検索結果を prompt に組み込み、モデルに回答させる
 client = anthropic.Anthropic()
 
 def answer(query):
     contexts = retrieve(query)
-    prompt = f"""基于以下参考资料回答问题。如果资料中没有答案，说"我不确定"。
+    prompt = f"""以下の参考資料に基づいて質問に回答してください。資料に答えがない場合は「わかりません」と答えてください。
 
-参考资料：
+参考資料：
 {chr(10).join(f'- {c}' for c in contexts)}
 
-问题：{query}"""
+質問：{query}"""
 
     response = client.messages.create(
         model="claude-sonnet-4-6",
@@ -126,8 +126,8 @@ def answer(query):
     )
     return response.content[0].text
 
-# 试试看
-print(answer("RAG 是什么？"))
+# 試してみる
+print(answer("RAG とは何ですか？"))
 ```
 
 3 つの主要ステップとコードの対応関係は次のとおりです。
@@ -164,15 +164,15 @@ print(answer("RAG 是什么？"))
 import re
 
 def rerank(query, candidates, top_k=3):
-    """用 Claude 对候选结果重新排序，并兼容模型输出格式波动"""
+    """Claude で候補結果を再ランキングし、モデル出力形式の揺らぎにも対応する"""
     if not candidates:
         return []
 
-    prompt = f"""对以下文档片段按与问题的相关性排序。
-问题：{query}
-候选片段：
+    prompt = f"""以下のドキュメント断片を、質問との関連性が高い順に並べ替えてください。
+質問：{query}
+候補の断片：
 {chr(10).join(f'{i+1}. {c}' for i, c in enumerate(candidates))}
-返回最相关的 {top_k} 个片段编号，用逗号分隔。只返回数字。"""
+最も関連性の高い {top_k} 件の断片番号をカンマ区切りで返してください。数字のみを返すこと。"""
 
     try:
         response = client.messages.create(
@@ -182,10 +182,10 @@ def rerank(query, candidates, top_k=3):
         )
         raw_text = response.content[0].text
     except Exception:
-        # API 失败时回退到粗排结果，避免阻塞主链路
+        # API 失敗時は初回検索結果にフォールバックし、メイン処理をブロックしない
         return candidates[:top_k]
 
-    # 用正则提取数字并做去重和越界校验，防止 LLM 多输出解释文字导致崩溃
+    # 正規表現で数字を抽出し、重複除去と範囲外チェックを行うことで、LLM の余計な説明文によるクラッシュを防止
     seen = set()
     selected = []
     for num in re.findall(r"\d+", raw_text):
@@ -207,17 +207,17 @@ Anthropic が 2024 年に提唱した手法で、核となるアイデアは**�
 
 ```python
 def contextualize(chunk, full_document):
-    """给分块加上下文"""
+    """チャンクにコンテキストを付与する"""
     prompt = f"""<document>
 {full_document}
 </document>
 
-这是文档中的一个片段：
+これはドキュメント内のある断片です：
 <chunk>
 {chunk}
 </chunk>
 
-请用一两句话说明这个片段在整篇文档中的上下文。只返回上下文说明，不要其他内容。"""
+この断片がドキュメント全体の中で持つ文脈を 1〜2 文で説明してください。文脈の説明のみを返し、他の内容は含めないこと。"""
 
     response = client.messages.create(
         model="claude-sonnet-4-6",
@@ -225,7 +225,7 @@ def contextualize(chunk, full_document):
         messages=[{"role": "user", "content": prompt}]
     )
     context = response.content[0].text
-    return f"{context}\n{chunk}"  # 上下文 + 原始分块
+    return f"{context}\n{chunk}"  # コンテキスト + 元のチャンク
 ```
 
 このように `コンテキスト説明 + 元のチャンク` をセットにしてベクトル化することで、検索精度が大幅に向上します。Anthropic の検証データによれば、**検索失敗率を 67% 低減**できました。コストも低く抑えられており、プロンプトキャッシュ（prompt caching）を併用すれば、ドキュメント 100 万トークンあたりわずか $1.02 で処理できます。

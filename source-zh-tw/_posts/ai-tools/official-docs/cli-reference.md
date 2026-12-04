@@ -55,20 +55,20 @@ CLI（Command Line Interface，命令列介面）是 Claude Code 的核心入口
 **最常用的五種啟動方式：**
 
 ```bash
-# 1. 直接交互
+# 1. 直接互動
 claude
 
-# 2. 带问题启动，直奔主题
-claude "帮我分析项目架构"
+# 2. 帶問題啟動，直奔主題
+claude "幫我分析專案架構"
 
-# 3. 非交互式，脚本用
-claude -p "列出所有 TypeScript 文件"
+# 3. 非互動式，腳本用
+claude -p "列出所有 TypeScript 檔案"
 
-# 4. 继续上次对话
+# 4. 繼續上次對話
 claude -c
 
-# 5. 按名称恢复特定会话
-claude -r "auth-refactor" "继续完成认证模块"
+# 5. 按名稱恢復特定工作階段
+claude -r "auth-refactor" "繼續完成認證模組"
 ```
 
 ### 2.2 列印模式（Print Mode）
@@ -76,19 +76,19 @@ claude -r "auth-refactor" "继续完成认证模块"
 `-p` / `--print` 透過 SDK 執行查詢後即結束，是非互動模式的核心旗標，特別適合腳本與 CI/CD：
 
 ```bash
-# 纯文本输出
-claude -p "解释这个函数"
+# 純文字輸出
+claude -p "解釋這個函式"
 
-# JSON 输出，方便 jq 解析
-claude -p "分析代码结构" --output-format json
+# JSON 輸出，方便 jq 解析
+claude -p "分析程式碼結構" --output-format json
 
-# 流式 JSON，适合实时处理
-claude -p "生成代码" --output-format stream-json
+# 串流 JSON，適合即時處理
+claude -p "產生程式碼" --output-format stream-json
 
-# 限制轮次防止跑飞
-claude -p --max-turns 5 "重构这个模块"
+# 限制輪次防止失控
+claude -p --max-turns 5 "重構這個模組"
 
-# 设预算上限（美元）
+# 設定預算上限（美元）
 claude -p --max-budget-usd 2.00 "review this code"
 ```
 
@@ -115,13 +115,13 @@ claude -p --max-budget-usd 2.00 "review this code"
 **關鍵規則：** 這四個旗標在互動式與非互動模式下皆可使用。`--system-prompt` 與 `--system-prompt-file` 互斥；附加旗標則可與替換旗標組合使用。大多數情境採用附加即可——它能完整保留 Claude Code 的內建能力；只有在需要完全掌控系統提示詞時才使用替換。
 
 ```bash
-# 追加自定义规则（推荐）
+# 附加自訂規則（推薦）
 claude --append-system-prompt "Always use TypeScript strict mode"
 
-# 从文件加载额外规则
+# 從檔案載入額外規則
 claude --append-system-prompt-file ./coding-style.txt
 
-# 完全替换（慎用，会丢掉内置功能）
+# 完全取代（慎用，會遺失內建功能）
 claude --system-prompt "You are a Python expert"
 ```
 
@@ -130,10 +130,10 @@ claude --system-prompt "You are a Python expert"
 透過 `--allowedTools` 與 `--disallowedTools` 精細控管 Claude 能夠使用的工具：
 
 ```bash
-# 预授权 git 操作，免确认
+# 預先授權 git 操作，免確認
 claude --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read"
 
-# 禁止编辑文件（只读审查场景）
+# 禁止編輯檔案（唯讀審查情境）
 claude --disallowedTools "Edit" "Write"
 ```
 
@@ -194,10 +194,10 @@ claude --disallowedTools "Edit" "Write"
 **worktree 隔離開發範例：**
 
 ```bash
-# 在隔离的 worktree 中启动，不影响当前工作区
+# 在隔離的 worktree 中啟動，不影響目前工作區
 claude -w feature-auth
 
-# worktree 位于 <repo>/.claude/worktrees/feature-auth
+# worktree 位於 <repo>/.claude/worktrees/feature-auth
 ```
 
 ---
@@ -221,13 +221,13 @@ claude -w feature-auth
 針對上述問題，我整理出一套 CI 專用範本：
 
 ```bash
-# CI/CD 专用模板
+# CI/CD 專用範本
 claude -p \
   --output-format json \
   --max-turns 3 \
   --max-budget-usd 5.00 \
   --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read" \
-  "检查代码质量，输出 JSON 报告"
+  "檢查程式碼品質，輸出 JSON 報告"
 ```
 
 逐行說明：
@@ -240,8 +240,8 @@ claude -p \
 **更嚴格的隔離情境建議改用 bare mode：**
 
 ```bash
-# bare mode：跳过 hooks、skills、plugins、MCP、auto memory、CLAUDE.md，只保留 Bash/文件读/文件写
-claude --bare -p --max-turns 1 "生成 commit message"
+# bare mode：跳過 hooks、skills、plugins、MCP、auto memory、CLAUDE.md，只保留 Bash/檔案讀取/檔案寫入
+claude --bare -p --max-turns 1 "產生 commit message"
 ```
 
 ### 3.3 auth status 在腳本中的妙用
@@ -250,13 +250,13 @@ claude --bare -p --max-turns 1 "生成 commit message"
 
 ```bash
 #!/bin/bash
-# CI 脚本开头检查登录状态
+# CI 腳本開頭檢查登入狀態
 if ! claude auth status --text; then
-  echo "ERROR: 未登录 Claude Code，请配置 API Key"
+  echo "ERROR: 尚未登入 Claude Code，請設定 API Key"
   exit 1
 fi
 
-# 登录正常，继续执行
+# 登入正常，繼續執行
 claude -p "review this PR" --output-format json
 ```
 
@@ -278,7 +278,7 @@ A: 沒有差別，`-c` 是 `--continue` 的簡寫，兩者都是載入目前目�
 A: 使用 `--output-format json` 搭配 `jq`：
 
 ```bash
-claude -p "分析代码" --output-format json | jq '.result'
+claude -p "分析程式碼" --output-format json | jq '.result'
 ```
 
 **Q: `--dangerously-skip-permissions` 和 `--allowedTools` 該選哪一個？**
@@ -311,7 +311,7 @@ A: `--remote` 會在 claude.ai 上建立一個遠端 Web 工作階段，適合�
 A: 使用 `--json-schema` 指定 JSON Schema，確保輸出嚴格符合格式要求（僅限 print mode）：
 
 ```bash
-claude -p --json-schema '{"type":"object","properties":{"summary":{"type":"string"}}}' "总结这段代码"
+claude -p --json-schema '{"type":"object","properties":{"summary":{"type":"string"}}}' "總結這段程式碼"
 ```
 
 ---

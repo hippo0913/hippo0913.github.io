@@ -66,15 +66,15 @@ El **mecanismo de detección automática** es la pieza clave aquí. Cuando menci
 **Sin embargo, la detección automática no siempre acierta.** A veces quieres que Claude escriba código, pero lo interpreta como una conversación normal: para esos casos existe el botón **Retry as Code**. Al hacer clic, Claude fuerza el reprocesamiento del mensaje como tarea de programación y crea una sesión en la web.
 
 ```slack
-# 自动检测为编码任务（包含文件名+操作动词）
-@Claude 帮我在 api/handler.go 加个 user_id 校验，空值时返回 400
+# Detectado automáticamente como tarea de código (incluye nombre de archivo + verbo de acción)
+@Claude Añade una validación de user_id en api/handler.go que devuelva 400 cuando esté vacío
 
-# 自动检测为聊天（纯知识问答）
-@Claude Go 语言的 error handling 最佳实践是什么？
+# Detectado automáticamente como chat (consulta de conocimiento)
+@Claude ¿Cuáles son las mejores prácticas de error handling en Go?
 
-# 手动触发编码任务（意图模糊时）
-@Claude 帮我处理一下刚才讨论的那个问题
-→ Claude 以聊天回复了？点 "Retry as Code" 强制作为编码任务
+# Activar manualmente como tarea de código (cuando la intención es ambigua)
+@Claude Ayúdame a resolver el problema que acabamos de comentar
+→ ¿Claude respondió en modo chat? Haz clic en "Retry as Code" para forzarlo como tarea de código
 ```
 
 > 💬 hippo: **Retry as Code** es un botón muy fácil de pasar por alto. Si estás seguro de que tu solicitud es una tarea de programación y Claude solo devolvió texto, no vuelvas a escribir el mensaje de inmediato: prueba primero este botón.
@@ -99,12 +99,12 @@ Pide al administrador del espacio de trabajo de Slack que busque "Claude" en el 
 **Paso 2: Conectar tu cuenta (App Home)**
 
 ```bash
-# 在 Slack 中操作
-1. 左侧边栏 → Apps → Claude
-2. 打开 Claude App Home 选项卡
-3. 点击 "Connect Account" 按钮
-4. 浏览器跳转到 claude.ai，登录并授权
-5. 返回 Slack，确认显示 "Connected" 状态
+# Pasos en Slack
+1. Barra lateral izquierda → Apps → Claude
+2. Abre la pestaña Claude App Home
+3. Haz clic en el botón "Connect Account"
+4. El navegador abrirá claude.ai; inicia sesión y autoriza
+5. Vuelve a Slack y confirma que aparece el estado "Connected"
 ```
 
 > 💬 hippo: **App Home** no es solo el punto de entrada para vincular tu cuenta, sino también el primer lugar donde revisar cuando surja algún problema. Si algo falla, empieza comprobando el estado de la conexión aquí.
@@ -130,10 +130,10 @@ Solo en los canales a los que Claude se haya unido podrás mencionar a `@Claude`
 **Modo hilo**: cuando mencionas a `@Claude` dentro de un hilo, lee todo el historial de la conversación de ese hilo. Es el modo de uso recomendado: discute el problema en un hilo, acumula contexto y al final menciona a `@Claude` para asignar la tarea.
 
 ```slack
-👤 同事A: 这个 API 返回 500 了，日志显示 user_id 为空
-👤 同事B: 应该是 /api/user/:id 没做参数校验
-👤 你: @Claude 帮我在 api/handler.go 加个 user_id 校验，
-        空值时返回 400 而不是继续查库
+👤 Colega A: Esta API devolvió 500; los registros muestran que user_id está vacío
+👤 Colega B: Seguramente falta validar los parámetros en /api/user/:id
+👤 Tú: @Claude Añade una validación de user_id en api/handler.go,
+        devolviendo 400 si está vacío en lugar de seguir consultando la base de datos
 ```
 
 Claude comprenderá el contexto del "error 500", "`user_id` vacío" y la "validación de parámetros", y escribirá una validación acorde a lo discutido.
@@ -143,8 +143,8 @@ Claude comprenderá el contexto del "error 500", "`user_id` vacío" y la "valida
 **Selección automática de repositorio**: Claude identifica el repositorio automáticamente a partir de la conversación. Si coinciden varios repositorios, muestra un menú desplegable para que elijas. También puedes indicar el nombre del repositorio de forma explícita para evitar equivocaciones:
 
 ```slack
-@Claude 在 myorg/web-admin 仓库里，帮我在 auth.ts 的 login 函数加日志，
-记录用户名、登录时间、IP 地址，用 winston 的 info 级别，完成后不要创建 PR
+@Claude En el repositorio myorg/web-admin, añade registros a la función login en auth.ts,
+guardando nombre de usuario, hora de inicio de sesión y dirección IP con el nivel info de winston; no crees un PR al terminar
 ```
 
 ### 2.4 Permisos, botones y comparativa entre ambos extremos
@@ -195,11 +195,11 @@ Tengo varios proyectos frontend con nombres muy parecidos (`web-app`, `web-admin
 La solución es **escribir el identificador completo `org/repo-name` en la solicitud**:
 
 ```slack
-# ❌ 容易选错
-@Claude 改一下 web 项目的登录页
+# ❌ Fácil elegir el repositorio equivocado
+@Claude Modifica la página de inicio de sesión del proyecto web
 
-# ✅ 明确指定
-@Claude 在 myorg/web-admin 仓库，改登录页的验证逻辑
+# ✅ Especificar explícitamente
+@Claude En el repositorio myorg/web-admin, modifica la lógica de validación de la página de inicio de sesión
 ```
 
 ### 3.2 Pérdida de contexto en hilos largos
@@ -209,12 +209,12 @@ En un hilo de discusión de un bug con más de 50 mensajes, cuando mencioné a `
 La solución es **incluir los datos clave directamente en la solicitud**, en lugar de esperar que extraiga todo del historial de mensajes:
 
 ```slack
-# ❌ 依赖历史上下文
-@Claude 帮我修一下那个 bug
+# ❌ Depender del contexto histórico
+@Claude Ayúdame a corregir ese bug
 
-# ✅ 在请求里带上关键信息
-@Claude 帮我修 user.service.ts 里的空指针 bug，问题出在
-getUserById 没处理 id 为 null 的情况，应该返回 404 而不是抛异常
+# ✅ Incluir la información clave en la solicitud
+@Claude Ayúdame a corregir el bug de puntero nulo en user.service.ts; el problema está en que
+getUserById no maneja el caso en que id es null y debería devolver 404 en lugar de lanzar una excepción
 ```
 
 ### 3.3 Mis recomendaciones
@@ -228,12 +228,12 @@ Cambiar una línea de configuración o añadir un campo encaja muy bien en Slack
 Indica a Claude el entregable exacto que esperas en lugar de darle instrucciones vagas:
 
 ```slack
-# ❌ 模糊
-@Claude 加个日志
+# ❌ Ambiguo
+@Claude Añade logs
 
-# ✅ 明确
-@Claude 在 auth.ts 的 login 函数加日志，记录用户名、登录时间、
-IP 地址，用 winston 的 info 级别，完成后不要创建 PR
+# ✅ Específico
+@Claude Añade registros a la función login de auth.ts guardando nombre de usuario, hora de inicio de sesión
+y dirección IP con el nivel info de winston; no crees un PR al terminar
 ```
 
 **3. Adopta el hábito de usar View Session**
@@ -260,13 +260,13 @@ En Slack solo verás un resumen del tipo "Completé xxx", sin mostrar qué archi
 **Síntoma**: aparece un error de autenticación o no es posible crear la sesión.
 
 ```bash
-# 故障排除步骤
-1. 打开 Slack → Apps → Claude → App Home
-2. 点击 Disconnect 断开连接
-3. 刷新页面
-4. 点击 Connect Account 重新连接
-5. 在浏览器确认登录正确的 Claude 账号
-6. 如果仍失败，检查 claude.ai → Settings → Plan 确认套餐权限
+# Pasos de solución de problemas
+1. Abre Slack → Apps → Claude → App Home
+2. Haz clic en Disconnect para desconectar
+3. Actualiza la página
+4. Haz clic en Connect Account para volver a conectar
+5. Confirma en el navegador que iniciaste sesión con la cuenta correcta de Claude
+6. Si sigue fallando, revisa claude.ai → Settings → Plan para confirmar los permisos de tu plan
 ```
 
 > 💬 hippo: Un problema muy común entre quienes tienen varias cuentas es tener iniciada la sesión personal en el navegador mientras Slack está vinculado a la cuenta de trabajo. Asegúrate de que ambas coincidan.

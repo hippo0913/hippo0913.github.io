@@ -116,9 +116,9 @@ paths:
   - "tests/**/*.test.ts"
 ---
 
-# TypeScript 开发规则
-- 所有公开函数必须有 JSDoc 注释
-- 使用严格空值检查
+# TypeScript 開発ルール
+- すべての公開関数に JSDoc コメントを必須とする
+- 厳格な null チェックを使用する
 ```
 
 **glob パターンマッチの例**：
@@ -190,7 +190,7 @@ paths:
 メモリの保存ディレクトリをカスタマイズしたい場合は、ポリシー、ローカル、またはユーザーレイヤーでのみ設定できます。
 
 ```json
-// ~/.claude/settings.local.json（本地设置）
+// ~/.claude/settings.local.json（ローカル設定）
 {
   "autoMemoryEnabled": true,
   "autoMemoryDirectory": "~/my-custom-memory-dir"
@@ -251,11 +251,11 @@ CLAUDE.md は `/compact` 実行後にディスクから再読み込みされる�
 Claude に「できる限り従う」のではなく**強制的に**指示を守らせたい場合は、`--append-system-prompt` フラグが使えます。指定した内容がシステムプロンプトへ直接追記されるため、スクリプトや自動化処理に適しています。
 
 ```bash
-# 在 CI 脚本中强制特定的代码风格
-claude --append-system-prompt "所有生成的代码必须使用 4 空格缩进"
+# CI スクリプト内で特定のコードスタイルを強制
+claude --append-system-prompt "生成するすべてのコードは 4 スペースインデントを使用すること"
 
-# 自动化任务中强制输出格式
-claude --append-system-prompt "输出必须是 JSON 格式，不要包含 markdown"
+# 自動化タスクで出力形式を強制
+claude --append-system-prompt "出力は JSON 形式のみとし、markdown を含めないこと"
 ```
 
 **使い分けの比較**：

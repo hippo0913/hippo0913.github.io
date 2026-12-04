@@ -54,15 +54,15 @@ cover: /img/covers/claude-practice.webp
 
 ```yaml
 ---
-title: 文章标题
+title: 記事タイトル
 date: 2026-04-07 13:30:00
 updated: 2026-04-07 13:30:00
 tags:
-  - 标签1
+  - タグ1
 categories:
-  - 分类名
-description: 100字以内的文章摘要，会显示在首页卡片和SEO描述中
-cover: /img/covers/你的封面图.webp
+  - カテゴリ名
+description: 100 文字以内の記事要約（トップページのカードや SEO の description に表示されます）
+cover: /img/covers/カバー画像.webp
 ---
 ```
 
@@ -119,7 +119,7 @@ XXX についての記事を書きたいです。まず構成案を出してく�
         "hooks": [{
           "type": "command",
           "if": "Bash(git commit *)",
-          "command": "hexo clean && hexo generate 2>&1 | tail -5 || { echo '构建失败，禁止提交' >&2; exit 2; }"
+          "command": "hexo clean && hexo generate 2>&1 | tail -5 || { echo 'ビルドに失敗したため、コミットを禁止します' >&2; exit 2; }"
         }]
       },
       {
@@ -152,18 +152,18 @@ XXX についての記事を書きたいです。まず構成案を出してく�
 
 ```bash
 DANGEROUS_LIST="
-rm -rf|递归强制删除
-git push --force|强制推送
-git reset --hard|硬重置
-git clean -fd|清理未跟踪文件
-DROP TABLE|删除数据表
-mkfs|格式化文件系统
+rm -rf|再帰的な強制削除
+git push --force|強制プッシュ
+git reset --hard|ハードリセット
+git clean -fd|未追跡ファイルの削除
+DROP TABLE|テーブルの削除
+mkfs|ファイルシステムのフォーマット
 "
 
 while IFS='|' read -r pattern desc; do
   if echo "$COMMAND" | grep -qE "(^|;|&&|\|\|)\s*${pattern}"; then
-    echo "危险命令被拦截: $desc — 如需执行请手动操作"
-    exit 2  # exit 2 = 阻断
+    echo "危険なコマンドをブロックしました: $desc — 実行が必要な場合は手動で操作してください"
+    exit 2  # exit 2 = ブロック
   fi
 done <<< "$DANGEROUS_LIST"
 ```
@@ -222,27 +222,27 @@ planner（プランナー）→ executor（実行者）→ scorer（採点者）
 quantitative:
   weight: 0.3
   checks:
-    - id: codeBlocks      # 代码块 >= 2 个，20 分
+    - id: codeBlocks      # コードブロック >= 2 個、20 点
       threshold: 2
       score: 20
-    - id: configExamples  # 配置示例 >= 1 个，15 分
+    - id: configExamples  # 設定例 >= 1 個、15 点
       threshold: 1
       score: 15
-    - id: tables          # 表格 >= 1 个，15 分
+    - id: tables          # テーブル >= 1 個、15 点
       threshold: 1
       score: 15
-    - id: wordCount       # 中文字数 >= 1000，20 分
+    - id: wordCount       # 文字数 >= 1000、20 点
       threshold: 1000
       score: 20
-    - id: platitudes      # 空话数量 <= 0，15 分
-      patterns: ['空话模式A', '空话模式B']  # 示例：实际使用时替换为要检测的空话模式
+    - id: platitudes      # 空疎な表現 <= 0、15 点
+      patterns: ['定型表現パターンA', '定型表現パターンB']  # 例：実際の使用時は検出したい空疎な表現パターンに置き換える
       score: 15
 qualitative:
   weight: 0.7
   dimensions:
-    - id: contentDepth      # 内容实质度，25 分
-    - id: codeUsability     # 代码实用性，25 分
-    - id: personalExperience # 个人经验真实性，20 分
+    - id: contentDepth      # コンテンツの充実度、25 点
+    - id: codeUsability     # コードの実用性、25 点
+    - id: personalExperience # 実体験のリアリティ、20 点
 pass:
   threshold: 70
   maxIterations: 3
@@ -341,7 +341,7 @@ Skill の本質は構造化されたプロンプトであり、そのコマン�
         "hooks": [{
           "type": "command",
           "if": "Bash(git commit *)",
-          "command": "cd \"$CLAUDE_PROJECT_DIR\" && your-build-command 2>&1 || { echo '构建失败，禁止提交' >&2; exit 2; }"
+          "command": "cd \"$CLAUDE_PROJECT_DIR\" && your-build-command 2>&1 || { echo 'ビルドに失敗したため、コミットを禁止します' >&2; exit 2; }"
         }]
       }
     ]

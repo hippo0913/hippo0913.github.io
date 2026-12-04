@@ -61,21 +61,21 @@ Ambos pueden combinarse: el tráfico pasa primero por el proxy corporativo y des
 **Ejemplo de configuración para Bedrock:**
 
 ```bash
-# 方案一：Bedrock + 企业代理
+# Opción 1: Bedrock + proxy corporativo
 export CLAUDE_CODE_USE_BEDROCK=1
 export AWS_REGION=us-east-1
 export HTTPS_PROXY='https://proxy.example.com:8080'
 
-# 方案二：Bedrock + LLM 网关
+# Opción 2: Bedrock + gateway de LLM
 export CLAUDE_CODE_USE_BEDROCK=1
 export ANTHROPIC_BEDROCK_BASE_URL='https://your-llm-gateway.com/bedrock'
-export CLAUDE_CODE_SKIP_BEDROCK_AUTH=1  # 网关处理认证时跳过本地 AWS 认证
+export CLAUDE_CODE_SKIP_BEDROCK_AUTH=1  # Omitir autenticación local de AWS cuando el gateway gestiona la autenticación
 ```
 
 **Ejemplo de configuración para Vertex AI:**
 
 ```bash
-# Vertex AI + 企业代理
+# Vertex AI + proxy corporativo
 export CLAUDE_CODE_USE_VERTEX=1
 export CLOUD_ML_REGION=us-east5
 export ANTHROPIC_VERTEX_PROJECT_ID=your-project-id
@@ -85,10 +85,10 @@ export HTTPS_PROXY='https://proxy.example.com:8080'
 **Ejemplo de configuración para Foundry:**
 
 ```bash
-# Foundry + 企业代理
+# Foundry + proxy corporativo
 export CLAUDE_CODE_USE_FOUNDRY=1
 export ANTHROPIC_FOUNDRY_RESOURCE=your-resource
-export ANTHROPIC_FOUNDRY_API_KEY=your-api-key  # 或省略改用 Entra ID
+export ANTHROPIC_FOUNDRY_API_KEY=your-api-key  # O bien omítelo para usar Entra ID
 export HTTPS_PROXY='https://proxy.example.com:8080'
 ```
 
@@ -118,7 +118,7 @@ Ten en cuenta que el grupo de variables `CLAUDE_CODE_SKIP_*_AUTH` solo se utiliz
 Al desplegar mediante Bedrock, Vertex o Foundry, **se recomienda encarecidamente fijar las versiones de los modelos**. Si no lo haces, los alias de modelo de Claude Code (como `sonnet`) se resolverán hacia la versión más reciente: cuando Anthropic publique un modelo nuevo que aún no esté habilitado en tu cuenta en la nube, obtendrás un error inmediato.
 
 ```bash
-# 固定模型版本（防止新模型发布导致问题）
+# Fijar la versión del modelo (evita problemas al publicarse nuevos modelos)
 export ANTHROPIC_DEFAULT_OPUS_MODEL=your-opus-model-id
 export ANTHROPIC_DEFAULT_SONNET_MODEL=your-sonnet-model-id
 export ANTHROPIC_DEFAULT_HAIKU_MODEL=your-haiku-model-id

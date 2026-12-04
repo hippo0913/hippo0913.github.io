@@ -53,7 +53,7 @@ irm https://claude.ai/install.ps1 | iex
 
 ```bash
 claude --version
-# 输出类似: claude version 1.x.x
+# 出力例: claude version 1.x.x
 ```
 
 > Windows ユーザーへの注意：Claude Code は Git に依存しているため、事前に [Git for Windows](https://git-scm.com/download/win) をインストールしておく必要があります。
@@ -99,10 +99,10 @@ Claude にコードを修正させる流れは、「自然言語で要件を伝�
 Claude Code で特に驚かされた機能の 1 つが、対話型の Git 操作です。`git add` や `git commit -m` といった一連のコマンドをいちいち覚える必要がなくなります。
 
 ```bash
-"创建一个提交"           # 它自动分析 diff，生成 commit message
-"创建分支 feature/xxx"   # 等价于 git checkout -b
-"查看最近 5 次提交"      # 等价于 git log --oneline -5
-"撤销上次提交"           # 等价于 git reset --soft HEAD~1
+"コミットを作成して"           # diff を自動解析し、commit message を生成
+"ブランチ feature/xxx を作成して"   # git checkout -b と同等
+"直近 5 件のコミットを表示して"      # git log --oneline -5 と同等
+"直前のコミットを取り消して"           # git reset --soft HEAD~1 と同等
 ```
 
 **よくあるワークフロー早見表：**
@@ -153,8 +153,8 @@ bash ~/Downloads/install.sh
 また、`claude -p` は CI スクリプトの中で非常に重宝します。
 
 ```bash
-# 在 CI 中自动检查代码质量
-claude -p "审查最近一次提交的代码质量，只输出问题列表"
+# CI でコード品質を自動チェック
+claude -p "直近のコミットのコード品質をレビューし、問題点の一覧のみを出力してください"
 ```
 
 `-p` モードは対話画面に入らずプレーンテキストを出力するため、ほかのコマンドとパイプで組み合わせることができます。

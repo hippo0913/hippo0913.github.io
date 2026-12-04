@@ -30,7 +30,7 @@ Cada vez que abro Claude Code para empezar una nueva tarea, sigo siempre estos t
 Cuando trabajas en varios proyectos en paralelo, este es el error más fácil de cometer: crees que estás editando el backend de una API, pero en realidad estás modificando el tema del blog.
 
 ```bash
-# 养成习惯，第一条命令永远是这个
+# Hazlo hábito: el primer comando siempre debe ser este
 pwd
 # /home/user/workspace/projects/l4_cloud/backend
 ```
@@ -42,11 +42,11 @@ Si el directorio no es el correcto, muévete con `cd` al proyecto adecuado o abr
 La diferencia de resultados entre un buen prompt y uno deficiente es abismal:
 
 ```bash
-# 反面案例：模糊、多目标
-claude "优化一下用户体验"
+# Mal ejemplo: ambiguo y con múltiples objetivos
+claude "Optimiza un poco la experiencia de usuario"
 
-# 正面案例：明确、单一、有边界
-claude "给用户列表页加搜索框，支持按姓名和邮箱模糊搜索，参考现有的分页组件实现"
+# Buen ejemplo: claro, único y con límites definidos
+claude "Añade un cuadro de búsqueda a la página de lista de usuarios con búsqueda difusa por nombre y correo, tomando como referencia el componente de paginación existente"
 ```
 
 La regla fundamental es: **qué hacer** + **hasta qué alcance** + **qué referencia usar**. Cuando estos tres elementos están claros, Claude deja de improvisar.
@@ -56,8 +56,8 @@ La regla fundamental es: **qué hacer** + **hasta qué alcance** + **qué refere
 Saltarme este paso es el error que más veces he cometido. Si Claude empieza a escribir código sin revisar antes la implementación actual, terminará reinventando la rueda o modificando partes que no debería tocar.
 
 ```bash
-# 如果是修改现有代码，第一条指令永远是这样
-claude "先看一下当前的用户列表实现（src/pages/UserList.tsx），告诉我你打算怎么改，不要直接改代码。"
+# Si vas a modificar código existente, la primera instrucción siempre debe ser así
+claude "Primero revisa la implementación actual de la lista de usuarios (src/pages/UserList.tsx) y dime cómo planeas cambiarla, sin editar código todavía."
 ```
 
 El plan de cambios que devuelve sirve como base para tu revisión. Si algo no encaja, ajústalo antes de darle luz verde; si el plan es correcto, basta con decirle «ejecuta según este plan». Invertir 30 segundos aquí te evita media hora de rehacer trabajo.
@@ -88,8 +88,8 @@ Interrumpirlo es muy sencillo: basta con escribirle directamente, sin esperar a 
 ### Cómo revisar
 
 ```bash
-git --no-pager diff           # 看整体改动范围
-git --no-pager diff --stat    # 快速看改了几个文件、每个文件改了几行
+git --no-pager diff           # Ver el alcance general de los cambios
+git --no-pager diff --stat    # Ver rápidamente cuántos archivos y líneas se modificaron
 ```
 
 Lista de verificación para la revisión:
@@ -132,8 +132,8 @@ Cuando el contexto crece demasiado, Claude tiende a «recordar» el rumbo equivo
 
 ```bash
 /clear
-# 用更精确的 prompt 重新开始
-claude "只修改 UserList.tsx，在前端加一个搜索框过滤用户列表。不要改后端代码。"
+# Reiniciar con un prompt más preciso
+claude "Modifica solo UserList.tsx para añadir un cuadro de búsqueda en el frontend que filtre la lista de usuarios. No toques el código del backend."
 ```
 
 ### Nivel 3: escribir la regla en CLAUDE.md
@@ -164,7 +164,7 @@ CLAUDE.md funciona como una restricción blanda: Claude intentará respetarla, p
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "cd /path/to/project && go test ./... || { echo '测试未通过，禁止提交' >&2; exit 2; }"
+            "command": "cd /path/to/project && go test ./... || { echo 'Las pruebas fallaron, commit bloqueado' >&2; exit 2; }"
           }
         ]
       }
@@ -182,8 +182,8 @@ Este Hook ejecuta automáticamente toda la suite de pruebas cada vez que Claude 
 ### 1. Revisar el diff final
 
 ```bash
-git --no-pager diff           # 完整看所有改动
-git --no-pager diff --stat    # 改动统计
+git --no-pager diff           # Revisar todos los cambios completos
+git --no-pager diff --stat    # Resumen estadístico de cambios
 ```
 
 Esta es tu última línea de defensa. Céntrate en tres preguntas:
@@ -206,8 +206,8 @@ Cada tipo de tarea requiere su propia verificación:
 ### 3. Hacer commit y push
 
 ```bash
-git add src/pages/UserList.tsx          # 只 add 相关文件
-git commit -m "feat: 用户列表页加搜索功能"
+git add src/pages/UserList.tsx          # Añadir solo los archivos relevantes
+git commit -m "feat: añadir búsqueda a la página de lista de usuarios"
 git push
 ```
 
@@ -229,7 +229,7 @@ Dedicar 10 minutos cada semana a tareas de mantenimiento conserva saludable la c
 ### Revisar CLAUDE.md
 
 ```bash
-wc -l CLAUDE.md   # 看总行数
+wc -l CLAUDE.md   # Ver el número total de líneas
 ```
 
 Lista de comprobación:
@@ -246,9 +246,9 @@ Inspecciona los registros (logs) en `.claude-output/logs/` para confirmar que tu
 ### Limpiar archivos residuales
 
 ```bash
-# 检查是否有遗留的临时文件
+# Comprobar si quedaron archivos temporales residuales
 git status
-# 删掉不需要的文件，更新进度记录
+# Eliminar archivos innecesarios y actualizar el registro de progreso
 ```
 
 ---

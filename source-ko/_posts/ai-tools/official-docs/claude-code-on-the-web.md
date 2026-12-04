@@ -54,7 +54,7 @@ Claude Code 웹 버전(claude.ai/code)을 사용하면 브라우저나 모바일
 **터미널에서 웹으로(`--remote`):**
 
 ```bash
-# 在云端启动新会话
+# 클라우드에서 새 세션 시작
 claude --remote "Fix the authentication bug in src/auth/login.ts"
 ```
 
@@ -71,25 +71,25 @@ claude --remote "Refactor the logger to use structured output"
 **고급 팁: 로컬에서 먼저 계획을 세우고 원격에서 실행하기**
 
 ```bash
-# 第一步：本地进入计划模式
+# 1단계: 로컬에서 계획 모드 진입
 claude --permission-mode plan
-# 第二步：满意后交给云端执行
+# 2단계: 계획이 만족스러우면 클라우드에 실행 위임
 claude --remote "Execute the migration plan in docs/migration-plan.md"
 ```
 
 **웹에서 터미널로(`/teleport`):** 웹 세션은 컴퓨터를 꺼도 계속 실행되며, 직접 이어받아 작업하고 싶을 때 터미널로 불러올 수 있습니다. 다음 4가지 방법을 지원합니다.
 
 ```bash
-# 方式一：Claude Code 内部（交互式选择）
-/teleport    # 或简写 /tp
+# 방법 1: Claude Code 내부(대화형 선택)
+/teleport    # 또는 축약형 /tp
 
-# 方式二：命令行交互式选择
+# 방법 2: CLI에서 대화형 선택
 claude --teleport
 
-# 方式三：命令行直接恢复特定会话
+# 방법 3: CLI에서 특정 세션 직접 복원
 claude --teleport <session-id>
 
-# 方式四：/tasks 列表中按 t 传送
+# 방법 4: /tasks 목록에서 t 키를 눌러 전송
 ```
 
 **텔레포트(전송)를 위한 4가지 전제 조건:**
@@ -137,7 +137,7 @@ claude --teleport <session-id>
 
 ```bash
 #!/bin/bash
-# 安装 gh CLI —— 注意非关键命令加 || true
+# gh CLI 설치 — 핵심이 아닌 명령에는 || true 추가
 apt update && apt install -y gh
 ```
 
@@ -195,8 +195,8 @@ exit 0
 ```bash
 #!/bin/bash
 apt update
-apt install -y gh || true        # 即使安装失败也继续
-npm install                       # 关键命令，不加 || true
+apt install -y gh || true        # 설치에 실패하더라도 계속 진행
+npm install                       # 핵심 명령이므로 || true 미사용
 ```
 
 **둘째**, `CLAUDE_CODE_REMOTE` 환경 변수가 매우 중요합니다. 처음에 이 조건문을 넣지 않았더니 로컬에서 Claude Code를 시작할 때마다 의존성 설치가 실행되고 말았습니다. 스크립트 맨 앞에서 반드시 `if [ "$CLAUDE_CODE_REMOTE" != "true" ]; then exit 0; fi`를 확인하시기 바랍니다.

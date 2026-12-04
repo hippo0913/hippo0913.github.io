@@ -56,11 +56,11 @@ Los cambios pensados para el archivo A terminan escritos en el archivo B. Es el 
 Escenario recomendado: desbordamiento simple de contexto en una tarea con pocos pasos.
 
 ```bash
-# 第 1 步：清空上下文
+# Paso 1: limpiar el contexto
 /clear
 
-# 第 2 步：在新会话里用一两句话描述当前状态和下一步目标
-# 不要重复之前的所有对话，只说"到哪了"+"接下来做什么"
+# Paso 2: en la nueva sesión, describir en una o dos frases el estado actual y el siguiente objetivo
+# No repitas toda la conversación anterior; indica solo "dónde estamos" + "qué sigue"
 ```
 
 Plantilla de prompt para retomar el trabajo:
@@ -81,12 +81,12 @@ Primero diseña un archivo de progreso en formato JSON:
 
 ```json
 {
-  "task": "重写官方文档系列",
+  "task": "Reescribir la serie de documentación oficial",
   "total": 20,
   "completed": ["overview.md", "quickstart.md", "setup.md"],
   "in_progress": "best-practices.md",
   "failed": {
-    "hooks.md": "文件截断，需要重新处理"
+    "hooks.md": "Archivo truncado, requiere reprocesamiento"
   }
 }
 ```
@@ -142,14 +142,14 @@ Tres niveles de granularidad para elegir según el caso:
 Establece un límite de turnos al lanzar la tarea para controlar de forma estricta el consumo de contexto:
 
 ```bash
-# 单文件小修改：3-5 轮够用（--max-turns 需配合 -p 非交互模式使用）
-claude -p --max-turns 5 "修复 login.js 中的空指针异常"
+# Cambio pequeño en un solo archivo: 3-5 rondas bastan (--max-turns requiere el modo no interactivo -p)
+claude -p --max-turns 5 "Corrige la excepción de puntero nulo en login.js"
 
-# 中等任务：10 轮
-claude -p --max-turns 10 "给 Device 模型加软删除功能"
+# Tarea mediana: 10 rondas
+claude -p --max-turns 10 "Añade eliminación lógica (soft delete) al modelo Device"
 
-# 复杂任务：15 轮，超出说明任务需要拆分
-claude -p --max-turns 15 "重构 user 模块的数据层"
+# Tarea compleja: 15 rondas; si se excede, la tarea debe dividirse
+claude -p --max-turns 15 "Refactoriza la capa de datos del módulo user"
 ```
 
 Si la tarea no se completa dentro del límite de turnos fijado, la señal es que conviene dividirla, no darle más turnos.
@@ -200,13 +200,13 @@ Diseñé un archivo de progreso en JSON (con la misma estructura de la Estrategi
 La arquitectura definitiva quedó así:
 
 ```bash
-# 编排器（Orchestrator）：主会话只做调度，不处理具体文章
-# 读取进度文件 → 启动 Subagent → 检查结果 → 更新进度
+# Orquestador (Orchestrator): la sesión principal solo coordina, no procesa artículos individuales
+# Leer archivo de progreso → lanzar Subagent → verificar resultado → actualizar progreso
 
-# 每篇文章一个独立 Subagent
-claude -p --max-turns 20 "按 .claude/scoring/profiles/official-doc.yaml 标准
-重写 source/_posts/ai-tools/official-docs/hooks.md。
-完成后更新 .claude/scoring/progress/official-doc.json 中的状态。"
+# Un Subagent independiente por cada artículo
+claude -p --max-turns 20 "Según el estándar .claude/scoring/profiles/official-doc.yaml,
+reescribe source/_posts/ai-tools/official-docs/hooks.md.
+Al finalizar, actualiza el estado en .claude/scoring/progress/official-doc.json."
 ```
 
 Idea central: la sesión principal solo orquesta y no toca el contenido de los archivos. Cada Subagent procesa un único artículo con su propia ventana de contexto íntegra y sin interferencias mutuas. Con este enfoque en paralelo para los 20 artículos, la tasa de éxito al primer intento pasó del 60 % a más del 95 %.

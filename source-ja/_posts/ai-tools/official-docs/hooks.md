@@ -180,16 +180,16 @@ matcher を使わないイベント（`Stop`、`SessionEnd` など）は、**発
 ```bash
 #!/bin/bash
 # .claude/hooks/block-rm.sh
-# 从 stdin 读取 JSON，提取要执行的命令
+# stdin から JSON を読み込み、実行予定のコマンドを抽出
 COMMAND=$(jq -r '.tool_input.command')
 
 if echo "$COMMAND" | grep -q 'rm -rf'; then
-  # 输出到 stderr 的内容会作为错误消息反馈给 Claude
+  # stderr への出力内容はエラーメッセージとして Claude にフィードバックされる
   echo "Blocked: rm -rf commands are not allowed" >&2
-  exit 2  # 退出码 2 = 阻止
+  exit 2  # 終了コード 2 = ブロック
 fi
 
-exit 0  # 退出码 0 = 放行
+exit 0  # 終了コード 0 = 許可
 ```
 
 このスクリプトは Bash ツールを実行するたびに直前で呼び出されます。stdin に渡される JSON はおおよそ次の形式です。
@@ -256,11 +256,11 @@ Hook の出力方式によって、Claude Code の挙動をどこまで細かく
 
 ```bash
 #!/bin/bash
-# 用 JSON 输出精细控制 PreToolUse
+# JSON 出力で PreToolUse をきめ細かく制御
 COMMAND=$(jq -r '.tool_input.command')
 
 if echo "$COMMAND" | grep -q 'rm -rf'; then
-  # 输出 JSON，用 hookSpecificOutput 控制 PreToolUse 行为
+  # JSON を出力し、hookSpecificOutput で PreToolUse の挙動を制御
   jq -n '{
     hookSpecificOutput: {
       hookEventName: "PreToolUse",
@@ -269,7 +269,7 @@ if echo "$COMMAND" | grep -q 'rm -rf'; then
     }
   }'
 else
-  exit 0  # 无输出 = 放行
+  exit 0  # 出力なし = 許可
 fi
 ```
 
@@ -417,7 +417,7 @@ hooks:
           {
             "type": "command",
             "if": "Bash(git commit *)",
-            "command": "cd $CLAUDE_PROJECT_DIR && hexo clean && hexo generate 2>&1 | tail -5 || { echo 'Hexo 构建失败，禁止提交' >&2; exit 2; }"
+            "command": "cd $CLAUDE_PROJECT_DIR && hexo clean && hexo generate 2>&1 | tail -5 || { echo 'Hexo ビルドに失敗したため、コミットを禁止します' >&2; exit 2; }"
           }
         ]
       }

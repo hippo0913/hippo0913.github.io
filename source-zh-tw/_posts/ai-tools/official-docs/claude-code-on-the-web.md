@@ -54,7 +54,7 @@ Claude Code 網頁版（claude.ai/code）讓你從瀏覽器或手機啟動程式
 **從終端機到網頁（--remote）：**
 
 ```bash
-# 在云端启动新会话
+# 在雲端啟動新工作階段
 claude --remote "Fix the authentication bug in src/auth/login.ts"
 ```
 
@@ -71,25 +71,25 @@ claude --remote "Refactor the logger to use structured output"
 **進階技巧：先本機規劃，再遠端執行。**
 
 ```bash
-# 第一步：本地进入计划模式
+# 第一步：本機進入規劃模式
 claude --permission-mode plan
-# 第二步：满意后交给云端执行
+# 第二步：滿意後交給雲端執行
 claude --remote "Execute the migration plan in docs/migration-plan.md"
 ```
 
 **從網頁到終端機（/teleport）：** 網頁工作階段即使關掉電腦也還在執行，想接手時可以拉回終端機。共有四種方式：
 
 ```bash
-# 方式一：Claude Code 内部（交互式选择）
-/teleport    # 或简写 /tp
+# 方式一：Claude Code 內部（互動式選擇）
+/teleport    # 或簡寫 /tp
 
-# 方式二：命令行交互式选择
+# 方式二：命令列互動式選擇
 claude --teleport
 
-# 方式三：命令行直接恢复特定会话
+# 方式三：命令列直接恢復特定工作階段
 claude --teleport <session-id>
 
-# 方式四：/tasks 列表中按 t 传送
+# 方式四：/tasks 清單中按 t 傳送
 ```
 
 **傳送的四個前提條件：**
@@ -137,7 +137,7 @@ claude --teleport <session-id>
 
 ```bash
 #!/bin/bash
-# 安装 gh CLI —— 注意非关键命令加 || true
+# 安裝 gh CLI —— 注意非關鍵指令加 || true
 apt update && apt install -y gh
 ```
 
@@ -195,8 +195,8 @@ exit 0
 ```bash
 #!/bin/bash
 apt update
-apt install -y gh || true        # 即使安装失败也继续
-npm install                       # 关键命令，不加 || true
+apt install -y gh || true        # 即使安裝失敗也繼續
+npm install                       # 關鍵指令，不加 || true
 ```
 
 **第二**，`CLAUDE_CODE_REMOTE` 這個變數非常關鍵。我一開始沒加判斷，結果每次在本機啟動 Claude Code 也會觸發相依套件安裝。一定要在腳本開頭檢查 `if [ "$CLAUDE_CODE_REMOTE" != "true" ]; then exit 0; fi`。

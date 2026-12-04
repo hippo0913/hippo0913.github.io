@@ -227,19 +227,19 @@ Skills 是 Claude Code 中最容易用錯的工具。
 ### Skills 的兩種觸發模式
 
 ```yaml
-# 手动触发：你输入 /publish 才执行
+# 手動觸發：你輸入 /publish 才執行
 ---
 name: publish
-description: 发布博客文章到 GitHub Pages
+description: 發佈部落格文章到 GitHub Pages
 user-invocable: true
-disable-model-invocation: true   # 关键！有副作用的操作禁止自动触发
+disable-model-invocation: true   # 關鍵！有副作用的操作禁止自動觸發
 ---
 
-# 自动触发：Claude 判断场景匹配时自动加载
+# 自動觸發：Claude 判斷場景匹配時自動載入
 ---
 name: front-matter-check
-description: 当 Claude 写或编辑 source/_posts/ 下的 markdown 文件时，
-             自动检查 Front Matter 格式和必填字段是否完整
+description: 當 Claude 撰寫或編輯 source/_posts/ 下的 markdown 檔案時，
+             自動檢查 Front Matter 格式與必填欄位是否完整
 user-invocable: false
 ---
 ```
@@ -254,24 +254,24 @@ description 同時服務於兩個目的：向使用者解釋 Skill 做什麼，�
 
 ❌ 模糊描述 → 什麼檔案都觸發，包括 JSON、設定檔：
 ```yaml
-description: "检查内容质量"
+description: "檢查內容品質"
 ```
 
 ✅ 精確描述 → 只在寫部落格文章時觸發：
 ```yaml
-description: "当 Claude 写或编辑 source/_posts/ 下的 .md 文件时，
-             自动检查 Front Matter 格式和必填字段"
+description: "當 Claude 撰寫或編輯 source/_posts/ 下的 .md 檔案時，
+             自動檢查 Front Matter 格式與必填欄位"
 ```
 
 ❌ 模糊描述 → 任何程式碼改動都觸發：
 ```yaml
-description: "运行测试"
+description: "執行測試"
 ```
 
 ✅ 精確描述 → 只在後端改動後觸發：
 ```yaml
-description: "当 Claude 修改了 backend/ 目录下的文件后，
-             运行单元测试并报告结果"
+description: "當 Claude 修改了 backend/ 目錄下的檔案後，
+             執行單元測試並回報結果"
 ```
 
 **規律：** 在 description 裡指定目錄、檔案類型、觸發動作，
@@ -287,7 +287,7 @@ user-invocable: true
 disable-model-invocation: false
 ---
 
-# 新建文章
+# 新增文章
 
 ## 執行步驟
 1. 詢問文章標題與主題
@@ -374,7 +374,7 @@ DANGEROUS_PATTERNS=(
 for pattern in "${DANGEROUS_PATTERNS[@]}"; do
   if echo "$COMMAND" | grep -q "$pattern"; then
     echo "BLOCKED: $COMMAND" >&2
-    echo "该命令在危险列表中，已阻止执行。" >&2
+    echo "該指令在危險清單中，已阻止執行。" >&2
     exit 2
   fi
 done
@@ -405,7 +405,7 @@ exit 0
         "hooks": [{
           "type": "command",
           "if": "Bash(git commit *)",
-          "command": "npm run test || { echo '测试未通过，禁止提交' >&2; exit 2; }"
+          "command": "npm run test || { echo '測試未通過，禁止提交' >&2; exit 2; }"
         }]
       }
     ]
@@ -458,18 +458,18 @@ exit 0
 # .claude/agents/doc-processor.md
 ---
 name: doc-processor
-description: 处理单个文档页面，转换为博客文章格式。
-             当需要批量处理多个 URL 时由主 agent 调用。
+description: 處理單一文件頁面，轉換為部落格文章格式。
+             當需要批次處理多個 URL 時由主 agent 呼叫。
 tools: Read, Write, Bash
-model: haiku     # 简单任务用便宜的模型
+model: haiku     # 簡單任務用便宜的模型
 ---
 
-你是文档处理专员。给你一个 URL，你需要：
-1. 获取页面内容
-2. 转换为 Hexo 博客文章格式
-3. 添加正确的 Front Matter
-4. 保存到 source/_posts/claude-code-docs/ 目录
-5. 返回：文件路径 + 文章标题 + 是否成功
+你是文件處理專員。給你一個 URL，你需要：
+1. 取得頁面內容
+2. 轉換為 Hexo 部落格文章格式
+3. 加入正確的 Front Matter
+4. 儲存到 source/_posts/claude-code-docs/ 目錄
+5. 回傳：檔案路徑 + 文章標題 + 是否成功
 ```
 
 ---
@@ -629,9 +629,9 @@ Claude Code 啟動時只讀 `manifest.json`（很小），
 ### 三種回溯策略
 
 ```yaml
-回溯策略: full      # 全自动，无限回溯直到成功（简单独立任务）
-回溯策略: guided    # 半自动，每次回溯前确认（推荐，复杂项目）
-回溯策略: manual    # 手动，失败就停下来等你决定
+回溯策略: full      # 全自動，無限回溯直到成功（簡單獨立任務）
+回溯策略: guided    # 半自動，每次回溯前確認（推薦，複雜專案）
+回溯策略: manual    # 手動，失敗就停下來等你決定
 ```
 
 ### guided 模式的典型流程

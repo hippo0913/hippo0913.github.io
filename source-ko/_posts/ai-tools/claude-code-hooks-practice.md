@@ -60,12 +60,12 @@ cover: /img/covers/claude-extensions.webp
 
 ```bash
 #!/bin/bash
-# Claude Code 桌面通知 Hook
+# Claude Code 데스크톱 알림 Hook
 
 INPUT=$(cat)
 TRANSCRIPT_PATH=$(echo "$INPUT" | jq -r '.transcript_path // ""')
 
-# 从 transcript 中提取最后一条用户消息
+# transcript에서 마지막 사용자 메시지 추출
 get_last_user_message() {
   if [ -f "$TRANSCRIPT_PATH" ]; then
     grep '"type":"user"' "$TRANSCRIPT_PATH" 2>/dev/null | \
@@ -76,7 +76,7 @@ get_last_user_message() {
   fi
 }
 
-# 统计工具使用次数
+# 도구 호출 횟수 집계
 get_tool_count() {
   if [ -f "$TRANSCRIPT_PATH" ]; then
     grep -c '"type":"tool_use"' "$TRANSCRIPT_PATH" 2>/dev/null || echo "0"
@@ -87,19 +87,19 @@ get_tool_count() {
 
 LAST_MESSAGE=$(get_last_user_message)
 if [ -z "$LAST_MESSAGE" ] || [ "$LAST_MESSAGE" = "null" ]; then
-  LAST_MESSAGE="任务完成"
+  LAST_MESSAGE="작업 완료"
 fi
 
 TOOL_COUNT=$(get_tool_count)
 
-# macOS 通知
+# macOS 알림
 if command -v osascript &> /dev/null; then
-  osascript -e "display notification \"$LAST_MESSAGE\n工具调用: $TOOL_COUNT 次\" with title \"✅ Claude Code 完成\"" 2>/dev/null
+  osascript -e "display notification \"$LAST_MESSAGE\n도구 호출: $TOOL_COUNT회\" with title \"✅ Claude Code 완료\"" 2>/dev/null
 fi
 
-# Linux 通知 (notify-send)
+# Linux 알림 (notify-send)
 if command -v notify-send &> /dev/null; then
-  notify-send "✅ Claude Code 完成" "$LAST_MESSAGE\n工具调用: $TOOL_COUNT 次" 2>/dev/null
+  notify-send "✅ Claude Code 완료" "$LAST_MESSAGE\n도구 호출: $TOOL_COUNT회" 2>/dev/null
 fi
 
 exit 0
@@ -109,21 +109,21 @@ exit 0
 
 ```bash
 #!/bin/bash
-# Claude Code 飞书通知 Hook
+# Claude Code Feishu 알림 Hook
 
 INPUT=$(cat)
 TRANSCRIPT_PATH=$(echo "$INPUT" | jq -r '.transcript_path // ""')
 
-# 从环境变量读取 Webhook（避免硬编码到仓库里）
+# 환경 변수에서 Webhook 읽기 (저장소 하드코딩 방지)
 WEBHOOK_URL="${FEISHU_WEBHOOK_URL:-}"
 [ -z "$WEBHOOK_URL" ] && exit 0
 
-# 提取用户消息与工具调用次数（复用 notify.sh 的函数）
+# 사용자 메시지와 도구 호출 횟수 추출 (notify.sh 함수 재사용)
 TIMESTAMP=$(date '+%Y-%m-%d %H:%M:%S')
-LAST_MESSAGE="${LAST_MESSAGE:-任务完成}"
+LAST_MESSAGE="${LAST_MESSAGE:-작업 완료}"
 TOOL_COUNT="${TOOL_COUNT:-0}"
 
-# 用 jq 构造 JSON，避免消息中包含双引号或换行导致请求失败
+# jq로 JSON 생성 (메시지 내 큰따옴표나 줄바꿈으로 인한 요청 실패 방지)
 PAYLOAD=$(jq -n \
   --arg ts "$TIMESTAMP" \
   --arg count "$TOOL_COUNT" \
@@ -133,20 +133,20 @@ PAYLOAD=$(jq -n \
     card: {
       config: { wide_screen_mode: true },
       header: {
-        title: { tag: "plain_text", content: "✅ Claude Code 任务完成" },
+        title: { tag: "plain_text", content: "✅ Claude Code 작업 완료" },
         template: "green"
       },
       elements: [
         {
           tag: "div",
           fields: [
-            { is_short: true, text: { tag: "lark_md", content: ("**时间**\n" + $ts) } },
-            { is_short: true, text: { tag: "lark_md", content: ("**工具调用**\n" + $count + " 次") } }
+            { is_short: true, text: { tag: "lark_md", content: ("**시간**\n" + $ts) } },
+            { is_short: true, text: { tag: "lark_md", content: ("**도구 호출**\n" + $count + "회") } }
           ]
         },
         {
           tag: "div",
-          text: { tag: "lark_md", content: ("**任务内容**\n" + $msg) }
+          text: { tag: "lark_md", content: ("**작업 내용**\n" + $msg) }
         }
       ]
     }
@@ -284,7 +284,7 @@ Feishu 봇은 두 가지 메시지 형식을 지원합니다.
 ### 스크립트 수동 테스트
 
 ```bash
-# 模拟 Stop 事件输入
+# Stop 이벤트 입력 시뮬레이션
 echo '{"hook_event_name": "Stop", "transcript_path": "/path/to/transcript.jsonl"}' | \
   bash .claude/hooks/notify.sh
 ```
@@ -292,10 +292,10 @@ echo '{"hook_event_name": "Stop", "transcript_path": "/path/to/transcript.jsonl"
 ### Feishu Webhook 동작 확인
 
 ```bash
-export FEISHU_WEBHOOK_URL="https://open.feishu.cn/open-apis/bot/v2/hook/你的webhook地址"
+export FEISHU_WEBHOOK_URL="https://open.feishu.cn/open-apis/bot/v2/hook/본인의-webhook-주소"
 curl -X POST "$FEISHU_WEBHOOK_URL" \
   -H "Content-Type: application/json" \
-  -d '{"msg_type":"text","content":{"text":"测试消息"}}'
+  -d '{"msg_type":"text","content":{"text":"테스트 메시지"}}'
 ```
 
 `{"StatusCode":0}`이 반환되면 정상적으로 전송된 것입니다.

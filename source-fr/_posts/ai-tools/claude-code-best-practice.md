@@ -228,19 +228,19 @@ Beaucoup conçoivent d'entrée de jeu toute une panoplie de Skills, avant de dé
 ### Les deux modes de déclenchement des Skills
 
 ```yaml
-# 手动触发：你输入 /publish 才执行
+# Déclenchement manuel : exécuté uniquement lorsque vous saisissez /publish
 ---
 name: publish
-description: 发布博客文章到 GitHub Pages
+description: Publier des articles de blog sur GitHub Pages
 user-invocable: true
-disable-model-invocation: true   # 关键！有副作用的操作禁止自动触发
+disable-model-invocation: true   # Essentiel ! Interdire le déclenchement auto pour les opérations à effets de bord
 ---
 
-# 自动触发：Claude 判断场景匹配时自动加载
+# Déclenchement automatique : chargé automatiquement lorsque Claude détecte un contexte correspondant
 ---
 name: front-matter-check
-description: 当 Claude 写或编辑 source/_posts/ 下的 markdown 文件时，
-             自动检查 Front Matter 格式和必填字段是否完整
+description: Lorsque Claude écrit ou modifie des fichiers markdown sous source/_posts/,
+             vérifier automatiquement le format du Front Matter et la présence des champs obligatoires
 user-invocable: false
 ---
 ```
@@ -255,24 +255,24 @@ Le champ `description` remplit un double rôle : expliquer à l'utilisateur ce q
 
 ❌ Description vague → se déclenche sur n'importe quel fichier, y compris les JSON et fichiers de configuration :
 ```yaml
-description: "检查内容质量"
+description: "Vérifier la qualité du contenu"
 ```
 
 ✅ Description précise → se déclenche uniquement lors de la rédaction d'articles de blog :
 ```yaml
-description: "当 Claude 写或编辑 source/_posts/ 下的 .md 文件时，
-             自动检查 Front Matter 格式和必填字段"
+description: "Lorsque Claude écrit ou modifie des fichiers .md sous source/_posts/,
+             vérifier automatiquement le format du Front Matter et les champs obligatoires"
 ```
 
 ❌ Description vague → se déclenche pour toute modification de code :
 ```yaml
-description: "运行测试"
+description: "Exécuter les tests"
 ```
 
 ✅ Description précise → se déclenche uniquement après une modification du backend :
 ```yaml
-description: "当 Claude 修改了 backend/ 目录下的文件后，
-             运行单元测试并报告结果"
+description: "Une fois que Claude a modifié des fichiers sous backend/,
+             exécuter les tests unitaires et rapporter les résultats"
 ```
 
 **Règle d'or :** en précisant le répertoire, le type de fichier et l'action déclencheuse dans `description`,
@@ -375,7 +375,7 @@ DANGEROUS_PATTERNS=(
 for pattern in "${DANGEROUS_PATTERNS[@]}"; do
   if echo "$COMMAND" | grep -q "$pattern"; then
     echo "BLOCKED: $COMMAND" >&2
-    echo "该命令在危险列表中，已阻止执行。" >&2
+    echo "Cette commande figure dans la liste dangereuse, exécution bloquée." >&2
     exit 2
   fi
 done
@@ -406,7 +406,7 @@ mais l'exigence stricte « les tests doivent passer avant tout commit » est gar
         "hooks": [{
           "type": "command",
           "if": "Bash(git commit *)",
-          "command": "npm run test || { echo '测试未通过，禁止提交' >&2; exit 2; }"
+          "command": "npm run test || { echo 'Échec des tests, commit bloqué' >&2; exit 2; }"
         }]
       }
     ]
@@ -459,18 +459,18 @@ par exemple un subagent « PythonTests » ou un subagent « FrontendDev ».
 # .claude/agents/doc-processor.md
 ---
 name: doc-processor
-description: 处理单个文档页面，转换为博客文章格式。
-             当需要批量处理多个 URL 时由主 agent 调用。
+description: Traiter une page de documentation unique et la convertir au format d'article de blog.
+             Invoqué par l'agent principal lors du traitement par lots de plusieurs URL.
 tools: Read, Write, Bash
-model: haiku     # 简单任务用便宜的模型
+model: haiku     # Utiliser un modèle économique pour les tâches simples
 ---
 
-你是文档处理专员。给你一个 URL，你需要：
-1. 获取页面内容
-2. 转换为 Hexo 博客文章格式
-3. 添加正确的 Front Matter
-4. 保存到 source/_posts/claude-code-docs/ 目录
-5. 返回：文件路径 + 文章标题 + 是否成功
+Vous êtes spécialiste du traitement documentaire. À partir d'une URL fournie, vous devez :
+1. Récupérer le contenu de la page
+2. Le convertir au format d'article de blog Hexo
+3. Ajouter le Front Matter approprié
+4. Enregistrer dans le répertoire source/_posts/claude-code-docs/
+5. Retourner : chemin du fichier + titre de l'article + statut de réussite
 ```
 
 ---
@@ -630,9 +630,9 @@ et ne va consulter un fichier `taskN-output.md` précis que lorsqu'un retour arr
 ### Trois stratégies de retour arrière
 
 ```yaml
-回溯策略: full      # 全自动，无限回溯直到成功（简单独立任务）
-回溯策略: guided    # 半自动，每次回溯前确认（推荐，复杂项目）
-回溯策略: manual    # 手动，失败就停下来等你决定
+strategie_retour: full      # Entièrement automatique, retour arrière illimité jusqu'à réussite (tâches simples indépendantes)
+strategie_retour: guided    # Semi-automatique, confirmation avant chaque retour arrière (recommandé, projets complexes)
+strategie_retour: manual    # Manuel, arrêt en cas d'échec en attendant votre décision
 ```
 
 ### Déroulement typique en mode `guided`

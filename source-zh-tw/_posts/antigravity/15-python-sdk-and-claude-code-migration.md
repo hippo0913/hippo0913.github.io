@@ -67,14 +67,14 @@ from google.antigravity import Agent, LocalAgentConfig, CapabilitiesConfig
 
 
 async def main() -> None:
-    # 默认只读；显式传入 CapabilitiesConfig() 才开启 edit_file / run_command 等写工具
+    # 預設唯讀；明確傳入 CapabilitiesConfig() 才開啟 edit_file / run_command 等寫入工具
     config = LocalAgentConfig(
         system_instructions="You are an expert assistant for codebase navigation.",
         capabilities=CapabilitiesConfig(),
     )
 
     async with Agent(config) as agent:
-        # agent.chat() 会立即返回响应对象，不阻塞当前协程
+        # agent.chat() 會立即回傳回應物件，不阻塞目前協程
         response = await agent.chat("Write a short python script to list files.")
 
         async for token in response:
@@ -131,16 +131,16 @@ async def audit_tool_calls(response) -> list[dict]:
 
 
 async def run_ci_audit() -> None:
-    # 不传 capabilities：强制保持默认只读模式
+    # 不傳 capabilities：強制維持預設唯讀模式
     config = LocalAgentConfig(
         system_instructions=(
-            "你是 CI 安全巡检助手。仅读取仓库配置并输出风险清单，严禁修改文件。"
+            "你是 CI 安全巡檢助手。僅讀取儲存庫設定並輸出風險清單，嚴禁修改檔案。"
         ),
     )
 
     async with Agent(config) as agent:
         response = await agent.chat(
-            "检查当前仓库的 CI 配置与脚本，列出存在高权限或凭据泄露风险的位置。"
+            "檢查目前儲存庫的 CI 設定與腳本，列出存在高權限或憑證外洩風險的位置。"
         )
         answer, thoughts, tool_calls = await asyncio.gather(
             stream_answer(response),
@@ -148,7 +148,7 @@ async def run_ci_audit() -> None:
             audit_tool_calls(response),
         )
 
-    # 持久化审计轨迹，便于评测回溯
+    # 持久化稽核軌跡，便於評測回溯
     Path("audit-trace.json").write_text(
         json.dumps(
             {
@@ -162,10 +162,10 @@ async def run_ci_audit() -> None:
         encoding="utf-8",
     )
 
-    # 在测试套件中直接对强类型 tool_calls 做断言
+    # 在測試套件中直接對強型別 tool_calls 做斷言
     write_tools = {"edit_file", "write_file", "run_command"}
     violated = [c["name"] for c in tool_calls if c["name"] in write_tools]
-    assert not violated, f"只读巡检触发了非预期写工具: {violated}"
+    assert not violated, f"唯讀巡檢觸發了非預期寫入工具: {violated}"
 
 
 if __name__ == "__main__":
@@ -184,7 +184,7 @@ from google.antigravity.utils.interactive import run_interactive_loop
 
 async def main() -> None:
     config = LocalAgentConfig(
-        system_instructions="你是本仓库发布值班助手，所有变更前先总结影响面。",
+        system_instructions="你是本儲存庫發布值班助手，所有變更前先總結影響範圍。",
         capabilities=CapabilitiesConfig(),
     )
     async with Agent(config) as agent:

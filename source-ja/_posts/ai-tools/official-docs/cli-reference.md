@@ -55,20 +55,20 @@ CLI（Command Line Interface、コマンドラインインターフェース）�
 **特によく使う 5 つの起動方法：**
 
 ```bash
-# 1. 直接交互
+# 1. そのまま対話モードで起動
 claude
 
-# 2. 带问题启动，直奔主题
-claude "帮我分析项目架构"
+# 2. 質問付きで起動し、すぐに本題へ
+claude "プロジェクトのアーキテクチャを分析してください"
 
-# 3. 非交互式，脚本用
-claude -p "列出所有 TypeScript 文件"
+# 3. 非対話モード（スクリプト向け）
+claude -p "すべての TypeScript ファイルを一覧表示してください"
 
-# 4. 继续上次对话
+# 4. 前回の対話を再開
 claude -c
 
-# 5. 按名称恢复特定会话
-claude -r "auth-refactor" "继续完成认证模块"
+# 5. 名前を指定して特定のセッションを再開
+claude -r "auth-refactor" "認証モジュールの実装を続けて"
 ```
 
 ### 2.2 プリントモード（Print Mode）
@@ -76,19 +76,19 @@ claude -r "auth-refactor" "继续完成认证模块"
 `-p` / `--print` は SDK 経由でクエリを実行してそのまま終了する、非対話モードの中核フラグです。スクリプト自動化や CI/CD に最適です。
 
 ```bash
-# 纯文本输出
-claude -p "解释这个函数"
+# プレーンテキスト出力
+claude -p "この関数を解説してください"
 
-# JSON 输出，方便 jq 解析
-claude -p "分析代码结构" --output-format json
+# jq で解析しやすい JSON 出力
+claude -p "コード構造を分析してください" --output-format json
 
-# 流式 JSON，适合实时处理
-claude -p "生成代码" --output-format stream-json
+# リアルタイム処理に適したストリーミング JSON
+claude -p "コードを生成してください" --output-format stream-json
 
-# 限制轮次防止跑飞
-claude -p --max-turns 5 "重构这个模块"
+# 暴走を防ぐためターン数を制限
+claude -p --max-turns 5 "このモジュールをリファクタリングしてください"
 
-# 设预算上限（美元）
+# 予算上限を設定（米ドル）
 claude -p --max-budget-usd 2.00 "review this code"
 ```
 
@@ -115,13 +115,13 @@ Claude のシステムプロンプトを制御するフラグは 4 つあり、�
 **重要なルール：** これら 4 つのフラグは対話モード・非対話モードのどちらでも使用できます。`--system-prompt` と `--system-prompt-file` は排他ですが、追記フラグは置換フラグと併用できます。大半のケースでは追記フラグを使うのが推奨されます（Claude Code の組み込み機能を維持できるため）。システムプロンプトを完全に自前で制御したい場合のみ置換を使ってください。
 
 ```bash
-# 追加自定义规则（推荐）
+# カスタムルールを追加（推奨）
 claude --append-system-prompt "Always use TypeScript strict mode"
 
-# 从文件加载额外规则
+# ファイルから追加ルールを読み込む
 claude --append-system-prompt-file ./coding-style.txt
 
-# 完全替换（慎用，会丢掉内置功能）
+# 完全に置き換え（組み込み機能が失われるため注意）
 claude --system-prompt "You are a Python expert"
 ```
 
@@ -130,10 +130,10 @@ claude --system-prompt "You are a Python expert"
 `--allowedTools` と `--disallowedTools` を使うと、Claude が利用できるツールをきめ細かく制御できます。
 
 ```bash
-# 预授权 git 操作，免确认
+# git 操作を事前許可し、確認プロンプトを省略
 claude --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read"
 
-# 禁止编辑文件（只读审查场景）
+# ファイル編集を禁止（読み取り専用レビュー向け）
 claude --disallowedTools "Edit" "Write"
 ```
 
@@ -194,10 +194,10 @@ claude --disallowedTools "Edit" "Write"
 **worktree 分離開発の例：**
 
 ```bash
-# 在隔离的 worktree 中启动，不影响当前工作区
+# 分離された worktree 内で起動し、現在の作業ツリーに影響を与えない
 claude -w feature-auth
 
-# worktree 位于 <repo>/.claude/worktrees/feature-auth
+# worktree は <repo>/.claude/worktrees/feature-auth に作成される
 ```
 
 ---
@@ -221,13 +221,13 @@ GitHub Actions に Claude Code を組み込んだ際、私は次の 3 つの落�
 これらの課題を踏まえて、私は次のような CI 専用テンプレートをまとめています。
 
 ```bash
-# CI/CD 专用模板
+# CI/CD 専用テンプレート
 claude -p \
   --output-format json \
   --max-turns 3 \
   --max-budget-usd 5.00 \
   --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read" \
-  "检查代码质量，输出 JSON 报告"
+  "コード品質をチェックし、JSON レポートを出力して"
 ```
 
 各オプションの狙いは以下のとおりです。
@@ -240,8 +240,8 @@ claude -p \
 **より厳密に分離したい場合は bare mode を使います：**
 
 ```bash
-# bare mode：跳过 hooks、skills、plugins、MCP、auto memory、CLAUDE.md，只保留 Bash/文件读/文件写
-claude --bare -p --max-turns 1 "生成 commit message"
+# bare mode：hooks、skills、plugins、MCP、auto memory、CLAUDE.md をスキップし、Bash・ファイル読込・書込のみ有効化
+claude --bare -p --max-turns 1 "commit message を生成してください"
 ```
 
 ### 3.3 スクリプトでの `auth status` の活用
@@ -250,13 +250,13 @@ claude --bare -p --max-turns 1 "生成 commit message"
 
 ```bash
 #!/bin/bash
-# CI 脚本开头检查登录状态
+# CI スクリプトの先頭でログイン状態を確認
 if ! claude auth status --text; then
-  echo "ERROR: 未登录 Claude Code，请配置 API Key"
+  echo "ERROR: Claude Code に未ログインです。API Key を設定してください"
   exit 1
 fi
 
-# 登录正常，继续执行
+# ログイン確認済み、処理を続行
 claude -p "review this PR" --output-format json
 ```
 
@@ -278,7 +278,7 @@ A: 違いはありません。`-c` は `--continue` の短縮形であり、ど�
 A: `--output-format json` と `jq` を組み合わせて使います。
 
 ```bash
-claude -p "分析代码" --output-format json | jq '.result'
+claude -p "コードを分析してください" --output-format json | jq '.result'
 ```
 
 **Q: `--dangerously-skip-permissions` と `--allowedTools` はどちらを使うべきですか？**
@@ -311,7 +311,7 @@ A: `--remote` は claude.ai 上にリモート Web セッションを作成す�
 A: `--json-schema` で JSON Schema を指定すると、フォーマット要件に厳密に準拠した出力を得られます（print mode 限定）。
 
 ```bash
-claude -p --json-schema '{"type":"object","properties":{"summary":{"type":"string"}}}' "总结这段代码"
+claude -p --json-schema '{"type":"object","properties":{"summary":{"type":"string"}}}' "このコードを要約してください"
 ```
 
 ---

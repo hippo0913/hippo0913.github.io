@@ -169,30 +169,30 @@ Aunque hay bastantes flags disponibles, los comandos que de verdad se repiten a 
 ### 1. Inicio diario y reanudación de sesiones
 
 ```bash
-# 在项目根目录启动
+# Iniciar en el directorio raíz del proyecto
 agy
 
-# 继续上一次对话（--continue 的缩写）
+# Continuar la última conversación (abreviatura de --continue)
 agy -c
 
-# 按会话 ID 恢复历史对话
+# Reanudar una conversación anterior por ID de sesión
 agy -r <conversation-id>
 
-# 启动直接进规划模式，把推理档位调高
+# Iniciar directamente en modo de planificación con mayor nivel de razonamiento
 agy --mode plan --effort high
 
-# 顺手把关联仓库也挂进上下文（可以写多个）
+# Montar también repositorios relacionados en el contexto (se pueden indicar varios)
 agy --add-dir ../shared-proto
 ```
 
 ### 2. Scripts y ejecución en CI (modo no interactivo)
 
 ```bash
-# 单次跑完直接输出结果，不进交互界面
-agy -p "检查当前分支相对 main 的改动，列出可能的回归风险"
+# Ejecutar una sola vez y devolver el resultado directamente sin entrar en la interfaz interactiva
+agy -p "Revisa los cambios de la rama actual respecto a main y enumera los posibles riesgos de regresión"
 
-# 强制按 JSON Schema 返回，方便后面用 jq 或脚本解析
-agy -p "检查 package.json 依赖风险" \
+# Forzar salida según JSON Schema para facilitar el parseo posterior con jq o scripts
+agy -p "Revisa los riesgos de dependencias en package.json" \
   --output-format json \
   --json-schema ./audit-schema.json
 ```
@@ -209,10 +209,10 @@ agy -p "检查 package.json 依赖风险" \
 ### 4. Subcomandos para gestionar extensiones
 
 ```bash
-agy mcp list        # 看当前连了哪些 MCP 服务
-agy plugin list     # 看已装插件和启停状态
-agy models          # 看可用模型
-agy agents          # 看自定义 Agent 列表
+agy mcp list        # Ver los servidores MCP conectados actualmente
+agy plugin list     # Ver los plugins instalados y su estado de activación
+agy models          # Ver los modelos disponibles
+agy agents          # Ver la lista de agentes personalizados
 ```
 
 ---

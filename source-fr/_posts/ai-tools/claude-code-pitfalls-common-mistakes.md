@@ -30,9 +30,9 @@ Lorsque j'ai demandé à Claude de nettoyer les « fichiers inutilisés » d'un 
 **Commande de secours** : heureusement, le contenu avait été commité auparavant ; une seule commande a suffi pour le récupérer :
 
 ```bash
-# 恢复被误删的文件或目录
+# Restaurer un fichier ou répertoire supprimé par erreur
 git restore path/to/deleted-file
-# 或者恢复整个目录
+# Ou restaurer un répertoire entier
 git restore path/to/deprecated-config/
 ```
 
@@ -61,8 +61,8 @@ Ainsi, toute tentative d'exécuter `rm -rf` est bloquée net par `exit 2` (atten
 En complément, ajoutez une règle stricte dans `CLAUDE.md` :
 
 ```yaml
-# CLAUDE.md 中加入：
-- 不可逆操作必须确认（删除、覆写不可恢复的内容）
+# À ajouter dans CLAUDE.md :
+- Toute opération irréversible exige une confirmation (suppression, écrasement de contenu irrécupérable)
 ```
 
 ### Incident 2 : travailler dans le mauvais répertoire projet
@@ -72,15 +72,15 @@ J'avais deux terminaux ouverts en parallèle : l'un sur le dépôt du blog, l'au
 **Prévention** : indiquez clairement le nom du projet tout en haut de `CLAUDE.md`, afin que Claude le lise dès le démarrage et s'y réfère régulièrement :
 
 ```yaml
-# CLAUDE.md 开头：
-# 项目名称：小河马的博客（hippo0913.github.io）
-# 本地路径：~/hippo/blog/hippo0913.github.io
+# En tête de CLAUDE.md :
+# Nom du projet : Blog Technique d'Hippo (hippo0913.github.io)
+# Chemin local : ~/hippo/blog/hippo0913.github.io
 ```
 
 Prenez également l'habitude de vérifier votre répertoire courant avant de lancer Claude :
 
 ```bash
-# 确认当前目录再启动 claude
+# Vérifier le répertoire courant avant de lancer claude
 pwd && ls package.json _config.yml 2>/dev/null && claude
 ```
 
@@ -97,21 +97,21 @@ Au cours d'une longue session, j'ai demandé à Claude de modifier un fichier de
 **Commandes clés** :
 
 ```bash
-# 上下文 50-70%：压缩，保留关键信息
+# Contexte à 50-70 % : compacter en conservant les informations clés
 /compact
 
-# 上下文超过 70%：直接清空，开新会话
+# Contexte au-delà de 70 % : vider directement et démarrer une nouvelle session
 /clear
 ```
 
 Autre réflexe très efficace : **indiquer le chemin complet des fichiers dans le prompt**. Comparons deux formulations :
 
 ```bash
-# 容易出错：只说"改那个配置文件"
-"把配置文件里的端口改成 8080"
+# Source d'erreur : dire simplement "modifie ce fichier de config"
+"Change le port dans le fichier de configuration en 8080"
 
-# 不容易出错：带完整路径
-"修改 /home/user/hippo/blog/hippo0913.github.io/_config.yml，把 port 从 4000 改成 8080"
+# Fiable : indiquer le chemin complet
+"Modifie /home/user/hippo/blog/hippo0913.github.io/_config.yml pour passer port de 4000 à 8080"
 ```
 
 ### Incident 4 : Claude coincé dans une boucle infinie
@@ -121,8 +121,8 @@ J'ai demandé à Claude de corriger un test en échec. Il a enchaîné : recherc
 **Prévention** : plafonner le nombre de tours dès le lancement :
 
 ```bash
-# 限制单次非交互任务最多 10 轮工具调用（--max-turns 需配合 -p 使用）
-claude -p --max-turns 10 "修复 src/auth.test.ts 的测试失败"
+# Limiter une tâche non interactive à 10 tours d'appels d'outils max (--max-turns s'utilise avec -p)
+claude -p --max-turns 10 "Corriger l'échec de test dans src/auth.test.ts"
 ```
 
 Guidez-le en parallèle dans le prompt pour qu'il diagnostique avant de modifier le code :
@@ -145,13 +145,13 @@ J'ai demandé à Claude d'écrire un script de notification Feishu : il a codé 
 **À ne pas faire vs bonne pratique** :
 
 ```javascript
-// 错误：硬编码 webhook 地址
+// Incorrect : URL du webhook codée en dur
 const FEISHU_WEBHOOK = "https://open.feishu.cn/open-apis/bot/v2/hook/xxxxxxxx";
 
-// 正确：从环境变量读取
+// Correct : lecture depuis une variable d'environnement
 const FEISHU_WEBHOOK = process.env.FEISHU_WEBHOOK_URL;
 if (!FEISHU_WEBHOOK) {
-  console.error("缺少环境变量 FEISHU_WEBHOOK_URL");
+  console.error("Variable d'environnement FEISHU_WEBHOOK_URL manquante");
   process.exit(1);
 }
 ```
@@ -159,17 +159,17 @@ if (!FEISHU_WEBHOOK) {
 **Règles de sécurité dans `CLAUDE.md`** — les écrire noir sur blanc est bien plus fiable que d'espérer que Claude y pense tout seul :
 
 ```yaml
-## 安全规则
-- 所有密钥、token、webhook URL 必须放在环境变量中，禁止硬编码
-- 禁止将 .env、credentials.json 等文件加入 git
-- 推送前必须检查 git diff，确认没有敏感信息
+## Règles de sécurité
+- Tous les secrets, tokens et URL de webhook doivent provenir de variables d'environnement, jamais codés en dur
+- Interdit d'ajouter .env, credentials.json, etc. dans git
+- Vérifier git diff avant tout push pour s'assurer de l'absence de données sensibles
 ```
 
 **Commande de vérification avant push** :
 
 ```bash
-# 推送前检查最近的改动是否包含敏感信息
-git --no-pager diff HEAD~1 | grep -iE '(api_key|secret|token|password|webhook)' && echo "WARNING: 可能包含敏感信息！" || echo "OK"
+# Vérifier avant le push si les derniers changements contiennent des données sensibles
+git --no-pager diff HEAD~1 | grep -iE '(api_key|secret|token|password|webhook)' && echo "WARNING: Contient peut-être des données sensibles !" || echo "OK"
 ```
 
 ---
@@ -206,9 +206,9 @@ Exécute la réécriture d'articles par lots. Règles :
 **Prévention n° 3 : découper l'exécution en petits lots** :
 
 ```bash
-# 分批执行，每批 3 个，避免速率限制
+# Exécuter par lots de 3 pour éviter le rate limiting
 for i in {1..7}; do
-  claude -p --max-turns 15 "处理第 $i 批文章重写，参考 .claude/progress.json"
+  claude -p --max-turns 15 "Traiter le lot $i de réécriture d'articles en suivant .claude/progress.json"
   sleep 60
 done
 ```

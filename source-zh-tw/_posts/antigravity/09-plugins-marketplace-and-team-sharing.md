@@ -92,13 +92,13 @@ plugins/<plugin_name>/
 {
   "name": "release-guard",
   "displayName": "Release Guard",
-  "description": "发布前变更检查、工单状态核验与回滚脚本生成，适合后端与 SRE 团队。",
+  "description": "發布前變更檢查、工單狀態檢核與回滾腳本產生，適合後端與 SRE 團隊。",
   "version": "1.2.0",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "检查当前分支相对 main 的数据库变更和破坏性接口改动",
-    "核对本次发布清单里所有关联 Jira 工单的测试通过状态",
-    "为当前发布版本生成一键回滚步骤与验证命令"
+    "檢查目前分支相對於 main 的資料庫變更與破壞性介面改動",
+    "核對本次發布清單中所有關聯 Jira 工單的測試通過狀態",
+    "為目前發布版本產生一鍵回滾步驟與驗證命令"
   ],
   "author": {
     "name": "Platform Team",

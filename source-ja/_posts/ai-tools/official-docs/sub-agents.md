@@ -98,7 +98,7 @@ Subagent のツールアクセスには 3 つの制御手段があり、組み�
 ```yaml
 ---
 name: safe-researcher
-description: 只读研究代理
+description: 読み取り専用のリサーチエージェント
 tools: Read, Grep, Glob, Bash
 ---
 ```
@@ -110,7 +110,7 @@ tools: Read, Grep, Glob, Bash
 ```yaml
 ---
 name: no-writes
-description: 继承所有工具，除了文件写入
+description: ファイル書き込みを除くすべてのツールを継承
 disallowedTools: Write, Edit
 ---
 ```
@@ -175,14 +175,14 @@ You are a database analyst with read-only access.
 **`mcpServers` の 2 つの記述形式**：
 
 ```yaml
-# 内联定义：限定此 subagent，启动时连接，完成时断开
+# インライン定義：この subagent に限定し、起動時に接続・完了時に切断
 mcpServers:
   - playwright:
       type: stdio
       command: npx
       args: ["-y", "@playwright/mcp@latest"]
 
-# 字符串引用：共享父会话已有的 MCP 连接
+# 文字列参照：親セッション既存の MCP 接続を共有
 mcpServers:
   - github
 ```

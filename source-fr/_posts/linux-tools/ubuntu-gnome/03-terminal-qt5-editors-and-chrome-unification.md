@@ -387,7 +387,7 @@ VS Code et Cursor gèrent chacun leur propre répertoire d'extensions ; utilisez
 code --install-extension catppuccin.catppuccin-vsc
 code --install-extension pkief.material-icon-theme
 
-# Cursor（如已安装 cursor CLI）
+# Cursor (si la CLI cursor est installée)
 cursor --install-extension catppuccin.catppuccin-vsc
 cursor --install-extension pkief.material-icon-theme
 ```
@@ -403,7 +403,7 @@ Voici un piège classique : **ces deux fichiers `settings.json` sont en réalit�
 La démarche la plus sûre consiste à sauvegarder d'abord le fichier existant, puis à fusionner manuellement (ou dans l'éditeur) les clés testées ci-dessous sans toucher aux commentaires ni aux réglages des autres extensions :
 
 ```bash
-# 改前顺手备份
+# Sauvegarder avant modification
 cp ~/.config/Code/User/settings.json ~/.config/Code/User/settings.json.bak 2>/dev/null || true
 cp ~/.config/Cursor/User/settings.json ~/.config/Cursor/User/settings.json.bak 2>/dev/null || true
 ```
@@ -619,10 +619,10 @@ Rendez le script exécutable puis utilisez-le en deux temps :
 ```bash
 chmod +x ~/.local/bin/apply-chrome-theme.sh
 
-# 1. 先完全关闭 Chrome，再执行应用
+# 1. Fermer complètement Chrome avant d'appliquer
 ~/.local/bin/apply-chrome-theme.sh
 
-# 如需随时回滚（同样先关闭 Chrome）
+# Pour revenir en arrière à tout moment (fermer également Chrome au préalable)
 ~/.local/bin/apply-chrome-theme.sh --restore
 ```
 

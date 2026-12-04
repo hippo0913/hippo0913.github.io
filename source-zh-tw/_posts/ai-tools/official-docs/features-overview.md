@@ -88,14 +88,14 @@ Skills 可以是**參考型**（提供知識，如 API 風格指南）或**操�
 
 ```yaml
 ---
-description: Go 项目的测试规范
+description: Go 專案的測試規範
 paths:
   - "**/*.go"
 ---
-# Go 测试规范
-- 测试文件放在同目录，命名为 `*_test.go`
-- 运行 `go test ./...` 确保全部通过
-- 表驱动测试优先
+# Go 測試規範
+- 測試檔案放在同目錄，命名為 `*_test.go`
+- 執行 `go test ./...` 確保全部通過
+- 表驅動測試優先
 ```
 
 這樣當 Claude 操作 `.go` 檔案時才載入這條規則，避免了無謂的上下文消耗。
@@ -166,15 +166,15 @@ CLAUDE.md 的累加行為代表：工作目錄及上層的檔案會在啟動時�
 ```yaml
 ---
 name: db-migration
-description: 数据库迁移操作指南
+description: 資料庫遷移操作指南
 disable-model-invocation: true
 ---
-# 数据库迁移指南
+# 資料庫遷移指南
 
-## 步骤
-1. 在 `migrations/` 目录创建迁移文件
-2. 运行 `yarn db:migrate:up` 应用迁移
-3. 验证迁移结果后提交
+## 步驟
+1. 在 `migrations/` 目錄建立遷移檔案
+2. 執行 `yarn db:migrate:up` 套用遷移
+3. 驗證遷移結果後提交
 ```
 
 設定後，Claude 完全看不到這個 Skill，只有你用 `/db-migration` 手動呼叫時才會載入，上下文成本降為零。

@@ -227,9 +227,9 @@ func Respond(c *gin.Context, err *AppError) {
 }
 
 var (
-    ErrBadRequest = &AppError{HTTPStatus: http.StatusBadRequest, Code: 40001, Message: "请求参数错误"}
-    ErrNotFound   = &AppError{HTTPStatus: http.StatusNotFound, Code: 40401, Message: "资源不存在"}
-    ErrInternal   = &AppError{HTTPStatus: http.StatusInternalServerError, Code: 50001, Message: "服务内部错误"}
+    ErrBadRequest = &AppError{HTTPStatus: http.StatusBadRequest, Code: 40001, Message: "リクエストパラメータが不正です"}
+    ErrNotFound   = &AppError{HTTPStatus: http.StatusNotFound, Code: 40401, Message: "リソースが見つかりません"}
+    ErrInternal   = &AppError{HTTPStatus: http.StatusInternalServerError, Code: 50001, Message: "サーバー内部エラー"}
 )
 ```
 
@@ -296,7 +296,7 @@ func AuthMiddleware(jwtSecret string) gin.HandlerFunc {
         if authHeader == "" {
             c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
                 "code":    40101,
-                "message": "缺少认证信息",
+                "message": "認証情報が不足しています",
             })
             return
         }
@@ -306,7 +306,7 @@ func AuthMiddleware(jwtSecret string) gin.HandlerFunc {
         if err != nil {
             c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
                 "code":    40101,
-                "message": "token 无效或已过期",
+                "message": "token が無効または期限切れです",
             })
             return
         }
@@ -379,13 +379,13 @@ make test
 **curl による動作確認**：
 
 ```bash
-# 创建设备
+# デバイスを作成
 curl -X POST http://localhost:8080/api/v1/devices \
   -H "Authorization: Bearer <token>" \
   -H "Content-Type: application/json" \
   -d '{"name":"sensor-01","type":"temperature"}'
 
-# 查询设备列表
+# デバイス一覧を取得
 curl http://localhost:8080/api/v1/devices?page=1&page_size=10 \
   -H "Authorization: Bearer <token>"
 ```

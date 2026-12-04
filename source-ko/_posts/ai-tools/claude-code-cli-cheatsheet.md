@@ -24,20 +24,20 @@ cover: /img/covers/claude-core.webp
 터미널을 열고 코딩을 시작할 때 작업 목적에 따라 실행 방식을 선택합니다.
 
 ```bash
-# 1. 随便聊聊，探索代码
+# 1. 가볍게 대화하며 코드 탐색
 claude
 
-# 2. 带着问题启动，直奔主题
-claude "分析这个项目的认证模块"
+# 2. 질문을 들고 시작하여 핵심으로 바로 진입
+claude "이 프로젝트의 인증 모듈을 분석해 줘"
 
-# 3. 接着上次聊
+# 3. 이전 대화 이어서 진행
 claude -c
 
-# 4. 恢复特定会话（需要之前用 -n 命名过）
-claude -r "auth-refactor" "继续完成认证模块"
+# 4. 특정 세션 재개 (이전에 -n으로 이름을 지정해 둔 경우)
+claude -r "auth-refactor" "인증 모듈 작업을 마저 완료해 줘"
 
-# 5. 快速提问就走
-claude -p "这个函数干嘛的"
+# 5. 간단히 질문하고 바로 종료
+claude -p "이 함수는 무슨 역할을 해?"
 ```
 
 > **활용 팁**: 중요한 세션에는 이름(`-n`)을 붙여두면 나중에 `-r`로 간편하게 복원할 수 있습니다. 예를 들어 `claude -n "auth-refactor"`처럼 실행합니다.
@@ -49,17 +49,17 @@ claude -p "这个函数干嘛的"
 작업마다 필요한 "추론 강도"가 다릅니다. 간단한 질문에는 빠른 모델로 토큰을 아끼고, 복잡한 의사결정에는 강력한 모델로 품질을 확보합니다.
 
 ```bash
-# 简单查询，快速响应
-claude -p --effort low "这个变量名合理吗"
+# 단순 조회, 빠른 응답
+claude -p --effort low "이 변수명이 적절한가?"
 
-# 日常开发（默认级别）
+# 일상 개발 (기본 레벨)
 claude --effort medium
 
-# 复杂重构，深度思考
-claude --effort high "重构认证模块，确保向后兼容"
+# 복잡한 리팩터링, 깊은 추론
+claude --effort high "하위 호환성을 유지하면서 인증 모듈을 리팩터링해 줘"
 
-# 最强推理，用 Opus 开满
-claude --model opus --effort max "分析这个微服务的拆分方案"
+# 최고 수준의 추론, Opus 최대치로 실행
+claude --model opus --effort max "이 마이크로서비스의 분리 방안을 분석해 줘"
 ```
 
 | effort 레벨 | 적합한 시나리오 | 설명 |
@@ -76,17 +76,17 @@ claude --model opus --effort max "分析这个微服务的拆分方案"
 로컬 개발 중에 반복되는 권한 확인 팝업으로 흐름이 끊긴다면, 작업 시나리오에 맞는 권한 정책을 선택합니다.
 
 ```bash
-# 预授权只读操作，日常开发基本不弹窗
+# 읽기 전용 작업을 사전 허용해 일상 개발 시 확인 팝업 최소화
 claude --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read" "Glob" "Grep"
 
-# 只读审查模式，禁止编辑文件
+# 읽기 전용 리뷰 모드, 파일 편집 금지
 claude --disallowedTools "Edit" "Write" "Bash(npm publish *)"
 
-# Plan 模式 —— 只看不动，先出方案
+# Plan 모드 — 수정 없이 읽기만 하며 먼저 계획 수립
 claude --permission-mode plan
 
-# 全自动（仅限 Docker/CI 等受控环境！）
-claude --permission-mode bypassPermissions -p "批量重命名文件"
+# 완전 자동 (Docker/CI 등 통제된 환경 전용!)
+claude --permission-mode bypassPermissions -p "파일 이름 일괄 변경"
 ```
 
 > **보안 주의**: `bypassPermissions`는 모든 보안 확인 절차를 건너뛰므로, 반드시 샌드박스 환경에서만 사용해야 합니다.
@@ -98,13 +98,13 @@ claude --permission-mode bypassPermissions -p "批量重命名文件"
 셸 스크립트, Makefile, npm scripts에서 Claude를 호출할 때의 핵심은 `-p` 플래그로 비대화형 출력을 사용하는 것입니다.
 
 ```bash
-# 管道输入 + JSON 输出，方便 jq 解析
-cat error.log | claude -p "分析根因" --output-format json | jq '.result'
+# 파이프 입력 + JSON 출력으로 jq 파싱에 편리
+cat error.log | claude -p "근본 원인 분석" --output-format json | jq '.result'
 
-# 限制轮次和预算，防止跑飞
-claude -p --max-turns 3 --max-budget-usd 1.00 "review 这段代码"
+# 턴 수와 예산을 제한해 폭주 방지
+claude -p --max-turns 3 --max-budget-usd 1.00 "이 코드를 리뷰해 줘"
 
-# 结构化输出，用 JSON Schema 约束格式
+# 구조화된 출력, JSON Schema로 형식 강제
 claude -p --json-schema '{
   "type": "object",
   "properties": {
@@ -112,10 +112,10 @@ claude -p --json-schema '{
     "issues": {"type": "array", "items": {"type": "string"}}
   },
   "required": ["score", "issues"]
-}' "给代码质量打分"
+}' "코드 품질 점수를 매겨 줘"
 
-# bare 模式 —— 跳过 hooks/plugins/MCP，启动更快
-claude --bare -p "生成 commit message"
+# bare 모드 — hooks/plugins/MCP를 건너뛰어 더 빠르게 시작
+claude --bare -p "commit message 생성"
 ```
 
 | 출력 형식 | 용도 | 설명 |
@@ -131,14 +131,14 @@ claude --bare -p "生成 commit message"
 GitHub Actions나 GitLab CI에서 Claude를 실행할 때의 핵심 요건은 무인 실행(비대화형), 안전장치 확보, 재시도 가능성입니다.
 
 ```bash
-# CI 专用命令模板（直接抄）
+# CI 전용 명령 템플릿 (바로 복사해 사용)
 claude -p \
   --output-format json \
   --max-turns 5 \
   --max-budget-usd 5.00 \
   --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read" \
   --fallback-model sonnet \
-  "检查代码质量，输出 JSON 报告"
+  "코드 품질을 검사하고 JSON 리포트를 출력해 줘"
 ```
 
 옵션별 설명:
@@ -152,13 +152,13 @@ claude -p \
 **사전 점검**:
 
 ```bash
-# 确认登录状态（退出码 0 = 已登录）
+# 로그인 상태 확인 (종료 코드 0 = 로그인됨)
 claude auth status
 
-# 健康检查
+# 상태 점검 (Health Check)
 claude doctor
 
-# CI 环境注入 MCP 配置（严格模式，只加载指定配置）
+# CI 환경에 MCP 설정 주입 (엄격 모드, 지정한 설정만 로드)
 claude -p --mcp-config ./ci-mcp.json --strict-mcp-config "query"
 ```
 
@@ -169,16 +169,16 @@ claude -p --mcp-config ./ci-mcp.json --strict-mcp-config "query"
 기능 개발과 긴급 핫픽스처럼 여러 작업을 동시에 진행할 때는 서로 간섭하지 않는 격리된 작업 환경이 필요합니다.
 
 ```bash
-# 开一个隔离 worktree 做新功能
+# 격리된 worktree를 열어 새 기능 개발
 claude --worktree feature-auth
 
-# 另开一个修 bug
+# 버그 수정용 worktree 별도 생성
 claude --worktree hotfix-123
 
-# 不指定名称，自动生成
+# 이름을 지정하지 않으면 자동 생성
 claude --worktree
 
-# 加额外目录上下文（比如共享库）
+# 추가 디렉터리 컨텍스트 포함 (예: 공용 라이브러리)
 claude --worktree feature-auth --add-dir ../shared-libs
 ```
 
@@ -191,19 +191,19 @@ claude --worktree feature-auth --add-dir ../shared-libs
 Claude가 특정 스타일이나 규칙에 따라 작업하도록 지시하거나, 외부 도구와 연결할 때 사용합니다.
 
 ```bash
-# 追加编码规范（推荐，保留内置能力）
+# 코딩 컨벤션 추가 (권장, 내장 기능 유지)
 claude --append-system-prompt "Always use TypeScript strict mode"
 
-# 从文件加载团队规范
+# 파일에서 팀 컨벤션 로드
 claude --append-system-prompt-file ./team-conventions.md
 
-# 指定 MCP 配置文件
+# MCP 설정 파일 지정
 claude --mcp-config ./mcp-servers.json
 
-# 严格模式：只用指定的 MCP，忽略其他配置
+# 엄격 모드: 지정한 MCP만 사용하고 다른 설정은 무시
 claude --mcp-config ./mcp.json --strict-mcp-config "query"
 
-# 加载本地插件测试
+# 로컬 플러그인 로드 테스트
 claude --plugin-dir ./my-plugin
 ```
 
@@ -216,20 +216,20 @@ claude --plugin-dir ./my-plugin
 명령어가 의도대로 동작하지 않거나 출력 결과가 이상해 내부 동작을 확인해야 할 때 사용합니다.
 
 ```bash
-# 看完整思考过程
+# 전체 사고 과정 확인
 claude --verbose
 
-# 调试模式，看底层 API 通信（可按类别过滤）
+# 디버그 모드, 하위 API 통신 확인 (카테고리별 필터링 가능)
 claude --debug -p "test"
 claude --debug "api,hooks" -p "test"
 
-# 调试日志写入文件
+# 디버그 로그를 파일로 기록
 claude --debug-file ./claude-debug.log -p "test"
 
-# 健康检查（检查自动更新、MCP 服务器等）
+# 상태 점검 (자동 업데이트, MCP 서버 등 확인)
 claude doctor
 
-# 查看认证状态
+# 인증 상태 확인
 claude auth status
 ```
 

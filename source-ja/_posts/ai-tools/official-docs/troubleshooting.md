@@ -34,12 +34,12 @@ Troubleshooting ページは Claude Code 公式のトラブルシューティン
 現在、公式では**ネイティブインストール（Native Installation）が強く推奨**されています。npm や Node.js に依存しないインストール方式で、ワンライナーコマンドを実行するだけで完了し、インストールスクリプトが OS と CPU アーキテクチャを自動判別します。
 
 ```bash
-# macOS / Linux / WSL 原生安装
+# macOS / Linux / WSL ネイティブインストール
 curl -fsSL https://claude.ai/install.sh | bash
 ```
 
 ```powershell
-# Windows PowerShell 原生安装
+# Windows PowerShell ネイティブインストール
 irm https://claude.ai/install.ps1 | iex
 ```
 
@@ -62,7 +62,7 @@ claude /migrate
 **WSL の落とし穴**：WSL 環境では、OS 判定ミス、Node が見つからない、nvm のバージョン競合といった特有のインストール問題が発生しがちです。主な原因は、WSL がデフォルトで Windows 側の PATH を引き継ぐため、Linux 版より Windows 版の nvm/npm が優先されてしまうことにあります。対処法として、シェル設定ファイルで nvm が確実に読み込まれるようにします。
 
 ```bash
-# 添加到 ~/.bashrc 或 ~/.zshrc
+# ~/.bashrc または ~/.zshrc に追加
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
 [ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
@@ -94,14 +94,14 @@ claude
 **検索が機能しない**：これは非常に多く見られるトラブルです。Claude Code の検索機能、`@file` 参照、カスタムエージェント、カスタムスラッシュコマンドはいずれも ripgrep に依存しています。検索に異常がある場合は、システムレベルで ripgrep をインストールし、環境変数を設定してください。
 
 ```bash
-# 各平台安装 ripgrep
+# 各プラットフォームでの ripgrep インストール
 brew install ripgrep        # macOS
 sudo apt install ripgrep    # Ubuntu/Debian
 winget install BurntSushi.ripgrep.MSVC  # Windows
 ```
 
 ```bash
-# 告诉 Claude Code 使用系统 ripgrep 而非内置版本
+# 組み込み版ではなくシステムの ripgrep を使用するよう Claude Code に指示
 export USE_BUILTIN_RIPGREP=0
 ```
 
@@ -149,7 +149,7 @@ Windows の IDE 統合に関する問題を公式へ報告する際は、以下�
 私の環境では、シェル設定ファイルにプロキシ用の環境変数を設定しています。
 
 ```bash
-# ~/.zshrc 或 ~/.bashrc 中添加
+# ~/.zshrc または ~/.bashrc に追加
 export HTTP_PROXY=http://127.0.0.1:7890
 export HTTPS_PROXY=http://127.0.0.1:7890
 ```

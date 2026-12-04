@@ -30,9 +30,9 @@ Claude에게 프로젝트 내 "불필요한 파일"을 정리해 달라고 요�
 **긴급 복구**: 다행히 이전에 커밋해 둔 상태여서 명령어 한 줄로 되살릴 수 있었습니다.
 
 ```bash
-# 恢复被误删的文件或目录
+# 실수로 삭제한 파일이나 디렉터리 복구
 git restore path/to/deleted-file
-# 或者恢复整个目录
+# 또는 디렉터리 전체 복구
 git restore path/to/deprecated-config/
 ```
 
@@ -61,8 +61,8 @@ git restore path/to/deprecated-config/
 동시에 `CLAUDE.md`에도 명확한 필수 규칙을 한 줄 추가합니다.
 
 ```yaml
-# CLAUDE.md 中加入：
-- 不可逆操作必须确认（删除、覆写不可恢复的内容）
+# CLAUDE.md에 추가:
+- 되돌릴 수 없는 작업은 반드시 확인 요청 (삭제, 복구 불가능한 덮어쓰기)
 ```
 
 ### 실패 2: 엉뚱한 프로젝트 디렉터리에서 작업한 경우
@@ -72,15 +72,15 @@ git restore path/to/deprecated-config/
 **재발 방지**: `CLAUDE.md` 최상단에 프로젝트 이름을 명시해 두면, Claude가 시작할 때 이를 읽고 반복적으로 인지하게 됩니다.
 
 ```yaml
-# CLAUDE.md 开头：
-# 项目名称：小河马的博客（hippo0913.github.io）
-# 本地路径：~/hippo/blog/hippo0913.github.io
+# CLAUDE.md 상단:
+# 프로젝트 이름: Hippo의 기술 블로그 (hippo0913.github.io)
+# 로컬 경로: ~/hippo/blog/hippo0913.github.io
 ```
 
 또한 Claude를 실행하기 전에 현재 디렉터리를 먼저 확인하는 습관을 들이는 것이 좋습니다.
 
 ```bash
-# 确认当前目录再启动 claude
+# 현재 디렉터리를 확인한 후 claude 실행
 pwd && ls package.json _config.yml 2>/dev/null && claude
 ```
 
@@ -97,21 +97,21 @@ pwd && ls package.json _config.yml 2>/dev/null && claude
 **핵심 명령어**:
 
 ```bash
-# 上下文 50-70%：压缩，保留关键信息
+# 컨텍스트 50-70%: 압축하여 핵심 정보 유지
 /compact
 
-# 上下文超过 70%：直接清空，开新会话
+# 컨텍스트 70% 초과: 즉시 비우고 새 세션 시작
 /clear
 ```
 
 또 하나의 실용적인 습관은 **프롬프트에 전체 파일 경로를 명시하는 것**입니다. 다음 예시를 비교해 보겠습니다.
 
 ```bash
-# 容易出错：只说"改那个配置文件"
-"把配置文件里的端口改成 8080"
+# 오류 발생 쉬움: "그 설정 파일 고쳐 줘"처럼 모호하게 지시
+"설정 파일의 포트를 8080으로 바꿔 줘"
 
-# 不容易出错：带完整路径
-"修改 /home/user/hippo/blog/hippo0913.github.io/_config.yml，把 port 从 4000 改成 8080"
+# 오류 방지: 전체 경로를 명시
+"/home/user/hippo/blog/hippo0913.github.io/_config.yml 파일에서 port를 4000에서 8080으로 수정해 줘"
 ```
 
 ### 실패 4: Claude가 무한 루프에 빠진 경우
@@ -121,8 +121,8 @@ Claude에게 실패한 테스트를 고쳐 달라고 했더니, 검색 → 수�
 **재발 방지**: 실행 시 최대 턴 수 상한을 지정합니다.
 
 ```bash
-# 限制单次非交互任务最多 10 轮工具调用（--max-turns 需配合 -p 使用）
-claude -p --max-turns 10 "修复 src/auth.test.ts 的测试失败"
+# 단일 비대화형 작업의 도구 호출을 최대 10턴으로 제한 (--max-turns는 -p와 함께 사용)
+claude -p --max-turns 10 "src/auth.test.ts의 테스트 실패를 수정해 줘"
 ```
 
 동시에 프롬프트에서도 코드를 고치기 전에 먼저 원인 분석부터 하도록 유도합니다.
@@ -145,13 +145,13 @@ Claude에게 Feishu 알림 스크립트 작성을 맡겼더니, webhook URL을 �
 **잘못된 예시 vs 올바른 예시**:
 
 ```javascript
-// 错误：硬编码 webhook 地址
+// 잘못된 예: webhook 주소 하드코딩
 const FEISHU_WEBHOOK = "https://open.feishu.cn/open-apis/bot/v2/hook/xxxxxxxx";
 
-// 正确：从环境变量读取
+// 올바른 예: 환경 변수에서 읽기
 const FEISHU_WEBHOOK = process.env.FEISHU_WEBHOOK_URL;
 if (!FEISHU_WEBHOOK) {
-  console.error("缺少环境变量 FEISHU_WEBHOOK_URL");
+  console.error("환경 변수 FEISHU_WEBHOOK_URL이 누락되었습니다");
   process.exit(1);
 }
 ```
@@ -159,17 +159,17 @@ if (!FEISHU_WEBHOOK) {
 **`CLAUDE.md`에 명시하는 보안 규칙**: Claude가 알아서 주의하기를 기대하기보다 규칙을 명확히 적어 두는 편이 훨씬 안전합니다.
 
 ```yaml
-## 安全规则
-- 所有密钥、token、webhook URL 必须放在环境变量中，禁止硬编码
-- 禁止将 .env、credentials.json 等文件加入 git
-- 推送前必须检查 git diff，确认没有敏感信息
+## 보안 규칙
+- 모든 키, token, webhook URL은 반드시 환경 변수에 보관하고 하드코딩 금지
+- .env, credentials.json 등의 파일을 git에 추가 금지
+- 푸시 전 반드시 git diff를 확인해 민감한 정보 포함 여부 점검
 ```
 
 **푸시 전 점검 명령어**:
 
 ```bash
-# 推送前检查最近的改动是否包含敏感信息
-git --no-pager diff HEAD~1 | grep -iE '(api_key|secret|token|password|webhook)' && echo "WARNING: 可能包含敏感信息！" || echo "OK"
+# 푸시 전 최근 변경 사항에 민감한 정보가 포함되었는지 검사
+git --no-pager diff HEAD~1 | grep -iE '(api_key|secret|token|password|webhook)' && echo "WARNING: 민감한 정보가 포함되어 있을 수 있습니다!" || echo "OK"
 ```
 
 ---
@@ -206,9 +206,9 @@ Subagent로 글 20편의 리라이팅을 병렬 처리하던 중, 일부 에이�
 **예방 방안 3: 배치 단위 분할 실행**:
 
 ```bash
-# 分批执行，每批 3 个，避免速率限制
+# 속도 제한을 피하기 위해 3개씩 배치로 분할 실행
 for i in {1..7}; do
-  claude -p --max-turns 15 "处理第 $i 批文章重写，参考 .claude/progress.json"
+  claude -p --max-turns 15 "$i번째 배치 글 재작성 처리, .claude/progress.json 참고"
   sleep 60
 done
 ```

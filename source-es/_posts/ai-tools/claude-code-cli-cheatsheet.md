@@ -24,20 +24,20 @@ cover: /img/covers/claude-core.webp
 Abre la terminal para programar y elige el modo de inicio según lo que necesites:
 
 ```bash
-# 1. 随便聊聊，探索代码
+# 1. Conversación libre para explorar el código
 claude
 
-# 2. 带着问题启动，直奔主题
-claude "分析这个项目的认证模块"
+# 2. Iniciar con una pregunta directa al grano
+claude "Analiza el módulo de autenticación de este proyecto"
 
-# 3. 接着上次聊
+# 3. Continuar la conversación anterior
 claude -c
 
-# 4. 恢复特定会话（需要之前用 -n 命名过）
-claude -r "auth-refactor" "继续完成认证模块"
+# 4. Reanudar una sesión específica (requiere haberla nombrado antes con -n)
+claude -r "auth-refactor" "Continúa completando el módulo de autenticación"
 
-# 5. 快速提问就走
-claude -p "这个函数干嘛的"
+# 5. Consulta rápida y salir
+claude -p "¿Qué hace esta función?"
 ```
 
 > **Buen hábito**: asigna un nombre a las sesiones importantes con `-n` para retomarlas fácilmente después con `-r`. Por ejemplo, `claude -n "auth-refactor"`.
@@ -49,17 +49,17 @@ claude -p "这个函数干嘛的"
 Cada tarea requiere un nivel distinto de esfuerzo analítico: usa un modelo rápido en consultas simples para ahorrar tokens y reserva un modelo potente para decisiones complejas donde prima la calidad.
 
 ```bash
-# 简单查询，快速响应
-claude -p --effort low "这个变量名合理吗"
+# Consulta simple, respuesta rápida
+claude -p --effort low "¿Es razonable el nombre de esta variable?"
 
-# 日常开发（默认级别）
+# Desarrollo diario (nivel predeterminado)
 claude --effort medium
 
-# 复杂重构，深度思考
-claude --effort high "重构认证模块，确保向后兼容"
+# Refactorización compleja, razonamiento profundo
+claude --effort high "Refactoriza el módulo de autenticación asegurando retrocompatibilidad"
 
-# 最强推理，用 Opus 开满
-claude --model opus --effort max "分析这个微服务的拆分方案"
+# Máximo razonamiento, con Opus al límite
+claude --model opus --effort max "Analiza el plan de división de este microservicio"
 ```
 
 | Nivel de `effort` | Escenario recomendado | Descripción |
@@ -76,17 +76,17 @@ claude --model opus --effort max "分析这个微服务的拆分方案"
 ¿Te interrumpen constantemente los avisos de confirmación de permisos en desarrollo local? Elige la estrategia que mejor se ajuste a tu escenario.
 
 ```bash
-# 预授权只读操作，日常开发基本不弹窗
+# Preautorizar operaciones de solo lectura para evitar confirmaciones en el desarrollo diario
 claude --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read" "Glob" "Grep"
 
-# 只读审查模式，禁止编辑文件
+# Modo de revisión de solo lectura, prohíbe editar archivos
 claude --disallowedTools "Edit" "Write" "Bash(npm publish *)"
 
-# Plan 模式 —— 只看不动，先出方案
+# Modo Plan: solo observar sin modificar, proponer el plan primero
 claude --permission-mode plan
 
-# 全自动（仅限 Docker/CI 等受控环境！）
-claude --permission-mode bypassPermissions -p "批量重命名文件"
+# Totalmente automático (¡solo para entornos controlados como Docker/CI!)
+claude --permission-mode bypassPermissions -p "Renombrar archivos por lotes"
 ```
 
 > **Aviso de seguridad**: `bypassPermissions` omite todas las confirmaciones de seguridad; úsalo únicamente en entornos aislados (sandbox).
@@ -98,13 +98,13 @@ claude --permission-mode bypassPermissions -p "批量重命名文件"
 Para invocar a Claude desde scripts de shell, `Makefile` o `npm scripts`, la clave está en usar `-p` para obtener una salida no interactiva.
 
 ```bash
-# 管道输入 + JSON 输出，方便 jq 解析
-cat error.log | claude -p "分析根因" --output-format json | jq '.result'
+# Entrada por pipe + salida JSON para facilitar el análisis con jq
+cat error.log | claude -p "Analiza la causa raíz" --output-format json | jq '.result'
 
-# 限制轮次和预算，防止跑飞
-claude -p --max-turns 3 --max-budget-usd 1.00 "review 这段代码"
+# Limitar turnos y presupuesto para evitar ejecuciones descontroladas
+claude -p --max-turns 3 --max-budget-usd 1.00 "Revisa este código"
 
-# 结构化输出，用 JSON Schema 约束格式
+# Salida estructurada, restringiendo el formato con JSON Schema
 claude -p --json-schema '{
   "type": "object",
   "properties": {
@@ -112,10 +112,10 @@ claude -p --json-schema '{
     "issues": {"type": "array", "items": {"type": "string"}}
   },
   "required": ["score", "issues"]
-}' "给代码质量打分"
+}' "Evalúa la calidad del código"
 
-# bare 模式 —— 跳过 hooks/plugins/MCP，启动更快
-claude --bare -p "生成 commit message"
+# Modo bare: omite hooks/plugins/MCP para un inicio más rápido
+claude --bare -p "Genera el commit message"
 ```
 
 | Formato de salida | Uso | Descripción |
@@ -131,14 +131,14 @@ claude --bare -p "生成 commit message"
 Al ejecutar Claude en GitHub Actions o GitLab CI, los requisitos esenciales son: cero interacción, mecanismos de respaldo y capacidad de reintento.
 
 ```bash
-# CI 专用命令模板（直接抄）
+# Plantilla de comando dedicada para CI (lista para copiar)
 claude -p \
   --output-format json \
   --max-turns 5 \
   --max-budget-usd 5.00 \
   --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read" \
   --fallback-model sonnet \
-  "检查代码质量，输出 JSON 报告"
+  "Revisa la calidad del código y genera un informe en JSON"
 ```
 
 Explicación línea por línea:
@@ -152,13 +152,13 @@ Explicación línea por línea:
 **Comprobaciones previas**:
 
 ```bash
-# 确认登录状态（退出码 0 = 已登录）
+# Verificar estado de sesión (código de salida 0 = sesión iniciada)
 claude auth status
 
-# 健康检查
+# Comprobación de estado (health check)
 claude doctor
 
-# CI 环境注入 MCP 配置（严格模式，只加载指定配置）
+# Inyectar configuración MCP en entorno CI (modo estricto, solo carga la configuración especificada)
 claude -p --mcp-config ./ci-mcp.json --strict-mcp-config "query"
 ```
 
@@ -169,16 +169,16 @@ claude -p --mcp-config ./ci-mcp.json --strict-mcp-config "query"
 Cuando trabajas en varias tareas a la vez (desarrollo de una funcionalidad + corrección urgente), necesitas entornos aislados que no interfieran entre sí.
 
 ```bash
-# 开一个隔离 worktree 做新功能
+# Abrir un worktree aislado para desarrollar una nueva funcionalidad
 claude --worktree feature-auth
 
-# 另开一个修 bug
+# Abrir otro para corregir un bug
 claude --worktree hotfix-123
 
-# 不指定名称，自动生成
+# Sin especificar nombre, se genera automáticamente
 claude --worktree
 
-# 加额外目录上下文（比如共享库）
+# Añadir contexto de directorio adicional (por ejemplo, librerías compartidas)
 claude --worktree feature-auth --add-dir ../shared-libs
 ```
 
@@ -191,19 +191,19 @@ claude --worktree feature-auth --add-dir ../shared-libs
 Adapta Claude a un estilo de trabajo concreto o conéctalo con herramientas externas.
 
 ```bash
-# 追加编码规范（推荐，保留内置能力）
+# Anexar estándares de codificación (recomendado, conserva las capacidades integradas)
 claude --append-system-prompt "Always use TypeScript strict mode"
 
-# 从文件加载团队规范
+# Cargar normas del equipo desde un archivo
 claude --append-system-prompt-file ./team-conventions.md
 
-# 指定 MCP 配置文件
+# Especificar archivo de configuración MCP
 claude --mcp-config ./mcp-servers.json
 
-# 严格模式：只用指定的 MCP，忽略其他配置
+# Modo estricto: usar solo el MCP especificado e ignorar otras configuraciones
 claude --mcp-config ./mcp.json --strict-mcp-config "query"
 
-# 加载本地插件测试
+# Cargar un plugin local para pruebas
 claude --plugin-dir ./my-plugin
 ```
 
@@ -216,20 +216,20 @@ claude --plugin-dir ./my-plugin
 Cuando un comando no funciona, la salida no es la esperada o necesitas inspeccionar los detalles internos.
 
 ```bash
-# 看完整思考过程
+# Ver el proceso de razonamiento completo
 claude --verbose
 
-# 调试模式，看底层 API 通信（可按类别过滤）
+# Modo depuración para ver la comunicación API subyacente (filtrable por categoría)
 claude --debug -p "test"
 claude --debug "api,hooks" -p "test"
 
-# 调试日志写入文件
+# Escribir registros (logs) de depuración en un archivo
 claude --debug-file ./claude-debug.log -p "test"
 
-# 健康检查（检查自动更新、MCP 服务器等）
+# Comprobación de estado (verifica actualizaciones automáticas, servidores MCP, etc.)
 claude doctor
 
-# 查看认证状态
+# Consultar estado de autenticación
 claude auth status
 ```
 

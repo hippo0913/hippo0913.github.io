@@ -132,11 +132,11 @@ VS Code 使用者可以直接在擴充功能市集搜尋「Claude Code」安裝�
 在受限的網路環境中直接執行官方腳本經常會逾時，解決方法是透過代理伺服器，或手動下載腳本後再執行：
 
 ```bash
-# 代理方式（如果有代理）
+# 代理方式（如果有代理伺服器）
 export https_proxy=http://127.0.0.1:7890
 curl -fsSL https://claude.ai/install.sh | bash
 
-# 或者直接浏览器下载 install.sh，然后本地执行
+# 或者直接用瀏覽器下載 install.sh，然後在本機執行
 bash ~/Downloads/install.sh
 ```
 

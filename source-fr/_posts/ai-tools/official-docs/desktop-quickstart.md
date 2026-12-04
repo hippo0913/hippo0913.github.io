@@ -47,7 +47,7 @@ Cet article se concentre sur l'onglet **Code**, qui correspond au cœur des usag
 # macOS / Linux
 npm install -g @anthropic-ai/claude-code
 
-# macOS 也可以用 Homebrew
+# Sur macOS, Homebrew peut également être utilisé
 brew install claude-code
 ```
 
@@ -200,10 +200,10 @@ Ce que fait cette configuration : elle lance `yarn dev`, écoute sur le port `40
 La première fois que j'ai ouvert deux sessions parallèles, j'ai vu que le code différait d'un onglet à l'autre et j'ai cru à un bug. En réalité, Desktop assure l'isolation de session grâce à Git worktree — chaque session travaille dans son propre worktree :
 
 ```bash
-# 查看当前 worktree 列表
+# Afficher la liste des worktrees actuels
 git worktree list
 
-# 输出示例：
+# Exemple de sortie :
 # /home/user/project                  abc123 [master]
 # /home/user/project/.claude/worktrees/xyz789  xyz789-feature
 # /home/user/project/.claude/worktrees/def456  def456-bugfix

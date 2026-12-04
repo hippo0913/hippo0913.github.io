@@ -226,7 +226,7 @@ Python コードを 1 行も実行することなく、`literal()` が変数代�
 ```python
 def extract_command(payload, protocol):
     if not isinstance(payload, dict):
-        raise ValueError("Hook 输入必须是 JSON 对象。")
+        raise ValueError("Hook 入力は JSON オブジェクトである必要があります。")
     if protocol == "agy":
         args = payload.get("toolCall", {}).get("args", {})
         command = args.get("CommandLine") if isinstance(args, dict) else None
@@ -234,7 +234,7 @@ def extract_command(payload, protocol):
         tool_input = payload.get("tool_input")
         command = tool_input.get("command") if isinstance(tool_input, dict) else None
     if not isinstance(command, str):
-        raise ValueError("无法解析命令 Hook 输入，拒绝放行。")
+        raise ValueError("コマンド Hook 入力を解析できないため、実行を拒否します。")
     return command
 
 
@@ -269,7 +269,7 @@ def run_protocol(protocol):
 
 ```python
 def fingerprint(root):
-    """只比较排序后的相对文件路径，同数量改名也能识别。"""
+    """ソート済み相対ファイルパスのみを比較し、件数が同じリネームも検知する。"""
     entries = []
     for directory, dirs, files in os.walk(root / "docs", followlinks=False):
         base = Path(directory)
@@ -289,7 +289,7 @@ def synchronize(root, runner_root=None):
     cache.mkdir(parents=True, exist_ok=True)
     state_path = cache / "state.json"
     with (cache / "sync.lock").open("a") as lock:
-        # 5s 非阻塞轮询获取排他锁...
+        # 5 秒間ノンブロッキングポーリングで排他ロックを取得...
         before = fingerprint(root)
         try:
             state = json.loads(state_path.read_text())
@@ -301,9 +301,9 @@ def synchronize(root, runner_root=None):
 
         result = subprocess.run(["bash", str(runner_root / "scripts/docs-sync.sh")], cwd=root, capture_output=True, text=True, timeout=40)
         if result.returncode:
-            raise RuntimeError(f"文档生成命令退出码 {result.returncode}")
+            raise RuntimeError(f"ドキュメント生成コマンドの終了コード {result.returncode}")
         if fingerprint(root) != before:
-            raise RuntimeError("同步期间文档发生变化，需要重新同步")
+            raise RuntimeError("同期中にドキュメントが変更されたため、再同期が必要です")
 
         pending = state_path.with_suffix(".tmp")
         pending.write_text(json.dumps(expected) + "\n")
@@ -401,14 +401,14 @@ source = "default"
 これを 11 行の Node ESM ラッパー `.agent/plugins/local-k3s-mcp/mcp-redis.mjs` で綺麗に回避します。起動時は環境変数で URL を渡し、Node プロセスに入った直後にメモリ上で `process.argv` を上書きしてすぐ `delete process.env.APP_REDIS_URL` を実行し、そのうえで本来のエントリモジュールを動的 `import` します。
 
 ```javascript
-// 上游 Redis MCP 仅支持通过 argv 传入 URL；
-// 在 Node 进程内注入后立即清除环境变量，避免凭据暴露在 OS 进程参数中。
+// 上流の Redis MCP は argv 経由での URL 渡しのみに対応；
+// Node プロセス内で注入直後に環境変数を消去し、OS プロセス引数への認証情報露出を防ぐ。
 import { pathToFileURL } from 'node:url'
 
 const entry = process.env.APP_REDIS_ENTRY
 const url = process.env.APP_REDIS_URL
 if (!entry || !url) {
-  throw new Error('请通过 .agent/plugins/local-k3s-mcp/launcher.py redis 启动')
+  throw new Error('.agent/plugins/local-k3s-mcp/launcher.py redis 経由で起動してください')
 }
 process.argv = [process.execPath, entry, url]
 delete process.env.APP_REDIS_URL
@@ -429,7 +429,7 @@ Node 内部の `process.argv` を書き換えても **OS 側の `/proc/<pid>/cmd
 
 ```python
 #!/usr/bin/env python3
-"""启动本机 K3s 的只读 PostgreSQL / Redis MCP 服务：凭据不入 Git、不进进程参数、不漏 stderr。"""
+"""ローカル K3s の読み取り専用 PostgreSQL / Redis MCP サーバーを起動：認証情報を Git・プロセス引数・stderr に漏らさない。"""
 import argparse, importlib.util, json, os, shutil, sys
 from pathlib import Path
 from urllib.parse import quote
@@ -458,7 +458,7 @@ def load_host_port(service_name, default_port):
 def load_secrets():
     secrets_path = ROOT / "tmp/k8s-local/secrets.json"
     if not secrets_path.is_file():
-        raise ValueError("缺少本机 K3s 私有凭据 tmp/k8s-local/secrets.json")
+        raise ValueError("ローカル K3s プライベート認証情報 tmp/k8s-local/secrets.json が見つかりません")
     return json.loads(secrets_path.read_text(encoding="utf-8"))
 
 
@@ -468,11 +468,11 @@ def launch_config(name):
     package_root = install_dir / "node_modules" / package
     pkg_json = package_root / "package.json"
     if not pkg_json.is_file() or json.loads(pkg_json.read_text(encoding="utf-8")).get("version") != version:
-        raise ValueError(f"请先在 {install_dir} 安装固定版本 {package}@{version}")
+        raise ValueError(f"先に {install_dir} へ固定バージョン {package}@{version} をインストールしてください")
 
     node = shutil.which("node")
     if not node:
-        raise ValueError("Node.js 不可用")
+        raise ValueError("Node.js が利用できません")
 
     address, secrets = load_lan_address(), load_secrets()
     env = os.environ.copy()
@@ -502,14 +502,14 @@ def main():
     try:
         command, env = launch_config(args.server)
         if args.check:
-            print(f"{args.server}: K3s MCP 启动配置就绪（凭据已脱敏，未泄露至参数）")
+            print(f"{args.server}: K3s MCP 起動設定の準備完了（認証情報はマスク済み、引数への漏洩なし）")
             return 0
-        # 上游服务端可能在 stderr 打印连接串，启动前重定向避免泄露凭据。
+        # 上流サーバーが stderr に接続文字列を出力する可能性があるため、起動前にリダイレクトして認証情報漏洩を防ぐ。
         with open(os.devnull, "w", encoding="utf-8") as sink:
             os.dup2(sink.fileno(), 2)
         os.execvpe(command[0], command, env)
     except (OSError, ValueError, KeyError) as error:
-        print(f"{args.server}: 启动配置失败（{error}）", file=sys.stderr)
+        print(f"{args.server}: 起動設定に失敗しました（{error}）", file=sys.stderr)
         return 1
 
 

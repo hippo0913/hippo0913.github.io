@@ -67,8 +67,8 @@ Sobre las herramientas base existen cuatro capas de extensión: **Skills** (habi
 Claude Code utiliza los modelos Claude para comprender el código y razonar sobre las tareas. Existen varios modelos disponibles, cada uno con sus ventajas: **Sonnet** ofrece un gran rendimiento en la mayoría de las tareas de programación, mientras que **Opus** proporciona una mayor capacidad de razonamiento para decisiones arquitectónicas complejas.
 
 ```bash
-claude --model <name>    # 启动时指定模型
-/model                   # 会话中切换模型
+claude --model <name>    # Especificar el modelo al iniciar
+/model                   # Cambiar de modelo durante la sesión
 ```
 
 > hippo: Para el trabajo diario basta con Sonnet; cuando enfrentes refactorizaciones complejas o diseño de arquitectura, cambia a Opus: ofrece una mejor relación costo-beneficio.
@@ -103,16 +103,16 @@ En cuanto a interfaces, además de la terminal, existen la aplicación de escrit
 **Las sesiones son independientes**: cada nueva sesión comienza con una ventana de contexto limpia, sin historial de conversaciones previas. La persistencia entre sesiones se apoya en dos mecanismos: **CLAUDE.md** (archivo de reglas del proyecto) y la **memoria automática** (las primeras 200 líneas o 25 KB de `MEMORY.md`, lo que ocurra primero, cargadas automáticamente al iniciar sesión).
 
 ```bash
-# 会话恢复与分叉
-claude --continue              # 恢复同 ID 会话
-claude --resume                # 同上
-claude --continue --fork-session  # 分叉为新 ID，保留历史但互不干扰
+# Reanudación y bifurcación de sesiones
+claude --continue              # Reanudar la sesión con el mismo ID
+claude --resume                # Igual que arriba
+claude --continue --fork-session  # Bifurcar a un nuevo ID manteniendo el historial sin interferencias
 
-# 上下文管理
-/context                       # 查看上下文占用
-/compact                       # 手动压缩
-/compact focus on the API changes  # 带焦点压缩，保留指定内容
-/mcp                            # 查看 MCP server 的上下文成本
+# Gestión de contexto
+/context                       # Ver el uso actual del contexto
+/compact                       # Compactación manual
+/compact focus on the API changes  # Compactar con enfoque para conservar contenido específico
+/mcp                            # Ver el costo de contexto de los servidores MCP
 ```
 
 **Trabajo entre ramas:** cada conversación de Claude Code es una sesión vinculada al directorio actual. Al reanudar, solo verás las sesiones de ese directorio. Claude observa los archivos de la rama activa: al cambiar de rama cambian los archivos, pero el historial de conversación se mantiene y Claude sigue recordando lo discutido anteriormente.
@@ -150,7 +150,7 @@ Los **puntos de control (checkpoints)** son el botón de «deshacer» de Claude 
 | **Modo automático** | Automático | Automático | Vista previa de investigación, alto riesgo |
 
 ```json
-// .claude/settings.json - 允许特定命令免确认
+// .claude/settings.json - permitir comandos específicos sin confirmación
 {
   "permissions": {
     "allow": [
@@ -163,10 +163,10 @@ Los **puntos de control (checkpoints)** son el botón de «deshacer» de Claude 
 ```
 
 ```bash
-# 命令行指定权限模式
+# Especificar el modo de permisos desde la línea de comandos
 claude --permission-mode plan      # Plan Mode
-claude --permission-mode accept    # 自动接受编辑
-claude --permission-mode default   # 默认
+claude --permission-mode accept    # Aceptar ediciones automáticamente
+claude --permission-mode default   # Predeterminado
 ```
 
 La configuración de permisos tiene tres niveles de alcance: nivel de organización (`~/.claude/settings.json`) < nivel de proyecto (`.claude/settings.json`) < línea de comandos (`--permission-mode`), donde el nivel posterior sobrescribe al anterior.

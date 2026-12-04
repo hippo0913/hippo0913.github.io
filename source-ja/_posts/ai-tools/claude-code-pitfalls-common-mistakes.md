@@ -30,9 +30,9 @@ Claude Code を数か月使い込む中で、私は 6 パターンの典型的�
 **緊急リカバリ**：幸い直前にコミットしていたため、コマンド 1 本で復旧できました。
 
 ```bash
-# 恢复被误删的文件或目录
+# 誤削除したファイルやディレクトリを復元
 git restore path/to/deleted-file
-# 或者恢复整个目录
+# またはディレクトリ全体を復元
 git restore path/to/deprecated-config/
 ```
 
@@ -61,8 +61,8 @@ git restore path/to/deprecated-config/
 あわせて CLAUDE.md にも強制ルールを 1 行追記しておきます。
 
 ```yaml
-# CLAUDE.md 中加入：
-- 不可逆操作必须确认（删除、覆写不可恢复的内容）
+# CLAUDE.md に追記：
+- 不可逆な操作は必ず確認する（削除、復元不能な上書きなど）
 ```
 
 ### トラブル 2：間違ったプロジェクトディレクトリで作業してしまう
@@ -72,15 +72,15 @@ git restore path/to/deprecated-config/
 **予防策**：CLAUDE.md の冒頭にプロジェクト名を明記しておきます。Claude は起動時にそれを読み込み、やり取りの中でも繰り返し意識するようになります。
 
 ```yaml
-# CLAUDE.md 开头：
-# 项目名称：小河马的博客（hippo0913.github.io）
-# 本地路径：~/hippo/blog/hippo0913.github.io
+# CLAUDE.md の冒頭：
+# プロジェクト名：Hippoの技術ブログ（hippo0913.github.io）
+# ローカルパス：~/hippo/blog/hippo0913.github.io
 ```
 
 さらに、Claude を起動する前にカレントディレクトリを確認する習慣もつけておきましょう。
 
 ```bash
-# 确认当前目录再启动 claude
+# カレントディレクトリを確認してから claude を起動
 pwd && ls package.json _config.yml 2>/dev/null && claude
 ```
 
@@ -97,21 +97,21 @@ pwd && ls package.json _config.yml 2>/dev/null && claude
 **基本操作**：
 
 ```bash
-# 上下文 50-70%：压缩，保留关键信息
+# コンテキスト 50-70%：圧縮して重要情報を保持
 /compact
 
-# 上下文超过 70%：直接清空，开新会话
+# コンテキスト 70% 超：そのままクリアして新規セッションを開始
 /clear
 ```
 
 もう 1 つの実践的な習慣は、**プロンプトにフルパスを明記すること**です。次の比較例を見てください。
 
 ```bash
-# 容易出错：只说"改那个配置文件"
-"把配置文件里的端口改成 8080"
+# ミスが起きやすい例：「あの設定ファイルを変えて」とだけ伝える
+"設定ファイルのポートを 8080 に変えて"
 
-# 不容易出错：带完整路径
-"修改 /home/user/hippo/blog/hippo0913.github.io/_config.yml，把 port 从 4000 改成 8080"
+# ミスが起きにくい例：フルパスを明記する
+"/home/user/hippo/blog/hippo0913.github.io/_config.yml の port を 4000 から 8080 に変更して"
 ```
 
 ### トラブル 4：Claude が無限ループに陥る
@@ -121,8 +121,8 @@ pwd && ls package.json _config.yml 2>/dev/null && claude
 **予防策**：起動時にターン数の上限を設定しておきます。
 
 ```bash
-# 限制单次非交互任务最多 10 轮工具调用（--max-turns 需配合 -p 使用）
-claude -p --max-turns 10 "修复 src/auth.test.ts 的测试失败"
+# 非対話タスク 1 回あたりのツール呼び出しを最大 10 ターンに制限（--max-turns は -p と併用）
+claude -p --max-turns 10 "src/auth.test.ts のテスト失敗を修正して"
 ```
 
 あわせて、プロンプト側でも「手を動かす前にまず原因分析を行う」よう誘導します。
@@ -145,13 +145,13 @@ Feishu（飛書）通知スクリプトを Claude に書かせたところ、Web
 **NG 例 vs OK 例の比較**：
 
 ```javascript
-// 错误：硬编码 webhook 地址
+// NG：Webhook アドレスをハードコード
 const FEISHU_WEBHOOK = "https://open.feishu.cn/open-apis/bot/v2/hook/xxxxxxxx";
 
-// 正确：从环境变量读取
+// OK：環境変数から読み込む
 const FEISHU_WEBHOOK = process.env.FEISHU_WEBHOOK_URL;
 if (!FEISHU_WEBHOOK) {
-  console.error("缺少环境变量 FEISHU_WEBHOOK_URL");
+  console.error("環境変数 FEISHU_WEBHOOK_URL が未設定です");
   process.exit(1);
 }
 ```
@@ -159,17 +159,17 @@ if (!FEISHU_WEBHOOK) {
 **CLAUDE.md に書くセキュリティルール**：Claude が自力で覚えていてくれることを期待するより、ルールとして明文化しておく方がずっと確実です。
 
 ```yaml
-## 安全规则
-- 所有密钥、token、webhook URL 必须放在环境变量中，禁止硬编码
-- 禁止将 .env、credentials.json 等文件加入 git
-- 推送前必须检查 git diff，确认没有敏感信息
+## セキュリティルール
+- すべてのシークレット、token、webhook URL は環境変数に置き、ハードコードを禁止する
+- .env や credentials.json などのファイルを git に追加しない
+- push 前に必ず git diff を確認し、機密情報が含まれていないことを検証する
 ```
 
 **プッシュ前のチェックコマンド**：
 
 ```bash
-# 推送前检查最近的改动是否包含敏感信息
-git --no-pager diff HEAD~1 | grep -iE '(api_key|secret|token|password|webhook)' && echo "WARNING: 可能包含敏感信息！" || echo "OK"
+# push 前に直近の変更に機密情報が含まれていないかチェック
+git --no-pager diff HEAD~1 | grep -iE '(api_key|secret|token|password|webhook)' && echo "WARNING: 機密情報が含まれている可能性があります！" || echo "OK"
 ```
 
 ---
@@ -206,9 +206,9 @@ Subagent を使って 20 本の記事を並列リライトした際、一部の 
 **予防策 3：バッチを分割して実行する**：
 
 ```bash
-# 分批执行，每批 3 个，避免速率限制
+# レート制限を避けるため、1 バッチ 3 件ずつ分割実行
 for i in {1..7}; do
-  claude -p --max-turns 15 "处理第 $i 批文章重写，参考 .claude/progress.json"
+  claude -p --max-turns 15 "第 $i バッチの記事リライトを処理して。.claude/progress.json を参照"
   sleep 60
 done
 ```

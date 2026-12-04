@@ -92,13 +92,13 @@ Hay tres convenciones de directorio que pasan desapercibidas con mucha facilidad
 {
   "name": "release-guard",
   "displayName": "Release Guard",
-  "description": "发布前变更检查、工单状态核验与回滚脚本生成，适合后端与 SRE 团队。",
+  "description": "Revisión de cambios previa al lanzamiento, verificación de estado de tickets y generación de scripts de rollback; ideal para equipos de backend y SRE.",
   "version": "1.2.0",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "检查当前分支相对 main 的数据库变更和破坏性接口改动",
-    "核对本次发布清单里所有关联 Jira 工单的测试通过状态",
-    "为当前发布版本生成一键回滚步骤与验证命令"
+    "Revisa cambios de base de datos y cambios incompatibles en interfaces de la rama actual respecto a main",
+    "Verifica el estado de aprobación de pruebas de todos los tickets de Jira asociados a esta lista de lanzamiento",
+    "Genera pasos de rollback en un comando y comandos de verificación para la versión actual de lanzamiento"
   ],
   "author": {
     "name": "Platform Team",

@@ -63,7 +63,7 @@ Claude Code 是終端機優先的 AI 程式開發助手，但它和 JetBrains ID
 **前置條件**：先安裝好 Claude Code CLI。
 
 ```bash
-# 安装 Claude Code CLI
+# 安裝 Claude Code CLI
 npm install -g @anthropic-ai/claude-code
 ```
 
@@ -72,11 +72,11 @@ npm install -g @anthropic-ai/claude-code
 啟動方式有兩種，推薦第一種：
 
 ```bash
-# 方式一：从 IDE 内置终端启动（推荐）
-# 打开 IDE 的内置终端，确保在项目根目录，然后运行：
+# 方式一：從 IDE 內建終端機啟動（推薦）
+# 開啟 IDE 的內建終端機，確保在專案根目錄，然後執行：
 claude
 
-# 方式二：从外部终端连接 IDE
+# 方式二：從外部終端機連線 IDE
 claude
 > /ide
 ```
@@ -92,7 +92,7 @@ claude
 ```bash
 claude
 > /config
-# 将 diff tool 设置为 auto
+# 將 diff tool 設定為 auto
 ```
 
 **外掛端設定**
@@ -174,7 +174,7 @@ Windows Subsystem for Linux 環境可能需要額外設定終端機、網路模�
 點擊 Claude 圖示時提示 "command not found"，說明 CLI 沒裝好或不在 PATH 中：
 
 ```bash
-# 验证 CLI 是否已安装
+# 驗證 CLI 是否已安裝
 npm list -g @anthropic-ai/claude-code
 ```
 

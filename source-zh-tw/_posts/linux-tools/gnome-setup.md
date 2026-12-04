@@ -31,16 +31,16 @@ GNOME 是 Ubuntu 的預設桌面環境，開箱即用但有些地方不夠順手
 動手之前先看看目前環境，後面的步驟會用到這些資訊：
 
 ```bash
-# 系统版本
+# 系統版本
 lsb_release -a
 
 # GNOME 版本
 gnome-shell --version
 
-# 会话类型（X11 或 Wayland，影响部分扩展兼容性）
+# 工作階段類型（X11 或 Wayland，影響部分擴充功能相容性）
 echo $XDG_SESSION_TYPE
 
-# 已安装的扩展
+# 已安裝的擴充功能
 gnome-extensions list
 ```
 
@@ -69,19 +69,19 @@ gsettings set org.gnome.desktop.interface enable-animations false
 ### 4.1 基礎外觀設定
 
 ```bash
-# GTK 主题（Ubuntu 自带的蓝色变体）
+# GTK 主題（Ubuntu 內建的藍色變體）
 gsettings set org.gnome.desktop.interface gtk-theme 'Yaru-blue'
 
-# 图标主题
+# 圖示主題
 gsettings set org.gnome.desktop.interface icon-theme 'Yaru-blue'
 
-# 暗色模式
+# 深色模式
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 
-# 窗口按钮布局（左上角：图标 + 最小化 + 最大化 + 关闭）
+# 視窗按鈕配置（左上角：圖示 + 最小化 + 最大化 + 關閉）
 gsettings set org.gnome.desktop.wm.preferences button-layout 'icon:minimize,maximize,close'
 
-# 顶栏显示星期几和秒
+# 頂部列顯示星期幾與秒數
 gsettings set org.gnome.desktop.interface clock-show-weekday true
 gsettings set org.gnome.desktop.interface clock-show-seconds true
 ```
@@ -101,7 +101,7 @@ gsettings set org.gnome.desktop.interface clock-show-seconds true
 
 ```bash
 gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com
-gsettings set org.gnome.shell.extensions.user-theme name '主题名'
+gsettings set org.gnome.shell.extensions.user-theme name '主題名稱'
 ```
 
 ---
@@ -133,32 +133,32 @@ sudo apt install chrome-gnome-shell
 **方式三：命令列手動安裝**
 
 ```bash
-# 下载扩展 zip
+# 下載擴充功能 zip
 wget -O ext.zip "https://extensions.gnome.org/download-extension/UUID.shell-extension.zip?version_tag=TAG"
 
-# 解压到本地扩展目录
+# 解壓縮到本機擴充功能目錄
 mkdir -p ~/.local/share/gnome-shell/extensions/UUID
 unzip ext.zip -d ~/.local/share/gnome-shell/extensions/UUID
 
-# 重启 GNOME Shell（仅 X11 有效，Wayland 需注销重新登录）
+# 重啟 GNOME Shell（僅 X11 有效，Wayland 需登出重新登入）
 killall -HUP gnome-shell
 
-# 启用
+# 啟用
 gnome-extensions enable UUID
 ```
 
 ### 5.2 擴充功能管理常用指令
 
 ```bash
-gnome-extensions list              # 列出所有已安装扩展
-gnome-extensions list --enabled    # 只看已启用的
-gnome-extensions info <UUID>       # 查看扩展详情
-gnome-extensions enable <UUID>     # 启用
-gnome-extensions disable <UUID>    # 禁用
+gnome-extensions list              # 列出所有已安裝擴充功能
+gnome-extensions list --enabled    # 只看已啟用的
+gnome-extensions info <UUID>       # 檢視擴充功能詳情
+gnome-extensions enable <UUID>     # 啟用
+gnome-extensions disable <UUID>    # 停用
 
-# 卸载：直接删除目录
-rm -rf ~/.local/share/gnome-shell/extensions/<UUID>     # 用户安装
-sudo rm -rf /usr/share/gnome-shell/extensions/<UUID>    # 系统安装
+# 移除：直接刪除目錄
+rm -rf ~/.local/share/gnome-shell/extensions/<UUID>     # 使用者安裝
+sudo rm -rf /usr/share/gnome-shell/extensions/<UUID>    # 系統安裝
 ```
 
 ### 5.3 推薦擴充功能清單
@@ -189,13 +189,13 @@ sudo rm -rf /usr/share/gnome-shell/extensions/<UUID>    # 系统安装
 ### 6.1 視窗管理
 
 ```bash
-# 窗口吸附（拖到屏幕边缘自动半屏/最大化）
+# 視窗貼齊（拖曳到螢幕邊緣自動半螢幕/最大化）
 gsettings set org.gnome.mutter edge-tiling true
 
-# 新窗口居中
+# 新視窗置中
 gsettings set org.gnome.mutter center-new-windows true
 
-# 固定为 1 个工作区（不常用多工作区的话建议关掉动态工作区）
+# 固定為 1 個工作區（不常用多工作區的話建議關閉動態工作區）
 gsettings set org.gnome.mutter dynamic-workspaces false
 gsettings set org.gnome.desktop.wm.preferences num-workspaces 1
 ```
@@ -203,17 +203,17 @@ gsettings set org.gnome.desktop.wm.preferences num-workspaces 1
 ### 6.2 檔案管理員（Nautilus）
 
 ```bash
-# 显示隐藏文件
+# 顯示隱藏檔案
 gsettings set org.gnome.nautilus.preferences show-hidden-files true
 
-# 默认列表视图
+# 預設清單檢視
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view'
 ```
 
 ### 6.3 自訂快速鍵範例
 
 ```bash
-# Ctrl+Alt+T 打开终端
+# Ctrl+Alt+T 開啟終端機
 gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings \
   "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']"
 gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ name 'Terminal'
@@ -228,12 +228,12 @@ gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/or
 ### 7.1 GNOME Shell 記憶體佔用過高
 
 ```bash
-# 查看内存占用
+# 檢視記憶體佔用
 ps aux | grep gnome-shell
 
-# 扩展冲突排查：先全部禁用，再逐个启用
+# 擴充功能衝突排查：先全部停用，再逐一啟用
 gnome-extensions list --enabled | while read ext; do gnome-extensions disable "$ext"; done
-# 然后逐个启用，找到吃内存的那个
+# 然後逐一啟用，找出吃記憶體的那個
 ```
 
 ### 7.2 X11 vs Wayland
@@ -258,10 +258,10 @@ Ubuntu 22.04 預設使用 Wayland，但部分擴充功能（如 Compiz 效果類
 設定完成後，用 `dconf dump` 整份匯出 GNOME 設定（比零散執行 `gsettings get` 更完整且可直接匯入還原），再搭配擴充功能清單一起存下來：
 
 ```bash
-# 导出当前启用的扩展列表
+# 匯出目前啟用的擴充功能清單
 gnome-extensions list --enabled > ~/gnome-extensions.list
 
-# 完整导出 /org/gnome/ 下的桌面与扩展配置
+# 完整匯出 /org/gnome/ 下的桌面與擴充功能設定
 dconf dump /org/gnome/ > ~/gnome-dconf.ini
 ```
 

@@ -51,7 +51,7 @@ Linux 폰트를 다룰 때 흔히 폰트 세트를 깔고 `gsettings`를 바꾼 
 
 ```bash
 mkdir -p ~/.local/share/fonts/{Inter,HarmonyOS-Sans-SC,Sarasa-Term-SC-Nerd}
-# 将下载好的对应 .ttf 文件分别放入上述目录后，先校验文件到位
+# 다운로드한 해당 .ttf 파일들을 위 디렉터리에 각각 배치한 뒤 파일 존재 여부 먼저 검증
 ls -lh ~/.local/share/fonts/Inter ~/.local/share/fonts/HarmonyOS-Sans-SC
 ```
 
@@ -72,10 +72,10 @@ ls -lh ~/.local/share/fonts/Inter ~/.local/share/fonts/HarmonyOS-Sans-SC
 
 ```bash
 fc-match sans-serif
-# 依然回落到 Noto Sans CJK SC / DejaVu Sans
+# 여전히 Noto Sans CJK SC / DejaVu Sans로 폴백됨
 
 fc-match monospace
-# 依然回落到 DejaVu Sans Mono
+# 여전히 DejaVu Sans Mono로 폴백됨
 ```
 
 분명 XML 문법에도 오류가 없고 권한도 정상이며 `fc-list`에서도 새로 설치한 폰트가 조회되는데 왜 전혀 먹히지 않을까요?
@@ -119,7 +119,7 @@ flowchart TD
 <?xml version="1.0"?>
 <!DOCTYPE fontconfig SYSTEM "urn:fontconfig:fonts.dtd">
 <fontconfig>
-  <!-- 抗锯齿与次像素渲染调优 -->
+  <!-- 안티앨리어싱 및 서브픽셀 렌더링 튜닝 -->
   <match target="font">
     <edit name="antialias" mode="assign"><bool>true</bool></edit>
     <edit name="hinting" mode="assign"><bool>true</bool></edit>
@@ -128,7 +128,7 @@ flowchart TD
     <edit name="lcdfilter" mode="assign"><const>lcddefault</const></edit>
   </match>
 
-  <!-- 仅对非彩色字体禁用内置点阵，保留 Noto Color Emoji 等彩色位图字体 -->
+  <!-- 비컬러 폰트에만 내장 비트맵을 비활성화하고 Noto Color Emoji 등 컬러 비트맵 폰트는 유지 -->
   <match target="font">
     <test name="color" compare="eq"><bool>false</bool></test>
     <edit name="embeddedbitmap" mode="assign"><bool>false</bool></edit>
@@ -138,7 +138,7 @@ flowchart TD
     <edit name="embeddedbitmap" mode="assign"><bool>true</bool></edit>
   </match>
 
-  <!-- 当应用指定 Inter 时，中文自动优先回退到 HarmonyOS Sans SC -->
+  <!-- 앱에서 Inter를 지정할 때 CJK 문자는 자동으로 HarmonyOS Sans SC로 우선 폴백 -->
   <match target="pattern">
     <test name="family" qual="any"><string>Inter</string></test>
     <edit name="family" mode="append" binding="strong">
@@ -146,7 +146,7 @@ flowchart TD
     </edit>
   </match>
 
-  <!-- 全局 sans-serif：strong 绑定覆盖 Ubuntu language-selector 默认规则 -->
+  <!-- 전역 sans-serif: strong 바인딩으로 Ubuntu language-selector 기본 규칙 덮어쓰기 -->
   <match target="pattern">
     <test name="family" qual="any"><string>sans-serif</string></test>
     <edit name="family" mode="prepend" binding="strong">
@@ -155,7 +155,7 @@ flowchart TD
     </edit>
   </match>
 
-  <!-- 全局 system-ui 映射 -->
+  <!-- 전역 system-ui 매핑 -->
   <match target="pattern">
     <test name="family" qual="any"><string>system-ui</string></test>
     <edit name="family" mode="prepend" binding="strong">
@@ -164,7 +164,7 @@ flowchart TD
     </edit>
   </match>
 
-  <!-- 全局 monospace：Sarasa Term SC Nerd (更纱等宽 + Nerd 图标 + 中英 2:1) -->
+  <!-- 전역 monospace: Sarasa Term SC Nerd (Sarasa 고정폭 + Nerd 아이콘 + CJK/영문 2:1) -->
   <match target="pattern">
     <test name="family" qual="any"><string>monospace</string></test>
     <edit name="family" mode="prepend" binding="strong">
@@ -187,16 +187,16 @@ flowchart TD
 ```bash
 fc-cache -fv
 
-# 1. 验证全局 sans-serif 首位与中文回退
+# 1. 전역 sans-serif 1순위 및 CJK 폴백 검증
 fc-match -s sans-serif | head -n 6
 
-# 2. 验证全局 monospace 首位
+# 2. 전역 monospace 1순위 검증
 fc-match -s monospace | head -n 6
 
-# 3. 验证显式指定 Inter 且带中文语言标记时的回退链
+# 3. 언어 태그와 함께 Inter를 명시적으로 지정했을 때의 폴백 체인 검증
 fc-match -s "Inter:lang=zh-cn" | head -n 5
 
-# 4. 验证 Noto Color Emoji 未被点阵规则误伤（color 与 embeddedbitmap 应均为 True）
+# 4. Noto Color Emoji가 비트맵 규칙에 의해 손상되지 않았는지 검증 (color와 embeddedbitmap 모두 True여야 함)
 fc-match -v "Noto Color Emoji" | grep -E 'color:|embeddedbitmap:'
 ```
 
@@ -264,10 +264,10 @@ gsettings set org.gnome.desktop.interface font-hinting 'slight'
 아래 명령어의 `<user>@<ubuntu-2404-host>`는 대상 머신의 실제 SSH 사용자명과 호스트명 또는 IP 주소로 치환해 실행합니다.
 
 ```bash
-# 1. 确保目标机对应目录存在
+# 1. 대상 머신에 해당 디렉터리가 존재하는지 확인 및 생성
 ssh <user>@<ubuntu-2404-host> "mkdir -p ~/.local/share/fonts ~/.local/share/icons ~/.config/fontconfig"
 
-# 2. 同步用户级字体、Colloid 图标集与 fontconfig 规则
+# 2. 사용자 레벨 폰트, Colloid 아이콘 세트 및 fontconfig 규칙 동기화
 rsync -avz --delete ~/.local/share/fonts/ <user>@<ubuntu-2404-host>:~/.local/share/fonts/
 rsync -avz --delete ~/.local/share/icons/Colloid* <user>@<ubuntu-2404-host>:~/.local/share/icons/
 rsync -avz ~/.config/fontconfig/fonts.conf <user>@<ubuntu-2404-host>:~/.config/fontconfig/fonts.conf
@@ -282,7 +282,7 @@ ssh <user>@<ubuntu-2404-host> '
     [ -f "$d/index.theme" ] && gtk-update-icon-cache -f -t "$d"
   done
 
-  # 同步 GNOME 字体字号设定
+  # GNOME 폰트 및 글꼴 크기 설정 동기화
   gsettings set org.gnome.desktop.interface font-name "Inter 11"
   gsettings set org.gnome.desktop.interface document-font-name "Inter 12"
   gsettings set org.gnome.desktop.interface monospace-font-name "Sarasa Term SC Nerd 13"
@@ -290,7 +290,7 @@ ssh <user>@<ubuntu-2404-host> '
   gsettings set org.gnome.desktop.interface font-antialiasing "rgba"
   gsettings set org.gnome.desktop.interface font-hinting "slight"
 
-  # 双重验收
+  # 이중 검증
   echo "=== fc-match ==="
   fc-match -s sans-serif | head -n 4
   fc-match -s monospace | head -n 3
@@ -442,7 +442,7 @@ PreeditEnabledByDefault=False
 
 ```bash
 fcitx5-remote -r
-# 如已打开的 Chrome 窗口仍残留旧状态，执行下面一行重启 fcitx5：
+# 이미 열려 있던 Chrome 창에 이전 상태가 남아 있다면 아래 한 줄로 fcitx5 재시작:
 fcitx5 -dr
 ```
 
@@ -455,10 +455,10 @@ fcitx5 -dr
 - **해결책**: 먼저 현재 바인딩 값을 확인한 뒤 `<Super>d`와 기존 `<Primary><Alt>d`, `<Primary><Super>d`를 한 번에 모두 등록합니다.
 
 ```bash
-# 查看当前绑定
+# 현재 키 바인딩 확인
 gsettings get org.gnome.desktop.wm.keybindings show-desktop
 
-# 一次性补全 Win+D 与常用备用组合
+# Win+D와 자주 쓰는 대체 조합을 한 번에 보완
 gsettings set org.gnome.desktop.wm.keybindings show-desktop "['<Super>d', '<Primary><Alt>d', '<Primary><Super>d']"
 ```
 
@@ -476,11 +476,11 @@ gsettings set org.gnome.desktop.wm.keybindings show-desktop "['<Super>d', '<Prim
 전체 시리즈의 「모든 변경 사항은 원클릭으로 롤백 가능해야 한다」는 원칙에 따라, 이번 편의 모든 변경은 사용자 디렉터리에만 기록되므로 복원 비용이 매우 낮습니다.
 
 ```bash
-# 1. 回滚 fontconfig 强绑定（或用备份文件覆盖回来）
+# 1. fontconfig 강제 바인딩 롤백 (또는 백업 파일로 덮어쓰기 복원)
 mv ~/.config/fontconfig/fonts.conf ~/.config/fontconfig/fonts.conf.bak
 fc-cache -fv
 
-# 2. 回滚 GNOME 字体、渲染与显示桌面快捷键到发行版默认
+# 2. GNOME 폰트, 렌더링 및 바탕화면 보기 단축키를 배포판 기본값으로 롤백
 gsettings reset org.gnome.desktop.interface font-name
 gsettings reset org.gnome.desktop.interface document-font-name
 gsettings reset org.gnome.desktop.interface monospace-font-name
@@ -489,7 +489,7 @@ gsettings reset org.gnome.desktop.interface font-antialiasing
 gsettings reset org.gnome.desktop.interface font-hinting
 gsettings reset org.gnome.desktop.wm.keybindings show-desktop
 
-# 3. 回滚 fcitx5 配置（前提是修改前按第 1 篇规范做过目录备份）
+# 3. fcitx5 설정 롤백 (수정 전 1편 가이드대로 디렉터리 백업을 해둔 경우)
 # cp -a ~/.local/share/desktop-theme-backup-<timestamp>/fcitx5/* ~/.config/fcitx5/
 # fcitx5-remote -r
 ```

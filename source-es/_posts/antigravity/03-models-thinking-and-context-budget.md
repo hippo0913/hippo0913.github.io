@@ -66,10 +66,10 @@ Elegir el modelo correcto es solo el primer paso: incluso con el mismo `gemini-4
 En `agy` puedes indicar el nivel al iniciar la sesión mediante `--effort` o el sufijo del nombre del modelo, y también ajustarlo sobre la marcha durante la conversación con `/effort <nivel>`:
 
 ```bash
-# 方式一：拆开传 --model 和 --effort
+# Opción 1: pasar --model y --effort por separado
 agy --model gemini-4-neon --effort high
 
-# 方式二：直接用 agy models 里带档位后缀的完整 ID
+# Opción 2: usar directamente el ID completo con sufijo de nivel listado en agy models
 agy --model gemini-4-neon-xhigh --mode plan
 ```
 

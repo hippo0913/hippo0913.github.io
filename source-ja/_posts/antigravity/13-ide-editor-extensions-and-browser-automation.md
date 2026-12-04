@@ -186,7 +186,7 @@ flowchart TD
 そこで筆者のローカル環境では、軽量な Skill（`~/.gemini/config/skills/browser-tab-group/` に配置）と小さなローカル Chrome 拡張機能、`session-tab-url.py` スクリプトを組み合わせて解決しています。
 
 ```bash
-# 1. 先解析当前 Antigravity 会话标题，生成带分组参数的本地扩展跳转 URL
+# 1. 現在の Antigravity セッションタイトルを解決し、グループ引数付きのローカル拡張遷移 URL を生成
 python3 ~/.gemini/config/skills/browser-tab-group/scripts/session-tab-url.py \
   --url "http://127.0.0.1:4000/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/"
 ```

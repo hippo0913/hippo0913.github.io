@@ -42,12 +42,12 @@ Claude Code 透過 **Claude in Chrome 瀏覽器擴充功能**與 Chrome 整合�
 從 [Chrome Web Store](https://chromewebstore.google.com/detail/claude/) 安裝擴充功能後，有兩種方式啟用連線：
 
 ```bash
-# 方式一：启动时加参数
+# 方式一：啟動時加參數
 claude --chrome
 
-# 方式二：在会话中随时连接
+# 方式二：在工作階段中隨時連線
 /chrome
-# 选项：查看连接状态 | 管理站点权限 | 重新连接扩展 | 设置默认启用
+# 選項：檢視連線狀態 | 管理網站權限 | 重新連線擴充功能 | 設定預設啟用
 ```
 
 如果不想每次都加 `--chrome`，執行 `/chrome` 選擇「預設啟用」即可。網站權限會從 Chrome 擴充功能設定中繼承，用來控制 Claude 可以瀏覽、點擊和輸入的網站範圍——建議提前把常用網站設定好。

@@ -221,19 +221,19 @@ Mucha gente empieza diseñando una docena de Skills desde el primer día y luego
 ### Los dos modos de activación de Skills
 
 ```yaml
-# 手动触发：你输入 /publish 才执行
+# Activación manual: solo se ejecuta cuando escribes /publish
 ---
 name: publish
-description: 发布博客文章到 GitHub Pages
+description: Publicar artículos del blog en GitHub Pages
 user-invocable: true
-disable-model-invocation: true   # 关键！有副作用的操作禁止自动触发
+disable-model-invocation: true   # ¡Clave! Prohibir la activación automática en operaciones con efectos secundarios
 ---
 
-# 自动触发：Claude 判断场景匹配时自动加载
+# Activación automática: Claude la carga automáticamente cuando detecta que el escenario coincide
 ---
 name: front-matter-check
-description: 当 Claude 写或编辑 source/_posts/ 下的 markdown 文件时，
-             自动检查 Front Matter 格式和必填字段是否完整
+description: Cuando Claude escribe o edita archivos markdown en source/_posts/,
+             verifica automáticamente el formato de Front Matter y que los campos obligatorios estén completos
 user-invocable: false
 ---
 ```
@@ -247,24 +247,24 @@ El campo `description` cumple dos funciones simultáneas: explicar al usuario qu
 
 ❌ Descripción ambigua → se dispara con cualquier archivo, incluidos JSON o archivos de configuración:
 ```yaml
-description: "检查内容质量"
+description: "Verificar calidad del contenido"
 ```
 
 ✅ Descripción precisa → se dispara solo al escribir artículos del blog:
 ```yaml
-description: "当 Claude 写或编辑 source/_posts/ 下的 .md 文件时，
-             自动检查 Front Matter 格式和必填字段"
+description: "Cuando Claude escribe o edita archivos .md en source/_posts/,
+             verifica automáticamente el formato de Front Matter y los campos obligatorios"
 ```
 
 ❌ Descripción ambigua → se dispara ante cualquier cambio de código:
 ```yaml
-description: "运行测试"
+description: "Ejecutar pruebas"
 ```
 
 ✅ Descripción precisa → se dispara únicamente tras modificar el backend:
 ```yaml
-description: "当 Claude 修改了 backend/ 目录下的文件后，
-             运行单元测试并报告结果"
+description: "Después de que Claude modifique archivos en el directorio backend/,
+             ejecuta las pruebas unitarias e informa los resultados"
 ```
 
 **Regla práctica:** especificar en `description` el directorio, el tipo de archivo y la acción disparadora hace que la coincidencia de Claude sea mucho más precisa.
@@ -366,7 +366,7 @@ DANGEROUS_PATTERNS=(
 for pattern in "${DANGEROUS_PATTERNS[@]}"; do
   if echo "$COMMAND" | grep -q "$pattern"; then
     echo "BLOCKED: $COMMAND" >&2
-    echo "该命令在危险列表中，已阻止执行。" >&2
+    echo "Este comando está en la lista de peligrosos y su ejecución ha sido bloqueada." >&2
     exit 2
   fi
 done
@@ -396,7 +396,7 @@ los detalles del procedimiento de pruebas viven en un Skill como referencia, per
         "hooks": [{
           "type": "command",
           "if": "Bash(git commit *)",
-          "command": "npm run test || { echo '测试未通过，禁止提交' >&2; exit 2; }"
+          "command": "npm run test || { echo 'Las pruebas fallaron, commit bloqueado' >&2; exit 2; }"
         }]
       }
     ]
@@ -445,18 +445,18 @@ Mucha gente crea un subagent especializado para cada tipo de tarea, como un «Py
 # .claude/agents/doc-processor.md
 ---
 name: doc-processor
-description: 处理单个文档页面，转换为博客文章格式。
-             当需要批量处理多个 URL 时由主 agent 调用。
+description: Procesa una sola página de documentación y la convierte al formato de artículo del blog.
+             Invocado por el agent principal cuando se requiere procesar múltiples URLs por lotes.
 tools: Read, Write, Bash
-model: haiku     # 简单任务用便宜的模型
+model: haiku     # Usar un modelo más económico para tareas simples
 ---
 
-你是文档处理专员。给你一个 URL，你需要：
-1. 获取页面内容
-2. 转换为 Hexo 博客文章格式
-3. 添加正确的 Front Matter
-4. 保存到 source/_posts/claude-code-docs/ 目录
-5. 返回：文件路径 + 文章标题 + 是否成功
+Eres un especialista en procesamiento de documentación. Dada una URL, debes:
+1. Obtener el contenido de la página
+2. Convertirlo al formato de artículo del blog Hexo
+3. Añadir el Front Matter correcto
+4. Guardarlo en el directorio source/_posts/claude-code-docs/
+5. Devolver: ruta del archivo + título del artículo + si tuvo éxito
 ```
 
 ---
@@ -615,9 +615,9 @@ Al iniciar, Claude Code solo lee `manifest.json` (muy ligero); únicamente consu
 ### Tres estrategias de retroceso
 
 ```yaml
-回溯策略: full      # 全自动，无限回溯直到成功（简单独立任务）
-回溯策略: guided    # 半自动，每次回溯前确认（推荐，复杂项目）
-回溯策略: manual    # 手动，失败就停下来等你决定
+estrategia_retroceso: full      # Totalmente automático, retroceso ilimitado hasta tener éxito (tareas simples e independientes)
+estrategia_retroceso: guided    # Semiautomático, confirma antes de cada retroceso (recomendado para proyectos complejos)
+estrategia_retroceso: manual    # Manual, se detiene ante un fallo y espera tu decisión
 ```
 
 ### Flujo típico en modo `guided`

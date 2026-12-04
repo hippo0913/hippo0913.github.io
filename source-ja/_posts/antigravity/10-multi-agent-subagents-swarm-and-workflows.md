@@ -165,7 +165,7 @@ LLM に自然言語で 15 回ツールを呼ばせるのは遅くて高コスト
 ```python
 import json
 
-# 1. 先检查本次工作流启动前主对话里是否有报错的命令，省得重复跑
+# 1. ワークフロー起動前のメインスレッドにエラー終了したコマンドがないか先に確認し、重複実行を省く
 phase("Discover")
 failed_steps = await trajectory(tools=["run_command"], last=15)
 recent_errors = [
@@ -176,7 +176,7 @@ log(f"Captured {len(recent_errors)} failed command output(s) from trajectory")
 
 target_dir = args.get("dir", "src/")
 files = await agent(
-    f"列出 {target_dir} 下与当前改动直接相关的核心源码文件路径，最多 12 个，仅返回路径数组。",
+    f"{target_dir} 配下で今回の変更に直接関係する主要なソースファイルパスを最大 12 件列挙し、パス配列のみ返してください。",
     schema={"type": "array", "items": {"type": "string"}},
     role="Discover changed files",
     type_name="research",
@@ -184,7 +184,7 @@ files = await agent(
 )
 log(f"Discovered {len(files)} file(s): {files}")
 
-# 2. 按文件并发扇出审查：用 flash 控成本，强制结构化 JSON 输出
+# 2. ファイル単位で並列ファンアウトレビュー：flash でコストを抑えつつ構造化 JSON 出力を強制
 phase("Review")
 review_schema = {
     "type": "object",
@@ -199,7 +199,7 @@ review_schema = {
 reviews = await parallel(
     files,
     lambda f: agent(
-        f"审查文件 {f} 的并发安全、错误处理和边界条件。没有问题时 severity 填 none、issues 填空数组。",
+        f"ファイル {f} の並行安全性、エラー処理、境界条件をレビューしてください。問題がなければ severity に none、issues に空配列を設定してください。",
         schema=review_schema,
         role=f"Review {f}",
         type_name="research",
@@ -210,17 +210,17 @@ reviews = await parallel(
 high_risk = [r for r in reviews if r["severity"] == "high"]
 log(f"High-severity files: {len(high_risk)} / {len(reviews)}")
 
-# 3. 有状态主审：同一上下文里先聚合高危项，再结合报错日志给修复优先级
+# 3. ステートフルな主審レビュー：同一コンテキストで高リスク項目を集約後、エラーログを踏まえて修正優先度を提示
 phase("Verify")
 reviewer = agent(
-    "你是资深代码评审负责人，只关注可复现的真实缺陷，不提风格吹毛求疵。",
+    "あなたはシニアコードレビュー責任者です。再現可能な実欠陥のみに着目し、細かいスタイル指摘は行わないでください。",
     role="Lead Reviewer",
     type_name="research",
 )
 
 summary = await reviewer(
-    f"以下是各文件审查结果：{json.dumps(high_risk, ensure_ascii=False)}\n"
-    f"请去重合并真正阻断发布的缺陷清单。",
+    f"以下は各ファイルのレビュー結果です：{json.dumps(high_risk, ensure_ascii=False)}\n"
+    f"重複を統合し、本当にリリースを阻害する欠陥リストに整理してください。",
     schema={
         "type": "object",
         "properties": {
@@ -233,8 +233,8 @@ summary = await reviewer(
 
 if not summary["pass_gate"] and recent_errors:
     plan = await reviewer(
-        f"结合主对话最近的命令报错日志：{recent_errors}\n"
-        "给出按优先级排序的最小修复步骤。",
+        f"メインスレッド直近のコマンドエラーログ：{recent_errors}\n"
+        "優先度順に並べた最小修正手順を提示してください。",
         schema={"type": "array", "items": {"type": "string"}},
     )
     log("Recommended fix order:", json.dumps(plan, ensure_ascii=False))

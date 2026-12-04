@@ -92,13 +92,13 @@ Trois conventions de répertoire passent facilement inaperçues :
 {
   "name": "release-guard",
   "displayName": "Release Guard",
-  "description": "发布前变更检查、工单状态核验与回滚脚本生成，适合后端与 SRE 团队。",
+  "description": "Vérification des changements avant mise en production, contrôle du statut des tickets et génération de scripts de rollback, adapté aux équipes backend et SRE.",
   "version": "1.2.0",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "检查当前分支相对 main 的数据库变更和破坏性接口改动",
-    "核对本次发布清单里所有关联 Jira 工单的测试通过状态",
-    "为当前发布版本生成一键回滚步骤与验证命令"
+    "Vérifier les migrations de base de données et les changements d'API cassants de la branche courante par rapport à main",
+    "Vérifier que tous les tickets Jira associés à cette liste de livraison ont passé les tests",
+    "Générer les étapes de rollback en une commande et les commandes de vérification pour cette version"
   ],
   "author": {
     "name": "Platform Team",

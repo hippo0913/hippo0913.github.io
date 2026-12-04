@@ -63,7 +63,7 @@ Claude Code는 터미널 우선(Terminal-first) AI 코딩 어시스턴트이지�
 **사전 조건**: 먼저 Claude Code CLI를 설치해야 합니다.
 
 ```bash
-# 安装 Claude Code CLI
+# Claude Code CLI 설치
 npm install -g @anthropic-ai/claude-code
 ```
 
@@ -72,11 +72,11 @@ npm install -g @anthropic-ai/claude-code
 실행 방법은 두 가지가 있으며, 첫 번째 방법을 권장합니다.
 
 ```bash
-# 方式一：从 IDE 内置终端启动（推荐）
-# 打开 IDE 的内置终端，确保在项目根目录，然后运行：
+# 방법 1: IDE 내장 터미널에서 시작(권장)
+# IDE의 내장 터미널을 열고 프로젝트 루트 디렉터리에서 다음 명령 실행:
 claude
 
-# 方式二：从外部终端连接 IDE
+# 방법 2: 외부 터미널에서 IDE 연결
 claude
 > /ide
 ```
@@ -92,7 +92,7 @@ Diff 뷰어가 정상 동작하도록 하려면 diff tool을 `auto`로 설정해
 ```bash
 claude
 > /config
-# 将 diff tool 设置为 auto
+# diff tool을 auto로 설정
 ```
 
 **플러그인 측 설정**
@@ -174,7 +174,7 @@ IntelliJ의 SSH 원격 개발 기능으로 서버에 접속해 작업할 때, �
 Claude 아이콘을 클릭했을 때 "command not found" 오류가 표시된다면 CLI가 제대로 설치되지 않았거나 `PATH`에 등록되지 않은 상태입니다.
 
 ```bash
-# 验证 CLI 是否已安装
+# CLI 설치 여부 확인
 npm list -g @anthropic-ai/claude-code
 ```
 

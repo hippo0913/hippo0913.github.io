@@ -67,8 +67,8 @@ Claude にタスクを依頼すると、**コンテキスト収集 → アクシ
 Claude Code はコード理解とタスク推論に Claude モデルを使用します。利用可能なモデルは複数あり、それぞれ特徴が異なります。**Sonnet** は大半のコーディングタスクをバランスよくこなせる一方、**Opus** は複雑なアーキテクチャ判断においてより高い推論能力を発揮します。
 
 ```bash
-claude --model <name>    # 启动时指定模型
-/model                   # 会话中切换模型
+claude --model <name>    # 起動時にモデルを指定
+/model                   # セッション中にモデルを切り替え
 ```
 
 > hippo：普段の開発は Sonnet で十分です。大規模なリファクタリングやアーキテクチャ設計に取り組むときだけ Opus に切り替えるほうが、コストパフォーマンスに優れています。
@@ -103,16 +103,16 @@ Claude Code には 3 つの実行環境がありますが、基盤となるエ�
 **セッションは互いに独立しています**：新しいセッションは毎回まっさらなコンテキストウィンドウから始まり、過去の会話は引き継がれません。セッションをまたいだ永続化は、**CLAUDE.md**（プロジェクトのルールファイル）と**自動メモリ**（セッション開始時に自動で読み込まれる `MEMORY.md` の先頭 200 行または 25KB のうち先に達した範囲）の 2 つが担います。
 
 ```bash
-# 会话恢复与分叉
-claude --continue              # 恢复同 ID 会话
-claude --resume                # 同上
-claude --continue --fork-session  # 分叉为新 ID，保留历史但互不干扰
+# セッションの復元とフォーク
+claude --continue              # 同一 ID のセッションを再開
+claude --resume                # 上記と同じ
+claude --continue --fork-session  # 新 ID へフォーク（履歴を引き継ぎつつ相互干渉なし）
 
-# 上下文管理
-/context                       # 查看上下文占用
-/compact                       # 手动压缩
-/compact focus on the API changes  # 带焦点压缩，保留指定内容
-/mcp                            # 查看 MCP server 的上下文成本
+# コンテキスト管理
+/context                       # コンテキスト使用量を確認
+/compact                       # 手動で圧縮
+/compact focus on the API changes  # フォーカス指定付き圧縮（指定内容を優先保持）
+/mcp                            # MCP サーバーのコンテキスト消費を確認
 ```
 
 **ブランチをまたいだ作業：** Claude Code の各対話はカレントディレクトリに紐づいたセッションとして保存されます。セッションを復元する際も、そのディレクトリに属するセッションだけが表示されます。Claude が参照するのは現在のブランチ上のファイルなので、ブランチを切り替えると見えるファイルは変わりますが、会話履歴自体は維持され、これまでの議論内容も記憶されたままになります。
@@ -150,7 +150,7 @@ claude --continue --fork-session  # 分叉为新 ID，保留历史但互不干�
 | **自動モード** | 自動承認 | 自動承認 | リサーチプレビュー（高リスク） |
 
 ```json
-// .claude/settings.json - 允许特定命令免确认
+// .claude/settings.json - 特定コマンドを確認なしで許可
 {
   "permissions": {
     "allow": [
@@ -163,10 +163,10 @@ claude --continue --fork-session  # 分叉为新 ID，保留历史但互不干�
 ```
 
 ```bash
-# 命令行指定权限模式
+# CLI から権限モードを指定
 claude --permission-mode plan      # Plan Mode
-claude --permission-mode accept    # 自动接受编辑
-claude --permission-mode default   # 默认
+claude --permission-mode accept    # 編集を自動承認
+claude --permission-mode default   # デフォルト
 ```
 
 権限設定には 3 つのスコープがあり、優先順位は「組織レベル（`~/.claude/settings.json`） < プロジェクトレベル（`.claude/settings.json`） < コマンドライン（`--permission-mode`）」の順で、後者が前者を上書きします。

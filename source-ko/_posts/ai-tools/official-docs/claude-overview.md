@@ -132,11 +132,11 @@ VS Code 사용자는 확장 마켓플레이스에서 "Claude Code"를 검색해 
 중국 현지 네트워크 환경처럼 접속이 불안정한 환경에서는 공식 스크립트를 바로 실행하면 타임아웃이 자주 발생합니다. 프록시를 설정하거나 스크립트를 수동으로 내려받아 실행하면 해결됩니다.
 
 ```bash
-# 代理方式（如果有代理）
+# 프록시 사용(프록시 환경인 경우)
 export https_proxy=http://127.0.0.1:7890
 curl -fsSL https://claude.ai/install.sh | bash
 
-# 或者直接浏览器下载 install.sh，然后本地执行
+# 또는 브라우저에서 install.sh를 직접 다운로드한 뒤 로컬에서 실행
 bash ~/Downloads/install.sh
 ```
 

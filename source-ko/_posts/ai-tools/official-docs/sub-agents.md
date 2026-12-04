@@ -98,7 +98,7 @@ Subagent의 도구 접근은 세 가지 방식으로 제어할 수 있으며, �
 ```yaml
 ---
 name: safe-researcher
-description: 只读研究代理
+description: 읽기 전용 리서치 에이전트
 tools: Read, Grep, Glob, Bash
 ---
 ```
@@ -110,7 +110,7 @@ tools: Read, Grep, Glob, Bash
 ```yaml
 ---
 name: no-writes
-description: 继承所有工具，除了文件写入
+description: 파일 쓰기를 제외한 모든 도구 상속
 disallowedTools: Write, Edit
 ---
 ```
@@ -175,14 +175,14 @@ memory를 활성화하면 Subagent에 Read/Write/Edit 도구가 자동으로 부
 **`mcpServers` 2가지 형식:**
 
 ```yaml
-# 内联定义：限定此 subagent，启动时连接，完成时断开
+# 인라인 정의: 이 subagent에만 한정되며 시작 시 연결, 완료 시 연결 해제
 mcpServers:
   - playwright:
       type: stdio
       command: npx
       args: ["-y", "@playwright/mcp@latest"]
 
-# 字符串引用：共享父会话已有的 MCP 连接
+# 문자열 참조: 부모 세션의 기존 MCP 연결 공유
 mcpServers:
   - github
 ```

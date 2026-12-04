@@ -61,13 +61,13 @@ Scheduled Tasks は、Claude Code に組み込まれた定期実行（スケジ�
 **3 通りの書き方：**
 
 ```bash
-# 写法一：前导间隔——间隔放在最前面
+# 書き方 1：先頭指定——間隔を先頭に置く
 /loop 5m check if the deployment finished and tell me what happened
 
-# 写法二：尾部 every 子句——间隔放在最后面
+# 書き方 2：末尾の every 句——間隔を末尾に置く
 /loop check the build every 2 hours
 
-# 写法三：省略间隔——默认每 10 分钟执行一次
+# 書き方 3：間隔を省略——デフォルトで 10 分ごとに実行
 /loop check the build status
 ```
 
@@ -86,7 +86,7 @@ Claude は指定された間隔を解析して cron 式に変換し、実行頻�
 **他のコマンドやスキルを定期実行する：**
 
 ```bash
-# 每 20 分钟自动 review 一次指定 PR
+# 20 分ごとに指定 PR を自動レビュー
 /loop 20m /review-pr 1234
 ```
 
@@ -97,10 +97,10 @@ Claude は指定された間隔を解析して cron 式に変換し、実行頻�
 1 回限りのリマインダーに `/loop` は不要です。自然言語でそのまま伝えるだけで、Claude が単発トリガーのタスクを作成し、実行後に自動削除してくれます。
 
 ```bash
-# 写法一：指定具体时间
+# 書き方 1：具体的な時刻を指定
 remind me at 3pm to push the release branch
 
-# 写法二：指定相对时间
+# 書き方 2：相対時間を指定
 in 45 minutes, check whether the integration tests passed
 ```
 
@@ -111,18 +111,18 @@ Claude は cron 式を使ってトリガー時刻を具体的な時・分に固�
 タスクの管理もシンプルで、自然言語で指示できます。
 
 ```bash
-# 查看当前所有计划任务
+# 現在のスケジュールタスクをすべて表示
 what scheduled tasks do I have?
 
-# 取消某个任务（用描述性语言就行）
+# タスクをキャンセル（自然言語の指示で OK）
 cancel the deploy check job
 ```
 
 内部では、Claude が 3 つのツールを使ってタスクを管理しています。これらのツールを直接呼び出すことも可能です。
 
 ```bash
-# 直接用 CronCreate 创建一个任务，精确控制 cron 表达式
-# 每天早上 9:07 检查 CI 状态
+# CronCreate で直接タスクを作成し、cron 式を厳密に制御
+# 毎朝 9:07 に CI ステータスを確認
 CronCreate with cron: "7 9 * * *" prompt: "check CI status" recurring: true
 ```
 
@@ -184,7 +184,7 @@ CronCreate with cron: "7 9 * * *" prompt: "check CI status" recurring: true
 **無効化の方法：**
 
 ```bash
-# 完全禁用 cron 调度器
+# cron スケジューラーを完全に無効化
 export CLAUDE_CODE_DISABLE_CRON=1
 ```
 

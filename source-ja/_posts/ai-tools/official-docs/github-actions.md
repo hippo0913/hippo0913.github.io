@@ -213,15 +213,15 @@ jobs:
 **コスト管理の 3 つの基本対策**：
 
 ```yaml
-# 1. 限制迭代轮数
+# 1. 反復ターン数を制限
 claude_args: "--max-turns 5"
 
-# 2. 设置 workflow 超时
+# 2. workflow のタイムアウトを設定
 jobs:
   claude:
     timeout-minutes: 10
 
-# 3. 并发控制，同一 PR 只跑一个 Claude 任务
+# 3. 同時実行制御（同一 PR では Claude タスクを 1 つだけ実行）
 concurrency:
   group: claude-${{ github.event.issue.number || github.event.pull_request.number }}
   cancel-in-progress: true

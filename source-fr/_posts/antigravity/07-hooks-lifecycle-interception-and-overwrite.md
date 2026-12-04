@@ -227,10 +227,10 @@ args = tool.get("args", {})
 cmd = args.get("CommandLine", "")
 cwd = payload.get("cwd", "")
 
-# 1. 高危命令直接阻断
+# 1. Bloquer directement les commandes à haut risque
 DENY_PATTERNS = [
-    (r"(^|[;&|]\s*)rm\s+-rf\s+(/|~|\$HOME|\*)(\s|$)", "禁止对根目录、家目录或通配符执行 rm -rf"),
-    (r"\bgit\s+push\b.*(--force|-f\b)", "禁止直接 git push --force，请先确认分支保护策略"),
+    (r"(^|[;&|]\s*)rm\s+-rf\s+(/|~|\$HOME|\*)(\s|$)", "Interdiction d'exécuter rm -rf sur la racine, le répertoire personnel ou un joker"),
+    (r"\bgit\s+push\b.*(--force|-f\b)", "Interdiction d'exécuter git push --force directement ; vérifiez d'abord la politique de protection de branche"),
 ]
 for pattern, reason in DENY_PATTERNS:
     if re.search(pattern, cmd):
@@ -238,15 +238,15 @@ for pattern, reason in DENY_PATTERNS:
         print(json.dumps({"decision": "deny", "reason": reason}, ensure_ascii=False))
         sys.exit(0)
 
-# 2. 高影响操作强制人工确认（忽略 Always Allow 缓存）
+# 2. Forcer une confirmation humaine pour les actions à fort impact (ignore le cache Always Allow)
 if re.search(r"\b(git\s+push|kubectl\s+apply|npm\s+publish)\b", cmd):
     print(json.dumps({
         "decision": "force_ask",
-        "reason": f"检测到外部副作用命令，需人工逐次确认：{cmd}"
+        "reason": f"Commande à effet de bord externe détectée, confirmation humaine requise à chaque fois : {cmd}"
     }, ensure_ascii=False))
     sys.exit(0)
 
-# 3. 安全参数改写（shallow top-level overwrite）
+# 3. Réécriture sécurisée des paramètres (shallow top-level overwrite)
 if re.match(r"^\s*pytest(\s|$)", cmd) and "--tb=" not in cmd:
     rewritten = f"{cmd.strip()} --tb=short -q"
     print(f"[pre-tool-guard] OVERWRITE: {cmd!r} -> {rewritten!r}", file=sys.stderr)
@@ -262,22 +262,22 @@ print(json.dumps({"decision": "allow"}))
 Testé localement avec trois payloads `stdin` :
 
 ```bash
-# 1) 命中高危强推 -> deny
+# 1) Push forcé à haut risque détecté -> deny
 $ echo '{"hookEventName":"PreToolUse","cwd":"/home/user/demo-app","stepIdx":12,"toolCall":{"id":"toolu_01","name":"run_command","args":{"CommandLine":"git push origin main --force"}}}' \
   | python3 .agents/scripts/pre-tool-guard.py
 [pre-tool-guard] DENY step=12 cwd=/home/user/demo-app cmd=git push origin main --force
-{"decision": "deny", "reason": "禁止直接 git push --force，请先确认分支保护策略"}
+{"decision": "deny", "reason": "Interdiction d'exécuter git push --force directement ; vérifiez d'abord la politique de protection de branche"}
 
-# 2) 命中裸 pytest -> allow + overwrite
+# 2) Appel nu à pytest détecté -> allow + overwrite
 $ echo '{"hookEventName":"PreToolUse","cwd":"/home/user/demo-app","stepIdx":15,"toolCall":{"id":"toolu_02","name":"run_command","args":{"CommandLine":"pytest tests/api"}}}' \
   | python3 .agents/scripts/pre-tool-guard.py
 [pre-tool-guard] OVERWRITE: 'pytest tests/api' -> 'pytest tests/api --tb=short -q'
 {"decision": "allow", "overwrite": {"CommandLine": "pytest tests/api --tb=short -q"}}
 
-# 3) 普通 push -> force_ask
+# 3) Push standard -> force_ask
 $ echo '{"hookEventName":"PreToolUse","cwd":"/home/user/demo-app","stepIdx":18,"toolCall":{"id":"toolu_03","name":"run_command","args":{"CommandLine":"git push origin feat/hooks"}}}' \
   | python3 .agents/scripts/pre-tool-guard.py
-{"decision": "force_ask", "reason": "检测到外部副作用命令，需人工逐次确认：git push origin feat/hooks"}
+{"decision": "force_ask", "reason": "Commande à effet de bord externe détectée, confirmation humaine requise à chaque fois : git push origin feat/hooks"}
 ```
 
 Deux comportements runtime de `overwrite` méritent d'être retenus :
@@ -303,33 +303,33 @@ TOOL_ERR="$(jq -r '.error // ""' <<<"$PAYLOAD")"
 CWD="$(jq -r '.cwd // ""' <<<"$PAYLOAD")"
 TARGET="$(jq -r '.toolCall.args.Path // ""' <<<"$PAYLOAD")"
 
-# 1. 工具本身失败时只记日志，不盲跑 lint
+# 1. Si l'outil lui-même échoue, journaliser uniquement sans lancer le linter à l'aveugle
 if [[ -n "$TOOL_ERR" ]]; then
   echo "[post-lint] skip failed call id=$TOOL_ID tool=$TOOL_NAME err=$TOOL_ERR" >&2
   printf '{}\n'
   exit 0
 fi
 
-# 2. 切到 payload 里的 cwd（而非 hooks.json 所在目录），所有输出打到 stderr
+# 2. Se placer dans le cwd du payload (et non le répertoire de hooks.json) et envoyer toute sortie sur stderr
 if [[ -n "$CWD" && -d "$CWD" && "$TARGET" == *.py ]]; then
   echo "[post-lint] checking $TARGET in $CWD (id=$TOOL_ID)" >&2
   (cd "$CWD" && ruff check --fix "$TARGET" >&2) || true
 fi
 
-# 3. PostToolUse 协议要求 stdout 严格返回空 JSON 对象
+# 3. Le protocole PostToolUse exige que stdout renvoie strictement un objet JSON vide
 printf '{}\n'
 ```
 
 Vérification locale de la propreté de `stdout` sur deux événements de test :
 
 ```bash
-# 工具正常完成
+# Outil terminé normalement
 $ echo '{"hookEventName":"PostToolUse","cwd":"/home/user/demo-app","stepIdx":6,"toolCall":{"id":"toolu_04","name":"edit_file","args":{"Path":"src/app.py"}}}' \
   | .agents/scripts/post-tool-lint.sh
 [post-lint] checking src/app.py in /home/user/demo-app (id=toolu_04)
 {}
 
-# 工具报错（带 error 字段）
+# Outil en erreur (avec champ error)
 $ echo '{"hookEventName":"PostToolUse","cwd":"/home/user/demo-app","stepIdx":7,"error":"exit status 1","toolCall":{"id":"toolu_05","name":"run_command","args":{"CommandLine":"npm test"}}}' \
   | .agents/scripts/post-tool-lint.sh
 [post-lint] skip failed call id=toolu_05 tool=run_command err=exit status 1
@@ -358,25 +358,25 @@ CONT="$(jq -r '.continuationActive // false' <<<"$PAYLOAD")"
 EXEC_NUM="$(jq -r '.executionNum // 0' <<<"$PAYLOAD")"
 CWD="$(jq -r '.cwd // ""' <<<"$PAYLOAD")"
 
-# 1. 非正常结束（用户取消、报错、超限、其他 hook 终止）直接放行
+# 1. Fin anormale (annulation utilisateur, erreur, limite atteinte, arrêt par un autre hook) : laisser passer
 if [[ "$REASON" != "NO_TOOL_CALL" ]]; then
   echo "[stop-gate] skip: terminationReason=$REASON" >&2
   jq -nc '{"decision":"stop"}'
   exit 0
 fi
 
-# 2. 防死循环：本轮已经由 Stop hook 续跑过，立刻放行
+# 2. Anti-boucle infinie : si ce tour a déjà été poursuivi par le Stop hook, laisser passer immédiatement
 if [[ "$CONT" == "true" ]]; then
   echo "[stop-gate] skip: continuationActive=true (executionNum=$EXEC_NUM)" >&2
   jq -nc '{"decision":"stop"}'
   exit 0
 fi
 
-# 3. 切到 Agent 的 cwd 跑快速单测（所有输出重定向到 stderr）
+# 3. Se placer dans le cwd de l'Agent et lancer des tests unitaires rapides (toute sortie redirigée vers stderr)
 if [[ -n "$CWD" && -d "$CWD" ]]; then
   if ! (cd "$CWD" && pytest -q --tb=short >&2); then
     echo "[stop-gate] test check failed in $CWD" >&2
-    jq -nc --arg r "验收门禁失败：单元测试未通过，请先定位并修复失败用例后再结束本轮。" \
+    jq -nc --arg r "Échec de la porte de validation : les tests unitaires ont échoué. Diagnostiquez et corrigez les tests en échec avant de clore ce tour." \
       '{"decision":"continue","reason":$r}'
     exit 0
   fi
@@ -388,19 +388,19 @@ jq -nc '{"decision":"stop"}'
 Vérification des trois scénarios (premier échec intercepté, relâchement par coupe-circuit après reprise, relâchement sur annulation utilisateur) :
 
 ```bash
-# 1) 首次正常结束但测试失败 -> 拦住并注入 reason 续跑
+# 1) Première fin normale avec tests en échec -> bloquer et injecter reason pour poursuivre
 $ echo '{"hookEventName":"Stop","cwd":"/tmp/demo","executionNum":0,"terminationReason":"NO_TOOL_CALL","fullyIdle":true,"continuationActive":false}' \
   | .agents/scripts/stop-test-gate.sh
 [stop-gate] test check failed in /tmp/demo
-{"decision":"continue","reason":"验收门禁失败：单元测试未通过，请先定位并修复失败用例后再结束本轮。"}
+{"decision":"continue","reason":"Échec de la porte de validation : les tests unitaires ont échoué. Diagnostiquez et corrigez les tests en échec avant de clore ce tour."}
 
-# 2) 续跑一轮后再次走到 Stop（continuationActive: true）-> 熔断放行
+# 2) Nouvel appel à Stop après un tour de poursuite (continuationActive: true) -> coupe-circuit, laisser passer
 $ echo '{"hookEventName":"Stop","cwd":"/tmp/demo","executionNum":1,"terminationReason":"NO_TOOL_CALL","fullyIdle":true,"continuationActive":true}' \
   | .agents/scripts/stop-test-gate.sh
 [stop-gate] skip: continuationActive=true (executionNum=1)
 {"decision":"stop"}
 
-# 3) 用户主动中断（USER_CANCELED）-> 绝不强行续跑
+# 3) Interruption volontaire par l'utilisateur (USER_CANCELED) -> ne jamais forcer la poursuite
 $ echo '{"hookEventName":"Stop","cwd":"/tmp/demo","executionNum":0,"terminationReason":"USER_CANCELED","fullyIdle":true,"continuationActive":false}' \
   | .agents/scripts/stop-test-gate.sh
 [stop-gate] skip: terminationReason=USER_CANCELED

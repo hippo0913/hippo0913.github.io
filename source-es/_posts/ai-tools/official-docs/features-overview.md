@@ -88,14 +88,14 @@ La característica estrella de `.claude/rules/` es el campo `paths` en el frontm
 
 ```yaml
 ---
-description: Go 项目的测试规范
+description: Estándares de pruebas para proyectos Go
 paths:
   - "**/*.go"
 ---
-# Go 测试规范
-- 测试文件放在同目录，命名为 `*_test.go`
-- 运行 `go test ./...` 确保全部通过
-- 表驱动测试优先
+# Estándares de pruebas en Go
+- Colocar los archivos de prueba en el mismo directorio, nombrados como `*_test.go`
+- Ejecutar `go test ./...` para asegurar que todas las pruebas pasen
+- Priorizar pruebas dirigidas por tablas (table-driven tests)
 ```
 
 Así, Claude solo carga esa regla cuando trabaja con archivos `.go`, evitando un consumo innecesario de contexto.
@@ -166,15 +166,15 @@ Conviene prestar atención a tres detalles importantes:
 ```yaml
 ---
 name: db-migration
-description: 数据库迁移操作指南
+description: Guía de operaciones de migración de base de datos
 disable-model-invocation: true
 ---
-# 数据库迁移指南
+# Guía de migración de base de datos
 
-## 步骤
-1. 在 `migrations/` 目录创建迁移文件
-2. 运行 `yarn db:migrate:up` 应用迁移
-3. 验证迁移结果后提交
+## Pasos
+1. Crear el archivo de migración en el directorio `migrations/`
+2. Ejecutar `yarn db:migrate:up` para aplicar la migración
+3. Verificar el resultado de la migración y hacer commit
 ```
 
 Con esta opción, Claude no ve en absoluto ese Skill y solo se carga cuando lo invocas manualmente con `/db-migration`, reduciendo su costo de contexto a cero.

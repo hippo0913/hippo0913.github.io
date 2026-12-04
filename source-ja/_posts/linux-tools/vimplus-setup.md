@@ -38,21 +38,21 @@ cover: /img/covers/linux-tools.webp
 まず、コンパイルツールチェーン、シンボルインデックス、Node.js（`coc.nvim` のランタイム）、`clangd`、ターミナル用 Markdown レンダラー `glow` をまとめてインストールします。
 
 ```bash
-# 1. 基础系统依赖
+# 1. 基本システム依存パッケージ
 sudo apt update
 sudo apt install -y \
     build-essential cmake python3-dev \
     fontconfig universal-ctags ack-grep \
     git vim clangd terminator
 
-# 2. Node.js 22 LTS（coc.nvim 与 markdown-preview.nvim 运行时）
+# 2. Node.js 22 LTS（coc.nvim および markdown-preview.nvim のランタイム）
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 
-# 3. yarn（构建 markdown-preview.nvim 所需）
+# 3. yarn（markdown-preview.nvim のビルドに必要）
 sudo npm install -g yarn
 
-# 4. glow（终端内直接渲染 Markdown）
+# 4. glow（ターミナル内で Markdown を直接レンダリング）
 sudo snap install glow
 ```
 
@@ -70,7 +70,7 @@ sudo snap install glow
 
 ```bash
 vim --version | head -n 1
-node --version    # 期望 v22.x
+node --version    # v22.x を想定
 yarn --version
 clangd --version
 glow --version
@@ -98,10 +98,10 @@ cd ~/.vimplus
 
 ```vim
 " ~/.vimrc.custom.plugins
-" 禁用重型且难编译的 YouCompleteMe，改由 coc.nvim + clangd 接管
+" 重量級でビルドが煩雑な YouCompleteMe を無効化し、coc.nvim + clangd に移行
 UnPlug 'ycm-core/YouCompleteMe'
 
-" 现代 LSP 客户端与浏览器 Markdown 实时预览
+" モダンな LSP クライアントとブラウザ Markdown リアルタイムプレビュー
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && yarn install' }
 ```
@@ -129,14 +129,14 @@ vim -c "PlugInstall" -c "q" -c "q"
 " ~/.vimrc.custom.config
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 1. coc.nvim 补全、跳转与诊断体验增强
+" 1. coc.nvim の補完・ジャンプ・診断体験を強化
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 始终保留左侧标记列，避免诊断红/黄图标出现时代码左右抖动
+" 左端のサイン列を常時確保し、エラー/警告アイコン表示時のコード横揺れを防止
 set signcolumn=yes
-" 将 CursorHold 触发时间从默认 4000ms 降到 300ms，诊断与高亮更跟手
+" CursorHold の発火時間をデフォルト 4000ms から 300ms へ短縮し、診断・ハイライト応答を高速化
 set updatetime=300
 
-" Tab / Shift-Tab 切换补全候选项，Enter 确认选中项
+" Tab / Shift-Tab で補完候補を切り替え、Enter で選択項目を確定
 inoremap <silent><expr> <TAB>
       \ coc#pum#visible() ? coc#pum#next(1) :
       \ CheckBackspace() ? "\<Tab>" :
@@ -150,7 +150,7 @@ function! CheckBackspace() abort
   return !col || getline('.')[col - 1]  =~# '\s'
 endfunction
 
-" K 查看光标下符号的悬浮文档（无 LSP 时自动退回 Vim 内置帮助）
+" K でカーソル下シンボルのホバードキュメントを表示（LSP 非対応時は Vim 標準ヘルプへ自動フォールバック）
 nnoremap <silent> K :call <SID>show_documentation()<CR>
 function! s:show_documentation()
   if CocAction('hasProvider', 'hover')
@@ -160,25 +160,25 @@ function! s:show_documentation()
   endif
 endfunction
 
-" 符号重命名（,rn）与一键修复建议（,qf）
+" シンボルリネーム（,rn）とクイックフィックス（,qf）
 nmap <leader>rn <Plug>(coc-rename)
 nmap <leader>qf <Plug>(coc-fix-current)
 
-" 在 VimEnter 阶段再绑定 gd/gy/gi/gr，避免被 vimplus 默认键位抢占
+" VimEnter タイミングで gd/gy/gi/gr を割り当て、vimplus 標準キーバインドによる上書きを回避
 autocmd VimEnter * nmap <silent> gd <Plug>(coc-definition)
 autocmd VimEnter * nmap <silent> gy <Plug>(coc-type-definition)
 autocmd VimEnter * nmap <silent> gi <Plug>(coc-implementation)
 autocmd VimEnter * nmap <silent> gr <Plug>(coc-references)
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 2. Markdown 双模式预览（浏览器实时同步 + glow 终端渲染）
+" 2. Markdown デュアルプレビュー（ブラウザリアルタイム同期 + glow ターミナル描画）
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" <F7> 启动浏览器实时预览，<F8> 停止
+" <F7> でブラウザリアルタイムプレビュー起動、<F8> で停止
 nmap <silent> <F7> <Plug>MarkdownPreview
 nmap <silent> <F8> <Plug>MarkdownPreviewStop
 
-" 仅在 Markdown 文件中生效的 glow 终端预览（默认 leader 为逗号 ,）
-" ,mp：弹出独立 Terminator 窗口阅读；,mv：在 Vim 9 内置 :terminal 分屏预览
+" Markdown ファイルでのみ有効な glow ターミナルプレビュー（デフォルト leader はカンマ ,）
+" ,mp：独立 Terminator ウィンドウで閲覧；,mv：Vim 9 内蔵 :terminal で分割プレビュー
 autocmd FileType markdown nnoremap <buffer> <leader>mp :silent !terminator -x 'cd %:h && glow %:t'<CR>
 autocmd FileType markdown nnoremap <buffer> <leader>mv :terminal glow %:p<CR>A
 ```
@@ -259,10 +259,10 @@ Python、JSON、Shell、フロントエンド言語にも対応させたい場�
 カスタマイズ資産は 3 つのユーザーファイルと `~/.vimplus` ディレクトリだけに収まっているため、バックアップも別マシンへの復元も非常にシンプルです。
 
 ```bash
-# 备份
+# バックアップ
 tar czf ~/vimplus-backup.tar.gz -C ~ .vimplus .vimrc.custom.plugins .vimrc.custom.config .vim/coc-settings.json
 
-# 新机还原（先装好系统依赖、Node.js 与 clangd）
+# 新規マシンへの復元（先にシステム依存パッケージ・Node.js・clangd を導入）
 tar xzf ~/vimplus-backup.tar.gz -C ~
 ln -sf ~/.vimplus/.vimrc ~/.vimrc
 mkdir -p ~/.vim

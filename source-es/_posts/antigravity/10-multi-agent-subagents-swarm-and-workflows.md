@@ -165,7 +165,7 @@ A continuación tienes un script de Python Workflow listo para adaptar. Primero 
 ```python
 import json
 
-# 1. 先检查本次工作流启动前主对话里是否有报错的命令，省得重复跑
+# 1. Comprobar primero si hubo comandos con error en la conversación principal antes de iniciar este workflow para evitar repetirlos
 phase("Discover")
 failed_steps = await trajectory(tools=["run_command"], last=15)
 recent_errors = [
@@ -176,7 +176,7 @@ log(f"Captured {len(recent_errors)} failed command output(s) from trajectory")
 
 target_dir = args.get("dir", "src/")
 files = await agent(
-    f"列出 {target_dir} 下与当前改动直接相关的核心源码文件路径，最多 12 个，仅返回路径数组。",
+    f"Lista las rutas de los archivos fuente clave en {target_dir} directamente relacionados con los cambios actuales, máximo 12; devuelve solo el array de rutas.",
     schema={"type": "array", "items": {"type": "string"}},
     role="Discover changed files",
     type_name="research",
@@ -184,7 +184,7 @@ files = await agent(
 )
 log(f"Discovered {len(files)} file(s): {files}")
 
-# 2. 按文件并发扇出审查：用 flash 控成本，强制结构化 JSON 输出
+# 2. Revisión paralela en abanico por archivo: usar flash para controlar costes y forzar salida JSON estructurada
 phase("Review")
 review_schema = {
     "type": "object",
@@ -199,7 +199,7 @@ review_schema = {
 reviews = await parallel(
     files,
     lambda f: agent(
-        f"审查文件 {f} 的并发安全、错误处理和边界条件。没有问题时 severity 填 none、issues 填空数组。",
+        f"Revisa el archivo {f} en busca de problemas de seguridad en concurrencia, manejo de errores y casos límite. Si no hay problemas, asigna severity a none e issues a un array vacío.",
         schema=review_schema,
         role=f"Review {f}",
         type_name="research",
@@ -210,17 +210,17 @@ reviews = await parallel(
 high_risk = [r for r in reviews if r["severity"] == "high"]
 log(f"High-severity files: {len(high_risk)} / {len(reviews)}")
 
-# 3. 有状态主审：同一上下文里先聚合高危项，再结合报错日志给修复优先级
+# 3. Revisor principal con estado: agregar primero los hallazgos de alto riesgo en el mismo contexto y luego priorizar correcciones según los logs de error
 phase("Verify")
 reviewer = agent(
-    "你是资深代码评审负责人，只关注可复现的真实缺陷，不提风格吹毛求疵。",
+    "Eres un responsable sénior de revisión de código. Céntrate solo en defectos reales reproducibles y evita observaciones menores de estilo.",
     role="Lead Reviewer",
     type_name="research",
 )
 
 summary = await reviewer(
-    f"以下是各文件审查结果：{json.dumps(high_risk, ensure_ascii=False)}\n"
-    f"请去重合并真正阻断发布的缺陷清单。",
+    f"A continuación se muestran los resultados de revisión por archivo: {json.dumps(high_risk, ensure_ascii=False)}\n"
+    f"Deduplica y consolida la lista de defectos que realmente bloquean el lanzamiento.",
     schema={
         "type": "object",
         "properties": {
@@ -233,8 +233,8 @@ summary = await reviewer(
 
 if not summary["pass_gate"] and recent_errors:
     plan = await reviewer(
-        f"结合主对话最近的命令报错日志：{recent_errors}\n"
-        "给出按优先级排序的最小修复步骤。",
+        f"Con base en los registros recientes de errores de comandos de la conversación principal: {recent_errors}\n"
+        "Proporciona los pasos mínimos de corrección ordenados por prioridad.",
         schema={"type": "array", "items": {"type": "string"}},
     )
     log("Recommended fix order:", json.dumps(plan, ensure_ascii=False))

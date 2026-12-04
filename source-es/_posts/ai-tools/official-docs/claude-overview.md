@@ -132,11 +132,11 @@ Durante la instalación me encontré con varios inconvenientes concretos:
 En ciertos entornos de red restringidos, ejecutar directamente el script oficial suele agotar el tiempo de espera. La solución es usar un proxy o descargar el script manualmente y ejecutarlo en local:
 
 ```bash
-# 代理方式（如果有代理）
+# Mediante proxy (si dispones de uno)
 export https_proxy=http://127.0.0.1:7890
 curl -fsSL https://claude.ai/install.sh | bash
 
-# 或者直接浏览器下载 install.sh，然后本地执行
+# O descargar install.sh directamente desde el navegador y ejecutarlo localmente
 bash ~/Downloads/install.sh
 ```
 

@@ -55,20 +55,20 @@ La documentación oficial ofrece 16 comandos que cubren gestión de sesiones, au
 **Las cinco formas más habituales de iniciar Claude Code:**
 
 ```bash
-# 1. 直接交互
+# 1. Interacción directa
 claude
 
-# 2. 带问题启动，直奔主题
-claude "帮我分析项目架构"
+# 2. Iniciar directamente con una consulta
+claude "Ayúdame a analizar la arquitectura del proyecto"
 
-# 3. 非交互式，脚本用
-claude -p "列出所有 TypeScript 文件"
+# 3. Modo no interactivo para scripts
+claude -p "Lista todos los archivos TypeScript"
 
-# 4. 继续上次对话
+# 4. Continuar la última conversación
 claude -c
 
-# 5. 按名称恢复特定会话
-claude -r "auth-refactor" "继续完成认证模块"
+# 5. Reanudar una sesión específica por nombre
+claude -r "auth-refactor" "Continúa completando el módulo de autenticación"
 ```
 
 ### 2.2 Modo de impresión (Print Mode)
@@ -76,19 +76,19 @@ claude -r "auth-refactor" "继续完成认证模块"
 `-p` / `--print` ejecuta la consulta a través del SDK y finaliza inmediatamente. Es la bandera esencial del modo no interactivo, ideal para scripts y pipelines de CI/CD:
 
 ```bash
-# 纯文本输出
-claude -p "解释这个函数"
+# Salida en texto plano
+claude -p "Explica esta función"
 
-# JSON 输出，方便 jq 解析
-claude -p "分析代码结构" --output-format json
+# Salida JSON para procesar fácilmente con jq
+claude -p "Analiza la estructura del código" --output-format json
 
-# 流式 JSON，适合实时处理
-claude -p "生成代码" --output-format stream-json
+# JSON en streaming, ideal para procesamiento en tiempo real
+claude -p "Genera el código" --output-format stream-json
 
-# 限制轮次防止跑飞
-claude -p --max-turns 5 "重构这个模块"
+# Limitar el número de turnos para evitar bucles descontrolados
+claude -p --max-turns 5 "Refactoriza este módulo"
 
-# 设预算上限（美元）
+# Establecer un límite de presupuesto (en USD)
 claude -p --max-budget-usd 2.00 "review this code"
 ```
 
@@ -115,13 +115,13 @@ Cuatro banderas controlan el prompt del sistema de Claude, divididas en dos cate
 **Reglas clave:** las cuatro banderas funcionan tanto en modo interactivo como no interactivo. `--system-prompt` y `--system-prompt-file` son mutuamente excluyentes, mientras que las banderas de adición pueden combinarse con las de reemplazo. En la mayoría de los escenarios basta con añadir contenido, ya que así se conservan las capacidades integradas de Claude Code. Recurrir al reemplazo completo solo conviene cuando necesitas control absoluto sobre el prompt del sistema.
 
 ```bash
-# 追加自定义规则（推荐）
+# Añadir reglas personalizadas al final (recomendado)
 claude --append-system-prompt "Always use TypeScript strict mode"
 
-# 从文件加载额外规则
+# Cargar reglas adicionales desde un archivo
 claude --append-system-prompt-file ./coding-style.txt
 
-# 完全替换（慎用，会丢掉内置功能）
+# Reemplazar por completo (usar con precaución, pierde funciones integradas)
 claude --system-prompt "You are a Python expert"
 ```
 
@@ -130,10 +130,10 @@ claude --system-prompt "You are a Python expert"
 `--allowedTools` y `--disallowedTools` permiten controlar de forma granular qué herramientas puede usar Claude:
 
 ```bash
-# 预授权 git 操作，免确认
+# Preautorizar operaciones git sin confirmación
 claude --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read"
 
-# 禁止编辑文件（只读审查场景）
+# Prohibir la edición de archivos (escenarios de revisión de solo lectura)
 claude --disallowedTools "Edit" "Write"
 ```
 
@@ -194,10 +194,10 @@ La documentación oficial ha incorporado recientemente un conjunto de banderas m
 **Ejemplo de desarrollo aislado con worktree:**
 
 ```bash
-# 在隔离的 worktree 中启动，不影响当前工作区
+# Iniciar en un worktree aislado sin afectar el espacio de trabajo actual
 claude -w feature-auth
 
-# worktree 位于 <repo>/.claude/worktrees/feature-auth
+# El worktree se ubica en <repo>/.claude/worktrees/feature-auth
 ```
 
 ---
@@ -221,13 +221,13 @@ Al integrar Claude Code en GitHub Actions, tropecé con tres problemas habituale
 Para resolver estos tres puntos, preparé una plantilla específica para CI:
 
 ```bash
-# CI/CD 专用模板
+# Plantilla dedicada para CI/CD
 claude -p \
   --output-format json \
   --max-turns 3 \
   --max-budget-usd 5.00 \
   --allowedTools "Bash(git log *)" "Bash(git diff *)" "Read" \
-  "检查代码质量，输出 JSON 报告"
+  "Revisa la calidad del código y genera un informe en JSON"
 ```
 
 Explicación línea por línea:
@@ -240,8 +240,8 @@ Explicación línea por línea:
 **Para escenarios con aislamiento más estricto, usa bare mode:**
 
 ```bash
-# bare mode：跳过 hooks、skills、plugins、MCP、auto memory、CLAUDE.md，只保留 Bash/文件读/文件写
-claude --bare -p --max-turns 1 "生成 commit message"
+# bare mode: omite hooks, skills, plugins, MCP, auto memory y CLAUDE.md; solo conserva Bash y lectura/escritura de archivos
+claude --bare -p --max-turns 1 "Genera el commit message"
 ```
 
 ### 3.3 El truco de `auth status` en scripts
@@ -250,13 +250,13 @@ El código de salida de `claude auth status` es ideal para comprobaciones previa
 
 ```bash
 #!/bin/bash
-# CI 脚本开头检查登录状态
+# Comprobar el estado de inicio de sesión al principio del script de CI
 if ! claude auth status --text; then
-  echo "ERROR: 未登录 Claude Code，请配置 API Key"
+  echo "ERROR: No has iniciado sesión en Claude Code, configura la API Key"
   exit 1
 fi
 
-# 登录正常，继续执行
+# Sesión válida, continuar la ejecución
 claude -p "review this PR" --output-format json
 ```
 
@@ -278,7 +278,7 @@ R: Ninguna: `-c` es simplemente la forma corta de `--continue`; ambos cargan la 
 R: Combina `--output-format json` con `jq`:
 
 ```bash
-claude -p "分析代码" --output-format json | jq '.result'
+claude -p "Analiza el código" --output-format json | jq '.result'
 ```
 
 **P: ¿Cuándo usar `--dangerously-skip-permissions` frente a `--allowedTools`?**
@@ -311,7 +311,7 @@ R: `--remote` crea una sesión web remota en claude.ai, ideal para colaborar a d
 R: Usa `--json-schema` para definir un JSON Schema y garantizar que la salida cumpla estrictamente la estructura esperada (disponible solo en print mode):
 
 ```bash
-claude -p --json-schema '{"type":"object","properties":{"summary":{"type":"string"}}}' "总结这段代码"
+claude -p --json-schema '{"type":"object","properties":{"summary":{"type":"string"}}}' "Resume este código"
 ```
 
 ---

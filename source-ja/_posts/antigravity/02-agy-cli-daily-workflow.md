@@ -97,11 +97,11 @@ CLI の永続設定ファイルは `~/.gemini/antigravity-cli/settings.json` に
 - **`--settings` による 1 回限りの一時上書き**：ディスク上の `settings.json` を書き換えずに、特定の起動だけ設定を変えたい場合は `--settings` を渡します。
 
 ```bash
-# 临时切到只读规划模式，退出后不保存
+# 一時的に読み取り専用の計画モードへ切り替え（終了後は保存しない）
 agy --settings '{"agentMode":"plan"}'
 
-# 也可以传一份单独的 JSON 配置文件路径
-agy --settings ./ci-agy-settings.json -p "检查当前分支改动"
+# 独立した JSON 設定ファイルのパスを渡すことも可能
+agy --settings ./ci-agy-settings.json -p "現在のブランチの変更を確認してください"
 ```
 
 {% note warning %}
@@ -248,8 +248,8 @@ TUI で対話するだけでなく、`agy` は `-p`（`--print` / `--prompt`）�
 ### 3. CI に組み込む際に必ず付けたい 3 つの安全オプション
 
 ```bash
-# 示例：CI 里自动检查当前分支改动并输出结构化风险报告
-git diff origin/main...HEAD | agy -p "审查 stdin 中的代码改动，列出潜在 Bug 与回归风险" \
+# 例：CI で現在のブランチの変更を自動チェックし、構造化リスクレポートを出力
+git diff origin/main...HEAD | agy -p "stdin のコード変更をレビューし、潜在的なバグとリグレッションリスクを列挙してください" \
   --model gemini-3.8-flash-medium \
   --output-format json \
   --json-schema ./scripts/review-schema.json \

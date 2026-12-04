@@ -176,23 +176,23 @@ Sur une machine de développement Linux sans interface graphique ou un serveur c
 Voici les trois sous-commandes et options vérifiées en local sur `agy v1.5.19` :
 
 ```bash
-# 查看子命令概览
+# Afficher l'aperçu des sous-commandes
 agy remote-control --help
 # Available subcommands:
 #   start    Register and start the remote-control daemon
 #   status   Show the daemon's status
 #   stop     Stop the daemon and unregister it
 
-# 注册并启动守护进程（建议始终带 --name，多台机器时一眼分辨）
+# Enregistrer et démarrer le daemon (il est recommandé de toujours passer --name pour distinguer facilement plusieurs machines)
 agy remote-control start --name office-linux-box
 
-# 仅在当前登录会话生效，注销即停（适合临时借用机器或短时测试）
+# Actif uniquement pour la session de connexion courante, s'arrête à la déconnexion (utile pour une machine prêtée ou un test court)
 agy remote-control start --name temp-dev-box --session
 
-# 查看守护进程状态与实例名称
+# Consulter le statut du daemon et le nom de l'instance
 agy remote-control status
 
-# 停止并注销守护进程
+# Arrêter et désenregistrer le daemon
 agy remote-control stop
 ```
 
@@ -217,14 +217,14 @@ Le message dévoile d'emblée l'architecture interne : sous Linux, `agy remote-c
 Pour faire tourner ce démon de manière fiable sur un serveur Linux, suivez ces trois étapes :
 
 ```bash
-# 1. 补齐当前用户的 systemd / D-Bus 环境变量（常见于精简 SSH 或 su 切换后的会话）
+# 1. Compléter les variables d'environnement systemd / D-Bus de l'utilisateur courant (fréquent en SSH minimal ou après su)
 export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/bus"
 
-# 2. 开启 systemd linger，确保你断开 SSH 后用户级守护进程不会被系统自动回收
+# 2. Activer systemd linger pour éviter que le daemon utilisateur ne soit arrêté automatiquement à la fermeture du SSH
 loginctl enable-linger "$USER"
 
-# 3. 启动守护进程并核对 systemd 日志
+# 3. Démarrer le daemon et vérifier les journaux systemd
 agy remote-control start --name office-linux-box
 agy remote-control status
 journalctl --user -u antigravity-cli-daemon.service -n 50
@@ -247,13 +247,13 @@ Une fois l'application bureau et Remote Control bien pris en main, le nombre de 
 `agy` embarque la sous-commande `conversations` dédiée à ce ménage ; un petit nettoyage toutes les une à deux semaines suffit :
 
 ```bash
-# 按占用体积降序列出本地保存的会话（默认前 20 条，--limit 0 查看全部）
+# Lister les sessions enregistrées localement par taille décroissante (20 premières par défaut, --limit 0 pour tout voir)
 agy conversations list --sort size --limit 10
 
-# 先用 --dry-run 演练：预览清理 30 天前、且保留最近 10 条会话的结果
+# Simuler d'abord avec --dry-run : prévisualiser le nettoyage des sessions de plus de 30 jours en conservant les 10 plus récentes
 agy conversations clean --older-than 30d --keep-recent 10 --dry-run
 
-# 确认无误后执行清理（也可按体积筛选，例如 --min-size 50MB）
+# Exécuter le nettoyage après vérification (filtrage par taille également possible, ex. --min-size 50MB)
 agy conversations clean --older-than 30d --keep-recent 10 --yes
 ```
 

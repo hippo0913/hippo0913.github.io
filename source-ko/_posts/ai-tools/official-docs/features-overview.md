@@ -88,14 +88,14 @@ Skills는 지식을 제공하는 **참조형**(예: API 스타일 가이드)과 
 
 ```yaml
 ---
-description: Go 项目的测试规范
+description: Go 프로젝트 테스트 규칙
 paths:
   - "**/*.go"
 ---
-# Go 测试规范
-- 测试文件放在同目录，命名为 `*_test.go`
-- 运行 `go test ./...` 确保全部通过
-- 表驱动测试优先
+# Go 테스트 규칙
+- 테스트 파일은 같은 디렉터리에 두고 `*_test.go`로 명명
+- `go test ./...`를 실행해 모든 테스트 통과 확인
+- 테이블 기반 테스트(Table-driven test) 우선 사용
 ```
 
 이렇게 설정해 두면 Claude가 `.go` 파일을 다룰 때만 해당 규칙이 로드되므로 불필요한 컨텍스트 소모를 줄일 수 있습니다.
@@ -166,15 +166,15 @@ CLAUDE.md의 누적 방식은 작업 디렉터리 및 그 상위 경로의 파�
 ```yaml
 ---
 name: db-migration
-description: 数据库迁移操作指南
+description: 데이터베이스 마이그레이션 작업 가이드
 disable-model-invocation: true
 ---
-# 数据库迁移指南
+# 데이터베이스 마이그레이션 가이드
 
-## 步骤
-1. 在 `migrations/` 目录创建迁移文件
-2. 运行 `yarn db:migrate:up` 应用迁移
-3. 验证迁移结果后提交
+## 단계
+1. `migrations/` 디렉터리에 마이그레이션 파일 생성
+2. `yarn db:migrate:up`을 실행해 마이그레이션 적용
+3. 마이그레이션 결과 검증 후 커밋
 ```
 
 이 옵션을 설정하면 Claude는 해당 Skill의 존재 자체를 인식하지 못하며, 사용자가 `/db-migration`으로 직접 호출할 때만 로드되므로 평상시 컨텍스트 비용이 0이 됩니다.

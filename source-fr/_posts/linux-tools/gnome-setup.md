@@ -31,16 +31,16 @@ Cet article couvre la personnalisation visuelle de GNOME, l'installation d'exten
 Avant de commencer, vérifiez votre environnement actuel : ces informations vous seront utiles pour la suite.
 
 ```bash
-# 系统版本
+# Version du système
 lsb_release -a
 
-# GNOME 版本
+# Version de GNOME
 gnome-shell --version
 
-# 会话类型（X11 或 Wayland，影响部分扩展兼容性）
+# Type de session (X11 ou Wayland, influe sur la compatibilité de certaines extensions)
 echo $XDG_SESSION_TYPE
 
-# 已安装的扩展
+# Extensions installées
 gnome-extensions list
 ```
 
@@ -69,19 +69,19 @@ gsettings set org.gnome.desktop.interface enable-animations false
 ### 4.1 Réglages d'apparence de base
 
 ```bash
-# GTK 主题（Ubuntu 自带的蓝色变体）
+# Thème GTK (variante bleue intégrée d'Ubuntu)
 gsettings set org.gnome.desktop.interface gtk-theme 'Yaru-blue'
 
-# 图标主题
+# Thème d'icônes
 gsettings set org.gnome.desktop.interface icon-theme 'Yaru-blue'
 
-# 暗色模式
+# Mode sombre
 gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 
-# 窗口按钮布局（左上角：图标 + 最小化 + 最大化 + 关闭）
+# Disposition des boutons de fenêtre (en haut à gauche : icône + réduire + agrandir + fermer)
 gsettings set org.gnome.desktop.wm.preferences button-layout 'icon:minimize,maximize,close'
 
-# 顶栏显示星期几和秒
+# Afficher le jour de la semaine et les secondes dans la barre supérieure
 gsettings set org.gnome.desktop.interface clock-show-weekday true
 gsettings set org.gnome.desktop.interface clock-show-seconds true
 ```
@@ -101,7 +101,7 @@ Pour appliquer un thème Shell tiers :
 
 ```bash
 gnome-extensions enable user-theme@gnome-shell-extensions.gcampax.github.com
-gsettings set org.gnome.shell.extensions.user-theme name '主题名'
+gsettings set org.gnome.shell.extensions.user-theme name 'nom-du-theme'
 ```
 
 ---
@@ -133,32 +133,32 @@ Installez ensuite l'extension de navigateur **GNOME Shell integration**, puis re
 **Méthode 3 : installation manuelle en ligne de commande**
 
 ```bash
-# 下载扩展 zip
+# Télécharger l'archive zip de l'extension
 wget -O ext.zip "https://extensions.gnome.org/download-extension/UUID.shell-extension.zip?version_tag=TAG"
 
-# 解压到本地扩展目录
+# Extraire dans le répertoire local des extensions
 mkdir -p ~/.local/share/gnome-shell/extensions/UUID
 unzip ext.zip -d ~/.local/share/gnome-shell/extensions/UUID
 
-# 重启 GNOME Shell（仅 X11 有效，Wayland 需注销重新登录）
+# Redémarrer GNOME Shell (uniquement sous X11 ; sous Wayland, se déconnecter puis se reconnecter)
 killall -HUP gnome-shell
 
-# 启用
+# Activer
 gnome-extensions enable UUID
 ```
 
 ### 5.2 Commandes courantes de gestion des extensions
 
 ```bash
-gnome-extensions list              # 列出所有已安装扩展
-gnome-extensions list --enabled    # 只看已启用的
-gnome-extensions info <UUID>       # 查看扩展详情
-gnome-extensions enable <UUID>     # 启用
-gnome-extensions disable <UUID>    # 禁用
+gnome-extensions list              # Lister toutes les extensions installées
+gnome-extensions list --enabled    # Afficher uniquement celles activées
+gnome-extensions info <UUID>       # Voir les détails d'une extension
+gnome-extensions enable <UUID>     # Activer
+gnome-extensions disable <UUID>    # Désactiver
 
-# 卸载：直接删除目录
-rm -rf ~/.local/share/gnome-shell/extensions/<UUID>     # 用户安装
-sudo rm -rf /usr/share/gnome-shell/extensions/<UUID>    # 系统安装
+# Désinstaller : supprimer directement le répertoire
+rm -rf ~/.local/share/gnome-shell/extensions/<UUID>     # Installation utilisateur
+sudo rm -rf /usr/share/gnome-shell/extensions/<UUID>    # Installation système
 ```
 
 ### 5.3 Liste d'extensions recommandées
@@ -189,13 +189,13 @@ Les 14 extensions que j'utilise au quotidien :
 ### 6.1 Gestion des fenêtres
 
 ```bash
-# 窗口吸附（拖到屏幕边缘自动半屏/最大化）
+# Aimantation des fenêtres (demi-écran/maximisation automatique en glissant vers un bord)
 gsettings set org.gnome.mutter edge-tiling true
 
-# 新窗口居中
+# Centrer les nouvelles fenêtres
 gsettings set org.gnome.mutter center-new-windows true
 
-# 固定为 1 个工作区（不常用多工作区的话建议关掉动态工作区）
+# Fixer à 1 espace de travail (conseillé de désactiver les espaces dynamiques si peu utilisés)
 gsettings set org.gnome.mutter dynamic-workspaces false
 gsettings set org.gnome.desktop.wm.preferences num-workspaces 1
 ```
@@ -203,17 +203,17 @@ gsettings set org.gnome.desktop.wm.preferences num-workspaces 1
 ### 6.2 Gestionnaire de fichiers (Nautilus)
 
 ```bash
-# 显示隐藏文件
+# Afficher les fichiers cachés
 gsettings set org.gnome.nautilus.preferences show-hidden-files true
 
-# 默认列表视图
+# Vue liste par défaut
 gsettings set org.gnome.nautilus.preferences default-folder-viewer 'list-view'
 ```
 
 ### 6.3 Exemple de raccourci clavier personnalisé
 
 ```bash
-# Ctrl+Alt+T 打开终端
+# Ouvrir le terminal avec Ctrl+Alt+T
 gsettings set org.gnome.settings-daemon.plugins.media-keys custom-keybindings \
   "['/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/']"
 gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/ name 'Terminal'
@@ -228,12 +228,12 @@ gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/or
 ### 7.1 Consommation mémoire excessive de GNOME Shell
 
 ```bash
-# 查看内存占用
+# Consulter la consommation mémoire
 ps aux | grep gnome-shell
 
-# 扩展冲突排查：先全部禁用，再逐个启用
+# Diagnostic de conflit d'extensions : tout désactiver d'abord, puis réactiver une par une
 gnome-extensions list --enabled | while read ext; do gnome-extensions disable "$ext"; done
-# 然后逐个启用，找到吃内存的那个
+# Puis les réactiver une par une pour identifier celle qui consomme la mémoire
 ```
 
 ### 7.2 X11 vs Wayland
@@ -258,10 +258,10 @@ Les extensions installées manuellement nécessitent un redémarrage de GNOME Sh
 Une fois votre configuration terminée, exportez-la d'un bloc avec `dconf dump` (plus complet que des appels isolés à `gsettings get` et directement réimportable), en conservant également la liste de vos extensions :
 
 ```bash
-# 导出当前启用的扩展列表
+# Exporter la liste des extensions actuellement activées
 gnome-extensions list --enabled > ~/gnome-extensions.list
 
-# 完整导出 /org/gnome/ 下的桌面与扩展配置
+# Exporter intégralement la configuration bureau et extensions sous /org/gnome/
 dconf dump /org/gnome/ > ~/gnome-dconf.ini
 ```
 

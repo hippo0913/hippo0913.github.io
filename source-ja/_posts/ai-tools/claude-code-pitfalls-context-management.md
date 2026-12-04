@@ -56,11 +56,11 @@ CLAUDE.md に「エラーレスポンスは統一フォーマットで返すこ�
 適用シーン：軽度なコンテキストオーバーフローで、タスク自体のステップ数が少ない場合。
 
 ```bash
-# 第 1 步：清空上下文
+# ステップ 1：コンテキストをクリア
 /clear
 
-# 第 2 步：在新会话里用一两句话描述当前状态和下一步目标
-# 不要重复之前的所有对话，只说"到哪了"+"接下来做什么"
+# ステップ 2：新しいセッションで現在の状態と次の目標を 1〜2 文で伝える
+# 以前のやり取りをすべて繰り返さず、「どこまで進んだか」+「次に何をするか」だけを伝える
 ```
 
 復旧用プロンプトのテンプレート：
@@ -81,12 +81,12 @@ CLAUDE.md に「エラーレスポンスは統一フォーマットで返すこ�
 
 ```json
 {
-  "task": "重写官方文档系列",
+  "task": "公式ドキュメントシリーズのリライト",
   "total": 20,
   "completed": ["overview.md", "quickstart.md", "setup.md"],
   "in_progress": "best-practices.md",
   "failed": {
-    "hooks.md": "文件截断，需要重新处理"
+    "hooks.md": "ファイルが途中で切れているため再処理が必要"
   }
 }
 ```
@@ -142,14 +142,14 @@ CLAUDE.md に「エラーレスポンスは統一フォーマットで返すこ�
 タスク起動時にターン数の上限を指定しておくことで、コンテキスト消費を強制的に制御できます。
 
 ```bash
-# 单文件小修改：3-5 轮够用（--max-turns 需配合 -p 非交互模式使用）
-claude -p --max-turns 5 "修复 login.js 中的空指针异常"
+# 単一ファイルの軽微な修正：3〜5 ターンで十分（--max-turns は -p 非対話モードと併用）
+claude -p --max-turns 5 "login.js の null 参照エラーを修正して"
 
-# 中等任务：10 轮
-claude -p --max-turns 10 "给 Device 模型加软删除功能"
+# 中規模タスク：10 ターン
+claude -p --max-turns 10 "Device モデルに論理削除機能を追加して"
 
-# 复杂任务：15 轮，超出说明任务需要拆分
-claude -p --max-turns 15 "重构 user 模块的数据层"
+# 複雑タスク：15 ターン、超える場合はタスク分割が必要
+claude -p --max-turns 15 "user モジュールのデータ層をリファクタリングして"
 ```
 
 設定したターン数以内にタスクが完了しなかった場合、それは「ターン数が足りない」のではなく「タスク自体を分割すべき」だというサインです。
@@ -200,13 +200,13 @@ JSON 形式の進捗ファイル（前述のアプローチ 2 と同じ構造）
 最終的に行き着いたアーキテクチャは次の構成です。
 
 ```bash
-# 编排器（Orchestrator）：主会话只做调度，不处理具体文章
-# 读取进度文件 → 启动 Subagent → 检查结果 → 更新进度
+# オーケストレーター（Orchestrator）：メインセッションはスケジューリングのみ行い、個別記事は処理しない
+# 進捗ファイルを読み込み → Subagent を起動 → 結果を確認 → 進捗を更新
 
-# 每篇文章一个独立 Subagent
-claude -p --max-turns 20 "按 .claude/scoring/profiles/official-doc.yaml 标准
-重写 source/_posts/ai-tools/official-docs/hooks.md。
-完成后更新 .claude/scoring/progress/official-doc.json 中的状态。"
+# 1 記事につき 1 つの独立した Subagent を割り当てる
+claude -p --max-turns 20 ".claude/scoring/profiles/official-doc.yaml の基準に従って
+source/_posts/ai-tools/official-docs/hooks.md をリライトして。
+完了後、.claude/scoring/progress/official-doc.json のステータスを更新して。"
 ```
 
 核となる設計思想は、**メインセッションをオーケストレーション専用に徹させ、ファイルの中身には一切触れさせないこと**です。各 Subagent は 1 本の記事だけを独立して処理し、自分専用のクリーンなコンテキストを使えるため、処理同士が干渉しません。この構成で 20 本の記事を並列処理した結果、1 回あたりの成功率は 60% から 95% 以上へと大幅に向上しました。

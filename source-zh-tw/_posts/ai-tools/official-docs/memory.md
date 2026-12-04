@@ -94,7 +94,7 @@ CLAUDE.md 支援透過 `@path` 語法匯入外部檔案：
 參閱 @package.json 了解可用指令
 
 # 詳細規範
-- Git 工作流：@docs/git-workflow.md
+- Git 工作流程：@docs/git-workflow.md
 - API 設計：@docs/api-design.md
 
 # 個人偏好（不提交到 git）
@@ -116,9 +116,9 @@ paths:
   - "tests/**/*.test.ts"
 ---
 
-# TypeScript 开发规则
-- 所有公开函数必须有 JSDoc 注释
-- 使用严格空值检查
+# TypeScript 開發規則
+- 所有公開函式必須有 JSDoc 註解
+- 使用嚴格空值檢查
 ```
 
 **glob 模式比對範例**：
@@ -190,7 +190,7 @@ paths:
 若需要自訂記憶目錄，只能在政策、本機或使用者層級進行組態設定：
 
 ```json
-// ~/.claude/settings.local.json（本地设置）
+// ~/.claude/settings.local.json（本機設定）
 {
   "autoMemoryEnabled": true,
   "autoMemoryDirectory": "~/my-custom-memory-dir"
@@ -251,11 +251,11 @@ CLAUDE.md 在 `/compact` 後會重新從磁碟載入，**在壓縮後依然完�
 如果你需要 Claude **強制**遵循特定指令（而非「盡量」遵循），可以使用 `--append-system-prompt` 旗標。它會把內容直接附加到系統提示詞中，非常適合用於腳本與自動化情境：
 
 ```bash
-# 在 CI 脚本中强制特定的代码风格
-claude --append-system-prompt "所有生成的代码必须使用 4 空格缩进"
+# 在 CI 腳本中強制特定的程式碼風格
+claude --append-system-prompt "所有產生的程式碼必須使用 4 空格縮排"
 
-# 自动化任务中强制输出格式
-claude --append-system-prompt "输出必须是 JSON 格式，不要包含 markdown"
+# 自動化任務中強制輸出格式
+claude --append-system-prompt "輸出必須是 JSON 格式，不要包含 markdown"
 ```
 
 **使用情境比較**：

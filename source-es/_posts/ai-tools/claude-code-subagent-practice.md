@@ -241,21 +241,21 @@ API Error: 429 {"error":{"code":"1302","message":"Tu cuenta ha alcanzado el lím
 ### Script de inicio (hilo principal)
 
 ```bash
-# 创建配置文件
+# Crear el archivo de configuración
 mkdir -p .claude/agents .claude/templates
 
-# 启动并行 Subagent（建议 5 个一批）
-# 注意：在单条消息中调用多个 Agent 工具
+# Lanzar Subagents en paralelo (recomendado en lotes de 5)
+# Nota: invocar múltiples herramientas Agent en un solo mensaje
 ```
 
 ```json
-// 示例：并行启动 5 个
+// Ejemplo: lanzar 5 en paralelo
 [
-  {"tool": "Agent", "description": "重写 article1.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article2.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article3.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article4.md", "prompt": "...", "run_in_background": true},
-  {"tool": "Agent", "description": "重写 article5.md", "prompt": "...", "run_in_background": true}
+  {"tool": "Agent", "description": "Reescribir article1.md", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "Reescribir article2.md", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "Reescribir article3.md", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "Reescribir article4.md", "prompt": "...", "run_in_background": true},
+  {"tool": "Agent", "description": "Reescribir article5.md", "prompt": "...", "run_in_background": true}
 ]
 ```
 

@@ -97,8 +97,8 @@ Désactivez ensuite le ripgrep intégré dans `settings.json` :
 **Vérifier que l'installation a réussi :**
 
 ```bash
-claude          # 启动交互式界面
-claude doctor   # 详细检查安装和配置状态
+claude          # Lancer l'interface interactive
+claude doctor   # Vérifier en détail l'état de l'installation et de la configuration
 ```
 
 `claude doctor` vérifie l'intégrité du binaire, l'intégration au shell, la connectivité réseau, l'état de l'authentification, etc. C'est le premier réflexe à adopter en cas de problème.
@@ -137,9 +137,9 @@ Vous pouvez aussi taper `/config` dans Claude Code et régler l'option dédiée 
 **Mise à jour manuelle et installation d'une version spécifique :**
 
 ```bash
-claude update                                          # 手动更新到最新
-curl -fsSL https://claude.ai/install.sh | bash -s stable   # 安装 stable 渠道版本
-curl -fsSL https://claude.ai/install.sh | bash -s 1.0.58   # 安装指定版本号
+claude update                                          # Mettre à jour manuellement vers la dernière version
+curl -fsSL https://claude.ai/install.sh | bash -s stable   # Installer la version du canal stable
+curl -fsSL https://claude.ai/install.sh | bash -s 1.0.58   # Installer un numéro de version précis
 ```
 
 **Vérification de l'intégrité des binaires :** chaque publication est accompagnée d'un fichier `manifest.json` contenant les sommes de contrôle SHA256 des binaires de toutes les plateformes. Ce manifeste est signé avec la clé GPG d'Anthropic : vérifier sa signature permet ainsi de valider indirectement l'intégrité de l'ensemble des binaires. Chaque plateforme propose aussi une vérification native de signature de code :
@@ -151,28 +151,28 @@ curl -fsSL https://claude.ai/install.sh | bash -s 1.0.58   # 安装指定版本�
 **Désinstallation :**
 
 ```bash
-# 原生安装卸载（macOS / Linux / WSL）
+# Désinstallation de la version native (macOS / Linux / WSL)
 rm -f ~/.local/bin/claude && rm -rf ~/.local/share/claude
 
 # Windows PowerShell
 Remove-Item -Path "$env:USERPROFILE\.local\bin\claude.exe" -Force
 Remove-Item -Path "$env:USERPROFILE\.local\share\claude" -Recurse -Force
 
-# Homebrew 卸载
+# Désinstallation via Homebrew
 brew uninstall --cask claude-code
 
-# WinGet 卸载
+# Désinstallation via WinGet
 winget uninstall Anthropic.ClaudeCode
 
-# 如果之前用过 npm，也要清掉
+# Si vous utilisiez npm auparavant, supprimez-le également
 npm uninstall -g @anthropic-ai/claude-code
 ```
 
 Si vous souhaitez purger complètement tous les fichiers de configuration (historique de conversations, prompts personnalisés, paramètres au niveau du projet), supprimez également :
 
 ```bash
-rm -rf ~/.claude ~/.claude.json   # 全局配置和对话历史
-rm -rf .claude .mcp.json          # 项目级配置（在项目目录下执行）
+rm -rf ~/.claude ~/.claude.json   # Configuration globale et historique des conversations
+rm -rf .claude .mcp.json          # Configuration au niveau projet (à exécuter dans le répertoire du projet)
 ```
 
 **Attention :** le répertoire `~/.claude/` renferme l'ensemble de votre historique de conversations, vos instructions personnalisées et vos règles de permissions. Pensez à le sauvegarder avant de le supprimer si vous souhaitez conserver ces données.
@@ -190,14 +190,14 @@ J'avais initialement installé l'outil avec `npm install -g @anthropic-ai/claude
 Procédure de résolution :
 
 ```bash
-# 1. 先装原生版本
+# 1. Installer d'abord la version native
 curl -fsSL https://claude.ai/install.sh | bash
 
-# 2. 彻底卸载 npm 版本
+# 2. Désinstaller complètement la version npm
 npm uninstall -g @anthropic-ai/claude-code
 
-# 3. 验证指向正确
-which claude   # 应该输出 ~/.local/bin/claude
+# 3. Vérifier que le chemin pointe correctement
+which claude   # Doit afficher ~/.local/bin/claude
 claude --version
 ```
 
@@ -206,12 +206,12 @@ Autre piège : après la désinstallation de la version npm, un répertoire de c
 **Méthode de migration rapide** : Anthropic a ajouté la commande `claude install`, qui permet d'installer directement le binaire natif en parallèle d'une installation npm existante, avant de supprimer la version npm. Voici une check-list complète de migration :
 
 ```bash
-# 完整迁移步骤
-npm uninstall -g @anthropic-ai/claude-code  # 1. 卸 npm 版
-rm -rf ~/.npm/_npx/                          # 2. 清 npm 缓存
-curl -fsSL https://claude.ai/install.sh | bash  # 3. 装原生版
-which claude   # 4. 确认路径是 ~/.local/bin/claude
-claude --version  # 5. 确认版本号正确
+# Étapes complètes de migration
+npm uninstall -g @anthropic-ai/claude-code  # 1. Désinstaller la version npm
+rm -rf ~/.npm/_npx/                          # 2. Vider le cache npm
+curl -fsSL https://claude.ai/install.sh | bash  # 3. Installer la version native
+which claude   # 4. Vérifier que le chemin est ~/.local/bin/claude
+claude --version  # 5. Vérifier que le numéro de version est correct
 ```
 
 ### 3.2 Différence concrète entre les canaux `stable` et `latest`

@@ -67,17 +67,17 @@ chmod +x ~/.claude/statusline.sh
 
 ```bash
 #!/bin/bash
-# Claude Code 状态栏脚本
-# 依赖：jq
+# Claude Code 상태 표시줄 스크립트
+# 의존성: jq
 
-# --- 读取 JSON，一次提取全部字段 ---
-# 用 SOH(\x01) 做分隔符，不用 tab（bash read 会合并连续空白导致空字段丢失）
+# --- JSON 읽기, 모든 필드를 한 번에 추출 ---
+# 구분자로 tab 대신 SOH(\x01) 사용 (bash read는 연속 공백을 병합해 빈 필드가 유실됨)
 input=$(cat)
 IFS=$'\001' read -r model session_id session_name cwd used ctx_size \
     input_tokens output_tokens cache_creation cache_read \
     duration_ms api_duration_ms lines_add lines_del <<< \
     "$(echo "$input" | jq -j '[
-        .model.display_name // "未知",
+        .model.display_name // "알 수 없음",
         .session_id // "default",
         .session_name // "",
         .workspace.current_dir // .cwd // "",
@@ -93,7 +93,7 @@ IFS=$'\001' read -r model session_id session_name cwd used ctx_size \
         .cost.total_lines_removed // 0
     ] | join("\u0001")')"
 
-# --- 读取模型槽位配置并判断 ---
+# --- 모델 슬롯 설정 읽기 및 판별 ---
 model_id=$(echo "$input" | jq -r '.model.id // ""')
 _haiku=$(jq -r '.env.ANTHROPIC_DEFAULT_HAIKU_MODEL // ""' ~/.claude/settings.json 2>/dev/null)
 _sonnet=$(jq -r '.env.ANTHROPIC_DEFAULT_SONNET_MODEL // ""' ~/.claude/settings.json 2>/dev/null)
@@ -103,14 +103,14 @@ slot=""
 [ "$model_id" = "$_sonnet" ] && [ "$model_id" != "$_opus" ] && slot="Sonnet"
 [ "$model_id" = "$_haiku" ] && slot="Haiku"
 
-# --- 颜色定义 ---
+# --- 색상 정의 ---
 CYAN='\033[36m'; GREEN='\033[32m'; YELLOW='\033[33m'; RED='\033[31m'
 MAGENTA='\033[35m'; BOLD='\033[1m'; DIM='\033[2m'; RESET='\033[0m'
 
-# --- 缓存文件自动清理（1% 概率触发，避免每次 find） ---
+# --- 캐시 파일 자동 정리 (1% 확률로 실행, 매번 find 호출 방지) ---
 [ $(( RANDOM % 100 )) -eq 0 ] && find /tmp -maxdepth 1 -name 'claude_statusline_*' -mtime +1 -delete 2>/dev/null
 
-# --- 会话时长 ---
+# --- 세션 지속 시간 ---
 if [ "$duration_ms" -gt 0 ]; then
     total_sec=$((duration_ms / 1000))
     hrs=$((total_sec / 3600)); mins=$(( (total_sec % 3600) / 60 )); secs=$((total_sec % 60))
@@ -119,7 +119,7 @@ else
     time_str="0m 0s"
 fi
 
-# --- Token 速度 ---
+# --- Token 속도 ---
 total_tokens=$((input_tokens + output_tokens))
 token_speed=0
 [ "$duration_ms" -gt 0 ] && duration_sec=$((duration_ms / 1000))
@@ -130,8 +130,8 @@ else
     speed_str="${token_speed}/m"
 fi
 
-# --- 缓存命中率（累加机制，跨整个会话） ---
-# 用 total_tokens 变化判断是否有新请求，变化则累加 current_usage 的缓存数据
+# --- 캐시 적중률 (전체 세션에 걸친 누적 방식) ---
+# total_tokens 변화로 새 요청 여부를 판단하고, 변화 시 current_usage의 캐시 데이터를 누적
 CACHE_ACC_FILE="/tmp/claude_statusline_cache_${session_id}"
 if [ -f "$CACHE_ACC_FILE" ]; then
     IFS='|' read -r acc_read acc_creation last_total < "$CACHE_ACC_FILE"
@@ -146,15 +146,15 @@ fi
 cache_total=$((acc_read + acc_creation))
 [ "$cache_total" -gt 0 ] && cache_hit=$((acc_read * 100 / cache_total)) || cache_hit=-1
 
-# --- API 等待占比 ---
+# --- API 대기 비율 ---
 [ "$duration_ms" -gt 0 ] && api_pct=$((api_duration_ms * 100 / duration_ms)) || api_pct=0
 
-# --- 上下文容量标签 ---
+# --- 컨텍스트 용량 라벨 ---
 if [ "$ctx_size" -ge 1000000 ]; then ctx_label="1M"
 elif [ "$ctx_size" -ge 1000 ]; then ctx_label="$((ctx_size / 1000))K"
 else ctx_label=""; fi
 
-# --- Git 信息（5 秒缓存） ---
+# --- Git 정보 (5초 캐시) ---
 CACHE_FILE="/tmp/claude_statusline_git_${session_id}"
 CACHE_TTL=5
 if [ -f "$CACHE_FILE" ]; then
@@ -173,7 +173,7 @@ if [ "$cache_age" -gt "$CACHE_TTL" ]; then
         untracked=$(git -C "$cwd" --no-optional-locks ls-files --others --exclude-standard 2>/dev/null | wc -l | tr -d ' ')
         remote_url=$(git -C "$cwd" --no-optional-locks remote get-url origin 2>/dev/null \
             | sed -E 's|git@([^:]+):(.+)\.git$|https://\1/\2|; s|\.git$||')
-        # git diff 累计增删行数（暂存 + 未暂存），一次 awk 同时统计
+        # git diff 누적 추가/삭제 줄 수 (스테이징 + 미스테이징), awk 한 번으로 동시 집계
         diff_stats=$( ( git -C "$cwd" --no-optional-locks diff --cached --numstat 2>/dev/null; \
                         git -C "$cwd" --no-optional-locks diff --numstat 2>/dev/null ) | \
                       awk '{add+=$1; del+=$2} END {print add+0"|"del+0}' )
@@ -194,7 +194,7 @@ else
     untracked=$(echo "$cache_line" | cut -d'|' -f9)
 fi
 
-# --- 第一行：模型 + Git + 时长 + 代码变更 ---
+# --- 1행: 모델 + Git + 지속 시간 + 코드 변경량 ---
 if [ -n "$slot" ]; then
     line1="${BOLD}[${model} ${DIM}${slot}${RESET}${BOLD}]${RESET}"
 else
@@ -220,7 +220,7 @@ line1="${line1} ${DIM}|${RESET}"
 line1="${line1} ${time_str} ${DIM}|${RESET}"
 line1="${line1} ${GREEN}+${diff_add}${RESET} ${RED}-${diff_del}${RESET}"
 
-# --- 第二行：进度条 + 指标 + 警告 ---
+# --- 2행: 진행률 바 + 지표 + 경고 ---
 BAR_WIDTH=20
 if [ -n "$used" ]; then
     used_int=$(printf '%.0f' "$used")
@@ -265,18 +265,18 @@ if [ -n "$used" ]; then
     else api_part=" ${DIM}|${RESET} ⏳${GREEN}${api_pct}%${RESET}"; fi
 
     if [ "$used_int" -ge 84 ]; then
-        warn="${RED}[危险 → 立即 /compact 保留当前任务进度和关键决策]${RESET}"
+        warn="${RED}[위험 → 즉시 /compact로 현재 작업 진행 상황과 핵심 결정 보존]${RESET}"
     elif [ "$used_int" -ge 75 ]; then
-        warn="${YELLOW}[较高 → /compact 保留当前任务进度和关键决策]${RESET}"
+        warn="${YELLOW}[높음 → /compact로 현재 작업 진행 상황과 핵심 결정 보존]${RESET}"
     elif [ "$used_int" -ge 60 ]; then
-        warn="${YELLOW}[偏高 → /compact 保留当前任务进度和关键决策]${RESET}"
+        warn="${YELLOW}[다소 높음 → /compact로 현재 작업 진행 상황과 핵심 결정 보존]${RESET}"
     else
-        warn="${GREEN}[正常]${RESET}"
+        warn="${GREEN}[정상]${RESET}"
     fi
 
     line2="${emoji} ${bar} ${pct_color}${used_int}%${RESET}${size_part} ${warn}${speed_part}${cache_part}${api_part}"
 else
-    line2="🟢 \033[38;2;60;60;60m░░░░░░░░░░░░░░░░░░░░${RESET} --% ${GREEN}[正常]${RESET}"
+    line2="🟢 \033[38;2;60;60;60m░░░░░░░░░░░░░░░░░░░░${RESET} --% ${GREEN}[정상]${RESET}"
 fi
 
 printf '%b\n' "$line1"

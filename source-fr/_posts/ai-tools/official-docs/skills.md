@@ -79,11 +79,11 @@ Lorsque vous éditez des fichiers dans `packages/frontend/`, Claude charge à la
 **Création en trois étapes :**
 
 ```bash
-# 第一步：创建 Skill 目录
+# Étape 1 : créer le répertoire de la Skill
 mkdir -p .claude/skills/my-skill
 
-# 第二步：编写 SKILL.md（frontmatter + markdown 内容）
-# 第三步：测试（自动调用或 /my-skill 手动触发）
+# Étape 2 : rédiger SKILL.md (frontmatter + contenu markdown)
+# Étape 3 : tester (invocation automatique ou déclenchement manuel via /my-skill)
 ```
 
 Voici un exemple complet de Skill dédié au déploiement en production :
@@ -192,14 +192,14 @@ Les deux mécanismes s'imbriquent naturellement : un Skill peut invoquer un Suba
 Dans `/permissions`, vous pouvez définir avec précision quels Skills sont autorisés à s'exécuter :
 
 ```yaml
-# 禁用所有 Skills
+# Désactiver toutes les Skills
 Skill
 
-# 只允许特定 Skills
+# Autoriser uniquement certaines Skills
 Skill(commit)
 Skill(review-pr *)
 
-# 拒绝特定 Skills
+# Refuser certaines Skills
 Skill(deploy *)
 ```
 

@@ -39,14 +39,14 @@ Imagina escenarios como estos:
 Claude Code admite tres modos de transporte para conectarse a servidores MCP:
 
 ```bash
-# HTTP 方式（推荐云服务，最广泛支持）
+# Modo HTTP (recomendado para servicios en la nube, soporte más amplio)
 claude mcp add --transport http notion https://mcp.notion.com/mcp
 
-# 带 Bearer Token 认证
+# Con autenticación Bearer Token
 claude mcp add --transport http secure-api https://api.example.com/mcp \
   --header "Authorization: Bearer your-token"
 
-# Stdio 方式（本地进程，直接访问系统资源）
+# Modo Stdio (proceso local, acceso directo a recursos del sistema)
 claude mcp add --transport stdio --env AIRTABLE_API_KEY=YOUR_KEY airtable \
   -- npx -y airtable-mcp-server
 ```
@@ -62,11 +62,11 @@ claude mcp add --transport stdio --env AIRTABLE_API_KEY=YOUR_KEY airtable \
 **Comandos de gestión diaria:**
 
 ```bash
-claude mcp list              # 列出所有已配置的服务器
-claude mcp get github        # 查看特定服务器详情
-claude mcp remove github     # 删除服务器
-claude mcp add-json <名称> '<JSON配置>'        # 从 JSON 配置导入
-claude mcp add-from-claude-desktop             # 从 Claude Desktop 一键导入
+claude mcp list              # Listar todos los servidores configurados
+claude mcp get github        # Ver detalles de un servidor específico
+claude mcp remove github     # Eliminar un servidor
+claude mcp add-json <nombre> '<config-JSON>'        # Importar desde configuración JSON
+claude mcp add-from-claude-desktop             # Importar en un paso desde Claude Desktop
 ```
 
 Dentro de una sesión de Claude Code, puedes usar `/mcp` para comprobar el estado de conexión de todos los servidores.
@@ -102,8 +102,8 @@ Los servidores MCP pueden configurarse en tres ámbitos (scopes) distintos:
 | User | `~/.claude.json` | Todos los proyectos en esta máquina | Herramientas personales de uso transversal |
 
 ```bash
-# 添加不同作用域的服务器
-claude mcp add --transport http stripe https://mcp.stripe.com              # 默认 Local
+# Añadir servidores con distintos ámbitos (scopes)
+claude mcp add --transport http stripe https://mcp.stripe.com              # Local por defecto
 claude mcp add --transport http github --scope project https://api.githubcopilot.com/mcp/
 claude mcp add --transport http hubspot --scope user https://mcp.hubspot.com/anthropic
 ```
@@ -139,10 +139,10 @@ Además, existen varios mecanismos prácticos de referencia e interacción:
 Muchos servidores MCP en la nube requieren autenticación, y Claude Code incluye soporte integrado para OAuth 2.0. Tres escenarios frecuentes:
 
 ```bash
-# 固定回调端口（匹配预注册的重定向 URI）
+# Puerto de callback fijo (coincide con el URI de redirección prerregistrado)
 claude mcp add --transport http --callback-port 8080 my-server https://mcp.example.com/mcp
 
-# 预配置客户端 ID（服务器不支持动态客户端注册时）
+# Client ID preconfigurado (cuando el servidor no soporta registro dinámico de clientes)
 claude mcp add --transport http --client-id <YOUR_CLIENT_ID> --callback-port 8080 \
   my-server https://mcp.example.com/mcp
 ```
@@ -207,8 +207,8 @@ La **búsqueda de herramientas (Tool Search)** resuelve el desbordamiento de la 
 | `false` | Desactivado; todas las herramientas se cargan por adelantado |
 
 ```bash
-ENABLE_TOOL_SEARCH=auto:5 claude  # 自定义 5% 阈值
-ENABLE_TOOL_SEARCH=false claude   # 完全禁用
+ENABLE_TOOL_SEARCH=auto:5 claude  # Umbral personalizado del 5%
+ENABLE_TOOL_SEARCH=false claude   # Deshabilitar por completo
 ```
 
 La búsqueda de herramientas requiere modelos Sonnet 4+ u Opus 4+; Haiku no la admite.
@@ -272,7 +272,7 @@ Reglas clave: la coincidencia de comando es estricta —el orden y la cantidad d
 Para proyectos en equipo, el enfoque más recomendable es usar variables de entorno en `.mcp.json`, subir el archivo a Git de forma segura y dejar que cada integrante defina sus propias variables:
 
 ```bash
-# 每人在 .zshrc 中设置
+# Cada miembro lo configura en su .zshrc
 export NOTION_API_KEY="secret_xxx"
 export SENTRY_AUTH_TOKEN="xxx"
 ```

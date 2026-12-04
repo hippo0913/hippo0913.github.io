@@ -42,12 +42,12 @@ Vérifiez d'abord les versions minimales requises, sans quoi l'extension ne sera
 Après avoir installé l'extension depuis le [Chrome Web Store](https://chromewebstore.google.com/detail/claude/), vous disposez de deux façons d'activer la connexion :
 
 ```bash
-# 方式一：启动时加参数
+# Méthode 1 : passer l'option au démarrage
 claude --chrome
 
-# 方式二：在会话中随时连接
+# Méthode 2 : se connecter à tout moment pendant la session
 /chrome
-# 选项：查看连接状态 | 管理站点权限 | 重新连接扩展 | 设置默认启用
+# Options : Voir l'état de connexion | Gérer les permissions des sites | Reconnecter l'extension | Activer par défaut
 ```
 
 Si vous ne souhaitez pas passer `--chrome` à chaque lancement, exécutez `/chrome` et sélectionnez « Activer par défaut ». Les permissions par site sont héritées des paramètres de l'extension Chrome et déterminent les sites sur lesquels Claude peut naviguer, cliquer et saisir du texte — mieux vaut configurer vos sites habituels à l'avance.

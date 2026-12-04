@@ -67,8 +67,8 @@ Claude에게 작업을 맡기면 **컨텍스트 수집 → 작업 수행 → 결
 Claude Code는 코드를 이해하고 작업을 추론하기 위해 Claude 모델을 사용합니다. 여러 모델 중 목적에 따라 선택할 수 있으며 각 모델에는 장단점이 있습니다. **Sonnet**은 대부분의 코딩 작업에서 뛰어난 성능을 발휘하고, **Opus**는 복잡한 아키텍처 의사결정에서 더 강력한 추론 능력을 제공합니다.
 
 ```bash
-claude --model <name>    # 启动时指定模型
-/model                   # 会话中切换模型
+claude --model <name>    # 실행 시 모델 지정
+/model                   # 세션 중 모델 전환
 ```
 
 > hippo: 일상적인 개발에는 Sonnet만으로 충분하며, 복잡한 리팩터링이나 아키텍처 설계가 필요할 때만 Opus로 전환하는 편이 비용 대비 효율이 높습니다.
@@ -103,16 +103,16 @@ Claude Code는 세 가지 실행 환경을 제공하며, 모두 동일한 기반
 **세션은 서로 독립적입니다.** 새 세션은 이전 대화 기록이 없는 깨끗한 컨텍스트 윈도우로 시작합니다. 세션을 넘나드는 영속성은 **CLAUDE.md**(프로젝트 규칙 파일)와 **자동 메모리**(`MEMORY.md`의 처음 200줄 또는 25KB 중 먼저 도달하는 범위, 세션 시작 시 자동 로드) 두 가지가 담당합니다.
 
 ```bash
-# 会话恢复与分叉
-claude --continue              # 恢复同 ID 会话
-claude --resume                # 同上
-claude --continue --fork-session  # 分叉为新 ID，保留历史但互不干扰
+# 세션 복원 및 분기
+claude --continue              # 동일 ID 세션 복원
+claude --resume                # 위와 동일
+claude --continue --fork-session  # 새 ID로 분기하여 이력을 유지하되 서로 간섭하지 않음
 
-# 上下文管理
-/context                       # 查看上下文占用
-/compact                       # 手动压缩
-/compact focus on the API changes  # 带焦点压缩，保留指定内容
-/mcp                            # 查看 MCP server 的上下文成本
+# 컨텍스트 관리
+/context                       # 컨텍스트 점유율 확인
+/compact                       # 수동 압축
+/compact focus on the API changes  # 포커스 지정 압축으로 특정 내용 보존
+/mcp                            # MCP server의 컨텍스트 비용 확인
 ```
 
 **브랜치를 넘나드는 작업:** 각 Claude Code 대화는 현재 디렉터리에 바인딩된 세션입니다. 세션을 복원할 때는 해당 디렉터리의 세션 목록만 표시됩니다. Claude는 현재 브랜치의 파일을 기준으로 작업하므로 브랜치를 전환하면 보이는 파일은 달라지지만, 대화 기록은 그대로 유지되어 이전에 논의한 내용을 계속 기억합니다.
@@ -150,7 +150,7 @@ claude --continue --fork-session  # 分叉为新 ID，保留历史但互不干�
 | **자동 모드** | 자동 | 자동 | 리서치 프리뷰, 고위험 |
 
 ```json
-// .claude/settings.json - 允许特定命令免确认
+// .claude/settings.json - 특정 명령 확인 없이 허용
 {
   "permissions": {
     "allow": [
@@ -163,10 +163,10 @@ claude --continue --fork-session  # 分叉为新 ID，保留历史但互不干�
 ```
 
 ```bash
-# 命令行指定权限模式
+# CLI에서 권한 모드 지정
 claude --permission-mode plan      # Plan Mode
-claude --permission-mode accept    # 自动接受编辑
-claude --permission-mode default   # 默认
+claude --permission-mode accept    # 편집 자동 승인
+claude --permission-mode default   # 기본값
 ```
 
 권한 설정에는 세 가지 범위가 있으며, 조직 수준(`~/.claude/settings.json`) < 프로젝트 수준(`.claude/settings.json`) < 커맨드라인(`--permission-mode`) 순서로 뒤의 설정이 앞의 설정을 덮어씁니다.

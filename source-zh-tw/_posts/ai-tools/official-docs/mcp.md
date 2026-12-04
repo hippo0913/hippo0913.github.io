@@ -39,14 +39,14 @@ source_url: https://code.claude.com/docs/zh-TW/mcp
 Claude Code 支援三種傳輸方式來連接 MCP 伺服器：
 
 ```bash
-# HTTP 方式（推荐云服务，最广泛支持）
+# HTTP 方式（推薦雲端服務，最廣泛支援）
 claude mcp add --transport http notion https://mcp.notion.com/mcp
 
-# 带 Bearer Token 认证
+# 帶 Bearer Token 認證
 claude mcp add --transport http secure-api https://api.example.com/mcp \
   --header "Authorization: Bearer your-token"
 
-# Stdio 方式（本地进程，直接访问系统资源）
+# Stdio 方式（本機程序，直接存取系統資源）
 claude mcp add --transport stdio --env AIRTABLE_API_KEY=YOUR_KEY airtable \
   -- npx -y airtable-mcp-server
 ```
@@ -62,11 +62,11 @@ claude mcp add --transport stdio --env AIRTABLE_API_KEY=YOUR_KEY airtable \
 **日常管理指令：**
 
 ```bash
-claude mcp list              # 列出所有已配置的服务器
-claude mcp get github        # 查看特定服务器详情
-claude mcp remove github     # 删除服务器
-claude mcp add-json <名称> '<JSON配置>'        # 从 JSON 配置导入
-claude mcp add-from-claude-desktop             # 从 Claude Desktop 一键导入
+claude mcp list              # 列出所有已設定的伺服器
+claude mcp get github        # 檢視特定伺服器詳情
+claude mcp remove github     # 移除伺服器
+claude mcp add-json <名稱> '<JSON設定>'        # 從 JSON 設定匯入
+claude mcp add-from-claude-desktop             # 從 Claude Desktop 一鍵匯入
 ```
 
 在 Claude Code 工作階段內，輸入 `/mcp` 可以檢視所有伺服器的連線狀態。
@@ -102,8 +102,8 @@ MCP 伺服器可以設定在三個不同的作用域：
 | User | `~/.claude.json` | 本機所有專案 | 個人常用跨專案工具 |
 
 ```bash
-# 添加不同作用域的服务器
-claude mcp add --transport http stripe https://mcp.stripe.com              # 默认 Local
+# 新增不同作用域的伺服器
+claude mcp add --transport http stripe https://mcp.stripe.com              # 預設 Local
 claude mcp add --transport http github --scope project https://api.githubcopilot.com/mcp/
 claude mcp add --transport http hubspot --scope user https://mcp.hubspot.com/anthropic
 ```
@@ -139,10 +139,10 @@ Project scope 首次使用時會跳出確認提示，防止惡意儲存庫悄悄
 許多雲端 MCP 伺服器需要身分驗證，Claude Code 內建 OAuth 2.0 支援。三種常見情境：
 
 ```bash
-# 固定回调端口（匹配预注册的重定向 URI）
+# 固定回呼連接埠（比對預先註冊的重新導向 URI）
 claude mcp add --transport http --callback-port 8080 my-server https://mcp.example.com/mcp
 
-# 预配置客户端 ID（服务器不支持动态客户端注册时）
+# 預先設定用戶端 ID（伺服器不支援動態用戶端註冊時）
 claude mcp add --transport http --client-id <YOUR_CLIENT_ID> --callback-port 8080 \
   my-server https://mcp.example.com/mcp
 ```
@@ -207,8 +207,8 @@ MCP 輸出預設限制為 25,000 tokens，超過 10,000 會發出警告。可以
 | `false` | 停用，所有工具預先載入 |
 
 ```bash
-ENABLE_TOOL_SEARCH=auto:5 claude  # 自定义 5% 阈值
-ENABLE_TOOL_SEARCH=false claude   # 完全禁用
+ENABLE_TOOL_SEARCH=auto:5 claude  # 自訂 5% 閾值
+ENABLE_TOOL_SEARCH=false claude   # 完全停用
 ```
 
 工具搜尋需要 Sonnet 4+ 或 Opus 4+ 模型，Haiku 不支援。
@@ -272,7 +272,7 @@ ENABLE_TOOL_SEARCH=false claude   # 完全禁用
 團隊專案最推薦的做法是在 `.mcp.json` 中使用環境變數，安全提交到 Git，每個人再設定自己的環境變數：
 
 ```bash
-# 每人在 .zshrc 中设置
+# 每人在 .zshrc 中設定
 export NOTION_API_KEY="secret_xxx"
 export SENTRY_AUTH_TOKEN="xxx"
 ```

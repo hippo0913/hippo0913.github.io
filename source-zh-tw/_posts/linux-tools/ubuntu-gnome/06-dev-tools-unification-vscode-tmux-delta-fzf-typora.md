@@ -40,7 +40,7 @@ cover: /img/ubuntu-gnome/06-devtools-cover.webp
 
 ```jsonc
 {
-  // 1. 主题与作用域限定高亮（用 "[Catppuccin Mocha]" 锁死作用域，避免日后切主题串色）
+  // 1. 主題與作用域限定突顯（用 "[Catppuccin Mocha]" 鎖死作用域，避免日後切主題串色）
   "workbench.colorTheme": "Catppuccin Mocha",
   "workbench.iconTheme": "material-icon-theme",
   "catppuccin.accentColor": "blue",
@@ -51,7 +51,7 @@ cover: /img/ubuntu-gnome/06-devtools-cover.webp
     }
   },
 
-  // 2. 排版、光标动效与大文件保护
+  // 2. 排版、游標動態效果與大檔案保護
   "editor.fontFamily": "'Sarasa Term SC Nerd', 'JetBrains Mono', Consolas, monospace",
   "editor.fontLigatures": true,
   "editor.fontSize": 16,
@@ -63,15 +63,15 @@ cover: /img/ubuntu-gnome/06-devtools-cover.webp
   "editor.renderWhitespace": "boundary",
   "editor.largeFileOptimizations": true,
 
-  // 3. 内置终端性能与对比度兜底
+  // 3. 內建終端機效能與對比度保底
   "terminal.integrated.fontFamily": "'Sarasa Term SC Nerd', monospace",
   "terminal.integrated.gpuAcceleration": "on",
   "terminal.integrated.minimumContrastRatio": 4.5,
 
-  // 4. Markdown 预览暗色对齐（如安装了 Markdown Preview Enhanced）
+  // 4. Markdown 預覽深色對齊（如安裝了 Markdown Preview Enhanced）
   "markdown-preview-enhanced.previewTheme": "github-dark.css",
 
-  // 5. 双端 C/C++ 统一交由 clangd + clang-format（禁用 C_Cpp 内置引擎避免双份诊断打架）
+  // 5. 雙端 C/C++ 統一交由 clangd + clang-format（停用 C_Cpp 內建引擎避免雙份診斷衝突）
   "C_Cpp.intelliSenseEngine": "disabled",
   "C_Cpp.autocomplete": "disabled",
   "C_Cpp.formatting": "disabled",
@@ -103,13 +103,13 @@ cover: /img/ubuntu-gnome/06-devtools-cover.webp
 許多人為了美化 `tmux` 會引入 TPM + 一堆 Shell 外掛，結果不僅多出一層維護成本，每次重新整理狀態列還要 fork 多個子程序。其實僅靠一份純原生的 `~/.tmux.conf`（零外部外掛、零啟動開銷、相容 **tmux 3.2a / 3.4**），就能實現 **Catppuccin Mocha 膠囊狀態列 + Vim 9 真彩色／波浪線透傳 + 本機／SSH 雙通道剪貼簿**：
 
 ```tmux
-# ~/.tmux.conf（零插件原生方案，兼容 tmux 3.2a / 3.4）
+# ~/.tmux.conf（零外掛原生方案，相容 tmux 3.2a / 3.4）
 
-# ─── 前缀键 ───────────────────────────────────────────────
+# ─── 前綴鍵 ───────────────────────────────────────────────
 set -g prefix C-b
 bind C-b send-prefix
 
-# ─── 基础与真彩色 / 弯波浪线透传（确保 tmux 内 Vim 9 + coc.nvim 零降级）───
+# ─── 基礎與真彩色 / 彎波浪線透傳（確保 tmux 內 Vim 9 + coc.nvim 零降級）───
 set -g default-terminal "tmux-256color"
 set -as terminal-features ",xterm-256color:RGB"
 set -ga terminal-overrides ",*256col*:Tc"
@@ -125,8 +125,8 @@ setw -g pane-base-index 1
 set -g renumber-windows on
 set -g set-titles on
 
-# ─── 高频分屏与无前缀切换快捷键 ────────────────────────────
-bind r source-file ~/.tmux.conf \; display "tmux 配置已重载"
+# ─── 高頻分割窗格與無前綴切換快速鍵 ────────────────────────────
+bind r source-file ~/.tmux.conf \; display "tmux 設定已重新載入"
 bind | split-window -h -c "#{pane_current_path}"
 bind - split-window -v -c "#{pane_current_path}"
 bind c new-window -c "#{pane_current_path}"
@@ -143,7 +143,7 @@ bind -n M-Down select-pane -D
 bind -n S-Left previous-window
 bind -n S-Right next-window
 
-# ─── 复制模式与系统剪贴板双通道兼容（本地 X11 走 xclip，SSH 无 $DISPLAY 回退 OSC 52）───
+# ─── 複製模式與系統剪貼簿雙通道相容（本機 X11 走 xclip，SSH 無 $DISPLAY 回退 OSC 52）───
 setw -g mode-keys vi
 set -g set-clipboard on
 bind -T copy-mode-vi v send-keys -X begin-selection
@@ -151,7 +151,7 @@ if-shell "command -v xclip >/dev/null 2>&1 && [ -n \"\$DISPLAY\" ]" \
   "bind -T copy-mode-vi y send-keys -X copy-pipe-and-cancel 'xclip -in -selection clipboard'" \
   "bind -T copy-mode-vi y send-keys -X copy-selection-and-cancel"
 
-# ─── Catppuccin Mocha 原生胶囊状态栏（需 Nerd Font，按下 Ctrl+B 时左侧胶囊变桃橙色 #fab387）───
+# ─── Catppuccin Mocha 原生膠囊狀態列（需 Nerd Font，按下 Ctrl+B 時左側膠囊變桃橘色 #fab387）───
 set -g status-position bottom
 set -g status-interval 5
 set -g status-justify left
@@ -167,7 +167,7 @@ set -g window-status-separator " "
 setw -g window-status-format "#[fg=#313244,bg=#181825]#[fg=#a6adc8,bg=#313244]#I:#W#[fg=#313244,bg=#181825]"
 setw -g window-status-current-format "#[fg=#a6e3a1,bg=#181825]#[fg=#1e1e2e,bg=#a6e3a1,bold]#I:#W#[fg=#a6e3a1,bg=#181825]"
 
-# ─── 面板边框与命令行提示样式 ──────────────────────────────
+# ─── 窗格邊框與命令列提示樣式 ──────────────────────────────
 set -g pane-border-style "fg=#313244"
 set -g pane-active-border-style "fg=#89b4fa"
 set -g message-style "bg=#313244,fg=#89b4fa,bold"
@@ -184,10 +184,10 @@ setw -g mode-style "bg=#45475a,fg=#cdd6f4,bold"
 **快速驗收**：
 
 ```bash
-# 重载配置（或在 tmux 内按 Ctrl+B 后按 r）
+# 重新載入設定（或在 tmux 內按 Ctrl+B 後按 r）
 tmux source-file ~/.tmux.conf
 
-# 在 tmux 内验证 24-bit 真彩色与红色弯波浪下划线透传
+# 在 tmux 內驗證 24-bit 真彩色與紅色彎波浪底線透傳
 printf '\x1b[4:3m\x1b[58:2::243:139:168mCurly Undercurl OK\x1b[59m\x1b[4:0m\n'
 ```
 
@@ -206,11 +206,11 @@ Ubuntu 22.04 / 24.04 官方 `apt` 套件庫裡的終端機工具普遍版本老�
 ```bash
 mkdir -p ~/.local/bin ~/.config/delta ~/.config/bat
 
-# 下载官方 Catppuccin delta 配色清单
+# 下載官方 Catppuccin delta 配色清單
 curl -fsSL https://raw.githubusercontent.com/catppuccin/delta/main/catppuccin.gitconfig \
   -o ~/.config/delta/catppuccin.gitconfig
 
-# 统一 bat 主题为内置 Catppuccin Mocha（与 delta 的 syntax-theme 严丝合缝）
+# 統一 bat 主題為內建 Catppuccin Mocha（與 delta 的 syntax-theme 完美契合）
 cat > ~/.config/bat/config << 'EOF'
 # Modern dark bat configuration
 --theme="Catppuccin Mocha"
@@ -286,7 +286,7 @@ if command -v fzf >/dev/null 2>&1; then
 fi
 
 if command -v zoxide >/dev/null 2>&1; then
-  # 先清掉 Oh-My-Zsh 旧 zsh-z 插件可能遗留的 alias z='zshz 2>&1'，避免遮蔽 zoxide 函数
+  # 先清掉 Oh-My-Zsh 舊 zsh-z 外掛可能遺留的 alias z='zshz 2>&1'，避免遮蔽 zoxide 函式
   unalias z 2>/dev/null
   eval "$(zoxide init zsh)"
 fi
@@ -307,9 +307,9 @@ fi
 
 ```bash
 source ~/.zshrc
-# 确认 z 由 zoxide 函数接管（预期输出 z: function，而不是 alias）
+# 確認 z 由 zoxide 函式接管（預期輸出 z: function，而不是 alias）
 whence -w z
-# 在任意有改动的 Git 仓库验证 delta 生效
+# 在任意有變動的 Git 儲存庫驗證 delta 生效
 git diff
 ```
 
@@ -328,7 +328,7 @@ git diff
 @import url('./catppuccin/catppuccin-base.css');
 @import url('./catppuccin/mocha.css');
 
-/* 对齐系统桌面与代码字体：Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd */
+/* 對齊系統桌面與程式碼字型：Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd */
 :root {
   --font-family-sans: "Inter", "HarmonyOS Sans SC", "Noto Sans CJK SC", sans-serif;
   --font-family-mono: "Sarasa Term SC Nerd", "JetBrains Mono", monospace;
@@ -408,7 +408,7 @@ dconf write /org/gnome/gedit/preferences/editor/scheme "'catppuccin-mocha'"
 ### 1. 改前一鍵快照與無損還原
 
 ```bash
-# 一键备份
+# 一鍵備份
 BACKUP_DIR=~/.local/share/devtools-beautify-backup
 mkdir -p "$BACKUP_DIR"
 cp -a ~/.tmux.conf ~/.gitconfig ~/.zshrc ~/.config/bat/config "$BACKUP_DIR/" 2>/dev/null || true
@@ -417,7 +417,7 @@ cp -a ~/.config/Cursor/User/settings.json "$BACKUP_DIR/cursor-settings.json" 2>/
 dconf dump /apps/guake/ > "$BACKUP_DIR/guake.dconf" 2>/dev/null || true
 dconf dump /org/gnome/gedit/ > "$BACKUP_DIR/gedit.dconf" 2>/dev/null || true
 
-# 需要局部或整体回滚时，按需还原对应文件与 dconf 即可：
+# 需要局部或整體回滾時，依需求還原對應檔案與 dconf 即可：
 # cp -a "$BACKUP_DIR/.tmux.conf" ~/.tmux.conf && tmux source-file ~/.tmux.conf
 # dconf load /apps/guake/ < "$BACKUP_DIR/guake.dconf"
 # dconf load /org/gnome/gedit/ < "$BACKUP_DIR/gedit.dconf"
@@ -428,7 +428,7 @@ dconf dump /org/gnome/gedit/ > "$BACKUP_DIR/gedit.dconf" 2>/dev/null || true
 因為靜態二進位（`~/.local/bin/{delta,fzf,fd,zoxide,bat}`）與所有設定檔均在使用者目錄下，且 `~/.tmux.conf` 對 **tmux 3.2a（22.04）** 與 **tmux 3.4（24.04）** 零差異相容，換機或雙機對齊只需同步以下路徑再執行 `source ~/.zshrc`：
 
 ```bash
-# 示例：保持家目录相对层级同步到另一台 Ubuntu 开发机（将 <remote-host> 替换为目标主机名）
+# 範例：保持家目錄相對層級同步到另一台 Ubuntu 開發機（將 <remote-host> 替換為目標主機名稱）
 (cd ~ && rsync -avzR \
   .tmux.conf \
   .gitconfig \

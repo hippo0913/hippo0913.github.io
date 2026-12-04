@@ -121,10 +121,10 @@ Sea cual sea el sistema operativo, la filosofía del perímetro predeterminado e
 Desde la línea de comandos existen además dos opciones muy útiles para depurar o endurecer el entorno:
 
 ```bash
-# 启动 CLI 时显式强制开启终端沙盒
+# Forzar explícitamente la activación del sandbox de terminal al iniciar la CLI
 agy --sandbox
 
-# 仅对当前会话临时覆写配置，不修改也不污染本机 settings.json
+# Sobrescribir la configuración temporalmente solo para la sesión actual sin modificar ni ensuciar settings.json local
 agy --settings ./strict-sandbox-settings.json
 ```
 
@@ -192,13 +192,13 @@ Existen dos categorías de comandos que realmente necesitan acceder al estado de
 Cuando te encuentres con comandos que de verdad requieren credenciales del host o acceso a red, aplica siempre el **principio de dividir la cadena y elevar privilegios al mínimo**:
 
 ```bash
-# 错误示范：用 && 串成一条整链绕过沙盒，构建脚本也顺手脱笼了
+# Mal ejemplo: encadenar todo con && para omitir el sandbox hace que el script de compilación también quede fuera del aislamiento
 yarn build && git add . && git commit -m "post" && git push origin main
 
-# 正确做法：构建与渲染全留在沙盒，只把单条必要命令单独提权
-./node_modules/.bin/hexo generate        # 沙盒内执行
-git push origin main                     # 仅此单条申请审批放行
-gh run list --limit 3                    # 仅此单条申请审批放行
+# Práctica correcta: mantener compilación y renderizado dentro del sandbox y elevar únicamente el comando imprescindible
+./node_modules/.bin/hexo generate        # Ejecutar dentro del sandbox
+git push origin main                     # Solicitar aprobación solo para este comando
+gh run list --limit 3                    # Solicitar aprobación solo para este comando
 ```
 
 No lo veas como un paso extra innecesario. Unir «preparación + compilación + push» en una sola línea aprobada fuera del sandbox equivale a dejar sueltos en el host scripts de compilación de terceros y hooks `postinstall`; al dividirlo, el 95 % del trabajo ocurre automáticamente dentro del sandbox y solo confirmas manualmente la última orden literal imprescindible.

@@ -36,12 +36,12 @@ Parmi ces 16 scénarios, cet article sélectionne les 5 qui méritent le plus d'
 Lorsque vous rejoignez un nouveau projet, la manière la plus rapide de monter en compétence est de demander à Claude de « dessiner la carte » du dépôt. La stratégie recommandée par la documentation consiste à procéder **du général au particulier** : commencez par l'architecture globale, puis zoomez sur des modules précis.
 
 ```bash
-# 第一步：全局概览
+# Étape 1 : vue d'ensemble globale
 claude
 > give me an overview of this codebase
 > explain the main architecture patterns used here
 
-# 第二步：定位特定功能的代码
+# Étape 2 : localiser le code d'une fonctionnalité spécifique
 > find the files that handle user authentication
 > how do these authentication files work together?
 > trace the login process from front-end to database
@@ -60,13 +60,13 @@ Le Plan Mode (mode planification) place Claude en lecture seule afin qu'il analy
 **Trois façons de l'activer :**
 
 ```bash
-# 方式 1：启动时直接指定
+# Méthode 1 : spécifier directement au démarrage
 claude --permission-mode plan
 
-# 方式 2：headless 模式（适合脚本）
+# Méthode 2 : mode headless (adapté aux scripts)
 claude --permission-mode plan -p "Analyze the auth system and suggest improvements"
 
-# 方式 3：在会话中按 Shift+Tab 两次
+# Méthode 3 : appuyer deux fois sur Shift+Tab pendant la session
 # Normal Mode → Auto-Accept Mode → Plan Mode
 ```
 
@@ -104,7 +104,7 @@ Opus 4.6 et Sonnet 4.6 prennent en charge le **raisonnement adaptatif** : le mod
 **Les modèles plus anciens** utilisent un budget fixe de tokens prélevé sur le quota de sortie, avec des plafonds variables selon les modèles. Il peut être plafonné via `MAX_THINKING_TOKENS` ou entièrement désactivé via `/config` et le raccourci clavier.
 
 ```bash
-# ultrathink 使用示例——在提示中任意位置包含这个词即可
+# Exemple d'utilisation d'ultrathink — il suffit d'inclure ce mot n'importe où dans le prompt
 > ultrathink analyze the security implications of this authentication refactor
 ```
 
@@ -113,12 +113,12 @@ Opus 4.6 et Sonnet 4.6 prennent en charge le **raisonnement adaptatif** : le mod
 Les Worktrees permettent d'extraire plusieurs branches d'un même dépôt dans des répertoires distincts : chaque session Claude dispose de son propre espace de fichiers isolé, sans risque de conflit entre les modifications.
 
 ```bash
-# 用 --worktree / -w 标志自动创建（推荐）
-claude --worktree feature-auth    # 创建 .claude/worktrees/feature-auth/
-claude -w bugfix-123              # -w 是 --worktree 的短标志
-claude --worktree                 # 省略名称，自动生成随机名
+# Création automatique avec l'option --worktree / -w (recommandé)
+claude --worktree feature-auth    # Crée .claude/worktrees/feature-auth/
+claude -w bugfix-123              # -w est l'option courte de --worktree
+claude --worktree                 # Sans nom, génère automatiquement un nom aléatoire
 
-# 手动创建（需要更多控制时）
+# Création manuelle (pour plus de contrôle)
 git worktree add ../project-feature-a -b feature-a
 git worktree add ../project-bugfix bugfix-123
 cd ../project-feature-a && claude
@@ -127,7 +127,7 @@ cd ../project-feature-a && claude
 **À propos de la branche de base** : un Worktree est créé à partir de la branche distante par défaut pointée par `origin/HEAD`. `origin/HEAD` est une référence stockée localement dans `.git` au moment du clonage ; si la branche par défaut du dépôt distant a changé depuis, la référence locale continue de pointer vers l'ancienne. Pour la synchroniser :
 
 ```bash
-git remote set-head origin -a    # 自动同步远程默认分支
+git remote set-head origin -a    # Synchroniser automatiquement la branche par défaut distante
 ```
 
 **Mécanisme de nettoyage des Worktrees :**
@@ -166,7 +166,7 @@ Seuls les fichiers **à la fois ignorés par Git et correspondant aux motifs de 
 Claude Code prend en charge les pipelines Unix (pipes) et s'intègre facilement dans vos scripts et votre CI.
 
 ```json
-// package.json - 当 linter 用
+// package.json - utilisé comme linter
 {
   "scripts": {
     "lint:claude": "claude -p 'you are a linter. please look at the changes vs. main and report any issues related to typos. report the filename and line number on one line, and a description of the issue on the second line. do not return any other text.'"
@@ -175,7 +175,7 @@ Claude Code prend en charge les pipelines Unix (pipes) et s'intègre facilement 
 ```
 
 ```bash
-# 管道操作
+# Opérations en pipeline
 cat build-error.txt | claude -p 'concisely explain the root cause' > output.txt
 cat data.txt | claude -p 'summarize' --output-format text > summary.txt
 ```
@@ -242,7 +242,7 @@ Un bug critique tombe en plein développement d'une nouvelle fonctionnalité ? A
 **Aujourd'hui :**
 
 ```bash
-# 另开终端，完全隔离
+# Ouvrir un autre terminal, totalement isolé
 claude --worktree hotfix-123
 > fix the login timeout issue described in ticket #123
 ```
@@ -254,7 +254,7 @@ Les deux instances de Claude tournent indépendamment, sans jamais se gêner.
 Face à une décision impliquant plusieurs compromis — découpage en microservices, choix de base de données, etc. — j'ajoute `ultrathink` dans le prompt :
 
 ```bash
-> ultrathink 帮我分析把用户系统从单体拆成独立服务的方案，考虑数据一致性、迁移成本和运维复杂度
+> ultrathink Aide-moi à analyser le plan de découpage du système utilisateur d'un monolithe vers un service indépendant, en tenant compte de la cohérence des données, du coût de migration et de la complexité opérationnelle
 ```
 
 Claude raisonne alors au niveau d'effort maximal et produit une analyse beaucoup plus complète. Par exemple, lors d'un choix de solution de cache, il a comparé Redis Cluster et Memcached selon quatre axes (performances lecture/écriture, efficacité mémoire, haute disponibilité et coût d'exploitation), bien plus vite qu'en épluchant la documentation manuellement.

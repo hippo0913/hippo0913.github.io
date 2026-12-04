@@ -66,10 +66,10 @@ cover: /img/antigravity/03-models-context-cover.webp
 在 `agy` 裡既可以在啟動時透過 `--effort` 或模型名稱後綴指定，也可以在工作階段進行中直接輸入 `/effort <檔位>` 即時調整：
 
 ```bash
-# 方式一：拆开传 --model 和 --effort
+# 方式一：分開傳入 --model 與 --effort
 agy --model gemini-4-neon --effort high
 
-# 方式二：直接用 agy models 里带档位后缀的完整 ID
+# 方式二：直接使用 agy models 中帶檔位後綴的完整 ID
 agy --model gemini-4-neon-xhigh --mode plan
 ```
 
