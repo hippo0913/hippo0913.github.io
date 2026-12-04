@@ -1,7 +1,7 @@
 ---
 title: "Personalización integral y alineación de productividad en herramientas de desarrollo de Ubuntu: guía completa para VS Code / Cursor / tmux / Git Delta / fzf / Typora"
 date: 2026-12-04 11:05:00
-updated: 2026-12-04 11:25:00
+updated: 2026-12-04 14:15:00
 tags:
   - Entorno Linux
 categories:
@@ -399,6 +399,21 @@ dconf write /org/gnome/gedit/preferences/editor/scheme "'catppuccin-mocha'"
 
 Verificación: `dconf dump /org/gnome/gedit/preferences/editor/` debe mostrar `scheme='catppuccin-mocha'` y `editor-font='Sarasa Term SC Nerd 13'`.
 
+### 4. Solución de problemas adicionales: dos fallos de contraste del mismo origen bajo temas GTK3 semitransparentes (`Fluent-round-Dark`)
+
+Al utilizar temas GTK3 con fondo semitransparente como `Fluent-round-Dark`, las siguientes dos aplicaciones GUI presentan problemas de renderizado del mismo origen; conviene aplicar directamente estas prácticas recomendadas para evitarlos de raíz:
+
+1. **Transparencia indeseada en gedit / GNOME Text Editor y diferencias de directorios entre versiones**
+   - **Causa raíz**: el XML oficial de `catppuccin/gedit` omite el atributo `version="1.0"`, por lo que `libgtksourceview-4` en Ubuntu 22.04 lo rechaza en silencio y vuelve al tema claro `classic`; al superponerse con la opacidad `0.5` que `Fluent-round-Dark` aplica a `textview`, el área de edición deja ver las ventanas subyacentes y la línea actual resalta en un blanco molesto.
+   - **Diferencia de directorios entre Ubuntu 22.04 y 24.04**:
+     - Ubuntu 22.04 (gedit 41): coloca el XML de esquema de color (con `version="1.0"`) en `~/.local/share/gtksourceview-4/styles/`;
+     - Ubuntu 24.04 (gedit 46 + GNOME Text Editor): gedit 46 enlaza en realidad contra `libgedit-gtksourceview-300`, por lo que requiere colocarlo en `~/.local/share/libgedit-gtksourceview-300/styles/`; por su parte, `gnome-text-editor` necesita un XML con `kind="dark" version="1.0"` en `~/.local/share/gtksourceview-5/styles/`.
+   - **Respaldo de fondo opaco**: añade en `~/.config/gtk-3.0/gtk.css` una regla de fondo opaco `#1e1e2e` para `window.gedit-window` y `textview` a fin de eliminar por completo la transparencia del lienzo.
+
+2. **Barra de pestañas gris en Chrome y texto ilegible en pestañas inactivas**
+   - **Causa raíz**: al activar la **integración con el tema GTK (`system_theme = 1`)** en Chrome bajo un tema GTK3 semitransparente, Chrome mapea de forma errónea el color semitransparente del `headerbar` GTK3 como fondo gris con texto oscuro, desplomando el contraste de las pestañas inactivas y los grupos de pestañas.
+   - **Práctica recomendada**: mantén la apariencia de Chrome en **Classic (tema clásico, `system_theme = 0`) + modo oscuro (`color_scheme2 = 2`)**, sincronizando únicamente las fuentes web (`Inter` / `HarmonyOS Sans SC` / `Sarasa Term SC Nerd`) sin activar la integración con el marco GTK.
+
 ---
 
 ## 5. Copia de seguridad, reversión en un paso y sincronización entre Ubuntu 22.04 y 24.04
@@ -441,6 +456,21 @@ Como tanto los binarios estáticos (`~/.local/bin/{delta,fzf,fd,zoxide,bat}`) co
 ```
 
 (Si ambos equipos comparten la misma arquitectura Linux, también puedes sincronizar `~/.local/bin/{delta,fzf,fd,zoxide,bat}` para ahorrarte volver a descargarlos.)
+
+### 3. Réplica en un paso y repositorio de código abierto
+
+Todas las configuraciones de terminal, editores, IDE y personalización del escritorio de esta serie, junto con una lista depurada de aplicaciones, se han organizado en un repositorio modular de migración de código abierto sin dependencias de terceros (únicamente biblioteca estándar de Python 3), probado y validado en **Ubuntu 22.04 (GNOME 42 / Python 3.10)** y **Ubuntu 24.04 (GNOME 46 / Python 3.12)**:
+
+- Repositorio de código abierto: **https://github.com/hippo0913/dotfiles**
+- Incluye menú interactivo (`./run.py`), perfil exclusivo de línea de comandos (`--profile cli`), perfil completo de escritorio (`--profile desktop`), diagnóstico de solo lectura (`--check`), vista previa sin escritura (`--dry-run`), paquete de recursos sin conexión (`--assets-tar`), además de copias de seguridad automáticas con marca de tiempo y script de reversión en un paso (`restore.sh`).
+
+```bash
+git clone https://github.com/hippo0913/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./run.py --check                  # Primero diagnóstico de solo lectura
+./run.py --dry-run --profile cli  # Previsualizar cambios sin escribir
+./run.py                          # Menú interactivo para instalar según necesidad
+```
 
 Con esto queda cerrado el ciclo completo de cohesión visual y productividad de toda tu estación de desarrollo Ubuntu: desde el arranque del sistema (GRUB / Plymouth / GDM), el escritorio GNOME con cristal esmerilado oscuro, las fuentes y el método de entrada, y el clásico Vim 9, hasta VS Code / Cursor / `tmux` / Git Delta / `fzf` / Typora / Guake / gedit.
 

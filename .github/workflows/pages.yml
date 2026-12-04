@@ -30,6 +30,8 @@ jobs:
         run: python3 .agents/skills/blog-translate/scripts/verify_translation.py --all-langs
       - name: Build
         run: npm run build
+      - name: Browser Smoke Audit (7 Locales)
+        run: node tools/verify-live-site.mjs --local
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -1,7 +1,7 @@
 ---
 title: "Ubuntu 개발 워크스테이션 구축 · 목차"
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 11:05:00
+updated: 2026-12-04 14:15:00
 tags:
   - Linux 환경
 categories:
@@ -45,7 +45,7 @@ cover: /img/ubuntu-gnome/series-cover.webp
 | **터미널 CLI 도구** | 일상 Shell 생태계 | `Zsh + Powerlevel10k + Terminator`, `sudo` 없이 `~/.local/bin`에 배포: `eza`, `bat`(`OneHalfDark` + `catp`), `btop`(`adwaita-dark` 투명 배경), `fastfetch`(스카이블루 배색 검증 패널) | [#4](/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **Qt5 앱** | 크로스 툴킷 이질감 해소 | `QT_QPA_PLATFORMTHEME=qt5ct` + `Fusion` + `Colloid-Dark` + `standard_dialogs=gtk3` + 21색 팔레트 `fluent-round-dark.conf` + 둥근 모서리 QSS | [#4](/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **VS Code / Cursor** | 에디터 폰트 및 배색 | `Catppuccin Mocha` + `Material Icon Theme` + `Sarasa Term SC Nerd`(합자 활성화, `fontWeight=400`), 기존 JSONC 주석을 보존하는 무손실 수정 | [#4](/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
-| **Chrome** | 브라우저 다크 통합 | 오프라인 안전 스크립트 `apply-chrome-theme.sh`: 프로세스 완전 종료 검증 → `Preferences` 백업 → `system_theme=1`(GTK), `color_scheme2=2`(다크 모드) 및 3종 폰트 패밀리 기록, `--restore` 지원 | [#4](/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **Chrome** | 브라우저 다크 통합 | 오프라인 안전 스크립트 `apply-chrome-theme.sh`: 프로세스 완전 종료 검증 → `Preferences` 백업 → `system_theme=0`(Classic, 반투명 GTK3 탭 바 회색 배경·어두운 글자 회피), `color_scheme2=2`(다크 모드) 및 3종 폰트 패밀리 기록, `--restore` 지원 | [#4](/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **GRUB** | 부팅 로더 메뉴 | `vinceliuice/grub2-themes`(`Tela` 1080p, `/boot/grub/themes/tela-sunset/`) + Pillow로 밝기를 낮춰 변환한 `1920x1080` baseline JPEG(`~246 KB`, `progressive=False`) | [#5](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **Plymouth** | 부팅 전환 애니메이션 | 미니멀 다크 네이티브 `bgrt`(메인보드 로고 + 다크 로딩 스피너) + `update-initramfs -u`, 스크립트에서 `--keep-plymouth` 및 `--restore` 지원 | [#5](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **GDM** | 시스템 로그인 화면 | Yaru 언팩 후 독립 `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource` 재컴파일, `update-alternatives`(우선순위 `50`)로 무손실 마운트 + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
@@ -90,7 +90,7 @@ flowchart TD
         CLI["터미널 도구: Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
         QT5["Qt5 이질감 해소: qt5ct + Fusion + 21색 팔레트 + 둥근 모서리 QSS"]
         EDITOR["에디터 연동: VS Code / Cursor (Catppuccin Mocha + 합자)"]
-        CHROME["Chrome 다크 통합: 오프라인 스크립트로 GTK 테마 및 폰트 기록"]
+        CHROME["Chrome 다크 통합: 오프라인 스크립트로 Classic 다크 및 폰트 기록"]
     end
 
     IME --> CLI
@@ -181,4 +181,21 @@ Linux 데스크톱 커스터마이징에서 가장 우려되는 상황은 "수�
 
 ---
 
-*업데이트 기록: 2026-12-04 7편 "Vim 9 + vimplus 다크 반투명 유리 커스터마이징 및 성능 최적화"와 8편 "핵심 개발 소프트웨어 풀체인 커스터마이징 및 생산성 정렬"을 신규 추가하고 6편 vimplus 가이드를 함께 업그레이드했습니다. 전체 시리즈 총 8편 본문 모두 Ubuntu 22.04 / 24.04 듀얼 머신 실측 검증을 완료했습니다.*
+## 원클릭 복제 및 오픈소스 저장소
+
+본 시리즈에서 다룬 모든 터미널, 에디터, IDE, 데스크톱 커스터마이징 설정 및 핵심 소프트웨어 목록을 서드파티 의존성 없는(순수 Python 3 표준 라이브러리) 모듈형 마이그레이션 저장소로 정리해 오픈소스로 공개했습니다. **Ubuntu 22.04(GNOME 42 / Python 3.10)**와 **Ubuntu 24.04(GNOME 46 / Python 3.12)** 두 버전에서 모두 실측 검증을 통과했습니다.
+
+- 오픈소스 저장소: **https://github.com/hippo0913/dotfiles**
+- 대화형 메뉴(`./run.py`), 순수 CLI 스위트(`--profile cli`), 전체 데스크톱 스위트(`--profile desktop`), 읽기 전용 상태 점검(`--check`), 무변경 미리보기(`--dry-run`), 오프라인 에셋 패키지(`--assets-tar`), 자동 타임스탬프 백업 및 원클릭 롤백 스크립트(`restore.sh`)를 지원합니다.
+
+```bash
+git clone https://github.com/hippo0913/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./run.py --check                  # 먼저 읽기 전용 상태 점검 실행
+./run.py --dry-run --profile cli  # 적용 전 변경 사항 미리보기
+./run.py                          # 대화형 메뉴에서 필요한 항목만 선택 설치
+```
+
+---
+
+*업데이트 기록: 2026-12-04 반투명 GTK3 테마 환경에서의 gedit / Chrome 대비 문제 트러블슈팅과 무의존성 원클릭 복제 오픈소스 저장소(`hippo0913/dotfiles`)를 추가했습니다. 전체 시리즈 총 8편 본문 모두 Ubuntu 22.04 / 24.04 듀얼 머신 실측 검증을 완료했습니다.*

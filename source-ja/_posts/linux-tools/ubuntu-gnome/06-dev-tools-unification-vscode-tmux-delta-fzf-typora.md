@@ -1,7 +1,7 @@
 ---
 title: "Ubuntu 定番開発ソフトのエンドツーエンド外観統一と効率化実践：VS Code / Cursor / tmux / Git Delta / fzf / Typora オールインワン構築"
 date: 2026-12-04 11:05:00
-updated: 2026-12-04 11:25:00
+updated: 2026-12-04 14:15:00
 tags:
   - Linux 環境
 categories:
@@ -399,6 +399,21 @@ dconf write /org/gnome/gedit/preferences/editor/scheme "'catppuccin-mocha'"
 
 検証：`dconf dump /org/gnome/gedit/preferences/editor/` で `scheme='catppuccin-mocha'` と `editor-font='Sarasa Term SC Nerd 13'` が表示されれば完了です。
 
+### 4. 補足・落とし穴回避：半透明 GTK3 テーマ（Fluent-round-Dark）下で発生する同根のコントラスト問題 2 点
+
+`Fluent-round-Dark` のように半透明背景を備えた GTK3 テーマを使う場合、次の 2 つの GUI アプリで同じ原因に由来する描画トラブルが発生します。最初からベストプラクティスに沿って設定し、根本から回避しておくのがおすすめです。
+
+1. **gedit / GNOME Text Editor の背景透過とバージョン間のディレクトリ差異**
+   - **原因**：上流の `catppuccin/gedit` XML には `version="1.0"` 属性が欠落しているため、Ubuntu 22.04 の `libgtksourceview-4` が無言で読み込みを拒否し、ライト配色の `classic` テーマへフォールバックします。そこへ `Fluent-round-Dark` の不透明度 `0.5` の `textview` が重なると、編集領域から背面のウィンドウが透けて見え、現在行が白く浮いて眩しくなります。
+   - **Ubuntu 22.04 と 24.04 のディレクトリ差異**：
+     - Ubuntu 22.04（gedit 41）：`version="1.0"` を補った配色 XML を `~/.local/share/gtksourceview-4/styles/` に配置します。
+     - Ubuntu 24.04（gedit 46 + GNOME Text Editor）：gedit 46 は実際には `libgedit-gtksourceview-300` にリンクされているため `~/.local/share/libgedit-gtksourceview-300/styles/` に配置し、`gnome-text-editor` 向けには `kind="dark" version="1.0"` を付与した XML を `~/.local/share/gtksourceview-5/styles/` に配置します。
+   - **不透明背景のフォールバック**：`~/.config/gtk-3.0/gtk.css` に `window.gedit-window` および `textview` 向けの `#1e1e2e` 不透明背景の上書きを追記し、背景の透過を完全に防ぎます。
+
+2. **Chrome のタブバーが灰色になり、非アクティブタブの文字が読みにくくなる問題**
+   - **原因**：半透明の GTK3 テーマ環境で Chrome の **GTK テーマ統合（`system_theme = 1`）** を有効にすると、Chrome が GTK3 `headerbar` の半透明カラーを灰色背景＋暗色文字へ誤マッピングし、非アクティブタブやタブグループの文字コントラストが崩れます。
+   - **ベストプラクティス**：Chrome の外観は **Classic（クラシックテーマ、`system_theme = 0`）+ ダークモード（`color_scheme2 = 2`）** のまま維持し、Web ページのフォント（`Inter` / `HarmonyOS Sans SC` / `Sarasa Term SC Nerd`）のみを同期して GTK シェル統合は有効化しないようにします。
+
 ---
 
 ## 5. ワンコマンドバックアップ・ロールバックと Ubuntu 22.04 / 24.04 の 2 台同期
@@ -441,6 +456,21 @@ dconf dump /org/gnome/gedit/ > "$BACKUP_DIR/gedit.dconf" 2>/dev/null || true
 ```
 
 （両端が同じアーキテクチャの Linux であれば、`~/.local/bin/{delta,fzf,fd,zoxide,bat}` もまとめて同期すれば再ダウンロードの手間を省けます。）
+
+### 3. ワンコマンド再現とオープンソースリポジトリ
+
+本連載で扱うすべてのターミナル、エディタ、IDE、デスクトップ外観カスタマイズ設定および厳選ソフトウェア構成を、サードパーティ依存ゼロ（Python 3 標準ライブラリのみ）のモジュール型移行リポジトリとして整理・公開しています。**Ubuntu 22.04（GNOME 42 / Python 3.10）** および **Ubuntu 24.04（GNOME 46 / Python 3.12）** の両バージョンで実機検証済みです。
+
+- オープンソースリポジトリ：**https://github.com/hippo0913/dotfiles**
+- 対話式メニュー（`./run.py`）、CLI スイートのみ（`--profile cli`）、フルデスクトップスイート（`--profile desktop`）、読み取り専用の環境診断（`--check`）、書き込みなしの差分プレビュー（`--dry-run`）、オフラインアセットバンドル（`--assets-tar`）、さらにタイムスタンプ付き自動バックアップとワンコマンド・ロールバックスクリプト（`restore.sh`）に対応しています。
+
+```bash
+git clone https://github.com/hippo0913/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./run.py --check                  # まずは読み取り専用で環境診断
+./run.py --dry-run --profile cli  # 変更内容を事前プレビュー
+./run.py                          # 対話式メニューから必要な項目を導入
+```
 
 これで、起動ブートローダー（GRUB / Plymouth / GDM）、GNOME ダークすりガラス調デスクトップ、フォントとインプットメソッド、定番の Vim 9、そして VS Code / Cursor / tmux / Git Delta / fzf / Typora / Guake / gedit に至るまで、Ubuntu 開発ワークステーション全体の**カーネル起動から日常の最終開発ツールまで貫くエンドツーエンドのビジュアル統一と効率化ループ**が完成しました。
 

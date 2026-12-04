@@ -1,7 +1,7 @@
 ---
 title: "툴킷 간 이질감 해소: 터미널 CLI 도구, Qt5, VS Code/Cursor 및 Chrome 다크 통합"
 date: 2026-12-03 18:30:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-04 14:15:00
 tags:
   - Linux 환경
 categories:
@@ -446,12 +446,12 @@ Chrome은 실행 시 `~/.config/google-chrome/Default/Preferences` 전체를 메
 Linux 데스크톱에서 Chrome이 GNOME 다크 외관과 폰트 스택을 완벽히 따르도록 만들려면 `Preferences` JSON 내부의 정확한 3개 경로만 수정하면 됩니다(북마크, 확장, 계정, 쿠키는 전혀 건드리지 않습니다).
 
 1. **`extensions.theme.system_theme`** (Chromium Linux 시스템 테마 통합 열거형):
-   - `0` = **`Classic`** (Chromium 기본 클래식 테마, 데스크톱 미추종)
-   - `1` = **`GTK`** (현재 GNOME GTK 테마인 `Fluent-round-Dark` 추종)
+   - `0` = **`Classic`** (Chromium 기본 클래식 테마, GTK 셸 미추종)
+   - `1` = **`GTK`** (현재 GNOME GTK 테마 추종)
    - `2` = **`QT`** (Qt 테마 추종)
-   여기를 **`1` (GTK)**로 지정하면 Chrome 탭 바, 주소창, 메뉴 바가 즉시 GNOME 다크 창 체계에 녹아듭니다.
+   **주의 팁**: `Fluent-round-Dark`처럼 반투명 `headerbar`가 포함된 GTK3 테마 환경에서 GTK 통합(`system_theme = 1`)을 켜면 Chrome이 반투명 상단 바를 회색 배경에 어두운 글자로 잘못 매핑해 **비활성 탭과 탭 그룹 글자의 대비가 무너져 알아보기 어려워집니다**. 따라서 가장 좋은 방법은 **`0` (Classic 클래식 테마) + `color_scheme2 = 2` (다크 모드)**를 유지하고 웹 3종 폰트만 동기화하며 GTK 셸 통합은 켜지 않는 것입니다.
 2. **`browser.theme.color_scheme2 = 2`**:
-   브라우저 다크 배색 스킴을 명시적으로 고정(`2` = 다크)해 일부 데스크톱 세션 변수 전환 시 웹 페이지나 내장 설정 페이지가 하얗게 번쩍이는 현상을 막습니다.
+   브라우저 다크 배색 스킴을 명시적으로 고정(`2` = 다크)해 탭 바, 주소창 및 내장 설정 페이지 모두 높은 대비의 네이티브 다크 외관을 유지하며, 데스크톱 세션 변수 전환 시 화면이 하얗게 번쩍이는 현상을 막습니다.
 3. **`webkit.webprefs.fonts`**:
    웹 기본 폰트 패밀리를 본 시리즈의 폰트 스택에 맞춥니다.
    - `standard` / `sansserif`: 공통 스크립트(`Zyyy`)는 `Inter`, 간체 중문(`Hans`)은 `HarmonyOS Sans SC`
@@ -570,8 +570,9 @@ with open(prefs_path, "r", encoding="utf-8") as f:
     data = json.load(f)
 
 # 1. Chromium Linux system theme enum: 0 = Classic, 1 = GTK, 2 = QT
+# Keep Classic (0) under translucent GTK3 themes like Fluent-round-Dark to avoid gray/low-contrast inactive tabs
 ext_theme = data.setdefault("extensions", {}).setdefault("theme", {})
-ext_theme["system_theme"] = 1
+ext_theme["system_theme"] = 0
 
 # 2. Explicit dark color scheme: 2 = Dark
 browser_theme = data.setdefault("browser", {}).setdefault("theme", {})
@@ -607,7 +608,7 @@ except Exception:
     raise
 PY
 
-echo "[OK] Updated Chrome GTK dark theme & web fonts in: $PREFS_FILE"
+echo "[OK] Updated Chrome Classic dark theme & web fonts in: $PREFS_FILE"
 echo "     Re-open Chrome to verify. To roll back later, close Chrome and run:"
 echo "     $0 --restore --profile $PROFILE"
 ```
@@ -627,8 +628,8 @@ chmod +x ~/.local/bin/apply-chrome-theme.sh
 ```
 
 Chrome을 다시 실행한 뒤 아래 3가지를 확인하면 검증 통과입니다.
-1. 탭 바, 주소창, 우클릭 메뉴가 GNOME의 다크 GTK 외관을 자동으로 상속함
-2. `chrome://settings/appearance`를 열어 테마가 GTK 사용으로 표시되고 표준/산세리프/고정폭 폰트가 정렬되어 있는지 확인함
+1. 탭 바, 주소창, 탭 그룹이 선명하고 대비가 뚜렷한 네이티브 다크 외관으로 표시됨(반투명 GTK 매핑으로 인한 회색 배경·어두운 글자 현상 없음)
+2. `chrome://settings/appearance`를 열어 테마가 클래식(Classic) + 다크 모드로 설정되어 있고 표준/산세리프/고정폭 폰트가 정렬되어 있는지 확인함
 3. 임의의 기술 문서나 코드 페이지를 열어 영문·중문 텍스트가 선명하고 고정폭 코드 블록이 깔끔하게 정렬되는지 확인함
 
 ![Chrome에 GTK 다크 프레임과 Inter / HarmonyOS Sans SC / Sarasa 통합 폰트를 적용한 실기기 화면](/img/ubuntu-gnome/03-chrome-dark-gtk.webp)

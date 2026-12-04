@@ -1,7 +1,7 @@
 ---
 title: Ubuntu 開發工作站建置實戰 · 目錄
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 11:05:00
+updated: 2026-12-04 14:15:00
 tags:
   - Linux 環境
 categories:
@@ -45,7 +45,7 @@ cover: /img/ubuntu-gnome/series-cover.webp
 | **終端機 CLI 套件** | 日常 Shell 生態 | `Zsh + Powerlevel10k + Terminator`，免 `sudo` 部署至 `~/.local/bin`：`eza`、`bat`（`OneHalfDark` + `catp`）、`btop`（`adwaita-dark` 透明底）、`fastfetch`（天藍配色驗收面板） | [#4](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **Qt5 應用程式** | 跨工具組消除割裂 | `QT_QPA_PLATFORMTHEME=qt5ct` + `Fusion` + `Colloid-Dark` + `standard_dialogs=gtk3` + 21 色槽 `fluent-round-dark.conf` + 圓角 QSS | [#4](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **VS Code / Cursor** | 編輯器字型與配色 | `Catppuccin Mocha` + `Material Icon Theme` + `Sarasa Term SC Nerd`（開啟連字、`fontWeight=400`），保留原 JSONC 註解無損修改 | [#4](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
-| **Chrome** | 瀏覽器暗色一體化 | 離線安全腳本 `apply-chrome-theme.sh`：校驗程序完全結束 → 備份 `Preferences` → 寫入 `system_theme=1`（GTK）、`color_scheme2=2`（暗色）與三族字型，支援 `--restore` | [#4](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **Chrome** | 瀏覽器暗色一體化 | 離線安全腳本 `apply-chrome-theme.sh`：校驗程序完全結束 → 備份 `Preferences` → 寫入 `system_theme=0`（Classic 避開半透明 GTK3 分頁列灰底暗字）、`color_scheme2=2`（暗色）與三族字型，支援 `--restore` | [#4](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **GRUB** | 開機引導選單 | `vinceliuice/grub2-themes`（`Tela` 1080p，`/boot/grub/themes/tela-sunset/`）+ Pillow 調暗轉 `1920x1080` baseline JPEG（`~246 KB`，`progressive=False`） | [#5](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **Plymouth** | 開機過渡動畫 | 極簡暗黑原生 `bgrt`（主機板 Logo + 暗色載入圈）+ `update-initramfs -u`，腳本支援 `--keep-plymouth` 與 `--restore` | [#5](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **GDM** | 系統登入介面 | 解包 Yaru 重編獨立 `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource`，經 `update-alternatives`（優先權 `50`）無損掛載 + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
@@ -90,7 +90,7 @@ flowchart TD
         CLI["終端機套件：Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
         QT5["Qt5 消除割裂：qt5ct + Fusion + 21 色槽 + 圓角 QSS"]
         EDITOR["編輯器聯動：VS Code / Cursor（Catppuccin Mocha + 連字）"]
-        CHROME["Chrome 暗色一體化：離線腳本寫入 GTK 佈景主題與字型"]
+        CHROME["Chrome 暗色一體化：離線腳本寫入 Classic 深色與字型"]
     end
 
     IME --> CLI
@@ -181,4 +181,21 @@ flowchart TD
 
 ---
 
-*更新紀錄：2026-12-04 新增第 7 篇「Vim 9 + vimplus 暗色毛玻璃美化與效能最佳化」與第 8 篇「常用開發軟體全鏈路美化與效率對齊」，同步升級第 6 篇 vimplus 指南，全系列共 8 篇正文，均經 Ubuntu 22.04 / 24.04 雙機實測驗證。*
+## 一鍵復刻與開源儲存庫
+
+本系列涉及的全部終端機、編輯器、IDE、桌面美化設定與精簡軟體清單，已整理為零第三方相依（純 Python 3 標準函式庫）的模組化遷移儲存庫並開源，已在 **Ubuntu 22.04（GNOME 42 / Python 3.10）** 與 **Ubuntu 24.04（GNOME 46 / Python 3.12）** 雙版本實測通過：
+
+- 開源儲存庫：**https://github.com/hippo0913/dotfiles**
+- 支援互動式選單（`./run.py`）、純命令列套件（`--profile cli`）、完整桌面套件（`--profile desktop`）、唯讀健檢（`--check`）、零寫入預覽（`--dry-run`）、離線資源包（`--assets-tar`）以及自動時間戳記備份與一鍵還原腳本（`restore.sh`）。
+
+```bash
+git clone https://github.com/hippo0913/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./run.py --check                  # 先執行唯讀健檢
+./run.py --dry-run --profile cli  # 先預覽改動
+./run.py                          # 互動式選單按需安裝
+```
+
+---
+
+*更新紀錄：2026-12-04 補充半透明 GTK3 佈景主題下的 gedit / Chrome 對比度避雷與零相依一鍵復刻開源儲存庫（`hippo0913/dotfiles`），全系列共 8 篇正文，均經 Ubuntu 22.04 / 24.04 雙機實測驗證。*

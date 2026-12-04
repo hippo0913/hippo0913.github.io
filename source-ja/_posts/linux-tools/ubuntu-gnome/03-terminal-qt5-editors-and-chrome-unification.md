@@ -1,7 +1,7 @@
 ---
 title: "フレームワーク間の分断に別れを告げる：ターミナル CLI 群、Qt5、VS Code／Cursor・Chrome のダーク一体化"
 date: 2026-12-03 18:30:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-04 14:15:00
 tags:
   - Linux 環境
 categories:
@@ -446,12 +446,12 @@ Chrome は起動時に `~/.config/google-chrome/Default/Preferences` を丸ご�
 Linux デスクトップ上で Chrome を GNOME のダークウィンドウ枠とフォントスタックへ完全に同調させるには、`Preferences` JSON のうち次の 3 箇所だけをピンポイントで更新すれば十分です（ブックマーク、拡張機能、アカウント、Cookie には一切触れません）。
 
 1. **`extensions.theme.system_theme`**（Chromium Linux のシステムテーマ統合列挙値）：
-   - `0` = **`Classic`**（Chromium 標準のクラシックテーマ。デスクトップに追従しない）
-   - `1` = **`GTK`**（現在の GNOME GTK テーマ、すなわち `Fluent-round-Dark` に追従）
+   - `0` = **`Classic`**（Chromium 標準のクラシックテーマ。GTK シェルに追従しない）
+   - `1` = **`GTK`**（現在の GNOME GTK テーマに追従）
    - `2` = **`QT`**（Qt テーマに追従）
-   ここを **`1`（GTK）** に設定するだけで、Chrome のタブバー・アドレスバー・メニューバーが即座に GNOME ダークウィンドウ体系に溶け込みます。
+   **落とし穴の回避**：`Fluent-round-Dark` のように半透明の `headerbar` を備えた GTK3 テーマ環境で GTK 統合（`system_theme = 1`）を有効にすると、Chrome が半透明トップバーを灰色の背景に暗い文字色として誤マッピングしてしまい、**非アクティブタブやタブグループの文字コントラストが崩れて視認できなくなります**。したがってベストプラクティスは **`0`（Classic クラシックテーマ）+ `color_scheme2 = 2`（ダークモード）** を維持し、Web ページの 3 系統フォントのみを同期して GTK シェル統合は有効化しないことです。
 2. **`browser.theme.color_scheme2 = 2`**：
-   ブラウザの配色スキームを明示的にダーク（`2` = Dark）へ固定し、デスクトップセッション変数の切り替え時に内蔵設定ページや画面が一瞬白く光る現象を防ぎます。
+   ブラウザの配色スキームを明示的にダーク（`2` = Dark）へ固定します。タブバー・アドレスバー・内蔵設定ページはいずれも高コントラストなネイティブダークを維持し、デスクトップセッション変数の切り替え時に画面が一瞬白く光る現象を防ぎます。
 3. **`webkit.webprefs.fonts`**：
    Web ページの標準フォントファミリーを本連載のフォントスタックに揃えます。
    - `standard` / `sansserif`：汎用スクリプト（`Zyyy`）を `Inter`、簡体字スクリプト（`Hans`）を `HarmonyOS Sans SC` に設定。
@@ -570,8 +570,9 @@ with open(prefs_path, "r", encoding="utf-8") as f:
     data = json.load(f)
 
 # 1. Chromium Linux system theme enum: 0 = Classic, 1 = GTK, 2 = QT
+# Keep Classic (0) under translucent GTK3 themes like Fluent-round-Dark to avoid gray/low-contrast inactive tabs
 ext_theme = data.setdefault("extensions", {}).setdefault("theme", {})
-ext_theme["system_theme"] = 1
+ext_theme["system_theme"] = 0
 
 # 2. Explicit dark color scheme: 2 = Dark
 browser_theme = data.setdefault("browser", {}).setdefault("theme", {})
@@ -607,7 +608,7 @@ except Exception:
     raise
 PY
 
-echo "[OK] Updated Chrome GTK dark theme & web fonts in: $PREFS_FILE"
+echo "[OK] Updated Chrome Classic dark theme & web fonts in: $PREFS_FILE"
 echo "     Re-open Chrome to verify. To roll back later, close Chrome and run:"
 echo "     $0 --restore --profile $PROFILE"
 ```
@@ -627,8 +628,8 @@ chmod +x ~/.local/bin/apply-chrome-theme.sh
 ```
 
 Chrome を再起動したあと、次の 3 点が確認できれば検証完了です。
-1. タブバー、アドレスバー、右クリックメニューが GNOME のダーク GTK 外観を自動継承していること。
-2. `chrome://settings/appearance` を開き、テーマが GTK 使用になっており、フォント設定の標準・Sans-serif・固定幅が正しく揃っていること。
+1. タブバー、アドレスバー、タブグループが鮮明で高コントラストなネイティブダーク外観になっていること（半透明 GTK マッピングによる灰色背景＋暗色文字が発生していないこと）。
+2. `chrome://settings/appearance` を開き、テーマがクラシック（Classic）＋ダークモードになっており、フォント設定の標準・Sans-serif・固定幅が正しく揃っていること。
 3. 任意の技術ドキュメントやコード表示ページを開き、欧文・CJK フォントが鮮明で等幅コードブロックのアライメントも心地よく整っていること。
 
 ![Chrome に GTK ダークフレームと Inter / HarmonyOS Sans SC / Sarasa 統一フォントを適用した実機画面](/img/ubuntu-gnome/03-chrome-dark-gtk.webp)

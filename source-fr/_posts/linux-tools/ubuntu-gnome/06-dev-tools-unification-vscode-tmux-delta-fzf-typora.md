@@ -1,7 +1,7 @@
 ---
 title: "Harmonisation esthétique et productivité complète des outils de développement sous Ubuntu : guide pratique VS Code / Cursor / tmux / Git Delta / fzf / Typora"
 date: 2026-12-04 11:05:00
-updated: 2026-12-04 11:25:00
+updated: 2026-12-04 14:15:00
 tags:
   - Environnement Linux
 categories:
@@ -399,6 +399,21 @@ dconf write /org/gnome/gedit/preferences/editor/scheme "'catppuccin-mocha'"
 
 Vérification : `dconf dump /org/gnome/gedit/preferences/editor/` doit afficher `scheme='catppuccin-mocha'` et `editor-font='Sarasa Term SC Nerd 13'`.
 
+### 4. Pièges supplémentaires à éviter : deux problèmes de contraste de même origine sous thème GTK3 semi-transparent (`Fluent-round-Dark`)
+
+Avec un thème GTK3 à arrière-plan semi-transparent comme `Fluent-round-Dark`, deux applications graphiques présentent un défaut de rendu de même origine qu'il vaut mieux prévenir dès la configuration :
+
+1. **Transparence parasite dans gedit / GNOME Text Editor et différences de répertoires entre versions**
+   - **Cause racine** : le fichier XML amont `catppuccin/gedit` omet l'attribut `version="1.0"`, si bien que `libgtksourceview-4` sous Ubuntu 22.04 le rejette silencieusement et bascule sur le thème clair `classic` ; combiné à l'opacité `0.5` appliquée au `textview` par `Fluent-round-Dark`, la zone d'édition laisse transparaître les fenêtres sous-jacentes et surligne la ligne courante en blanc éblouissant.
+   - **Différences de répertoires entre Ubuntu 22.04 et 24.04** :
+     - Ubuntu 22.04 (gedit 41) : placer le XML de palette (incluant `version="1.0"`) dans `~/.local/share/gtksourceview-4/styles/` ;
+     - Ubuntu 24.04 (gedit 46 + GNOME Text Editor) : gedit 46 est effectivement lié à `libgedit-gtksourceview-300`, le fichier doit donc aller dans `~/.local/share/libgedit-gtksourceview-300/styles/` ; `gnome-text-editor` attend quant à lui un XML comportant `kind="dark" version="1.0"` dans `~/.local/share/gtksourceview-5/styles/`.
+   - **Filet de sécurité à fond opaque** : ajouter dans `~/.config/gtk-3.0/gtk.css` une surcharge de fond opaque `#1e1e2e` ciblant `window.gedit-window` et `textview` afin d'éliminer définitivement toute transparence traversante.
+
+2. **Barre d'onglets Chrome grisée et texte des onglets inactifs illisible**
+   - **Cause racine** : activer **l'intégration du thème GTK (`system_theme = 1`)** dans Chrome sous un thème GTK3 semi-transparent amène Chrome à traduire par erreur la `headerbar` semi-transparente en fond gris à texte sombre, faisant chuter drastiquement le contraste des onglets inactifs et des groupes d'onglets.
+   - **Bonne pratique** : laisser l'apparence de Chrome sur **Classic (thème classique, `system_theme = 0`) + mode sombre (`color_scheme2 = 2`)** et synchroniser uniquement les polices web (`Inter` / `HarmonyOS Sans SC` / `Sarasa Term SC Nerd`), sans activer l'intégration d'habillage GTK.
+
 ---
 
 ## V. Sauvegarde, rollback et synchronisation bimachine Ubuntu 22.04 / 24.04
@@ -441,6 +456,21 @@ Comme les binaires statiques (`~/.local/bin/{delta,fzf,fd,zoxide,bat}`) et l'ens
 ```
 
 (Si les deux machines partagent la même architecture Linux, vous pouvez également synchroniser `~/.local/bin/{delta,fzf,fd,zoxide,bat}` dans la foulée pour éviter un second téléchargement.)
+
+### 3. Reproduction en une commande et dépôt open source
+
+L'ensemble des configurations de terminal, d'éditeurs, d'IDE, d'harmonisation du bureau et la liste allégée de logiciels couverts par cette série ont été regroupés dans un dépôt de migration modulaire sans aucune dépendance tierce (bibliothèque standard Python 3 uniquement), testé et validé sur **Ubuntu 22.04 (GNOME 42 / Python 3.10)** et **Ubuntu 24.04 (GNOME 46 / Python 3.12)** :
+
+- Dépôt open source : **https://github.com/hippo0913/dotfiles**
+- Prend en charge un menu interactif (`./run.py`), le profil CLI pur (`--profile cli`), le profil bureau complet (`--profile desktop`), le diagnostic en lecture seule (`--check`), l'aperçu sans écriture (`--dry-run`), les archives de ressources hors ligne (`--assets-tar`), ainsi que la sauvegarde horodatée automatique avec script de rollback en une commande (`restore.sh`).
+
+```bash
+git clone https://github.com/hippo0913/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./run.py --check                  # Diagnostic préalable en lecture seule
+./run.py --dry-run --profile cli  # Prévisualiser les modifications sans rien écrire
+./run.py                          # Menu interactif pour installer à la carte
+```
 
 De l'amorçage (GRUB / Plymouth / GDM) au bureau GNOME en verre dépoli sombre, en passant par les polices, la méthode de saisie, Vim 9 classique et enfin VS Code / Cursor / `tmux` / Git Delta / `fzf` / Typora / Guake / gedit, votre poste de développement Ubuntu dispose désormais d'une **cohérence visuelle et d'une chaîne de productivité parfaitement bouclées du noyau jusqu'au dernier outil quotidien**.
 

@@ -1,7 +1,7 @@
 ---
 title: "Ubuntu 핵심 개발 소프트웨어 풀체인 커스터마이징 및 생산성 정렬: VS Code / Cursor / tmux / Git Delta / fzf / Typora 올인원 실전"
 date: 2026-12-04 11:05:00
-updated: 2026-12-04 11:25:00
+updated: 2026-12-04 14:15:00
 tags:
   - Linux 환경
 categories:
@@ -399,6 +399,21 @@ dconf write /org/gnome/gedit/preferences/editor/scheme "'catppuccin-mocha'"
 
 검증: `dconf dump /org/gnome/gedit/preferences/editor/`에서 `scheme='catppuccin-mocha'`와 `editor-font='Sarasa Term SC Nerd 13'`이 확인되면 완료입니다.
 
+### 4. 추가 트러블슈팅: 반투명 GTK3 테마(`Fluent-round-Dark`)에서 발생하는 동일 원인의 대비 문제 2가지
+
+`Fluent-round-Dark`처럼 반투명 배경이 포함된 GTK3 테마를 사용할 때 아래 두 GUI 앱에서 같은 원인의 렌더링 문제가 발생합니다. 처음부터 모범 사례대로 설정해 근본적으로 피하는 것을 권장합니다.
+
+1. **gedit / GNOME Text Editor 투명 비침 현상 및 버전별 디렉터리 차이**
+   - **원인**: 업스트림 `catppuccin/gedit` XML에 `version="1.0"` 속성이 빠져 있어 Ubuntu 22.04의 `libgtksourceview-4`가 조용히 로드를 거부하고 밝은 `classic` 테마로 폴백합니다. 여기에 `Fluent-round-Dark`의 `0.5` 투명도 `textview`가 겹치면 편집 영역 뒤로 아래 창이 비치고 현재 줄이 눈부시게 하얗게 뜹니다.
+   - **Ubuntu 22.04 vs 24.04 디렉터리 차이**:
+     - Ubuntu 22.04(gedit 41): `version="1.0"`이 포함된 배색 XML을 `~/.local/share/gtksourceview-4/styles/`에 배치합니다.
+     - Ubuntu 24.04(gedit 46 + GNOME Text Editor): gedit 46은 실제로 `libgedit-gtksourceview-300`에 링크되므로 `~/.local/share/libgedit-gtksourceview-300/styles/`에 배치해야 하며, `gnome-text-editor`는 `kind="dark" version="1.0"`이 포함된 XML을 `~/.local/share/gtksourceview-5/styles/`에 배치해야 합니다.
+   - **불투명 단색 배경 안전장치**: `~/.config/gtk-3.0/gtk.css`에 `window.gedit-window`와 `textview`의 `#1e1e2e` 불투명 배경 오버라이드를 추가해 배경 비침을 원천 차단합니다.
+
+2. **Chrome 탭 바가 회색으로 변하고 비활성 탭 글자가 잘 보이지 않는 문제**
+   - **원인**: 반투명 GTK3 테마 환경에서 Chrome의 **GTK 테마 통합(`system_theme = 1`)**을 켜면 Chrome이 GTK3 `headerbar`의 반투명 색상을 회색 배경에 어두운 글자로 잘못 매핑해 비활성 탭과 탭 그룹 글자의 대비가 무너집니다.
+   - **모범 사례**: Chrome 외관은 **Classic(클래식 테마, `system_theme = 0`) + 다크 모드(`color_scheme2 = 2`)**를 유지하고, 웹 폰트(`Inter` / `HarmonyOS Sans SC` / `Sarasa Term SC Nerd`)만 동기화하며 GTK 셸 통합은 켜지 않습니다.
+
 ---
 
 ## 5. 원클릭 백업, 롤백 및 Ubuntu 22.04 / 24.04 듀얼 머신 동기화
@@ -441,6 +456,21 @@ dconf dump /org/gnome/gedit/ > "$BACKUP_DIR/gedit.dconf" 2>/dev/null || true
 ```
 
 (양쪽이 같은 아키텍처의 Linux라면 `~/.local/bin/{delta,fzf,fd,zoxide,bat}`까지 함께 동기화해 중복 다운로드를 생략할 수 있습니다.)
+
+### 3. 원클릭 복제 및 오픈소스 저장소
+
+본 시리즈에서 다룬 모든 터미널, 에디터, IDE, 데스크톱 커스터마이징 설정 및 핵심 소프트웨어 목록을 서드파티 의존성 없는(순수 Python 3 표준 라이브러리) 모듈형 마이그레이션 저장소로 정리해 오픈소스로 공개했습니다. **Ubuntu 22.04(GNOME 42 / Python 3.10)**와 **Ubuntu 24.04(GNOME 46 / Python 3.12)** 두 버전에서 모두 실측 검증을 통과했습니다.
+
+- 오픈소스 저장소: **https://github.com/hippo0913/dotfiles**
+- 대화형 메뉴(`./run.py`), 순수 CLI 스위트(`--profile cli`), 전체 데스크톱 스위트(`--profile desktop`), 읽기 전용 상태 점검(`--check`), 무변경 미리보기(`--dry-run`), 오프라인 에셋 패키지(`--assets-tar`), 자동 타임스탬프 백업 및 원클릭 롤백 스크립트(`restore.sh`)를 지원합니다.
+
+```bash
+git clone https://github.com/hippo0913/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./run.py --check                  # 먼저 읽기 전용 상태 점검 실행
+./run.py --dry-run --profile cli  # 적용 전 변경 사항 미리보기
+./run.py                          # 대화형 메뉴에서 필요한 항목만 선택 설치
+```
 
 여기까지 부팅 로더(GRUB / Plymouth / GDM), GNOME 다크 반투명 유리 데스크톱, 폰트와 입력기, 클래식 Vim 9을 거쳐 VS Code / Cursor / tmux / Git Delta / fzf / Typora / Guake / gedit에 이르기까지 Ubuntu 개발 워크스테이션 전체가 **커널 부팅부터 마지막 고빈도 개발 도구까지 풀체인 시각 통일과 생산성 완결 루프**를 완성했습니다.
 

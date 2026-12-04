@@ -1,7 +1,7 @@
 ---
 title: "CLI terminal, harmonisation Qt5, VS Code/Cursor et intégration sombre de Chrome"
 date: 2026-12-03 18:30:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-04 14:15:00
 tags:
   - Environnement Linux
 categories:
@@ -446,12 +446,12 @@ Une règle impérative s'applique donc : **vérifier d'abord l'arrêt complet de
 Pour que Chrome épouse complètement l'habillage sombre GNOME et notre pile typographique, seules 3 branches précises du JSON `Preferences` doivent être touchées (sans jamais altérer les favoris, extensions, comptes ni cookies) :
 
 1. **`extensions.theme.system_theme`** (énumération d'intégration système Chromium sous Linux) :
-   - `0` = **`Classic`** (thème classique Chromium, indépendant du bureau)
-   - `1` = **`GTK`** (suit le thème GTK actif de GNOME, soit notre `Fluent-round-Dark`)
+   - `0` = **`Classic`** (thème classique par défaut de Chromium, sans suivi de l'habillage GTK)
+   - `1` = **`GTK`** (suit le thème GTK actif de GNOME)
    - `2` = **`QT`** (suit le thème Qt)
-   En le passant à **`1` (GTK)**, la barre d'onglets, la barre d'adresse et les menus contextuels s'intègrent immédiatement à l'esthétique sombre de GNOME.
+   **Piège à éviter** : avec un thème GTK3 disposant d'une `headerbar` semi-transparente comme `Fluent-round-Dark`, activer l'intégration GTK (`system_theme = 1`) pousse Chrome à convertir par erreur cette barre supérieure semi-transparente en fond gris à texte sombre, provoquant un **effondrement du contraste qui rend illisibles les onglets inactifs et les libellés de groupes d'onglets**. La bonne pratique consiste donc à rester sur **`0` (thème classique Classic) + `color_scheme2 = 2` (mode sombre)**, en ne synchronisant que les trois familles de polices web sans activer l'intégration d'habillage GTK.
 2. **`browser.theme.color_scheme2 = 2`** :
-   Verrouille explicitement le schéma de couleurs sombre (`2` = sombre), évitant les flashs blancs sur les pages internes ou lors de changements d'environnement.
+   Verrouille explicitement le schéma de couleurs sombre (`2` = sombre) afin que la barre d'onglets, la barre d'adresse et les pages internes de paramètres conservent un rendu sombre natif à fort contraste, sans flash blanc lors des changements de variables de session.
 3. **`webkit.webprefs.fonts`** :
    Aligne les familles web par défaut sur notre trio typographique :
    - `standard` / `sansserif` : `Inter` pour le script commun (`Zyyy`), `HarmonyOS Sans SC` pour le chinois simplifié (`Hans`) ;
@@ -570,8 +570,9 @@ with open(prefs_path, "r", encoding="utf-8") as f:
     data = json.load(f)
 
 # 1. Chromium Linux system theme enum: 0 = Classic, 1 = GTK, 2 = QT
+# Keep Classic (0) under translucent GTK3 themes like Fluent-round-Dark to avoid gray/low-contrast inactive tabs
 ext_theme = data.setdefault("extensions", {}).setdefault("theme", {})
-ext_theme["system_theme"] = 1
+ext_theme["system_theme"] = 0
 
 # 2. Explicit dark color scheme: 2 = Dark
 browser_theme = data.setdefault("browser", {}).setdefault("theme", {})
@@ -607,7 +608,7 @@ except Exception:
     raise
 PY
 
-echo "[OK] Updated Chrome GTK dark theme & web fonts in: $PREFS_FILE"
+echo "[OK] Updated Chrome Classic dark theme & web fonts in: $PREFS_FILE"
 echo "     Re-open Chrome to verify. To roll back later, close Chrome and run:"
 echo "     $0 --restore --profile $PROFILE"
 ```
@@ -627,8 +628,8 @@ chmod +x ~/.local/bin/apply-chrome-theme.sh
 ```
 
 Après avoir relancé Chrome, trois vérifications rapides suffisent pour confirmer le succès :
-1. La barre d'onglets, la barre d'adresse et les menus contextuels adoptent automatiquement l'apparence GTK sombre de GNOME ;
-2. Dans `chrome://settings/appearance`, le thème indique bien GTK et les polices standard / sans-serif / chasse fixe sont correctement alignées ;
+1. La barre d'onglets, la barre d'adresse et les groupes d'onglets affichent une apparence sombre native nette et fortement contrastée (sans texte sombre sur fond gris dû au mappage GTK semi-transparent) ;
+2. Dans `chrome://settings/appearance`, le thème est bien réglé sur Classique (Classic) + mode sombre et les polices standard / sans-serif / chasse fixe sont correctement alignées ;
 3. Sur une documentation technique ou une page riche en extraits de code, le rendu mixte latin/CJK est net et les blocs monospace restent parfaitement alignés.
 
 ![Capture réelle de Chrome avec le cadre GTK sombre et les polices unifiées Inter / HarmonyOS Sans SC / Sarasa](/img/ubuntu-gnome/03-chrome-dark-gtk.webp)

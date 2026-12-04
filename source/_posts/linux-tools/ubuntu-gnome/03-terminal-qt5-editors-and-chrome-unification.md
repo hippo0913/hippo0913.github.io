@@ -1,7 +1,7 @@
 ---
 title: 告别跨框架割裂：终端 CLI 套件、Qt5、VS Code/Cursor 与 Chrome 暗色一体化
 date: 2026-12-03 18:30:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-04 14:15:00
 tags:
   - Linux 环境
 categories:
@@ -446,12 +446,12 @@ Chrome 启动后会把 `~/.config/google-chrome/Default/Preferences` 整份读�
 在 Linux 桌面下，让 Chrome 彻底跟上 GNOME 暗色壳子与字体栈，只需要动 `Preferences` JSON 里的 3 处精准路径（绝不碰书签、扩展、账号或 Cookie）：
 
 1. **`extensions.theme.system_theme`**（Chromium Linux 系统主题集成枚举）：
-   - `0` = **`Classic`**（Chromium 默认经典主题，不跟随桌面）
-   - `1` = **`GTK`**（跟随当前 GNOME GTK 主题，即我们的 `Fluent-round-Dark`）
+   - `0` = **`Classic`**（Chromium 默认经典主题，不跟随 GTK 外壳）
+   - `1` = **`GTK`**（跟随当前 GNOME GTK 主题）
    - `2` = **`QT`**（跟随 Qt 主题）
-   这里设为 **`1`（GTK）**，Chrome 标签栏、地址栏与菜单栏立刻融入 GNOME 暗色窗口体系。
+   **避坑提示**：在 `Fluent-round-Dark` 这类自带半透明 `headerbar` 的 GTK3 主题下，如果开启 GTK 集成（`system_theme = 1`），Chrome 会把半透明顶栏错误映射为灰底暗字，导致**未激活标签页与标签组文字对比度崩塌看不清**。因此最佳实践是保持 **`0`（Classic 经典主题）+ `color_scheme2 = 2`（深色模式）**，只同步网页三族字体，不开启 GTK 外壳集成。
 2. **`browser.theme.color_scheme2 = 2`**：
-   显式锁定浏览器暗色配色方案（`2` = 暗色），避免某些桌面会话变量切换时页面与内置设置页闪白。
+   显式锁定浏览器暗色配色方案（`2` = 暗色），标签栏、地址栏与内置设置页均保持高对比度原生深色，避免桌面会话变量切换时闪白。
 3. **`webkit.webprefs.fonts`**：
    将网页默认字族同步到本系列字体栈：
    - `standard` / `sansserif`：通用脚本（`Zyyy`）用 `Inter`，简体中文（`Hans`）用 `HarmonyOS Sans SC`；
@@ -570,8 +570,9 @@ with open(prefs_path, "r", encoding="utf-8") as f:
     data = json.load(f)
 
 # 1. Chromium Linux system theme enum: 0 = Classic, 1 = GTK, 2 = QT
+# Keep Classic (0) under translucent GTK3 themes like Fluent-round-Dark to avoid gray/low-contrast inactive tabs
 ext_theme = data.setdefault("extensions", {}).setdefault("theme", {})
-ext_theme["system_theme"] = 1
+ext_theme["system_theme"] = 0
 
 # 2. Explicit dark color scheme: 2 = Dark
 browser_theme = data.setdefault("browser", {}).setdefault("theme", {})
@@ -607,7 +608,7 @@ except Exception:
     raise
 PY
 
-echo "[OK] Updated Chrome GTK dark theme & web fonts in: $PREFS_FILE"
+echo "[OK] Updated Chrome Classic dark theme & web fonts in: $PREFS_FILE"
 echo "     Re-open Chrome to verify. To roll back later, close Chrome and run:"
 echo "     $0 --restore --profile $PROFILE"
 ```
@@ -627,8 +628,8 @@ chmod +x ~/.local/bin/apply-chrome-theme.sh
 ```
 
 重新启动 Chrome 后，检查三件事即验收通过：
-1. 标签栏、地址栏与右键菜单已自动继承 GNOME 的暗色 GTK 外观；
-2. 打开 `chrome://settings/appearance`，确认主题显示为使用 GTK、字体设置里标准/无衬线/等宽已对齐；
+1. 标签栏、地址栏与标签组呈现清晰的原生深色高对比度外观（无半透明 GTK 映射导致的灰底暗字）；
+2. 打开 `chrome://settings/appearance`，确认主题为经典（Classic）+ 深色模式、字体设置里标准/无衬线/等宽已对齐；
 3. 随便打开一篇技术文档或终端代码页，确认中英文字体清晰锐利、等宽代码块对齐舒适。
 
 ![Chrome 启用 GTK 暗色边框与 Inter / HarmonyOS Sans SC / Sarasa 统一字体后的实机界面](/img/ubuntu-gnome/03-chrome-dark-gtk.webp)

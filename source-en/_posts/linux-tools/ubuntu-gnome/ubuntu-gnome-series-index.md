@@ -1,7 +1,7 @@
 ---
 title: "Ubuntu Workstation Setup · Series Index"
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 11:05:00
+updated: 2026-12-04 14:15:00
 tags:
   - Linux
 categories:
@@ -45,7 +45,7 @@ Here is the complete manifest of what lands on disk so you have a clear map of t
 | **Terminal CLI Suite** | Daily Shell Tooling | `Zsh + Powerlevel10k + Terminator`, rootless install under `~/.local/bin`: `eza`, `bat` (`OneHalfDark` + `catp`), `btop` (`adwaita-dark` transparent background), `fastfetch` (sky-blue verification dashboard) | [#4](/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **Qt5 Apps** | Cross-Toolkit Alignment | `QT_QPA_PLATFORMTHEME=qt5ct` + `Fusion` + `Colloid-Dark` + `standard_dialogs=gtk3` + 21-role `fluent-round-dark.conf` palette + rounded QSS | [#4](/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **VS Code / Cursor** | Editor Theme & Fonts | `Catppuccin Mocha` + `Material Icon Theme` + `Sarasa Term SC Nerd` (ligatures enabled, `fontWeight=400`), patched cleanly while preserving JSONC comments | [#4](/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
-| **Chrome** | Dark Browser Unification | Offline-safe `apply-chrome-theme.sh`: verifies all Chrome processes are exited → backs up `Preferences` → writes `system_theme=1` (GTK), `color_scheme2=2` (dark), and three font families, with `--restore` | [#4](/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **Chrome** | Dark Browser Unification | Offline-safe `apply-chrome-theme.sh`: verifies all Chrome processes are exited → backs up `Preferences` → writes `system_theme=0` (Classic, avoiding gray-on-dark tab contrast issues under translucent GTK3), `color_scheme2=2` (dark), and three font families, with `--restore` | [#4](/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **GRUB** | Bootloader Menu | `vinceliuice/grub2-themes` (`Tela` 1080p, `/boot/grub/themes/tela-sunset/`) + darkened `1920x1080` baseline JPEG via Pillow (`~246 KB`, `progressive=False`) | [#5](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **Plymouth** | Boot Splash Animation | Minimal dark native `bgrt` (OEM motherboard logo + dark spinner) + `update-initramfs -u`, with `--keep-plymouth` and `--restore` flags | [#5](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **GDM** | System Login Screen | Unpacked Yaru rebuilt into standalone `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource`, registered cleanly via `update-alternatives` (priority `50`) + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
@@ -90,7 +90,7 @@ flowchart TD
         CLI["Terminal Suite: Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
         QT5["Qt5 Alignment: qt5ct + Fusion + 21-Role Palette + Rounded QSS"]
         EDITOR["Editors: VS Code / Cursor (Catppuccin Mocha + Ligatures)"]
-        CHROME["Chrome Dark Unification: offline script for GTK theme & fonts"]
+        CHROME["Chrome Dark Unification: offline script for Classic dark mode & fonts"]
     end
 
     IME --> CLI
@@ -181,4 +181,21 @@ The 8 articles in this series are organized into two tracks—**Desktop Fundamen
 
 ---
 
-*Changelog: On 2026-12-04, added Part 7 ("Vim 9 + vimplus Dark Frosted-Glass Theming & Performance") and Part 8 ("End-to-End Ubuntu Dev Tools Visual & Workflow Unification"), and updated Part 6 (vimplus guide). All 8 parts have been verified on both Ubuntu 22.04 and 24.04 hardware.*
+## One-Command Replication & Open-Source Repository
+
+Every terminal, editor, IDE, desktop theming configuration, and lean software list from this series has been packaged into a zero-dependency (pure Python 3 standard library) modular migration repository and open-sourced, verified on both **Ubuntu 22.04 (GNOME 42 / Python 3.10)** and **Ubuntu 24.04 (GNOME 46 / Python 3.12)**:
+
+- Open-source repository: **https://github.com/hippo0913/dotfiles**
+- Supports an interactive menu (`./run.py`), CLI-only suite (`--profile cli`), full desktop suite (`--profile desktop`), read-only diagnostics (`--check`), zero-write preview (`--dry-run`), offline asset bundle (`--assets-tar`), plus automatic timestamped backups and a one-click rollback script (`restore.sh`).
+
+```bash
+git clone https://github.com/hippo0913/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./run.py --check                  # Run read-only diagnostics first
+./run.py --dry-run --profile cli  # Preview changes without writing
+./run.py                          # Launch interactive menu to install selectively
+```
+
+---
+
+*Changelog: On 2026-12-04, added gedit / Chrome contrast pitfalls under translucent GTK3 themes and the zero-dependency one-command replication repository (`hippo0913/dotfiles`). All 8 parts have been verified on both Ubuntu 22.04 and 24.04 hardware.*

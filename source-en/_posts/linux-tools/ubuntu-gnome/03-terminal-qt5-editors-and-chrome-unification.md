@@ -1,7 +1,7 @@
 ---
 title: "Ending Cross-Toolkit Visual Clashes: Terminal CLI Suite, Qt5, VS Code/Cursor, and Chrome Dark Unification"
 date: 2026-12-03 18:30:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-04 14:15:00
 tags:
   - Linux
 categories:
@@ -446,12 +446,12 @@ Hence the non-negotiable rule for Chrome config edits: **verify every Chrome pro
 To align Chrome on Linux with GNOME's dark chrome and our font stack, you only need to patch three exact nodes in `Preferences` JSON (never touching bookmarks, extensions, accounts, or cookies):
 
 1. **`extensions.theme.system_theme`** (Chromium Linux system theme integration enum):
-   - `0` = **`Classic`** (Chromium's stock standalone chrome)
-   - `1` = **`GTK`** (inherits the active GNOME GTK theme—our `Fluent-round-Dark`)
+   - `0` = **`Classic`** (Chromium's default classic theme; does not follow the GTK shell)
+   - `1` = **`GTK`** (follows the active GNOME GTK theme)
    - `2` = **`QT`** (inherits Qt styling)
-   Setting this to **`1` (GTK)** immediately blends Chrome's tab strip, omnibox, and context menus into GNOME's dark window frame.
+   **Pitfall warning**: Under GTK3 themes with a translucent `headerbar` such as `Fluent-round-Dark`, enabling GTK integration (`system_theme = 1`) causes Chrome to mis-map the translucent top bar into dark text on a gray background, **destroying text contrast on inactive tabs and tab groups**. The best practice is therefore to keep **`0` (Classic theme) + `color_scheme2 = 2` (Dark mode)**—syncing only the three web font families without enabling GTK shell integration.
 2. **`browser.theme.color_scheme2 = 2`**:
-   Explicitly pins the browser to dark mode (`2` = Dark) so web pages and internal settings pages never flash white across session switches.
+   Explicitly pins the browser to dark mode (`2` = Dark) so the tab strip, address bar, and internal settings pages all retain crisp native high-contrast dark styling and never flash white across desktop session switches.
 3. **`webkit.webprefs.fonts`**:
    Syncs default web font families with our typography stack:
    - `standard` / `sansserif`: `Inter` for common script (`Zyyy`), `HarmonyOS Sans SC` for Simplified Chinese (`Hans`);
@@ -570,8 +570,9 @@ with open(prefs_path, "r", encoding="utf-8") as f:
     data = json.load(f)
 
 # 1. Chromium Linux system theme enum: 0 = Classic, 1 = GTK, 2 = QT
+# Keep Classic (0) under translucent GTK3 themes like Fluent-round-Dark to avoid gray/low-contrast inactive tabs
 ext_theme = data.setdefault("extensions", {}).setdefault("theme", {})
-ext_theme["system_theme"] = 1
+ext_theme["system_theme"] = 0
 
 # 2. Explicit dark color scheme: 2 = Dark
 browser_theme = data.setdefault("browser", {}).setdefault("theme", {})
@@ -607,7 +608,7 @@ except Exception:
     raise
 PY
 
-echo "[OK] Updated Chrome GTK dark theme & web fonts in: $PREFS_FILE"
+echo "[OK] Updated Chrome Classic dark theme & web fonts in: $PREFS_FILE"
 echo "     Re-open Chrome to verify. To roll back later, close Chrome and run:"
 echo "     $0 --restore --profile $PROFILE"
 ```
@@ -627,8 +628,8 @@ chmod +x ~/.local/bin/apply-chrome-theme.sh
 ```
 
 Relaunch Chrome and check three things to confirm everything took effect:
-1. The tab bar, address bar, and context menus inherit GNOME's dark GTK appearance automatically.
-2. Open `chrome://settings/appearance` and verify the theme is set to **GTK** and Standard / Sans-serif / Fixed-width fonts reflect the new stack.
+1. The tab strip, address bar, and tab groups display crisp native high-contrast dark styling (without the gray-on-dark contrast drop caused by translucent GTK mapping).
+2. Open `chrome://settings/appearance` and verify the theme is set to **Classic** + **Dark** mode and Standard / Sans-serif / Fixed-width fonts reflect the new stack.
 3. Open any technical doc or code page and confirm crisp CJK/Latin rendering and cleanly aligned monospace code blocks.
 
 ![Chrome running with dark GTK window chrome and unified Inter, HarmonyOS Sans SC, and Sarasa Term SC Nerd fonts](/img/ubuntu-gnome/03-chrome-dark-gtk.webp)

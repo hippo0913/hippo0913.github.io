@@ -1,7 +1,7 @@
 ---
 title: Ubuntu 常用开发软件全链路美化与效率对齐：VS Code / Cursor / tmux / Git Delta / fzf / Typora 一站式实战
 date: 2026-12-04 11:05:00
-updated: 2026-12-04 11:25:00
+updated: 2026-12-04 14:15:00
 tags:
   - Linux 环境
 categories:
@@ -399,6 +399,21 @@ dconf write /org/gnome/gedit/preferences/editor/scheme "'catppuccin-mocha'"
 
 验收：`dconf dump /org/gnome/gedit/preferences/editor/` 应显示 `scheme='catppuccin-mocha'` 与 `editor-font='Sarasa Term SC Nerd 13'`。
 
+### 4. 补充避坑：半透明 GTK3 主题（Fluent-round-Dark）下的两处同源对比度问题
+
+在使用 `Fluent-round-Dark` 这类自带半透明背景的 GTK3 主题时，以下两个 GUI 应用会出现同源渲染问题，建议直接按最佳实践配置从源头避开：
+
+1. **gedit / GNOME Text Editor 透明穿透与跨版本目录差异**
+   - **根因**：上游 `catppuccin/gedit` XML 缺少 `version="1.0"` 属性，Ubuntu 22.04 的 `libgtksourceview-4` 会静默拒载并回退亮色 `classic` 主题；叠加 `Fluent-round-Dark` 的 `0.5` 透明度 `textview` 后，编辑区会透出底层窗口且当前行发白刺眼。
+   - **Ubuntu 22.04 vs 24.04 目录差异**：
+     - Ubuntu 22.04（gedit 41）：配色 XML（含 `version="1.0"`）放入 `~/.local/share/gtksourceview-4/styles/`；
+     - Ubuntu 24.04（gedit 46 + GNOME Text Editor）：gedit 46 实际链接 `libgedit-gtksourceview-300`，需放入 `~/.local/share/libgedit-gtksourceview-300/styles/`；`gnome-text-editor` 需将带 `kind="dark" version="1.0"` 的 XML 放入 `~/.local/share/gtksourceview-5/styles/`。
+   - **实底兜底**：在 `~/.config/gtk-3.0/gtk.css` 追加 `window.gedit-window` 及 `textview` 的 `#1e1e2e` 不透明背景覆盖，彻底杜绝透底。
+
+2. **Chrome 标签栏变灰、未激活标签页文字看不清**
+   - **根因**：在半透明 GTK3 主题下给 Chrome 开启 **GTK 主题集成（`system_theme = 1`）**，Chrome 会把 GTK3 `headerbar` 的半透明色错误映射为灰底暗字，导致非激活标签页与标签组文字对比度崩塌。
+   - **最佳实践**：Chrome 外观保持 **Classic（经典主题，`system_theme = 0`）+ 深色模式（`color_scheme2 = 2`）**，只同步网页字体（`Inter` / `HarmonyOS Sans SC` / `Sarasa Term SC Nerd`），不开启 GTK 外壳集成。
+
 ---
 
 ## 五、一键备份、回滚与 Ubuntu 22.04 / 24.04 双机同步
@@ -441,6 +456,21 @@ dconf dump /org/gnome/gedit/ > "$BACKUP_DIR/gedit.dconf" 2>/dev/null || true
 ```
 
 （若两端均为同架构 Linux，也可以一并把 `~/.local/bin/{delta,fzf,fd,zoxide,bat}` 同步过去，省去二次下载。）
+
+### 3. 一键复刻与开源仓库
+
+本系列涉及的全部终端、编辑器、IDE、桌面美化配置与精简软件清单，已整理为零第三方依赖（纯 Python 3 标准库）的模块化迁移仓库并开源，已在 **Ubuntu 22.04（GNOME 42 / Python 3.10）** 与 **Ubuntu 24.04（GNOME 46 / Python 3.12）** 双版本实测通过：
+
+- 开源仓库：**https://github.com/hippo0913/dotfiles**
+- 支持交互式菜单（`./run.py`）、纯命令行套件（`--profile cli`）、完整桌面套件（`--profile desktop`）、只读体检（`--check`）、零写入预览（`--dry-run`）、离线资源包（`--assets-tar`）以及自动时间戳备份与一键回滚脚本（`restore.sh`）。
+
+```bash
+git clone https://github.com/hippo0913/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./run.py --check                  # 先只读体检
+./run.py --dry-run --profile cli  # 先预览改动
+./run.py                          # 交互式菜单按需安装
+```
 
 到这里，从开机引导（GRUB / Plymouth / GDM）、GNOME 暗色毛玻璃桌面、字体与输入法、经典 Vim 9，一直到 VS Code / Cursor / tmux / Git Delta / fzf / Typora / Guake / gedit，整台 Ubuntu 开发工作站完成了**从内核引导到最后一个高频开发工具的全链路视觉统一与效率闭环**。
 

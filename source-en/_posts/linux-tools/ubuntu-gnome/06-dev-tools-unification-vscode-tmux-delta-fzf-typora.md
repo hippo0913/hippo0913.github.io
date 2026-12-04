@@ -1,7 +1,7 @@
 ---
 title: "End-to-End Ubuntu Dev Tools Visual & Workflow Unification: VS Code, Cursor, tmux, Git Delta, fzf, and Typora"
 date: 2026-12-04 11:05:00
-updated: 2026-12-04 11:25:00
+updated: 2026-12-04 14:15:00
 tags:
   - Linux
 categories:
@@ -399,6 +399,21 @@ dconf write /org/gnome/gedit/preferences/editor/scheme "'catppuccin-mocha'"
 
 Verification: `dconf dump /org/gnome/gedit/preferences/editor/` should show `scheme='catppuccin-mocha'` and `editor-font='Sarasa Term SC Nerd 13'`.
 
+### 4. Bonus Pitfalls: Two Shared Contrast Issues Under Translucent GTK3 Themes (`Fluent-round-Dark`)
+
+When using a GTK3 theme with a translucent background such as `Fluent-round-Dark`, two GUI apps hit the same root rendering issue. Configure them with the best practices below to sidestep both from the start:
+
+1. **gedit / GNOME Text Editor bleed-through translucency and cross-version directory differences**
+   - **Root cause**: The upstream `catppuccin/gedit` XML omits the `version="1.0"` attribute, causing Ubuntu 22.04's `libgtksourceview-4` to silently reject it and fall back to the bright `classic` scheme. Combined with `Fluent-round-Dark`'s `0.5`-opacity `textview`, the editor area bleeds through underlying windows while the current line turns glaringly white.
+   - **Ubuntu 22.04 vs. 24.04 directory paths**:
+     - Ubuntu 22.04 (gedit 41): place the color scheme XML (with `version="1.0"`) in `~/.local/share/gtksourceview-4/styles/`;
+     - Ubuntu 24.04 (gedit 46 + GNOME Text Editor): gedit 46 actually links against `libgedit-gtksourceview-300`, so place it in `~/.local/share/libgedit-gtksourceview-300/styles/`; `gnome-text-editor` requires the XML with `kind="dark" version="1.0"` in `~/.local/share/gtksourceview-5/styles/`.
+   - **Opaque background fallback**: append an opaque `#1e1e2e` background override for `window.gedit-window` and `textview` in `~/.config/gtk-3.0/gtk.css` to eliminate bleed-through completely.
+
+2. **Gray Chrome tab strip and unreadable inactive tab labels**
+   - **Root cause**: Enabling **GTK theme integration (`system_theme = 1`)** in Chrome under a translucent GTK3 theme causes Chrome to mis-map the translucent GTK3 `headerbar` into dark text on a gray background, collapsing text contrast on inactive tabs and tab groups.
+   - **Best practice**: Keep Chrome on the **Classic theme (`system_theme = 0`) + Dark mode (`color_scheme2 = 2`)**, syncing only the web fonts (`Inter` / `HarmonyOS Sans SC` / `Sarasa Term SC Nerd`) without enabling GTK shell integration.
+
 ---
 
 ## 5. One-Command Backup, Rollback, and Ubuntu 22.04 / 24.04 Dual-Machine Sync
@@ -441,6 +456,21 @@ Because all static binaries (`~/.local/bin/{delta,fzf,fd,zoxide,bat}`) and confi
 ```
 
 (If both boxes share the same Linux architecture, include `~/.local/bin/{delta,fzf,fd,zoxide,bat}` in the same `rsync` to skip downloading binaries twice.)
+
+### 3. One-Command Replication & Open-Source Repository
+
+Every terminal, editor, IDE, desktop theming configuration, and lean software list from this series has been packaged into a zero-dependency (pure Python 3 standard library) modular migration repository and open-sourced, verified on both **Ubuntu 22.04 (GNOME 42 / Python 3.10)** and **Ubuntu 24.04 (GNOME 46 / Python 3.12)**:
+
+- Open-source repository: **https://github.com/hippo0913/dotfiles**
+- Supports an interactive menu (`./run.py`), CLI-only suite (`--profile cli`), full desktop suite (`--profile desktop`), read-only diagnostics (`--check`), zero-write preview (`--dry-run`), offline asset bundle (`--assets-tar`), plus automatic timestamped backups and a one-click rollback script (`restore.sh`).
+
+```bash
+git clone https://github.com/hippo0913/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./run.py --check                  # Run read-only diagnostics first
+./run.py --dry-run --profile cli  # Preview changes without writing
+./run.py                          # Launch interactive menu to install selectively
+```
 
 From bootloader menus (GRUB / Plymouth / GDM), dark frosted-glass GNOME, typography and IME, and classic Vim 9, all the way through VS Code, Cursor, `tmux`, `git-delta`, `fzf`, Typora, Guake, and gedit—your Ubuntu developer workstation now forms a single cohesive visual and productivity loop from power-on to your last tool of the day.
 

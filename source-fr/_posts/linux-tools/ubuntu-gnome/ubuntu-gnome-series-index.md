@@ -1,7 +1,7 @@
 ---
 title: "Configuration Poste Ubuntu — Sommaire"
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 11:05:00
+updated: 2026-12-04 14:15:00
 tags:
   - Environnement Linux
 categories:
@@ -45,7 +45,7 @@ Voici d'emblée l'inventaire complet de la configuration retenue en production, 
 | **Suite CLI terminal** | Écosystème Shell quotidien | `Zsh + Powerlevel10k + Terminator`, déployés sans `sudo` dans `~/.local/bin` : `eza`, `bat` (`OneHalfDark` + `catp`), `btop` (fond transparent `adwaita-dark`), `fastfetch` (tableau de vérification aux accents bleu ciel) | [#4](/fr/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **Applications Qt5** | Cohérence inter-toolkits | `QT_QPA_PLATFORMTHEME=qt5ct` + `Fusion` + `Colloid-Dark` + `standard_dialogs=gtk3` + palette 21 couleurs `fluent-round-dark.conf` + QSS coins arrondis | [#4](/fr/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **VS Code / Cursor** | Polices et palette d'éditeur | `Catppuccin Mocha` + `Material Icon Theme` + `Sarasa Term SC Nerd` (ligatures activées, `fontWeight=400`), modification sans perte préservant les commentaires JSONC | [#4](/fr/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
-| **Chrome** | Intégration sombre du navigateur | Script sûr hors ligne `apply-chrome-theme.sh` : vérification de l'arrêt complet des processus → sauvegarde de `Preferences` → écriture de `system_theme=1` (GTK), `color_scheme2=2` (sombre) et des 3 familles de polices, avec support `--restore` | [#4](/fr/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **Chrome** | Intégration sombre du navigateur | Script sûr hors ligne `apply-chrome-theme.sh` : vérification de l'arrêt complet des processus → sauvegarde de `Preferences` → écriture de `system_theme=0` (Classic, pour éviter le texte sombre sur fond gris des onglets sous GTK3 semi-transparent), `color_scheme2=2` (sombre) et des 3 familles de polices, avec support `--restore` | [#4](/fr/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **GRUB** | Menu de démarrage | `vinceliuice/grub2-themes` (`Tela` 1080p, `/boot/grub/themes/tela-sunset/`) + conversion via Pillow en JPEG baseline `1920x1080` assombri (`~246 KB`, `progressive=False`) | [#5](/fr/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **Plymouth** | Animation de démarrage | Thème natif sombre minimaliste `bgrt` (logo carte mère + indicateur sombre) + `update-initramfs -u`, script compatible `--keep-plymouth` et `--restore` | [#5](/fr/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **GDM** | Écran de connexion système | Extraction de Yaru et recompilation d'un `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource` autonome, monté sans modification destructrice via `update-alternatives` (priorité `50`) + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/fr/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
@@ -90,7 +90,7 @@ flowchart TD
         CLI["Suite terminal : Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
         QT5["Cohérence Qt5 : qt5ct + Fusion + palette 21 couleurs + QSS arrondi"]
         EDITOR["Éditeurs : VS Code / Cursor (Catppuccin Mocha + ligatures)"]
-        CHROME["Intégration sombre Chrome : script hors ligne thème GTK et polices"]
+        CHROME["Intégration sombre Chrome : script hors ligne mode sombre Classic et polices"]
     end
 
     IME --> CLI
@@ -181,4 +181,21 @@ Cette série comporte 8 articles, répartis en deux grands blocs — **« Socle 
 
 ---
 
-*Historique des mises à jour : le 2026-12-04, ajout de l'article #7 « Esthétique verre dépoli sombre et optimisation des performances de Vim 9 + vimplus » et de l'article #8 « Harmonisation esthétique et productivité complète des outils de développement », ainsi que mise à jour synchronisée du guide vimplus (#6) ; les 8 articles complets de la série ont tous été validés sur Ubuntu 22.04 et 24.04.*
+## Reproduction en une commande et dépôt open source
+
+L'ensemble des configurations de terminal, d'éditeurs, d'IDE, d'harmonisation du bureau et la liste allégée de logiciels couverts par cette série ont été regroupés dans un dépôt de migration modulaire sans aucune dépendance tierce (bibliothèque standard Python 3 uniquement), testé et validé sur **Ubuntu 22.04 (GNOME 42 / Python 3.10)** et **Ubuntu 24.04 (GNOME 46 / Python 3.12)** :
+
+- Dépôt open source : **https://github.com/hippo0913/dotfiles**
+- Prend en charge un menu interactif (`./run.py`), le profil CLI pur (`--profile cli`), le profil bureau complet (`--profile desktop`), le diagnostic en lecture seule (`--check`), l'aperçu sans écriture (`--dry-run`), les archives de ressources hors ligne (`--assets-tar`), ainsi que la sauvegarde horodatée automatique avec script de rollback en une commande (`restore.sh`).
+
+```bash
+git clone https://github.com/hippo0913/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./run.py --check                  # Diagnostic préalable en lecture seule
+./run.py --dry-run --profile cli  # Prévisualiser les modifications sans rien écrire
+./run.py                          # Menu interactif pour installer à la carte
+```
+
+---
+
+*Historique des mises à jour : le 2026-12-04, ajout des solutions aux problèmes de contraste de gedit / Chrome sous thème GTK3 semi-transparent et publication du dépôt open source sans dépendance pour la reproduction en une commande (`hippo0913/dotfiles`) ; les 8 articles complets de la série ont tous été validés sur Ubuntu 22.04 et 24.04.*

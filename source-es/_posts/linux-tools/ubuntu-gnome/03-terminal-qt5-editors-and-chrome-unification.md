@@ -1,7 +1,7 @@
 ---
 title: "Adiós a la fragmentación entre toolkits: suite CLI de terminal, Qt5, VS Code/Cursor y Chrome en modo oscuro unificado"
 date: 2026-12-03 18:30:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-04 14:15:00
 tags:
   - Entorno Linux
 categories:
@@ -446,12 +446,12 @@ De ahí una regla inflexible al modificar la configuración de Chrome: **comprob
 Para que Chrome adopte por completo el marco oscuro de GNOME y nuestra pila tipográfica en Linux, basta con tocar exactamente 3 rutas dentro del JSON de `Preferences` (sin tocar marcadores, extensiones, cuentas ni cookies):
 
 1. **`extensions.theme.system_theme`** (enumeración de integración con el tema del sistema en Chromium para Linux):
-   - `0` = **`Classic`** (tema clásico predeterminado de Chromium, independiente del escritorio)
-   - `1` = **`GTK`** (sigue el tema GTK actual de GNOME, es decir, nuestro `Fluent-round-Dark`)
+   - `0` = **`Classic`** (tema clásico predeterminado de Chromium, sin seguir el marco GTK)
+   - `1` = **`GTK`** (sigue el tema GTK actual de GNOME)
    - `2` = **`QT`** (sigue el tema Qt)
-   Al fijarlo en **`1` (GTK)**, la barra de pestañas, la barra de direcciones y los menús de Chrome se funden de inmediato con la estética oscura de GNOME.
+   **Aviso importante**: bajo temas GTK3 con `headerbar` semitransparente como `Fluent-round-Dark`, activar la integración GTK (`system_theme = 1`) hace que Chrome mapee incorrectamente la barra superior semitransparente como fondo gris con texto oscuro, provocando que **el contraste de las pestañas inactivas y los grupos de pestañas se desplome hasta volverse ilegible**. Por ello, la mejor práctica es mantener **`0` (tema Classic) + `color_scheme2 = 2` (modo oscuro)**, sincronizando únicamente las tres familias tipográficas web sin activar la integración con el marco GTK.
 2. **`browser.theme.color_scheme2 = 2`**:
-   Fija explícitamente el esquema de color oscuro del navegador (`2` = oscuro), evitando destellos blancos en páginas internas o de configuración cuando cambian variables de sesión.
+   Fija explícitamente el esquema de color oscuro del navegador (`2` = oscuro), manteniendo la barra de pestañas, la barra de direcciones y las páginas internas de configuración en un modo oscuro nativo de alto contraste y evitando destellos blancos cuando cambian variables de sesión del escritorio.
 3. **`webkit.webprefs.fonts`**:
    Alinea las fuentes web predeterminadas con el sistema tipográfico de esta serie:
    - `standard` / `sansserif`: `Inter` para escritura general (`Zyyy`) y `HarmonyOS Sans SC` para chino simplificado (`Hans`);
@@ -570,8 +570,9 @@ with open(prefs_path, "r", encoding="utf-8") as f:
     data = json.load(f)
 
 # 1. Chromium Linux system theme enum: 0 = Classic, 1 = GTK, 2 = QT
+# Keep Classic (0) under translucent GTK3 themes like Fluent-round-Dark to avoid gray/low-contrast inactive tabs
 ext_theme = data.setdefault("extensions", {}).setdefault("theme", {})
-ext_theme["system_theme"] = 1
+ext_theme["system_theme"] = 0
 
 # 2. Explicit dark color scheme: 2 = Dark
 browser_theme = data.setdefault("browser", {}).setdefault("theme", {})
@@ -607,7 +608,7 @@ except Exception:
     raise
 PY
 
-echo "[OK] Updated Chrome GTK dark theme & web fonts in: $PREFS_FILE"
+echo "[OK] Updated Chrome Classic dark theme & web fonts in: $PREFS_FILE"
 echo "     Re-open Chrome to verify. To roll back later, close Chrome and run:"
 echo "     $0 --restore --profile $PROFILE"
 ```
@@ -627,8 +628,8 @@ chmod +x ~/.local/bin/apply-chrome-theme.sh
 ```
 
 Al volver a abrir Chrome, verifica tres aspectos para darlo por validado:
-1. La barra de pestañas, la barra de direcciones y los menús contextuales heredan automáticamente el aspecto GTK oscuro de GNOME;
-2. Al abrir `chrome://settings/appearance`, el tema aparece configurado como GTK y las fuentes estándar, sin serifas y de ancho fijo reflejan nuestra pila tipográfica;
+1. La barra de pestañas, la barra de direcciones y los grupos de pestañas muestran un aspecto oscuro nativo nítido y de alto contraste (sin el fondo gris con texto oscuro provocado por el mapeo GTK semitransparente);
+2. Al abrir `chrome://settings/appearance`, el tema aparece como Classic + modo oscuro y las fuentes estándar, sin serifas y de ancho fijo reflejan nuestra pila tipográfica;
 3. Al abrir cualquier página de documentación técnica o código, el texto mixto se lee nítido y los bloques monoespaciados se alinean con comodidad.
 
 ![Captura real de Chrome con marco oscuro GTK activado y fuentes unificadas Inter / HarmonyOS Sans SC / Sarasa](/img/ubuntu-gnome/03-chrome-dark-gtk.webp)

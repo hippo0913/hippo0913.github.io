@@ -1,7 +1,7 @@
 ---
 title: "Ubuntu 開発ワークステーション構築 · 目次"
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 11:05:00
+updated: 2026-12-04 14:15:00
 tags:
   - Linux 環境
 categories:
@@ -45,7 +45,7 @@ cover: /img/ubuntu-gnome/series-cover.webp
 | **ターミナル CLI 群** | 日常の Shell エコシステム | `Zsh + Powerlevel10k + Terminator`、`sudo` 不要で `~/.local/bin` に配置：`eza`、`bat`（`OneHalfDark` + `catp`）、`btop`（`adwaita-dark` 透過背景）、`fastfetch`（スカイブルー配色の検証ダッシュボード） | [#4](/ja/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **Qt5 アプリ** | ツールキット間の違和感解消 | `QT_QPA_PLATFORMTHEME=qt5ct` + `Fusion` + `Colloid-Dark` + `standard_dialogs=gtk3` + 21 カラースロット `fluent-round-dark.conf` + 角丸 QSS | [#4](/ja/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **VS Code / Cursor** | エディタのフォントと配色 | `Catppuccin Mocha` + `Material Icon Theme` + `Sarasa Term SC Nerd`（リガチャ有効、`fontWeight=400`）、既存の JSONC コメントを保持したまま非破壊更新 | [#4](/ja/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
-| **Chrome** | ブラウザのダーク一体化 | オフライン安全スクリプト `apply-chrome-theme.sh`：全プロセス終了を確認 → `Preferences` をバックアップ → `system_theme=1`（GTK）・`color_scheme2=2`（ダーク）・3 系統フォントを書き込み、`--restore` 対応 | [#4](/ja/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
+| **Chrome** | ブラウザのダーク一体化 | オフライン安全スクリプト `apply-chrome-theme.sh`：全プロセス終了を確認 → `Preferences` をバックアップ → `system_theme=0`（Classic で半透明 GTK3 タブバーの灰色背景＋暗色文字を回避）・`color_scheme2=2`（ダーク）・3 系統フォントを書き込み、`--restore` 対応 | [#4](/ja/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) |
 | **GRUB** | ブートローダーメニュー | `vinceliuice/grub2-themes`（`Tela` 1080p、`/boot/grub/themes/tela-sunset/`）+ Pillow で輝度を落とした `1920x1080` baseline JPEG（`~246 KB`、`progressive=False`） | [#5](/ja/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **Plymouth** | 起動スプラッシュアニメーション | ミニマルなダーク標準 `bgrt`（マザーボードロゴ + ダークスピナー）+ `update-initramfs -u`、スクリプトは `--keep-plymouth` と `--restore` に対応 | [#5](/ja/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **GDM** | システムログイン画面 | Yaru を展開・再コンパイルした独立リソース `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource` を `update-alternatives`（優先度 `50`）で非破壊マウント + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/ja/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
@@ -90,7 +90,7 @@ flowchart TD
         CLI["ターミナル群：Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
         QT5["Qt5 の統一：qt5ct + Fusion + 21 カラースロット + 角丸 QSS"]
         EDITOR["エディタ連携：VS Code / Cursor（Catppuccin Mocha + リガチャ）"]
-        CHROME["Chrome ダーク一体化：オフラインスクリプトで GTK テーマとフォントを反映"]
+        CHROME["Chrome ダーク一体化：オフラインスクリプトで Classic ダークとフォントを反映"]
     end
 
     IME --> CLI
@@ -181,4 +181,21 @@ Linux デスクトップのカスタマイズで最も怖いのは、「いじ�
 
 ---
 
-*更新履歴：2026-12-04 第 7 回「Vim 9 + vimplus ダークすりガラス調カスタマイズ＆パフォーマンス最適化」および第 8 回「定番開発ソフトのエンドツーエンド外観統一と効率化実践」を新規追加し、あわせて第 6 回 vimplus ガイドを刷新しました。全 8 回の本文はすべて Ubuntu 22.04 / 24.04 の 2 台の実機で動作検証済みです。*
+## ワンコマンド再現とオープンソースリポジトリ
+
+本連載で扱うすべてのターミナル、エディタ、IDE、デスクトップ外観カスタマイズ設定および厳選ソフトウェア構成を、サードパーティ依存ゼロ（Python 3 標準ライブラリのみ）のモジュール型移行リポジトリとして整理・公開しています。**Ubuntu 22.04（GNOME 42 / Python 3.10）** および **Ubuntu 24.04（GNOME 46 / Python 3.12）** の両バージョンで実機検証済みです。
+
+- オープンソースリポジトリ：**https://github.com/hippo0913/dotfiles**
+- 対話式メニュー（`./run.py`）、CLI スイートのみ（`--profile cli`）、フルデスクトップスイート（`--profile desktop`）、読み取り専用の環境診断（`--check`）、書き込みなしの差分プレビュー（`--dry-run`）、オフラインアセットバンドル（`--assets-tar`）、さらにタイムスタンプ付き自動バックアップとワンコマンド・ロールバックスクリプト（`restore.sh`）に対応しています。
+
+```bash
+git clone https://github.com/hippo0913/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./run.py --check                  # まずは読み取り専用で環境診断
+./run.py --dry-run --profile cli  # 変更内容を事前プレビュー
+./run.py                          # 対話式メニューから必要な項目を導入
+```
+
+---
+
+*更新履歴：2026-12-04 半透明 GTK3 テーマ環境における gedit / Chrome のコントラスト回避策と、依存ゼロのワンコマンド再現用オープンソースリポジトリ（`hippo0913/dotfiles`）を追記しました。全 8 回の本文はすべて Ubuntu 22.04 / 24.04 の 2 台の実機で動作検証済みです。*

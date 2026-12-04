@@ -353,9 +353,9 @@
       "synced_at": "2026-12-04T04:13:49Z"
     },
     "linux-tools/ubuntu-gnome/ubuntu-gnome-series-index.md": {
-      "source_sha256": "2db3ac685c4cc56307495e67cf40d98baf4b09374ecec3629ff24d672a119b5d",
-      "target_sha256": "2c53eae18189505e15358004a157bbae6369c7316561de9dd1ad3418d998746a",
-      "synced_at": "2026-12-04T03:09:52Z"
+      "source_sha256": "2a19d2183f168fed1fb46d3ea4c96d7c169df0ca7b02cb1c75c23721ce66f7cf",
+      "target_sha256": "d6bfa7952426a4732e402dc96c0896bf2b54150baba52bf76afc710ac3fac90e",
+      "synced_at": "2026-12-04T06:15:08Z"
     },
     "linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur.md": {
       "source_sha256": "d090110ef75b95685b4063b2c7ab8a2a88a92fc6243e85b332c03ac49caf1e55",
@@ -368,9 +368,9 @@
       "synced_at": "2026-12-04T03:33:33Z"
     },
     "linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification.md": {
-      "source_sha256": "f03eddf4c2379f95b092400daa5ad115c78faee7f5552d89ba0bd45c25028cdb",
-      "target_sha256": "01b7484fcd5f0c6b5f88044d660145a0ef9ff942b6de29e33e7379977688a4cd",
-      "synced_at": "2026-12-04T03:33:33Z"
+      "source_sha256": "f699869127f42d55641ec29efc687562597ab71f70e3836bdf1d54585def5902",
+      "target_sha256": "375fb155f8392384ba9128945ddb1be012aeba0f257a62a9e87e65bbec27d830",
+      "synced_at": "2026-12-04T06:15:08Z"
     },
     "linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop.md": {
       "source_sha256": "91319d62ec5446f5f051b494782b47b94c6ad93c1de5c4528fd47772842e3f3f",
@@ -383,9 +383,9 @@
       "synced_at": "2026-12-04T03:33:33Z"
     },
     "linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora.md": {
-      "source_sha256": "7f9f4a69459c95d78e627dc55992abf135ed87c799eb2a7bb84552002170c931",
-      "target_sha256": "7b22893bbc00354770b757aa2c704195484224fe7183988e098c2dc95b5d296a",
-      "synced_at": "2026-12-04T03:33:33Z"
+      "source_sha256": "f6db6aa3ceccd40da56d8f00b4ca949154cfd954cbc93c2b051f6fd635e4d943",
+      "target_sha256": "6222218df2f73dffb573584ec56e3a415516c10a7166309b5e432b0a56e129cb",
+      "synced_at": "2026-12-04T06:15:08Z"
     }
   }
 }
