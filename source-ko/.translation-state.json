@@ -338,9 +338,9 @@
       "synced_at": "2026-12-03T11:21:20Z"
     },
     "linux-tools/vimplus-setup.md": {
-      "source_sha256": "a1409af1c5818492e0e895978af962b5c4b649c4e59a04cdeef6cc355c565794",
-      "target_sha256": "3ecf7156d2bb05d6c65283611c42436d8f2f3a402704cb7f98b41039633e874b",
-      "synced_at": "2026-12-04T02:23:22Z"
+      "source_sha256": "884e8bb467041a58fcd49c65c2e6d4a13f17954b21120b1f8379fe2dd262146c",
+      "target_sha256": "ec2b3a51070cf1e5b606cd991c008c043369d772ec4733748323e2bf3167abf9",
+      "synced_at": "2026-12-04T03:33:33Z"
     },
     "linux-tools/gnome-setup.md": {
       "source_sha256": "82f9e153bbb3d961d528f2c776ae3dc031db6cb5d170800f0aedab6ac2f82fe4",
@@ -358,9 +358,34 @@
       "synced_at": "2026-12-04T03:09:52Z"
     },
     "linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur.md": {
-      "source_sha256": "61c08fb76a303da8e085999f9d0934ca320fd6be9769d39bc17a67bade83e173",
-      "target_sha256": "b0383a4f7cc0137a906a86eb33d1bef0a034dc67d62692d554cc8df8f81a19ff",
-      "synced_at": "2026-12-04T03:04:51Z"
+      "source_sha256": "d090110ef75b95685b4063b2c7ab8a2a88a92fc6243e85b332c03ac49caf1e55",
+      "target_sha256": "63e066c00edb0c9b0f20b2497e46d7c356a916f47705bd3561b31a76e2b785e4",
+      "synced_at": "2026-12-04T03:33:33Z"
+    },
+    "linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts.md": {
+      "source_sha256": "d1f2ad6a35fd67718346d4a7bd568e768815c4584a7c795563c66ac6ddc567e3",
+      "target_sha256": "beea5d6da95b40599fb785d17f4973e17331429bc4655cfae890d2cb56026259",
+      "synced_at": "2026-12-04T03:33:33Z"
+    },
+    "linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification.md": {
+      "source_sha256": "f03eddf4c2379f95b092400daa5ad115c78faee7f5552d89ba0bd45c25028cdb",
+      "target_sha256": "737b6f25ecbbe1b0e726fdc40719ba91659097a93d15dee4e401fe6eb55a9ea7",
+      "synced_at": "2026-12-04T03:33:33Z"
+    },
+    "linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop.md": {
+      "source_sha256": "91319d62ec5446f5f051b494782b47b94c6ad93c1de5c4528fd47772842e3f3f",
+      "target_sha256": "abc7e288f9f03366ec9516ef31b630253071a750bea5cf3d12e78a809ba45f7c",
+      "synced_at": "2026-12-04T03:33:33Z"
+    },
+    "linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance.md": {
+      "source_sha256": "ad3be1277b27b419539a4d2e1e622c8c3abc8d964d88b10f000a82562659c5cc",
+      "target_sha256": "28df30072ece5b8a2a4487a9f449f8750f7542b6bf88f6ea51bb6b415839bda6",
+      "synced_at": "2026-12-04T03:33:33Z"
+    },
+    "linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora.md": {
+      "source_sha256": "7f9f4a69459c95d78e627dc55992abf135ed87c799eb2a7bb84552002170c931",
+      "target_sha256": "22b871263afeaa64992153aeb75d968166d66c200b0c72949db3e5fbe837ec89",
+      "synced_at": "2026-12-04T03:33:33Z"
     }
   }
 }

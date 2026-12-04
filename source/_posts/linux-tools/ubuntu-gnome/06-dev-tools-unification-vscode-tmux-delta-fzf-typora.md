@@ -1,7 +1,7 @@
 ---
 title: Ubuntu 常用开发软件全链路美化与效率对齐：VS Code / Cursor / tmux / Git Delta / fzf / Typora 一站式实战
 date: 2026-12-04 11:05:00
-updated: 2026-12-04 11:05:00
+updated: 2026-12-04 11:25:00
 tags:
   - Linux 环境
 categories:
@@ -89,6 +89,10 @@ cover: /img/ubuntu-gnome/06-devtools-cover.webp
 - **`editor.lineHeight: 1.5` + `fontSize: 16`**：为 `Sarasa Term SC Nerd` 的中英 2:1 汉字留出充足上下呼吸空间，长时间看长函数不累眼；
 - **`editor.renderWhitespace: "boundary"`**：相比 `"all"` 去掉了英文单词之间密密麻麻的点阵噪点，同时依然清晰标出缩进空格与行尾多余空白；
 - **背景图（按需）**：如果你给编辑器叠了背景图扩展，务必改为**本地壁纸路径**并把 `"opacity"` 控制在 **`0.1`**，既避免外链失效，又不影响深色代码对比度。
+
+**实机效果（Catppuccin Mocha 作用域高亮 + `Sarasa Term SC Nerd` 连字与 `lineHeight: 1.5` + `boundary` 空白标记 + `clangd` 语义着色与 Inlay Hints）**：
+
+![VS Code Catppuccin Mocha 主题精修、Sarasa 连字排版与 clangd 语义高亮实机效果](/img/ubuntu-gnome/06-devtools-vscode-refine.webp)
 
 **快速验收**：打开同一个 C++ 项目，在底部状态栏确认语言服务显示 `clangd` 且无 `C/C++` 重复告警；打开一个超长日志或大 JSON，顶部会自动提示大文件优化模式生效，不掉帧。
 
@@ -359,6 +363,10 @@ tt,
 ```
 
 4. 重启 Typora，在菜单栏选择 **主题 → Catppuccin Mocha** 即可生效。
+
+**实机效果（Typora Catppuccin Mocha + `Inter` / `HarmonyOS Sans SC` 正文表格与 `Sarasa Term SC Nerd` 代码块）**：
+
+![Typora Catppuccin Mocha 暗色主题与系统三字体覆写实机效果](/img/ubuntu-gnome/06-devtools-typora-mocha.webp)
 
 ### 2. Guake（下拉终端）：一键写入 `dconf` 主题与 18 色盘
 

@@ -38,6 +38,7 @@ jobs:
   deploy:
     needs: build
     permissions:
+      contents: read
       pages: write
       id-token: write
     environment:
@@ -48,3 +49,15 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Checkout IndexNow script
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/submit-indexnow.js
+          sparse-checkout-cone-mode: false
+      - name: Use Node.js 22 for IndexNow
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Notify IndexNow
+        continue-on-error: true
+        run: node tools/submit-indexnow.js

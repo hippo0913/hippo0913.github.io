@@ -1,6 +1,6 @@
 # Hippo's Tech Blog (hippo0913.com)
 
-> Practical engineering notes on Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, multi-agent orchestration, and Linux developer workflows. Published in 7 languages (zh-CN, en, ja, ko, zh-TW, es, fr) with 70 full technical articles per locale (490 pages total).
+> Practical engineering notes on Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, multi-agent orchestration, and Ubuntu/Linux developer workstations. Published in 7 languages (zh-CN, en, ja, ko, zh-TW, es, fr) with 77 full technical articles per locale (539 pages total).
 
 ## Languages
 - Simplified Chinese (default): https://hippo0913.com/
@@ -11,17 +11,20 @@
 - Spanish: https://hippo0913.com/es/
 - French: https://hippo0913.com/fr/
 
-## Core Completed Series (English & Chinese)
+## Core Completed Series (7 Languages)
 - [Google Antigravity (AGY) Engineering in Practice (6 Parts)](https://hippo0913.com/en/2026/11/28/antigravity/antigravity-advanced-series-index/): Production scripts and guardrails for `agyr` session isolation, lazy-loading MCP proxies, dual-protocol Hooks, multi-session Chrome isolation, Stop-hook quality gates, and cross-machine backups.
 - [Google Antigravity (AGY) Field Guide (15 Parts)](https://hippo0913.com/en/2026/11/28/antigravity/antigravity-series-index/): Complete hands-on coverage of `agy` CLI, Antigravity 2.0 desktop, Rules, Skills, Hooks, MCP & MCP Apps, Plugins, Subagents/Swarm/Workflows, OS sandboxing, and Python SDK.
-- [Claude Code in Practice (10 Parts)](https://hippo0913.com/en/2026/04/07/ai-tools/claude-code-advanced-series-index/): Real-world blog/Go backend workflows, `CLAUDE.md` anti-patterns, context management, custom statusline, and Hooks guard workflows.
+- [Claude Code in Practice (11 Parts)](https://hippo0913.com/en/2026/04/07/ai-tools/claude-code-advanced-series-index/): Real-world blog/Go backend workflows, `CLAUDE.md` anti-patterns, context management, custom statusline, Hooks guard workflows, and RAG vs grep/glob architecture.
 - [Claude Code Complete Guide (32 Parts)](https://hippo0913.com/en/2026/03/12/ai-tools/claude-code-series-index/): Deep walkthroughs of official documentation plus hands-on guides for CLI, Hooks, Subagents, Skills, MCP, and Agent Harness engineering.
+- [Ubuntu Developer Workstation Setup (8 Parts)](https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/): Dual-verified (Ubuntu 22.04 / 24.04) end-to-end dark frosted-glass GNOME framework, Inter + HarmonyOS Sans SC + Sarasa font stack, GRUB/Plymouth/GDM boot loop, Vim 9 + `vimplus` frosted-glass & zero-side-effect large-file guard, and VS Code / Cursor / tmux / git-delta / fzf / Typora unification.
 
 ## Flagship Engineering Articles
 - [Multi-Session Chrome Guard & Orange UI State](https://hippo0913.com/en/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/): CDP `targetId` tab ownership proxy, desktop input lease lock, and 6-state terminal badge.
 - [Project-Level `.agent/` Isolation, Dual-Protocol Hooks & Read-Only DB/Redis Plugin](https://hippo0913.com/en/2026/11/28/antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp/)
 - [Understanding Agent Harness Engineering](https://hippo0913.com/en/2026/03/31/ai-tools/claude-code-harness-engineering/)
 - [What Is RAG and Why Coding Agents Prefer grep/glob + Context Engineering](https://hippo0913.com/en/2026/04/07/ai-tools/what-is-rag/)
+- [Classic Vim 9 + vimplus Frosted-Glass & Buffer-Local Large-File Guard](https://hippo0913.com/en/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/)
+- [Ubuntu Full-Stack Dev Tools Unification: VS Code / Cursor / tmux / Git Delta / fzf / Typora](https://hippo0913.com/en/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/)
 
 ## Sitemaps & Feeds
 - Master Sitemap Index: https://hippo0913.com/sitemap_index.xml
