@@ -305,5 +305,5 @@ Esto dibuja con claridad la división de responsabilidades entre ambos paradigma
 ## Navegación de la serie
 
 - Índice: [Claude Code en Producción · Índice de la Serie](/es/2026/04/07/ai-tools/claude-code-advanced-series-index/)
-- Artículo anterior: [Protege tu flujo de trabajo en Claude Code con Hooks](/es/2026/04/18/ai-tools/claude-code-hooks-guard-workflow/)
+- Artículo anterior: [Protege tu flujo de trabajo en Claude Code con Hooks](/es/2026/04/21/ai-tools/claude-code-hooks-guard-workflow/)
 - Lectura recomendada: [Guía Práctica de Google Antigravity (AGY) · Índice de la Serie](/es/2026/11/28/antigravity/antigravity-series-index/)

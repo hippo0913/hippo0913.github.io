@@ -305,5 +305,5 @@ Cela dessine une répartition claire entre deux paradigmes de recherche :
 ## Navigation dans la série
 
 - Sommaire : [Claude Code en Production — Sommaire](/fr/2026/04/07/ai-tools/claude-code-advanced-series-index/)
-- Article précédent : [Protéger votre workflow Claude Code avec des Hooks](/fr/2026/04/18/ai-tools/claude-code-hooks-guard-workflow/)
+- Article précédent : [Protéger votre workflow Claude Code avec des Hooks](/fr/2026/04/21/ai-tools/claude-code-hooks-guard-workflow/)
 - Pour aller plus loin : [Google Antigravity (AGY) · Guide pratique — Sommaire](/fr/2026/11/28/antigravity/antigravity-series-index/)

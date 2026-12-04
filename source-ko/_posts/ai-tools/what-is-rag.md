@@ -305,5 +305,5 @@ def contextualize(chunk, full_document):
 ## 시리즈 안내
 
 - 목차: [Claude Code 실전 심화 · 목차](/ko/2026/04/07/ai-tools/claude-code-advanced-series-index/)
-- 이전 글: [Hooks로 Claude Code 워크플로우 지키기](/ko/2026/04/18/ai-tools/claude-code-hooks-guard-workflow/)
+- 이전 글: [Hooks로 Claude Code 워크플로우 지키기](/ko/2026/04/21/ai-tools/claude-code-hooks-guard-workflow/)
 - 함께 읽으면 좋은 글: [Google Antigravity (AGY) 실전 가이드 · 목차](/ko/2026/11/28/antigravity/antigravity-series-index/)

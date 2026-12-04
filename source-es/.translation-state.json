@@ -348,9 +348,9 @@
       "synced_at": "2026-12-04T02:23:22Z"
     },
     "ai-tools/what-is-rag.md": {
-      "source_sha256": "4c381d0aa0e460b3c22372b4c37aeee78d43637d956e73b5c078b6d245fa3827",
-      "target_sha256": "d57f1cb2190d1d1db00eb6156e87794098dfa243fccd4925bc7508e3a37def47",
-      "synced_at": "2026-12-04T02:23:22Z"
+      "source_sha256": "b04e3b68b1ae913a383dff24b4952ece59f248e19668f2dac1f7c1a44f642b54",
+      "target_sha256": "eedf69f0c1b6a875ab7bc2674385089fa12054ca77d964d4943c5845376a96c5",
+      "synced_at": "2026-12-04T04:13:49Z"
     },
     "linux-tools/ubuntu-gnome/ubuntu-gnome-series-index.md": {
       "source_sha256": "2db3ac685c4cc56307495e67cf40d98baf4b09374ecec3629ff24d672a119b5d",

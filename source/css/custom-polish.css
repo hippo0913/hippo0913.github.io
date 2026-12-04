@@ -481,8 +481,8 @@
   margin: 1px 0;
   font-size: 0.85rem;
   line-height: 1.44;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
   transition: color 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
 }
 
@@ -1167,6 +1167,19 @@ html[lang="ko"] #recent-posts .recent-post-item > .recent-post-info > .article-t
   height: auto;
   border: 1px solid var(--card-border-color);
   border-radius: 8px;
+}
+
+#article-container img:not(.no-lightbox) {
+  cursor: zoom-in;
+}
+
+/* 修复 Butterfly 默认 word-break: break-all 导致英文/法语/西语侧边栏单词被拦腰截断 */
+#aside-content .aside-list > .aside-list-item .content,
+#aside-content .aside-list > .aside-list-item .content > .title,
+#aside-content .card-post-series a,
+#aside-content .card-recent-post .aside-list-item .content {
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 /* 代码块操作图标放大点击热区 */

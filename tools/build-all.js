@@ -170,6 +170,42 @@ function optimizePublicOutput(targets) {
     fs.writeFileSync(path.join(publicRoot, 'sitemap_index.xml'), xml, 'utf8')
   }
 
+  // 5. 全量 7 语种构建时，执行全站站内链接 (<a href="/...">) 与本地图片 (<img src="/...">) 零死链门禁
+  if (targets.length === LOCALES.length) {
+    const brokenInternal = []
+    const resolvePublic = rawUrl => {
+      if (!rawUrl || !rawUrl.startsWith('/') || rawUrl.startsWith('//')) return true
+      let clean
+      try {
+        clean = decodeURIComponent(rawUrl.split('#')[0].split('?')[0])
+      } catch (_) {
+        clean = rawUrl.split('#')[0].split('?')[0]
+      }
+      const rel = clean.replace(/^\/+/, '')
+      if (!rel) return fs.existsSync(path.join(publicRoot, 'index.html'))
+      const p = path.join(publicRoot, rel)
+      return fs.existsSync(p) && fs.statSync(p).isFile() || fs.existsSync(path.join(p, 'index.html'))
+    }
+    const allHtml = walkFiles(publicRoot).filter(f => f.endsWith('.html'))
+    const hrefRe = /<a\b[^>]*\bhref="(\/[^"#?][^"]*)"/gi
+    const imgRe = /<img\b[^>]*\bsrc="(\/[^"#?][^"]*)"/gi
+    for (const f of allHtml) {
+      const html = fs.readFileSync(f, 'utf8')
+      const relFile = path.relative(publicRoot, f).replace(/\\/g, '/')
+      let m
+      while ((m = hrefRe.exec(html)) !== null) {
+        if (!resolvePublic(m[1])) brokenInternal.push(`LINK ${relFile} -> ${m[1]}`)
+      }
+      while ((m = imgRe.exec(html)) !== null) {
+        if (!resolvePublic(m[1])) brokenInternal.push(`IMG ${relFile} -> ${m[1]}`)
+      }
+    }
+    if (brokenInternal.length > 0) {
+      throw new Error(`Broken internal links/images detected (${brokenInternal.length}):\n  ${brokenInternal.slice(0, 10).join('\n  ')}`)
+    }
+    console.log(`[build-all] Verified ${allHtml.length} HTML pages: 0 inline JS syntax errors, 0 broken internal links/images.`)
+  }
+
   console.log(`[build-all] Post-optimized: stripped Mermaid from ${strippedMermaidPages} pages (-${(savedMermaidBytes / 1024 / 1024).toFixed(2)} MB), deduplicated shared assets, generated sitemap_index.xml.`)
 }
 

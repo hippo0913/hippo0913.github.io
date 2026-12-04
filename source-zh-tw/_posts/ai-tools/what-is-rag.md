@@ -305,5 +305,5 @@ def contextualize(chunk, full_document):
 ## 系列導覽
 
 - 目錄：[Claude Code 實戰進階 · 目錄](/zh-tw/2026/04/07/ai-tools/claude-code-advanced-series-index/)
-- 上一篇：[用 Hooks 守護你的 Claude Code 工作流](/zh-tw/2026/04/18/ai-tools/claude-code-hooks-guard-workflow/)
+- 上一篇：[用 Hooks 守護你的 Claude Code 工作流](/zh-tw/2026/04/21/ai-tools/claude-code-hooks-guard-workflow/)
 - 延伸閱讀：[Google Antigravity（AGY）實戰筆記 · 目錄](/zh-tw/2026/11/28/antigravity/antigravity-series-index/)

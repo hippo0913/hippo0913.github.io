@@ -305,5 +305,5 @@ This reveals a clean division of labor between two retrieval paradigms:
 ## Series Navigation
 
 - Index: [Claude Code in Practice · Series Index](/en/2026/04/07/ai-tools/claude-code-advanced-series-index/)
-- Previous: [Guarding Your Claude Code Workflow with Hooks](/en/2026/04/18/ai-tools/claude-code-hooks-guard-workflow/)
+- Previous: [Guarding Your Claude Code Workflow with Hooks](/en/2026/04/21/ai-tools/claude-code-hooks-guard-workflow/)
 - Further Reading: [Google Antigravity (AGY) Field Guide · Series Index](/en/2026/11/28/antigravity/antigravity-series-index/)
