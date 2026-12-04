@@ -203,7 +203,26 @@ function optimizePublicOutput(targets) {
     if (brokenInternal.length > 0) {
       throw new Error(`Broken internal links/images detected (${brokenInternal.length}):\n  ${brokenInternal.slice(0, 10).join('\n  ')}`)
     }
-    console.log(`[build-all] Verified ${allHtml.length} HTML pages: 0 inline JS syntax errors, 0 broken internal links/images.`)
+    // 校验本地化图片目录 source/img/<lang>/ 中无孤儿文件（每个本地化文件必须在 source/img/ 下有同名原图）
+    const imgSrcRoot = path.join(REPO_ROOT, 'source', 'img')
+    const orphanLocalized = []
+    let localizedAssetCount = 0
+    for (const loc of LOCALES) {
+      if (loc.isDefault) continue
+      const locImgDir = path.join(imgSrcRoot, loc.slug)
+      if (!fs.existsSync(locImgDir)) continue
+      for (const f of walkFiles(locImgDir)) {
+        localizedAssetCount += 1
+        const rel = path.relative(locImgDir, f)
+        if (!fs.existsSync(path.join(imgSrcRoot, rel))) {
+          orphanLocalized.push(`source/img/${loc.slug}/${rel.replace(/\\/g, '/')}`)
+        }
+      }
+    }
+    if (orphanLocalized.length > 0) {
+      throw new Error(`Orphan localized images without base asset (${orphanLocalized.length}):\n  ${orphanLocalized.join('\n  ')}`)
+    }
+    console.log(`[build-all] Verified ${allHtml.length} HTML pages: 0 inline JS syntax errors, 0 broken internal links/images, ${localizedAssetCount} localized image asset(s) validated.`)
   }
 
   console.log(`[build-all] Post-optimized: stripped Mermaid from ${strippedMermaidPages} pages (-${(savedMermaidBytes / 1024 / 1024).toFixed(2)} MB), deduplicated shared assets, generated sitemap_index.xml.`)

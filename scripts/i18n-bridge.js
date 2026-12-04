@@ -140,6 +140,52 @@ function escapeRegExp(str) {
 }
 
 let cachedLocaleIndex = null
+let cachedLocalizedImgIndex = null
+const LOCALE_IMG_PREFIXES = new Set(LOCALES.filter(l => !l.isDefault).map(l => l.slug))
+
+function collectLocalizedImgIndex() {
+  const bySlug = {}
+  const imgRoot = path.join(REPO_ROOT, 'source', 'img')
+  for (const slug of LOCALE_IMG_PREFIXES) {
+    const set = new Set()
+    const baseDir = path.join(imgRoot, slug)
+    const walk = dir => {
+      if (!fs.existsSync(dir)) return
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name)
+        if (entry.isDirectory()) {
+          walk(full)
+        } else if (entry.isFile()) {
+          set.add(path.relative(baseDir, full).replace(/\\/g, '/'))
+        }
+      }
+    }
+    walk(baseDir)
+    bySlug[slug] = set
+  }
+  return bySlug
+}
+
+function getLocalizedImgIndex() {
+  if (!cachedLocalizedImgIndex) {
+    cachedLocalizedImgIndex = collectLocalizedImgIndex()
+  }
+  return cachedLocalizedImgIndex
+}
+
+function resolveLocalizedImgRel(curLoc, relPath) {
+  if (!curLoc || curLoc.isDefault || !relPath) return relPath
+  const firstSeg = relPath.split('/')[0]
+  if (LOCALE_IMG_PREFIXES.has(firstSeg)) return relPath
+  const idx = getLocalizedImgIndex()
+  if (idx[curLoc.slug] && idx[curLoc.slug].has(relPath)) {
+    return `${curLoc.slug}/${relPath}`
+  }
+  if (curLoc.slug !== 'zh-tw' && idx.en && idx.en.has(relPath)) {
+    return `en/${relPath}`
+  }
+  return relPath
+}
 
 function getLocaleIndex() {
   if (!cachedLocaleIndex) {
@@ -154,7 +200,39 @@ function getRouteSets() {
 
 hexo.extend.filter.register('after_init', () => {
   cachedLocaleIndex = collectLocaleIndex()
+  cachedLocalizedImgIndex = collectLocalizedImgIndex()
 })
+
+// 优先于 seo-a11y-enhance（priority 20）执行：统一归一化外语站 /img/ 路径，并按
+// /img/<lang>/<rel> -> /img/en/<rel>（zh-tw 除外）-> /img/<rel> 自动分流本地化图片，
+// 确保后续 CLS 宽高注入直接读取本地化图片的真实尺寸。
+hexo.extend.filter.register('after_render:html', function (html) {
+  if (typeof html !== 'string' || !html) return html
+  const curLoc = getLocaleByLanguage(hexo.config.language)
+  if (curLoc.isDefault) return html
+
+  if (curLoc.prefix) {
+    const escapedPrefix = escapeRegExp(curLoc.prefix)
+    const imgPrefixRe = new RegExp(`(["'(])${escapedPrefix}\\/img\\/`, 'g')
+    const absImgPrefixRe = new RegExp(`${escapeRegExp(SITE_ORIGIN)}${escapedPrefix}\\/img\\/`, 'g')
+    html = html
+      .replace(imgPrefixRe, '$1/img/')
+      .replace(absImgPrefixRe, `${SITE_ORIGIN}/img/`)
+  }
+
+  const originRe = new RegExp(`(${escapeRegExp(SITE_ORIGIN)}\\/img\\/)([^"'()\\s?#]+)`, 'g')
+  html = html
+    .replace(/(["'(])\/img\/([^"'()\s?#]+)/g, (match, quote, rel) => {
+      const resolved = resolveLocalizedImgRel(curLoc, rel)
+      return resolved === rel ? match : `${quote}/img/${resolved}`
+    })
+    .replace(originRe, (match, prefix, rel) => {
+      const resolved = resolveLocalizedImgRel(curLoc, rel)
+      return resolved === rel ? match : `${prefix}${resolved}`
+    })
+
+  return html
+}, 15)
 
 // 全 7 语种 About 页动态专栏清单标签：构建期直接读取各语种 series_index: 0 目录页标题、摘要与实时篇数（零硬编码、永不漂移）
 hexo.extend.tag.register('series_directory', function () {
@@ -278,20 +356,15 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
   const curRoutes = routeSets[curLoc.code] || new Set(BASE_STATIC_ROUTES)
   const relRoute = normalizePagePath(data && data.path)
 
-  // 1. 非默认语种：共享 /img/ + 未译站内同语种文章链接自动降级为纯文本
+  // 1. 非默认语种：未译站内同语种文章链接自动降级为纯文本（/img/ 归一化与多语种图片分流已在 priority 15 完成）
   if (!curLoc.isDefault && curLoc.prefix) {
     const escapedPrefix = escapeRegExp(curLoc.prefix)
-    const imgPrefixRe = new RegExp(`(["'(])${escapedPrefix}\\/img\\/`, 'g')
-    const absImgPrefixRe = new RegExp(`${escapeRegExp(SITE_ORIGIN)}${escapedPrefix}\\/img\\/`, 'g')
     const postLinkRe = new RegExp(
       `<a\\b[^>]*\\bhref="${escapedPrefix}(\\/\\d{4}\\/\\d{2}\\/\\d{2}\\/[^"#?]+\\/)"[^>]*>([\\s\\S]*?)<\\/a>`,
       'gi'
     )
 
-    html = html
-      .replace(imgPrefixRe, '$1/img/')
-      .replace(absImgPrefixRe, `${SITE_ORIGIN}/img/`)
-      .replace(postLinkRe, (match, targetRel, inner) => (curRoutes.has(targetRel) ? match : inner))
+    html = html.replace(postLinkRe, (match, targetRel, inner) => (curRoutes.has(targetRel) ? match : inner))
   }
 
   // 1b. 全 7 语种识别文末“系列导航”标题，自动打标卡片样式 class 并隐藏右侧 TOC 条目
