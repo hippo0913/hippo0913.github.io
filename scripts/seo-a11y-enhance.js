@@ -231,12 +231,15 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     )
   }
 
-  // 3. 列表页（含首页）首屏前 2 张封面图解除懒加载，加速 LCP
+  // 3. 列表页（含首页）首屏前 2 张封面图解除懒加载，加速 LCP，并提取首屏 LCP 封面用于 <head> preload
+  let lcpCoverHref = null
   if (html.includes('id="recent-posts"')) {
     let coverIdx = 0
     html = html.replace(/<img\s+class="post-bg"[^>]*>/gi, tag => {
       coverIdx += 1
       if (coverIdx === 1) {
+        const sm = tag.match(/\bsrc=["']([^"']+)["']/i)
+        if (sm) lcpCoverHref = sm[1]
         return tag.replace(/\s+loading=['"]lazy['"]/i, ' loading="eager" fetchpriority="high"')
       }
       if (coverIdx === 2) {
@@ -245,6 +248,22 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
       return tag
     })
   }
+  if (!lcpCoverHref) {
+    const headerBgM = html.match(/<header\b[^>]*id="page-header"[^>]*style="[^"]*background-image:\s*url\((['"]?)([^)'"]+)\1\)/i)
+    if (headerBgM && headerBgM[2] && headerBgM[2].startsWith('/img/')) {
+      lcpCoverHref = headerBgM[2]
+    }
+  }
+
+  // 3a. FontAwesome 图标表改异步加载消除首屏渲染阻塞 + snackbar.min.js 延迟加载
+  html = html.replace(
+    /<link\s+rel="stylesheet"\s+href="(https:\/\/cdn\.jsdelivr\.net\/npm\/@fortawesome\/fontawesome-free[^"]+)"\s*\/?>/i,
+    '<link rel="stylesheet" href="$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="$1"></noscript>'
+  )
+  html = html.replace(
+    /<script\s+src="(https:\/\/cdn\.jsdelivr\.net\/npm\/node-snackbar[^"]+)"><\/script>/i,
+    '<script defer src="$1"></script>'
+  )
 
   // 3b. 自动为本地 /img/ 图片注入 width/height/decoding="async" 消除 CLS
   html = html.replace(/<img\b[^>]*>/gi, tag => {
@@ -284,8 +303,12 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     `<button class="search-close-button" aria-label="${escapeAttr(a11y.closeSearch)}"`
   )
   html = html.replace(
-    /<span class="site-page (group|social-icon search)"(?![^>]*tabindex=)/gi,
-    '<span class="site-page $1" tabindex="0" role="button"'
+    /<span class="site-page group"(?![^>]*tabindex=)/gi,
+    '<span class="site-page group" tabindex="0" role="button"'
+  )
+  html = html.replace(
+    /<span class="site-page social-icon search"(?![^>]*tabindex=)/gi,
+    `<span class="site-page social-icon search" tabindex="0" role="button" aria-label="${escapeAttr(a11y.search || 'Search')}"`
   )
   // 补齐版权区等遗漏 rel="noopener" 的外部 target="_blank" 链接
   html = html.replace(/<a\b([^>]*\btarget="_blank"[^>]*)>/gi, (match, attrs) => {
@@ -299,11 +322,14 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     `btn.className = 'mermaid-open-btn'; btn.setAttribute('aria-label', ${openDiagramJs}); btn.title = ${openDiagramJs}`
   )
 
-  // 4b. 补齐 OG 图像尺寸、多语种 og:locale:alternate、Twitter 标题摘要与 sitemap_index 声明
+  // 4b. 补齐 OG 图像尺寸、多语种 og:locale:alternate、Twitter 标题摘要、LCP 预加载与 sitemap_index 声明
   if (html.includes('</head>')) {
     const metaAdditions = [
       '<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap_index.xml">'
     ]
+    if (lcpCoverHref) {
+      metaAdditions.unshift(`<link rel="preload" as="image" href="${escapeAttr(lcpCoverHref)}" fetchpriority="high">`)
+    }
     const ogTitleM = html.match(/<meta\s+property="og:title"\s+content="([^"]*)"/i)
     const ogDescM = html.match(/<meta\s+property="og:description"\s+content="([^"]*)"/i)
     const ogImgM = html.match(/<meta\s+property="og:image"\s+content="([^"]*)"/i)

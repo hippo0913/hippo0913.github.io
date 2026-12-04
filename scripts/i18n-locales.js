@@ -82,6 +82,7 @@ const LOCALES = [
     },
     a11y: {
       home: '首页',
+      search: '搜索',
       nextPage: '下一页',
       prevPage: '上一页',
       closeSearch: '关闭搜索',
@@ -136,6 +137,7 @@ const LOCALES = [
     },
     a11y: {
       home: 'Home',
+      search: 'Search',
       nextPage: 'Next page',
       prevPage: 'Previous page',
       closeSearch: 'Close search',
@@ -190,6 +192,7 @@ const LOCALES = [
     },
     a11y: {
       home: 'ホーム',
+      search: '検索',
       nextPage: '次のページ',
       prevPage: '前のページ',
       closeSearch: '検索を閉じる',
@@ -244,6 +247,7 @@ const LOCALES = [
     },
     a11y: {
       home: '홈',
+      search: '검색',
       nextPage: '다음 페이지',
       prevPage: '이전 페이지',
       closeSearch: '검색 닫기',
@@ -298,6 +302,7 @@ const LOCALES = [
     },
     a11y: {
       home: '首頁',
+      search: '搜尋',
       nextPage: '下一頁',
       prevPage: '上一頁',
       closeSearch: '關閉搜尋',
@@ -353,6 +358,7 @@ const LOCALES = [
     },
     a11y: {
       home: 'Inicio',
+      search: 'Buscar',
       nextPage: 'Página siguiente',
       prevPage: 'Página anterior',
       closeSearch: 'Cerrar búsqueda',
@@ -408,6 +414,7 @@ const LOCALES = [
     },
     a11y: {
       home: 'Accueil',
+      search: 'Rechercher',
       nextPage: 'Page suivante',
       prevPage: 'Page précédente',
       closeSearch: 'Fermer la recherche',

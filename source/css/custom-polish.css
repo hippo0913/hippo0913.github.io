@@ -1207,6 +1207,27 @@ input:focus-visible,
   outline-color: #60a5fa !important;
 }
 
+/* 正文与页脚文本块内链接增加柔和下划线，满足 WCAG link-in-text-block 无障碍要求 */
+#article-container a:not(.headerlink):not(.btn-beautify) {
+  text-decoration: underline;
+  text-decoration-color: rgba(37, 99, 235, 0.42);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+#article-container a:not(.headerlink):not(.btn-beautify):hover {
+  text-decoration-color: currentColor;
+}
+
+[data-theme="dark"] #article-container a:not(.headerlink):not(.btn-beautify) {
+  text-decoration-color: rgba(125, 211, 252, 0.48);
+}
+
+#footer .framework-info a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* 阅读模式（Read Mode）样式复位，避免自定义边框与进度条干扰 */
 body.read-mode #reading-progress-bar {
   display: none !important;
