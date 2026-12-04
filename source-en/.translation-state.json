@@ -42,9 +42,9 @@
       "synced_at": "2026-12-03T11:21:20Z"
     },
     "ai-tools/claude-code-advanced-series-index.md": {
-      "source_sha256": "d3cbdc2c7e8f8ab19f387648f7c59ec2676d729e1d800d4d50c3246464617fa4",
-      "target_sha256": "d89815a8334c02ab47ea72559c8f68928cb125bf333fc8b5a6c5a7802aa9a409",
-      "synced_at": "2026-12-03T11:21:20Z"
+      "source_sha256": "3d6ce0547927813530a1381986fd05416ef9a8edd69fbfab769d422e409e2f98",
+      "target_sha256": "7f7ed00505ef2285ce68d29ccc005fdd13ebccd320708a154261e93a9165d99b",
+      "synced_at": "2026-12-04T01:48:18Z"
     },
     "ai-tools/claude-code-series-index.md": {
       "source_sha256": "36c7c2b3710ca87810d03be028cf66ed2a78198b65b317d07d0dac69ef0ee891",
@@ -337,19 +337,19 @@
       "synced_at": "2026-12-03T11:21:20Z"
     },
     "linux-tools/vimplus-setup.md": {
-      "source_sha256": "bfcbbc01b826121638e5c5846f1fc505c563ebea1ff196ccbd2fac3377c5fb31",
-      "target_sha256": "fbca4c941ca5c193ed3e94657b4c83d67cfc84228856a65c3fe39ddd228faca9",
-      "synced_at": "2026-12-03T09:52:21Z"
+      "source_sha256": "2dcdaef032493426149e0d04024a4755ce2e58bb69fc84ca16b38030919094f5",
+      "target_sha256": "4c73f7717122216bf52728becc56bb82734f8b65f7fc22efad264ff99aa686f1",
+      "synced_at": "2026-12-04T01:48:18Z"
     },
     "linux-tools/gnome-setup.md": {
-      "source_sha256": "48fbd72bc70d6313b48fd702a441f7369f6c81aa6152a2278bc23a6cee1b0416",
-      "target_sha256": "508e3fbd98e472a2d277f92dbdfb6865e1dc2a34592789e6edf50fd7185f62a7",
-      "synced_at": "2026-12-03T10:37:09Z"
+      "source_sha256": "9b38506e4cc7e1844b2357779a61864afab9d66597fcd5e5de39ba82f66d1708",
+      "target_sha256": "6c587aa6e3e5bfea64654ffdbddf7e4122ad6ae6d6a18e3826976dd06aff447a",
+      "synced_at": "2026-12-04T01:48:18Z"
     },
     "ai-tools/what-is-rag.md": {
-      "source_sha256": "291f9b744539696fab081734e69c370d09b8ca96e5ef0d8538537e599d7dca47",
-      "target_sha256": "3dc892292d085c600011cfe7df8b96ae4ffa778bd701ce30b622ca64e860dc3a",
-      "synced_at": "2026-12-03T10:37:09Z"
+      "source_sha256": "a6f83274ebed03cbffb4cb0065dad991c12b77e8a6219d2beaf1fc103a677398",
+      "target_sha256": "4cbc26f74f961da03aa70dbda1cb3148a7d84553d91552a48b790d7725115c55",
+      "synced_at": "2026-12-04T01:48:18Z"
     }
   }
 }
