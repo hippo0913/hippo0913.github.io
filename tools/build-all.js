@@ -3,6 +3,7 @@
 
 const fs = require('fs')
 const path = require('path')
+const vm = require('vm')
 const { spawnSync } = require('child_process')
 const { SITE_ORIGIN, LOCALES } = require('../scripts/i18n-locales')
 
@@ -112,6 +113,20 @@ function optimizePublicOutput(targets) {
 
       if (changed) {
         fs.writeFileSync(f, html, 'utf8')
+      }
+
+      // 校验每个 HTML 的内联 <script> 语法，避免 i18n 单引号等转义问题导致整站 JS 崩溃
+      const inlineScriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi
+      let sm
+      while ((sm = inlineScriptRe.exec(html)) !== null) {
+        const attrs = sm[1]
+        const code = sm[2].trim()
+        if (!code || /\bsrc=/i.test(attrs) || /application\/ld\+json/i.test(attrs)) continue
+        try {
+          new vm.Script(code)
+        } catch (err) {
+          throw new Error(`Invalid inline JS in ${path.relative(REPO_ROOT, f)}: ${err.message}`)
+        }
       }
     }
 
