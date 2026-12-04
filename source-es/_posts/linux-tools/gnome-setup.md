@@ -274,3 +274,9 @@ dconf load /org/gnome/ < ~/gnome-dconf.ini
 ---
 
 *Última actualización: 2026-11-30*
+---
+
+## Navegación de la serie
+
+- Índice: [Configuración de Estación Ubuntu · Índice](/es/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/)
+- Siguiente artículo: [Ubuntu GNOME: cristal esmerilado oscuro y unificación de transparencia en gestores de archivos duales (22.04 / 24.04)](/es/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)

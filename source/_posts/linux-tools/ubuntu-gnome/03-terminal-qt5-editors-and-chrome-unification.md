@@ -663,3 +663,4 @@ chmod +x ~/.local/bin/apply-chrome-theme.sh
 | **`#4`** | **👉 本篇：[告别跨框架割裂：终端 CLI 套件、Qt5、VS Code/Cursor 与 Chrome 暗色一体化](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/)** | **现代终端 CLI、qt5ct 21 色槽 + QSS、编辑器无损配置、Chrome 安全脚本** |
 | `#5` | [从按下电源键到锁屏：GRUB、Plymouth、GDM 与锁屏全链路闭环](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | 启动全链路暗色一致、update-alternatives 无损 GDM 与全系列回滚矩阵 |
 | `#6` | [Ubuntu vimplus 安装配置指南](/2026/04/01/linux-tools/vimplus-setup/) | 终端开发套件：vimplus + coc.nvim + clangd 与 Markdown 预览 |
+| `#7` | [不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器](/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | Catppuccin Mocha 透底、圆角实底浮窗、胶囊状态栏与大文件防卡死 |

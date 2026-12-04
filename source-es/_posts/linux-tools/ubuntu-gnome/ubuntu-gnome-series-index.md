@@ -1,7 +1,7 @@
 ---
 title: "Configuración de Estación Ubuntu · Índice"
 date: 2026-12-03 18:00:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-04 10:25:00
 tags:
   - Entorno Linux
 categories:
@@ -9,7 +9,7 @@ categories:
 series: ubuntu-gnome
 series_index: 0
 sticky: 5
-description: "Índice de la serie de 6 artículos para construir desde cero una estación de trabajo de desarrollo principal en Ubuntu 22.04 / 24.04: configuración base de GNOME, personalización integral con cristal esmerilado oscuro, unificación de fuentes, método de entrada, terminal, Qt5, editores y Chrome, ciclo completo de GRUB a la pantalla de bloqueo y entorno de desarrollo en terminal con vimplus + clangd."
+description: "Índice de la serie para construir desde cero una estación de trabajo de desarrollo principal en Ubuntu 22.04 / 24.04: configuración base de GNOME, personalización integral con cristal esmerilado oscuro, unificación de fuentes, método de entrada, terminal, Qt5, editores y Chrome, ciclo completo de GRUB a la pantalla de bloqueo, además de IDE en terminal con Vim 9 + vimplus y optimización visual con cristal esmerilado."
 cover: /img/ubuntu-gnome/series-cover.webp
 ---
 
@@ -20,7 +20,7 @@ Hace tiempo escribí una guía más introductoria, [Guía de configuración del 
 - Cuando por fin consigues unificar las aplicaciones GTK, abres un programa Qt5, las herramientas de terminal o el navegador y cada uno va por su cuenta;
 - Por muy cuidado que esté el escritorio, en cuanto reinicias te reciben un menú GRUB llamativo por defecto, una pantalla de inicio de sesión GDM morada y un fondo de pantalla de bloqueo desconectado del resto, rompiendo por completo la cohesión visual.
 
-Esta serie **Configuración de Estación Ubuntu** (6 artículos principales) es un análisis post-mortem completo orientado a **«construir desde cero una máquina Linux de desarrollo principal: base del escritorio + unificación visual de extremo a extremo + resolución de problemas reales a bajo nivel + suite de desarrollo en terminal + configuración reproducible y reversible»**. Probada en paralelo en **Ubuntu 22.04 LTS** y **Ubuntu 24.04 LTS**, cubre tanto la puesta en marcha inicial de extensiones y hábitos de ventanas en GNOME como el ciclo visual completo de **cristal esmerilado oscuro (Dark Frosted Glass) + transición día/noche de isla al atardecer**, además de un entorno de desarrollo C/C++ en terminal basado en `vimplus` + `coc.nvim` + `clangd`. Todos los cambios críticos incluyen copias de seguridad y una reversión en un solo comando mediante `--restore`.
+Esta serie **Configuración de Estación Ubuntu** (7 artículos principales) es un análisis post-mortem completo orientado a **«construir desde cero una máquina Linux de desarrollo principal: base del escritorio + unificación visual de extremo a extremo + resolución de problemas reales a bajo nivel + suite de desarrollo en terminal + configuración reproducible y reversible»**. Probada en paralelo en **Ubuntu 22.04 LTS** y **Ubuntu 24.04 LTS**, cubre tanto la puesta en marcha inicial de extensiones y hábitos de ventanas en GNOME como el ciclo visual completo de **cristal esmerilado oscuro (Dark Frosted Glass) + transición día/noche de isla al atardecer**, además de la configuración de una suite de desarrollo en terminal basada en el clásico Vim 9 + `vimplus` + `coc.nvim` + `clangd` junto con su optimización visual de cristal esmerilado oscuro y rendimiento. Todos los cambios críticos incluyen copias de seguridad y planes de reversión en un solo paso.
 
 <!-- more -->
 
@@ -50,7 +50,8 @@ Antes de empezar, aquí tienes el inventario completo de la configuración final
 | **Plymouth** | Animación de arranque | Tema oscuro minimalista nativo `bgrt` (logotipo de placa base + indicador de carga oscuro) + `update-initramfs -u`; el script admite `--keep-plymouth` y `--restore` | [#5](/es/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **GDM** | Pantalla de inicio de sesión | Desempaquetado de Yaru y recompilación independiente en `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource`, montado sin sobrescribir mediante `update-alternatives` (prioridad `50`) + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/es/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **Pantalla de bloqueo** | Cierre del ciclo visual de sesión | `unlockDialogBackground` (apuntando a `twilight-island-sea.jpg`) + desenfoque de pantalla de bloqueo de `Blur my Shell` (`blur=true`) | [#5](/es/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
-| **IDE Vim en terminal** | C/C++ y Markdown | Base con `vimplus` + `coc.nvim` + `clangd` en lugar de YCM + `markdown-preview.nvim` / `glow` | [#6](/es/2026/04/01/linux-tools/vimplus-setup/) |
+| **IDE Vim en terminal** | Base para C/C++ y Markdown | Base con `vimplus` + `coc.nvim` + `clangd` en lugar de YCM + vista previa dual en navegador (`<F7>/<F8>`) y terminal con `glow` | [#6](/es/2026/04/01/linux-tools/vimplus-setup/) |
+| **Estética y rendimiento de Vim 9** | Cristal esmerilado oscuro y protección frente a archivos grandes | Solución no invasiva de 3 archivos: fondo transparente `Catppuccin Mocha` + ventanas flotantes con bordes redondeados y fondo sólido `#1e1e2e` + Airline en cápsula + líneas de indentación nativas de Vim 9 + arranque en frío de ~130 ms + degradación por buffer para archivos >2 MB | [#7](/es/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) |
 
 ---
 
@@ -138,9 +139,9 @@ El mayor temor al personalizar un escritorio Linux es que «todo quede genial al
 
 ---
 
-## Índice de los 6 artículos de la serie
+## Índice de los 7 artículos de la serie
 
-La serie consta de 6 entregas divididas en dos bloques —**«Base del escritorio y estética integral»** y **«Suite de desarrollo en terminal»**— organizados en el orden natural desde una instalación limpia hasta el uso diario como estación principal:
+La serie consta de 7 entregas divididas en dos bloques —**«Base del escritorio y estética integral»** y **«Suite de desarrollo en terminal»**— organizados en el orden natural desde una instalación limpia hasta el uso diario como estación principal:
 
 ### Parte 1 · Base del escritorio y estética integral (#1–#5)
 
@@ -152,27 +153,29 @@ La serie consta de 6 entregas divididas en dos bloques —**«Base del escritori
 | 04 | [CLI de terminal, unificación de Qt5, VS Code/Cursor y Chrome](/es/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | **Capa del ecosistema de aplicaciones**: despliegue sin `sudo` de la suite moderna `eza` / `bat` / `btop` / `fastfetch`; eliminación del contraste visual en Qt5 mediante `qt5ct` + `Fusion` + paleta de 21 roles + QSS redondeado (verificación visual con `fastfetch`); sincronización sin pérdida de comentarios en VS Code y Cursor con `Catppuccin Mocha` y ligaduras; script offline seguro `apply-chrome-theme.sh` (con `--restore`) para **evitar que Chrome sobrescriba cambios desde memoria** | ✅ Publicado |
 | 05 | [Ciclo visual completo de GRUB, Plymouth y GDM hasta la pantalla de bloqueo](/es/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | **Capa de arranque y pantalla de bloqueo**: sustitución del tema `Tela` en GRUB (evitando el **fallo de renderizado con JPEG progresivo de 11 MB** mediante conversión con Pillow a JPEG baseline oscurecido de `246 KB`); transición oscura minimalista `bgrt` en Plymouth; **personalización no destructiva de GDM** (recompilación `.gresource` + `update-alternatives` + aislamiento de permisos de `gdm`); análisis del fallo de variables locales con `trap RETURN` bajo `set -euo pipefail` en Bash; cierre del ciclo en la pantalla de bloqueo + **matriz rápida de reversión global y lista de verificación para ambos equipos** | ✅ Publicado |
 
-### Parte 2 · Suite de desarrollo en terminal (#6, en expansión continua)
+### Parte 2 · Suite de desarrollo en terminal (#6–#7)
 
 | # | Artículo | Capa abordada y puntos clave de ingeniería | Estado |
 | :-: | :--- | :--- | :-: |
-| 06 | [Guía de instalación y configuración de vimplus en Ubuntu](/es/2026/04/01/linux-tools/vimplus-setup/) | **Capa IDE C/C++ en terminal**: sobre la estructura y atajos base de `vimplus`, integra `coc.nvim` + `clangd` mediante configuración personalizada en sustitución del obsoleto YCM, además de vista previa de documentos en terminal con `markdown-preview.nvim` + `glow` | ✅ Publicado |
+| 06 | [Guía de instalación y configuración de vimplus en Ubuntu](/es/2026/04/01/linux-tools/vimplus-setup/) | **Capa IDE C/C++ en terminal**: transformación no invasiva de `vimplus` sustituyendo el obsoleto YCM por `coc.nvim` + `clangd`, con autocompletado, navegación, documentación flotante y renombrado completos, además de vista previa dual de Markdown en navegador (`<F7>/<F8>`) y terminal con `glow` | ✅ Publicado |
+| 07 | [Sin migrar a Neovim: transforma Vim 9 + vimplus en un editor moderno con cristal esmerilado oscuro sin cambios invasivos](/es/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **Capa de estética y rendimiento del editor en terminal**: modificando solo 3 archivos personalizados de usuario, aplica fondo transparente por capas `Catppuccin Mocha`, ventanas flotantes de `coc.nvim` con bordes redondeados y fondo oscuro sólido, Airline con estilo cápsula, líneas de indentación nativas `leadmultispace` de Vim 9, arranque en frío de ~130 ms y protección por buffer frente a bloqueos con archivos >2 MB | ✅ Publicado |
 
 ---
 
 ## Recomendaciones de lectura y réplica
 
-- **Si acabas de instalar Ubuntu y quieres montar toda la estación de desarrollo desde cero**: sigue el orden `#1 → #2 → #3 → #4 → #5` para configurar primero las extensiones y hábitos de GNOME, continuar por la base visual, fuentes, método de entrada, aplicaciones y ciclo de arranque/bloqueo, y cerrar pasando la lista de verificación final de `#5`; si programas en C/C++ desde la terminal, completa el entorno con `#6 vimplus`.
+- **Si acabas de instalar Ubuntu y quieres montar toda la estación de desarrollo desde cero**: sigue el orden `#1 → #2 → #3 → #4 → #5` para configurar primero las extensiones y hábitos de GNOME, continuar por la base visual, fuentes, método de entrada, aplicaciones y ciclo de arranque/bloqueo, y cerrar pasando la lista de verificación final de `#5`; si sueles programar desde la terminal, completa el entorno con `#6 vimplus` y `#7` (estética y rendimiento de Vim 9).
 - **Si solo necesitas resolver un bug puntual**: no hace falta seguir toda la serie desde el principio; salta directamente al capítulo que corresponda a tu síntoma:
   - **Acabas de instalar el sistema y no sabes qué extensiones elegir, dudas entre X11/Wayland o notas un consumo alto de memoria en GNOME** → ve directo al [#1](/es/2026/04/02/linux-tools/gnome-setup/);
   - **Nautilus y Nemo tienen niveles distintos de cristal esmerilado, en 22.04 Nautilus no se desenfoca o la barra superior deja artefactos** → ve directo al [#2](/es/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) para revisar mayúsculas en `WM_CLASS`, profundidad de color X11 y `hacks-level=3`;
   - **Editaste `fonts.conf` con `<alias>` pero el sistema sigue cayendo en `Noto Sans CJK SC`, los Emoji a color se ven en blanco o dejaron de funcionar `Ctrl+C` en Chrome / `Win+D`** → ve directo al [#3](/es/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/);
   - **Las aplicaciones Qt5 siguen saliendo con fondo blanco brillante o los cambios en `Preferences` de Chrome se pierden al reiniciar** → ve directo al [#4](/es/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) para aplicar la paleta `qt5ct` y el script sin conexión;
   - **GRUB se queda en negro al cambiar el fondo HD, quieres personalizar GDM sin miedo a que una actualización lo rompa o tu script Shell falla con variable no definida en `trap RETURN`** → ve directo al [#5](/es/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/);
-  - **Quieres montar rápido un entorno Vim para C/C++ y Markdown sin compilar YCM** → ve directo al [#6](/es/2026/04/01/linux-tools/vimplus-setup/).
+  - **Quieres montar rápido un entorno Vim para C/C++ y Markdown sin compilar YCM** → ve directo al [#6](/es/2026/04/01/linux-tools/vimplus-setup/);
+  - **No quieres migrar a Neovim y buscas llevar el clásico Vim 9 + `vimplus` a una estética de cristal esmerilado oscuro con Catppuccin evitando bloqueos en archivos grandes** → ve directo al [#7](/es/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/).
 
 👉 Empieza por la guía base: [Guía de configuración del entorno de escritorio GNOME en Ubuntu 22.04](/es/2026/04/02/linux-tools/gnome-setup/) | O pasa directamente a la estética avanzada: [Base visual del escritorio, cristal esmerilado y solución de problemas en gestores de archivos duales](/es/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)
 
 ---
 
-*Registro de actualización: el 2026-12-03 la serie se amplió a «Configuración de Estación Ubuntu», incorporando la configuración base de GNOME (#1) y el entorno de desarrollo en terminal con vimplus (#6), para un total de 6 artículos principales validados en máquinas reales.*
+*Registro de actualización: el 2026-12-04 se añadió el artículo n.º 7 («Personalización con cristal esmerilado oscuro y optimización de rendimiento en Vim 9 + vimplus») y se actualizó en paralelo la guía de vimplus (n.º 6); toda la serie consta de 7 artículos principales, todos validados en máquinas reales.*

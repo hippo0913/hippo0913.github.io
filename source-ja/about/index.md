@@ -35,28 +35,9 @@ Linux ファーストでターミナルを主戦場とするソフトウェア�
 5. **[Google Antigravity (AGY) 入門：4つのエントリポイント、ディレクトリ構造とコアメカニズム](/ja/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)**  
    AGY に初めて触れる際の全体マップ。CLI / 2.0 / IDE / SDK の 4 つの入口の選び方、設定ディレクトリの階層、サンドボックス権限判定の仕組みを Claude Code との対照表付きで整理しています。
 
-## 全 4 シリーズ目次
+## シリーズ一覧
 
-### [Google Antigravity (AGY) エンジニアリング実践 · 目次](/ja/2026/11/28/antigravity/antigravity-advanced-series-index/)
-
-公式マニュアルの解説ではなく、`agy` CLI を日々のマルチリポジトリ・SSH・重量級 MCP・マルチセッション並行制御・複数マシン間バックアップ環境へ落とし込むための実践スクリプト、設計の取捨選択、トラブル振り返りをまとめています。全 6 回。
-
-### [Google Antigravity (AGY) 実践ガイド · 目次](/ja/2026/11/28/antigravity/antigravity-series-index/)
-
-`agy` CLI を軸に、Antigravity 2.0、IDE、Python SDK、カスタマイズ拡張、マルチ Agent オーケストレーションまでの実機検証知見を体系的に整理しています。アーキテクチャ図・フローチャート・ターミナル例付き。完結・全 15 回。
-
-### [Claude Code 実践応用 · 目次](/ja/2026/04/07/ai-tools/claude-code-advanced-series-index/)
-
-実プロジェクトでの実践例、落とし穴の振り返り、日々の運用ノウハウを収録。すでに Claude Code を使い始めていて、開発フローへの本格的な組み込みと安定性向上を目指す方向けのシリーズです。完結・全 10 回。
-
-### [Claude Code 入門ガイド · 目次](/ja/2026/03/12/ai-tools/claude-code-series-index/)
-
-公式ドキュメントの精読と実践の対照を通じて、基本操作から Hooks・Skills・Subagents・MCP・Agent Harness までを体系的に解説しています。完結・全 32 回。
-
-## Linux 開発環境
-
-- **[Ubuntu vimplus インストール・設定ガイド](/ja/2026/04/01/linux-tools/vimplus-setup/)**：Ubuntu 環境での Vim 開発環境セットアップ手順
-- **[Ubuntu 22.04 GNOME デスクトップ環境構築・設定ガイド](/ja/2026/04/02/linux-tools/gnome-setup/)**：Ubuntu GNOME デスクトップのカスタマイズと効率化設定
+{% series_directory %}
 
 ## 連絡先
 

@@ -331,4 +331,5 @@ Hooks 的核心價值：**把踩過的坑變成自動化的防線**。每個 hoo
 
 - 目錄：[Claude Code 實戰進階 · 目錄](/zh-tw/2026/04/07/ai-tools/claude-code-advanced-series-index/)
 - 上一篇：[打造你的 Claude Code 狀態列：一個 Shell 腳本的誕生](/zh-tw/2026/04/17/ai-tools/claude-code-custom-statusline/)
+- 下一篇：[一文搞懂 RAG：讓 AI 擁有「記憶外掛」的技術原理](/zh-tw/2026/04/07/ai-tools/what-is-rag/)
 - 延伸閱讀：[Google Antigravity（AGY）實戰筆記 · 目錄](/zh-tw/2026/11/28/antigravity/antigravity-series-index/)

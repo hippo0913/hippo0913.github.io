@@ -300,3 +300,10 @@ def contextualize(chunk, full_document):
 
 - [Anthropic Cookbook: RAG Guide](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide) — 本文的主要参考，包含完整的实现代码和评测方法
 - [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — Anthropic 官方提出的检索优化方法，降低 67% 检索失败率
+---
+
+## 系列导航
+
+- 目录：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- 上一篇：[用 Hooks 保卫你的 Claude Code 工作流](/2026/04/18/ai-tools/claude-code-hooks-guard-workflow/)
+- 延伸阅读：[Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)

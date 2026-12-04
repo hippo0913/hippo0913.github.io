@@ -331,4 +331,5 @@ Hook を書く際に意識しておきたいポイントは次の 3 つです。
 
 - 目次：[Claude Code 実践応用 · 目次](/ja/2026/04/07/ai-tools/claude-code-advanced-series-index/)
 - 前の記事：[Claude Code のカスタムステータスバーを作る：1 本のシェルスクリプトができるまで](/ja/2026/04/17/ai-tools/claude-code-custom-statusline/)
+- 次の記事：[1 本でわかる RAG：AI に「外部記憶」を持たせる技術原理](/ja/2026/04/07/ai-tools/what-is-rag/)
 - 関連記事：[Google Antigravity (AGY) 実践ガイド · 目次](/ja/2026/11/28/antigravity/antigravity-series-index/)

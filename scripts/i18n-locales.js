@@ -68,8 +68,9 @@ const LOCALES = [
       'ubuntu-gnome': 'Ubuntu 工作站搭建'
     },
     seriesCountFormat: '({n}篇)',
+    aboutSeriesCountFormat: '共 {n} 篇',
     announcement: {
-      intro: '专注 <strong>Antigravity</strong>、<strong>Claude Code</strong> 与 <strong>Linux 开发工作站</strong>真实工程沉淀，{count} 大专栏均已完结：',
+      intro: '专注 <strong>Antigravity</strong>、<strong>Claude Code</strong> 与 <strong>Linux 开发工作站</strong>真实工程沉淀，{count} 大专栏持续更新：',
       countFormat: '（{n} 篇）'
     },
     seriesTitles: {
@@ -121,8 +122,9 @@ const LOCALES = [
       'ubuntu-gnome': 'Ubuntu Workstation Setup'
     },
     seriesCountFormat: '({n})',
+    aboutSeriesCountFormat: '{n} posts',
     announcement: {
-      intro: 'Real-world engineering notes on <strong>Google Antigravity (AGY)</strong> and <strong>Claude Code</strong>:',
+      intro: 'Real-world engineering notes on <strong>Google Antigravity (AGY)</strong>, <strong>Claude Code</strong>, and <strong>Linux Workstations</strong> ({count} series):',
       countFormat: ' ({n}-Part Series)'
     },
     seriesTitles: {
@@ -174,8 +176,9 @@ const LOCALES = [
       'ubuntu-gnome': 'Ubuntu 開発環境構築'
     },
     seriesCountFormat: '({n})',
+    aboutSeriesCountFormat: '全 {n} 回',
     announcement: {
-      intro: '<strong>Google Antigravity (AGY)</strong> と <strong>Claude Code</strong> の実践エンジニアリング記事：',
+      intro: '<strong>Google Antigravity (AGY)</strong>・<strong>Claude Code</strong>・<strong>Linux 開発環境</strong>の実践エンジニアリング記事（全 {count} シリーズ）：',
       countFormat: '（全{n}回）'
     },
     seriesTitles: {
@@ -227,8 +230,9 @@ const LOCALES = [
       'ubuntu-gnome': 'Ubuntu 개발 환경 구축'
     },
     seriesCountFormat: '({n})',
+    aboutSeriesCountFormat: '총 {n}편',
     announcement: {
-      intro: '<strong>Google Antigravity (AGY)</strong> 및 <strong>Claude Code</strong> 실전 엔지니어링 노트:',
+      intro: '<strong>Google Antigravity (AGY)</strong>, <strong>Claude Code</strong> 및 <strong>Linux 개발 환경</strong> 실전 엔지니어링 노트 ({count}개 시리즈):',
       countFormat: ' ({n}부작)'
     },
     seriesTitles: {
@@ -280,8 +284,9 @@ const LOCALES = [
       'ubuntu-gnome': 'Ubuntu 工作站建置'
     },
     seriesCountFormat: '({n}篇)',
+    aboutSeriesCountFormat: '共 {n} 篇',
     announcement: {
-      intro: '聚焦 <strong>Google Antigravity (AGY)</strong> 與 <strong>Claude Code</strong> 的一線工程實戰筆記：',
+      intro: '聚焦 <strong>Google Antigravity (AGY)</strong>、<strong>Claude Code</strong> 與 <strong>Linux 開發工作站</strong>一線工程實戰（共 {count} 大專欄）：',
       countFormat: '（{n} 篇）'
     },
     seriesTitles: {
@@ -334,8 +339,9 @@ const LOCALES = [
       'ubuntu-gnome': 'Estación Ubuntu'
     },
     seriesCountFormat: '({n})',
+    aboutSeriesCountFormat: '{n} entregas',
     announcement: {
-      intro: 'Notas prácticas de ingeniería sobre <strong>Google Antigravity (AGY)</strong> y <strong>Claude Code</strong>:',
+      intro: 'Notas prácticas de ingeniería sobre <strong>Google Antigravity (AGY)</strong>, <strong>Claude Code</strong> y <strong>estaciones Linux</strong> ({count} series):',
       countFormat: ' ({n} partes)'
     },
     seriesTitles: {
@@ -388,8 +394,9 @@ const LOCALES = [
       'ubuntu-gnome': 'Poste Ubuntu'
     },
     seriesCountFormat: '({n})',
+    aboutSeriesCountFormat: '{n} articles',
     announcement: {
-      intro: "Notes d'ingénierie concrètes sur <strong>Google Antigravity (AGY)</strong> et <strong>Claude Code</strong> :",
+      intro: "Notes d'ingénierie concrètes sur <strong>Google Antigravity (AGY)</strong>, <strong>Claude Code</strong> et les <strong>postes Linux</strong> ({count} séries) :",
       countFormat: ' ({n} volets)'
     },
     seriesTitles: {

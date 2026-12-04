@@ -274,3 +274,9 @@ dconf load /org/gnome/ < ~/gnome-dconf.ini
 ---
 
 *Last updated: 2026-11-30*
+---
+
+## Series Navigation
+
+- Index: [Ubuntu Workstation Setup · Series Index](/en/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/)
+- Next: [Ubuntu GNOME Dark Frosted-Glass Desktop Framework and Dual File Manager Blur Opacity Fix (22.04 / 24.04)](/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)

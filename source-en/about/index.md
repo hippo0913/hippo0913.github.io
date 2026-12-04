@@ -1,7 +1,7 @@
 ---
 title: About
 date: 2026-03-11 13:27:23
-updated: 2026-12-03 11:00:00
+updated: 2026-12-04 10:15:00
 ---
 
 ## About Me
@@ -37,26 +37,7 @@ If you are visiting for the first time, these five posts are the best representa
 
 ## Series & Guides
 
-### [Google Antigravity (AGY) Engineering in Practice · Series Index](/en/2026/11/28/antigravity/antigravity-advanced-series-index/)
-
-No official-manual summaries—just real-world engineering scripts, configuration trade-offs, and pitfall postmortems for running `agy` CLI across multi-repo workspaces, SSH hosts, heavy MCP servers, concurrent browser sessions, and cross-machine backups. Completed, 6 posts.
-
-### [Google Antigravity (AGY) Field Guide · Series Index](/en/2026/11/28/antigravity/antigravity-series-index/)
-
-Centered on `agy` CLI with hands-on walkthroughs of Antigravity 2.0, IDE, Python SDK, custom extensions, and multi-agent orchestration—complete with architecture diagrams, flowcharts, and terminal demos. Completed, 15 posts.
-
-### [Claude Code in Practice · Series Index](/en/2026/04/07/ai-tools/claude-code-advanced-series-index/)
-
-Real project walkthroughs, failure postmortems, and day-to-day mental models. Built for developers who already know the basics of Claude Code and want to integrate it reliably into production workflows. Completed, 10 posts.
-
-### [Claude Code Complete Guide · Series Index](/en/2026/03/12/ai-tools/claude-code-series-index/)
-
-Deep-dive breakdowns of the official documentation paired with hands-on practice, covering everything from core CLI usage to Hooks, Skills, Subagents, MCP, and Agent Harness architecture. Completed, 32 posts.
-
-### Linux Development Environment
-
-- **[Ubuntu vimplus Setup and Configuration Guide](/en/2026/04/01/linux-tools/vimplus-setup/)**: Turning Vim on Ubuntu into a fast, practical daily coding environment
-- **[Ubuntu 22.04 GNOME Desktop Configuration Guide](/en/2026/04/02/linux-tools/gnome-setup/)**: Clean GNOME desktop tweaks, extensions, and productivity setup for Linux development
+{% series_directory %}
 
 ## Contact
 

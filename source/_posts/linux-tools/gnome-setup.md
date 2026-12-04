@@ -278,3 +278,9 @@ dconf load /org/gnome/ < ~/gnome-dconf.ini
 ---
 
 *最后更新：2026-12-03*
+---
+
+## 系列导航
+
+- 目录：[Ubuntu 开发工作站搭建实战 · 目录](/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/)
+- 下一篇：[Ubuntu GNOME 暗色磨砂玻璃桌面框架与双文件管理器透明度统一排坑（22.04 / 24.04）](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)

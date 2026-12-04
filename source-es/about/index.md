@@ -35,28 +35,9 @@ Si es tu primera visita, estos cinco artículos resumen mejor el enfoque técnic
 5. **[Primeros pasos con Google Antigravity (AGY): cuatro puntos de entrada, estructura de directorios y mecanismos clave](/es/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)**  
    Mapa general para orientarse en AGY desde el primer día: cuándo elegir CLI, 2.0, IDE o SDK, cómo funciona la jerarquía de configuración y la evaluación de permisos en sandbox, con tabla comparativa frente a Claude Code.
 
-## Las 4 series completas
+## Series y guías
 
-### [Google Antigravity (AGY) Ingeniería en Práctica · Índice de la Serie](/es/2026/11/28/antigravity/antigravity-advanced-series-index/)
-
-Sin repetir el manual oficial: documenta los scripts de ingeniería, las decisiones de configuración y las lecciones aprendidas al llevar `agy` CLI a entornos diarios con múltiples repositorios, SSH, servidores MCP pesados, control concurrente multisesión y respaldo entre máquinas. Completa, 6 entregas.
-
-### [Guía Práctica de Google Antigravity (AGY) · Índice de la Serie](/es/2026/11/28/antigravity/antigravity-series-index/)
-
-Centrada en `agy` CLI, recorre de forma sistemática Antigravity 2.0, IDE, Python SDK, extensiones personalizadas y orquestación multiagente con diagramas de arquitectura, flujos y ejemplos reales en terminal. Completa, 15 entregas.
-
-### [Claude Code en Producción · Índice de la Serie](/es/2026/04/07/ai-tools/claude-code-advanced-series-index/)
-
-Proyectos reales en producción, análisis de errores frecuentes y hábitos de trabajo diario. Ideal para desarrolladores que ya dominan lo básico de Claude Code y quieren integrarlo de forma estable en su flujo de desarrollo. Completa, 10 entregas.
-
-### [Guía Completa de Claude Code · Índice de la Serie](/es/2026/03/12/ai-tools/claude-code-series-index/)
-
-Lectura detallada de la documentación oficial combinada con experiencia práctica: desde el uso básico hasta Hooks, Skills, Subagents, MCP y Agent Harness. Completa, 32 entregas.
-
-## Entorno Linux
-
-- **[Guía de instalación y configuración de vimplus en Ubuntu](/es/2026/04/01/linux-tools/vimplus-setup/)**: configuración reproducible de Vim para el desarrollo diario en terminal.
-- **[Guía de configuración del entorno de escritorio GNOME en Ubuntu 22.04](/es/2026/04/02/linux-tools/gnome-setup/)**: ajustes prácticos de estética, atajos y productividad para el escritorio Linux.
+{% series_directory %}
 
 ## Contacto
 

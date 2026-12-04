@@ -173,9 +173,9 @@
       "synced_at": "2026-12-03T08:48:28Z"
     },
     "ai-tools/claude-code-hooks-guard-workflow.md": {
-      "source_sha256": "cdc5fa04b228e2eeffa96c2ac87146c833df2fe30614037de75b2e0f698f8f8f",
-      "target_sha256": "5efbb2869f208d03111a0c1d30e02c25035a7e9d0a76e1f71cc3ecdda78ec6ae",
-      "synced_at": "2026-12-03T08:48:28Z"
+      "source_sha256": "e3be2788781552ae0e07efc66c7526eb0d762a65c668ebe7237fccfbf78ba04d",
+      "target_sha256": "6f40337955436be310dc911a7a3e621d44adaf7b6ef26956fbfccb5ffa2fc469",
+      "synced_at": "2026-12-04T02:23:22Z"
     },
     "ai-tools/claude-code-best-practice.md": {
       "source_sha256": "63fbb72ed5cd3860aa73e1183e93bc24f2ab77284ffa65b5b08f1d92f0b1f889",
@@ -338,24 +338,24 @@
       "synced_at": "2026-12-03T11:21:20Z"
     },
     "linux-tools/vimplus-setup.md": {
-      "source_sha256": "2dcdaef032493426149e0d04024a4755ce2e58bb69fc84ca16b38030919094f5",
-      "target_sha256": "fb34979588edf8e6bb56d4c052bb90351304f4c70d20d5694d8a24a81a605f8f",
-      "synced_at": "2026-12-04T01:48:18Z"
+      "source_sha256": "a1409af1c5818492e0e895978af962b5c4b649c4e59a04cdeef6cc355c565794",
+      "target_sha256": "14d9b4b7c051d42640d0809de12a90e95777e958aa665e1e572d0493b23f42d5",
+      "synced_at": "2026-12-04T02:23:22Z"
     },
     "linux-tools/gnome-setup.md": {
-      "source_sha256": "9b38506e4cc7e1844b2357779a61864afab9d66597fcd5e5de39ba82f66d1708",
-      "target_sha256": "2f47bfe1cfc11bff35d5bfabfe7406d87e09855a437391392b4b66962c9edcb7",
-      "synced_at": "2026-12-04T01:48:18Z"
+      "source_sha256": "82f9e153bbb3d961d528f2c776ae3dc031db6cb5d170800f0aedab6ac2f82fe4",
+      "target_sha256": "5222eff8a3a6cba58359e67112596acf97d98bdf06e85086115099234d4cf4d6",
+      "synced_at": "2026-12-04T02:23:22Z"
     },
     "ai-tools/what-is-rag.md": {
-      "source_sha256": "a6f83274ebed03cbffb4cb0065dad991c12b77e8a6219d2beaf1fc103a677398",
-      "target_sha256": "786f7dff286deec86ad52287df1c6d9f7f3d50027bdcde0acc040b879491bb61",
-      "synced_at": "2026-12-04T01:48:18Z"
+      "source_sha256": "4c381d0aa0e460b3c22372b4c37aeee78d43637d956e73b5c078b6d245fa3827",
+      "target_sha256": "d57f1cb2190d1d1db00eb6156e87794098dfa243fccd4925bc7508e3a37def47",
+      "synced_at": "2026-12-04T02:23:22Z"
     },
     "linux-tools/ubuntu-gnome/ubuntu-gnome-series-index.md": {
-      "source_sha256": "32a78507b9b96b0a5b139571a1f8fac20102eec510f8e11cc106a58e42d1675b",
-      "target_sha256": "ae90045030c233d26546335532e31a801e890e70a0d30841048bee6a580a89ee",
-      "synced_at": "2026-12-04T01:55:07Z"
+      "source_sha256": "6677da9d56ea009931f7771af478270dd6fa92c480a1b06882a39924bc427cb1",
+      "target_sha256": "01dd27879576743ed08322c0ffc2b5ede39c56e77c2c1b895943c3a384b4b102",
+      "synced_at": "2026-12-04T02:23:22Z"
     },
     "linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur.md": {
       "source_sha256": "fe5a4bf8946e8d73aee9e7f1cf429e85b165a416fb565130bd59a68f05581499",

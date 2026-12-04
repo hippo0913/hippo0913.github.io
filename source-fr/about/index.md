@@ -35,28 +35,9 @@ Si vous découvrez ce blog, voici les 5 articles les plus représentatifs pour d
 5. **[Prendre en main Google Antigravity (AGY) : quatre points d'entrée, structure des répertoires et mécanismes clés](/fr/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)**  
    La carte panoramique idéale pour débuter avec AGY : comment choisir entre CLI, 2.0, IDE et SDK, comprendre la hiérarchie des configurations et la logique des permissions sandbox, avec un tableau comparatif face à Claude Code.
 
-## Les 4 séries complètes
+## Séries et guides
 
-### [Google Antigravity (AGY) · Ingénierie en pratique — Sommaire](/fr/2026/11/28/antigravity/antigravity-advanced-series-index/)
-
-Pas de simple manuel officiel : cette série documente les scripts d'ingénierie, choix de configuration et retours d'expérience pour déployer `agy` CLI au quotidien sur plusieurs dépôts, via SSH, avec des serveurs MCP lourds, du contrôle concurrent multi-session et des sauvegardes inter-machines. 6 articles au total.
-
-### [Google Antigravity (AGY) · Guide pratique — Sommaire](/fr/2026/11/28/antigravity/antigravity-series-index/)
-
-Centrée sur `agy` CLI, cette série couvre de manière systématique Antigravity 2.0, l'IDE, le SDK Python, les extensions personnalisées et l'orchestration multi-agents, avec schémas d'architecture, diagrammes de flux et démonstrations terminal. Terminée, 15 articles au total.
-
-### [Claude Code en Production — Sommaire](/fr/2026/04/07/ai-tools/claude-code-advanced-series-index/)
-
-Projets réels, pièges vécus et méthodes de travail au quotidien. Idéale pour les développeurs déjà familiers avec Claude Code qui souhaitent l'intégrer durablement dans leur flux de développement et gagner en stabilité. Terminée, 10 articles au total.
-
-### [Guide Complet Claude Code — Sommaire](/fr/2026/03/12/ai-tools/claude-code-series-index/)
-
-Lecture approfondie de la documentation officielle couplée à la mise en pratique : des commandes de base jusqu'aux Hooks, Skills, Subagents, MCP et à l'Agent Harness. Terminée, 32 articles au total.
-
-## Environnement Linux
-
-- [Guide d'installation et de configuration de vimplus sur Ubuntu](/fr/2026/04/01/linux-tools/vimplus-setup/)
-- [Guide de configuration de l'environnement de bureau GNOME sous Ubuntu 22.04](/fr/2026/04/02/linux-tools/gnome-setup/)
+{% series_directory %}
 
 ## Contact
 

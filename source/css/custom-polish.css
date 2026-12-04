@@ -740,6 +740,21 @@ html[lang="fr"] #recent-posts .recent-post-item > .recent-post-info > .article-t
   background: #f8fafc;
 }
 
+#article-container h2#系列导航 + .table-wrap,
+#article-container h2.series-nav-heading + .table-wrap {
+  margin: 0 0 1.5em;
+  padding: 6px 14px 12px;
+  border: 1px solid var(--card-border-color);
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  background: #f8fafc;
+}
+
+#article-container h2#系列导航 + .table-wrap table,
+#article-container h2.series-nav-heading + .table-wrap table {
+  margin: 0;
+}
+
 #article-container h2#系列导航 + ul li,
 #article-container h2.series-nav-heading + ul li {
   margin: 5px 0;
@@ -749,9 +764,31 @@ html[lang="fr"] #recent-posts .recent-post-item > .recent-post-info > .article-t
 
 [data-theme="dark"] #article-container h2#系列导航,
 [data-theme="dark"] #article-container h2#系列导航 + ul,
+[data-theme="dark"] #article-container h2#系列导航 + .table-wrap,
 [data-theme="dark"] #article-container h2.series-nav-heading,
-[data-theme="dark"] #article-container h2.series-nav-heading + ul {
+[data-theme="dark"] #article-container h2.series-nav-heading + ul,
+[data-theme="dark"] #article-container h2.series-nav-heading + .table-wrap {
   background: #0d1117;
+}
+
+/* About 页自动生成的专栏清单计数徽章 */
+.series-directory-auto .series-dir-count {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72em;
+  font-weight: 500;
+  vertical-align: 0.1em;
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+}
+
+[data-theme="dark"] .series-directory-auto .series-dir-count {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.3);
 }
 
 /* ==========================================================================

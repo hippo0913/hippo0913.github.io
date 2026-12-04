@@ -300,3 +300,10 @@ Esto dibuja con claridad la división de responsabilidades entre ambos paradigma
 
 - [Anthropic Cookbook: RAG Guide](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide) — Referencia principal de este artículo; incluye código completo de implementación y métodos de evaluación.
 - [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — Método de optimización de recuperación propuesto oficialmente por Anthropic que reduce en un 67 % la tasa de fallos de recuperación.
+---
+
+## Navegación de la serie
+
+- Índice: [Claude Code en Producción · Índice de la Serie](/es/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- Artículo anterior: [Protege tu flujo de trabajo en Claude Code con Hooks](/es/2026/04/18/ai-tools/claude-code-hooks-guard-workflow/)
+- Lectura recomendada: [Guía Práctica de Google Antigravity (AGY) · Índice de la Serie](/es/2026/11/28/antigravity/antigravity-series-index/)

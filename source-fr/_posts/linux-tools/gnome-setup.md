@@ -274,3 +274,9 @@ dconf load /org/gnome/ < ~/gnome-dconf.ini
 ---
 
 *Dernière mise à jour : 2026-11-30*
+---
+
+## Navigation dans la série
+
+- Sommaire : [Configuration Poste Ubuntu — Sommaire](/fr/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/)
+- Article suivant : [Bureau Ubuntu GNOME en verre dépoli sombre et unification de la transparence Nautilus / Nemo (22.04 / 24.04)](/fr/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)

@@ -331,4 +331,5 @@ Al escribir un hook, ten en cuenta tres principios:
 
 - Índice: [Claude Code en Producción · Índice de la Serie](/es/2026/04/07/ai-tools/claude-code-advanced-series-index/)
 - Artículo anterior: [Personaliza tu barra de estado en Claude Code: nacimiento de un script de Shell](/es/2026/04/17/ai-tools/claude-code-custom-statusline/)
+- Siguiente artículo: [Guía completa de RAG: el principio técnico para darle una «memoria externa» a la IA](/es/2026/04/07/ai-tools/what-is-rag/)
 - Lectura recomendada: [Guía Práctica de Google Antigravity (AGY) · Índice de la Serie](/es/2026/11/28/antigravity/antigravity-series-index/)

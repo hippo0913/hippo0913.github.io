@@ -331,4 +331,5 @@ hook을 작성할 때는 다음 세 가지에 유의해야 합니다.
 
 - 목차: [Claude Code 실전 심화 · 목차](/ko/2026/04/07/ai-tools/claude-code-advanced-series-index/)
 - 이전 글: [나만의 Claude Code 상태 표시줄 만들기: 하나의 Shell 스크립트 탄생기](/ko/2026/04/17/ai-tools/claude-code-custom-statusline/)
+- 다음 글: [한 편으로 이해하는 RAG: AI에 '외부 기억 장치'를 달아 주는 기술 원리](/ko/2026/04/07/ai-tools/what-is-rag/)
 - 함께 읽으면 좋은 글: [Google Antigravity (AGY) 실전 가이드 · 목차](/ko/2026/11/28/antigravity/antigravity-series-index/)

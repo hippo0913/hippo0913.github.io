@@ -37,26 +37,7 @@ updated: 2026-12-03 19:15:00
 
 ## 專欄與導覽
 
-### [Google Antigravity（AGY）工程化實戰 · 目錄](/zh-tw/2026/11/28/antigravity/antigravity-advanced-series-index/)
-
-不講官方說明書，專門記錄把 `agy` CLI 落到日常多儲存庫、SSH、重型 MCP、多工作階段並行控制與跨機備份環境裡的工程化腳本、設定取捨與踩坑復盤。共 6 篇。
-
-### [Google Antigravity（AGY）實戰筆記 · 目錄](/zh-tw/2026/11/28/antigravity/antigravity-series-index/)
-
-以 `agy` CLI 為主，系統梳理 Antigravity 2.0、IDE、Python SDK、客製化擴充與多 Agent 編排的實測經驗，配有架構圖、流程圖與終端機示範。已完結，共 15 篇。
-
-### [Claude Code 實戰進階 · 目錄](/zh-tw/2026/04/07/ai-tools/claude-code-advanced-series-index/)
-
-真實專案實戰、避坑復盤與日常使用心法。適合已經上手 Claude Code、希望把工具真正融入開發流並提升穩定性的開發者。已完結，共 10 篇。
-
-### [Claude Code 從入門到上手 · 目錄](/zh-tw/2026/03/12/ai-tools/claude-code-series-index/)
-
-官方文件精讀 + 實踐對照，從基礎操作到 Hooks、Skills、Subagents、MCP 與 Agent Harness 系統梳理。已完結，共 32 篇。
-
-### Linux 開發環境
-
-- **[Ubuntu vimplus 安裝設定指南](/zh-tw/2026/04/01/linux-tools/vimplus-setup/)**：快速打造順手的 Linux Vim 開發環境
-- **[Ubuntu 22.04 GNOME 桌面環境設定指南](/zh-tw/2026/04/02/linux-tools/gnome-setup/)**：GNOME 桌面美化與日常效率設定
+{% series_directory %}
 
 ## 聯絡方式
 

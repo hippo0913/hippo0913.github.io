@@ -274,3 +274,9 @@ dconf load /org/gnome/ < ~/gnome-dconf.ini
 ---
 
 *최종 업데이트: 2026-11-30*
+---
+
+## 시리즈 안내
+
+- 목차: [Ubuntu 개발 워크스테이션 구축 · 목차](/ko/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/)
+- 다음 글: [Ubuntu GNOME 다크 반투명 유리 데스크톱 프레임워크와 듀얼 파일 관리자 투명도 통일 트러블슈팅 (22.04 / 24.04)](/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)

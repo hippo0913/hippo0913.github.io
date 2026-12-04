@@ -274,3 +274,9 @@ dconf load /org/gnome/ < ~/gnome-dconf.ini
 ---
 
 *最終更新：2026-11-30*
+---
+
+## シリーズナビゲーション
+
+- 目次：[Ubuntu 開発ワークステーション構築 · 目次](/ja/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/)
+- 次の記事：[Ubuntu GNOME ダークすりガラス調デスクトップ骨格と 2 つのファイルマネージャー透明度統一の落とし穴（22.04 / 24.04）](/ja/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)

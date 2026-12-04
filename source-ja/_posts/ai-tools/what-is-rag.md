@@ -300,3 +300,10 @@ def contextualize(chunk, full_document):
 
 - [Anthropic Cookbook: RAG Guide](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide) — 本記事の主な参考文献。完全な実装コードと評価手法が掲載されています
 - [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — Anthropic 公式が提唱した検索最適化手法。検索失敗率を 67% 低減します
+---
+
+## シリーズナビゲーション
+
+- 目次：[Claude Code 実践応用 · 目次](/ja/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- 前の記事：[Hooks で Claude Code ワークフローを守る](/ja/2026/04/18/ai-tools/claude-code-hooks-guard-workflow/)
+- 関連記事：[Google Antigravity (AGY) 実践ガイド · 目次](/ja/2026/11/28/antigravity/antigravity-series-index/)

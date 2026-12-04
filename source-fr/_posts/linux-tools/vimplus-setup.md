@@ -1,94 +1,86 @@
 ---
 title: "Guide d'installation et de configuration de vimplus sur Ubuntu"
 date: 2026-04-01 15:30:00
-updated: 2026-11-30 21:35:00
+updated: 2026-12-04 10:20:00
 tags:
   - Environnement Linux
 categories:
   - Outils Linux
 series: ubuntu-gnome
 series_index: 6
-description: "Mettre en place et personnaliser un environnement de développement Vim C/C++ basé sur vimplus sous Ubuntu : remplacer YCM par coc.nvim + clangd, intégrer markdown-preview.nvim et glow, avec installation des dépendances, configuration personnalisée, pièges rencontrés et liste de vérification."
+description: "Adapter vimplus sans modification intrusive sur Ubuntu pour bâtir un environnement de développement Vim 9 moderne dans le terminal : remplacer YCM par coc.nvim + clangd, configurer complétion/navigation/documentation au survol/renommage et l'aperçu Markdown bimode avec glow et le navigateur."
 cover: /img/covers/linux-tools.webp
 ---
 
-> hippo : Vous voulez coder en C/C++ avec Vim sans assembler toute une pile de plugins à partir de zéro ? J'utilise `vimplus` comme base, je remplace le moteur de complétion par l'ensemble plus léger `coc.nvim + clangd`, et j'ajoute l'aperçu Markdown au passage. Cet article détaille l'intégralité de la procédure d'installation et d'adaptation.
+> hippo : Vous voulez coder confortablement en C/C++ et Markdown avec Vim dans le terminal Ubuntu, sans assembler toute une pile de plugins à partir de zéro ? J'utilise `vimplus` comme base, je remplace le moteur de complétion par `coc.nvim + clangd` — sans compilation et bien plus réactif —, je regroupe toutes mes modifications dans les fichiers de personnalisation utilisateur, et j'ajoute au passage l'aperçu Markdown bimode (navigateur et terminal). Cet article documente la procédure complète et directement reproductible.
 
 ---
 
-## 1. De quoi s'agit-il ?
+## 1. Positionnement de la solution et principe de non-intrusion
 
-[vimplus](https://github.com/chxuan/vimplus) est un framework de configuration clé en main pour Vim orienté C/C++, développé par chxuan. Il préinstalle des plugins essentiels comme NERDTree (explorateur d'arborescence de fichiers), LeaderF (recherche floue) et Tagbar (plan des symboles).
+[vimplus](https://github.com/chxuan/vimplus) est un framework classique de configuration Vim clé en main orienté C/C++. Il embarque nativement `NERDTree` (arborescence de fichiers), `LeaderF` (recherche floue), `Tagbar` (plan des symboles), `vim-airline` (barre d'état) ainsi qu'un jeu très ergonomique de raccourcis préfixés par la virgule (`,`).
 
-> **Remarque (différences par rapport à la version amont)** : le dépôt amont `chxuan/vimplus` n'est plus activement maintenu depuis longtemps. Son **moteur de complétion par défaut est YouCompleteMe (YCM)** et il n'intègre ni `coc.nvim` ni plugin d'aperçu Markdown. L'approche suivie dans cet article consiste à **réutiliser la structure de base et les raccourcis clavier de vimplus**, puis à y greffer **`coc.nvim` + `clangd`** ainsi que **`markdown-preview.nvim` + `glow`** via `~/.vimrc.custom.plugins` et `~/.vimrc.custom.config`, afin d'éviter la cascade de problèmes de dépendances liée à la compilation de YCM sur les versions récentes d'Ubuntu.
+Cependant, suivre telle quelle la documentation d'origine sur un Ubuntu moderne (22.04 / 24.04) expose à deux écueils incontournables :
+1. Le moteur de complétion par défaut est **YouCompleteMe (YCM)**, qui impose de récupérer de lourdes dépendances C++ et de compiler en local : l'opération est longue et se heurte très facilement à des erreurs de version Python / Clang ;
+2. La configuration d'origine n'inclut ni aperçu Markdown en direct, ni le confort d'un client LSP (Language Server Protocol) moderne : documentation au survol, renommage de symboles et Quickfix en une touche.
 
-Cet article couvre tout le parcours : installation des dépendances, récupération du framework, configuration personnalisée des plugins et vérification finale, en documentant également les pièges rencontrés en pratique et leurs solutions.
+Cet article adopte donc une approche d'ingénierie **« socle framework + surcharges utilisateur non intrusives »** :
+- Conserver `~/.vimplus/.vimrc` comme ossature de base **sans jamais le modifier directement** ;
+- Déclarer les ajouts/suppressions de plugins dans `~/.vimrc.custom.plugins`, les raccourcis et comportements dans `~/.vimrc.custom.config`, et les options LSP dans `~/.vim/coc-settings.json` ;
+- Remplacer YCM par **`coc.nvim` + `clangd`** et intégrer **`markdown-preview.nvim` + `glow`**, ce qui évite les pièges de compilation tout en facilitant par la suite l'ajout de personnalisations visuelles et d'optimisations de performances.
 
 <!-- more -->
 
 ---
 
-## 2. Installer les dépendances système
+## 2. Installer les dépendances système et d'exécution
 
-Commencez par installer les dépendances de base indispensables au fonctionnement de vimplus et de ses plugins :
+Commençons par installer en une fois la chaîne de compilation, l'indexation de symboles, Node.js (runtime de `coc.nvim`), `clangd` ainsi que le moteur de rendu Markdown en terminal `glow` :
 
 ```bash
+# 1. 基础系统依赖
 sudo apt update
 sudo apt install -y \
     build-essential cmake python3-dev \
     fontconfig universal-ctags ack-grep \
-    git vim terminator
-```
+    git vim clangd terminator
 
-Rôle de chaque paquet :
-
-| Paquet | Rôle |
-|---|---|
-| build-essential | Chaîne de compilation (gcc, make, etc.), nécessaire pour compiler certains plugins Vim en local |
-| cmake | Système de build, requis pour les projets C/C++ et certains plugins Vim à compiler localement |
-| python3-dev | Fichiers d'en-tête de développement Python, exigés lors de la compilation de certains plugins |
-| fontconfig | Outil de gestion des polices, utilisé pour rafraîchir le cache après l'installation d'une Nerd Font |
-| universal-ctags | Moteur d'indexation de symboles de code, utilisé par tagbar pour générer la liste des fonctions et variables |
-| ack-grep | Outil de recherche dans le code, invoqué par LeaderF et d'autres plugins pour la recherche à l'échelle du projet |
-| git | Gestionnaire de versions, utilisé par vimplus pour gérer les plugins |
-| vim | L'éditeur lui-même |
-| terminator | Émulateur de terminal (facultatif, mais recommandé pour remplacer le terminal par défaut) |
-
----
-
-## 3. Installer Node.js, yarn, clangd et glow
-
-Plusieurs plugins clés de vimplus reposent sur des dépendances d'exécution supplémentaires :
-
-```bash
-# 安装 Node.js v22 LTS（通过 NodeSource）
+# 2. Node.js 22 LTS（coc.nvim 与 markdown-preview.nvim 运行时）
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 
-# 安装 yarn（markdown-preview.nvim 插件依赖它构建）
+# 3. yarn（构建 markdown-preview.nvim 所需）
 sudo npm install -g yarn
 
-# 安装 clangd（C/C++ 语言服务器，提供智能补全、跳转、诊断）
-sudo apt install -y clangd
-
-# 安装 glow（终端 Markdown 渲染器，,mp 和 ,mv 快捷键依赖）
+# 4. glow（终端内直接渲染 Markdown）
 sudo snap install glow
 ```
 
-Vérifiez ensuite les versions installées :
+Aperçu rapide du rôle de chaque dépendance clé :
+
+| Composant | Rôle |
+| :--- | :--- |
+| `vim` | Vim 9.x recommandé (fourni ou mis à jour sur Ubuntu 22.04/24.04 ; à vérifier via `vim --version \| head -n 1`) |
+| `universal-ctags` / `ack-grep` | Alimentent respectivement le plan de symboles `Tagbar` et la recherche globale `LeaderF` |
+| `nodejs` + `yarn` | Exécutent le processus LSP asynchrone de `coc.nvim` et compilent `markdown-preview.nvim` |
+| `clangd` | Serveur de langage C/C++ fournissant autocomplétion, accès à la définition, recherche de références et diagnostics en temps réel |
+| `glow` | Moteur de rendu Markdown léger en terminal, utilisable dans une fenêtre dédiée ou en panneau scindé dans le terminal intégré de Vim |
+
+Profitez-en pour vérifier les versions juste après l'installation :
 
 ```bash
-node --version    # 应该是 v22.x
-yarn --version    # 1.x 或 4.x 均可
-clangd --version  # 任意版本即可
-glow --version    # 任意版本即可
+vim --version | head -n 1
+node --version    # 期望 v22.x
+yarn --version
+clangd --version
+glow --version
 ```
 
 ---
 
-## 4. Installer vimplus
+## 3. Installer vimplus et la couche de plugins personnalisés
 
-### 4.1 Lancer le script d'installation en une commande
+### 3.1 Cloner et initialiser vimplus
 
 ```bash
 git clone https://github.com/chxuan/vimplus.git ~/.vimplus
@@ -96,69 +88,107 @@ cd ~/.vimplus
 ./install.sh
 ```
 
-Le script d'installation effectue automatiquement les opérations suivantes :
-- Crée la configuration des plugins dans le répertoire `~/.vimplus`
-- Crée un lien symbolique `~/.vimrc` pointant vers `~/.vimplus/.vimrc`
-- Génère deux fichiers de configuration personnalisés : `.vimrc.custom.config` et `.vimrc.custom.plugins`
+Le script crée automatiquement le lien symbolique `~/.vimrc -> ~/.vimplus/.vimrc` et génère dans votre répertoire personnel deux points d'entrée dédiés à vos personnalisations :
+- `~/.vimrc.custom.plugins` : dédié à l'ajout ou à la désactivation de plugins ;
+- `~/.vimrc.custom.config` : dédié à la surcharge des options de base, des raccourcis clavier et des thèmes.
 
-Une fois le script terminé, l'ossature de gestion des plugins Vim est en place. Il reste à installer les plugins eux-mêmes.
+### 3.2 Déclarer coc.nvim et l'aperçu Markdown dans `~/.vimrc.custom.plugins`
 
-### 4.2 Déclarer coc.nvim et le plugin d'aperçu Markdown dans la configuration personnalisée
-
-La version d'origine de `vimplus` n'inclut ni `coc.nvim` ni `markdown-preview.nvim` ; il faut donc les déclarer explicitement dans le fichier personnalisé généré par le script d'installation :
+Ouvrez `~/.vimrc.custom.plugins`, désactivez le YCM d'origine et branchez `coc.nvim` ainsi que `markdown-preview.nvim` :
 
 ```vim
-" 追加到 ~/.vimrc.custom.plugins
+" ~/.vimrc.custom.plugins
+" 禁用重型且难编译的 YouCompleteMe，改由 coc.nvim + clangd 接管
+UnPlug 'ycm-core/YouCompleteMe'
+
+" 现代 LSP 客户端与浏览器 Markdown 实时预览
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && yarn install' }
 ```
 
-Si vous ne souhaitez pas utiliser YouCompleteMe fourni par défaut (et éviter une compilation C++ locale chronophage), vous pouvez le désactiver dans `~/.vimrc.custom.plugins` à l'aide de `UnPlug 'ycm-core/YouCompleteMe'` (ou commenter directement la ligne YCM dans `~/.vimplus/.vimrc`).
-
-Profitez-en pour associer dans `~/.vimrc.custom.config` les raccourcis `,mp` (aperçu dans le navigateur), `,mv` (rendu dans le terminal avec `glow`) ainsi que les raccourcis de navigation de `coc.nvim` :
-
-```vim
-" 追加到 ~/.vimrc.custom.config
-" coc.nvim 常用跳转（gd 跳转定义、gr 查看引用）
-nmap <silent> gd <Plug>(coc-definition)
-nmap <silent> gr <Plug>(coc-references)
-
-" Markdown 预览快捷键（默认 leader 为逗号 ,）
-nnoremap <leader>mp :MarkdownPreview<CR>
-nnoremap <leader>mv :!glow %<CR>
-```
-
-### 4.3 Installer les plugins Vim
+### 3.3 Installer les plugins en lot
 
 ```bash
-# 批量安装所有插件
 vim -c "PlugInstall" -c "q" -c "q"
 ```
 
-Cette commande ouvre Vim, lance automatiquement `:PlugInstall` pour installer l'ensemble des plugins déclarés dans `.vimrc` et `.vimrc.custom.plugins`, puis quitte automatiquement une fois l'installation terminée.
-
-### 4.4 Installer une Nerd Font
-
-vimplus s'appuie sur une Nerd Font (une police à chasse fixe enrichie d'icônes de développement). Installez-la dans le répertoire des polices de l'utilisateur :
-
-```bash
-# 安装 Nerd Font 到用户字体目录
-mkdir -p ~/.local/share/fonts
-cp ~/.vimplus/fonts/"Droid Sans Mono Nerd Font Complete.otf" ~/.local/share/fonts/
-fc-cache -vf ~/.local/share/fonts
-```
-
-Ensuite, sélectionnez la police `Droid Sans Mono Nerd Font` dans les préférences de votre terminal, faute de quoi les icônes de l'arborescence de fichiers et de la barre d'état s'afficheront sous forme de carrés.
+> **Astuce** : si `markdown-preview.nvim` signale une erreur `yarn install` pendant `:PlugInstall`, inutile de réinstaller l'ensemble des plugins — il suffit d'entrer manuellement dans son répertoire pour relancer la commande :
+> ```bash
+> cd ~/.vim/plugged/markdown-preview.nvim && yarn install && cd app && yarn install
+> ```
 
 ---
 
-## 5. Configurer coc.nvim
+## 4. Configurer l'ergonomie coc.nvim et l'aperçu Markdown bimode
 
-[coc.nvim](https://github.com/neoclide/coc.nvim) est un client LSP pour Vim (Language Server Protocol, un protocole standard permettant à un éditeur de communiquer avec un serveur de langage). Associé à clangd, il fournit l'autocomplétion intelligente, l'accès à la définition et les diagnostics en temps réel pour C/C++.
+### 4.1 Compléter les raccourcis LSP et d'aperçu dans `~/.vimrc.custom.config`
 
-Créez d'abord le fichier de configuration de coc (si le script d'installation ne l'a pas généré automatiquement) :
+Beaucoup d'utilisateurs qui installent `coc.nvim` ont l'impression qu'« appuyer sur `Enter` ne valide pas la complétion » ou que « le saut `gd` échoue parfois ». En réalité, il manque un jeu de mappings interactifs bien réglés, et les raccourcis `gd`/`gr` sont écrasés par les mappings par défaut de `vimplus`. Ajoutez simplement le bloc suivant dans `~/.vimrc.custom.config` pour tout configurer d'un coup :
+
+```vim
+" ~/.vimrc.custom.config
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" 1. coc.nvim 补全、跳转与诊断体验增强
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" 始终保留左侧标记列，避免诊断红/黄图标出现时代码左右抖动
+set signcolumn=yes
+" 将 CursorHold 触发时间从默认 4000ms 降到 300ms，诊断与高亮更跟手
+set updatetime=300
+
+" Tab / Shift-Tab 切换补全候选项，Enter 确认选中项
+inoremap <silent><expr> <TAB>
+      \ coc#pum#visible() ? coc#pum#next(1) :
+      \ CheckBackspace() ? "\<Tab>" :
+      \ coc#refresh()
+inoremap <expr><S-TAB> coc#pum#visible() ? coc#pum#prev(1) : "\<C-h>"
+inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm()
+                              \: "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
+
+function! CheckBackspace() abort
+  let col = col('.') - 1
+  return !col || getline('.')[col - 1]  =~# '\s'
+endfunction
+
+" K 查看光标下符号的悬浮文档（无 LSP 时自动退回 Vim 内置帮助）
+nnoremap <silent> K :call <SID>show_documentation()<CR>
+function! s:show_documentation()
+  if CocAction('hasProvider', 'hover')
+    call CocActionAsync('doHover')
+  else
+    call feedkeys('K', 'in')
+  endif
+endfunction
+
+" 符号重命名（,rn）与一键修复建议（,qf）
+nmap <leader>rn <Plug>(coc-rename)
+nmap <leader>qf <Plug>(coc-fix-current)
+
+" 在 VimEnter 阶段再绑定 gd/gy/gi/gr，避免被 vimplus 默认键位抢占
+autocmd VimEnter * nmap <silent> gd <Plug>(coc-definition)
+autocmd VimEnter * nmap <silent> gy <Plug>(coc-type-definition)
+autocmd VimEnter * nmap <silent> gi <Plug>(coc-implementation)
+autocmd VimEnter * nmap <silent> gr <Plug>(coc-references)
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" 2. Markdown 双模式预览（浏览器实时同步 + glow 终端渲染）
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" <F7> 启动浏览器实时预览，<F8> 停止
+nmap <silent> <F7> <Plug>MarkdownPreview
+nmap <silent> <F8> <Plug>MarkdownPreviewStop
+
+" 仅在 Markdown 文件中生效的 glow 终端预览（默认 leader 为逗号 ,）
+" ,mp：弹出独立 Terminator 窗口阅读；,mv：在 Vim 9 内置 :terminal 分屏预览
+autocmd FileType markdown nnoremap <buffer> <leader>mp :silent !terminator -x 'cd %:h && glow %:t'<CR>
+autocmd FileType markdown nnoremap <buffer> <leader>mv :terminal glow %:p<CR>A
+```
+
+### 4.2 Initialiser `~/.vim/coc-settings.json` et `coc-clangd`
+
+Écrivez une configuration `coc.nvim` de base (ne pas présélectionner automatiquement la première suggestion, et ne pas forcer le formatage à l'enregistrement pour éviter de générer du bruit de diff sur du code d'équipe existant) :
 
 ```bash
+mkdir -p ~/.vim
 cat > ~/.vim/coc-settings.json << 'EOF'
 {
   "suggest.noselect": true,
@@ -167,116 +197,97 @@ cat > ~/.vim/coc-settings.json << 'EOF'
 EOF
 ```
 
-Installez ensuite l'extension `coc-clangd` dans Vim (l'option `-sync` garantit que Vim attend la fin de l'installation avant de quitter) :
+Installez ensuite de manière synchrone l'extension de serveur de langage C/C++ `coc-clangd` :
 
 ```bash
-# 打开任意文件，同步安装 coc-clangd 后退出
 vim -c "CocInstall -sync coc-clangd" -c "q" -c "q"
 ```
 
-Une fois l'installation terminée, ouvrez un fichier C/C++ pour vérifier que clangd fonctionne correctement :
-
-```bash
-vim test.c
-# 在 Vim 中输入 :CocInfo 查看 coc 状态
-# 输入 :CocCommand clangd.workspace.diagnostic 检查 clangd 连接
-```
+> **Astuce clé pour la précision de la complétion C/C++** : `clangd` a besoin d'un fichier `compile_commands.json` à la racine du projet pour résoudre fidèlement les répertoires d'en-têtes et les macros.
+> - **Projets CMake** : ajoutez `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` lors de la configuration, puis créez un lien symbolique de `build/compile_commands.json` à la racine du projet ;
+> - **Projets Makefile** : installez `bear` via `sudo apt install bear`, puis lancez une fois `bear -- make` pour le générer automatiquement.
 
 ---
 
-## 6. Pièges rencontrés et solutions
+## 5. Configurer une police Nerd Font
 
-### 6.1 Erreur yarn lors de l'installation de markdown-preview.nvim
+`NERDTree` et `vim-airline` reposent sur les glyphes d'icônes d'une Nerd Font.
 
-Lorsque `PlugInstall` installe markdown-preview.nvim, il est très fréquent de rencontrer une erreur de ce type :
-
-```text
-yarn install v1.22.x
-error An unexpected error occurred
-```
-
-Ce plugin doit en effet être construit manuellement avec yarn après son installation. Solution :
+- **Recommandé (harmonisé avec les polices du bureau de cette série)** : utilisez directement **`Sarasa Term SC Nerd`** configurée dans l'article #3, qui assure un alignement strict 2:1 entre caractères CJK et latins tout en couvrant nativement les symboles Powerline, les capsules et les icônes de types de fichiers ;
+- **Alternative légère pour du code uniquement en caractères latins** : si vous n'avez pas encore installé Sarasa Term SC Nerd, vous pouvez utiliser en dépannage la police embarquée par `vimplus` :
 
 ```bash
-# 手动进入插件目录执行 yarn install
-cd ~/.vim/plugged/markdown-preview.nvim && yarn install && cd app && yarn install
+mkdir -p ~/.local/share/fonts
+cp ~/.vimplus/fonts/"Droid Sans Mono Nerd Font Complete.otf" ~/.local/share/fonts/
+fc-cache -vf ~/.local/share/fonts
 ```
 
-Une fois le build terminé, le raccourci `,mp` (ou la commande `:MarkdownPreview` dans Vim) permet d'afficher l'aperçu d'un fichier Markdown dans le navigateur.
-
-### 6.2 La police ne s'applique pas
-
-Vous avez installé la Nerd Font et l'avez sélectionnée dans les paramètres du terminal, mais les icônes restent des carrés ? Vérifiez deux points :
-
-1. La commande `fc-cache -vf ~/.local/share/fonts` a bien été exécutée (rafraîchissement du cache des polices).
-2. **Fermez complètement le terminal puis rouvrez-le** (le terminal charge les polices au démarrage ; un changement en cours de session ne prend pas effet immédiatement).
+Sélectionnez ensuite la Nerd Font correspondante dans les préférences de Terminator / GNOME Terminal, puis **fermez complètement le terminal et rouvrez-le** afin que les icônes s'affichent correctement (le terminal ne charge les polices qu'au démarrage ; un changement à chaud ne rafraîchit pas les fenêtres existantes).
 
 ---
 
-## 7. Liste de vérification
+## 6. Liste de vérification fonctionnelle et extensions multilingues
 
-Une fois l'installation terminée, ouvrez un fichier C/C++ et contrôlez chaque fonctionnalité :
+Ouvrez un fichier C/C++ disposant d'un `compile_commands.json` ainsi qu'un document `.md`, puis vérifiez chaque point :
 
 | Fonctionnalité | Raccourci / commande | Résultat attendu |
-|---|---|---|
-| Arborescence de fichiers | `,n` | Ouvre l'explorateur NERDTree sur la gauche |
-| Recherche floue de fichiers | `,f` | Ouvre la fenêtre de recherche de fichiers LeaderF |
-| Complétion de code | Déclenchée automatiquement à la saisie | Affiche le menu de complétion avec les fonctions et variables proposées |
-| Aller à la définition | `gd` | Place le curseur sur la définition de la fonction ou de la variable |
-| Afficher les références | `gr` | Liste toutes les références du symbole courant |
-| Diagnostics en temps réel | Ouvrir un fichier contenant une erreur | Affiche un soulignement ondulé rouge à l'emplacement de l'erreur |
-| Tagbar | `,t` | Ouvre la liste des symboles du code à droite (fonctions, variables, macros) |
-| Aperçu Markdown | `,mp` | Ouvre l'aperçu Markdown en direct dans le navigateur |
-| Markdown dans le terminal | `,mv` | Affiche le rendu Markdown dans le terminal via glow |
-| Édition multi-curseurs | `Ctrl+n` pour sélectionner → `c` pour modifier | Permet d'éditer simultanément avec plusieurs curseurs |
+| :--- | :--- | :--- |
+| Arborescence de fichiers | `,n` | Ouvre/ferme l'explorateur `NERDTree` à gauche, sans carrés manquants sur les icônes |
+| Recherche floue de fichiers | `,f` | Ouvre la fenêtre flottante de recherche floue `LeaderF` |
+| Complétion de code | Saisie de `.` / `->` ou de caractères | `coc.nvim` affiche les propositions `clangd`, navigation via `Tab`, validation via `Enter` |
+| Documentation au survol | `K` | Affiche la signature et la documentation de la fonction/du type sous le curseur |
+| Définitions et références | `gd` / `gr` | Saute précisément vers la définition ou liste toutes les références |
+| Renommage et corrections | `,rn` / `,qf` | Renomme un symbole en toute sécurité à travers les fichiers / ouvre les actions Quickfix |
+| Plan des symboles | `,t` | Ouvre/ferme le plan des fonctions/structures `Tagbar` à droite |
+| Aperçu Markdown navigateur | `<F7>` / `<F8>` | Démarre et arrête l'aperçu synchronisé en temps réel dans le navigateur |
+| Aperçu Markdown terminal | `,mp` / `,mv` | Rend le document avec `glow` dans une fenêtre terminal séparée ou dans `:terminal` de Vim 9 |
+| Diagnostic de santé LSP | `:CocInfo` | Affiche le service `clangd` à l'état `running` |
 
-Si toutes ces fonctionnalités répondent comme prévu, votre environnement de développement est prêt.
-
----
-
-## 8. Ajouter d'autres langages
-
-Pour prendre en charge d'autres langages, il suffit d'installer l'extension coc correspondante :
+Pour étendre la prise en charge à Python, JSON, Shell ou aux langages front-end, installez simplement l'extension correspondante :
 
 | Extension | Langage | Commande d'installation |
-|---|---|---|
-| coc-pyright | Python | `:CocInstall coc-pyright` |
-| coc-json | JSON | `:CocInstall coc-json` |
-| coc-html | HTML | `:CocInstall coc-html` |
-| coc-css | CSS | `:CocInstall coc-css` |
-| coc-sh | Bash | `:CocInstall coc-sh` |
+| :--- | :--- | :--- |
+| `coc-pyright` | Python | `:CocInstall coc-pyright` |
+| `coc-json` | JSON / JSONC | `:CocInstall coc-json` |
+| `coc-sh` | Bash / Zsh | `:CocInstall coc-sh` |
+| `coc-html` / `coc-css` | HTML / CSS | `:CocInstall coc-html coc-css` |
 
 ---
 
-## 9. Sauvegarde et migration
+## 7. Sauvegarde et migration vers une autre machine
 
-Une fois la configuration finalisée, il est conseillé de sauvegarder les fichiers suivants afin de pouvoir la restaurer rapidement sur une nouvelle machine :
-
-```bash
-# 打包 vimplus 主目录
-tar czf vimplus-backup.tar.gz -C ~ .vimplus
-
-# 备份自定义配置和 coc 配置
-cp ~/.vimrc.custom.config ~/vimplus-custom-config.backup
-cp ~/.vimrc.custom.plugins ~/vimplus-custom-plugins.backup
-cp ~/.vim/coc-settings.json ~/coc-settings.backup
-```
-
-Pour restaurer l'environnement, décompressez l'archive et recréez les liens symboliques :
+L'ensemble de vos personnalisations tient dans 3 fichiers utilisateur plus le répertoire `~/.vimplus`, ce qui rend la sauvegarde et la restauration très légères :
 
 ```bash
-tar xzf vimplus-backup.tar.gz -C ~
-rm -f ~/.vimrc && ln -s ~/.vimplus/.vimrc ~/.vimrc
-cp ~/vimplus-custom-plugins.backup ~/.vimrc.custom.plugins
-cp ~/vimplus-custom-config.backup ~/.vimrc.custom.config
+# 备份
+tar czf ~/vimplus-backup.tar.gz -C ~ .vimplus .vimrc.custom.plugins .vimrc.custom.config .vim/coc-settings.json
+
+# 新机还原（先装好系统依赖、Node.js 与 clangd）
+tar xzf ~/vimplus-backup.tar.gz -C ~
+ln -sf ~/.vimplus/.vimrc ~/.vimrc
 mkdir -p ~/.vim
 ln -sf ~/.vimplus/colors ~/.vim/colors
 ln -sf ~/.vimplus/ftplugin ~/.vim/ftplugin
 ln -sf ~/.vimplus/autoload ~/.vim/autoload
-cp ~/coc-settings.backup ~/.vim/coc-settings.json
 vim -c "PlugInstall" -c "q" -c "q"
+vim -c "CocInstall -sync coc-clangd" -c "q" -c "q"
 ```
+
+À ce stade, votre IDE terminal Vim 9 sans compilation, équipé d'un LSP complet et d'un aperçu Markdown bimode, est pleinement opérationnel.
+
+> **Étape suivante (esthétique moderne et optimisation des performances)** : bien que ce `vimplus` soit déjà très fonctionnel, son rendu et ses performances restent encore dans un « style terminal d'ancienne génération » — fond opaque en décalage avec le bureau en verre dépoli sombre, fenêtres flottantes de complétion sans bordures arrondies, risque de gel sur les gros fichiers. Dans l'article suivant, en respectant exactement le même **principe non intrusif en trois fichiers**, nous faisons évoluer ce duo Vim 9 + `vimplus` classique vers un éditeur terminal moderne combinant **verre dépoli sombre Catppuccin Mocha + barre d'état en pilules + guides d'indentation natifs Vim 9 + démarrage à froid en 130 ms + protection anti-gel par buffer pour les fichiers >2 Mo** 👉 [Sans migrer vers Neovim : transformer un Vim 9 + vimplus classique en éditeur moderne en verre dépoli sombre sans modification intrusive](/fr/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/).
 
 ---
 
-*Dernière mise à jour : 2026-11-30*
+## Navigation de la série
+
+| N° | Article | Contenu clé |
+| :---: | :--- | :--- |
+| `#0` | [Configuration Poste Ubuntu — Sommaire](/fr/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/) | Architecture complète de bout en bout, ligne de base bimachine et parcours de lecture |
+| `#1` | [Guide de configuration de l'environnement de bureau GNOME sous Ubuntu 22.04](/fr/2026/04/02/linux-tools/gnome-setup/) | Premiers pas : extensions GNOME, gestion des fenêtres et choix X11/Wayland |
+| `#2` | [Bureau Ubuntu GNOME en verre dépoli sombre et unification de la transparence Nautilus / Nemo (22.04 / 24.04)](/fr/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) | Fluent + Colloid + fond d'écran dynamique, réglage de Blur my Shell et dépannage Nautilus/Nemo |
+| `#3` | [Système de polices, liaison forte fontconfig, fcitx5 et dépannage des raccourcis clavier](/fr/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) | Inter + HarmonyOS Sans SC + Sarasa, liaison forte et dépannage de la méthode de saisie |
+| `#4` | [CLI terminal, harmonisation Qt5, VS Code/Cursor et intégration sombre de Chrome](/fr/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | eza/bat/btop/fastfetch, palette qt5ct harmonisée, éditeurs et script sans perte pour Chrome |
+| `#5` | [Boucle complète de GRUB, Plymouth et GDM jusqu'à l'écran de verrouillage](/fr/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | JPEG baseline GRUB, Plymouth bgrt, GDM non destructif et matrice globale de rollback |
+| **`#6`** | **[Guide d'installation et de configuration de vimplus sur Ubuntu](/fr/2026/04/01/linux-tools/vimplus-setup/)** (article actuel) | **Adaptation non intrusive de vimplus : coc.nvim + clangd, raccourcis LSP complets et aperçu Markdown bimode** |
+| `#7` | [Sans migrer vers Neovim : transformer un Vim 9 + vimplus classique en éditeur moderne en verre dépoli sombre sans modification intrusive](/fr/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | Fond transparent Catppuccin Mocha, popups opaques arrondis, barre d'état en pilules, guides d'indentation natifs Vim 9 et optimisation par buffer pour gros fichiers |

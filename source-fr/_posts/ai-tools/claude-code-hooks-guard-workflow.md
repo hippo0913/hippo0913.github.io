@@ -331,4 +331,5 @@ Trois règles à garder en tête lors de l'écriture d'un hook :
 
 - Sommaire : [Claude Code en Production — Sommaire](/fr/2026/04/07/ai-tools/claude-code-advanced-series-index/)
 - Article précédent : [Créer votre propre barre d'état Claude Code : naissance d'un script Shell](/fr/2026/04/17/ai-tools/claude-code-custom-statusline/)
+- Article suivant : [Comprendre le RAG en un article : les principes techniques derrière la « mémoire externe » de l'IA](/fr/2026/04/07/ai-tools/what-is-rag/)
 - Pour aller plus loin : [Google Antigravity (AGY) · Guide pratique — Sommaire](/fr/2026/11/28/antigravity/antigravity-series-index/)

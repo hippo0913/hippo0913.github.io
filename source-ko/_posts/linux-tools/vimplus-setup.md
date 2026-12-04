@@ -1,94 +1,86 @@
 ---
 title: Ubuntu vimplus 설치 및 설정 가이드
 date: 2026-04-01 15:30:00
-updated: 2026-11-30 21:35:00
+updated: 2026-12-04 10:20:00
 tags:
   - Linux 환경
 categories:
   - Linux 도구
 series: ubuntu-gnome
 series_index: 6
-description: Ubuntu 환경에서 vimplus를 기반으로 Vim C/C++ 개발 환경을 구축하고 커스터마이징하는 가이드입니다. 기본 YCM을 coc.nvim + clangd로 교체하고 markdown-preview.nvim과 glow를 연동하며, 의존성 설치부터 커스텀 설정, 시행착오 해결, 검증 체크리스트까지 정리했습니다.
+description: "Ubuntu에서 비침습적으로 vimplus를 개조해 모던 Vim 9 터미널 개발 환경을 구축하는 가이드입니다. YCM 대신 coc.nvim + clangd를 도입해 자동 완성/정의 이동/호버 문서/심볼 이름 변경과 glow + 브라우저 듀얼 모드 Markdown 미리보기를 한 번에 구성합니다."
 cover: /img/covers/linux-tools.webp
 ---
 
-> hippo: Vim으로 C/C++ 개발을 하고 싶지만 플러그인을 처음부터 하나씩 설정하기는 번거로우신가요? `vimplus`를 기반으로 두고 자동 완성 엔진을 더 가벼운 `coc.nvim + clangd`로 교체한 뒤, Markdown 미리보기 기능까지 함께 구성해 보았습니다. 이 글에서는 전체 설치 및 커스터마이징 과정을 정리합니다.
+> hippo: Ubuntu 터미널에서 Vim으로 C/C++와 Markdown을 편하게 작성하고 싶지만 플러그인 구성을 처음부터 직접 짜기는 번거로우신가요? 저는 `vimplus`로 기본 뼈대를 잡고, 자동 완성 엔진만 컴파일이 필요 없고 응답이 빠른 `coc.nvim + clangd`로 교체한 뒤 모든 변경 사항을 사용자 커스텀 파일에 모아 두었습니다. 여기에 브라우저와 터미널 듀얼 모드 Markdown 미리보기까지 함께 연동했습니다. 이 글에서는 그대로 재현할 수 있는 전체 구축 과정을 정리합니다.
 
 ---
 
-## 1. vimplus란 무엇인가
+## 1. 구성 방향과 비침습 원칙
 
-[vimplus](https://github.com/chxuan/vimplus)는 chxuan이 개발한 원클릭 Vim C/C++ 설정 프레임워크로, NERDTree(파일 트리 탐색기), LeaderF(퍼지 검색), Tagbar(심볼 아웃라인) 같은 기본 플러그인이 사전 설치되어 있습니다.
+[vimplus](https://github.com/chxuan/vimplus)는 클래식한 Vim C/C++ 원클릭 설정 프레임워크로, `NERDTree`(파일 트리), `LeaderF`(퍼지 검색), `Tagbar`(심볼 아웃라인), `vim-airline`(상태 표시줄), 그리고 손에 잘 익는 쉼표(`,`) 리더 키 단축키 세트를 기본 제공합니다.
 
-> **참고 (업스트림 원본과의 차이점)**: 업스트림 `chxuan/vimplus`는 오랫동안 활발한 유지보수가 중단된 상태이며, **원본의 기본 자동 완성 엔진은 YouCompleteMe(YCM)**로 `coc.nvim`이나 Markdown 미리보기 플러그인은 기본 포함되어 있지 않습니다. 이 글에서는 **vimplus의 기본 프레임워크와 키 바인딩 구조만 활용**하고, `~/.vimrc.custom.plugins`와 `~/.vimrc.custom.config`를 통해 **`coc.nvim` + `clangd`** 및 **`markdown-preview.nvim` + `glow`**를 연동합니다. 이를 통해 최신 Ubuntu 환경에서 YCM을 컴파일할 때 발생하는 수많은 의존성 문제를 피할 수 있습니다.
+하지만 원본 문서 그대로 최신 Ubuntu(22.04 / 24.04)에 적용하면 피할 수 없는 두 가지 불편함이 있습니다.
+1. 원본의 기본 자동 완성 엔진은 **YouCompleteMe(YCM)**로, 무거운 C++ 의존성을 로컬에서 내려받아 컴파일해야 하므로 시간이 오래 걸리고 Python / Clang 버전 충돌 오류를 만나기 쉽습니다.
+2. 원본에는 Markdown 실시간 미리보기가 없고, 최신 LSP(Language Server Protocol, 언어 서버 프로토콜)가 제공하는 호버 문서, 심볼 이름 변경, 원클릭 Quickfix 기능도 빠져 있습니다.
 
-이 글에서는 의존성 설치, 프레임워크 클론, 커스텀 플러그인 설정부터 최종 검증까지 전체 과정을 다루며, 실제 사용 중 겪었던 시행착오와 해결 방법도 함께 정리합니다.
+따라서 이 글에서는 **"프레임워크 기반 + 비침습 사용자 계층 오버라이드"** 엔지니어링 방식을 채택합니다.
+- `~/.vimplus/.vimrc`는 기본 골격으로 유지하고 **직접 수정하지 않습니다**.
+- 플러그인 추가·비활성화는 `~/.vimrc.custom.plugins`, 키 바인딩과 동작은 `~/.vimrc.custom.config`, LSP 옵션은 `~/.vim/coc-settings.json`에 분리해 작성합니다.
+- YCM 대신 **`coc.nvim` + `clangd`**를 사용하고 **`markdown-preview.nvim` + `glow`**를 통합함으로써 컴파일 함정을 피하고, 이후 비주얼 커스터마이징과 성능 최적화를 계속 덧입히기 쉬운 구조를 만듭니다.
 
 <!-- more -->
 
 ---
 
-## 2. 시스템 의존성 설치
+## 2. 시스템 및 런타임 의존성 설치
 
-먼저 기본 의존성 패키지를 설치합니다. 이는 vimplus와 관련 플러그인 실행에 필수적인 패키지들입니다.
+먼저 컴파일 도구 체인, 심볼 인덱싱, Node.js(`coc.nvim` 런타임), `clangd`, 그리고 터미널 Markdown 렌더러 `glow`를 한 번에 설치합니다.
 
 ```bash
+# 1. 基础系统依赖
 sudo apt update
 sudo apt install -y \
     build-essential cmake python3-dev \
     fontconfig universal-ctags ack-grep \
-    git vim terminator
-```
+    git vim clangd terminator
 
-각 의존성 패키지의 용도는 다음과 같습니다.
-
-| 패키지명 | 용도 |
-|---|---|
-| build-essential | 컴파일 도구 체인(gcc, make 등). 일부 Vim 플러그인의 로컬 컴파일에 필요 |
-| cmake | 빌드 시스템. C/C++ 프로젝트 빌드 및 로컬 컴파일이 필요한 일부 Vim 플러그인에서 의존 |
-| python3-dev | Python 개발 헤더 파일. 일부 플러그인 컴파일 시 필요 |
-| fontconfig | 폰트 관리 도구. Nerd Font 설치 후 폰트 캐시 갱신에 사용 |
-| universal-ctags | 코드 심볼 인덱싱 엔진. tagbar 플러그인이 함수/변수 목록을 생성할 때 의존 |
-| ack-grep | 코드 검색 도구. LeaderF 등 플러그인이 프로젝트 단위 검색을 수행할 때 호출 |
-| git | 버전 관리 도구. vimplus 플러그인은 git으로 관리 |
-| vim | 에디터 본체 |
-| terminator | 터미널 에뮬레이터(선택 사항이지만 기본 터미널 대체용으로 권장) |
-
----
-
-## 3. Node.js, yarn, clangd, glow 설치
-
-vimplus의 핵심 플러그인 몇 가지는 추가 런타임 의존성이 필요합니다.
-
-```bash
-# 安装 Node.js v22 LTS（通过 NodeSource）
+# 2. Node.js 22 LTS（coc.nvim 与 markdown-preview.nvim 运行时）
 curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
 sudo apt install -y nodejs
 
-# 安装 yarn（markdown-preview.nvim 插件依赖它构建）
+# 3. yarn（构建 markdown-preview.nvim 所需）
 sudo npm install -g yarn
 
-# 安装 clangd（C/C++ 语言服务器，提供智能补全、跳转、诊断）
-sudo apt install -y clangd
-
-# 安装 glow（终端 Markdown 渲染器，,mp 和 ,mv 快捷键依赖）
+# 4. glow（终端内直接渲染 Markdown）
 sudo snap install glow
 ```
 
-설치를 마친 뒤 각 도구의 버전을 확인합니다.
+핵심 의존성별 역할은 다음과 같습니다.
+
+| 컴포넌트 | 역할 |
+| :--- | :--- |
+| `vim` | Ubuntu 22.04/24.04 기본 제공 또는 업그레이드된 Vim 9.x 권장 (`vim --version \| head -n 1`로 확인) |
+| `universal-ctags` / `ack-grep` | 각각 `Tagbar` 심볼 아웃라인과 `LeaderF` 전체 검색을 구동 |
+| `nodejs` + `yarn` | `coc.nvim` 비동기 LSP 프로세스 실행 및 `markdown-preview.nvim` 빌드에 사용 |
+| `clangd` | C/C++ 언어 서버. 자동 완성, 정의로 이동, 참조 조회, 실시간 진단 제공 |
+| `glow` | 경량 터미널 Markdown 렌더러. 독립 창 또는 Vim 내장 터미널 분할 창에서 문서 열람 지원 |
+
+설치를 마친 뒤 버전을 확인합니다.
 
 ```bash
-node --version    # 应该是 v22.x
-yarn --version    # 1.x 或 4.x 均可
-clangd --version  # 任意版本即可
-glow --version    # 任意版本即可
+vim --version | head -n 1
+node --version    # 期望 v22.x
+yarn --version
+clangd --version
+glow --version
 ```
 
 ---
 
-## 4. vimplus 설치
+## 3. vimplus 설치 및 커스텀 플러그인 계층 구성
 
-### 4.1 원클릭 설치 스크립트 실행
+### 3.1 vimplus 클론 및 초기화
 
 ```bash
 git clone https://github.com/chxuan/vimplus.git ~/.vimplus
@@ -96,69 +88,107 @@ cd ~/.vimplus
 ./install.sh
 ```
 
-설치 스크립트는 다음 작업을 자동으로 수행합니다.
-- `~/.vimplus` 디렉터리에 플러그인 설정 생성
-- `~/.vimrc` 심볼릭 링크를 생성하여 `~/.vimplus/.vimrc` 연결
-- `.vimrc.custom.config`와 `.vimrc.custom.plugins` 두 개의 커스텀 설정 파일 생성
+스크립트가 `~/.vimrc -> ~/.vimplus/.vimrc` 심볼릭 링크를 자동으로 만들고, 홈 디렉터리에 두 개의 사용자 커스텀 진입 파일을 생성합니다.
+- `~/.vimrc.custom.plugins`: 추가 설치하거나 비활성화할 플러그인을 전용으로 관리합니다.
+- `~/.vimrc.custom.config`: 기본 옵션, 키 매핑, 테마 설정을 전용으로 오버라이드합니다.
 
-스크립트 실행이 끝나면 Vim의 플러그인 관리 프레임워크 구성이 완료됩니다. 이제 플러그인 본체를 설치할 차례입니다.
+### 3.2 `~/.vimrc.custom.plugins`에 coc.nvim 및 Markdown 미리보기 선언
 
-### 4.2 커스텀 설정에 coc.nvim 및 Markdown 미리보기 플러그인 선언
-
-원본 `vimplus`에는 `coc.nvim`과 `markdown-preview.nvim`이 포함되어 있지 않으므로, 설치 스크립트가 생성한 커스텀 설정 파일에 명시적으로 선언해야 합니다.
+`~/.vimrc.custom.plugins`를 열어 원본 YCM을 비활성화하고 `coc.nvim`과 `markdown-preview.nvim`을 추가합니다.
 
 ```vim
-" 追加到 ~/.vimrc.custom.plugins
+" ~/.vimrc.custom.plugins
+" 禁用重型且难编译的 YouCompleteMe，改由 coc.nvim + clangd 接管
+UnPlug 'ycm-core/YouCompleteMe'
+
+" 现代 LSP 客户端与浏览器 Markdown 实时预览
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && yarn install' }
 ```
 
-원본에 포함된 YouCompleteMe를 사용하지 않으려면(시간이 오래 걸리는 로컬 C++ 컴파일 생략), `~/.vimrc.custom.plugins`에 `UnPlug 'ycm-core/YouCompleteMe'`를 추가해 비활성화할 수 있습니다(또는 `~/.vimplus/.vimrc`에서 YCM 관련 줄을 직접 주석 처리합니다).
-
-이와 함께 `~/.vimrc.custom.config`에 `,mp`(브라우저 미리보기), `,mv`(터미널 `glow` 렌더링), 그리고 `coc.nvim` 탐색 단축키를 바인딩합니다.
-
-```vim
-" 追加到 ~/.vimrc.custom.config
-" coc.nvim 常用跳转（gd 跳转定义、gr 查看引用）
-nmap <silent> gd <Plug>(coc-definition)
-nmap <silent> gr <Plug>(coc-references)
-
-" Markdown 预览快捷键（默认 leader 为逗号 ,）
-nnoremap <leader>mp :MarkdownPreview<CR>
-nnoremap <leader>mv :!glow %<CR>
-```
-
-### 4.3 Vim 플러그인 설치
+### 3.3 플러그인 일괄 설치
 
 ```bash
-# 批量安装所有插件
 vim -c "PlugInstall" -c "q" -c "q"
 ```
 
-이 명령어를 실행하면 Vim이 열리면서 `:PlugInstall`을 자동 수행하여 `.vimrc`와 `.vimrc.custom.plugins`에 선언된 모든 플러그인을 설치한 뒤 자동으로 종료합니다.
-
-### 4.4 Nerd Font 설치
-
-vimplus는 Nerd Font(프로그래밍 아이콘이 패치된 고정폭 폰트)를 사용합니다. 사용자 폰트 디렉터리에 설치합니다.
-
-```bash
-# 安装 Nerd Font 到用户字体目录
-mkdir -p ~/.local/share/fonts
-cp ~/.vimplus/fonts/"Droid Sans Mono Nerd Font Complete.otf" ~/.local/share/fonts/
-fc-cache -vf ~/.local/share/fonts
-```
-
-설치 후 터미널 환경 설정에서 폰트를 `Droid Sans Mono Nerd Font`로 변경합니다. 설정하지 않으면 파일 트리와 상태 표시줄의 아이콘이 네모 박스로 깨져 보입니다.
+> **팁**: `:PlugInstall` 단계에서 `markdown-preview.nvim`이 `yarn install` 오류를 낸다면 전체 플러그인을 다시 설치할 필요 없이 해당 디렉터리로 들어가 수동으로 한 번만 실행하면 됩니다.
+> ```bash
+> cd ~/.vim/plugged/markdown-preview.nvim && yarn install && cd app && yarn install
+> ```
 
 ---
 
-## 5. coc.nvim 설정
+## 4. coc.nvim 인터랙션 경험 및 듀얼 모드 Markdown 미리보기 설정
 
-[coc.nvim](https://github.com/neoclide/coc.nvim)은 Vim용 LSP(Language Server Protocol, 에디터와 언어 서버를 연결하는 표준 프로토콜) 클라이언트입니다. clangd와 연동하여 C/C++의 지능형 자동 완성, 정의로 이동, 실시간 진단 등의 기능을 제공합니다.
+### 4.1 `~/.vimrc.custom.config`에 LSP 및 미리보기 단축키 일괄 구성
 
-먼저 coc 설정 파일을 생성합니다(설치 스크립트가 자동으로 생성하지 않은 경우).
+`coc.nvim`을 설치한 뒤 "자동 완성에서 `Enter`를 눌러도 확정되지 않는다", "`gd` 정의 이동이 가끔 먹히지 않는다"고 느끼는 경우가 많습니다. 원인은 편리한 인터랙션 매핑이 빠졌고, `gd`/`gr` 키를 `vimplus` 기본 매핑이 먼저 점유하고 있기 때문입니다. 아래 내용을 `~/.vimrc.custom.config`에 기록하면 한 번에 해결됩니다.
+
+```vim
+" ~/.vimrc.custom.config
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" 1. coc.nvim 补全、跳转与诊断体验增强
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" 始终保留左侧标记列，避免诊断红/黄图标出现时代码左右抖动
+set signcolumn=yes
+" 将 CursorHold 触发时间从默认 4000ms 降到 300ms，诊断与高亮更跟手
+set updatetime=300
+
+" Tab / Shift-Tab 切换补全候选项，Enter 确认选中项
+inoremap <silent><expr> <TAB>
+      \ coc#pum#visible() ? coc#pum#next(1) :
+      \ CheckBackspace() ? "\<Tab>" :
+      \ coc#refresh()
+inoremap <expr><S-TAB> coc#pum#visible() ? coc#pum#prev(1) : "\<C-h>"
+inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm()
+                              \: "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
+
+function! CheckBackspace() abort
+  let col = col('.') - 1
+  return !col || getline('.')[col - 1]  =~# '\s'
+endfunction
+
+" K 查看光标下符号的悬浮文档（无 LSP 时自动退回 Vim 内置帮助）
+nnoremap <silent> K :call <SID>show_documentation()<CR>
+function! s:show_documentation()
+  if CocAction('hasProvider', 'hover')
+    call CocActionAsync('doHover')
+  else
+    call feedkeys('K', 'in')
+  endif
+endfunction
+
+" 符号重命名（,rn）与一键修复建议（,qf）
+nmap <leader>rn <Plug>(coc-rename)
+nmap <leader>qf <Plug>(coc-fix-current)
+
+" 在 VimEnter 阶段再绑定 gd/gy/gi/gr，避免被 vimplus 默认键位抢占
+autocmd VimEnter * nmap <silent> gd <Plug>(coc-definition)
+autocmd VimEnter * nmap <silent> gy <Plug>(coc-type-definition)
+autocmd VimEnter * nmap <silent> gi <Plug>(coc-implementation)
+autocmd VimEnter * nmap <silent> gr <Plug>(coc-references)
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" 2. Markdown 双模式预览（浏览器实时同步 + glow 终端渲染）
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" <F7> 启动浏览器实时预览，<F8> 停止
+nmap <silent> <F7> <Plug>MarkdownPreview
+nmap <silent> <F8> <Plug>MarkdownPreviewStop
+
+" 仅在 Markdown 文件中生效的 glow 终端预览（默认 leader 为逗号 ,）
+" ,mp：弹出独立 Terminator 窗口阅读；,mv：在 Vim 9 内置 :terminal 分屏预览
+autocmd FileType markdown nnoremap <buffer> <leader>mp :silent !terminator -x 'cd %:h && glow %:t'<CR>
+autocmd FileType markdown nnoremap <buffer> <leader>mv :terminal glow %:p<CR>A
+```
+
+### 4.2 `~/.vim/coc-settings.json` 및 `coc-clangd` 초기화
+
+기본 `coc.nvim` 설정을 작성합니다(첫 번째 자동 완성 후보를 자동 선택하지 않고 저장 시 강제 포매팅을 꺼서 팀 기존 코드의 무관한 서식이 바뀌지 않도록 합니다).
 
 ```bash
+mkdir -p ~/.vim
 cat > ~/.vim/coc-settings.json << 'EOF'
 {
   "suggest.noselect": true,
@@ -167,116 +197,97 @@ cat > ~/.vim/coc-settings.json << 'EOF'
 EOF
 ```
 
-이어서 Vim에서 `coc-clangd` 확장을 설치합니다(`-sync` 옵션을 지정하여 설치가 완료된 후 종료되도록 합니다).
+이어서 C/C++ 언어 서버 확장 `coc-clangd`를 동기 방식으로 설치합니다.
 
 ```bash
-# 打开任意文件，同步安装 coc-clangd 后退出
 vim -c "CocInstall -sync coc-clangd" -c "q" -c "q"
 ```
 
-설치가 완료되면 C/C++ 파일을 열어 clangd가 정상 동작하는지 확인합니다.
-
-```bash
-vim test.c
-# 在 Vim 中输入 :CocInfo 查看 coc 状态
-# 输入 :CocCommand clangd.workspace.diagnostic 检查 clangd 连接
-```
+> **C/C++ 프로젝트 자동 완성 정확도를 높이는 핵심 팁**: `clangd`가 헤더 파일 경로와 매크로 정의를 정확히 해석하려면 프로젝트 루트 디렉터리에 `compile_commands.json`이 있어야 합니다.
+> - **CMake 프로젝트**: 빌드 시 `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON` 옵션을 추가하고 `build/compile_commands.json`을 프로젝트 루트 디렉터리에 심볼릭 링크로 연결합니다.
+> - **Makefile 프로젝트**: `sudo apt install bear`로 설치한 뒤 `bear -- make`를 한 번 실행하면 자동으로 생성됩니다.
 
 ---
 
-## 6. 시행착오 및 해결 방법
+## 5. Nerd Font 폰트 설정
 
-### 6.1 markdown-preview.nvim에서 yarn 오류 발생
+`NERDTree`와 `vim-airline`은 Nerd Font의 아이콘 글리프에 의존합니다.
 
-`PlugInstall`로 markdown-preview.nvim을 설치할 때 다음과 같은 오류가 발생할 가능성이 높습니다.
-
-```text
-yarn install v1.22.x
-error An unexpected error occurred
-```
-
-이 플러그인은 설치 후 yarn으로 수동 빌드해야 하기 때문입니다. 다음과 같이 해결할 수 있습니다.
+- **권장(이 시리즈의 데스크톱 폰트와 통일)**: 3편에서 설정한 **`Sarasa Term SC Nerd`**를 그대로 사용하는 것을 권장합니다. 영문·중문이 정확히 2:1 고정폭으로 정렬되며, 모든 Powerline·캡슐·파일 타입 아이콘을 네이티브로 지원합니다.
+- **영문 코드 위주의 경량 대안**: 아직 `Sarasa Term SC Nerd`를 설치하지 않았다면 우선 `vimplus`에 내장된 폰트로 대체할 수 있습니다.
 
 ```bash
-# 手动进入插件目录执行 yarn install
-cd ~/.vim/plugged/markdown-preview.nvim && yarn install && cd app && yarn install
+mkdir -p ~/.local/share/fonts
+cp ~/.vimplus/fonts/"Droid Sans Mono Nerd Font Complete.otf" ~/.local/share/fonts/
+fc-cache -vf ~/.local/share/fonts
 ```
 
-빌드가 완료되면 `,mp` 단축키를 누르거나 Vim에서 `:MarkdownPreview`를 입력해 브라우저에서 Markdown 파일을 미리 볼 수 있습니다.
-
-### 6.2 폰트가 적용되지 않는 문제
-
-Nerd Font를 설치하고 터미널 설정에서 폰트를 선택했는데도 아이콘이 여전히 네모 박스로 표시된다면 다음 두 가지를 확인해야 합니다.
-
-1. `fc-cache -vf ~/.local/share/fonts`를 실행했는지 확인합니다(폰트 캐시 갱신).
-2. **터미널을 완전히 닫았다가 다시 실행합니다**(터미널은 시작 시점에 폰트를 로드하므로 실행 도중 설정을 바꿔도 즉시 반영되지 않습니다).
+Terminator / GNOME Terminal 환경 설정에서 해당 Nerd Font를 선택한 뒤 **터미널을 완전히 닫았다가 다시 실행**하면 아이콘이 정상적으로 렌더링됩니다(터미널은 시작 시점에만 폰트를 로드하므로 실행 도중 설정을 바꿔도 기존 창에 즉시 반영되지 않습니다).
 
 ---
 
-## 7. 검증 체크리스트
+## 6. 기능 검증 체크리스트 및 다국어 확장
 
-설치를 마친 뒤 C/C++ 파일을 열어 각 항목이 정상 동작하는지 순서대로 검증합니다.
+`compile_commands.json`이 있는 C/C++ 파일과 `.md` 문서를 각각 열어 항목별로 검증합니다.
 
-| 기능 | 단축키/명령어 | 기대 결과 |
-|---|---|---|
-| 파일 트리 | `,n` | 왼쪽에 NERDTree 파일 탐색기 열림 |
-| 파일 퍼지 검색 | `,f` | LeaderF 파일 검색 창 표시 |
-| 코드 자동 완성 | 코드 입력 시 자동 트리거 | 자동 완성 메뉴가 뜨며 함수/변수 후보 표시 |
-| 정의로 이동 | `gd` | 커서가 함수/변수의 정의 위치로 이동 |
-| 참조 조회 | `gr` | 현재 심볼의 모든 참조 위치 표시 |
-| 실시간 진단 | 오류가 있는 파일 열기 | 오류 위치에 빨간 물결 밑줄 표시 |
-| Tagbar | `,t` | 오른쪽에 코드 심볼 목록(함수, 변수, 매크로) 열림 |
-| Markdown 미리보기 | `,mp` | 브라우저에서 Markdown 실시간 미리보기 열림 |
-| 터미널 Markdown | `,mv` | 터미널 내부에서 glow로 Markdown 렌더링 |
-| 멀티 커서 편집 | `Ctrl+n` 선택 → `c` 수정 | 멀티 커서 동시 편집 지원 |
+| 기능 | 단축키 / 명령어 | 기대 결과 |
+| :--- | :--- | :--- |
+| 파일 트리 | `,n` | 왼쪽에 `NERDTree` 파일 탐색기 토글, 아이콘이 네모 박스로 깨지지 않음 |
+| 파일 퍼지 검색 | `,f` | `LeaderF` 퍼지 검색 팝업 표시 |
+| 코드 자동 완성 | `.` / `->` 또는 문자 입력 | `coc.nvim`이 `clangd` 후보 목록 표시, `Tab` 이동·`Enter` 확정 |
+| 호버 문서 | `K` | 커서 아래 함수/타입의 시그니처와 주석 설명 팝업 표시 |
+| 정의 및 참조 이동 | `gd` / `gr` | 정의 위치로 정확히 이동하거나 모든 참조 위치 목록 표시 |
+| 이름 변경 및 빠른 수정 | `,rn` / `,qf` | 파일 간 안전한 심볼 이름 변경 / 진단 빠른 수정(Quickfix) 제안 표시 |
+| 심볼 아웃라인 | `,t` | 오른쪽에 `Tagbar` 함수/구조체 아웃라인 토글 |
+| 브라우저 Markdown 미리보기 | `<F7>` / `<F8>` | 브라우저 실시간 동기화 미리보기 시작 및 중지 |
+| 터미널 Markdown 미리보기 | `,mp` / `,mv` | 독립 터미널 창 또는 Vim 9 `:terminal` 분할 창에서 `glow`로 렌더링 |
+| LSP 상태 점검 | `:CocInfo` | `clangd` 서비스 상태가 `running`으로 표시됨 |
 
-위 기능이 모두 정상 동작한다면 개발 환경 구축이 완료된 것입니다.
+Python, JSON, Shell 또는 프론트엔드 언어 지원을 확장하고 싶다면 해당 확장만 바로 설치하면 됩니다.
 
----
-
-## 8. 다른 언어 지원 확장
-
-다른 언어를 추가로 지원하고 싶다면 해당하는 coc 확장만 설치하면 됩니다.
-
-| 확장명 | 언어 | 설치 명령어 |
-|---|---|---|
-| coc-pyright | Python | `:CocInstall coc-pyright` |
-| coc-json | JSON | `:CocInstall coc-json` |
-| coc-html | HTML | `:CocInstall coc-html` |
-| coc-css | CSS | `:CocInstall coc-css` |
-| coc-sh | Bash | `:CocInstall coc-sh` |
+| 확장명 | 대상 언어 | 설치 명령어 |
+| :--- | :--- | :--- |
+| `coc-pyright` | Python | `:CocInstall coc-pyright` |
+| `coc-json` | JSON / JSONC | `:CocInstall coc-json` |
+| `coc-sh` | Bash / Zsh | `:CocInstall coc-sh` |
+| `coc-html` / `coc-css` | HTML / CSS | `:CocInstall coc-html coc-css` |
 
 ---
 
-## 9. 백업 및 마이그레이션
+## 7. 백업 및 머신 간 마이그레이션
 
-설정을 마친 뒤 아래 파일들을 백업해 두면 새 머신에서도 빠르게 동일한 환경을 복원할 수 있습니다.
-
-```bash
-# 打包 vimplus 主目录
-tar czf vimplus-backup.tar.gz -C ~ .vimplus
-
-# 备份自定义配置和 coc 配置
-cp ~/.vimrc.custom.config ~/vimplus-custom-config.backup
-cp ~/.vimrc.custom.plugins ~/vimplus-custom-plugins.backup
-cp ~/.vim/coc-settings.json ~/coc-settings.backup
-```
-
-복원할 때는 압축을 풀고 심볼릭 링크를 다시 연결해 주면 됩니다.
+모든 커스텀 자산은 사용자 파일 3개와 `~/.vimplus` 디렉터리뿐이므로 백업과 복원이 매우 가볍습니다.
 
 ```bash
-tar xzf vimplus-backup.tar.gz -C ~
-rm -f ~/.vimrc && ln -s ~/.vimplus/.vimrc ~/.vimrc
-cp ~/vimplus-custom-plugins.backup ~/.vimrc.custom.plugins
-cp ~/vimplus-custom-config.backup ~/.vimrc.custom.config
+# 备份
+tar czf ~/vimplus-backup.tar.gz -C ~ .vimplus .vimrc.custom.plugins .vimrc.custom.config .vim/coc-settings.json
+
+# 新机还原（先装好系统依赖、Node.js 与 clangd）
+tar xzf ~/vimplus-backup.tar.gz -C ~
+ln -sf ~/.vimplus/.vimrc ~/.vimrc
 mkdir -p ~/.vim
 ln -sf ~/.vimplus/colors ~/.vim/colors
 ln -sf ~/.vimplus/ftplugin ~/.vim/ftplugin
 ln -sf ~/.vimplus/autoload ~/.vim/autoload
-cp ~/coc-settings.backup ~/.vim/coc-settings.json
 vim -c "PlugInstall" -c "q" -c "q"
+vim -c "CocInstall -sync coc-clangd" -c "q" -c "q"
 ```
+
+여기까지 마치면 로컬 컴파일 없이 완전한 LSP와 듀얼 모드 Markdown 미리보기를 갖춘 Vim 9 터미널 IDE가 완성됩니다.
+
+> **다음 단계(모던 비주얼 및 성능 튜닝)**: 기본 구성을 마친 `vimplus`도 이미 충분히 실용적이지만, 외관과 성능 면에서는 아직 "구세대 터미널 스타일"에 머물러 있습니다. 불투명 단색 배색이 데스크톱 다크 반투명 유리와 이질감을 만들고, 자동 완성 팝업에 둥근 테두리가 없으며, 대용량 파일에서 쉽게 멈춥니다. 다음 편에서도 똑같이 **비침습 3파일 원칙**을 지켜 이 클래식 Vim 9 + `vimplus` 환경을 **Catppuccin Mocha 다크 반투명 유리 + 캡슐형 상태 표시줄 + Vim 9 네이티브 들여쓰기 가이드선 + 130ms 콜드 스타트 + >2MB 버퍼 단위 대용량 파일 프리징 방지**를 갖춘 모던 터미널 에디터로 업그레이드합니다 👉 [Neovim 전환 없이 비침습적으로 클래식 Vim 9 + vimplus를 모던 다크 반투명 유리 에디터로 개조하기](/ko/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/).
 
 ---
 
-*최종 업데이트: 2026-11-30*
+## 시리즈 내비게이션
+
+| 번호 | 글 제목 | 핵심 내용 |
+| :---: | :--- | :--- |
+| `#0` | [Ubuntu 개발 워크스테이션 구축 · 목차](/ko/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/) | 풀체인 아키텍처 청사진, 듀얼 머신 기준선 및 읽기 로드맵 |
+| `#1` | [Ubuntu 22.04 GNOME 데스크톱 환경 설정 가이드](/ko/2026/04/02/linux-tools/gnome-setup/) | 기본 입문: GNOME 확장 설치, 창 동작 습관 및 X11/Wayland 선택 |
+| `#2` | [Ubuntu GNOME 다크 반투명 유리 데스크톱 프레임워크와 듀얼 파일 관리자 투명도 통일 트러블슈팅 (22.04 / 24.04)](/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) | Fluent + Colloid + 다이내믹 배경화면, Blur my Shell 튜닝 및 Nautilus/Nemo 트러블슈팅 |
+| `#3` | [Ubuntu 폰트 렌더링, fontconfig 강제 바인딩, fcitx5 커스터마이징 및 단축키 트러블슈팅](/ko/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/) | Inter + HarmonyOS Sans SC + Sarasa, 강제 바인딩 및 입력기 트러블슈팅 |
+| `#4` | [툴킷 간 이질감 해소: 터미널 CLI 도구, Qt5, VS Code/Cursor 및 Chrome 다크 통합](/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | eza/bat/btop/fastfetch, qt5ct 통합 배색, 에디터 및 Chrome 무손실 스크립트 |
+| `#5` | [전원 버튼부터 잠금 화면까지 풀체인 완결 루프: GRUB, Plymouth, GDM 무손실 커스터마이징과 원클릭 롤백](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | GRUB baseline JPEG, Plymouth bgrt, 무손실 GDM 및 전역 롤백 매트릭스 |
+| **`#6`** | **[Ubuntu vimplus 설치 및 설정 가이드](/ko/2026/04/01/linux-tools/vimplus-setup/)** (현재 편) | **비침습 vimplus 개조: coc.nvim + clangd, 완전한 LSP 키 바인딩 및 듀얼 모드 Markdown 미리보기** |
+| `#7` | [Neovim 전환 없이 비침습적으로 클래식 Vim 9 + vimplus를 모던 다크 반투명 유리 에디터로 개조하기](/ko/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | Catppuccin Mocha 투명 배경, 단색 둥근 팝업, 캡슐형 상태 표시줄, Vim 9 네이티브 들여쓰기 가이드선 및 버퍼 단위 대용량 파일 최적화 |

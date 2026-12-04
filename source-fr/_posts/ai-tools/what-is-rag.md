@@ -300,3 +300,10 @@ Cela dessine une répartition claire entre deux paradigmes de recherche :
 
 - [Anthropic Cookbook: RAG Guide](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide) — Référence principale de cet article, avec le code d'implémentation complet et la méthodologie d'évaluation
 - [Contextual Retrieval](https://www.anthropic.com/news/contextual-retrieval) — Méthode d'optimisation officielle d'Anthropic réduisant de 67 % le taux d'échec de récupération
+---
+
+## Navigation dans la série
+
+- Sommaire : [Claude Code en Production — Sommaire](/fr/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- Article précédent : [Protéger votre workflow Claude Code avec des Hooks](/fr/2026/04/18/ai-tools/claude-code-hooks-guard-workflow/)
+- Pour aller plus loin : [Google Antigravity (AGY) · Guide pratique — Sommaire](/fr/2026/11/28/antigravity/antigravity-series-index/)

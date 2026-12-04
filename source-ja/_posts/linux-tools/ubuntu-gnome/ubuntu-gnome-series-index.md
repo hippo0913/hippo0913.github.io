@@ -1,7 +1,7 @@
 ---
 title: "Ubuntu 開発ワークステーション構築 · 目次"
 date: 2026-12-03 18:00:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-04 10:25:00
 tags:
   - Linux 環境
 categories:
@@ -9,7 +9,7 @@ categories:
 series: ubuntu-gnome
 series_index: 0
 sticky: 5
-description: "Ubuntu 22.04 / 24.04 を主力開発ワークステーションとしてゼロから構築する全 6 回の連載目次：GNOME の基本設定、ダークすりガラス調（Dark Frosted Glass）のエンドツーエンド外観カスタマイズ、フォント／IME／ターミナル／Qt5／エディタ／Chrome の統一、GRUB からロック画面までのフルループ、さらに vimplus + clangd によるターミナル開発環境までを網羅します。"
+description: "Ubuntu 22.04 / 24.04 を主力開発ワークステーションとしてゼロから構築する連載目次：GNOME の基本設定、ダークすりガラス調（Dark Frosted Glass）のエンドツーエンド外観カスタマイズ、フォント／IME／ターミナル／Qt5／エディタ／Chrome の統一、GRUB からロック画面までのフルループ、さらに Vim 9 + vimplus ターミナル IDE 構築とすりガラス調カスタマイズ・性能最適化までを網羅します。"
 cover: /img/ubuntu-gnome/series-cover.webp
 ---
 
@@ -20,7 +20,7 @@ cover: /img/ubuntu-gnome/series-cover.webp
 - GTK アプリの見た目を苦労して統一したのに、Qt5 アプリ、ターミナルツール、ブラウザを開くとそれぞれバラバラのデザインになる。
 - デスクトップをどれだけ洗練させても、再起動した瞬間に目に刺さるデフォルトの GRUB、紫色の GDM ログイン画面、脈絡のないロック画面の壁紙が表示され、統一感が一気に崩れてしまう。
 
-本連載 **「Ubuntu 開発ワークステーション構築」**（全 6 回）は、**「主力 Linux 開発マシンをゼロから組み上げる：基礎環境構築 + エンドツーエンドのビジュアル統一 + 低レイヤーの落とし穴解消 + ターミナル開発スイート + 再現性・ロールバック性の確保」**をテーマにした包括的な実践記録です。**Ubuntu 22.04 LTS** と **Ubuntu 24.04 LTS** の 2 台の実機で検証しており、新装デスクトップ向けの GNOME 拡張・ウィンドウ操作習慣の初期設定から、**ダークすりガラス調（Dark Frosted Glass）＋夕暮れの海と島をイメージした昼夜ビジュアル**のフルループ構築、さらに `vimplus` + `coc.nvim` + `clangd` によるターミナル C/C++ 開発環境までを一貫してカバーします。主要な変更にはすべてバックアップと `--restore` によるワンコマンド・ロールバック手順を備えています。
+本連載 **「Ubuntu 開発ワークステーション構築」**（全 7 回）は、**「主力 Linux 開発マシンをゼロから組み上げる：基礎環境構築 + エンドツーエンドのビジュアル統一 + 低レイヤーの落とし穴解消 + ターミナル開発スイート + 再現性・ロールバック性の確保」**をテーマにした包括的な実践記録です。**Ubuntu 22.04 LTS** と **Ubuntu 24.04 LTS** の 2 台の実機で検証しており、新装デスクトップ向けの GNOME 拡張・ウィンドウ操作習慣の初期設定から、**ダークすりガラス調（Dark Frosted Glass）＋夕暮れの海と島をイメージした昼夜ビジュアル**のフルループ構築、さらに定番の Vim 9 + `vimplus` + `coc.nvim` + `clangd` によるターミナル開発スイートの構築とダークすりガラス調ビジュアル／パフォーマンス最適化までを一貫してカバーします。主要な変更にはすべてバックアップとワンコマンド・ロールバック手順を備えています。
 
 <!-- more -->
 
@@ -50,7 +50,8 @@ cover: /img/ubuntu-gnome/series-cover.webp
 | **Plymouth** | 起動スプラッシュアニメーション | ミニマルなダーク標準 `bgrt`（マザーボードロゴ + ダークスピナー）+ `update-initramfs -u`、スクリプトは `--keep-plymouth` と `--restore` に対応 | [#5](/ja/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **GDM** | システムログイン画面 | Yaru を展開・再コンパイルした独立リソース `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource` を `update-alternatives`（優先度 `50`）で非破壊マウント + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/ja/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **ロック画面** | セッションロックのループ統一 | `unlockDialogBackground`（`twilight-island-sea.jpg` を指定）+ `Blur my Shell` ロック画面ブラー（`blur=true`） | [#5](/ja/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
-| **ターミナル Vim IDE** | C/C++ と Markdown 開発 | `vimplus` フレームワークをベースに `coc.nvim` + `clangd` で YCM を置換 + `markdown-preview.nvim` / `glow` | [#6](/ja/2026/04/01/linux-tools/vimplus-setup/) |
+| **ターミナル Vim IDE** | C/C++ と Markdown の土台 | `vimplus` フレームワークをベースに `coc.nvim` + `clangd` で YCM を置換 + `<F7>/<F8>` ブラウザと `glow` ターミナルのデュアルモードプレビュー | [#6](/ja/2026/04/01/linux-tools/vimplus-setup/) |
+| **Vim 9 外観・性能最適化** | ダークすりガラス調と大容量ファイル対策 | 非侵襲 3 ファイル構成：`Catppuccin Mocha` 透過背景 + `#1e1e2e` 角丸不透明フローティングウィンドウ + カプセル型 Airline + Vim 9 ネイティブインデントガイド + 約 130ms コールドスタート + 2MB 超 Buffer 単位の軽量化保護 | [#7](/ja/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) |
 
 ---
 
@@ -138,9 +139,9 @@ Linux デスクトップのカスタマイズで最も怖いのは、「いじ�
 
 ---
 
-## 全 6 回 連載目次
+## 全 7 回 連載目次
 
-本連載は全 6 回で構成され、**「デスクトップ基礎とエンドツーエンドのビジュアル統一」**と**「ターミナル開発スイート」**の 2 パートに分かれています。OS インストール直後から日々の主力開発環境を仕上げるまでの導線に沿って進みます。
+本連載は全 7 回で構成され、**「デスクトップ基礎とエンドツーエンドのビジュアル統一」**と**「ターミナル開発スイート」**の 2 パートに分かれています。OS インストール直後から日々の主力開発環境を仕上げるまでの導線に沿って進みます。
 
 ### 第 1 部 · デスクトップ基礎とエンドツーエンドのビジュアル統一（#1〜#5）
 
@@ -152,17 +153,18 @@ Linux デスクトップのカスタマイズで最も怖いのは、「いじ�
 | 04 | [ターミナル CLI、Qt5 の統一、VS Code／Cursor・Chrome のダーク一体化](/ja/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | **アプリエコシステム層**：`sudo` 不要で `eza` / `bat` / `btop` / `fastfetch` のモダン CLI 群を導入；`qt5ct` + `Fusion` + 21 カラースロット + 角丸 QSS で Qt5 アプリの違和感を解消（`fastfetch` での整合性確認）；VS Code & Cursor のコメントを壊さず `Catppuccin Mocha` とリガチャを非破壊同期；**Chrome のメモリ上書きを防ぐ**オフライン安全スクリプト `apply-chrome-theme.sh`（`--restore` 付き） | ✅ 公開済み |
 | 05 | [GRUB・Plymouth・GDM からロック画面までのフルループ構築](/ja/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | **起動・ロック画面層**：GRUB `Tela` テーマ導入（**11MB の progressive JPEG で描画失敗する落とし穴**を回避し、Pillow で輝度を落とした `246 KB` baseline JPEG へ変換）；Plymouth `bgrt` のミニマルダーク遷移；**非破壊 GDM カスタマイズ**（`.gresource` 再ビルド + `update-alternatives` + `gdm` 権限分離）；Bash の `set -euo pipefail` 下で `trap RETURN` が未定義変数エラーを起こす罠の解説；ロック画面のシームレスな統合 + **全体ロールバック早見表と 2 台再現チェックリスト** | ✅ 公開済み |
 
-### 第 2 部 · ターミナル開発スイート（#6、順次拡充予定）
+### 第 2 部 · ターミナル開発スイート（#6〜#7）
 
 | # | 記事タイトル | 対象レイヤーと主なエンジニアリングポイント | 状態 |
 | :-: | :--- | :--- | :-: |
-| 06 | [Ubuntu vimplus インストール・設定ガイド](/ja/2026/04/01/linux-tools/vimplus-setup/) | **ターミナル C/C++ IDE 層**：`vimplus` の基本フレームワークとキーバインドを土台に、カスタムプラグイン設定で旧来の YCM を `coc.nvim` + `clangd` へ置き換え、さらに `markdown-preview.nvim` + `glow` によるターミナル向け Markdown プレビューを統合 | ✅ 公開済み |
+| 06 | [Ubuntu vimplus インストール・設定ガイド](/ja/2026/04/01/linux-tools/vimplus-setup/) | **ターミナル C/C++ IDE 層**：`vimplus` を非侵襲で改造し、旧来の YCM を `coc.nvim` + `clangd` へ置き換え。補完・ジャンプ・ホバー・リネームを整え、`<F7>/<F8>` ブラウザと `glow` ターミナルのデュアルモード Markdown プレビューを統合 | ✅ 公開済み |
+| 07 | [Neovim へ移行せずに実現：定番 Vim 9 + vimplus を非侵襲でモダンなダークすりガラス調エディタに改造する](/ja/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **ターミナルエディタ外観・性能層**：3 つのユーザーカスタムファイルのみを編集し、`Catppuccin Mocha` の階層透過、角丸ダーク不透明な `coc.nvim` フローティングウィンドウ、角丸カプセル型 Airline、Vim 9 ネイティブ `leadmultispace` インデントガイド、約 130ms コールドスタート、2MB 超 Buffer 単位の大容量ファイルフリーズ防止保護を実装 | ✅ 公開済み |
 
 ---
 
 ## 読み方と再現の進め方
 
-- **Ubuntu を新規インストールしたばかりで、主力開発ワークステーションを一から揃えたい方**：`#1 → #2 → #3 → #4 → #5` の順に進めるのがおすすめです。まず GNOME 拡張とウィンドウ操作の基盤を整え、次にデスクトップ外観、フォントと IME、アプリエコシステム、起動〜ロック画面のフルループを構築し、最後に `#5` 末尾の 2 台再現チェックリストで総点検します。ターミナル上で C/C++ 開発を行う場合は `#6 vimplus` まで進めてください。
+- **Ubuntu を新規インストールしたばかりで、主力開発ワークステーションを一から揃えたい方**：`#1 → #2 → #3 → #4 → #5` の順に進めるのがおすすめです。まず GNOME 拡張とウィンドウ操作の基盤を整え、次にデスクトップ外観、フォントと IME、アプリエコシステム、起動〜ロック画面のフルループを構築し、最後に `#5` 末尾の 2 台再現チェックリストで総点検します。ターミナル上でコードを書くスタイルであれば、続けて `#6 vimplus` と `#7 Vim 9 外観・性能編` まで揃えてください。
 - **手元の特定トラブルだけをピンポイントで解決したい方**：最初から順番に辿る必要はありません。症状に合わせて該当記事へ直接ジャンプできます。
   - **OS 導入直後に入れるべき拡張機能を知りたい、X11/Wayland の選び方や GNOME のメモリ消費を抑えたい** → [#1](/ja/2026/04/02/linux-tools/gnome-setup/) へ。
   - **Nautilus と Nemo でブラーの濃さが違う、22.04 で Nautilus にブラーが効かない、またはトップバーに残像が出る** → [#2](/ja/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) の `WM_CLASS` 大文字・小文字判定、X11 色深度、`hacks-level=3` 解説へ。
@@ -170,9 +172,10 @@ Linux デスクトップのカスタマイズで最も怖いのは、「いじ�
   - **Qt5 アプリだけ白背景で浮いてしまう、Chrome の `Preferences` を直接編集しても再起動で元に戻る** → [#4](/ja/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) の `qt5ct` カラーパレット設定とオフラインスクリプトへ。
   - **GRUB の高解像度壁紙で画面が真っ黒になる、GDM をカスタマイズしたいが OS 更新で壊したくない、シェルスクリプトの `trap RETURN` で未定義変数エラーが出る** → [#5](/ja/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) へ。
   - **YCM のローカルビルドなしで Vim の C/C++ + Markdown 環境を手早く構築したい** → [#6](/ja/2026/04/01/linux-tools/vimplus-setup/) へ。
+  - **Neovim へ移行せず、定番の Vim 9 + `vimplus` を Catppuccin ダークすりガラス調に仕上げつつ大容量ファイルでのフリーズも防ぎたい** → [#7](/ja/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) へ。
 
 👉 基礎編から始める：[Ubuntu 22.04 GNOME デスクトップ環境構築・設定ガイド](/ja/2026/04/02/linux-tools/gnome-setup/) ｜ エンドツーエンド発展編へ進む：[デスクトップのビジュアル基盤、すりガラス調ブラーと 2 つのファイルマネージャーの落とし穴](/ja/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)
 
 ---
 
-*更新履歴：2026-12-03 本連載を「Ubuntu 開発ワークステーション構築」へ拡充し、GNOME 基本設定（#1）および vimplus ターミナル開発環境（#6）を統合しました。全 6 回の本文はすべて実機で動作検証済みです。*
+*更新履歴：2026-12-04 第 7 回「Vim 9 + vimplus ダークすりガラス調カスタマイズ＆パフォーマンス最適化」を新規追加し、あわせて第 6 回 vimplus ガイドを刷新しました。全 7 回の本文はすべて実機で動作検証済みです。*

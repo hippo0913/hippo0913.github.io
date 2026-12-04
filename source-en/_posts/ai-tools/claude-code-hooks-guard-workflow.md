@@ -331,4 +331,5 @@ Keep three principles in mind when writing Hooks:
 
 - Index: [Claude Code in Practice · Series Index](/en/2026/04/07/ai-tools/claude-code-advanced-series-index/)
 - Previous: [Building Your Own Claude Code Status Line: Anatomy of a Shell Script](/en/2026/04/17/ai-tools/claude-code-custom-statusline/)
+- Next: [Understanding RAG: How Retrieval-Augmented Generation Gives AI External Memory](/en/2026/04/07/ai-tools/what-is-rag/)
 - Further Reading: [Google Antigravity (AGY) Field Guide · Series Index](/en/2026/11/28/antigravity/antigravity-series-index/)

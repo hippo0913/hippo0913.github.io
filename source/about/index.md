@@ -1,7 +1,7 @@
 ---
 title: 关于
 date: 2026-03-11 13:27:23
-updated: 2026-11-30 21:30:00
+updated: 2026-12-04 10:15:00
 ---
 
 ## 关于我
@@ -37,26 +37,11 @@ updated: 2026-11-30 21:30:00
 
 ## 专栏与资源导航
 
-### [Google Antigravity（AGY）工程化实战 · 目录](/2026/11/28/antigravity/antigravity-advanced-series-index/)
-
-不讲官方说明书，专门记录把 `agy` CLI 落到日常多仓库、SSH、重型 MCP、多会话并发控制与跨机备份环境里的工程化脚本、配置取舍与踩坑复盘。共 6 篇。
-
-### [Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)
-
-以 `agy` CLI 为主，系统梳理 Antigravity 2.0、IDE、Python SDK、定制化扩展与多 Agent 编排的实测经验，配有架构图、流程图与终端演示。已完结，共 15 篇。
-
-### [Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
-
-真实项目实战、避坑复盘与日常使用心法。适合已经上手 Claude Code、希望把工具真正融入开发流并提升稳定性的开发者。已完结，共 10 篇。
-
-### [Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
-
-官方文档精读 + 实践对照，从基础操作到 Hooks、Skills、Subagents、MCP 与 Agent Harness 系统梳理。已完结，共 32 篇。
+{% series_directory %}
 
 ### 更多入口
 
 - **[学习资源与 AI Agent 一手工程资料汇总](/claude-code-resources/)**：整理官方文档、Anthropic Engineering / Research / Cookbook 等高质量一手资料
-- **Linux 开发环境配置**：[Vim 开发环境配置指南（vimplus）](/2026/04/01/linux-tools/vimplus-setup/) · [Ubuntu GNOME 桌面美化与效率配置](/2026/04/02/linux-tools/gnome-setup/)
 
 ## 联系方式
 

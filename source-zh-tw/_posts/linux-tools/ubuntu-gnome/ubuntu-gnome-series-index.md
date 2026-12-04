@@ -1,7 +1,7 @@
 ---
 title: Ubuntu 開發工作站建置實戰 · 目錄
 date: 2026-12-03 18:00:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-04 10:25:00
 tags:
   - Linux 環境
 categories:
@@ -9,7 +9,7 @@ categories:
 series: ubuntu-gnome
 series_index: 0
 sticky: 5
-description: Ubuntu 22.04 / 24.04 主力開發工作站從零建置 6 篇連載目錄：涵蓋 GNOME 基礎設定、暗色霧面玻璃全鏈路美化、字型/輸入法/終端機/Qt5/編輯器/Chrome 工程統一、GRUB 到鎖定畫面閉環，以及 vimplus + clangd 終端機開發環境。
+description: Ubuntu 22.04 / 24.04 主力開發工作站從零建置連載目錄：涵蓋 GNOME 基礎設定、暗色霧面玻璃全鏈路美化、字型/輸入法/終端機/Qt5/編輯器/Chrome 工程統一、GRUB 到鎖定畫面閉環，以及 Vim 9 + vimplus 終端機 IDE 與毛玻璃美化調優。
 cover: /img/ubuntu-gnome/series-cover.webp
 ---
 
@@ -20,7 +20,7 @@ cover: /img/ubuntu-gnome/series-cover.webp
 - GTK 應用程式好不容易統一了，打開 Qt5 軟體、終端機工具和瀏覽器卻又風格各異；
 - 桌面再精緻，重新開機那一刻先跳出刺眼的預設 GRUB、紫色 GDM 登入頁和割裂的鎖定畫面背景，整體感瞬間破功。
 
-這套 **Ubuntu 開發工作站建置實戰**（共 6 篇正文）就是一次圍繞**「從零建置一台主力 Linux 開發機：基礎建設 + 全鏈路視覺統一 + 底層工程排錯 + 終端機開發套件 + 可重現可還原」**的完整復盤：基於 **Ubuntu 22.04 LTS** 與 **Ubuntu 24.04 LTS** 雙機實測，既涵蓋新裝桌面後的 GNOME 擴充功能與視窗習慣初始化、**深色霧面玻璃（Dark Frosted Glass）+ 日落海島冷暖晝夜視覺**全鏈路閉環，也包含基於 `vimplus` + `coc.nvim` + `clangd` 的終端機 C/C++ 開發環境建置，所有關鍵改動都留有備份與 `--restore` 一鍵還原方案。
+這套 **Ubuntu 開發工作站建置實戰**（共 7 篇正文）就是一次圍繞**「從零建置一台主力 Linux 開發機：基礎建設 + 全鏈路視覺統一 + 底層工程排錯 + 終端機開發套件 + 可重現可還原」**的完整復盤：基於 **Ubuntu 22.04 LTS** 與 **Ubuntu 24.04 LTS** 雙機實測，既涵蓋新裝桌面後的 GNOME 擴充功能與視窗習慣初始化、**深色霧面玻璃（Dark Frosted Glass）+ 日落海島冷暖晝夜視覺**全鏈路閉環，也包含基於經典 Vim 9 + `vimplus` + `coc.nvim` + `clangd` 的終端機開發套件建置與暗色毛玻璃視覺／效能最佳化，所有關鍵改動都留有備份與一鍵還原方案。
 
 <!-- more -->
 
@@ -50,7 +50,8 @@ cover: /img/ubuntu-gnome/series-cover.webp
 | **Plymouth** | 開機過渡動畫 | 極簡暗黑原生 `bgrt`（主機板 Logo + 暗色載入圈）+ `update-initramfs -u`，腳本支援 `--keep-plymouth` 與 `--restore` | [#5](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **GDM** | 系統登入介面 | 解包 Yaru 重編獨立 `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource`，經 `update-alternatives`（優先權 `50`）無損掛載 + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **鎖定畫面** | 工作階段鎖定閉環 | `unlockDialogBackground`（指向 `twilight-island-sea.jpg`）+ `Blur my Shell` 鎖定畫面模糊（`blur=true`） | [#5](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
-| **終端機 Vim IDE** | C/C++ 與 Markdown | `vimplus` 框架打底 + `coc.nvim` + `clangd` 取代 YCM + `markdown-preview.nvim` / `glow` | [#6](/zh-tw/2026/04/01/linux-tools/vimplus-setup/) |
+| **終端機 Vim IDE** | C/C++ 與 Markdown 基座 | `vimplus` 框架打底 + `coc.nvim` + `clangd` 取代 YCM + `<F7>/<F8>` 瀏覽器與 `glow` 終端機雙模式預覽 | [#6](/zh-tw/2026/04/01/linux-tools/vimplus-setup/) |
+| **Vim 9 美化與效能** | 暗色毛玻璃與大檔案防卡死 | 零侵入三檔案方案：`Catppuccin Mocha` 透底 + `#1e1e2e` 圓角實底浮窗 + 膠囊 Airline + Vim 9 原生縮排線 + ~130ms 冷啟動 + >2MB Buffer 級降級 | [#7](/zh-tw/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) |
 
 ---
 
@@ -138,9 +139,9 @@ flowchart TD
 
 ---
 
-## 6 篇正文連載目錄
+## 7 篇正文連載目錄
 
-本專欄共 6 篇正文，分為**「桌面基礎與全鏈路視覺」**和**「終端機開發套件」**兩大模組，按從零裝機到日常主力開發的動線遞進展開：
+本專欄共 7 篇正文，分為**「桌面基礎與全鏈路視覺」**和**「終端機開發套件」**兩大模組，按從零裝機到日常主力開發的動線遞進展開：
 
 ### 第一部分 · 桌面基礎與全鏈路視覺（#1～#5）
 
@@ -152,27 +153,29 @@ flowchart TD
 | 04 | [終端機 CLI、Qt5 消除割裂、VS Code/Cursor 與 Chrome 一體化](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | **應用生態層**：免 `sudo` 部署 `eza` / `bat` / `btop` / `fastfetch` 現代終端機套件；`qt5ct` + `Fusion` + 21 色槽 + 圓角 QSS 抹平 Qt5 割裂（`fastfetch` 對齊驗收）；VS Code & Cursor 保留註解無損同步 `Catppuccin Mocha` 與程式連字；**防 Chrome 記憶體覆寫**的離線安全腳本 `apply-chrome-theme.sh`（附 `--restore`） | ✅ 已發布 |
 | 05 | [GRUB、Plymouth、GDM 到鎖定畫面的全鏈路閉環](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | **開機與鎖定畫面層**：GRUB `Tela` 佈景主題替換（避開 **11MB progressive JPEG 渲染失敗**，Pillow 調暗轉 `246 KB` baseline JPEG）；Plymouth `bgrt` 極簡暗黑過渡；**無損 GDM 客製化**（重編 `.gresource` + `update-alternatives` + `gdm` 權限隔離）；剖析 Bash `set -euo pipefail` 下 `trap RETURN` 區域變數報錯陷阱；鎖定畫面無縫閉環 + **全域還原速查矩陣與雙機復刻總檢表** | ✅ 已發布 |
 
-### 第二部分 · 終端機開發套件（#6，持續擴充）
+### 第二部分 · 終端機開發套件（#6～#7）
 
 | # | 文章 | 解決的層級與核心工程要點 | 狀態 |
 | :-: | :--- | :--- | :-: |
-| 06 | [Ubuntu vimplus 安裝設定指南](/zh-tw/2026/04/01/linux-tools/vimplus-setup/) | **終端機 C/C++ IDE 層**：基於 `vimplus` 基礎框架與按鍵配置，透過自訂外掛設定接入 `coc.nvim` + `clangd` 取代老舊 YCM，並整合 `markdown-preview.nvim` + `glow` 終端機文件預覽 | ✅ 已發布 |
+| 06 | [Ubuntu vimplus 安裝設定指南](/zh-tw/2026/04/01/linux-tools/vimplus-setup/) | **終端機 C/C++ IDE 層**：零侵入改造 `vimplus`，以 `coc.nvim` + `clangd` 取代老舊 YCM，配齊補全／跳轉／懸停／重新命名，並整合 `<F7>/<F8>` 瀏覽器與 `glow` 終端機雙模式 Markdown 預覽 | ✅ 已發布 |
+| 07 | [不遷 Neovim：零侵入將經典 Vim 9 + vimplus 改造成現代暗色毛玻璃編輯器](/zh-tw/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **終端機編輯器視覺與效能層**：僅改 3 個使用者自訂檔案，落地 `Catppuccin Mocha` 分層透底、圓角深色實底 `coc.nvim` 浮窗、圓角膠囊 Airline、Vim 9 原生 `leadmultispace` 縮排線、~130ms 冷啟動與 >2MB Buffer 級大檔案防卡死保護 | ✅ 已發布 |
 
 ---
 
 ## 閱讀與復刻建議
 
-- **剛裝完 Ubuntu，想從零配齊整套主力開發工作站**：按 `#1 → #2 → #3 → #4 → #5` 順序推進，先建置好 GNOME 擴充功能與視窗習慣，再打通桌面視覺、字型輸入法、應用生態和開關機閉環，最後用 `#5` 末尾的雙機總檢表逐項驗收；如果習慣在終端機寫 C/C++，繼續補齊 `#6 vimplus`。
+- **剛裝完 Ubuntu，想從零配齊整套主力開發工作站**：按 `#1 → #2 → #3 → #4 → #5` 順序推進，先建置好 GNOME 擴充功能與視窗習慣，再打通桌面視覺、字型輸入法、應用生態和開關機閉環，最後用 `#5` 末尾的雙機總檢表逐項驗收；如果習慣在終端機寫程式碼，繼續補齊 `#6 vimplus` 與 `#7 Vim 9 美化效能篇`。
 - **只想單點解決手邊某個頑固 Bug**：完全不必從頭照抄，可以直接按症狀跳到對應章節：
   - **剛裝完系統不知裝哪些擴充功能、X11/Wayland 怎麼選、GNOME 記憶體佔用高** → 直奔 [#1](/zh-tw/2026/04/02/linux-tools/gnome-setup/)；
   - **Nautilus 和 Nemo 毛玻璃深淺不一、22.04 上 Nautilus 根本不模糊或頂部列有殘影** → 直奔 [#2](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) 的 `WM_CLASS` 大小寫、X11 色深與 `hacks-level=3` 排錯；
   - **改了 `fonts.conf` 用 `<alias>` 卻死活還是回落 `Noto Sans CJK SC` / 彩色 Emoji 變空白 / Chrome `Ctrl+C` 或 `Win+D` 失靈** → 直奔 [#3](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/)；
   - **Qt5 軟體依然白底刺眼、直接改 Chrome `Preferences` 重新啟動就被還原** → 直奔 [#4](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) 的 `qt5ct` 色盤方案與離線腳本；
   - **GRUB 換完高解析度桌布黑畫面、想改 GDM 又怕系統更新炸掉、Shell 腳本 `trap RETURN` 報未繫結變數** → 直奔 [#5](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/)；
-  - **想快速建置一套免編譯 YCM 的 Vim C/C++ + Markdown 環境** → 直奔 [#6](/zh-tw/2026/04/01/linux-tools/vimplus-setup/)。
+  - **想快速建置一套免編譯 YCM 的 Vim C/C++ + Markdown 環境** → 直奔 [#6](/zh-tw/2026/04/01/linux-tools/vimplus-setup/)；
+  - **不想遷 Neovim，想把經典 Vim 9 + `vimplus` 改成 Catppuccin 暗色毛玻璃並防止大檔案卡死** → 直奔 [#7](/zh-tw/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/)。
 
 👉 從基礎篇開始：[Ubuntu 22.04 GNOME 桌面環境設定指南](/zh-tw/2026/04/02/linux-tools/gnome-setup/) ｜ 或直接進入全鏈路進階：[桌面視覺基座、毛玻璃與雙檔案總管排錯](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)
 
 ---
 
-*更新紀錄：2026-12-03 專欄升級為「Ubuntu 開發工作站建置實戰」，收編 GNOME 基礎設定（#1）與 vimplus 終端機開發環境（#6），全系列共 6 篇正文，均經實機驗證。*
+*更新紀錄：2026-12-04 新增第 7 篇「Vim 9 + vimplus 暗色毛玻璃美化與效能最佳化」並同步升級第 6 篇 vimplus 指南，全系列共 7 篇正文，均經實機驗證。*
