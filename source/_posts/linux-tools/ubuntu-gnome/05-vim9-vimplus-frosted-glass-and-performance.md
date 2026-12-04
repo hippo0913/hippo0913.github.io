@@ -1,7 +1,7 @@
 ---
 title: 不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器
 date: 2026-12-04 10:25:00
-updated: 2026-12-04 10:25:00
+updated: 2026-12-04 11:05:00
 tags:
   - Linux 环境
 categories:
@@ -211,8 +211,10 @@ augroup END
 4. **为什么用 Vim 9 原生 `leadmultispace` 替代 `indentLine`，且 `ttimeoutlen=10`？**
    - `indentLine` 基于 `conceal` 机制重写缓冲区渲染，既容易干扰 JSON/Markdown 引号显示，在大文件滚动时也会拖慢重绘；Vim 9 原生 `listchars=...,leadmultispace:│\ \ \ ` 由 C 内核直接绘制，零插件、零卡顿、不破坏文本；
    - `vimplus` 默认可能使用默认键码超时或 `0`，设成 `ttimeoutlen=10` 既能消除按 `Esc` 退出插入模式的肉眼延迟，又比 `0` 更稳妥（避免在 SSH / tmux 高抖动链路下误拆方向键转义序列）。
-5. **为什么大文件钩子不能简单写 `syntax off`？**
-   网上传得最广的大文件一行流常写 `autocmd BufReadPre * ... | syntax off | setlocal eventignore+=FileType`——这里其实有两个暗坑：`syntax off` 是**全局**关闭语法高亮，且 `eventignore` 是**全局**选项而非窗口/Buffer 局部选项，结果你看完一个 5MB 日志后再在同一个 Vim 里打开 `.cpp` 代码，语法高亮和文件类型识别全丢了。上面的三段式钩子只在读入瞬间屏蔽 `FileType,Syntax` 并在 `BufReadPost/BufEnter` 立刻还原 `&eventignore`，同时在切回正常 Buffer 时恢复窗口级 `wrap`/`list`/`cursorline`，真正做到**大文件秒开、小文件零副作用**。
+5. **为什么大文件钩子不能简单写 `syntax off`，也不能只在 `BufReadPre` 设 `filetype=largefile`？**
+   - 网上传得最广的大文件一行流常写 `autocmd BufReadPre * ... | setlocal eventignore+=FileType foldmethod=manual noswapfile | syntax off`——这里其实有两个全局暗坑：`eventignore` 是纯全局选项，`setlocal eventignore+=FileType` 实际会永久修改全局 `&eventignore`，导致同实例后续打开的小文件不再触发 `FileType`；而 `syntax off` 会直接关掉整个 Vim 实例的语法高亮。
+   - 此外，如果仅仅去掉 `eventignore` 和 `syntax off`、只在 `BufReadPre` 里写 `setlocal filetype=largefile`，在 Vim 内核 `readfile()` 中 `did_filetype` 会在进入 `BufRead` 时被重置，`filetypedetect` 依然会触发 `*.cpp -> setf cpp`，进而让 `tagbar` 对几 MB 的 `.cpp` 同步调用 `ctags` 导致卡死。
+   - 上面的三段式钩子注册在 `~/.vimrc.custom.config` 中，执行顺序恰好位于 **`filetypedetect` 之后、`coc_nvim` 与 `TagbarAutoCmds` 之前**：`BufReadPre` 仅在读入瞬间屏蔽 `FileType,Syntax`；`BufReadPost / BufWinEnter`（加 `BufEnter` 兜底）第一时间恢复全局 `&eventignore`，同时对大文件落地 `noautocmd setlocal filetype=largefile` + `syntax=OFF` 让 `coc.nvim` 与 `tagbar` `0ms` 跳过，并用窗口脏标记 `w:large_file_win_dirty = 1` 在切回普通小文件时自动执行 `setlocal foldmethod< wrap< list< cursorline<` 完整还原窗口局部选项——真正做到**大文件秒开、小文件零副作用**。
 
 ---
 
@@ -288,16 +290,14 @@ vim --startuptime /tmp/vim-startup.log +q && tail -n 15 /tmp/vim-startup.log
 catppuccin_mocha 1 1 0
 ```
 
-### 3. >2MB 大文件 Buffer 级隔离实测
+### 3. >2MB 大文件 Buffer 级隔离双机实测
 
-顺手造一个 4.6MB 的测试日志，在**同一个 Vim 进程**里先开大日志、再切到一个正常 `.cpp` 文件，验证状态是否严格隔离：
+在 **Ubuntu 22.04** 与 **Ubuntu 24.04** 两台实机上，分别构造 3MB+ 超大 `.cpp` 与普通小 `.cpp`，覆盖 `:edit large.cpp -> :edit small.cpp` 以及命令行直开 `vim large.cpp -> :edit small.cpp` 两种路径，实测结果完全一致：
 
-```text
-BIG:   ft=largefile syn=OFF coc=0 ei= list=0 ul=-1
-SMALL: ft=cpp       syn=cpp coc=1 ei= list=1 ul=1000
-```
-
-可以看到：大文件准确命中降级（关闭 `syntax`、`coc.nvim`、`list` 与撤销历史 `undolevels=-1`），而随后打开的 `.cpp` 文件完整保留 `filetype=cpp`、`syntax=cpp`、`coc=1`、`list=1` 与 `undolevels=1000`，且全局 `&eventignore` 干净归空。
+| 实测环境 | 测试样本 | 大文件加载状态 | 同窗口切回小 `.cpp` 状态 |
+| :--- | :--- | :--- | :--- |
+| **Ubuntu 22.04** + Vim 9.2 + `coc.nvim` + `tagbar` | `3.2MB`（38,000 行）`.cpp` → `88B` `.cpp` | **`0.0337s`（33.7ms 秒开）**<br>`b:large_file=1`、`b:coc_enabled=0`、`ft=largefile`、`syn=OFF`、`synID=`（空）、`ul=-1`、`foldmethod=manual`、`list=0`、`cursorline=0` | `b:large_file=0`、`ft=cpp`、`syn=cpp`；语法高亮组完整生效（`#include → cInclude`、`int → cType`、字符串 `→ cppString`）；`list=1`、`cursorline=1` 自动还原；`&g:eventignore` 为空且 `g:syntax_on=1` |
+| **Ubuntu 24.04** + Vim 9.1 + `YouCompleteMe` | `3.3MB`（100,000 行）`.cpp` → 小 `.cpp` | `ft=largefile`、`syn=OFF`、跳过重型解析秒开 | `ft=cpp`、`syn=cpp`、`cInclude`/`cType` 高亮与 `list=1` 完整还原，零全局残留 |
 
 ---
 
@@ -326,7 +326,7 @@ cp -a ~/.local/share/vim-beautify-backup/.vimrc.custom.config ~/.vimrc.custom.co
 cp -a ~/.local/share/vim-beautify-backup/coc-settings.json ~/.vim/coc-settings.json
 ```
 
-到这里，整个 **Ubuntu 开发工作站搭建实战** 专栏就彻底走通了——从按下电源键的暗色 GRUB / Plymouth / GDM、桌面磨砂玻璃与双文件管理器一致性、中英等宽字体与输入法、现代 CLI / Qt5 / 编辑器 / Chrome 一体化，一直到终端里 130ms 秒开的 Catppuccin Mocha 毛玻璃 Vim 9，整台 Linux 开发机从里到外再无割裂感。
+到这里，经典 Vim 9 + `vimplus` 在视觉和性能上都彻底对齐了桌面暗色毛玻璃体系。如果你还希望把日常离不开的 **VS Code / Cursor 细节精修、零插件 `tmux` 胶囊状态栏（含 Vim 真彩色与 LSP 波浪线透传）、`git-delta` / `fzf` / `fd` / `zoxide` 终端效率链，以及 Typora / Guake / gedit** 一并拉齐到同一套 `Catppuccin Mocha` 语言，可以继续看下一篇收官实战 👉 [Ubuntu 常用开发软件全链路美化与效率对齐：VS Code / Cursor / tmux / Git Delta / fzf / Typora 一站式实战](/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/)。
 
 ---
 
@@ -342,3 +342,4 @@ cp -a ~/.local/share/vim-beautify-backup/coc-settings.json ~/.vim/coc-settings.j
 | `#5` | [从电源键到锁屏全链路闭环：GRUB、Plymouth、GDM 无损美化与一键回滚](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | GRUB baseline JPEG、Plymouth bgrt、无损 GDM 与全局回滚矩阵 |
 | `#6` | [Ubuntu vimplus 安装配置指南](/2026/04/01/linux-tools/vimplus-setup/) | 零侵入改造 vimplus：coc.nvim + clangd、完整 LSP 键位与双模式 Markdown 预览 |
 | **`#7`** | **[不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器](/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/)**（当前篇） | **Catppuccin Mocha 透底、实底圆角浮窗、胶囊状态栏、Vim 9 原生缩进线与 Buffer 级大文件优化** |
+| `#8` | [Ubuntu 常用开发软件全链路美化与效率对齐：VS Code / Cursor / tmux / Git Delta / fzf / Typora 一站式实战](/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | VS Code/Cursor 精修、零插件 tmux 胶囊状态栏、delta/fzf/fd/zoxide 效率链与 Typora/Guake/gedit 收口 |

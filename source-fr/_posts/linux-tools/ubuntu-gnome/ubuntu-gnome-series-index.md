@@ -1,7 +1,7 @@
 ---
 title: "Configuration Poste Ubuntu — Sommaire"
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 10:25:00
+updated: 2026-12-04 11:05:00
 tags:
   - Environnement Linux
 categories:
@@ -9,7 +9,7 @@ categories:
 series: ubuntu-gnome
 series_index: 0
 sticky: 5
-description: "Sommaire de la série pour monter de zéro un poste de développement principal sous Ubuntu 22.04 / 24.04 : bases GNOME, personnalisation complète en verre dépoli sombre, harmonisation polices/IME/terminal/Qt5/éditeurs/Chrome, boucle de GRUB à l'écran de verrouillage, ainsi que l'IDE terminal Vim 9 + vimplus et son optimisation visuelle en verre dépoli."
+description: "Sommaire de la série pour monter de zéro un poste de développement principal sous Ubuntu 22.04 / 24.04 : bases GNOME, personnalisation complète en verre dépoli sombre, harmonisation polices/IME/terminal/Qt5/éditeurs/Chrome, boucle de GRUB à l'écran de verrouillage, ainsi que la chaîne complète d'esthétique et de productivité pour Vim 9, VS Code/Cursor, tmux, delta/fzf/zoxide et Typora."
 cover: /img/ubuntu-gnome/series-cover.webp
 ---
 
@@ -20,7 +20,7 @@ J'avais déjà rédigé un guide plutôt introductif, [Guide de configuration de
 - une fois les applications GTK enfin harmonisées, les programmes Qt5, les outils en ligne de commande et le navigateur continuent chacun de jouer leur propre partition ;
 - aussi soigné soit le bureau, au premier redémarrage apparaissent un menu GRUB par défaut agressif, un écran de connexion GDM violet et un écran de verrouillage incohérent : toute l'impression d'unité s'effondre instantanément.
 
-Cette série **Configuration Poste Ubuntu** (7 articles complets) est un retour d'expérience intégral autour d'un objectif précis : **« bâtir de zéro un poste de développement Linux principal : socle système + cohérence visuelle de bout en bout + résolution des pièges bas niveau + suite de développement terminal + reproductibilité et rollback »**. Testée en conditions réelles sur **Ubuntu 22.04 LTS** et **Ubuntu 24.04 LTS**, elle couvre aussi bien l'initialisation des extensions GNOME et des comportements de fenêtres après installation que la boucle visuelle complète **verre dépoli sombre (Dark Frosted Glass) + thème jour/nuit île au coucher du soleil**, ainsi que la mise en place d'une suite de développement terminal basée sur Vim 9 + `vimplus` + `coc.nvim` + `clangd` avec son optimisation visuelle en verre dépoli sombre et ses réglages de performances. Chaque modification critique dispose de sauvegardes dédiées et d'un retour arrière en une commande.
+Cette série **Configuration Poste Ubuntu** (8 articles complets) est un retour d'expérience intégral autour d'un objectif précis : **« bâtir de zéro un poste de développement Linux principal : socle système + cohérence visuelle de bout en bout + résolution des pièges bas niveau + suite terminal et outils de développement quotidiens + reproductibilité et rollback »**. Testée en conditions réelles sur **Ubuntu 22.04 LTS** et **Ubuntu 24.04 LTS**, elle couvre aussi bien l'initialisation des extensions GNOME et des comportements de fenêtres après installation que la boucle visuelle complète **verre dépoli sombre (Dark Frosted Glass) + thème jour/nuit île au coucher du soleil**, ainsi que l'harmonisation esthétique et de productivité de bout en bout pour Vim 9 + `vimplus`, VS Code / Cursor / `tmux` / `git-delta` / `fzf` / `zoxide` / Typora / Guake / gedit. Chaque modification critique dispose de sauvegardes dédiées et d'un retour arrière en une commande.
 
 <!-- more -->
 
@@ -51,7 +51,8 @@ Voici d'emblée l'inventaire complet de la configuration retenue en production, 
 | **GDM** | Écran de connexion système | Extraction de Yaru et recompilation d'un `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource` autonome, monté sans modification destructrice via `update-alternatives` (priorité `50`) + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/fr/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **Écran de verrouillage** | Boucle de verrouillage de session | `unlockDialogBackground` (pointant vers `twilight-island-sea.jpg`) + flou d'écran de verrouillage `Blur my Shell` (`blur=true`) | [#5](/fr/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **IDE Vim en terminal** | Socle C/C++ et Markdown | Base `vimplus` + `coc.nvim` + `clangd` en remplacement de YCM + aperçu bimode navigateur `<F7>/<F8>` et terminal `glow` | [#6](/fr/2026/04/01/linux-tools/vimplus-setup/) |
-| **Esthétique et performances Vim 9** | Verre dépoli sombre et protection gros fichiers | Approche non intrusive en 3 fichiers : fond transparent `Catppuccin Mocha` + popups opaques arrondis `#1e1e2e` + Airline en pilules + guides d'indentation natifs Vim 9 + démarrage à froid ~130 ms + dégradation par buffer >2 Mo | [#7](/fr/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) |
+| **Esthétique et performances Vim 9** | Verre dépoli sombre et protection gros fichiers | Approche non intrusive en 3 fichiers : fond transparent `Catppuccin Mocha` + popups opaques arrondis `#1e1e2e` + Airline en pilules + guides d'indentation natifs Vim 9 + démarrage à froid ~130 ms + dégradation par buffer >2 Mo (ouverture en 33,7 ms) | [#7](/fr/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) |
+| **Harmonisation des outils de dev** | IDE / tmux / Git / outils légers | Finitions VS Code & Cursor et alignement `clangd` sur les deux machines, barre d'état `tmux` native en pilules sans plugin (couleurs vraies / soulignements ondulés / presse-papiers double canal), chaîne de productivité `delta` / `fzf` / `fd` / `zoxide` / `bat` et harmonisation Typora / Guake / gedit | [#8](/fr/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) |
 
 ---
 
@@ -139,9 +140,9 @@ Le principal risque lorsqu'on personnalise un bureau Linux, c'est qu'une fausse 
 
 ---
 
-## Sommaire des 7 articles de la série
+## Sommaire des 8 articles de la série
 
-Cette série comporte 7 articles, répartis en deux grands blocs — **« Socle bureau et cohérence visuelle de bout en bout »** et **« Suite de développement terminal »** — conçus pour être suivis dans l'ordre, de l'installation fraîche jusqu'au poste de travail quotidien :
+Cette série comporte 8 articles, répartis en deux grands blocs — **« Socle bureau et cohérence visuelle de bout en bout »** et **« Suite terminal et outils de développement »** — conçus pour être suivis dans l'ordre, de l'installation fraîche jusqu'au poste de travail quotidien :
 
 ### Partie 1 · Socle bureau et cohérence visuelle de bout en bout (#1 à #5)
 
@@ -153,18 +154,19 @@ Cette série comporte 7 articles, répartis en deux grands blocs — **« Socle 
 | 04 | [CLI terminal, harmonisation Qt5, VS Code/Cursor et intégration sombre de Chrome](/fr/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | **Écosystème applicatif** : déploiement sans `sudo` de la suite terminal moderne `eza` / `bat` / `btop` / `fastfetch` ; unification de Qt5 via `qt5ct` + `Fusion` + palette 21 couleurs + QSS arrondi (validé côte à côte avec `fastfetch`) ; synchronisation sans perte de `Catppuccin Mocha` et des ligatures dans VS Code & Cursor en préservant les commentaires ; script hors ligne `apply-chrome-theme.sh` (avec `--restore`) **évitant l'écrasement en mémoire par Chrome** | ✅ Publié |
 | 05 | [Boucle complète de GRUB, Plymouth et GDM jusqu'à l'écran de verrouillage](/fr/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | **Démarrage et verrouillage** : thème GRUB `Tela` (éviter **l'échec de rendu d'un JPEG progressif de 11 Mo** grâce à une conversion Pillow en JPEG baseline assombri de `246 KB`) ; transition sombre minimaliste Plymouth `bgrt` ; **personnalisation non destructive de GDM** (recompilation `.gresource` + `update-alternatives` + isolation des permissions `gdm`) ; décorticage du piège `trap RETURN` avec variables locales sous Bash `set -euo pipefail` ; boucle fluide sur l'écran de verrouillage + **matrice globale de rollback et liste de contrôle complète sur deux machines** | ✅ Publié |
 
-### Partie 2 · Suite de développement terminal (#6 à #7)
+### Partie 2 · Suite terminal et outils de développement (#6 à #8)
 
 | # | Article | Couche adressée et points d'ingénierie clés | Statut |
 | :-: | :--- | :--- | :-: |
 | 06 | [Guide d'installation et de configuration de vimplus sur Ubuntu](/fr/2026/04/01/linux-tools/vimplus-setup/) | **IDE C/C++ en terminal** : adaptation non intrusive de `vimplus`, remplacement de l'ancien YCM par `coc.nvim` + `clangd`, configuration complète complétion/navigation/survol/renommage et aperçu Markdown bimode navigateur `<F7>/<F8>` et terminal `glow` | ✅ Publié |
-| 07 | [Sans migrer vers Neovim : transformer un Vim 9 + vimplus classique en éditeur moderne en verre dépoli sombre sans modification intrusive](/fr/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **Esthétique et performances de l'éditeur terminal** : seulement 3 fichiers utilisateur modifiés pour obtenir un fond transparent par couches `Catppuccin Mocha`, des popups `coc.nvim` sombres opaques à coins arrondis, une barre Airline en pilules arrondies, des guides d'indentation natifs Vim 9 (`leadmultispace`), un démarrage à froid en ~130 ms et une protection anti-gel par buffer pour les fichiers >2 Mo | ✅ Publié |
+| 07 | [Sans migrer vers Neovim : transformer un Vim 9 + vimplus classique en éditeur moderne en verre dépoli sombre sans modification intrusive](/fr/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **Esthétique et performances de l'éditeur terminal** : seulement 3 fichiers utilisateur modifiés pour obtenir un fond transparent par couches `Catppuccin Mocha`, des popups `coc.nvim` sombres opaques à coins arrondis, une barre Airline en pilules arrondies, des guides d'indentation natifs Vim 9 (`leadmultispace`), un démarrage à froid en ~130 ms et une protection anti-gel par buffer testée sur les deux machines (ouverture en 33,7 ms pour les fichiers >2 Mo) | ✅ Publié |
+| 08 | [Harmonisation esthétique et productivité complète des outils de développement sous Ubuntu : guide pratique VS Code / Cursor / tmux / Git Delta / fzf / Typora](/fr/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **Couche de finition des outils de développement full-stack** : peaufinage de VS Code & Cursor et alignement `clangd` sur les deux machines, barre d'état `tmux` native en pilules sans plugin avec couleurs vraies / soulignements ondulés / presse-papiers double canal, chaîne de productivité terminal `delta` / `fzf` / `fd` / `zoxide` / `bat` et harmonisation visuelle de Typora / Guake / gedit | ✅ Publié |
 
 ---
 
 ## Conseils de lecture et de reproduction
 
-- **Vous venez d'installer Ubuntu et souhaitez monter un poste de développement principal complet de zéro** : suivez l'ordre `#1 → #2 → #3 → #4 → #5` pour poser d'abord les extensions GNOME et le comportement des fenêtres, puis enchaîner sur le socle visuel, les polices/IME, l'écosystème applicatif et la boucle de démarrage/verrouillage, avant de tout vérifier point par point avec la liste de contrôle bimachine en fin d'article `#5`. Si vous avez l'habitude de coder dans le terminal, complétez avec `#6 vimplus` et `#7 Esthétique et performances Vim 9`.
+- **Vous venez d'installer Ubuntu et souhaitez monter un poste de développement principal complet de zéro** : suivez l'ordre `#1 → #2 → #3 → #4 → #5` pour poser d'abord les extensions GNOME et le comportement des fenêtres, puis enchaîner sur le socle visuel, les polices/IME, l'écosystème applicatif et la boucle de démarrage/verrouillage, avant de tout vérifier point par point avec la liste de contrôle bimachine en fin d'article `#5`, puis de compléter avec `#6 vimplus`, `#7 Esthétique et performances Vim 9` et `#8 Harmonisation des outils de développement`.
 - **Vous cherchez uniquement à corriger un bug précis** : inutile de tout dérouler depuis le début, rendez-vous directement à l'article correspondant à votre symptôme :
   - **Installation fraîche, choix des extensions, arbitrage X11/Wayland ou consommation mémoire GNOME élevée** → allez directement à [#1](/fr/2026/04/02/linux-tools/gnome-setup/) ;
   - **Opacité de verre dépoli incohérente entre Nautilus et Nemo, Nautilus sans aucun flou sous 22.04 ou artefacts dans la barre supérieure** → allez directement au dépannage de la casse `WM_CLASS`, de la profondeur de couleur X11 et de `hacks-level=3` dans [#2](/fr/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) ;
@@ -172,10 +174,11 @@ Cette série comporte 7 articles, répartis en deux grands blocs — **« Socle 
   - **Applications Qt5 toujours à fond blanc aveuglant ou fichier `Preferences` de Chrome réinitialisé au redémarrage** → allez directement à la palette `qt5ct` et au script hors ligne dans [#4](/fr/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) ;
   - **Écran noir dans GRUB après changement de fond d'écran HD, envie de personnaliser GDM sans risquer de tout casser lors des mises à jour système, ou erreur de variable non liée avec `trap RETURN` en Bash** → allez directement à [#5](/fr/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) ;
   - **Monter rapidement un environnement Vim C/C++ + Markdown sans compiler YCM** → allez directement à [#6](/fr/2026/04/01/linux-tools/vimplus-setup/) ;
-  - **Sans migrer vers Neovim, transformer un Vim 9 + `vimplus` classique en éditeur verre dépoli sombre Catppuccin et éviter les blocages sur gros fichiers** → allez directement à [#7](/fr/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/).
+  - **Sans migrer vers Neovim, transformer un Vim 9 + `vimplus` classique en éditeur verre dépoli sombre Catppuccin et éviter les blocages sur gros fichiers** → allez directement à [#7](/fr/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) ;
+  - **Harmoniser d'un seul coup les finitions de VS Code / Cursor, une barre d'état `tmux` native en pilules sans plugin, la chaîne de productivité `git-delta` / `fzf` / `zoxide` ainsi que Typora / Guake / gedit** → allez directement à [#8](/fr/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/).
 
 👉 Commencer par les bases : [Guide de configuration de l'environnement de bureau GNOME sous Ubuntu 22.04](/fr/2026/04/02/linux-tools/gnome-setup/) | Ou passer directement à la personnalisation complète : [Socle visuel du bureau, effet verre dépoli et dépannage des deux gestionnaires de fichiers](/fr/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)
 
 ---
 
-*Historique des mises à jour : le 2026-12-04, ajout de l'article #7 « Esthétique verre dépoli sombre et optimisation des performances de Vim 9 + vimplus » et mise à jour synchronisée du guide vimplus (#6) ; les 7 articles complets ont tous été validés sur machines réelles.*
+*Historique des mises à jour : le 2026-12-04, ajout de l'article #7 « Esthétique verre dépoli sombre et optimisation des performances de Vim 9 + vimplus » et de l'article #8 « Harmonisation esthétique et productivité complète des outils de développement », ainsi que mise à jour synchronisée du guide vimplus (#6) ; les 8 articles complets de la série ont tous été validés sur Ubuntu 22.04 et 24.04.*

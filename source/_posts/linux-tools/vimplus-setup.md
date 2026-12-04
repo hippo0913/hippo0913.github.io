@@ -291,3 +291,4 @@ vim -c "CocInstall -sync coc-clangd" -c "q" -c "q"
 | `#5` | [从电源键到锁屏全链路闭环：GRUB、Plymouth、GDM 无损美化与一键回滚](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | GRUB baseline JPEG、Plymouth bgrt、无损 GDM 与全局回滚矩阵 |
 | **`#6`** | **[Ubuntu vimplus 安装配置指南](/2026/04/01/linux-tools/vimplus-setup/)**（当前篇） | **零侵入改造 vimplus：coc.nvim + clangd、完整 LSP 键位与双模式 Markdown 预览** |
 | `#7` | [不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器](/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | Catppuccin Mocha 透底、实底圆角浮窗、胶囊状态栏、Vim 9 原生缩进线与 Buffer 级大文件优化 |
+| `#8` | [Ubuntu 常用开发软件全链路美化与效率对齐：VS Code / Cursor / tmux / Git Delta / fzf / Typora 一站式实战](/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | VS Code/Cursor 精修、零插件 tmux 胶囊状态栏、delta/fzf/fd/zoxide 效率链与 Typora/Guake/gedit 收口 |

@@ -1,7 +1,7 @@
 ---
 title: Ubuntu 开发工作站搭建实战 · 目录
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 10:25:00
+updated: 2026-12-04 11:05:00
 tags:
   - Linux 环境
 categories:
@@ -9,7 +9,7 @@ categories:
 series: ubuntu-gnome
 series_index: 0
 sticky: 5
-description: Ubuntu 22.04 / 24.04 主力开发工作站从零搭建连载目录：覆盖 GNOME 基础配置、暗色磨砂玻璃全链路美化、字体/输入法/终端/Qt5/编辑器/Chrome 工程统一、GRUB 到锁屏闭环，以及 Vim 9 + vimplus 终端 IDE 与毛玻璃美化调优。
+description: Ubuntu 22.04 / 24.04 主力开发工作站从零搭建连载目录：覆盖 GNOME 基础配置、暗色磨砂玻璃全链路美化、字体/输入法/终端/Qt5/编辑器/Chrome 工程统一、GRUB 到锁屏闭环，以及 Vim 9、VS Code/Cursor、tmux、delta/fzf/zoxide 与 Typora 效率美化全链路。
 cover: /img/ubuntu-gnome/series-cover.webp
 ---
 
@@ -20,7 +20,7 @@ cover: /img/ubuntu-gnome/series-cover.webp
 - GTK 应用好不容易统一了，打开 Qt5 程序、终端工具和浏览器又各唱各的调；
 - 桌面再精致，重启那一刻先弹出刺眼的默认 GRUB、紫色 GDM 登录页和割裂的锁屏背景，整体感瞬间破功。
 
-这套 **Ubuntu 开发工作站搭建实战**（共 7 篇正文）就是一次围绕**“从零搭好一台主力 Linux 开发机：基础基建 + 全链路视觉统一 + 底层工程排坑 + 终端开发套件 + 可复现可回滚”**的完整复盘：基于 **Ubuntu 22.04 LTS** 与 **Ubuntu 24.04 LTS** 双机实测，既覆盖新装桌面后的 GNOME 扩展与窗口习惯初始化、**深色磨砂玻璃（Dark Frosted Glass）+ 日落海岛冷暖昼夜视觉**全链路闭环，也包含基于经典 Vim 9 + `vimplus` + `coc.nvim` + `clangd` 的终端开发套件搭建与暗色毛玻璃视觉/性能优化，所有关键改动都留有备份与一键回滚方案。
+这套 **Ubuntu 开发工作站搭建实战**（共 8 篇正文）就是一次围绕**“从零搭好一台主力 Linux 开发机：基础基建 + 全链路视觉统一 + 底层工程排坑 + 终端与高频开发工具套件 + 可复现可回滚”**的完整复盘：基于 **Ubuntu 22.04 LTS** 与 **Ubuntu 24.04 LTS** 双机实测，既覆盖新装桌面后的 GNOME 扩展与窗口习惯初始化、**深色磨砂玻璃（Dark Frosted Glass）+ 日落海岛冷暖昼夜视觉**全链路闭环，也覆盖经典 Vim 9 + `vimplus` 以及 VS Code / Cursor / `tmux` / `git-delta` / `fzf` / `zoxide` / Typora / Guake / gedit 的全栈美化与效率对齐，所有关键改动都留有备份与一键回滚方案。
 
 <!-- more -->
 
@@ -51,7 +51,8 @@ cover: /img/ubuntu-gnome/series-cover.webp
 | **GDM** | 系统登录界面 | 解包 Yaru 重编独立 `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource`，经 `update-alternatives`（优先级 `50`）无损挂载 + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **锁屏** | 会话锁屏回环 | `unlockDialogBackground`（指向 `twilight-island-sea.jpg`）+ `Blur my Shell` 锁屏模糊（`blur=true`） | [#5](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **终端 Vim IDE** | C/C++ 与 Markdown 基座 | `vimplus` 框架打底 + `coc.nvim` + `clangd` 替代 YCM + `<F7>/<F8>` 浏览器与 `glow` 终端双模式预览 | [#6](/2026/04/01/linux-tools/vimplus-setup/) |
-| **Vim 9 美化与性能** | 暗色毛玻璃与大文件防卡死 | 零侵入三文件方案：`Catppuccin Mocha` 透底 + `#1e1e2e` 圆角实底浮窗 + 胶囊 Airline + Vim 9 原生缩进线 + ~130ms 冷启动 + >2MB Buffer 级降级 | [#7](/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) |
+| **Vim 9 美化与性能** | 暗色毛玻璃与大文件防卡死 | 零侵入三文件方案：`Catppuccin Mocha` 透底 + `#1e1e2e` 圆角实底浮窗 + 胶囊 Airline + Vim 9 原生缩进线 + ~130ms 冷启动 + >2MB Buffer 级降级（33.7ms 秒开） | [#7](/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) |
+| **开发软件效率对齐** | IDE / tmux / Git / 轻量工具 | VS Code & Cursor 精修与双端 `clangd` 对齐、零插件原生 `tmux` 胶囊状态栏（含真彩色/波浪线/双通道剪贴板）、`delta` / `fzf` / `fd` / `zoxide` / `bat` 效率链与 Typora / Guake / gedit 收口 | [#8](/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) |
 
 ---
 
@@ -139,9 +140,9 @@ flowchart TD
 
 ---
 
-## 7 篇正文连载目录
+## 8 篇正文连载目录
 
-本专栏共 7 篇正文，分为**「桌面基础与全链路视觉」**和**「终端开发套件」**两大模块，按从零装机到日常主力开发的动线递进展开：
+本专栏共 8 篇正文，分为**「桌面基础与全链路视觉」**和**「终端与开发工具效率套件」**两大模块，按从零装机到日常主力开发的动线递进展开：
 
 ### 第一部分 · 桌面基础与全链路视觉（#1～#5）
 
@@ -153,18 +154,19 @@ flowchart TD
 | 04 | [终端 CLI、Qt5 去割裂、VS Code/Cursor 与 Chrome 一体化](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | **应用生态层**：免 `sudo` 部署 `eza` / `bat` / `btop` / `fastfetch` 现代终端套件；`qt5ct` + `Fusion` + 21 色槽 + 圆角 QSS 抹平 Qt5 割裂（`fastfetch` 对齐验收）；VS Code & Cursor 保留注释无损同步 `Catppuccin Mocha` 与编程连字；**防 Chrome 内存覆写**的离线安全脚本 `apply-chrome-theme.sh`（带 `--restore`） | ✅ 已发布 |
 | 05 | [GRUB、Plymouth、GDM 到锁屏的全链路闭环](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | **开机与锁屏层**：GRUB `Tela` 主题替换（避开 **11MB progressive JPEG 渲染失败**，Pillow 压暗转 `246 KB` baseline JPEG）；Plymouth `bgrt` 极简暗黑过渡；**无损 GDM 定制**（重编 `.gresource` + `update-alternatives` + `gdm` 权限隔离）；剖析 Bash `set -euo pipefail` 下 `trap RETURN` 局部变量报错坑；锁屏无缝闭环 + **全局回滚速查矩阵与双机复刻总检表** | ✅ 已发布 |
 
-### 第二部分 · 终端开发套件（#6～#7）
+### 第二部分 · 终端与开发工具效率套件（#6～#8）
 
 | # | 文章 | 解决的层级与核心工程要点 | 状态 |
 | :-: | :--- | :--- | :-: |
 | 06 | [Ubuntu vimplus 安装配置指南](/2026/04/01/linux-tools/vimplus-setup/) | **终端 C/C++ IDE 层**：零侵入改造 `vimplus`，用 `coc.nvim` + `clangd` 替代老旧 YCM，配齐补全/跳转/悬停/重命名，并集成 `<F7>/<F8>` 浏览器与 `glow` 终端双模式 Markdown 预览 | ✅ 已发布 |
-| 07 | [不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器](/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **终端编辑器视觉与性能层**：仅改 3 个用户自定义文件，落地 `Catppuccin Mocha` 分层透底、圆角深色实底 `coc.nvim` 浮窗、圆角胶囊 Airline、Vim 9 原生 `leadmultispace` 缩进线、~130ms 冷启动与 >2MB Buffer 级大文件防卡死保护 | ✅ 已发布 |
+| 07 | [不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器](/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **终端编辑器视觉与性能层**：仅改 3 个用户自定义文件，落地 `Catppuccin Mocha` 分层透底、圆角深色实底 `coc.nvim` 浮窗、圆角胶囊 Airline、Vim 9 原生 `leadmultispace` 缩进线、~130ms 冷启动与双机实测 >2MB Buffer 级大文件 33.7ms 秒开保护 | ✅ 已发布 |
+| 08 | [Ubuntu 常用开发软件全链路美化与效率对齐：VS Code / Cursor / tmux / Git Delta / fzf / Typora 一站式实战](/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **全栈开发工具效率收口层**：VS Code & Cursor 细节精修与双端 `clangd` 对齐、零插件原生 `tmux` 胶囊状态栏与真彩色/波浪线/双通道剪贴板、`delta`/`fzf`/`fd`/`zoxide`/`bat` 终端效率链，以及 Typora / Guake / gedit 视觉收口 | ✅ 已发布 |
 
 ---
 
 ## 阅读与复刻建议
 
-- **刚装完 Ubuntu，想从零配齐整套主力开发工作站**：按 `#1 → #2 → #3 → #4 → #5` 顺序推进，先搭好 GNOME 扩展与窗口习惯，再打通桌面视觉、字体输入法、应用生态和开关机闭环，最后用 `#5` 末尾的双机总检表逐项验收；如果习惯终端写代码，继续补齐 `#6 vimplus` 与 `#7 Vim 9 美化性能篇`。
+- **刚装完 Ubuntu，想从零配齐整套主力开发工作站**：按 `#1 → #2 → #3 → #4 → #5` 顺序推进，先搭好 GNOME 扩展与窗口习惯，再打通桌面视觉、字体输入法、应用生态和开关机闭环，最后用 `#5` 末尾的双机总检表逐项验收；接着继续补齐 `#6 vimplus`、`#7 Vim 9 美化性能篇` 与 `#8 常用开发软件效率对齐`。
 - **只想单点解决手头某个顽固 Bug**：完全不必从头照抄，可以直接按症状跳到对应章节：
   - **刚装完系统不知装哪些扩展、X11/Wayland 怎么选、GNOME 内存高** → 直奔 [#1](/2026/04/02/linux-tools/gnome-setup/)；
   - **Nautilus 和 Nemo 毛玻璃深浅不一、22.04 上 Nautilus 根本不模糊或顶栏有残影** → 直奔 [#2](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) 的 `WM_CLASS` 大小写、X11 色深与 `hacks-level=3` 排坑；
@@ -172,10 +174,11 @@ flowchart TD
   - **Qt5 软件依然白底刺眼、直接改 Chrome `Preferences` 重启就被还原** → 直奔 [#4](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) 的 `qt5ct` 色板方案与离线脚本；
   - **GRUB 换完高清壁纸黑屏、想改 GDM 又怕系统更新炸掉、Shell 脚本 `trap RETURN` 报未绑定变量** → 直奔 [#5](/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/)；
   - **想快速搭一套免编译 YCM 的 Vim C/C++ + Markdown 环境** → 直奔 [#6](/2026/04/01/linux-tools/vimplus-setup/)；
-  - **不想迁 Neovim，想把经典 Vim 9 + `vimplus` 改成 Catppuccin 暗色毛玻璃并防止大文件卡死** → 直奔 [#7](/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/)。
+  - **不想迁 Neovim，想把经典 Vim 9 + `vimplus` 改成 Catppuccin 暗色毛玻璃并防止大文件卡死** → 直奔 [#7](/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/)；
+  - **想一口气拉齐 VS Code / Cursor 细节、零插件 `tmux` 胶囊状态栏、`git-delta` / `fzf` / `zoxide` 效率链与 Typora / Guake / gedit** → 直奔 [#8](/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/)。
 
 👉 从基础篇开始：[Ubuntu 22.04 GNOME 桌面环境配置指南](/2026/04/02/linux-tools/gnome-setup/) ｜ 或直接进入全链路进阶：[桌面视觉基座、毛玻璃与双文件管理器排坑](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)
 
 ---
 
-*更新记录：2026-12-04 新增第 7 篇「Vim 9 + vimplus 暗色毛玻璃美化与性能优化」并同步升级第 6 篇 vimplus 指南，全系列共 7 篇正文，均经实机验证。*
+*更新记录：2026-12-04 新增第 7 篇「Vim 9 + vimplus 暗色毛玻璃美化与性能优化」与第 8 篇「常用开发软件全链路美化与效率对齐」，同步升级第 6 篇 vimplus 指南，全系列共 8 篇正文，均经 Ubuntu 22.04 / 24.04 双机实测验证。*

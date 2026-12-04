@@ -1,7 +1,7 @@
 ---
 title: "Ubuntu 개발 워크스테이션 구축 · 목차"
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 10:25:00
+updated: 2026-12-04 11:05:00
 tags:
   - Linux 환경
 categories:
@@ -9,7 +9,7 @@ categories:
 series: ubuntu-gnome
 series_index: 0
 sticky: 5
-description: "Ubuntu 22.04 / 24.04 메인 개발 워크스테이션을 처음부터 구축하는 연재 목차: GNOME 기본 설정, 다크 반투명 유리(Dark Frosted Glass) 풀체인 커스터마이징, 폰트/입력기/터미널/Qt5/에디터/Chrome 엔지니어링 통합, GRUB부터 잠금 화면까지의 완결 루프, 그리고 Vim 9 + vimplus 터미널 IDE 및 반투명 유리 커스터마이징·성능 튜닝을 다룹니다."
+description: "Ubuntu 22.04 / 24.04 메인 개발 워크스테이션을 처음부터 구축하는 연재 목차: GNOME 기본 설정, 다크 반투명 유리(Dark Frosted Glass) 풀체인 커스터마이징, 폰트/입력기/터미널/Qt5/에디터/Chrome 엔지니어링 통합, GRUB부터 잠금 화면까지의 완결 루프, 그리고 Vim 9, VS Code/Cursor, tmux, delta/fzf/zoxide 및 Typora 생산성·비주얼 통합 풀체인을 다룹니다."
 cover: /img/ubuntu-gnome/series-cover.webp
 ---
 
@@ -20,7 +20,7 @@ cover: /img/ubuntu-gnome/series-cover.webp
 - GTK 앱은 간신히 통일했지만, Qt5 프로그램과 터미널 도구, 브라우저를 열면 또 제각각 따로 놉니다.
 - 데스크톱을 아무리 정교하게 꾸며도 재부팅하는 순간 눈부신 기본 GRUB, 보라색 GDM 로그인 화면, 따로 노는 잠금 화면 배경이 튀어나오면서 일체감이 단번에 깨집니다.
 
-이 **Ubuntu 개발 워크스테이션 구축** 시리즈(본문 총 7편)는 **"처음부터 메인 Linux 개발 머신 완성하기: 기본 인프라 + 풀체인 시각 통일 + 저수준 엔지니어링 트러블슈팅 + 터미널 개발 도구 + 재현 및 롤백 가능"**을 중심으로 정리한 완전한 구축 포스트모텀입니다. **Ubuntu 22.04 LTS**와 **Ubuntu 24.04 LTS** 듀얼 머신 실측을 바탕으로, 신규 설치 직후의 GNOME 확장 및 창 동작 초기화부터 **다크 반투명 유리(Dark Frosted Glass) + 석양 섬 주야간 한난 톤 비주얼** 풀체인 완결 루프, 그리고 클래식 Vim 9 + `vimplus` + `coc.nvim` + `clangd` 기반 터미널 개발 도구 구축 및 다크 반투명 유리 비주얼/성능 최적화까지 모두 다루며, 모든 핵심 변경 사항에는 백업과 원클릭 롤백 방안을 마련해 두었습니다.
+이 **Ubuntu 개발 워크스테이션 구축** 시리즈(본문 총 8편)는 **"처음부터 메인 Linux 개발 머신 완성하기: 기본 인프라 + 풀체인 시각 통일 + 저수준 엔지니어링 트러블슈팅 + 터미널 및 핵심 개발 도구 스위트 + 재현 및 롤백 가능"**을 중심으로 정리한 완전한 구축 포스트모텀입니다. **Ubuntu 22.04 LTS**와 **Ubuntu 24.04 LTS** 듀얼 머신 실측을 바탕으로, 신규 설치 직후의 GNOME 확장 및 창 동작 초기화와 **다크 반투명 유리(Dark Frosted Glass) + 석양 섬 주야간 한난 톤 비주얼** 풀체인 완결 루프는 물론, 클래식 Vim 9 + `vimplus`와 VS Code / Cursor / `tmux` / `git-delta` / `fzf` / `zoxide` / Typora / Guake / gedit의 풀스택 커스터마이징과 생산성 정렬까지 모두 다루며, 모든 핵심 변경 사항에는 백업과 원클릭 롤백 방안을 마련해 두었습니다.
 
 <!-- more -->
 
@@ -51,7 +51,8 @@ cover: /img/ubuntu-gnome/series-cover.webp
 | **GDM** | 시스템 로그인 화면 | Yaru 언팩 후 독립 `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource` 재컴파일, `update-alternatives`(우선순위 `50`)로 무손실 마운트 + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **잠금 화면** | 세션 잠금 화면 루프 | `unlockDialogBackground`(`twilight-island-sea.jpg` 지정) + `Blur my Shell` 잠금 화면 블러(`blur=true`) | [#5](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **터미널 Vim IDE** | C/C++ 및 Markdown 기반 | `vimplus` 프레임워크 기반 + YCM을 대체하는 `coc.nvim` + `clangd` + `<F7>/<F8>` 브라우저 및 `glow` 터미널 듀얼 모드 미리보기 | [#6](/ko/2026/04/01/linux-tools/vimplus-setup/) |
-| **Vim 9 커스터마이징 및 성능** | 다크 반투명 유리 및 대용량 파일 프리징 방지 | 비침습 3파일 구성: `Catppuccin Mocha` 투명 배경 + `#1e1e2e` 둥근 단색 팝업 + 캡슐형 Airline + Vim 9 네이티브 들여쓰기 가이드선 + ~130ms 콜드 스타트 + >2MB 버퍼 단위 성능 저하 방지 | [#7](/ko/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) |
+| **Vim 9 커스터마이징 및 성능** | 다크 반투명 유리 및 대용량 파일 프리징 방지 | 비침습 3파일 구성: `Catppuccin Mocha` 투명 배경 + `#1e1e2e` 둥근 단색 팝업 + 캡슐형 Airline + Vim 9 네이티브 들여쓰기 가이드선 + ~130ms 콜드 스타트 + >2MB 버퍼 단위 경량화(33.7ms 즉시 열기) | [#7](/ko/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) |
+| **개발 도구 생산성 정렬** | IDE / tmux / Git / 경량 도구 | VS Code & Cursor 세부 다듬기 및 양쪽 `clangd` 정렬, 무플러그인 네이티브 `tmux` 캡슐형 상태 바(트루컬러/물결 밑줄/듀얼 채널 클립보드 포함), `delta` / `fzf` / `fd` / `zoxide` / `bat` 생산성 체인 및 Typora / Guake / gedit 마무리 통일 | [#8](/ko/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) |
 
 ---
 
@@ -139,9 +140,9 @@ Linux 데스크톱 커스터마이징에서 가장 우려되는 상황은 "수�
 
 ---
 
-## 본문 7편 연재 목차
+## 본문 8편 연재 목차
 
-이 시리즈는 총 7편의 본문으로 구성되며, **"데스크톱 기반 및 풀체인 비주얼"**과 **"터미널 개발 도구"**의 두 모듈로 나뉘어 신규 설치부터 일상적인 메인 개발 환경까지의 흐름을 따라 단계적으로 전개됩니다.
+이 시리즈는 총 8편의 본문으로 구성되며, **"데스크톱 기반 및 풀체인 비주얼"**과 **"터미널 및 개발 도구 생산성 스위트"**의 두 모듈로 나뉘어 신규 설치부터 일상적인 메인 개발 환경까지의 흐름을 따라 단계적으로 전개됩니다.
 
 ### 제1부 · 데스크톱 기반 및 풀체인 비주얼 (#1~#5)
 
@@ -153,18 +154,19 @@ Linux 데스크톱 커스터마이징에서 가장 우려되는 상황은 "수�
 | 04 | [터미널 CLI, Qt5 이질감 해소, VS Code/Cursor 및 Chrome 통합](/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | **앱 생태계 계층**: `sudo` 없이 `eza` / `bat` / `btop` / `fastfetch` 모던 터미널 도구 배포; `qt5ct` + `Fusion` + 21색 팔레트 + 둥근 모서리 QSS로 Qt5 이질감 해소(`fastfetch` 정렬 검증); VS Code 및 Cursor 주석 보존 무손실 동기화로 `Catppuccin Mocha` 및 코딩 합자 적용; **Chrome 메모리 덮어쓰기 방지** 오프라인 안전 스크립트 `apply-chrome-theme.sh`(`--restore` 포함) | ✅ 발행됨 |
 | 05 | [GRUB, Plymouth, GDM부터 잠금 화면까지의 풀체인 완결 루프](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | **부팅 및 잠금 화면 계층**: GRUB `Tela` 테마 교체(**11MB progressive JPEG 렌더링 실패** 회피, Pillow로 밝기 낮춘 `246 KB` baseline JPEG 변환); Plymouth `bgrt` 미니멀 다크 전환; **무손실 GDM 커스터마이징**(`.gresource` 재컴파일 + `update-alternatives` + `gdm` 권한 격리); Bash `set -euo pipefail` 환경에서 `trap RETURN` 로컬 변수 오류 분석; 잠금 화면 완결 루프 + **전체 롤백 빠른 참조표 및 듀얼 머신 복제 최종 체크리스트** | ✅ 발행됨 |
 
-### 제2부 · 터미널 개발 도구 (#6~#7)
+### 제2부 · 터미널 및 개발 도구 생산성 스위트 (#6~#8)
 
 | # | 글 제목 | 해결 계층 및 핵심 엔지니어링 포인트 | 상태 |
 | :-: | :--- | :--- | :-: |
 | 06 | [Ubuntu vimplus 설치 및 설정 가이드](/ko/2026/04/01/linux-tools/vimplus-setup/) | **터미널 C/C++ IDE 계층**: 비침습 방식으로 `vimplus`를 개조해 오래된 YCM 대신 `coc.nvim` + `clangd`를 도입하고, 자동 완성/정의 이동/호버 문서/이름 변경과 `<F7>/<F8>` 브라우저 및 `glow` 터미널 듀얼 모드 Markdown 미리보기를 통합 | ✅ 발행됨 |
-| 07 | [Neovim 전환 없이 비침습적으로 클래식 Vim 9 + vimplus를 모던 다크 반투명 유리 에디터로 개조하기](/ko/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **터미널 에디터 비주얼 및 성능 계층**: 사용자 커스텀 파일 3개만 수정해 `Catppuccin Mocha` 계층형 투명 배경, 둥근 다크 단색 `coc.nvim` 팝업, 둥근 캡슐형 Airline, Vim 9 네이티브 `leadmultispace` 들여쓰기 가이드선, ~130ms 콜드 스타트 및 >2MB 버퍼 단위 대용량 파일 프리징 방지 보호 적용 | ✅ 발행됨 |
+| 07 | [Neovim 전환 없이 비침습적으로 클래식 Vim 9 + vimplus를 모던 다크 반투명 유리 에디터로 개조하기](/ko/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **터미널 에디터 비주얼 및 성능 계층**: 사용자 커스텀 파일 3개만 수정해 `Catppuccin Mocha` 계층형 투명 배경, 둥근 다크 단색 `coc.nvim` 팝업, 둥근 캡슐형 Airline, Vim 9 네이티브 `leadmultispace` 들여쓰기 가이드선, ~130ms 콜드 스타트 및 듀얼 머신 실측 >2MB 버퍼 단위 대용량 파일 33.7ms 즉시 열기 보호 적용 | ✅ 발행됨 |
+| 08 | [Ubuntu 핵심 개발 소프트웨어 풀체인 커스터마이징 및 생산성 정렬: VS Code / Cursor / tmux / Git Delta / fzf / Typora 올인원 실전](/ko/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **풀스택 개발 도구 생산성 마무리 계층**: VS Code & Cursor 세부 다듬기 및 양쪽 `clangd` 정렬, 무플러그인 네이티브 `tmux` 캡슐형 상태 바 및 트루컬러/물결 밑줄/듀얼 채널 클립보드, `delta`/`fzf`/`fd`/`zoxide`/`bat` 터미널 생산성 체인, 그리고 Typora / Guake / gedit 비주얼 통일 | ✅ 발행됨 |
 
 ---
 
 ## 읽기 및 따라 하기 가이드
 
-- **Ubuntu를 막 설치해 메인 개발 워크스테이션 전체를 처음부터 세팅하려는 경우**: `#1 → #2 → #3 → #4 → #5` 순서로 진행하는 것을 권장합니다. 먼저 GNOME 확장과 창 습관을 잡아 둔 뒤 데스크톱 비주얼, 폰트와 입력기, 앱 생태계, 부팅/종료 완결 루프를 차례로 연결하고, 마지막에 `#5` 말미의 듀얼 머신 최종 체크리스트로 항목별 검증을 마치면 됩니다. 터미널에서 코드를 작성하는 편이라면 `#6 vimplus`와 `#7 Vim 9 커스터마이징 및 성능 편`까지 이어서 구성하면 됩니다.
+- **Ubuntu를 막 설치해 메인 개발 워크스테이션 전체를 처음부터 세팅하려는 경우**: `#1 → #2 → #3 → #4 → #5` 순서로 진행하는 것을 권장합니다. 먼저 GNOME 확장과 창 습관을 잡아 둔 뒤 데스크톱 비주얼, 폰트와 입력기, 앱 생태계, 부팅/종료 완결 루프를 차례로 연결하고, 마지막에 `#5` 말미의 듀얼 머신 최종 체크리스트로 항목별 검증을 마치면 됩니다. 이어서 `#6 vimplus`, `#7 Vim 9 커스터마이징 및 성능 편`, `#8 핵심 개발 소프트웨어 생산성 정렬`까지 차례로 갖추면 됩니다.
 - **당장 겪고 있는 특정 골칫거리 버그만 빠르게 해결하려는 경우**: 처음부터 전부 따라 할 필요 없이 증상에 맞는 편으로 바로 이동하면 됩니다.
   - **시스템을 막 설치했는데 어떤 확장을 깔아야 할지, X11/Wayland 중 무엇을 고를지, GNOME 메모리 사용량이 높을 때** → 바로 [#1](/ko/2026/04/02/linux-tools/gnome-setup/)로 이동
   - **Nautilus와 Nemo의 반투명 블러 농도가 다르거나, 22.04에서 Nautilus에 블러가 아예 안 먹거나 상단 바에 잔상이 남을 때** → 바로 [#2](/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)의 `WM_CLASS` 대소문자, X11 색 깊이 및 `hacks-level=3` 트러블슈팅으로 이동
@@ -173,9 +175,10 @@ Linux 데스크톱 커스터마이징에서 가장 우려되는 상황은 "수�
   - **GRUB에 고해상도 배경화면을 넣었더니 검은 화면이 뜨거나, GDM을 바꾸고 싶지만 시스템 업데이트로 망가질까 걱정되거나, Shell 스크립트의 `trap RETURN`에서 미바인딩 변수 오류가 날 때** → 바로 [#5](/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/)로 이동
   - **YCM 컴파일 없이 빠르게 Vim C/C++ + Markdown 환경을 구축하고 싶을 때** → 바로 [#6](/ko/2026/04/01/linux-tools/vimplus-setup/)으로 이동
   - **Neovim으로 옮기지 않고 클래식 Vim 9 + `vimplus`를 Catppuccin 다크 반투명 유리 스타일로 개조하면서 대용량 파일 프리징까지 방지하고 싶을 때** → 바로 [#7](/ko/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/)로 이동
+  - **VS Code / Cursor 세부 설정, 무플러그인 `tmux` 캡슐형 상태 바, `git-delta` / `fzf` / `zoxide` 생산성 체인, 그리고 Typora / Guake / gedit까지 한 번에 정렬하고 싶을 때** → 바로 [#8](/ko/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/)로 이동
 
 👉 기초편부터 시작하기: [Ubuntu 22.04 GNOME 데스크톱 환경 설정 가이드](/ko/2026/04/02/linux-tools/gnome-setup/) | 또는 풀체인 심화로 바로 이동: [데스크톱 시각 기반, 반투명 블러 및 듀얼 파일 관리자 트러블슈팅](/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)
 
 ---
 
-*업데이트 기록: 2026-12-04 7편 "Vim 9 + vimplus 다크 반투명 유리 커스터마이징 및 성능 최적화"를 신규 추가하고 6편 vimplus 가이드를 함께 업그레이드했습니다. 전체 시리즈 총 7편 본문 모두 실기기 검증을 완료했습니다.*
+*업데이트 기록: 2026-12-04 7편 "Vim 9 + vimplus 다크 반투명 유리 커스터마이징 및 성능 최적화"와 8편 "핵심 개발 소프트웨어 풀체인 커스터마이징 및 생산성 정렬"을 신규 추가하고 6편 vimplus 가이드를 함께 업그레이드했습니다. 전체 시리즈 총 8편 본문 모두 Ubuntu 22.04 / 24.04 듀얼 머신 실측 검증을 완료했습니다.*

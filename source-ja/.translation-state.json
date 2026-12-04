@@ -353,9 +353,9 @@
       "synced_at": "2026-12-04T02:23:22Z"
     },
     "linux-tools/ubuntu-gnome/ubuntu-gnome-series-index.md": {
-      "source_sha256": "6677da9d56ea009931f7771af478270dd6fa92c480a1b06882a39924bc427cb1",
-      "target_sha256": "53296007dd4aa6936a4876e4af156b73f403d2980383a9ff170244cb4a906829",
-      "synced_at": "2026-12-04T02:23:22Z"
+      "source_sha256": "2db3ac685c4cc56307495e67cf40d98baf4b09374ecec3629ff24d672a119b5d",
+      "target_sha256": "223fafc7af225522f654a4f6228a07cefb2aaf225beb2e7b79dc11700f0433c6",
+      "synced_at": "2026-12-04T03:09:52Z"
     },
     "linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur.md": {
       "source_sha256": "61c08fb76a303da8e085999f9d0934ca320fd6be9769d39bc17a67bade83e173",

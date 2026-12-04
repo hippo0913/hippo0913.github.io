@@ -1,7 +1,7 @@
 ---
 title: "Ubuntu Workstation Setup · Series Index"
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 10:25:00
+updated: 2026-12-04 11:05:00
 tags:
   - Linux
 categories:
@@ -9,7 +9,7 @@ categories:
 series: ubuntu-gnome
 series_index: 0
 sticky: 5
-description: "A 7-part series index for building an Ubuntu 22.04 / 24.04 daily-driver developer workstation from scratch: GNOME fundamentals, end-to-end dark frosted-glass theming, fonts/IME/terminal/Qt5/editor/Chrome unification, a seamless GRUB-to-lockscreen loop, and a Vim 9 + vimplus terminal IDE with frosted-glass theming and performance tuning."
+description: "An 8-part series index for building an Ubuntu 22.04 / 24.04 daily-driver developer workstation from scratch: GNOME fundamentals, end-to-end dark frosted-glass theming, fonts/IME/terminal/Qt5/editor/Chrome unification, a seamless GRUB-to-lockscreen loop, plus end-to-end visual and workflow polish for Vim 9, VS Code/Cursor, tmux, delta/fzf/zoxide, and Typora."
 cover: /img/ubuntu-gnome/series-cover.webp
 ---
 
@@ -20,7 +20,7 @@ I previously published an introductory [Ubuntu 22.04 GNOME Desktop Configuration
 - You finally get GTK apps looking cohesive, then open a Qt5 tool, terminal app, or browser and everything goes off in its own visual direction again.
 - No matter how clean the desktop is, every reboot greets you with a harsh default GRUB menu, Ubuntu's purple GDM login screen, and a mismatched lockscreen—breaking the experience immediately.
 
-This **Ubuntu Workstation Setup** series (7 parts) is a complete engineering walkthrough built around **assembling a daily-driver Linux workstation from scratch: solid GNOME fundamentals, end-to-end visual unification, low-level troubleshooting, a terminal development suite, and full reproducibility with rollback**. Tested across both **Ubuntu 22.04 LTS** and **Ubuntu 24.04 LTS**, it covers initial GNOME extension and window-behavior setup, a cohesive **Dark Frosted Glass + day/night sunset-island** visual loop, and a terminal development stack built on classic Vim 9 + `vimplus` + `coc.nvim` + `clangd` with dark frosted-glass theming and performance tuning. Every major change ships with automated backups and one-command `--restore` rollback.
+This **Ubuntu Workstation Setup** series (8 parts) is a complete engineering walkthrough built around **assembling a daily-driver Linux workstation from scratch: solid GNOME fundamentals, end-to-end visual unification, low-level troubleshooting, a terminal and daily dev-tools suite, and full reproducibility with rollback**. Tested across both **Ubuntu 22.04 LTS** and **Ubuntu 24.04 LTS**, it covers initial GNOME extension and window-behavior setup, a cohesive **Dark Frosted Glass + day/night sunset-island** visual loop, and full-stack theming and workflow alignment across classic Vim 9 + `vimplus` as well as VS Code / Cursor / `tmux` / `git-delta` / `fzf` / `zoxide` / Typora / Guake / gedit. Every major change ships with automated backups and one-command `--restore` rollback.
 
 <!-- more -->
 
@@ -51,7 +51,8 @@ Here is the complete manifest of what lands on disk so you have a clear map of t
 | **GDM** | System Login Screen | Unpacked Yaru rebuilt into standalone `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource`, registered cleanly via `update-alternatives` (priority `50`) + `/etc/dconf/db/gdm.d/01-custom-theme` | [#5](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **Lockscreen** | Session Lock Loop | `unlockDialogBackground` (pointing to `twilight-island-sea.jpg`) + `Blur my Shell` lockscreen blur (`blur=true`) | [#5](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) |
 | **Terminal Vim IDE** | C/C++ & Markdown Base | `vimplus` base framework + `coc.nvim` + `clangd` replacing YCM + `<F7>/<F8>` browser & `glow` terminal dual-mode preview | [#6](/en/2026/04/01/linux-tools/vimplus-setup/) |
-| **Vim 9 Visuals & Performance** | Dark Frosted Glass & Large-File Protection | Non-invasive 3-file setup: transparent `Catppuccin Mocha` + opaque rounded `#1e1e2e` popups + pill Airline + native Vim 9 indent guides + ~130ms cold start + >2MB buffer-local fallback | [#7](/en/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) |
+| **Vim 9 Visuals & Performance** | Dark Frosted Glass & Large-File Protection | Non-invasive 3-file setup: transparent `Catppuccin Mocha` + opaque rounded `#1e1e2e` popups + pill Airline + native Vim 9 indent guides + ~130ms cold start + >2MB buffer-local fallback (33.7ms instant open) | [#7](/en/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) |
+| **Dev Tools Workflow Alignment** | IDE / tmux / Git / Lightweight Tools | Fine-tuned VS Code & Cursor with dual-editor `clangd` parity, plugin-free native `tmux` pill status bar (truecolor / undercurl / dual-channel clipboard), `delta` / `fzf` / `fd` / `zoxide` / `bat` productivity chain, and Typora / Guake / gedit visual polish | [#8](/en/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) |
 
 ---
 
@@ -139,9 +140,9 @@ The worst outcome when customizing a Linux desktop is breaking your login screen
 
 ---
 
-## Series Table of Contents (7 Parts)
+## Series Table of Contents (8 Parts)
 
-The 7 articles in this series are organized into two tracks—**Desktop Fundamentals & End-to-End Visual Unification** and **Terminal Development Suite**—following the natural progression from a fresh install to a full daily-driver workstation:
+The 8 articles in this series are organized into two tracks—**Desktop Fundamentals & End-to-End Visual Unification** and **Terminal & Dev-Tools Productivity Suite**—following the natural progression from a fresh install to a full daily-driver workstation:
 
 ### Part 1 · Desktop Fundamentals & End-to-End Visual Unification (#1–#5)
 
@@ -153,18 +154,19 @@ The 7 articles in this series are organized into two tracks—**Desktop Fundamen
 | 04 | [Terminal CLI, Qt5 Unification, VS Code/Cursor, and Chrome Alignment](/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/) | **App Ecosystem Layer**: Rootless deployment of `eza`, `bat`, `btop`, and `fastfetch`; eliminating Qt5 visual mismatch via `qt5ct` + `Fusion` + 21-role palette + rounded QSS (verified alongside `fastfetch`); lossless `Catppuccin Mocha` and ligature sync for VS Code & Cursor without stripping JSONC comments; offline-safe `apply-chrome-theme.sh` that **prevents Chrome from overwriting `Preferences` on exit** (with `--restore`) | ✅ Published |
 | 05 | [End-to-End Boot and Lockscreen Loop: GRUB, Plymouth, GDM, and Lockscreen](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/) | **Boot & Lockscreen Layer**: GRUB `Tela` theme setup (avoiding **11 MB progressive JPEG render failures** by generating a darkened `246 KB` baseline JPEG with Pillow); minimal dark Plymouth `bgrt` transition; **non-destructive GDM theming** (rebuilt `.gresource` + `update-alternatives` + `gdm` permission isolation); Bash `set -euo pipefail` + `trap RETURN` unbound-variable pitfall; seamless lockscreen loop + **global rollback matrix & dual-machine verification checklist** | ✅ Published |
 
-### Part 2 · Terminal Development Suite (#6–#7)
+### Part 2 · Terminal & Dev-Tools Productivity Suite (#6–#8)
 
 | # | Article | Layer Covered & Core Engineering Highlights | Status |
 | :-: | :--- | :--- | :-: |
 | 06 | [Ubuntu vimplus Setup and Configuration Guide](/en/2026/04/01/linux-tools/vimplus-setup/) | **Terminal C/C++ IDE Layer**: Non-invasively modernizes `vimplus` by replacing legacy YCM with `coc.nvim` + `clangd`, sets up full completion/navigation/hover/rename bindings, and integrates dual-mode Markdown preview via `<F7>/<F8>` browser sync and `glow` in the terminal | ✅ Published |
-| 07 | [No Neovim Required: Non-Invasively Turn Classic Vim 9 + vimplus into a Modern Dark Frosted-Glass Editor](/en/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **Terminal Editor Visuals & Performance Layer**: Edits only 3 user custom files to deliver layered transparent `Catppuccin Mocha`, opaque rounded dark `coc.nvim` popups, pill-shaped Airline, native Vim 9 `leadmultispace` indent guides, ~130ms cold start, and >2MB buffer-local large-file freeze protection | ✅ Published |
+| 07 | [No Neovim Required: Non-Invasively Turn Classic Vim 9 + vimplus into a Modern Dark Frosted-Glass Editor](/en/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **Terminal Editor Visuals & Performance Layer**: Edits only 3 user custom files to deliver layered transparent `Catppuccin Mocha`, opaque rounded dark `coc.nvim` popups, pill-shaped Airline, native Vim 9 `leadmultispace` indent guides, ~130ms cold start, and dual-machine verified >2MB buffer-local large-file 33.7ms instant-open protection | ✅ Published |
+| 08 | [End-to-End Ubuntu Dev Tools Visual & Workflow Unification: VS Code, Cursor, tmux, Git Delta, fzf, and Typora](/en/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **Full-Stack Dev-Tools Polish Layer**: Fine-tuned VS Code & Cursor settings with dual-editor `clangd` parity, plugin-free native `tmux` pill status bar with truecolor/undercurl/dual-channel clipboard, `delta`/`fzf`/`fd`/`zoxide`/`bat` terminal productivity chain, and Typora / Guake / gedit visual alignment | ✅ Published |
 
 ---
 
 ## Reading & Replication Guide
 
-- **Setting up a fresh Ubuntu workstation from scratch**: Follow `#1 → #2 → #3 → #4 → #5` in order—configure GNOME extensions and window habits first, then layer on the desktop visuals, typography/IME, app ecosystem, and boot-to-lockscreen loop, and run through the dual-machine checklist at the end of `#5`. If you write code in the terminal, continue with `#6` (`vimplus`) and `#7` (Vim 9 visuals & performance).
+- **Setting up a fresh Ubuntu workstation from scratch**: Follow `#1 → #2 → #3 → #4 → #5` in order—configure GNOME extensions and window habits first, then layer on the desktop visuals, typography/IME, app ecosystem, and boot-to-lockscreen loop, and run through the dual-machine checklist at the end of `#5`; then round out the stack with `#6` (`vimplus`), `#7` (Vim 9 visuals & performance), and `#8` (daily dev-tools workflow alignment).
 - **Looking to fix one specific annoyance**: Skip straight to the chapter matching your symptom:
   - **Fresh install—unsure which extensions to pick, X11 vs. Wayland, or high GNOME memory usage** → Go to [#1](/en/2026/04/02/linux-tools/gnome-setup/).
   - **Mismatched blur opacity between Nautilus and Nemo, Nautilus not blurring on 22.04, or top-bar artifacts** → Go to [#2](/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) for `WM_CLASS` casing, X11 color depth, and `hacks-level=3`.
@@ -173,9 +175,10 @@ The 7 articles in this series are organized into two tracks—**Desktop Fundamen
   - **Black screen after changing GRUB wallpaper, customizing GDM safely across updates, or Bash `trap RETURN` unbound-variable errors** → Go to [#5](/en/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/).
   - **Fast C/C++ + Markdown Vim environment without compiling YCM** → Go to [#6](/en/2026/04/01/linux-tools/vimplus-setup/).
   - **Staying on classic Vim 9 + `vimplus` instead of migrating to Neovim, while adding Catppuccin dark frosted glass and large-file freeze protection** → Go to [#7](/en/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/).
+  - **Want to unify VS Code / Cursor polish, a plugin-free `tmux` pill status bar, a `git-delta` / `fzf` / `zoxide` workflow chain, and Typora / Guake / gedit in one pass** → Go to [#8](/en/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/).
 
 👉 Start with the fundamentals: [Ubuntu 22.04 GNOME Desktop Configuration Guide](/en/2026/04/02/linux-tools/gnome-setup/) | Or jump straight into visual unification: [Desktop Visual Foundation, Frosted Glass Blur, and Dual File Manager Pitfalls](/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/)
 
 ---
 
-*Changelog: On 2026-12-04, added Part 7 ("Vim 9 + vimplus Dark Frosted-Glass Theming & Performance") and updated Part 6 (vimplus guide). All 7 parts have been verified on real hardware.*
+*Changelog: On 2026-12-04, added Part 7 ("Vim 9 + vimplus Dark Frosted-Glass Theming & Performance") and Part 8 ("End-to-End Ubuntu Dev Tools Visual & Workflow Unification"), and updated Part 6 (vimplus guide). All 8 parts have been verified on both Ubuntu 22.04 and 24.04 hardware.*
