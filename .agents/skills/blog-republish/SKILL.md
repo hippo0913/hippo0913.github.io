@@ -1,11 +1,11 @@
 ---
 name: blog-republish
-description: 将小河马博客（https://hippo0913.com）的 Hexo 博文或系列目录一键改写、适配为掘金、知乎、微信公众号、V2EX 多平台可直接发布的分发稿。凡是要将站内文章分发到外部平台、生成多平台引流草稿时激活本技能。
+description: 将小河马博客（https://hippo0913.com）的 Hexo 博文或系列目录一键改写、适配为掘金、知乎、微信公众号多平台可直接发布的分发稿。凡是要将站内文章分发到外部平台、生成多平台引流草稿时激活本技能。
 ---
 
 # 小河马博客多平台分发流程（blog-republish）
 
-本技能用于将 `source/_posts/` 下的任意单篇博文或系列目录，稳定、低摩擦地改写为 **掘金、知乎、微信公众号、V2EX** 四个平台可直接复制发布的分发稿，并统一回流到主站 `https://hippo0913.com/`。
+本技能用于将 `source/_posts/` 下的任意单篇博文或系列目录，稳定、低摩擦地改写为 **掘金、知乎、微信公众号** 三个平台可直接复制发布的分发稿，并统一回流到主站 `https://hippo0913.com/`。
 
 ## 1. 预处理：先跑确定性脚本提取元数据与绝对链接
 
@@ -27,11 +27,10 @@ python3 .agents/skills/blog-republish/scripts/prepare_republish.py source/_posts
   - `republish/<slug>/juejin.md` —— 掘金版
   - `republish/<slug>/zhihu.md` —— 知乎版
   - `republish/<slug>/wechat.md` —— 微信公众号版（适配 `md.doocs.org` / 墨滴等 Markdown 排版工具）
-  - `republish/<slug>/v2ex.md` —— V2EX 分享版
 - 每个分发稿顶部用一段注释或「发布信息」块给出**建议标题、分类/节点、标签、摘要与封面图 URL**，下方用分隔线隔出可直接全选复制的正文区。
 - 如同时分发整个系列，可优先分发对应的 `*-series-index.md`（系列大纲/目录贴）作为高收藏率的引流总入口，再分批分发单篇代表作。
 
-## 3. 四平台适配规则
+## 3. 三平台适配规则
 
 ### 3.1 掘金（`juejin.md`）
 - **风格**：技术干货、直切痛点，标题突出「实战 / 避坑 / 清单 / 架构 / 全解」。
@@ -57,20 +56,12 @@ python3 .agents/skills/blog-republish/scripts/prepare_republish.py source/_posts
   - 封面图与正文插图统一保留绝对 URL（供排版工具自动抓取或手动上传）。
 - **发布提示**：在文件顶部注明「阅读原文链接」与推荐排版工具（如 Doocs `md.doocs.org`）。
 
-### 3.4 V2EX（`v2ex.md`）
-- **风格**：**极度反感营销腔、标题党和软文感**。以开发者平等交流口吻，直接讲清楚背景、遇到的真实痛点、做了哪些整理/脚本，以及欢迎大家提建议或补充。
-- **推荐节点**：系列整理/自建工具脚本选 `/go/share`（分享创造），纯技术探讨选 `/go/programmer`。
-- **格式兼容**：
-  - **V2EX 不支持 Markdown 表格和 Mermaid**：必须彻底移除表格与 Mermaid，改用简洁的无序/有序列表。
-  - 篇幅精简（建议 300～800 字为主），只列最核心的模块概览或精选 5～8 篇亮点，其余直接放主站目录链接。
-  - 链接使用纯 URL 或简洁 Markdown 链接，不加多余营销话术、不放引导关注二维码。
-
 ## 4. 质量核查清单
 
 交付草稿前逐项核对：
 1. 正文中**零残留** `<!-- more -->`、`{% mermaid %}`、`{% endmermaid %}` 或相对路径 `](/20`、`](/img/`。
 2. 所有主站链接统一使用 `https://hippo0913.com/`（不出现旧域名 `hippo0913.github.io`）。
-3. `zhihu.md`、`wechat.md`、`v2ex.md` 中不含未转化的 Mermaid 源码；`v2ex.md` 和 `wechat.md` 中不含破坏排版的宽表格。
+3. `zhihu.md`、`wechat.md` 中不含未转化的 Mermaid 源码；`wechat.md` 中不含破坏排版的宽表格。
 4. 若存在历史笔误（例如某篇目录中写的姊妹系列篇数过期），在分发稿中按当前真实数量修正。
 5. 脱敏复核：确认不泄露真实本机路径、内网域名、Token 或私密信息。
 6. 确认草稿仅落在 `republish/`（未污染 `source/` 或 `git status`）。
