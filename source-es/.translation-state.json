@@ -386,6 +386,11 @@
       "source_sha256": "f6db6aa3ceccd40da56d8f00b4ca949154cfd954cbc93c2b051f6fd635e4d943",
       "target_sha256": "959eae7a0d32e079ef1a5e65368057693fa707e9ee8847586acdda944dcafcec",
       "synced_at": "2026-12-04T06:15:25Z"
+    },
+    "antigravity/antigravity-faq-install-fork-browser-troubleshooting.md": {
+      "source_sha256": "d32ee6b061275456d16fa7f6103d0b0b55f68da9f8e9e065d39accea3d76c7ac",
+      "target_sha256": "fe2e0930ec371d4644fe4a1dc3e8f930185d7808730ff4dfc730cf47ea7c4e12",
+      "synced_at": "2026-12-07T11:39:58Z"
     }
   }
 }

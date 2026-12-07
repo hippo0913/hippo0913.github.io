@@ -1,6 +1,6 @@
 # Hippo's Tech Blog (hippo0913.com)
 
-> Practical engineering notes on Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, multi-agent orchestration, and Ubuntu/Linux developer workstations. Published in 7 languages (zh-CN, en, ja, ko, zh-TW, es, fr) with 77 full technical articles per locale (539 pages total).
+> Practical engineering notes on Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, multi-agent orchestration, and Ubuntu/Linux developer workstations. Published in 7 languages (zh-CN, en, ja, ko, zh-TW, es, fr) with 78 full technical articles per locale (546 pages total).
 
 ## Languages
 - Simplified Chinese (default): https://hippo0913.com/
@@ -19,6 +19,7 @@
 - [Ubuntu Developer Workstation Setup (8 Parts)](https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/): Dual-verified (Ubuntu 22.04 / 24.04) end-to-end dark frosted-glass GNOME framework, Inter + HarmonyOS Sans SC + Sarasa font stack, GRUB/Plymouth/GDM boot loop, Vim 9 + `vimplus` frosted-glass & zero-side-effect large-file guard, and VS Code / Cursor / tmux / git-delta / fzf / Typora unification.
 
 ## Flagship Engineering Articles
+- [Google Antigravity (AGY) Practical FAQ: Install, /fork Chat, Browser Extensions & Troubleshooting](https://hippo0913.com/en/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/): Quick-reference answers for `agy` installation, `/fork` vs `/rewind` vs `/compact`, IDE & browser automation (`agy acp`, `/browser`, Chrome DevTools MCP), Python SDK boundaries, and Claude Code comparison.
 - [Multi-Session Chrome Guard & Orange UI State](https://hippo0913.com/en/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/): CDP `targetId` tab ownership proxy, desktop input lease lock, and 6-state terminal badge.
 - [Project-Level `.agent/` Isolation, Dual-Protocol Hooks & Read-Only DB/Redis Plugin](https://hippo0913.com/en/2026/11/28/antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp/)
 - [Understanding Agent Harness Engineering](https://hippo0913.com/en/2026/03/31/ai-tools/claude-code-harness-engineering/)
