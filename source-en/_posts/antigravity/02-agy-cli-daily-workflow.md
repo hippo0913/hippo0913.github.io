@@ -1,5 +1,5 @@
 ---
-title: "agy CLI Daily Workflow & High-Frequency Commands"
+title: "agy CLI Install, Daily Workflow & Slash Commands (/fork, /compact, Headless -p)"
 date: 2026-11-28 17:10:00
 updated: 2026-11-28 17:10:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity
 series: antigravity
 series_index: 2
-description: "A hands-on guide to using agy CLI as your daily driver: authentication and settings.json setup, @ and ! input shortcuts, high-frequency slash commands and keybindings, --mode and --effort combinations, and scripting headless -p mode along with real-world pitfalls."
+description: "Hands-on Google Antigravity (agy CLI) daily workflow: installation and login, settings.json tuning, /fork chat branching, /compact, @ and ! shortcuts, --mode/--effort presets, and headless -p scripting pitfalls."
 cover: /img/antigravity/02-cli-workflow-cover.webp
 ---
 

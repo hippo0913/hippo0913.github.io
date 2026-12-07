@@ -1,5 +1,5 @@
 ---
-title: "Getting Started with Google Antigravity (AGY): Four Entry Points, Directory Layout & Core Mechanics"
+title: "What Is Google Antigravity (AGY)? Architecture, Four Entry Points & Setup Guide"
 date: 2026-11-28 16:10:00
 updated: 2026-11-28 16:15:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity
 series: antigravity
 series_index: 1
-description: "Four things to get straight before starting with Google Antigravity (AGY): choosing among the CLI, 2.0 desktop app, IDE, and Python SDK, the /plan workflow, .agents and ~/.gemini directory layout, and sandbox permission rules—with local agy CLI captures and a Claude Code comparison table."
+description: "What is Google Antigravity (AGY) and how do you get started? Compare the CLI, 2.0 desktop app, IDE, and Python SDK, understand /plan, .agents and ~/.gemini directory layout, sandbox permissions, and Claude Code differences."
 cover: /img/antigravity/01-overview-cover.webp
 ---
 

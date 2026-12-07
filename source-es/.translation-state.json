@@ -53,14 +53,14 @@
       "synced_at": "2026-12-03T07:53:01Z"
     },
     "antigravity/01-antigravity-overview-and-architecture.md": {
-      "source_sha256": "e7644c869328199fdf14eafab52ef5b830f42e72dabaa087260f908d8fd6a8da",
-      "target_sha256": "de15c62364d3b5028209121d4b6bac9b3dedadf3c279ce95d695099ac3878032",
-      "synced_at": "2026-12-03T07:53:01Z"
+      "source_sha256": "2f83ed2b783ac146d7ca2bdf69deca6236a0f36b107378a66863c4ee25b6cd1e",
+      "target_sha256": "e378026dcdb8646221b576f260e235fbb53cda8c6d6edacbc30ea8fee57b6e57",
+      "synced_at": "2026-12-07T11:32:26Z"
     },
     "antigravity/02-agy-cli-daily-workflow.md": {
-      "source_sha256": "1fefd4d6486afc84d729039257e61b8175f06b325983cd60ee64c0fa514eb661",
-      "target_sha256": "f61fdc68d4c1c836287533bbb54893fd9f87b0fcb8a1c0370b7259dfb059df71",
-      "synced_at": "2026-12-03T07:58:22Z"
+      "source_sha256": "2f9c4f31f226214f5ca33f41da00c017541d910b77a81aa1a04ce3f258c8f7a5",
+      "target_sha256": "1c8623d11ac21c9d357e100c07f80c8ac307482c4c2e31d6b3cfdeeeb1f1bbbb",
+      "synced_at": "2026-12-07T11:32:26Z"
     },
     "antigravity/03-models-thinking-and-context-budget.md": {
       "source_sha256": "b707929f9c496448d42a38a312fe0bc031038b6fd4d8d86d1a9c4427ec4c2bd6",
@@ -113,9 +113,9 @@
       "synced_at": "2026-12-03T08:22:37Z"
     },
     "antigravity/13-ide-editor-extensions-and-browser-automation.md": {
-      "source_sha256": "58d8b524fa015c82601b3cd827757691e26ed786433cd49a067e183f3c6345a4",
-      "target_sha256": "6ebaacfc25e8bc62f695c3f9642ed30125c848eb38513b48f55995d838d0fe64",
-      "synced_at": "2026-12-03T08:22:37Z"
+      "source_sha256": "cf9fbfecbc61eda49cfb0ad2a8c10a17f99c853e184237124ece1b4c48a08638",
+      "target_sha256": "1c7eb9b6281f849adea65e4f5af2bfc102c527f21cf6d464d66f80061b0a48fd",
+      "synced_at": "2026-12-07T11:32:26Z"
     },
     "antigravity/14-permissions-sandbox-and-enterprise-governance.md": {
       "source_sha256": "3b264040225c014e015b256b895e0dc8579c0584bf114bbf90784bda38379723",

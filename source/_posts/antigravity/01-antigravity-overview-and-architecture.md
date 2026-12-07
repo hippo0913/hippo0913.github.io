@@ -1,5 +1,5 @@
 ---
-title: 上手 Google Antigravity（AGY）：四个入口、目录结构与核心机制
+title: Google Antigravity（AGY）是什么？上手架构、四个入口与安装避坑
 date: 2026-11-28 16:10:00
 updated: 2026-11-28 16:15:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 1
-description: 上手 Google Antigravity（AGY）前先理清的四件事：CLI/2.0/IDE/SDK 四个入口怎么选、/plan 工作流、.agents 与 ~/.gemini 目录结构、沙盒权限判定，附 agy 实测截图和 Claude Code 对照表。
+description: Google Antigravity（AGY）是什么、怎么安装上手？一篇理清 CLI/2.0 桌面端/IDE/Python SDK 四个入口怎么选、/plan 工作流、.agents 与 ~/.gemini 目录结构及沙盒权限机制，附 agy 实测与 Claude Code 对照表。
 cover: /img/antigravity/01-overview-cover.webp
 ---
 

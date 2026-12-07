@@ -1,5 +1,5 @@
 ---
-title: Antigravity IDE、主流编辑器扩展与浏览器自动化
+title: Antigravity IDE、浏览器扩展与主流编辑器插件指南（agy acp 与 /browser）
 date: 2026-11-28 19:40:00
 updated: 2026-11-28 19:40:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 13
-description: 拆解 Antigravity IDE 的 Tab/Inline/Agent 三模态交互、基于 agy acp 协议的 VS Code/JetBrains/Zed/Xcode 等主流编辑器接入方式，以及 /browser 与 Chrome DevTools MCP 浏览器闭环验收实战。
+description: 拆解 Antigravity IDE 的 Tab/Inline/Agent 三模态交互、基于 agy acp 协议接入 VS Code/JetBrains/Zed/Xcode 扩展，以及 Antigravity 浏览器扩展、/browser 与 Chrome DevTools MCP 自动化闭环实战。
 cover: /img/antigravity/13-ide-browser-cover.webp
 ---
 

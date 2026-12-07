@@ -1,5 +1,5 @@
 ---
-title: "Antigravity IDE, Editor Extensions & Browser Automation"
+title: "Antigravity IDE, Browser Extension & Editor Extensions Guide (agy acp & /browser)"
 date: 2026-11-28 19:40:00
 updated: 2026-11-28 19:40:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity
 series: antigravity
 series_index: 13
-description: "A breakdown of Antigravity IDE's Tab/Inline/Agent tri-modal workflow, integrating VS Code, JetBrains, Zed, and Xcode via the agy acp protocol, and closed-loop browser verification with /browser and Chrome DevTools MCP."
+description: "How to use extensions and browser automation in Google Antigravity: Antigravity IDE Tab/Inline/Agent workflow, VS Code/JetBrains/Zed integration via agy acp, plus Antigravity browser extension, /browser, and Chrome DevTools MCP setup."
 cover: /img/antigravity/13-ide-browser-cover.webp
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Python SDK Development & Complete Claude Code Migration Guide"
+title: "Google Antigravity Python SDK & Complete Claude Code Migration Guide"
 date: 2026-11-28 20:00:00
 updated: 2026-11-28 20:00:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity
 series: antigravity
 series_index: 15
-description: "Deep dive into the google-antigravity Python SDK's async context lifecycle, CapabilitiesConfig permission controls, and streaming thoughts/tool_calls—plus a complete, reversible migration checklist from Claude Code, Cursor, Codex, and Gemini CLI to AGY."
+description: "Build with the official google-antigravity Python SDK (async sessions, CapabilitiesConfig permissions, streaming tool calls) and migrate MCP servers, Skills, Subagents, and rules from Claude Code, Cursor, Codex, or Gemini CLI with reversible rollback."
 cover: /img/antigravity/15-sdk-migration-cover.webp
 ---
 

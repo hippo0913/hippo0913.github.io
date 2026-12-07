@@ -1084,9 +1084,7 @@ inject:
     - <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     - <link rel="dns-prefetch" href="https://giscus.app">
     - <link rel="dns-prefetch" href="https://events.vercount.one">
-    - <link rel="stylesheet" href="/css/widescreen.css?v=20261203p2">
-    - <link rel="stylesheet" href="/css/table-polish.css?v=20261203p3">
-    - <link rel="stylesheet" href="/css/custom-polish.css?v=20261204p3">
+    - <link rel="stylesheet" href="/css/custom-polish.css?v=20261207p1">
   bottom:
     - <script defer src="/js/toc-sync.js?v=20261203p3"></script>
     - <script defer src="/js/reading-progress.js?v=20261201"></script>

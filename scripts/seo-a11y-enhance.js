@@ -184,6 +184,12 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
           if (ld['@type'] !== 'BlogPosting') return match
 
           if (description && !ld.description) ld.description = description
+          if (!ld.keywords) {
+            const tagMatches = [...html.matchAll(/<a\s+class="post-meta__tags"[^>]*>([^<]+)<\/a>/gi)]
+              .map(m => decodeEntities(m[1]).trim())
+              .filter(Boolean)
+            if (tagMatches.length) ld.keywords = tagMatches.join(', ')
+          }
           ld.inLanguage = curLoc.hreflang
           if (ld.url) {
             ld.mainEntityOfPage = { '@type': 'WebPage', '@id': ld.url }
@@ -255,10 +261,15 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     }
   }
 
-  // 3a. FontAwesome 图标表改异步加载消除首屏渲染阻塞 + snackbar.min.js 延迟加载
+  // 3a. FontAwesome 图标表改异步加载消除首屏渲染阻塞 + 覆盖 font-display:swap + snackbar.min.js 延迟加载
+  let faFontBase = null
   html = html.replace(
-    /<link\s+rel="stylesheet"\s+href="(https:\/\/cdn\.jsdelivr\.net\/npm\/@fortawesome\/fontawesome-free[^"]+)"\s*\/?>/i,
-    '<link rel="stylesheet" href="$1" media="print" onload="this.media=\'all\'"><noscript><link rel="stylesheet" href="$1"></noscript>'
+    /<link\s+rel="stylesheet"\s+href="(https:\/\/cdn\.jsdelivr\.net\/npm\/@fortawesome\/fontawesome-free[^"]+)\/css\/all\.min\.css"\s*\/?>/i,
+    (_, baseUrl) => {
+      faFontBase = baseUrl
+      const href = `${baseUrl}/css/all.min.css`
+      return `<link rel="stylesheet" href="${href}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${href}"></noscript>`
+    }
   )
   html = html.replace(
     /<script\s+src="(https:\/\/cdn\.jsdelivr\.net\/npm\/node-snackbar[^"]+)"><\/script>/i,
@@ -360,6 +371,11 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
       if (ogLoc) {
         metaAdditions.push(`<meta property="og:locale:alternate" content="${ogLoc}">`)
       }
+    }
+    if (faFontBase) {
+      metaAdditions.push(
+        `<style>@font-face{font-family:"Font Awesome 7 Brands";font-style:normal;font-weight:400;font-display:swap;src:url(${faFontBase}/webfonts/fa-brands-400.woff2) format("woff2")}@font-face{font-family:"Font Awesome 7 Free";font-style:normal;font-weight:400;font-display:swap;src:url(${faFontBase}/webfonts/fa-regular-400.woff2) format("woff2")}@font-face{font-family:"Font Awesome 7 Free";font-style:normal;font-weight:900;font-display:swap;src:url(${faFontBase}/webfonts/fa-solid-900.woff2) format("woff2")}</style>`
+      )
     }
     html = html.replace('</head>', `${metaAdditions.join('\n')}\n</head>`)
   }
