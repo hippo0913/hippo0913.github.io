@@ -2,11 +2,11 @@ name: Sync Qiita
 
 on:
   schedule:
-    # Twice daily (1 post per slot, ~39 days for 77 Japanese posts):
-    # - 00:30 UTC (09:30 JST / 08:30 CST - Japan morning peak)
-    # - 11:30 UTC (20:30 JST / 19:30 CST - Japan evening peak)
-    - cron: "30 0 * * *"
-    - cron: "30 11 * * *"
+    # Twice daily (1 post per slot, off-peak minutes to avoid GitHub cron queue lag):
+    # - 00:17 UTC (09:17 JST / 08:17 CST - Japan morning peak)
+    # - 11:17 UTC (20:17 JST / 19:17 CST - Japan evening peak)
+    - cron: "17 0 * * *"
+    - cron: "17 11 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

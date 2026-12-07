@@ -1,0 +1,72 @@
+name: Sync CNBlogs
+
+on:
+  schedule:
+    # Twice daily (1 post per slot, ~39 days for 78 Chinese posts, off-peak minutes):
+    # - 02:17 UTC (10:17 CST)
+    # - 12:43 UTC (20:43 CST)
+    - cron: "17 2 * * *"
+    - cron: "43 12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview without publishing to CNBlogs"
+        type: boolean
+        default: false
+      limit:
+        description: "Max posts to publish in this run (recommended: 1)"
+        type: string
+        default: "1"
+      slug:
+        description: "Optional filename/slug substring filter"
+        type: string
+        default: ""
+      draft:
+        description: "Save as CNBlogs draft instead of publishing live"
+        type: boolean
+        default: false
+
+concurrency:
+  group: sync-cnblogs
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate all Chinese posts conversion
+        run: node tools/sync-cnblogs.mjs --validate-all
+
+      - name: Publish next Chinese post(s) to CNBlogs
+        env:
+          CNBLOGS_METAWEBLOG_URL: https://rpc.cnblogs.com/metaweblog/hippo0913
+          CNBLOGS_USERNAME: hippo0913
+          CNBLOGS_TOKEN: ${{ secrets.CNBLOGS_TOKEN }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_LIMIT: ${{ inputs.limit }}
+          INPUT_SLUG: ${{ inputs.slug }}
+          INPUT_DRAFT: ${{ inputs.draft }}
+        run: |
+          args=(--limit "${INPUT_LIMIT:-1}")
+          if [[ "${INPUT_DRY_RUN}" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          if [[ "${INPUT_DRAFT}" == "true" ]]; then
+            args+=(--draft)
+          fi
+          if [[ -n "${INPUT_SLUG}" ]]; then
+            args+=(--slug "${INPUT_SLUG}")
+          fi
+          node tools/sync-cnblogs.mjs "${args[@]}"

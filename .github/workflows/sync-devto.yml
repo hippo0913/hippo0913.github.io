@@ -2,11 +2,11 @@ name: Sync Dev.to
 
 on:
   schedule:
-    # Twice daily (1 post per slot, ~38 days for 76 posts):
-    # - 07:30 UTC (15:30 CST / European morning)
-    # - 13:30 UTC (21:30 CST / US Eastern morning)
-    - cron: "30 7 * * *"
-    - cron: "30 13 * * *"
+    # Twice daily (1 post per slot, off-peak minutes):
+    # - 07:19 UTC (15:19 CST / European morning)
+    # - 13:19 UTC (21:19 CST / US Eastern morning)
+    - cron: "19 7 * * *"
+    - cron: "19 13 * * *"
   workflow_dispatch:
     inputs:
       dry_run:

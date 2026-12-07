@@ -2,11 +2,11 @@ name: Sync Zenn
 
 on:
   schedule:
-    # Twice daily (1 post per slot, ~39 days for 77 Japanese posts, staggered from Qiita):
-    # - 02:00 UTC (11:00 JST / 10:00 CST)
-    # - 12:00 UTC (21:00 JST / 20:00 CST)
-    - cron: "0 2 * * *"
-    - cron: "0 12 * * *"
+    # Twice daily (1 post per slot, off-peak minutes, staggered from Qiita):
+    # - 01:43 UTC (10:43 JST / 09:43 CST)
+    # - 11:43 UTC (20:43 JST / 19:43 CST)
+    - cron: "43 1 * * *"
+    - cron: "43 11 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
