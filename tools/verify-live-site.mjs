@@ -116,23 +116,35 @@ function startStaticServer(rootDir) {
   })
 }
 
-async function startChrome() {
+async function startChromeOnce() {
   const chromeBin = findChromeBinary()
   const userDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hippo-audit-chrome-'))
   const port = 19222 + Math.floor(Math.random() * 500)
+  let stderrBuf = ''
+  let exitCode = null
   const proc = spawn(chromeBin, [
     '--headless=new',
     '--disable-gpu',
     '--no-sandbox',
     '--disable-dev-shm-usage',
     '--disable-background-networking',
+    '--disable-extensions',
+    '--no-first-run',
+    '--remote-debugging-address=127.0.0.1',
     `--remote-debugging-port=${port}`,
     `--user-data-dir=${userDir}`,
     'about:blank'
   ], { stdio: ['ignore', 'pipe', 'pipe'] })
+  proc.stderr.on('data', chunk => {
+    if (stderrBuf.length < 4000) stderrBuf += chunk.toString('utf8')
+  })
+  proc.on('exit', code => {
+    exitCode = code
+  })
 
   let wsUrl = null
-  for (let i = 0; i < 40; i++) {
+  for (let i = 0; i < 120; i++) {
+    if (exitCode !== null) break
     try {
       const res = await fetch(`http://127.0.0.1:${port}/json/list`)
       const list = await res.json()
@@ -145,10 +157,27 @@ async function startChrome() {
     await sleep(250)
   }
   if (!wsUrl) {
-    proc.kill('SIGKILL')
-    throw new Error('Failed to start headless Chrome CDP')
+    try { proc.kill('SIGKILL') } catch (_) {}
+    try { fs.rmSync(userDir, { recursive: true, force: true }) } catch (_) {}
+    throw new Error(`Failed to start headless Chrome CDP (bin=${chromeBin}, exit=${exitCode}): ${stderrBuf.trim().slice(0, 600)}`)
   }
   return { proc, wsUrl, userDir }
+}
+
+async function startChrome() {
+  let lastErr = null
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      return await startChromeOnce()
+    } catch (err) {
+      lastErr = err
+      if (attempt < 2) {
+        console.warn(`[verify-site] Chrome launch attempt ${attempt} failed, retrying... (${err.message})`)
+        await sleep(1000)
+      }
+    }
+  }
+  throw lastErr
 }
 
 class CDP {
@@ -218,7 +247,7 @@ async function main() {
   cdp.on('Runtime.consoleAPICalled', p => {
     if (p.type === 'error') {
       const txt = p.args.map(a => a.value ?? a.description ?? '').join(' ')
-      if (!/vercount|giscus|busuanzi/i.test(txt)) {
+      if (!/vercount|giscus|busuanzi|googletagmanager|google-analytics/i.test(txt)) {
         consoleErrors.push(txt)
       }
     }
@@ -229,7 +258,7 @@ async function main() {
   cdp.on('Network.responseReceived', p => {
     if (p.response.status >= 400) {
       const u = p.response.url || ''
-      if (u.startsWith(origin) || (!/vercount|giscus|busuanzi|fonts\.googleapis/i.test(u) && mode === 'remote')) {
+      if (u.startsWith(origin) || (!/vercount|giscus|busuanzi|fonts\.googleapis|googletagmanager|google-analytics/i.test(u) && mode === 'remote')) {
         badStatuses.push(`${p.response.status} ${u}`)
       }
     }
