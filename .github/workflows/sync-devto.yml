@@ -1,0 +1,68 @@
+name: Sync Dev.to
+
+on:
+  schedule:
+    # Daily at 13:30 UTC (21:30 CST / 08:30-09:30 US Eastern peak)
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview without publishing to Dev.to"
+        type: boolean
+        default: false
+      limit:
+        description: "Max posts to publish in this run (recommended: 1)"
+        type: string
+        default: "1"
+      slug:
+        description: "Optional filename/slug substring filter"
+        type: string
+        default: ""
+      draft:
+        description: "Save as Dev.to draft instead of publishing live"
+        type: boolean
+        default: false
+
+concurrency:
+  group: sync-devto
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate all English posts
+        run: node tools/sync-devto.mjs --validate-all
+
+      - name: Publish next English post(s) to Dev.to
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_LIMIT: ${{ inputs.limit }}
+          INPUT_SLUG: ${{ inputs.slug }}
+          INPUT_DRAFT: ${{ inputs.draft }}
+        run: |
+          if [ -z "$DEVTO_API_KEY" ]; then
+            echo "::error::Missing repository secret DEVTO_API_KEY (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+          ARGS=(--limit "${INPUT_LIMIT:-1}")
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          if [ "$INPUT_DRAFT" = "true" ]; then
+            ARGS+=(--draft)
+          fi
+          if [ -n "$INPUT_SLUG" ]; then
+            ARGS+=(--slug "$INPUT_SLUG")
+          fi
+          node tools/sync-devto.mjs "${ARGS[@]}"
