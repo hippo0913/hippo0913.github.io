@@ -1,0 +1,88 @@
+name: Sync Zenn
+
+on:
+  schedule:
+    # Twice daily (1 post per slot, ~39 days for 77 Japanese posts, staggered from Qiita):
+    # - 02:00 UTC (11:00 JST / 10:00 CST)
+    # - 12:00 UTC (21:00 JST / 20:00 CST)
+    - cron: "0 2 * * *"
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview without pushing to zenn branch"
+        type: boolean
+        default: false
+      limit:
+        description: "Max posts to release in this run (recommended: 1)"
+        type: string
+        default: "1"
+      slug:
+        description: "Optional filename/slug substring filter"
+        type: string
+        default: ""
+      draft:
+        description: "Set published: false in Zenn front-matter"
+        type: boolean
+        default: false
+
+concurrency:
+  group: sync-zenn
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout master (source-ja + sync script)
+        uses: actions/checkout@v4
+
+      - name: Checkout zenn deploy branch
+        uses: actions/checkout@v4
+        with:
+          ref: zenn
+          path: .zenn-worktree
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate all Japanese posts for Zenn
+        run: node tools/sync-zenn.mjs --validate-all
+
+      - name: Generate next Zenn article(s)
+        env:
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_LIMIT: ${{ inputs.limit }}
+          INPUT_SLUG: ${{ inputs.slug }}
+          INPUT_DRAFT: ${{ inputs.draft }}
+        run: |
+          ARGS=(--target-dir .zenn-worktree --limit "${INPUT_LIMIT:-1}")
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          if [ "$INPUT_DRAFT" = "true" ]; then
+            ARGS+=(--draft)
+          fi
+          if [ -n "$INPUT_SLUG" ]; then
+            ARGS+=(--slug "$INPUT_SLUG")
+          fi
+          node tools/sync-zenn.mjs "${ARGS[@]}"
+
+      - name: Commit and push new Zenn article(s) to zenn branch
+        if: ${{ inputs.dry_run != true }}
+        run: |
+          cd .zenn-worktree
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No new Zenn articles to commit."
+            exit 0
+          fi
+          git add articles/
+          git commit -m "chore(zenn): release scheduled Japanese article(s)"
+          git push origin zenn

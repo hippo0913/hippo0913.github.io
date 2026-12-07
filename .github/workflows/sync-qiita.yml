@@ -1,0 +1,71 @@
+name: Sync Qiita
+
+on:
+  schedule:
+    # Twice daily (1 post per slot, ~39 days for 77 Japanese posts):
+    # - 00:30 UTC (09:30 JST / 08:30 CST - Japan morning peak)
+    # - 11:30 UTC (20:30 JST / 19:30 CST - Japan evening peak)
+    - cron: "30 0 * * *"
+    - cron: "30 11 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview without publishing to Qiita"
+        type: boolean
+        default: false
+      limit:
+        description: "Max posts to publish in this run (recommended: 1)"
+        type: string
+        default: "1"
+      slug:
+        description: "Optional filename/slug substring filter"
+        type: string
+        default: ""
+      private:
+        description: "Publish as private/unlisted Qiita item"
+        type: boolean
+        default: false
+
+concurrency:
+  group: sync-qiita
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate all Japanese posts for Qiita
+        run: node tools/sync-qiita.mjs --validate-all
+
+      - name: Publish next Japanese post(s) to Qiita
+        env:
+          QIITA_API_TOKEN: ${{ secrets.QIITA_API_TOKEN }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_LIMIT: ${{ inputs.limit }}
+          INPUT_SLUG: ${{ inputs.slug }}
+          INPUT_PRIVATE: ${{ inputs.private }}
+        run: |
+          if [ -z "$QIITA_API_TOKEN" ]; then
+            echo "::error::Missing repository secret QIITA_API_TOKEN (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+          ARGS=(--limit "${INPUT_LIMIT:-1}")
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          if [ "$INPUT_PRIVATE" = "true" ]; then
+            ARGS+=(--private)
+          fi
+          if [ -n "$INPUT_SLUG" ]; then
+            ARGS+=(--slug "$INPUT_SLUG")
+          fi
+          node tools/sync-qiita.mjs "${ARGS[@]}"
