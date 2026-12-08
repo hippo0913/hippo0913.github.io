@@ -414,6 +414,65 @@
   .bar-val { font-size: 13px; font-weight: 650; color: #fff; }
   .bar-sub { font-size: 11px; color: var(--dim); }
 
+  /* ===== Content Diagnosis 3-Bucket Cards ===== */
+  .diag-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .diag-col {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+  }
+  .diag-col.win { border-top: 2px solid var(--green); }
+  .diag-col.imp { border-top: 2px solid var(--amber); }
+  .diag-col.gem { border-top: 2px solid var(--sky); }
+  .diag-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .diag-title { font-size: 13.5px; font-weight: 650; color: #fff; }
+  .diag-desc { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+  .diag-list { display: flex; flex-direction: column; gap: 7px; }
+  .diag-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.022);
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .diag-item:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+  }
+  .diag-item-title {
+    font-size: 12.6px;
+    font-weight: 550;
+    color: var(--text);
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .diag-item-title:hover { color: var(--sky); }
+  .diag-item-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
   /* ===== Series ROI Cards ===== */
   .series-card {
     background: rgba(255, 255, 255, 0.02);
@@ -542,12 +601,12 @@
 
   @media (max-width: 1024px) {
     .kpi-grid, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3, .diag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-2-wide, .grid-2 { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
     .wrap { padding: 16px 14px 48px; }
-    .kpi-grid, .grid-4, .grid-3, .insights-grid { grid-template-columns: minmax(0, 1fr); }
+    .kpi-grid, .grid-4, .grid-3, .diag-grid, .insights-grid { grid-template-columns: minmax(0, 1fr); }
     .donut-panel { grid-template-columns: minmax(0, 1fr); }
     .kpi-val { font-size: 26px; }
     .tabs { width: 100%; }
@@ -652,16 +711,16 @@
         </div>
       </div>
 
-      <!-- 第二类可视化：文章效能四象限气泡图 -->
+      <!-- 内容诊断直读 3 分桶 -->
       <div class="card" style="margin-bottom:16px">
-        <div class="card-head" style="margin-bottom:10px">
+        <div class="card-head" style="margin-bottom:12px">
           <div>
-            <div class="card-title">文章效能四象限气泡矩阵（阅读量 × 收藏率 × 曝光体量）</div>
-            <div class="card-sub">气泡大小代表全网曝光量，悬停查看文章数据，点击气泡直达原文；点击图例按专栏筛选</div>
+            <div class="card-title">内容诊断直读分桶</div>
+            <div class="card-sub">直接按爆款标杆、高曝光待转化与高收藏黑马归类，点击标题直达原文，点击专栏标签联动筛选</div>
           </div>
-          <div class="series-toggles" style="margin-bottom:0" id="bubble-legend"></div>
+          <div class="series-toggles" style="margin-bottom:0" id="diag-legend"></div>
         </div>
-        <div class="chart-box" id="bubble-chart"></div>
+        <div class="diag-grid" id="diag-grid"></div>
       </div>
 
       <!-- 4 大专栏 ROI 卡片 -->
@@ -833,7 +892,7 @@
   let gscOverlays = { impressions: true, clicks: true, position: true };
   let sideMode = 'channels'; // 'channels' | 'sources' | 'locales'
   let overviewFilter = null; // { type: 'channel'|'series'|'locale', value, label }
-  let bubbleSeriesFilter = 'all';
+  let diagSeriesFilter = 'all';
   let gscDetailMode = 'queries';
   let articleSort = 'total';
   let seriesFilter = 'all';
@@ -1461,17 +1520,17 @@
       overviewFilter = { type, value, label };
     }
     if (type === 'series') {
-      bubbleSeriesFilter = overviewFilter ? value : 'all';
-      renderBubbleChart();
+      diagSeriesFilter = overviewFilter ? value : 'all';
+      renderDiagnosisBuckets();
     }
     renderOverviewTop5();
     renderOverviewSeriesCards();
   }
   document.getElementById('overview-filter-clear').addEventListener('click', () => {
     overviewFilter = null;
-    bubbleSeriesFilter = 'all';
+    diagSeriesFilter = 'all';
     renderOverviewTop5();
-    renderBubbleChart();
+    renderDiagnosisBuckets();
     renderOverviewSeriesCards();
   });
 
@@ -1696,135 +1755,144 @@
     });
   });
 
-  /* ===== Second Visual Chart: Article Performance Bubble Quadrant Matrix ===== */
-  function renderBubbleChart() {
-    const legendEl = document.getElementById('bubble-legend');
-    const box = document.getElementById('bubble-chart');
+  /* ===== Content Diagnosis 3-Bucket Cards (Replaces Scatter Matrix) ===== */
+  function renderDiagnosisBuckets() {
+    const legendEl = document.getElementById('diag-legend');
+    const gridEl = document.getElementById('diag-grid');
     const seriesList = DATA.series || [];
 
-    legendEl.innerHTML = `<button type="button" class="metric-chip ${bubbleSeriesFilter === 'all' ? 'active' : ''}" data-bs="all">全部专栏</button>` +
+    legendEl.innerHTML = `<button type="button" class="metric-chip ${diagSeriesFilter === 'all' ? 'active' : ''}" data-ds="all">全部专栏</button>` +
       seriesList.map(s => {
         const color = PILLAR_COLORS[s.id] || '#38bdf8';
-        return `<button type="button" class="metric-chip ${bubbleSeriesFilter === s.id ? 'active' : ''}" data-bs="${esc(s.id)}">
+        return `<button type="button" class="metric-chip ${diagSeriesFilter === s.id ? 'active' : ''}" data-ds="${esc(s.id)}">
           <span class="chip-dot" style="background:${color}"></span><span>${esc(s.name)}</span>
         </button>`;
       }).join('');
 
     legendEl.querySelectorAll('.metric-chip').forEach(btn => {
       btn.addEventListener('click', () => {
-        bubbleSeriesFilter = btn.dataset.bs;
-        if (bubbleSeriesFilter === 'all') {
+        diagSeriesFilter = btn.dataset.ds;
+        if (diagSeriesFilter === 'all') {
           if (overviewFilter?.type === 'series') overviewFilter = null;
         } else {
-          const s = seriesList.find(x => x.id === bubbleSeriesFilter);
-          overviewFilter = { type: 'series', value: bubbleSeriesFilter, label: `专栏：${s ? s.name : bubbleSeriesFilter}` };
+          const s = seriesList.find(x => x.id === diagSeriesFilter);
+          overviewFilter = { type: 'series', value: diagSeriesFilter, label: `专栏：${s ? s.name : diagSeriesFilter}` };
         }
-        renderBubbleChart();
+        renderDiagnosisBuckets();
         renderOverviewTop5();
         renderOverviewSeriesCards();
       });
     });
 
-    const pool = (DATA.articles || [])
-      .filter(a => a.totalViews > 0)
-      .filter(a => bubbleSeriesFilter === 'all' || a.pillarId === bubbleSeriesFilter);
+    const pool = (DATA.articles || []).filter(a => diagSeriesFilter === 'all' || a.pillarId === diagSeriesFilter);
 
-    if (!pool.length) {
-      box.innerHTML = '<div class="empty-state">该专栏暂无已产生阅读的文章</div>';
-      return;
-    }
+    // Bucket 1: 高读高藏 · 标杆爆款
+    const winners = pool
+      .filter(a => a.totalViews >= 30 && a.totalCollects >= 1)
+      .sort((a, b) => (b.totalCollects * 35 + b.totalViews) - (a.totalCollects * 35 + a.totalViews))
+      .slice(0, 5);
 
-    const W = 980, H = 276;
-    const padL = 52, padR = 28, padT = 26, padB = 40;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-
-    // Sqrt scale for X (views) so both 20-view and 800-view articles spread clearly without crowding
-    const maxViews = Math.max(...pool.map(a => a.totalViews), 50);
-    const maxRate = Math.max(Math.ceil(Math.max(...pool.map(a => a.collectRate), 6) * 1.2), 8);
-    const maxImp = Math.max(...pool.map(a => a.totalImpressions), 10);
-
-    const xOf = v => padL + (Math.sqrt(v) / Math.sqrt(maxViews)) * plotW;
-    const yOf = r => padT + plotH - (r / maxRate) * plotH;
-    const rOf = imp => 6 + Math.sqrt(Math.max(imp, 1) / maxImp) * 18;
-
-    const midX = xOf(100);
-    const midY = yOf(Math.min(3, maxRate / 2));
-
-    let gridSvg = '';
-    // Y grid (collect rate %)
-    for (let g = 0; g <= 4; g++) {
-      const rateVal = (maxRate * g) / 4;
-      const y = yOf(rateVal);
-      gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.055)" stroke-dasharray="3 4"/>`;
-      gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="#71717a" font-size="10.5" text-anchor="end">${rateVal.toFixed(0)}%</text>`;
-    }
-    // X ticks (non-linear readable marks)
-    const xTicks = [0, 25, 100, 250, 500, Math.round(maxViews)].filter((v, i, arr) => v <= maxViews && arr.indexOf(v) === i);
-    for (const tv of xTicks) {
-      const x = xOf(tv);
-      gridSvg += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.045)" stroke-dasharray="3 4"/>`;
-      gridSvg += `<text x="${x.toFixed(1)}" y="${H - 14}" fill="#71717a" font-size="10.5" text-anchor="middle">${fmt(tv)} 读</text>`;
-    }
-
-    // Quadrant guides & subtle labels
-    const quadSvg = `
-      <line x1="${midX.toFixed(1)}" y1="${padT}" x2="${midX.toFixed(1)}" y2="${padT + plotH}" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
-      <line x1="${padL}" y1="${midY.toFixed(1)}" x2="${W - padR}" y2="${midY.toFixed(1)}" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
-      <text x="${W - padR - 8}" y="${padT + 16}" fill="rgba(74,222,128,0.58)" font-size="11" font-weight="600" text-anchor="end">高读高藏 · 标杆爆款</text>
-      <text x="${padL + 8}" y="${padT + 16}" fill="rgba(56,189,248,0.52)" font-size="11" font-weight="600" text-anchor="start">高藏潜力 · 值得扩量分发</text>
-      <text x="${W - padR - 8}" y="${padT + plotH - 8}" fill="rgba(251,191,36,0.52)" font-size="11" font-weight="600" text-anchor="end">高读低藏 · 可补速查表与实操代码</text>
-      <text x="${padL + 8}" y="${padT + plotH - 8}" fill="rgba(161,161,170,0.45)" font-size="11" text-anchor="start">冷启动积累区</text>`;
-
-    // Sort larger bubbles behind smaller ones so small ones remain easy to hover
-    const sorted = [...pool].sort((a, b) => b.totalImpressions - a.totalImpressions);
-    const bubblesSvg = sorted.map((a, idx) => {
-      const cx = xOf(a.totalViews);
-      const cy = yOf(a.collectRate);
-      const rad = rOf(a.totalImpressions);
-      const color = PILLAR_COLORS[a.pillarId] || '#38bdf8';
-      return `<circle class="bub" data-idx="${idx}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad.toFixed(1)}" fill="${color}" fill-opacity="0.34" stroke="${color}" stroke-width="1.6" style="cursor:pointer;transition:fill-opacity 0.15s,stroke-width 0.15s"/>`;
-    }).join('');
-
-    box.innerHTML = `
-      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="文章效能四象限气泡图">
-        ${gridSvg}
-        ${quadSvg}
-        ${bubblesSvg}
-      </svg>
-      <div class="chart-tip" id="bubble-tip"></div>`;
-
-    const tip = box.querySelector('#bubble-tip');
-    box.querySelectorAll('.bub').forEach(el => {
-      const idx = Number(el.dataset.idx);
-      const a = sorted[idx];
-      const cx = Number(el.getAttribute('cx'));
-      const cy = Number(el.getAttribute('cy'));
-      el.addEventListener('mouseenter', () => {
-        el.setAttribute('fill-opacity', '0.78');
-        el.setAttribute('stroke-width', '2.4');
-        tip.innerHTML = `
-          <div class="tip-head"><span style="line-height:1.35">${esc(a.title)}</span></div>
-          <div class="tip-row"><span class="tip-k">专栏</span><span class="tip-v">${esc(a.series)}</span></div>
-          <div class="tip-row"><span class="tip-k">全网阅读</span><span class="tip-v num">${fmt(a.totalViews)}（知乎 ${fmt(a.zhihu.views)} / 掘金 ${fmt(a.juejin.views)}）</span></div>
-          <div class="tip-row"><span class="tip-k">收藏与收藏率</span><span class="tip-v num">${fmt(a.totalCollects)} 藏（${a.collectRate}%）</span></div>
-          <div class="tip-row"><span class="tip-k">全网曝光</span><span class="tip-v num">${fmt(a.totalImpressions)}</span></div>
-          <div style="margin-top:5px;font-size:11px;color:#38bdf8">点击气泡打开博客原文 ↗</div>`;
-        tip.style.display = 'block';
-        const leftPct = (cx / W) * 100;
-        const topPct = (cy / H) * 100;
-        tip.style.left = leftPct > 62 ? `calc(${leftPct}% - 265px)` : `calc(${leftPct}% + 14px)`;
-        tip.style.top = `${Math.max(4, Math.min(48, topPct - 10))}%`;
-      });
-      el.addEventListener('mouseleave', () => {
-        el.setAttribute('fill-opacity', '0.34');
-        el.setAttribute('stroke-width', '1.6');
-        tip.style.display = 'none';
-      });
-      el.addEventListener('click', () => {
-        if (a.blogUrl) window.open(a.blogUrl, '_blank', 'noopener');
-      });
+    // Bucket 2: 高曝光待转化（合并掘金千级曝光低收藏 + Google 高曝光零点击）
+    const oppSlugSet = new Set();
+    const highImpItems = [];
+    const gscOpps = (DATA.gsc.opportunities || []).filter(op => {
+      if (diagSeriesFilter === 'all') return true;
+      const art = (DATA.articles || []).find(a => a.slug === op.slug);
+      return art && art.pillarId === diagSeriesFilter;
     });
+    for (const op of gscOpps.slice(0, 3)) {
+      oppSlugSet.add(op.slug);
+      highImpItems.push({
+        title: op.title,
+        url: op.url,
+        sub: `Google ${op.localeShort || op.locale} · 均排 #${op.position}`,
+        badge: `${fmt(op.impressions)} 曝 · 0 点击`,
+        badgeCls: 'amber',
+      });
+    }
+    const juejinHighImp = pool
+      .filter(a => a.juejin.impressions >= 1000 && a.collectRate < 1.2 && !oppSlugSet.has(a.slug))
+      .sort((a, b) => b.juejin.impressions - a.juejin.impressions);
+    for (const a of juejinHighImp) {
+      if (highImpItems.length >= 5) break;
+      highImpItems.push({
+        title: a.title,
+        url: a.blogUrl,
+        sub: `${a.series} · 掘金 ${fmt(a.juejin.views)} 读`,
+        badge: `掘金 ${fmt(a.juejin.impressions)} 曝`,
+        badgeCls: 'amber',
+      });
+    }
+
+    // Bucket 3: 高收藏率黑马（按收藏率排序，挖掘小体量高价值文）
+    const gems = pool
+      .filter(a => a.totalCollects >= 1 && a.totalViews > 0)
+      .sort((a, b) => b.collectRate - a.collectRate || b.totalCollects - a.totalCollects)
+      .slice(0, 5);
+
+    const renderList = (items, emptyMsg) => {
+      if (!items.length) return `<div class="empty-state" style="padding:20px 10px">${esc(emptyMsg)}</div>`;
+      return items.map(it => `
+        <div class="diag-item">
+          <a class="diag-item-title" href="${esc(it.url)}" target="_blank" rel="noopener" title="${esc(it.title)}">${esc(it.title)}</a>
+          <div class="diag-item-meta num">
+            <span>${esc(it.sub)}</span>
+            <span class="tag ${it.badgeCls}" style="padding:0 7px;font-size:10.5px">${esc(it.badge)}</span>
+          </div>
+        </div>`).join('');
+    };
+
+    gridEl.innerHTML = `
+      <div class="diag-col win">
+        <div class="diag-head">
+          <div>
+            <div class="diag-title">标杆爆款（高读高藏）</div>
+            <div class="diag-desc">阅读与收藏双高，适合置顶或衍生续篇</div>
+          </div>
+          <span class="tag green num">${winners.length} 篇</span>
+        </div>
+        <div class="diag-list">
+          ${renderList(winners.map(a => ({
+            title: a.title,
+            url: a.blogUrl,
+            sub: `${a.series} · ${fmt(a.totalViews)} 读`,
+            badge: `${fmt(a.totalCollects)} 藏 · ${a.collectRate}%`,
+            badgeCls: 'green',
+          })), '当前专栏暂无高读高藏样本')}
+        </div>
+      </div>
+
+      <div class="diag-col imp">
+        <div class="diag-head">
+          <div>
+            <div class="diag-title">高曝光待转化</div>
+            <div class="diag-desc">已获推荐或搜索展示，优先改写标题与首段摘要</div>
+          </div>
+          <span class="tag amber num">${highImpItems.length} 篇</span>
+        </div>
+        <div class="diag-list">
+          ${renderList(highImpItems, '当前专栏暂无高曝光待优化文章')}
+        </div>
+      </div>
+
+      <div class="diag-col gem">
+        <div class="diag-head">
+          <div>
+            <div class="diag-title">高收藏率黑马</div>
+            <div class="diag-desc">干货密度极高，值得扩量同步与站内导流</div>
+          </div>
+          <span class="tag num">${gems.length} 篇</span>
+        </div>
+        <div class="diag-list">
+          ${renderList(gems.map(a => ({
+            title: a.title,
+            url: a.blogUrl,
+            sub: `${a.series} · ${fmt(a.totalCollects)} 藏 / ${fmt(a.totalViews)} 读`,
+            badge: `收藏率 ${a.collectRate}%`,
+            badgeCls: '',
+          })), '当前专栏暂无收藏率数据')}
+        </div>
+      </div>`;
   }
 
   /* ===== Overview 4 Series Cards ===== */
@@ -1871,7 +1939,7 @@
     renderMainChart();
     renderOverviewTop5();
     renderOverviewSide();
-    renderBubbleChart();
+    renderDiagnosisBuckets();
     renderOverviewSeriesCards();
 
     document.getElementById('overview-insights').innerHTML = (DATA.insights || []).map((txt, i) => `
