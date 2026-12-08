@@ -88,7 +88,7 @@ AI 画图最容易露馅的毛病是“万物皆 `flowchart` 菱形决策树 + �
    - 单个节点文字 **`≤ 16` 个汉字（英文 `≤ 28` 字符）**，最多 1 个 `<br/>`；
    - 节点里放**真实工程实体**（`AGENTS.md`、`guard_core.py`、`exit 2`、`stdio JSON-RPC`），禁止把整句口水话塞进方框；
    - 含括号/斜杠/冒号的节点标签必须用双引号包裹（如 `A["guard_core.py (exit 2)"]`）。
-4. **视觉克制适配双主题**：全站默认使用 `neutral`（浅色）/ `dark`（深色）克制配色，不滥用高饱和纯色 `style`；必要时只做极少量低饱和语义强调，确保浅/深色模式下对比度均清晰。
+4. **视觉克制适配双主题**：全站由 `scripts/seo-a11y-enhance.js` + `custom-polish.css` 统一渲染为 Mermaid 11 `handDrawn`（Excalidraw 手绘白板风）深浅双主题柔和粉彩配色，正文中不要手写高饱和纯色 `style` 覆盖全局主题。
 
 ---
 

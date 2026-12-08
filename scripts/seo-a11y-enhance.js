@@ -400,6 +400,91 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     `btn.className = 'mermaid-open-btn'; btn.setAttribute('aria-label', ${openDiagramJs}); btn.title = ${openDiagramJs}`
   )
 
+  // 4a. 全站 Mermaid 11 升级为 Excalidraw 手绘白板风（look: handDrawn + 深浅双主题粉彩配色）
+  if (html.includes('mermaidSrc.dataset.config')) {
+    const mermaidPresetSnippet = [
+      'const isDarkMode = document.documentElement.getAttribute(\'data-theme\') === \'dark\'',
+      '      const basePreset = isDarkMode ? {',
+      '        theme: \'base\',',
+      '        look: \'handDrawn\',',
+      '        flowchart: { curve: \'basis\', padding: 14 },',
+      '        sequence: { actorMargin: 60, messageMargin: 38, useMaxWidth: true },',
+      '        themeVariables: {',
+      '          fontFamily: \'-apple-system, BlinkMacSystemFont, "Inter", "HarmonyOS Sans SC", "PingFang SC", sans-serif\',',
+      '          fontSize: \'13.5px\',',
+      '          background: \'transparent\',',
+      '          primaryColor: \'#1e1b4b\',',
+      '          primaryTextColor: \'#e0e7ff\',',
+      '          primaryBorderColor: \'#818cf8\',',
+      '          secondaryColor: \'#292014\',',
+      '          secondaryTextColor: \'#fde68a\',',
+      '          secondaryBorderColor: \'#f59e0b\',',
+      '          tertiaryColor: \'#064e3b\',',
+      '          tertiaryTextColor: \'#d1fae5\',',
+      '          tertiaryBorderColor: \'#34d399\',',
+      '          lineColor: \'#a8a29e\',',
+      '          textColor: \'#f5f5f4\',',
+      '          mainBkg: \'#1e1b4b\',',
+      '          nodeBorder: \'#818cf8\',',
+      '          clusterBkg: \'#1c1917\',',
+      '          clusterBorder: \'#44403c\',',
+      '          edgeLabelBackground: \'#141312\',',
+      '          actorBkg: \'#1e1b4b\',',
+      '          actorBorder: \'#818cf8\',',
+      '          actorTextColor: \'#eef2ff\',',
+      '          actorLineColor: \'#57534e\',',
+      '          signalColor: \'#d6d3d1\',',
+      '          signalTextColor: \'#f5f5f4\',',
+      '          noteBkgColor: \'#2d2210\',',
+      '          noteBorderColor: \'#f59e0b\',',
+      '          noteTextColor: \'#fde68a\'',
+      '        }',
+      '      } : {',
+      '        theme: \'base\',',
+      '        look: \'handDrawn\',',
+      '        flowchart: { curve: \'basis\', padding: 14 },',
+      '        sequence: { actorMargin: 60, messageMargin: 38, useMaxWidth: true },',
+      '        themeVariables: {',
+      '          fontFamily: \'-apple-system, BlinkMacSystemFont, "Inter", "HarmonyOS Sans SC", "PingFang SC", sans-serif\',',
+      '          fontSize: \'13.5px\',',
+      '          background: \'transparent\',',
+      '          primaryColor: \'#eef2ff\',',
+      '          primaryTextColor: \'#1e1b4b\',',
+      '          primaryBorderColor: \'#6366f1\',',
+      '          secondaryColor: \'#fef3c7\',',
+      '          secondaryTextColor: \'#78350f\',',
+      '          secondaryBorderColor: \'#d97706\',',
+      '          tertiaryColor: \'#ecfdf5\',',
+      '          tertiaryTextColor: \'#065f46\',',
+      '          tertiaryBorderColor: \'#10b981\',',
+      '          lineColor: \'#57534e\',',
+      '          textColor: \'#1c1917\',',
+      '          mainBkg: \'#eef2ff\',',
+      '          nodeBorder: \'#6366f1\',',
+      '          clusterBkg: \'#faf7f2\',',
+      '          clusterBorder: \'#d6d3d1\',',
+      '          edgeLabelBackground: \'#fffdf9\',',
+      '          actorBkg: \'#e0e7ff\',',
+      '          actorBorder: \'#4f46e5\',',
+      '          actorTextColor: \'#1e1b4b\',',
+      '          actorLineColor: \'#a8a29e\',',
+      '          signalColor: \'#44403c\',',
+      '          signalTextColor: \'#1c1917\',',
+      '          noteBkgColor: \'#fef3c7\',',
+      '          noteBorderColor: \'#d97706\',',
+      '          noteTextColor: \'#78350f\'',
+      '        }',
+      '      }',
+      '      const customCfg = mermaidSrc.dataset.config ? JSON.parse(mermaidSrc.dataset.config) : {}',
+      '      const config = Object.assign({}, basePreset, customCfg, { themeVariables: Object.assign({}, basePreset.themeVariables, customCfg.themeVariables || {}) })'
+    ].join('\n')
+
+    html = html.replace(
+      /const config = mermaidSrc\.dataset\.config \? JSON\.parse\(mermaidSrc\.dataset\.config\) : \{\}\s*if \(!config\.theme\) \{\s*config\.theme = theme\s*\}/,
+      mermaidPresetSnippet
+    )
+  }
+
   // 4b. 补齐 OG 图像尺寸、多语种 og:locale:alternate、Twitter 标题摘要、LCP 预加载与 sitemap_index 声明
   if (html.includes('</head>')) {
     const metaAdditions = [
