@@ -185,6 +185,15 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
   // 1. 移除空的 JSON-LD script 标签
   html = html.replace(/<script\s+type="application\/ld\+json">\s*<\/script>/gi, '')
 
+  // 1a. 在 GA4 gtag 脚本加载前同步执行站长自访屏蔽开关（支持 ?owner_ignore=1/0 与 /stats/ 一键切换）
+  if (html.includes('googletagmanager.com/gtag/js?id=G-C4BKVV2F90') && !html.includes('hippo_owner_ignore')) {
+    const ownerGuard = '<script>(function(){try{var p=new URLSearchParams(location.search);if(p.get(\'owner_ignore\')===\'1\')localStorage.setItem(\'hippo_owner_ignore\',\'1\');else if(p.get(\'owner_ignore\')===\'0\')localStorage.removeItem(\'hippo_owner_ignore\');if(localStorage.getItem(\'hippo_owner_ignore\')===\'1\')window[\'ga-disable-G-C4BKVV2F90\']=true}catch(e){}})()</script>'
+    html = html.replace(
+      /<script\s+async="async"\s+src="https:\/\/www\.googletagmanager\.com\/gtag\/js\?id=G-C4BKVV2F90"><\/script>/i,
+      match => `${ownerGuard}${match}`
+    )
+  }
+
   // 1b. 为全部 7 语种首页补齐 / 增强 WebSite JSON-LD（修复 6 外语子站首页缺失 WebSite schema）
   if (rawPath === 'index.html' && html.includes('</head>')) {
     const hasWebsiteLd = /"@type"\s*:\s*"WebSite"/i.test(html)

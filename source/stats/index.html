@@ -1,962 +1,1729 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>运营数据看板 · 小河马的博客</title>
-  <link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --surface-soft: #f1f5f9;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.10);
-      --green: #059669;
-      --green-soft: rgba(5, 150, 105, 0.12);
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, 0.12);
-      --purple: #7c3aed;
-      --purple-soft: rgba(124, 58, 237, 0.11);
-      --rose: #e11d48;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 4px 16px rgba(15, 23, 42, 0.04);
-      --radius: 14px;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>hippo0913.com · 博客数据统计看板</title>
+<style>
+  :root {
+    --bg: #09090b;
+    --surface: rgba(24, 24, 27, 0.78);
+    --surface-solid: #111114;
+    --surface-hover: rgba(39, 39, 42, 0.65);
+    --border: rgba(255, 255, 255, 0.085);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #fafafa;
+    --text-2: #d4d4d8;
+    --muted: #a1a1aa;
+    --dim: #71717a;
+    --sky: #38bdf8;
+    --sky-soft: rgba(56, 189, 248, 0.14);
+    --sky-border: rgba(56, 189, 248, 0.28);
+    --green: #4ade80;
+    --green-soft: rgba(34, 197, 94, 0.13);
+    --green-border: rgba(34, 197, 94, 0.26);
+    --amber: #fbbf24;
+    --amber-soft: rgba(245, 158, 11, 0.13);
+    --amber-border: rgba(245, 158, 11, 0.26);
+    --violet: #a78bfa;
+    --violet-soft: rgba(167, 139, 250, 0.14);
+    --violet-border: rgba(167, 139, 250, 0.28);
+    --rose: #fb7185;
+    --rose-soft: rgba(251, 113, 133, 0.13);
+    --radius: 12px;
+  }
 
-    [data-theme="dark"] {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-soft: #1e293b;
-      --border: #1f2937;
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #60a5fa;
-      --accent-soft: rgba(96, 165, 250, 0.15);
-      --green: #34d399;
-      --green-soft: rgba(52, 211, 153, 0.14);
-      --amber: #fbbf24;
-      --amber-soft: rgba(251, 191, 36, 0.14);
-      --purple: #a78bfa;
-      --purple-soft: rgba(167, 139, 250, 0.14);
-      --rose: #fb7185;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.28);
-    }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { color-scheme: dark; }
+  body {
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 80% 42% at 50% -12%, rgba(56, 189, 248, 0.13), transparent 70%),
+      radial-gradient(ellipse 45% 30% at 88% 0%, rgba(167, 139, 250, 0.07), transparent 65%);
+    background-attachment: fixed;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, input, select { font-family: inherit; }
+  .num { font-variant-numeric: tabular-nums; }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+  .wrap {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
 
-    .wrap {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 24px 20px 64px;
-    }
+  /* ===== Top Header ===== */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .pulse {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 10px #22c55e;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+  .brand-sep { color: var(--dim); font-weight: 400; }
+  .brand-sub { font-size: 14px; color: var(--muted); font-weight: 450; }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .meta-pill {
+    font-size: 12px;
+    color: var(--muted);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .owner-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-2);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
+  .owner-btn:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.06); }
+  .owner-btn.active {
+    background: var(--green-soft);
+    border-color: var(--green-border);
+    color: var(--green);
+  }
+  .owner-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dim);
+  }
+  .owner-btn.active .owner-dot {
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+  }
+  .home-link {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .home-link:hover { color: var(--text); border-color: var(--border-strong); }
 
-    /* Header */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 22px;
-    }
-    .brand h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand p {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      margin-top: 3px;
-    }
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-    .pill .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--green);
-      display: inline-block;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      font-weight: 500;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .btn:hover { border-color: var(--accent); text-decoration: none; }
+  /* ===== Top 4 Minimalist Tabs ===== */
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .tabs {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 10px;
+    background: rgba(24, 24, 27, 0.85);
+    border: 1px solid var(--border);
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: color 0.15s, background 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .tab-count {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    color: var(--muted);
+  }
+  .tab-btn.active .tab-count {
+    background: var(--sky-soft);
+    color: var(--sky);
+  }
+  .period-note {
+    font-size: 12px;
+    color: var(--dim);
+  }
 
-    /* KPI Grid */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-    .kpi-label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 500;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .kpi-badge {
-      font-size: 0.72rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .badge-blue { background: var(--accent-soft); color: var(--accent); }
-    .badge-green { background: var(--green-soft); color: var(--green); }
-    .badge-amber { background: var(--amber-soft); color: var(--amber); }
-    .badge-purple { background: var(--purple-soft); color: var(--purple); }
-    .kpi-value {
-      font-size: 2rem;
-      font-weight: 750;
-      letter-spacing: -0.03em;
-      margin: 6px 0 4px;
-      font-variant-numeric: tabular-nums;
-    }
-    .kpi-sub {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
+  /* ===== Shared Cards & Grid ===== */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    min-width: 0;
+    transition: border-color 0.15s;
+  }
+  .card:hover { border-color: rgba(255, 255, 255, 0.13); }
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #e4e4e7;
+    letter-spacing: -0.01em;
+  }
+  .card-sub {
+    font-size: 12px;
+    color: var(--dim);
+    margin-top: 2px;
+  }
+  .link-more {
+    font-size: 12px;
+    color: var(--sky);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 2px 4px;
+  }
+  .link-more:hover { text-decoration: underline; }
 
-    /* Insights strip */
-    .insights-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 16px 20px;
-      margin-bottom: 22px;
-      box-shadow: var(--shadow);
-    }
-    .insights-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .insights-list {
-      list-style: none;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 20px;
-    }
-    .insights-list li {
-      font-size: 0.85rem;
-      color: var(--text);
-      padding-left: 16px;
-      position: relative;
-    }
-    .insights-list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 9px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--sky-border);
+    background: var(--sky-soft);
+    color: var(--sky);
+    white-space: nowrap;
+  }
+  .tag.green { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+  .tag.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
+  .tag.violet { background: var(--violet-soft); color: var(--violet); border-color: var(--violet-border); }
+  .tag.neutral { background: rgba(255, 255, 255, 0.05); color: var(--muted); border-color: var(--border); }
 
-    /* Cards & Layout */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 20px;
-    }
-    .card-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .card-head h2 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .card-head .hint {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-    .grid-2 .card { margin-bottom: 0; }
+  /* ===== KPI Row ===== */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .kpi-val {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin: 8px 0 4px;
+    line-height: 1.15;
+  }
+  .kpi-sub {
+    font-size: 12px;
+    color: var(--dim);
+    line-height: 1.45;
+  }
+  .kpi-split {
+    display: flex;
+    height: 4px;
+    border-radius: 99px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.07);
+    margin-top: 10px;
+    gap: 2px;
+  }
+  .kpi-split span { display: block; height: 100%; border-radius: 99px; }
 
-    /* Tabs & Filter */
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .tab-group {
-      display: inline-flex;
-      background: var(--surface-soft);
-      padding: 3px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 5px 11px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .tab-btn.active {
-      background: var(--surface);
-      color: var(--accent);
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
-    }
-    .search-input {
-      padding: 6px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      color: var(--text);
-      font-size: 0.82rem;
-      width: 190px;
-      outline: none;
-    }
-    .search-input:focus { border-color: var(--accent); }
+  /* ===== Layouts ===== */
+  .grid-2-wide {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
 
-    /* Tables */
-    .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.85rem;
-    }
-    th {
-      text-align: left;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    td {
-      padding: 11px 10px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-    tr:last-child td { border-bottom: none; }
-    tr:hover td { background: var(--surface-soft); }
-    .num {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    .rank-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      background: var(--surface-soft);
-      color: var(--text-muted);
-    }
-    .rank-1 { background: #fef3c7; color: #b45309; }
-    .rank-2 { background: #e2e8f0; color: #334155; }
-    .rank-3 { background: #ffedd5; color: #c2410c; }
-    [data-theme="dark"] .rank-1 { background: rgba(251, 191, 36, 0.22); color: #fcd34d; }
-    [data-theme="dark"] .rank-2 { background: rgba(148, 163, 184, 0.22); color: #e2e8f0; }
-    [data-theme="dark"] .rank-3 { background: rgba(251, 146, 60, 0.22); color: #fdba74; }
+  /* ===== Chart Controls & SVG ===== */
+  .seg-group {
+    display: inline-flex;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+  }
+  .seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .seg-btn:hover { color: var(--text); }
+  .seg-btn.active {
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--sky);
+    font-weight: 600;
+  }
+  .chart-box {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+  }
+  .chart-box svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .chart-tip {
+    position: absolute;
+    pointer-events: none;
+    display: none;
+    background: rgba(9, 9, 11, 0.96);
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 8px 11px;
+    font-size: 12px;
+    color: var(--text);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    z-index: 20;
+    white-space: nowrap;
+  }
+  .chart-legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+  .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .leg-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
 
-    .article-title {
-      font-weight: 600;
-      color: var(--text);
-      display: block;
-      margin-bottom: 3px;
-    }
-    .tag-chip {
-      display: inline-block;
-      font-size: 0.71rem;
-      padding: 1px 7px;
-      border-radius: 6px;
-      background: var(--surface-soft);
-      color: var(--text-muted);
-      margin-right: 5px;
-    }
-    .bar-track {
-      height: 7px;
-      background: var(--surface-soft);
-      border-radius: 999px;
-      overflow: hidden;
-      min-width: 72px;
-      margin-top: 4px;
-    }
-    .bar-fill {
-      height: 100%;
-      border-radius: 999px;
-      background: var(--accent);
-    }
-    .bar-fill.green { background: var(--green); }
-    .bar-fill.amber { background: var(--amber); }
-    .bar-fill.purple { background: var(--purple); }
+  /* ===== Inline Bar Rows ===== */
+  .bar-list { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.055);
+    background: rgba(255, 255, 255, 0.018);
+    overflow: hidden;
+    min-width: 0;
+    transition: border-color 0.15s;
+  }
+  .bar-row:hover { border-color: rgba(255, 255, 255, 0.14); }
+  .bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0.03));
+    z-index: 0;
+    pointer-events: none;
+  }
+  .bar-fill.green { background: linear-gradient(90deg, rgba(74, 222, 128, 0.17), rgba(74, 222, 128, 0.03)); }
+  .bar-fill.violet { background: linear-gradient(90deg, rgba(167, 139, 250, 0.18), rgba(167, 139, 250, 0.03)); }
+  .bar-fill.amber { background: linear-gradient(90deg, rgba(251, 191, 36, 0.16), rgba(251, 191, 36, 0.03)); }
+  .bar-left {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    flex: 1;
+  }
+  .bar-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: block;
+  }
+  .bar-title:hover { color: var(--sky); }
+  .bar-meta {
+    font-size: 11.5px;
+    color: var(--dim);
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .bar-right {
+    position: relative;
+    z-index: 1;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .bar-val {
+    font-size: 13.5px;
+    font-weight: 650;
+    color: #fff;
+  }
+  .bar-sub {
+    font-size: 11px;
+    color: var(--dim);
+  }
 
-    /* Horizontal bar list */
-    .hbar-list { display: flex; flex-direction: column; gap: 12px; }
-    .hbar-row { display: flex; flex-direction: column; gap: 5px; }
-    .hbar-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 10px;
-      font-size: 0.85rem;
-    }
-    .hbar-name { font-weight: 600; }
-    .hbar-meta { font-size: 0.78rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
-    .hbar-track {
-      height: 10px;
-      background: var(--surface-soft);
-      border-radius: 999px;
-      overflow: hidden;
-    }
+  /* ===== Series ROI Cards ===== */
+  .series-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 15px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .series-card:hover {
+    border-color: var(--sky-border);
+    background: rgba(56, 189, 248, 0.04);
+  }
+  .series-name { font-size: 13.5px; font-weight: 650; color: #fff; }
+  .series-desc { font-size: 11.5px; color: var(--dim); }
+  .series-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .sm-label { font-size: 11px; color: var(--dim); }
+  .sm-val { font-size: 15px; font-weight: 700; color: #fff; }
+  .series-top {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
-    /* Platform Cards */
-    .platform-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-    .plat-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px 16px;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
-    .plat-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .plat-name { font-weight: 700; font-size: 0.95rem; }
-    .plat-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-    .plat-stats strong { color: var(--text); font-weight: 700; }
-    .plat-note { font-size: 0.78rem; color: var(--text-muted); }
-    .plat-latest {
-      font-size: 0.78rem;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
+  /* ===== Insights Strip ===== */
+  .insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .insight-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 11px 13px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 12.5px;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+  .insight-idx {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--sky-soft);
+    color: var(--sky);
+    font-size: 11px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
 
-    /* Opportunity list */
-    .opp-list { display: flex; flex-direction: column; gap: 10px; }
-    .opp-item {
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-    }
-    .opp-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    .opp-title { font-size: 0.85rem; font-weight: 600; color: var(--text); }
-    .opp-advice { font-size: 0.78rem; color: var(--text-muted); }
+  /* ===== Filter Bar & Tables ===== */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .filter-inputs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .input-dark, .select-dark {
+    background: #111114;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 12.5px;
+    padding: 6px 11px;
+    outline: none;
+  }
+  .input-dark:focus, .select-dark:focus { border-color: var(--sky-border); }
+  .input-dark { width: 220px; }
 
-    /* SVG chart */
-    .chart-box { width: 100%; overflow-x: auto; }
-    .chart-box svg { width: 100%; height: auto; display: block; }
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  table.dt {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    min-width: 720px;
+  }
+  table.dt th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  table.dt th.r, table.dt td.r { text-align: right; }
+  table.dt td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    vertical-align: middle;
+    color: var(--text-2);
+  }
+  table.dt tr:hover td { background: rgba(255, 255, 255, 0.025); }
+  .rank-badge {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--muted);
+  }
+  .rank-badge.top { background: var(--sky-soft); color: var(--sky); }
+  .art-title {
+    font-weight: 550;
+    color: var(--text);
+    display: block;
+    max-width: 380px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .art-title:hover { color: var(--sky); }
+  .art-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 3px;
+    font-size: 11px;
+    color: var(--dim);
+  }
+  .mini-link {
+    padding: 1px 6px;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--muted);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .mini-link:hover { color: var(--sky); border-color: var(--sky-border); }
 
-    /* Query pills */
-    .query-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px 16px;
-    }
-    .query-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 7px 10px;
-      border-radius: 8px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
-      gap: 8px;
-    }
-    .query-word { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .query-nums { color: var(--text-muted); font-size: 0.77rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  /* ===== Platform Cards ===== */
+  .plat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+  .plat-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .plat-name { font-size: 15px; font-weight: 650; color: #fff; }
+  .prog-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+  }
+  .prog-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+  }
+  .plat-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 10px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .plat-k { font-size: 11px; color: var(--dim); }
+  .plat-v { font-size: 16px; font-weight: 700; color: #fff; }
+  .plat-latest {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .plat-latest a:hover { color: var(--sky); text-decoration: underline; }
 
-    /* Footer */
-    .foot {
-      text-align: center;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      margin-top: 28px;
-    }
+  /* ===== Event Mini Cards ===== */
+  .event-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+  .event-name { font-size: 12px; color: var(--muted); }
+  .event-val { font-size: 24px; font-weight: 700; color: #fff; margin: 4px 0 2px; }
+  .event-hint { font-size: 11.5px; color: var(--dim); }
 
-    @media (max-width: 960px) {
-      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .grid-2 { grid-template-columns: 1fr; }
-      .platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .insights-list { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 600px) {
-      .kpi-grid { grid-template-columns: 1fr; }
-      .platform-grid { grid-template-columns: 1fr; }
-      .query-grid { grid-template-columns: 1fr; }
-      .wrap { padding: 16px 14px 48px; }
-    }
-  </style>
+  /* ===== Opportunities ===== */
+  .opp-item {
+    padding: 11px 12px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.018);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .opp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .opp-title {
+    font-size: 13px;
+    font-weight: 550;
+    color: #fff;
+  }
+  .opp-title:hover { color: var(--sky); }
+  .opp-advice { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--dim);
+    font-size: 13px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .footer {
+    margin-top: 28px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--dim);
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 1024px) {
+    .kpi-grid, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2-wide, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .wrap { padding: 16px 14px 48px; }
+    .kpi-grid, .grid-4, .grid-3, .insights-grid { grid-template-columns: minmax(0, 1fr); }
+    .kpi-val { font-size: 26px; }
+    .tabs { width: 100%; }
+    .tab-btn { flex: 1; justify-content: center; padding: 7px 8px; font-size: 12px; }
+    .input-dark { width: 100%; }
+    .brand h1 { font-size: 16px; }
+  }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <div class="brand">
-        <h1>小河马博客 · 运营数据看板</h1>
-        <p id="periodText">汇总博客站内、Google 搜索与 6 大内容平台的真实阅读、引流与分发进展</p>
-      </div>
-      <div class="topbar-actions">
-        <span class="pill"><span class="dot"></span><span id="updatedAt">加载中...</span></span>
-        <button class="btn" id="themeToggle" type="button">切换深色</button>
-        <a class="btn" href="/">返回博客首页</a>
-      </div>
-    </header>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <span class="pulse" aria-hidden="true"></span>
+      <h1>hippo0913.com <span class="brand-sep">/</span> <span class="brand-sub">博客数据统计看板</span></h1>
+    </div>
+    <div class="top-actions">
+      <span class="meta-pill num" id="updated-pill">数据加载中...</span>
+      <button type="button" class="owner-btn" id="owner-toggle" title="开启后本浏览器访问博客主站不计入站内统计">
+        <span class="owner-dot"></span>
+        <span id="owner-toggle-text">本机排除统计</span>
+      </button>
+      <a class="home-link" href="/" target="_blank" rel="noopener">打开博客主站 ↗</a>
+    </div>
+  </header>
 
-    <section class="kpi-grid" id="kpiGrid"></section>
+  <nav class="nav-bar" aria-label="看板导航">
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">总览</button>
+      <button type="button" class="tab-btn" data-tab="articles" role="tab" aria-selected="false">文章与专栏 <span class="tab-count num" id="tab-count-articles">0</span></button>
+      <button type="button" class="tab-btn" data-tab="traffic" role="tab" aria-selected="false">引流与搜索</button>
+      <button type="button" class="tab-btn" data-tab="platforms" role="tab" aria-selected="false">6 平台分发 <span class="tab-count num" id="tab-count-platforms">6</span></button>
+    </div>
+    <div class="period-note num" id="period-note"></div>
+  </nav>
 
-    <section class="insights-box" id="insightsBox">
-      <div class="insights-title">核心结论一眼看懂</div>
-      <ul class="insights-list" id="insightsList"></ul>
-    </section>
+  <main id="app">
+    <!-- TAB 1: 总览 -->
+    <section class="panel active" id="panel-overview">
+      <div class="kpi-grid" id="kpi-grid"></div>
 
-    <!-- 1. 哪篇文章阅读量高 -->
-    <section class="card">
-      <div class="card-head">
-        <div>
-          <h2>一、哪篇文章阅读量最高？</h2>
-          <div class="hint">合并统计知乎、掘金、博客站内阅读与 Google 搜索曝光，点击顶部按钮可按单一渠道重排</div>
-        </div>
-        <div class="controls">
-          <div class="tab-group" id="rankTabs">
-            <button class="tab-btn active" data-sort="totalViews" type="button">全网总阅读</button>
-            <button class="tab-btn" data-sort="zhihu" type="button">知乎最火</button>
-            <button class="tab-btn" data-sort="juejin" type="button">掘金最火</button>
-            <button class="tab-btn" data-sort="ga4" type="button">站内阅读</button>
-            <button class="tab-btn" data-sort="gsc" type="button">Google 曝光</button>
-          </div>
-          <input class="search-input" id="articleSearch" type="search" placeholder="筛选文章标题或专栏...">
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th style="width:42px">#</th>
-              <th>文章标题 / 专栏</th>
-              <th class="num">全网总阅读</th>
-              <th class="num">知乎阅读 / 收藏</th>
-              <th class="num">掘金阅读 / 曝光</th>
-              <th class="num">站内阅读</th>
-              <th class="num">Google 曝光 / 点击</th>
-            </tr>
-          </thead>
-          <tbody id="rankTbody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- 2. 哪儿引流高 -->
-    <section class="grid-2">
-      <div class="card">
+      <div class="card" style="margin-bottom:16px">
         <div class="card-head">
           <div>
-            <h2>二、博客站内访客从哪儿来？</h2>
-            <div class="hint" id="ga4Period">博客真实访问来源明细</div>
+            <div class="card-title" id="trend-title">Google 搜索每日曝光与点击趋势</div>
+            <div class="card-sub" id="trend-sub">悬停节点可查看单日明细</div>
+          </div>
+          <div class="seg-group" id="trend-switch">
+            <button type="button" class="seg-btn active" data-mode="gsc">Google 曝光趋势</button>
+            <button type="button" class="seg-btn" data-mode="history">全网阅读增长</button>
           </div>
         </div>
-        <div class="hbar-list" id="ga4Sources"></div>
-        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border)">
-          <div style="font-size:0.84rem;font-weight:700;margin-bottom:10px">站内热门落地页（阅读 &amp; 平均停留时长）</div>
-          <div class="hbar-list" id="ga4Pages"></div>
+        <div class="chart-box" id="trend-chart"></div>
+      </div>
+
+      <div class="grid-2-wide">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">全网阅读 Top 5 文章</div>
+              <div class="card-sub">合并主站、知乎与掘金真实阅读量</div>
+            </div>
+            <button type="button" class="link-more" id="go-all-articles">查看全部文章 →</button>
+          </div>
+          <div class="bar-list" id="overview-top5"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">主站流量来源与 7 语种表现</div>
+              <div class="card-sub">识别外部引流与多语种自然曝光贡献</div>
+            </div>
+            <div class="seg-group" id="side-switch">
+              <button type="button" class="seg-btn active" data-side="sources">主站来源</button>
+              <button type="button" class="seg-btn" data-side="locales">7 语种曝光</button>
+            </div>
+          </div>
+          <div class="bar-list" id="overview-side"></div>
         </div>
       </div>
 
-      <div class="card">
+      <div class="card" style="margin-bottom:16px">
         <div class="card-head">
           <div>
-            <h2>三、各外部平台阅读与曝光贡献</h2>
-            <div class="hint">直观对比哪块阵地读者多、哪块阵地收藏高</div>
+            <div class="card-title">4 大内容专栏 ROI 对比</div>
+            <div class="card-sub">点击任一专栏可跳转筛选该专栏下全部文章明细</div>
           </div>
         </div>
-        <div class="hbar-list" id="channelContrib"></div>
-        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border)">
-          <div style="font-size:0.84rem;font-weight:700;margin-bottom:10px">7 语种 Google 搜索曝光分布</div>
-          <div class="hbar-list" id="localeBars"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. Google 搜索趋势与提效金矿 -->
-    <section class="grid-2">
-      <div class="card">
-        <div class="card-head">
-          <div>
-            <h2>四、Google 搜索每日曝光与点击趋势</h2>
-            <div class="hint" id="gscPeriod">新站起量曲线</div>
-          </div>
-        </div>
-        <div class="chart-box" id="gscTrendChart"></div>
-        <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border)">
-          <div style="font-size:0.84rem;font-weight:700;margin-bottom:10px">全球曝光 Top 10 国家 / 地区</div>
-          <div class="query-grid" id="countryGrid"></div>
-        </div>
+        <div class="grid-4" style="margin-bottom:0" id="overview-series"></div>
       </div>
 
       <div class="card">
         <div class="card-head">
           <div>
-            <h2>五、高曝光低点击优化清单（优先提效）</h2>
-            <div class="hint">已有 Google 曝光但尚未拿到点击的文章，改标题与摘要见效最快</div>
+            <div class="card-title">数据结论与优先动作</div>
+            <div class="card-sub">基于全渠道最新指标自动提炼</div>
           </div>
         </div>
-        <div class="opp-list" id="oppList"></div>
+        <div class="insights-grid" id="overview-insights"></div>
       </div>
     </section>
 
-    <!-- 4. 大家搜什么找到你 -->
-    <section class="card">
-      <div class="card-head">
-        <div>
-          <h2>六、大家在 Google 搜什么词看到你的文章？</h2>
-          <div class="hint">真实搜索词（含曝光次数与当前平均排名，排名越靠前越容易出点击）</div>
+    <!-- TAB 2: 文章与专栏 -->
+    <section class="panel" id="panel-articles">
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head">
+          <div>
+            <div class="card-title">专栏汇总表现</div>
+            <div class="card-sub">按核心内容线统计篇数、总阅读、篇均阅读、收藏率与 Google 曝光</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="dt" id="series-table"></table>
         </div>
       </div>
-      <div class="query-grid" id="queryGrid"></div>
-    </section>
 
-    <!-- 5. 6 平台自动化分发进度 -->
-    <section class="card">
-      <div class="card-head">
-        <div>
-          <h2>七、6 大外部平台自动分发进度</h2>
-          <div class="hint">全自动排程推进，覆盖中文、英文与日文技术社区</div>
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">文章跨平台排行榜</div>
+            <div class="card-sub" id="articles-count-note">支持按渠道排序、按专栏筛选与关键词检索</div>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <div class="seg-group" id="article-sort-bar">
+            <button type="button" class="seg-btn active" data-sort="total">全网阅读</button>
+            <button type="button" class="seg-btn" data-sort="blog">主站阅读</button>
+            <button type="button" class="seg-btn" data-sort="zhihu">知乎阅读</button>
+            <button type="button" class="seg-btn" data-sort="juejin">掘金阅读</button>
+            <button type="button" class="seg-btn" data-sort="gsc">Google 曝光</button>
+            <button type="button" class="seg-btn" data-sort="collectRate">收藏率</button>
+          </div>
+          <div class="filter-inputs">
+            <select class="select-dark" id="series-filter" aria-label="按专栏筛选">
+              <option value="all">全部专栏</option>
+            </select>
+            <input type="search" class="input-dark" id="article-search" placeholder="搜索文章标题或关键词..." aria-label="搜索文章">
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="dt" id="articles-table"></table>
         </div>
       </div>
-      <div class="platform-grid" id="platformGrid"></div>
     </section>
 
-    <footer class="foot">
-      小河马的博客 · 站长运营数据看板（仅用于内部运营复盘，不参与搜索引擎收录）
-    </footer>
-  </div>
+    <!-- TAB 3: 引流与搜索 -->
+    <section class="panel" id="panel-traffic">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">主站访客来源与外链引流</div>
+              <div class="card-sub" id="ga4-period-sub">按会话数与互动率统计主站真实来源</div>
+            </div>
+            <span class="tag green num" id="external-share-tag">外部来源 0%</span>
+          </div>
+          <div class="bar-list" id="traffic-sources"></div>
+        </div>
 
-  <script>
-    (function () {
-      const root = document.documentElement;
-      const toggleBtn = document.getElementById('themeToggle');
-      const saved = localStorage.getItem('hippo-stats-theme');
-      if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        root.setAttribute('data-theme', 'dark');
-        toggleBtn.textContent = '切换浅色';
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">主站热门落地页</div>
+              <div class="card-sub">已自动映射文章标题与语种标识</div>
+            </div>
+          </div>
+          <div class="bar-list" id="traffic-pages"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head">
+          <div>
+            <div class="card-title">站内深度阅读与技术互动</div>
+            <div class="card-sub">衡量读者是否真正复制代码、深度读完文章或使用站内搜索</div>
+          </div>
+          <span class="tag neutral" id="events-status-tag">实时采集已启用</span>
+        </div>
+        <div class="grid-4" style="margin-bottom:0" id="traffic-events"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">高曝光零点击优化清单</div>
+              <div class="card-sub">已有 Google 展示但尚无点击的高潜力页面</div>
+            </div>
+          </div>
+          <div class="bar-list" id="traffic-opps"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">Google 搜索词与地区分布</div>
+              <div class="card-sub">观察真实搜索意图与多语种受众覆盖</div>
+            </div>
+            <div class="seg-group" id="gsc-detail-switch">
+              <button type="button" class="seg-btn active" data-gsc="queries">热门搜索词</button>
+              <button type="button" class="seg-btn" data-gsc="locales">7 语种汇总</button>
+              <button type="button" class="seg-btn" data-gsc="countries">国家 / 地区</button>
+            </div>
+          </div>
+          <div class="bar-list" id="traffic-gsc-detail"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 6 平台分发 -->
+    <section class="panel" id="panel-platforms">
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head" style="margin-bottom:10px">
+          <div>
+            <div class="card-title">6 平台全自动分发总进度</div>
+            <div class="card-sub" id="plat-summary-sub">覆盖中文与日英技术社区，统一回流至主站</div>
+          </div>
+          <span class="tag num" id="plat-total-badge">0 篇次</span>
+        </div>
+        <div class="prog-track" style="height:8px">
+          <div class="prog-fill" id="plat-total-bar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="grid-3" id="platforms-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>hippo0913.com · 站长专属数据视图（仅通过书签直达，不对搜索引擎开放）</span>
+    <span class="num" id="footer-meta"></span>
+  </footer>
+</div>
+
+<script>
+(() => {
+  const OWNER_KEY = 'hippo_owner_ignore';
+  let DATA = null;
+  let activeTab = 'overview';
+  let trendMode = 'gsc';
+  let sideMode = 'sources';
+  let gscDetailMode = 'queries';
+  let articleSort = 'total';
+  let seriesFilter = 'all';
+  let searchQuery = '';
+
+  const esc = s => String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  const fmt = n => Number(n || 0).toLocaleString('zh-CN');
+
+  function formatDeltaBadge(deltaObj, fallbackText) {
+    if (!deltaObj) return `<span class="tag neutral">${esc(fallbackText || '基准首日')}</span>`;
+    const d = deltaObj.diff;
+    if (d === 0) return `<span class="tag neutral num">持平 0</span>`;
+    const sign = d > 0 ? '+' : '';
+    const pct = deltaObj.pct !== null && deltaObj.pct !== undefined ? ` (${sign}${deltaObj.pct}%)` : '';
+    const cls = d > 0 ? 'green' : 'amber';
+    return `<span class="tag ${cls} num">${sign}${fmt(d)}${pct}</span>`;
+  }
+
+  /* ===== Owner Self-Visit Exclusion Toggle ===== */
+  function syncOwnerButton() {
+    const btn = document.getElementById('owner-toggle');
+    const txt = document.getElementById('owner-toggle-text');
+    let on = false;
+    try { on = localStorage.getItem(OWNER_KEY) === '1'; } catch (_) {}
+    btn.classList.toggle('active', on);
+    txt.textContent = on ? '已排除本机访问' : '排除本机访问';
+  }
+
+  document.getElementById('owner-toggle').addEventListener('click', () => {
+    try {
+      const cur = localStorage.getItem(OWNER_KEY) === '1';
+      if (cur) localStorage.removeItem(OWNER_KEY);
+      else localStorage.setItem(OWNER_KEY, '1');
+    } catch (_) {}
+    syncOwnerButton();
+  });
+  syncOwnerButton();
+
+  /* ===== Tab Navigation ===== */
+  function switchTab(tabId) {
+    activeTab = tabId;
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      const on = btn.dataset.tab === tabId;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('.panel').forEach(p => {
+      p.classList.toggle('active', p.id === `panel-${tabId}`);
+    });
+  }
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+    const map = { '1': 'overview', '2': 'articles', '3': 'traffic', '4': 'platforms' };
+    if (map[e.key]) switchTab(map[e.key]);
+  });
+
+  document.getElementById('go-all-articles').addEventListener('click', () => switchTab('articles'));
+
+  /* ===== Smooth Glowing SVG Area Chart ===== */
+  function renderTrendChart() {
+    const box = document.getElementById('trend-chart');
+    const titleEl = document.getElementById('trend-title');
+    const subEl = document.getElementById('trend-sub');
+
+    let points = [];
+    let primaryLabel = '';
+    let secondaryLabel = '';
+    let accent = '#38bdf8';
+
+    if (trendMode === 'gsc') {
+      titleEl.textContent = 'Google 搜索每日曝光与点击趋势';
+      subEl.textContent = `统计周期：${DATA.gsc.period || '近 7 天'} · 悬停数据点可查看单日详情`;
+      primaryLabel = '每日曝光';
+      secondaryLabel = '每日点击';
+      points = (DATA.gsc.dates || []).map(d => ({
+        label: String(d.date || '').replace(/^\d{4}年/, ''),
+        fullLabel: d.date,
+        primary: Number(d.impressions || 0),
+        secondary: Number(d.clicks || 0),
+        extra: d.position ? `均排 #${d.position}` : '',
+      }));
+    } else {
+      titleEl.textContent = '全网累计阅读增长轨迹';
+      const days = (DATA.history || []).length;
+      subEl.textContent = days <= 1
+        ? '已记录首个每日快照，次日 22:45 自动更新后将自动连线展示增长曲线'
+        : `已累计追踪 ${days} 天每日快照（每晚 22:45 自动归档）`;
+      primaryLabel = '全网累计阅读';
+      secondaryLabel = '主站累计浏览';
+      accent = '#a78bfa';
+      points = (DATA.history || []).map(h => ({
+        label: h.date.slice(5),
+        fullLabel: h.date,
+        primary: Number(h.totalViews || 0),
+        secondary: Number(h.blogViews || 0),
+        extra: `Google 曝光 ${fmt(h.gscImpressions)}`,
+      }));
+    }
+
+    if (!points.length) {
+      box.innerHTML = '<div class="empty-state">暂无趋势数据</div>';
+      return;
+    }
+
+    const W = 960;
+    const H = 225;
+    const padL = 44;
+    const padR = 24;
+    const padT = 22;
+    const padB = 34;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+    const maxVal = Math.max(...points.map(p => p.primary), 1);
+    const yMax = Math.ceil(maxVal * 1.18);
+
+    const coords = points.map((p, i) => {
+      const x = points.length === 1 ? padL + plotW / 2 : padL + (plotW * i) / (points.length - 1);
+      const y = padT + plotH - (p.primary / yMax) * plotH;
+      return { ...p, x, y };
+    });
+
+    function smoothPath(pts) {
+      if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i];
+        const p1 = pts[i + 1];
+        const cx = ((p0.x + p1.x) / 2).toFixed(1);
+        d += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
       }
-      toggleBtn.addEventListener('click', function () {
-        const isDark = root.getAttribute('data-theme') === 'dark';
-        root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-        localStorage.setItem('hippo-stats-theme', isDark ? 'light' : 'dark');
-        toggleBtn.textContent = isDark ? '切换深色' : '切换浅色';
+      return d;
+    }
+
+    const lineD = smoothPath(coords);
+    const areaD = coords.length > 1
+      ? `${lineD} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+      : '';
+
+    const gridSteps = 4;
+    let gridSvg = '';
+    for (let g = 0; g <= gridSteps; g++) {
+      const val = Math.round((yMax * g) / gridSteps);
+      const y = padT + plotH - (plotH * g) / gridSteps;
+      gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>`;
+      gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="#71717a" font-size="11" text-anchor="end">${fmt(val)}</text>`;
+    }
+
+    const stepX = Math.max(1, Math.ceil(coords.length / 8));
+    let xLabels = '';
+    let dotsSvg = '';
+    coords.forEach((c, idx) => {
+      if (idx % stepX === 0 || idx === coords.length - 1) {
+        xLabels += `<text x="${c.x.toFixed(1)}" y="${H - 10}" fill="#71717a" font-size="11" text-anchor="middle">${esc(c.label)}</text>`;
+      }
+      const clickBadge = trendMode === 'gsc' && c.secondary > 0
+        ? `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="8" fill="rgba(74,222,128,0.18)" stroke="#4ade80" stroke-width="1.2"/>`
+        : '';
+      dotsSvg += `
+        <g class="pt" data-idx="${idx}" style="cursor:pointer">
+          ${clickBadge}
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.2" fill="${accent}" stroke="#09090b" stroke-width="2"/>
+          <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="16" fill="transparent"/>
+        </g>`;
+    });
+
+    const gradId = `grad-${trendMode}`;
+    box.innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(titleEl.textContent)}">
+        <defs>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${accent}" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="${accent}" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        ${gridSvg}
+        ${areaD ? `<path d="${areaD}" fill="url(#${gradId})"/>` : ''}
+        ${coords.length > 1 ? `<path d="${lineD}" fill="none" stroke="${accent}" stroke-width="2.5" stroke-linecap="round" style="filter:drop-shadow(0 0 6px ${accent}88)"/>` : ''}
+        ${xLabels}
+        ${dotsSvg}
+      </svg>
+      <div class="chart-tip" id="chart-tip"></div>
+      <div class="chart-legend">
+        <span><i class="leg-dot" style="background:${accent}"></i>${esc(primaryLabel)}</span>
+        ${trendMode === 'gsc' ? '<span><i class="leg-dot" style="background:#4ade80"></i>绿色光环代表当日产生真实搜索点击</span>' : '<span><i class="leg-dot" style="background:#4ade80"></i>含每日主站与多平台汇总增量</span>'}
+      </div>`;
+
+    const tip = box.querySelector('#chart-tip');
+    box.querySelectorAll('.pt').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        const c = coords[Number(el.dataset.idx)];
+        tip.innerHTML = `
+          <div style="font-weight:600;margin-bottom:3px;color:#fff">${esc(c.fullLabel)}</div>
+          <div class="num">${esc(primaryLabel)}：<strong>${fmt(c.primary)}</strong></div>
+          <div class="num">${esc(secondaryLabel)}：<strong>${fmt(c.secondary)}</strong></div>
+          ${c.extra ? `<div style="color:#a1a1aa;margin-top:2px">${esc(c.extra)}</div>` : ''}`;
+        tip.style.display = 'block';
+        const leftPct = (c.x / W) * 100;
+        const topPct = (c.y / H) * 100;
+        tip.style.left = leftPct > 72 ? `calc(${leftPct}% - 155px)` : `calc(${leftPct}% + 10px)`;
+        tip.style.top = `${Math.max(8, topPct - 18)}%`;
       });
+      el.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+    });
+  }
 
-      const fmt = n => Number(n || 0).toLocaleString('zh-CN');
-      const esc = s => String(s || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+  document.querySelectorAll('#trend-switch .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      trendMode = btn.dataset.mode;
+      document.querySelectorAll('#trend-switch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderTrendChart();
+    });
+  });
 
-      let globalData = null;
-      let currentSort = 'totalViews';
-      let searchKeyword = '';
+  /* ===== Tab 1: Overview ===== */
+  function renderOverview() {
+    const o = DATA.overview;
+    const dDaily = DATA.deltas?.daily;
+    const totalViewsSafe = Math.max(o.totalViews, 1);
+    const zhPct = ((o.breakdownViews.zhihu / totalViewsSafe) * 100).toFixed(1);
+    const jjPct = ((o.breakdownViews.juejin / totalViewsSafe) * 100).toFixed(1);
+    const bgPct = Math.max(2, ((o.breakdownViews.blog / totalViewsSafe) * 100)).toFixed(1);
 
-      function renderOverview(d) {
-        const o = d.overview;
-        document.getElementById('updatedAt').textContent = '更新于 ' + d.updatedAt;
-        document.getElementById('periodText').textContent =
-          '统计周期：' + d.periodLabel + ' · 覆盖 ' + o.basePosts + ' 篇原稿（7 语种共 ' + o.localizedPages + ' 页）与 6 大外部平台';
+    document.getElementById('kpi-grid').innerHTML = `
+      <div class="card">
+        <div class="kpi-top">
+          <span>全网总阅读</span>
+          ${formatDeltaBadge(dDaily?.totalViews, `基准 ${DATA.deltas?.historyDays || 1} 天`)}
+        </div>
+        <div class="kpi-val num">${fmt(o.totalViews)}</div>
+        <div class="kpi-sub num">知乎 ${fmt(o.breakdownViews.zhihu)} · 掘金 ${fmt(o.breakdownViews.juejin)} · 主站 ${fmt(o.breakdownViews.blog)}</div>
+        <div class="kpi-split" title="知乎 / 掘金 / 主站占比">
+          <span style="width:${zhPct}%;background:#38bdf8"></span>
+          <span style="width:${jjPct}%;background:#818cf8"></span>
+          <span style="width:${bgPct}%;background:#4ade80"></span>
+        </div>
+      </div>
 
-        const cards = [
-          {
-            label: '全网累计阅读',
-            badge: '多端合计',
-            badgeCls: 'badge-blue',
-            value: fmt(o.totalViews),
-            sub: '知乎 ' + fmt(o.breakdownViews.zhihu) + ' · 掘金 ' + fmt(o.breakdownViews.juejin) + ' · 站内 ' + fmt(o.breakdownViews.blog) + ' · 博客园 ' + fmt(o.breakdownViews.cnblogs)
-          },
-          {
-            label: '全网累计曝光',
-            badge: '持续增长',
-            badgeCls: 'badge-purple',
-            value: fmt(o.totalImpressions),
-            sub: '掘金推荐 ' + fmt(o.breakdownImpressions.juejin) + ' 次 · Google 搜索 ' + fmt(o.breakdownImpressions.gsc) + ' 次（' + o.gscClicks + ' 次点击）'
-          },
-          {
-            label: '互动与深度收藏',
-            badge: '高价值信号',
-            badgeCls: 'badge-amber',
-            value: fmt(o.totalInteractions),
-            sub: '收藏 ' + fmt(o.breakdownInteractions.collects) + ' · 赞同/点赞 ' + fmt(o.breakdownInteractions.likes) + ' · 评论 ' + fmt(o.breakdownInteractions.comments)
-          },
-          {
-            label: '收录与外站分发',
-            badge: '自动运行中',
-            badgeCls: 'badge-green',
-            value: fmt(o.gscIndexed) + ' 页',
-            sub: 'Google 已收录 ' + fmt(o.gscIndexed) + ' 页 · Bing 首页已录 · 6 平台已发 ' + fmt(o.totalPublishedAcrossPlatforms) + ' 篇次'
-          }
-        ];
+      <div class="card">
+        <div class="kpi-top">
+          <span>主站真实访客与引流</span>
+          <span class="tag green num">外部来源 ${o.externalShare}%</span>
+        </div>
+        <div class="kpi-val num">${fmt(o.activeUsers)} <span style="font-size:14px;font-weight:500;color:var(--muted)">访客</span></div>
+        <div class="kpi-sub num">${fmt(o.sessions)} 次会话 · ${fmt(o.breakdownViews.blog)} 次浏览 · 外链引流 ${fmt(o.referralSessions)} 次</div>
+      </div>
 
-        document.getElementById('kpiGrid').innerHTML = cards.map(c => `
-          <div class="kpi-card">
-            <div class="kpi-label">
-              <span>${esc(c.label)}</span>
-              <span class="kpi-badge ${c.badgeCls}">${esc(c.badge)}</span>
+      <div class="card">
+        <div class="kpi-top">
+          <span>Google 搜索表现</span>
+          ${formatDeltaBadge(dDaily?.gscImpressions, `已收录 ${fmt(o.gscIndexed)} 页`)}
+        </div>
+        <div class="kpi-val num">${fmt(o.breakdownImpressions.gsc)} <span style="font-size:14px;font-weight:500;color:var(--muted)">曝光</span></div>
+        <div class="kpi-sub num">${fmt(o.gscClicks)} 次点击 · 均排 #${o.gscAvgPosition} · 覆盖 ${(DATA.gsc.countries || []).length} 个地区</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-top">
+          <span>高价值互动</span>
+          ${formatDeltaBadge(dDaily?.totalInteractions, '收藏 + 赞 + 复制')}
+        </div>
+        <div class="kpi-val num">${fmt(o.totalInteractions)}</div>
+        <div class="kpi-sub num">收藏 ${fmt(o.breakdownInteractions.collects)} · 赞同 ${fmt(o.breakdownInteractions.likes)} · 评论 ${fmt(o.breakdownInteractions.comments)} · 代码复制 ${fmt(o.breakdownInteractions.codeCopies)}</div>
+      </div>`;
+
+    renderTrendChart();
+
+    const top5 = (DATA.articles || []).slice(0, 5);
+    const maxTop = Math.max(...top5.map(a => a.totalViews), 1);
+    document.getElementById('overview-top5').innerHTML = top5.map((a, idx) => {
+      const pct = Math.max(6, (a.totalViews / maxTop) * 100).toFixed(1);
+      return `
+        <div class="bar-row">
+          <div class="bar-fill" style="width:${pct}%"></div>
+          <div class="bar-left">
+            <a class="bar-title" href="${esc(a.blogUrl)}" target="_blank" rel="noopener">${idx + 1}. ${esc(a.title)}</a>
+            <div class="bar-meta num">
+              <span>${esc(a.series)}</span>
+              ${a.zhihu.views ? `<span>知乎 ${fmt(a.zhihu.views)}${a.zhihu.collects ? ` / ${a.zhihu.collects}藏` : ''}</span>` : ''}
+              ${a.juejin.views ? `<span>掘金 ${fmt(a.juejin.views)}</span>` : ''}
+              ${a.ga4.views ? `<span>主站 ${fmt(a.ga4.views)}</span>` : ''}
             </div>
-            <div class="kpi-value">${esc(c.value)}</div>
-            <div class="kpi-sub">${esc(c.sub)}</div>
           </div>
-        `).join('');
-
-        document.getElementById('insightsList').innerHTML = (d.insights || [])
-          .map(t => `<li>${esc(t)}</li>`).join('');
-      }
-
-      function sortScore(a, mode) {
-        if (mode === 'zhihu') return a.zhihu.views * 1000 + a.zhihu.collects;
-        if (mode === 'juejin') return a.juejin.views * 100000 + a.juejin.impressions;
-        if (mode === 'ga4') return a.ga4.views * 1000 + a.gsc.clicks;
-        if (mode === 'gsc') return a.gsc.impressions * 1000 + a.gsc.clicks * 500;
-        return a.totalViews * 100000 + a.totalImpressions;
-      }
-
-      function renderRanking() {
-        if (!globalData) return;
-        const q = searchKeyword.trim().toLowerCase();
-        const list = (globalData.articles || [])
-          .filter(a => !q || a.title.toLowerCase().includes(q) || a.series.toLowerCase().includes(q) || a.slug.toLowerCase().includes(q))
-          .slice()
-          .sort((a, b) => sortScore(b, currentSort) - sortScore(a, currentSort))
-          .slice(0, 20);
-
-        const maxTotal = Math.max(1, ...list.map(a => {
-          if (currentSort === 'zhihu') return a.zhihu.views;
-          if (currentSort === 'juejin') return a.juejin.views;
-          if (currentSort === 'ga4') return a.ga4.views;
-          if (currentSort === 'gsc') return a.gsc.impressions;
-          return a.totalViews;
-        }));
-
-        const tbody = document.getElementById('rankTbody');
-        if (!list.length) {
-          tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);padding:24px">没有匹配的文章</td></tr>';
-          return;
-        }
-
-        tbody.innerHTML = list.map((a, idx) => {
-          const rankCls = idx < 3 ? `rank-${idx + 1}` : '';
-          const barVal = currentSort === 'zhihu' ? a.zhihu.views
-            : currentSort === 'juejin' ? a.juejin.views
-            : currentSort === 'ga4' ? a.ga4.views
-            : currentSort === 'gsc' ? a.gsc.impressions
-            : a.totalViews;
-          const pct = Math.max(3, Math.round((barVal / maxTotal) * 100));
-          const zhText = a.zhihu.views || a.zhihu.collects
-            ? `<strong>${fmt(a.zhihu.views)}</strong>${a.zhihu.collects ? ` / <span style="color:var(--amber)">${a.zhihu.collects}藏</span>` : ''}`
-            : '<span style="color:var(--text-muted)">—</span>';
-          const jjText = a.juejin.views || a.juejin.impressions
-            ? `<strong>${fmt(a.juejin.views)}</strong> / <span style="color:var(--text-muted)">${fmt(a.juejin.impressions)}曝</span>`
-            : '<span style="color:var(--text-muted)">—</span>';
-          const gaText = a.ga4.views
-            ? `<strong>${fmt(a.ga4.views)}</strong>${a.ga4.avgDuration ? `<div style="font-size:0.72rem;color:var(--text-muted)">${esc(a.ga4.avgDuration)}</div>` : ''}`
-            : '<span style="color:var(--text-muted)">—</span>';
-          const gscText = a.gsc.impressions
-            ? `<strong>${fmt(a.gsc.impressions)}</strong> / ${a.gsc.clicks ? `<span style="color:var(--green);font-weight:700">${a.gsc.clicks}点</span>` : '0点'}`
-            : '<span style="color:var(--text-muted)">—</span>';
-
-          return `
-            <tr>
-              <td><span class="rank-num ${rankCls}">${idx + 1}</span></td>
-              <td>
-                <a class="article-title" href="${esc(a.blogUrl)}" target="_blank" rel="noopener">${esc(a.title)}</a>
-                <span class="tag-chip">${esc(a.series)}</span>
-                ${a.zhihu.url ? `<a class="tag-chip" href="${esc(a.zhihu.url)}" target="_blank" rel="noopener">知乎</a>` : ''}
-                ${a.juejin.url ? `<a class="tag-chip" href="${esc(a.juejin.url)}" target="_blank" rel="noopener">掘金</a>` : ''}
-              </td>
-              <td class="num">
-                <strong>${fmt(a.totalViews)}</strong>
-                <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
-              </td>
-              <td class="num">${zhText}</td>
-              <td class="num">${jjText}</td>
-              <td class="num">${gaText}</td>
-              <td class="num">${gscText}</td>
-            </tr>
-          `;
-        }).join('');
-      }
-
-      function renderSourcesAndChannels(d) {
-        document.getElementById('ga4Period').textContent = (d.ga4.period || '近 28 天') + ' · 共 ' + fmt(d.overview.sessions) + ' 次会话 / ' + fmt(d.overview.breakdownViews.blog) + ' 次站内浏览';
-        const sources = d.ga4.sources || [];
-        const totalSess = Math.max(1, sources.reduce((s, x) => s + Number(x.sessions || 0), 0));
-        const colors = ['', 'green', 'amber', 'purple'];
-        document.getElementById('ga4Sources').innerHTML = sources.map((s, i) => {
-          const pct = Math.round((s.sessions / totalSess) * 100);
-          return `
-            <div class="hbar-row">
-              <div class="hbar-top">
-                <span class="hbar-name">${esc(s.channel)} <span style="font-weight:400;color:var(--text-muted);font-size:0.77rem">(${esc(s.sourceMedium)})</span></span>
-                <span class="hbar-meta"><strong>${s.sessions}</strong> 会话 (${pct}%) · 互动率 ${s.engagementRate}% · 停留 ${esc(s.avgDuration)}</span>
-              </div>
-              <div class="hbar-track"><div class="bar-fill ${colors[i % colors.length]}" style="width:${Math.max(4, pct)}%"></div></div>
-            </div>
-          `;
-        }).join('');
-
-        const gaPages = (d.ga4.pages || []).slice(0, 6);
-        const maxPv = Math.max(1, ...gaPages.map(p => p.views));
-        document.getElementById('ga4Pages').innerHTML = gaPages.map(p => {
-          const pct = Math.round((p.views / maxPv) * 100);
-          return `
-            <div class="hbar-row">
-              <div class="hbar-top">
-                <a class="hbar-name" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%" href="${esc(p.path)}" target="_blank" rel="noopener">${esc(p.path)}</a>
-                <span class="hbar-meta"><strong>${p.views}</strong> 浏览 · ${esc(p.avgDuration)}</span>
-              </div>
-              <div class="hbar-track"><div class="bar-fill" style="width:${Math.max(5, pct)}%"></div></div>
-            </div>
-          `;
-        }).join('');
-
-        // External channel contribution
-        const ch = [
-          { name: '知乎专栏', val: d.overview.breakdownViews.zhihu, meta: `${fmt(d.overview.breakdownViews.zhihu)} 阅读 · ${d.platforms[0]?.collects || 0} 收藏 · ${d.platforms[0]?.likes || 0} 赞同`, cls: '' },
-          { name: '掘金社区', val: d.overview.breakdownViews.juejin, meta: `${fmt(d.overview.breakdownViews.juejin)} 阅读 · ${fmt(d.overview.breakdownImpressions.juejin)} 曝光 · 已产生主站回流`, cls: 'purple' },
-          { name: '博客主站（含 Google/直访）', val: d.overview.breakdownViews.blog, meta: `${fmt(d.overview.breakdownViews.blog)} 浏览 · Google 搜索 ${fmt(d.overview.breakdownImpressions.gsc)} 曝光 / ${d.overview.gscClicks} 点击`, cls: 'green' },
-          { name: '海外三平台（Dev.to / Qiita / Zenn）+ 博客园', val: Math.max(1, d.platforms.slice(2).reduce((s, p) => s + p.published, 0)), meta: `冷启动同步中：累计已上线 ${d.platforms.slice(2).reduce((s, p) => s + p.published, 0)} 篇`, cls: 'amber' }
-        ];
-        const maxCh = Math.max(1, ...ch.map(x => x.val));
-        document.getElementById('channelContrib').innerHTML = ch.map(c => `
-          <div class="hbar-row">
-            <div class="hbar-top">
-              <span class="hbar-name">${esc(c.name)}</span>
-              <span class="hbar-meta">${esc(c.meta)}</span>
-            </div>
-            <div class="hbar-track"><div class="bar-fill ${c.cls}" style="width:${Math.max(4, Math.round((c.val / maxCh) * 100))}%"></div></div>
+          <div class="bar-right num">
+            <div class="bar-val">${fmt(a.totalViews)}</div>
+            <div class="bar-sub">收藏率 ${a.collectRate}%</div>
           </div>
-        `).join('');
+        </div>`;
+    }).join('');
 
-        // 7-locale GSC rollup
-        const locs = d.gsc.locales || [];
-        const maxLoc = Math.max(1, ...locs.map(x => x.impressions));
-        document.getElementById('localeBars').innerHTML = locs.map(l => `
-          <div class="hbar-row">
-            <div class="hbar-top">
-              <span class="hbar-name">${esc(l.label)} <span style="font-weight:400;color:var(--text-muted);font-size:0.76rem">(${esc(l.code)})</span></span>
-              <span class="hbar-meta"><strong>${fmt(l.impressions)}</strong> 曝光 · ${l.clicks} 点击 · ${l.pages} 页有曝光 · 均排 #${l.avgPosition || '—'}</span>
-            </div>
-            <div class="hbar-track"><div class="bar-fill green" style="width:${l.impressions ? Math.max(4, Math.round((l.impressions / maxLoc) * 100)) : 0}%"></div></div>
+    renderOverviewSide();
+
+    document.getElementById('overview-series').innerHTML = (DATA.series || []).map(s => `
+      <div class="series-card" data-series-id="${esc(s.id)}">
+        <div>
+          <div class="series-name">${esc(s.name)}</div>
+          <div class="series-desc">${esc(s.desc)}</div>
+        </div>
+        <div class="series-metrics num">
+          <div>
+            <div class="sm-label">累计阅读</div>
+            <div class="sm-val">${fmt(s.totalViews)}</div>
           </div>
-        `).join('');
-      }
-
-      function renderGscSection(d) {
-        document.getElementById('gscPeriod').textContent =
-          (d.gsc.period || '') + ' · 平均点击率 ' + d.overview.gscAvgCtr + '% · 平均排名第 ' + d.overview.gscAvgPosition + ' 位';
-
-        const dates = d.gsc.dates || [];
-        const W = 540, H = 200, padL = 36, padR = 16, padT = 22, padB = 34;
-        const plotW = W - padL - padR;
-        const plotH = H - padT - padB;
-        const maxImp = Math.max(10, ...dates.map(x => x.impressions));
-        const barW = Math.min(34, Math.floor(plotW / Math.max(1, dates.length) * 0.52));
-
-        let svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
-        for (let g = 0; g <= 3; g++) {
-          const y = padT + (plotH * g) / 3;
-          const val = Math.round(maxImp * (1 - g / 3));
-          svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="var(--border)" stroke-dasharray="3 3"/>`;
-          svg += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--text-muted)">${val}</text>`;
-        }
-        dates.forEach((pt, idx) => {
-          const cx = padL + ((idx + 0.5) * plotW) / Math.max(1, dates.length);
-          const bh = (pt.impressions / maxImp) * plotH;
-          const y = padT + plotH - bh;
-          svg += `<rect x="${cx - barW / 2}" y="${y}" width="${barW}" height="${Math.max(2, bh)}" rx="5" fill="var(--accent)" opacity="0.82"/>`;
-          svg += `<text x="${cx}" y="${Math.max(12, y - 5)}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--text)">${pt.impressions}${pt.clicks ? ` (${pt.clicks}点)` : ''}</text>`;
-          svg += `<text x="${cx}" y="${H - 12}" text-anchor="middle" font-size="10" fill="var(--text-muted)">${pt.date.slice(5)}</text>`;
-        });
-        svg += '</svg>';
-        document.getElementById('gscTrendChart').innerHTML = svg;
-
-        // Countries
-        document.getElementById('countryGrid').innerHTML = (d.gsc.countries || []).slice(0, 10).map(c => `
-          <div class="query-row">
-            <span class="query-word">${esc(c.country)}</span>
-            <span class="query-nums"><strong>${c.impressions}</strong> 曝 · ${c.clicks ? `<span style="color:var(--green);font-weight:700">${c.clicks} 点</span>` : '0 点'} · #${c.position}</span>
+          <div>
+            <div class="sm-label">收藏率 / 收藏</div>
+            <div class="sm-val">${s.collectRate}% <span style="font-size:11px;font-weight:500;color:var(--dim)">(${fmt(s.collects)})</span></div>
           </div>
-        `).join('');
-
-        // Opportunities
-        document.getElementById('oppList').innerHTML = (d.gsc.opportunities || []).slice(0, 7).map(op => `
-          <div class="opp-item">
-            <div class="opp-top">
-              <a class="opp-title" href="${esc(op.url)}" target="_blank" rel="noopener">${esc(op.title)}</a>
-              <span class="kpi-badge badge-amber">${esc(op.locale)} · ${op.impressions} 曝 / #${op.position}</span>
-            </div>
-            <div class="opp-advice">${esc(op.advice)}</div>
+          <div>
+            <div class="sm-label">篇均阅读</div>
+            <div class="sm-val">${fmt(s.avgViewsPerPublished)}</div>
           </div>
-        `).join('');
-
-        // Queries
-        document.getElementById('queryGrid').innerHTML = (d.gsc.queries || []).slice(0, 24).map(q => `
-          <div class="query-row">
-            <span class="query-word">${esc(q.query)}</span>
-            <span class="query-nums"><strong>${q.impressions}</strong> 次曝光 · 平均第 <strong>${q.position}</strong> 位</span>
+          <div>
+            <div class="sm-label">Google 曝光</div>
+            <div class="sm-val">${fmt(s.gscImpressions)}</div>
           </div>
-        `).join('');
-      }
+        </div>
+        <div class="series-top">代表作：${esc(s.topArticleTitle || '待分发')}</div>
+      </div>`).join('');
 
-      function renderPlatforms(d) {
-        document.getElementById('platformGrid').innerHTML = (d.platforms || []).map(p => {
-          const pct = Math.min(100, Math.round((p.published / Math.max(1, p.total)) * 100));
-          return `
-            <div class="plat-card">
-              <div class="plat-head">
-                <span class="plat-name">${esc(p.name)}</span>
-                <span class="kpi-badge badge-blue">${esc(p.lang)} · ${p.published}/${p.total}</span>
-              </div>
-              <div class="hbar-track"><div class="bar-fill green" style="width:${Math.max(3, pct)}%"></div></div>
-              <div class="plat-stats">
-                ${p.views > 0 ? `<span>阅读 <strong>${fmt(p.views)}</strong></span>` : ''}
-                ${p.impressions ? `<span>曝光 <strong>${fmt(p.impressions)}</strong></span>` : ''}
-                <span>点赞/赞 <strong>${fmt(p.likes)}</strong></span>
-                ${p.collects > 0 ? `<span>收藏 <strong>${fmt(p.collects)}</strong></span>` : ''}
-              </div>
-              <div class="plat-note">${esc(p.highlight)}</div>
-              <div class="plat-note">节奏：${esc(p.schedule)}</div>
-              ${p.latestTitle ? `<div class="plat-latest">最新：<a href="${esc(p.latestUrl)}" target="_blank" rel="noopener">${esc(p.latestTitle)}</a></div>` : ''}
-            </div>
-          `;
-        }).join('');
-      }
-
-      document.getElementById('rankTabs').addEventListener('click', function (e) {
-        const btn = e.target.closest('.tab-btn');
-        if (!btn) return;
-        document.querySelectorAll('#rankTabs .tab-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentSort = btn.dataset.sort;
-        renderRanking();
+    document.querySelectorAll('.series-card').forEach(card => {
+      card.addEventListener('click', () => {
+        seriesFilter = card.dataset.seriesId;
+        document.getElementById('series-filter').value = seriesFilter;
+        switchTab('articles');
+        renderArticlesTable();
       });
+    });
 
-      document.getElementById('articleSearch').addEventListener('input', function (e) {
-        searchKeyword = e.target.value || '';
-        renderRanking();
+    document.getElementById('overview-insights').innerHTML = (DATA.insights || []).map((txt, i) => `
+      <div class="insight-item">
+        <span class="insight-idx num">${i + 1}</span>
+        <span>${esc(txt)}</span>
+      </div>`).join('');
+  }
+
+  function renderOverviewSide() {
+    const el = document.getElementById('overview-side');
+    if (sideMode === 'sources') {
+      const list = DATA.ga4.sources || [];
+      const maxS = Math.max(...list.map(s => s.sessions), 1);
+      el.innerHTML = list.map(s => {
+        const pct = Math.max(8, (s.sessions / maxS) * 100).toFixed(1);
+        const fillCls = s.category === 'referral' ? 'green' : (s.category === 'organic' ? 'violet' : '');
+        const badge = s.category === 'referral' ? '外链引流' : (s.category === 'organic' ? '自然搜索' : '直接访问');
+        return `
+          <div class="bar-row">
+            <div class="bar-fill ${fillCls}" style="width:${pct}%"></div>
+            <div class="bar-left">
+              <div class="bar-title">${esc(s.channel)}</div>
+              <div class="bar-meta num">
+                <span>${esc(badge)}</span>
+                <span>互动率 ${esc(s.engagementRate)}</span>
+                <span>停留 ${esc(s.avgDuration)}</span>
+              </div>
+            </div>
+            <div class="bar-right num">
+              <div class="bar-val">${fmt(s.sessions)} 会话</div>
+              <div class="bar-sub">${fmt(s.events)} 事件</div>
+            </div>
+          </div>`;
+      }).join('') || '<div class="empty-state">暂无来源数据</div>';
+    } else {
+      const list = DATA.gsc.locales || [];
+      const maxL = Math.max(...list.map(l => l.impressions), 1);
+      el.innerHTML = list.map(l => {
+        const pct = Math.max(6, (l.impressions / maxL) * 100).toFixed(1);
+        return `
+          <div class="bar-row">
+            <div class="bar-fill violet" style="width:${pct}%"></div>
+            <div class="bar-left">
+              <div class="bar-title">${esc(l.label)} <span style="color:var(--dim);font-weight:400">(${esc(l.code)})</span></div>
+              <div class="bar-meta num">
+                <span>${fmt(l.pages)} 页有曝光</span>
+                <span>均排 #${l.avgPosition || '-'}</span>
+              </div>
+            </div>
+            <div class="bar-right num">
+              <div class="bar-val">${fmt(l.impressions)} 曝</div>
+              <div class="bar-sub">${fmt(l.clicks)} 点击</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+  }
+
+  document.querySelectorAll('#side-switch .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sideMode = btn.dataset.side;
+      document.querySelectorAll('#side-switch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderOverviewSide();
+    });
+  });
+
+  /* ===== Tab 2: Articles & Series ===== */
+  function renderSeriesSection() {
+    const sel = document.getElementById('series-filter');
+    sel.innerHTML = '<option value="all">全部专栏（' + (DATA.articles || []).length + ' 篇有数据）</option>' +
+      (DATA.series || []).map(s => `<option value="${esc(s.id)}">${esc(s.name)}（${s.postCount} 篇）</option>`).join('');
+    sel.value = seriesFilter;
+
+    const tbl = document.getElementById('series-table');
+    tbl.innerHTML = `
+      <thead>
+        <tr>
+          <th>专栏方向</th>
+          <th class="r">已发 / 总篇数</th>
+          <th class="r">全网阅读</th>
+          <th class="r">篇均阅读</th>
+          <th class="r">收藏数 / 收藏率</th>
+          <th class="r">掘金曝光</th>
+          <th class="r">Google 曝光 / 点击</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${(DATA.series || []).map(s => `
+          <tr style="cursor:pointer" data-row-series="${esc(s.id)}">
+            <td>
+              <div style="font-weight:600;color:#fff">${esc(s.name)}</div>
+              <div style="font-size:11.5px;color:var(--dim)">${esc(s.desc)}</div>
+            </td>
+            <td class="r num">${s.publishedCount} / ${s.postCount}</td>
+            <td class="r num" style="font-weight:700;color:#fff">${fmt(s.totalViews)}</td>
+            <td class="r num">${fmt(s.avgViewsPerPublished)}</td>
+            <td class="r num">${fmt(s.collects)} <span style="color:var(--dim)">(${s.collectRate}%)</span></td>
+            <td class="r num">${fmt(s.juejinImpressions)}</td>
+            <td class="r num">${fmt(s.gscImpressions)} <span style="color:var(--green)">/ ${fmt(s.gscClicks)}</span></td>
+          </tr>`).join('')}
+      </tbody>`;
+
+    tbl.querySelectorAll('tr[data-row-series]').forEach(tr => {
+      tr.addEventListener('click', () => {
+        seriesFilter = tr.dataset.rowSeries;
+        sel.value = seriesFilter;
+        renderArticlesTable();
       });
+    });
+  }
 
-      fetch('./data.json?t=' + Date.now())
-        .then(r => {
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json();
-        })
-        .then(d => {
-          globalData = d;
-          renderOverview(d);
-          renderRanking();
-          renderSourcesAndChannels(d);
-          renderGscSection(d);
-          renderPlatforms(d);
-        })
-        .catch(err => {
-          document.getElementById('updatedAt').textContent = '数据加载失败';
-          document.getElementById('insightsList').innerHTML = '<li>数据加载异常：' + esc(err.message) + '</li>';
-        });
-    })();
-  </script>
+  function renderArticlesTable() {
+    let list = [...(DATA.articles || [])];
+    if (seriesFilter !== 'all') {
+      list = list.filter(a => a.pillarId === seriesFilter);
+    }
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      list = list.filter(a =>
+        a.title.toLowerCase().includes(q) ||
+        a.series.toLowerCase().includes(q) ||
+        a.slug.toLowerCase().includes(q)
+      );
+    }
+
+    const sorters = {
+      total: (a, b) => b.totalViews - a.totalViews || b.totalImpressions - a.totalImpressions,
+      blog: (a, b) => b.ga4.views - a.ga4.views || b.totalViews - a.totalViews,
+      zhihu: (a, b) => b.zhihu.views - a.zhihu.views || b.zhihu.collects - a.zhihu.collects,
+      juejin: (a, b) => b.juejin.views - a.juejin.views || b.juejin.impressions - a.juejin.impressions,
+      gsc: (a, b) => b.gsc.impressions - a.gsc.impressions || b.gsc.clicks - a.gsc.clicks,
+      collectRate: (a, b) => b.collectRate - a.collectRate || b.totalCollects - a.totalCollects,
+    };
+    list.sort(sorters[articleSort] || sorters.total);
+
+    document.getElementById('articles-count-note').textContent = `当前筛选展示 ${list.length} 篇文章`;
+
+    const tbl = document.getElementById('articles-table');
+    if (!list.length) {
+      tbl.innerHTML = '<tbody><tr><td colspan="7" class="empty-state">没有匹配的文章，请尝试切换专栏或清空搜索词</td></tr></tbody>';
+      return;
+    }
+
+    tbl.innerHTML = `
+      <thead>
+        <tr>
+          <th style="width:42px">#</th>
+          <th>文章标题与阵地直达</th>
+          <th class="r">全网阅读</th>
+          <th class="r">知乎（读 / 藏）</th>
+          <th class="r">掘金（读 / 曝）</th>
+          <th class="r">主站（浏览）</th>
+          <th class="r">Google（曝 / 排）</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${list.map((a, idx) => `
+          <tr>
+            <td><span class="rank-badge num ${idx < 3 ? 'top' : ''}">${idx + 1}</span></td>
+            <td>
+              <a class="art-title" href="${esc(a.blogUrl)}" target="_blank" rel="noopener" title="${esc(a.title)}">${esc(a.title)}</a>
+              <div class="art-links">
+                <span>${esc(a.series)}</span>
+                ${a.zhihu.url ? `<a class="mini-link" href="${esc(a.zhihu.url)}" target="_blank" rel="noopener">知乎 ↗</a>` : ''}
+                ${a.juejin.url ? `<a class="mini-link" href="${esc(a.juejin.url)}" target="_blank" rel="noopener">掘金 ↗</a>` : ''}
+                ${a.collectRate > 0 ? `<span style="color:var(--green)">收藏率 ${a.collectRate}%</span>` : ''}
+              </div>
+            </td>
+            <td class="r num" style="font-weight:700;color:#fff">${fmt(a.totalViews)}</td>
+            <td class="r num">${a.zhihu.views ? `${fmt(a.zhihu.views)} <span style="color:var(--dim)">/ ${fmt(a.zhihu.collects)}</span>` : '<span style="color:var(--dim)">—</span>'}</td>
+            <td class="r num">${a.juejin.views || a.juejin.impressions ? `${fmt(a.juejin.views)} <span style="color:var(--dim)">/ ${fmt(a.juejin.impressions)}</span>` : '<span style="color:var(--dim)">—</span>'}</td>
+            <td class="r num">${a.ga4.views ? `${fmt(a.ga4.views)}${a.ga4.avgDuration ? `<div style="font-size:11px;color:var(--dim)">${esc(a.ga4.avgDuration)}</div>` : ''}` : '<span style="color:var(--dim)">—</span>'}</td>
+            <td class="r num">${a.gsc.impressions ? `${fmt(a.gsc.impressions)}${a.gsc.bestPosition ? ` <span style="color:var(--dim)">#${a.gsc.bestPosition}</span>` : ''}` : '<span style="color:var(--dim)">—</span>'}</td>
+          </tr>`).join('')}
+      </tbody>`;
+  }
+
+  document.querySelectorAll('#article-sort-bar .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      articleSort = btn.dataset.sort;
+      document.querySelectorAll('#article-sort-bar .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderArticlesTable();
+    });
+  });
+  document.getElementById('series-filter').addEventListener('change', (e) => {
+    seriesFilter = e.target.value;
+    renderArticlesTable();
+  });
+  document.getElementById('article-search').addEventListener('input', (e) => {
+    searchQuery = e.target.value.trim();
+    renderArticlesTable();
+  });
+
+  /* ===== Tab 3: Traffic & Search ===== */
+  function renderTraffic() {
+    const o = DATA.overview;
+    document.getElementById('ga4-period-sub').textContent = `统计周期：${DATA.ga4.period || DATA.periodLabel}`;
+    document.getElementById('external-share-tag').textContent = `外部来源 ${o.externalShare}%`;
+
+    const sources = DATA.ga4.sources || [];
+    const maxS = Math.max(...sources.map(s => s.sessions), 1);
+    document.getElementById('traffic-sources').innerHTML = sources.map(s => {
+      const pct = Math.max(8, (s.sessions / maxS) * 100).toFixed(1);
+      const fillCls = s.category === 'referral' ? 'green' : (s.category === 'organic' ? 'violet' : '');
+      const tagCls = s.category === 'referral' ? 'green' : (s.category === 'organic' ? 'violet' : 'neutral');
+      const tagTxt = s.category === 'referral' ? '外链引流' : (s.category === 'organic' ? '自然搜索' : '直接访问');
+      return `
+        <div class="bar-row">
+          <div class="bar-fill ${fillCls}" style="width:${pct}%"></div>
+          <div class="bar-left">
+            <div class="bar-title">${esc(s.channel)}</div>
+            <div class="bar-meta num">
+              <span class="tag ${tagCls}" style="padding:0 6px;font-size:10.5px">${tagTxt}</span>
+              <span>${esc(s.source)}</span>
+              <span>互动率 ${esc(s.engagementRate)}</span>
+            </div>
+          </div>
+          <div class="bar-right num">
+            <div class="bar-val">${fmt(s.sessions)} 会话</div>
+            <div class="bar-sub">均停 ${esc(s.avgDuration)}</div>
+          </div>
+        </div>`;
+    }).join('') || '<div class="empty-state">暂无来源数据</div>';
+
+    const pages = DATA.ga4.pagesHuman || [];
+    const maxP = Math.max(...pages.map(p => p.views), 1);
+    document.getElementById('traffic-pages').innerHTML = pages.slice(0, 10).map(p => {
+      const pct = Math.max(8, (p.views / maxP) * 100).toFixed(1);
+      return `
+        <div class="bar-row">
+          <div class="bar-fill" style="width:${pct}%"></div>
+          <div class="bar-left">
+            <a class="bar-title" href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(p.title)}">${esc(p.title)}</a>
+            <div class="bar-meta num">
+              <span class="tag neutral" style="padding:0 6px;font-size:10.5px">${esc(p.localeShort)}</span>
+              <span>${fmt(p.users)} 位访客</span>
+              <span>均停 ${esc(p.avgDuration)}</span>
+            </div>
+          </div>
+          <div class="bar-right num">
+            <div class="bar-val">${fmt(p.views)} 浏览</div>
+            <div class="bar-sub">${fmt(p.events)} 互动</div>
+          </div>
+        </div>`;
+    }).join('') || '<div class="empty-state">暂无热门页面数据</div>';
+
+    const ev = DATA.ga4.events || {};
+    const totalEv = (ev.code_copy || 0) + (ev.read_depth_50 || 0) + (ev.read_depth_90 || 0) + (ev.site_search || 0);
+    document.getElementById('events-status-tag').textContent = totalEv > 0 ? `累计 ${fmt(totalEv)} 次技术互动` : '事件追踪已上线 · 积累中';
+    document.getElementById('traffic-events').innerHTML = [
+      { name: '代码块复制', val: ev.code_copy || 0, hint: '读者点击文章内代码复制按钮' },
+      { name: '阅读过半（50%）', val: ev.read_depth_50 || 0, hint: '滚读超过正文一半的真实阅读' },
+      { name: '深度完读（90%）', val: ev.read_depth_90 || 0, hint: '完整读到文末的高质量会话' },
+      { name: '站内搜索', val: ev.site_search || 0, hint: '访客主动检索站内技术专题' },
+    ].map(item => `
+      <div class="event-card">
+        <div class="event-name">${esc(item.name)}</div>
+        <div class="event-val num">${fmt(item.val)}</div>
+        <div class="event-hint">${esc(item.hint)}</div>
+      </div>`).join('');
+
+    const opps = DATA.gsc.opportunities || [];
+    document.getElementById('traffic-opps').innerHTML = opps.slice(0, 8).map(item => `
+      <div class="opp-item">
+        <div class="opp-top">
+          <a class="opp-title" href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.title)}</a>
+          <span class="tag amber num">${fmt(item.impressions)} 曝 · #${item.position}</span>
+        </div>
+        <div class="opp-advice"><span class="tag neutral" style="margin-right:6px;padding:0 6px;font-size:10.5px">${esc(item.localeShort || item.locale)}</span>${esc(item.advice)}</div>
+      </div>`).join('') || '<div class="empty-state">暂无待优化的高曝光零点击页面</div>';
+
+    renderGscDetail();
+  }
+
+  function renderGscDetail() {
+    const el = document.getElementById('traffic-gsc-detail');
+    if (gscDetailMode === 'queries') {
+      const list = (DATA.gsc.queries || []).slice(0, 12);
+      const maxQ = Math.max(...list.map(q => q.impressions), 1);
+      el.innerHTML = list.map(q => {
+        const pct = Math.max(8, (q.impressions / maxQ) * 100).toFixed(1);
+        return `
+          <div class="bar-row">
+            <div class="bar-fill violet" style="width:${pct}%"></div>
+            <div class="bar-left">
+              <div class="bar-title">${esc(q.query)}</div>
+              <div class="bar-meta num"><span>平均排名 #${q.position}</span><span>点击率 ${q.ctr}%</span></div>
+            </div>
+            <div class="bar-right num">
+              <div class="bar-val">${fmt(q.impressions)} 曝</div>
+              <div class="bar-sub">${fmt(q.clicks)} 点击</div>
+            </div>
+          </div>`;
+      }).join('') || '<div class="empty-state">暂无搜索词数据</div>';
+    } else if (gscDetailMode === 'locales') {
+      const list = DATA.gsc.locales || [];
+      const maxL = Math.max(...list.map(l => l.impressions), 1);
+      el.innerHTML = list.map(l => {
+        const pct = Math.max(6, (l.impressions / maxL) * 100).toFixed(1);
+        return `
+          <div class="bar-row">
+            <div class="bar-fill" style="width:${pct}%"></div>
+            <div class="bar-left">
+              <div class="bar-title">${esc(l.label)} (${esc(l.code)})</div>
+              <div class="bar-meta num"><span>${fmt(l.pages)} 页获曝光</span><span>均排 #${l.avgPosition || '-'}</span></div>
+            </div>
+            <div class="bar-right num">
+              <div class="bar-val">${fmt(l.impressions)} 曝</div>
+              <div class="bar-sub">${fmt(l.clicks)} 点击</div>
+            </div>
+          </div>`;
+      }).join('');
+    } else {
+      const list = (DATA.gsc.countries || []).slice(0, 12);
+      const maxC = Math.max(...list.map(c => c.impressions), 1);
+      el.innerHTML = list.map(c => {
+        const pct = Math.max(8, (c.impressions / maxC) * 100).toFixed(1);
+        return `
+          <div class="bar-row">
+            <div class="bar-fill green" style="width:${pct}%"></div>
+            <div class="bar-left">
+              <div class="bar-title">${esc(c.country)}</div>
+              <div class="bar-meta num"><span>均排 #${c.position}</span><span>点击率 ${c.ctr}%</span></div>
+            </div>
+            <div class="bar-right num">
+              <div class="bar-val">${fmt(c.impressions)} 曝</div>
+              <div class="bar-sub">${fmt(c.clicks)} 点击</div>
+            </div>
+          </div>`;
+      }).join('') || '<div class="empty-state">暂无地区数据</div>';
+    }
+  }
+
+  document.querySelectorAll('#gsc-detail-switch .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      gscDetailMode = btn.dataset.gsc;
+      document.querySelectorAll('#gsc-detail-switch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderGscDetail();
+    });
+  });
+
+  /* ===== Tab 4: 6 Platforms ===== */
+  function renderPlatforms() {
+    const plats = DATA.platforms || [];
+    const totalDone = plats.reduce((s, p) => s + Number(p.published || 0), 0);
+    const totalCap = plats.reduce((s, p) => s + Number(p.total || 0), 0);
+    const overallPct = totalCap > 0 ? ((totalDone / totalCap) * 100).toFixed(1) : '0.0';
+
+    document.getElementById('plat-summary-sub').textContent = `全站共 ${DATA.overview.basePosts} 篇中文原稿 × 6 个外部平台（总覆盖 ${fmt(totalCap)} 篇次，已完成 ${overallPct}%）`;
+    document.getElementById('plat-total-badge').textContent = `${fmt(totalDone)} / ${fmt(totalCap)} 篇次`;
+    document.getElementById('plat-total-bar').style.width = `${Math.min(100, Number(overallPct))}%`;
+
+    document.getElementById('platforms-grid').innerHTML = plats.map(p => {
+      const pct = p.total > 0 ? ((p.published / p.total) * 100).toFixed(1) : '0';
+      return `
+        <div class="plat-card">
+          <div class="plat-head">
+            <div>
+              <div class="plat-name">${esc(p.name)}</div>
+              <div style="font-size:11.5px;color:var(--dim);margin-top:2px">${esc(p.schedule)}</div>
+            </div>
+            <span class="tag neutral">${esc(p.lang)}</span>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px" class="num">
+              <span style="color:var(--muted)">同步进度</span>
+              <span style="color:#fff;font-weight:600">${fmt(p.published)} / ${fmt(p.total)}（${pct}%）</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100, Number(pct))}%"></div></div>
+          </div>
+          <div class="plat-stats num">
+            <div>
+              <div class="plat-k">${p.impressions !== null ? '推荐曝光' : '累计阅读'}</div>
+              <div class="plat-v">${p.impressions !== null ? fmt(p.impressions) : fmt(p.views)}</div>
+            </div>
+            <div>
+              <div class="plat-k">${p.impressions !== null ? '累计阅读' : '收藏数'}</div>
+              <div class="plat-v">${p.impressions !== null ? fmt(p.views) : fmt(p.collects)}</div>
+            </div>
+            <div>
+              <div class="plat-k">${p.collectRate > 0 ? '收藏率' : '赞同 / 互动'}</div>
+              <div class="plat-v">${p.collectRate > 0 ? `${p.collectRate}%` : fmt(p.likes + p.comments)}</div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--text-2);line-height:1.5">${esc(p.highlight)}</div>
+          ${p.latestTitle ? `<div class="plat-latest">最新：<a href="${esc(p.latestUrl)}" target="_blank" rel="noopener">${esc(p.latestTitle)} ↗</a></div>` : ''}
+        </div>`;
+    }).join('');
+  }
+
+  /* ===== Boot ===== */
+  fetch(`./data.json?t=${Date.now()}`)
+    .then(r => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
+    .then(data => {
+      DATA = data;
+      document.getElementById('updated-pill').textContent = `更新于 ${data.updatedAt}`;
+      document.getElementById('period-note').textContent = `${data.overview.basePosts} 篇原稿 · ${data.overview.localizedPages} 个多语种页 · 每日 22:45 自动刷新`;
+      document.getElementById('tab-count-articles').textContent = (data.articles || []).length;
+      document.getElementById('tab-count-platforms').textContent = (data.platforms || []).length;
+      document.getElementById('footer-meta').textContent = `数据采集截止：${data.capturedAt || data.updatedAt}`;
+
+      renderOverview();
+      renderSeriesSection();
+      renderArticlesTable();
+      renderTraffic();
+      renderPlatforms();
+    })
+    .catch(err => {
+      document.getElementById('app').innerHTML = `<div class="card empty-state">数据加载失败（${esc(err.message)}），请稍后刷新页面重试。</div>`;
+    });
+})();
+</script>
 </body>
 </html>

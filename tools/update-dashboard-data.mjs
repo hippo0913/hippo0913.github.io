@@ -3,7 +3,7 @@
 
 /**
  * Aggregate real multi-channel blog analytics into source/stats/data.json
- * for the human-readable dashboard at https://hippo0913.com/stats/.
+ * and append daily snapshots to tools/analytics-history.json for WoW/daily deltas.
  *
  * Data sources:
  * - Local queue & indexing logs: republish/publish-queue.json, republish/automation/logs/indexing-*.log
@@ -13,6 +13,7 @@
  * Usage:
  *   node tools/update-dashboard-data.mjs
  *   node tools/update-dashboard-data.mjs --offline
+ *   node tools/update-dashboard-data.mjs --no-history
  */
 
 import fs from 'fs';
@@ -23,6 +24,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const QUEUE_PATH = path.join(REPO_ROOT, 'republish', 'publish-queue.json');
 const SNAPSHOT_PATH = path.join(REPO_ROOT, 'tools', 'analytics-snapshot.json');
+const HISTORY_PATH = path.join(REPO_ROOT, 'tools', 'analytics-history.json');
 const LOGS_DIR = path.join(REPO_ROOT, 'republish', 'automation', 'logs');
 const OUT_PATH = path.join(REPO_ROOT, 'source', 'stats', 'data.json');
 
@@ -37,18 +39,40 @@ const SERIES_LABELS = {
   'ai-tools': 'AI 工具与架构',
 };
 
-const LOCALE_META = [
-  { code: 'zh-CN', label: '简体中文', prefix: '/' },
-  { code: 'en', label: 'English', prefix: '/en/' },
-  { code: 'ja', label: '日本語', prefix: '/ja/' },
-  { code: 'ko', label: '한국어', prefix: '/ko/' },
-  { code: 'zh-TW', label: '繁體中文', prefix: '/zh-tw/' },
-  { code: 'es', label: 'Español', prefix: '/es/' },
-  { code: 'fr', label: 'Français', prefix: '/fr/' },
+const SERIES_PILLARS = [
+  { id: 'antigravity', name: 'Antigravity 基础实战', desc: '15 篇手册 + FAQ + 对比目录' },
+  { id: 'antigravity-advanced', name: 'AGY 进阶工程', desc: '6 篇硬核改造与多会话隔离' },
+  { id: 'claude-code', name: 'Claude Code 与 AI 工具', desc: '入门实践、进阶避坑与官方精读' },
+  { id: 'ubuntu-gnome', name: 'Ubuntu 开发工作站', desc: '暗色毛玻璃美化与全栈工具对齐' },
 ];
 
+const LOCALE_META = [
+  { code: 'zh-CN', label: '简体中文', short: '中文', prefix: '/' },
+  { code: 'en', label: 'English', short: 'EN', prefix: '/en/' },
+  { code: 'ja', label: '日本語', short: 'JA', prefix: '/ja/' },
+  { code: 'ko', label: '한국어', short: 'KO', prefix: '/ko/' },
+  { code: 'zh-TW', label: '繁體中文', short: '繁中', prefix: '/zh-tw/' },
+  { code: 'es', label: 'Español', short: 'ES', prefix: '/es/' },
+  { code: 'fr', label: 'Français', short: 'FR', prefix: '/fr/' },
+];
+
+const STATIC_PAGE_TITLES = {
+  '/': '博客首页',
+  '/en/': '英文站首页',
+  '/ja/': '日文站首页',
+  '/ko/': '韩文站首页',
+  '/zh-tw/': '繁体中文首页',
+  '/es/': '西班牙语首页',
+  '/fr/': '法语首页',
+  '/about/': '关于作者',
+  '/archives/': '文章归档',
+  '/categories/': '分类目录',
+  '/tags/': '标签目录',
+  '/claude-code-resources/': 'Claude Code 资源导航',
+};
+
 function detectLocale(urlOrPath) {
-  const p = String(urlOrPath || '').replace(/^https?:\/\/[^/]+/, '');
+  const p = String(urlOrPath || '').replace(/^https?:\/\/[^/]+/, '').split(/[?#]/)[0];
   for (const loc of LOCALE_META) {
     if (loc.code !== 'zh-CN' && (p === loc.prefix.slice(0, -1) || p.startsWith(loc.prefix))) {
       return loc.code;
@@ -57,9 +81,15 @@ function detectLocale(urlOrPath) {
   return 'zh-CN';
 }
 
+function localeShortLabel(code) {
+  const found = LOCALE_META.find(l => l.code === code);
+  return found ? found.short : code;
+}
+
 function extractSlugFromUrl(urlOrPath) {
   const p = String(urlOrPath || '')
     .replace(/^https?:\/\/[^/]+/, '')
+    .split(/[?#]/)[0]
     .replace(/^\/(?:en|ja|ko|zh-tw|es|fr)\//, '/')
     .replace(/\/+$/, '');
   const m = p.match(/^\/\d{4}\/\d{2}\/\d{2}\/(?:[^/]+\/)*([^/]+)$/);
@@ -75,12 +105,87 @@ function seriesLabel(seriesKey, sourcePath) {
   return '技术专栏';
 }
 
+function pillarIdForSeries(seriesKey, sourcePath) {
+  if (seriesKey === 'antigravity-advanced') return 'antigravity-advanced';
+  if (seriesKey === 'antigravity') return 'antigravity';
+  if (seriesKey === 'ubuntu-gnome' || seriesKey === 'linux-tools' || String(sourcePath || '').includes('ubuntu-gnome/')) {
+    return 'ubuntu-gnome';
+  }
+  return 'claude-code';
+}
+
+function humanizeGa4Page(rawPath, articleMap) {
+  const clean = String(rawPath || '/').split(/[?#]/)[0];
+  const withSlash = clean.endsWith('/') ? clean : `${clean}/`;
+  const loc = detectLocale(withSlash);
+  const slug = extractSlugFromUrl(withSlash);
+  if (slug && articleMap.has(slug)) {
+    const rec = articleMap.get(slug);
+    return {
+      title: rec.title,
+      locale: loc,
+      localeShort: localeShortLabel(loc),
+      slug,
+      url: `https://hippo0913.com${withSlash}`,
+      isPost: true,
+    };
+  }
+  if (STATIC_PAGE_TITLES[withSlash]) {
+    return {
+      title: STATIC_PAGE_TITLES[withSlash],
+      locale: loc,
+      localeShort: localeShortLabel(loc),
+      slug: null,
+      url: `https://hippo0913.com${withSlash}`,
+      isPost: false,
+    };
+  }
+  const strippedLoc = withSlash.replace(/^\/(?:en|ja|ko|zh-tw|es|fr)\//, '/');
+  if (STATIC_PAGE_TITLES[strippedLoc]) {
+    return {
+      title: `${STATIC_PAGE_TITLES[strippedLoc]}（${localeShortLabel(loc)}）`,
+      locale: loc,
+      localeShort: localeShortLabel(loc),
+      slug: null,
+      url: `https://hippo0913.com${withSlash}`,
+      isPost: false,
+    };
+  }
+  return {
+    title: withSlash,
+    locale: loc,
+    localeShort: localeShortLabel(loc),
+    slug,
+    url: `https://hippo0913.com${withSlash}`,
+    isPost: Boolean(slug),
+  };
+}
+
+function classifyGa4Source(sourceStr) {
+  const raw = String(sourceStr || '').trim();
+  const s = raw.toLowerCase();
+  if (s.includes('juejin')) return { channel: '掘金引流', category: 'referral', platform: 'juejin' };
+  if (s.includes('zhihu')) return { channel: '知乎引流', category: 'referral', platform: 'zhihu' };
+  if (s.includes('dev.to') || s.includes('devto')) return { channel: 'Dev.to 引流', category: 'referral', platform: 'devto' };
+  if (s.includes('qiita')) return { channel: 'Qiita 引流', category: 'referral', platform: 'qiita' };
+  if (s.includes('zenn')) return { channel: 'Zenn 引流', category: 'referral', platform: 'zenn' };
+  if (s.includes('cnblogs')) return { channel: '博客园引流', category: 'referral', platform: 'cnblogs' };
+  if (s.includes('github')) return { channel: 'GitHub 引流', category: 'referral', platform: 'github' };
+  if (s.includes('google') && s.includes('organic')) return { channel: 'Google 自然搜索', category: 'organic', platform: 'google' };
+  if (s.includes('bing') && s.includes('organic')) return { channel: 'Bing 自然搜索', category: 'organic', platform: 'bing' };
+  if (s.includes('baidu')) return { channel: '百度搜索', category: 'organic', platform: 'baidu' };
+  if (s.includes('organic')) return { channel: '搜索引擎自然流量', category: 'organic', platform: 'search' };
+  if (s.includes('syndication') || s.includes('referral')) return { channel: raw.replace(/\s*\/\s*referral/i, ' 外链引流'), category: 'referral', platform: 'other' };
+  if (s.includes('(direct)')) return { channel: '直接访问 / 书签', category: 'direct', platform: 'direct' };
+  return { channel: raw || '其他来源', category: 'other', platform: 'other' };
+}
+
 async function fetchJsonSafe(url) {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'hippo0913-dashboard/1.0' },
+      headers: { 'User-Agent': 'hippo0913-dashboard/2.0' },
       signal: controller.signal,
     });
     clearTimeout(timer);
@@ -121,8 +226,59 @@ function buildOpportunityAdvice(page) {
   return `已有 ${page.impressions} 次曝光但排名偏后（第 ${pos.toFixed(1)} 位），适合补充高频长尾词与实操案例`;
 }
 
+function calcDelta(current, baseline) {
+  if (baseline === null || baseline === undefined) return null;
+  const diff = Number(current || 0) - Number(baseline || 0);
+  const pct = baseline > 0 ? Number(((diff / baseline) * 100).toFixed(1)) : null;
+  return { diff, pct };
+}
+
+function buildDeltaBlock(todayRec, baseRec, label) {
+  if (!baseRec) return null;
+  return {
+    baseDate: baseRec.date,
+    label,
+    totalViews: calcDelta(todayRec.totalViews, baseRec.totalViews),
+    blogViews: calcDelta(todayRec.blogViews, baseRec.blogViews),
+    activeUsers: calcDelta(todayRec.activeUsers, baseRec.activeUsers),
+    gscIndexed: calcDelta(todayRec.gscIndexed, baseRec.gscIndexed),
+    gscImpressions: calcDelta(todayRec.gscImpressions, baseRec.gscImpressions),
+    gscClicks: calcDelta(todayRec.gscClicks, baseRec.gscClicks),
+    totalImpressions: calcDelta(todayRec.totalImpressions, baseRec.totalImpressions),
+    totalInteractions: calcDelta(todayRec.totalInteractions, baseRec.totalInteractions),
+    totalPublished: calcDelta(todayRec.totalPublished, baseRec.totalPublished),
+  };
+}
+
+function updateHistory(todayRec, skipWrite) {
+  let history = [];
+  if (fs.existsSync(HISTORY_PATH)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(HISTORY_PATH, 'utf8'));
+      if (Array.isArray(parsed)) history = parsed;
+    } catch (_) {
+      history = [];
+    }
+  }
+  const idx = history.findIndex(r => r.date === todayRec.date);
+  if (idx >= 0) {
+    history[idx] = todayRec;
+  } else {
+    history.push(todayRec);
+  }
+  history.sort((a, b) => a.date.localeCompare(b.date));
+  if (history.length > 90) {
+    history = history.slice(history.length - 90);
+  }
+  if (!skipWrite) {
+    fs.writeFileSync(HISTORY_PATH, JSON.stringify(history, null, 2) + '\n', 'utf8');
+  }
+  return history;
+}
+
 async function main() {
   const offline = process.argv.includes('--offline');
+  const noHistory = process.argv.includes('--no-history');
   const queueObj = JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf8'));
   const queueItems = Array.isArray(queueObj) ? queueObj : (queueObj.items || []);
   const snapshot = fs.existsSync(SNAPSHOT_PATH)
@@ -172,15 +328,22 @@ async function main() {
         views: 0,
       }));
     }
+  } else {
+    // Fallback to snapshot cached counts if offline
+    devtoLive = snapshot.devto || [];
+    qiitaLive = snapshot.qiita || [];
+    zennLive = snapshot.zenn || [];
   }
 
   // Build article index keyed by slug
   const articleMap = new Map();
   for (const item of queueItems) {
+    const pillarId = pillarIdForSeries(item.series, item.source);
     articleMap.set(item.slug, {
       slug: item.slug,
       title: item.title,
       series: seriesLabel(item.series, item.source),
+      pillarId,
       blogUrl: item.canonical_url,
       status: item.status,
       publishedAt: item.published_at || '',
@@ -218,9 +381,13 @@ async function main() {
     };
   }
 
-  // Merge GA4 page views
+  // Merge GA4 page views & build humanized page list (excluding /stats/)
+  const ga4PagesHuman = [];
   for (const p of (snapshot.ga4?.pages || [])) {
-    const slug = extractSlugFromUrl(p.path);
+    const rawPath = String(p.path || '/');
+    if (rawPath === '/stats' || rawPath.startsWith('/stats/')) continue;
+
+    const slug = extractSlugFromUrl(rawPath);
     if (slug && articleMap.has(slug)) {
       const rec = articleMap.get(slug);
       rec.ga4.views += Number(p.views || 0);
@@ -229,7 +396,60 @@ async function main() {
         rec.ga4.avgDuration = p.avgDuration;
       }
     }
+
+    const human = humanizeGa4Page(rawPath, articleMap);
+    ga4PagesHuman.push({
+      path: rawPath,
+      title: human.title,
+      locale: human.locale,
+      localeShort: human.localeShort,
+      url: human.url,
+      isPost: human.isPost,
+      views: Number(p.views || 0),
+      users: Number(p.users || 0),
+      avgDuration: p.avgDuration || '0秒',
+      events: Number(p.events || 0),
+    });
   }
+  ga4PagesHuman.sort((a, b) => b.views - a.views || b.users - a.users);
+
+  // Classify GA4 traffic sources & compute external referral share
+  const rawSources = snapshot.ga4?.sources || [];
+  let totalSessionsFromSources = 0;
+  let directSessions = 0;
+  let organicSessions = 0;
+  let referralSessions = 0;
+  const ga4Sources = rawSources.map(s => {
+    const cls = classifyGa4Source(s.source);
+    const sessions = Number(s.sessions || 0);
+    totalSessionsFromSources += sessions;
+    if (cls.category === 'direct') directSessions += sessions;
+    else if (cls.category === 'organic') organicSessions += sessions;
+    else if (cls.category === 'referral') referralSessions += sessions;
+    return {
+      source: s.source,
+      channel: cls.channel,
+      category: cls.category,
+      platform: cls.platform,
+      sessions,
+      engagedSessions: Number(s.engagedSessions || 0),
+      engagementRate: s.engagementRate || '0%',
+      avgDuration: s.avgDuration || '0秒',
+      events: Number(s.events || 0),
+    };
+  });
+  const totalSessions = Number(snapshot.ga4?.sessions || totalSessionsFromSources || 0);
+  const externalSessions = organicSessions + referralSessions;
+  const externalShare = totalSessions > 0 ? Number(((externalSessions / totalSessions) * 100).toFixed(1)) : 0;
+  const referralShare = totalSessions > 0 ? Number(((referralSessions / totalSessions) * 100).toFixed(1)) : 0;
+
+  // Custom GA4 technical engagement events
+  const customEvents = {
+    code_copy: Number(snapshot.ga4?.customEvents?.code_copy || 0),
+    read_depth_50: Number(snapshot.ga4?.customEvents?.read_depth_50 || 0),
+    read_depth_90: Number(snapshot.ga4?.customEvents?.read_depth_90 || 0),
+    site_search: Number(snapshot.ga4?.customEvents?.site_search || 0),
+  };
 
   // Merge GSC pages + compute 7-locale GSC rollup
   const localeRollup = new Map();
@@ -237,6 +457,7 @@ async function main() {
     localeRollup.set(loc.code, {
       code: loc.code,
       label: loc.label,
+      short: loc.short,
       pages: 0,
       impressions: 0,
       clicks: 0,
@@ -272,6 +493,7 @@ async function main() {
         slug,
         title: rec ? rec.title : slug,
         locale: loc,
+        localeShort: localeShortLabel(loc),
         url: p.url,
         impressions: p.impressions,
         position: p.position,
@@ -286,6 +508,7 @@ async function main() {
     .map(b => ({
       code: b.code,
       label: b.label,
+      short: b.short,
       pages: b.pages,
       impressions: b.impressions,
       clicks: b.clicks,
@@ -293,26 +516,81 @@ async function main() {
     }))
     .sort((a, b) => b.impressions - a.impressions);
 
-  // Compute totals per article
+  // Compute totals & collectRate per article
   const articles = Array.from(articleMap.values()).map(rec => {
     const totalViews = rec.zhihu.views + rec.juejin.views + rec.ga4.views;
-    const totalInteractions =
-      rec.zhihu.likes + rec.zhihu.collects + rec.zhihu.comments +
-      rec.juejin.likes + rec.juejin.collects + rec.juejin.comments;
+    const totalCollects = rec.zhihu.collects + rec.juejin.collects;
+    const totalLikes = rec.zhihu.likes + rec.juejin.likes;
+    const totalComments = rec.zhihu.comments + rec.juejin.comments;
+    const totalInteractions = totalCollects + totalLikes + totalComments;
     const totalImpressions = rec.juejin.impressions + rec.gsc.impressions;
+    const collectRate = totalViews > 0 ? Number(((totalCollects / totalViews) * 100).toFixed(1)) : 0;
     return {
       ...rec,
       totalViews,
+      totalCollects,
+      totalLikes,
+      totalComments,
       totalInteractions,
       totalImpressions,
+      collectRate,
     };
   });
 
-  // Only keep articles that have any activity (views/impressions/interactions) for ranking table
   const rankedArticles = articles
     .filter(a => a.totalViews > 0 || a.totalImpressions > 0 || a.totalInteractions > 0)
     .sort((a, b) => b.totalViews - a.totalViews || b.totalImpressions - a.totalImpressions);
 
+  // 4-Series Content ROI Rollup
+  const seriesRollupMap = new Map();
+  for (const pillar of SERIES_PILLARS) {
+    seriesRollupMap.set(pillar.id, {
+      id: pillar.id,
+      name: pillar.name,
+      desc: pillar.desc,
+      postCount: 0,
+      publishedCount: 0,
+      totalViews: 0,
+      zhihuViews: 0,
+      juejinViews: 0,
+      blogViews: 0,
+      juejinImpressions: 0,
+      gscImpressions: 0,
+      gscClicks: 0,
+      collects: 0,
+      likes: 0,
+      topArticleTitle: '',
+      topArticleViews: 0,
+    });
+  }
+  for (const a of articles) {
+    const s = seriesRollupMap.get(a.pillarId);
+    if (!s) continue;
+    s.postCount += 1;
+    if (a.status === 'done') s.publishedCount += 1;
+    s.totalViews += a.totalViews;
+    s.zhihuViews += a.zhihu.views;
+    s.juejinViews += a.juejin.views;
+    s.blogViews += a.ga4.views;
+    s.juejinImpressions += a.juejin.impressions;
+    s.gscImpressions += a.gsc.impressions;
+    s.gscClicks += a.gsc.clicks;
+    s.collects += a.totalCollects;
+    s.likes += a.totalLikes;
+    if (a.totalViews > s.topArticleViews) {
+      s.topArticleViews = a.totalViews;
+      s.topArticleTitle = a.title;
+    }
+  }
+  const seriesSummary = Array.from(seriesRollupMap.values())
+    .map(s => ({
+      ...s,
+      avgViewsPerPublished: s.publishedCount > 0 ? Math.round(s.totalViews / s.publishedCount) : 0,
+      collectRate: s.totalViews > 0 ? Number(((s.collects / s.totalViews) * 100).toFixed(1)) : 0,
+    }))
+    .sort((a, b) => b.totalViews - a.totalViews || b.gscImpressions - a.gscImpressions);
+
+  // Platform aggregates
   const zhihuViews = (snapshot.zhihu || []).reduce((s, x) => s + Number(x.views || 0), 0);
   const zhihuLikes = (snapshot.zhihu || []).reduce((s, x) => s + Number(x.likes || 0), 0);
   const zhihuCollects = (snapshot.zhihu || []).reduce((s, x) => s + Number(x.collects || 0), 0);
@@ -328,52 +606,58 @@ async function main() {
   const cnblogsViews = cnblogsList.reduce((s, x) => s + Number(x.views || 0), 0);
   const cnblogsLikes = cnblogsList.reduce((s, x) => s + Number(x.likes || 0), 0);
 
-  const devtoLikes = devtoLive.reduce((s, x) => s + x.likes, 0);
-  const qiitaLikes = qiitaLive.reduce((s, x) => s + x.likes, 0);
-  const qiitaCollects = qiitaLive.reduce((s, x) => s + (x.collects || 0), 0);
-  const zennLikes = zennLive.reduce((s, x) => s + x.likes, 0);
-  const zennCollects = zennLive.reduce((s, x) => s + (x.collects || 0), 0);
+  const devtoLikes = devtoLive.reduce((s, x) => s + Number(x.likes || 0), 0);
+  const qiitaLikes = qiitaLive.reduce((s, x) => s + Number(x.likes || 0), 0);
+  const qiitaCollects = qiitaLive.reduce((s, x) => s + Number(x.collects || 0), 0);
+  const zennLikes = zennLive.reduce((s, x) => s + Number(x.likes || 0), 0);
+  const zennCollects = zennLive.reduce((s, x) => s + Number(x.collects || 0), 0);
 
   const ga4Views = Number(snapshot.ga4?.pageViews || 0);
   const gscImpressions = Number(snapshot.gsc?.totalImpressions || 0);
   const gscClicks = Number(snapshot.gsc?.totalClicks || 0);
-  const gscIndexed = idxLog?.gscIndexed ?? snapshot.gsc?.indexedPages ?? 559;
+  const gscIndexed = snapshot.gsc?.indexedPages ?? idxLog?.gscIndexed ?? 559;
 
   const totalPosts = queueItems.length;
-  const zhihuDone = queueItems.filter(i => i.status === 'done').length;
+  const zhihuDone = queueItems.filter(i => i.status === 'done' || Boolean(i.zhihu_url)).length;
+  const juejinDone = queueItems.filter(i => i.status === 'done' || Boolean(i.juejin_url)).length;
 
+  const topZhihuPost = [...(snapshot.zhihu || [])].sort((a, b) => Number(b.views || 0) - Number(a.views || 0))[0];
   const platforms = [
     {
       id: 'zhihu',
       name: '知乎专栏',
       lang: '中文',
-      published: zhihuDone,
+      published: Math.max(zhihuDone, (snapshot.zhihu || []).length),
       total: totalPosts,
       views: zhihuViews,
       impressions: null,
       likes: zhihuLikes,
       collects: zhihuCollects,
       comments: zhihuComments,
-      schedule: '每日 4 篇（09:30 / 12:30 / 15:30 / 18:30）',
+      collectRate: zhihuViews > 0 ? Number(((zhihuCollects / zhihuViews) * 100).toFixed(1)) : 0,
+      schedule: '每日 5 篇（09:30 / 12:30 / 15:30 / 18:30 / 21:30）',
       latestTitle: (snapshot.zhihu || [])[0]?.title || '',
       latestUrl: (snapshot.zhihu || [])[0]?.url || '',
-      highlight: '深度收藏最高（单篇最高 775 阅读 / 18 收藏）',
+      highlight: topZhihuPost
+        ? `深度收藏最高（单篇最高 ${topZhihuPost.views} 阅读 / ${topZhihuPost.collects} 收藏）`
+        : '知乎专栏持续更新中',
     },
     {
       id: 'juejin',
       name: '掘金社区',
       lang: '中文',
-      published: zhihuDone,
+      published: Math.max(juejinDone, (snapshot.juejin || []).length),
       total: totalPosts,
       views: juejinViews,
       impressions: juejinImpressions,
       likes: juejinLikes,
       collects: juejinCollects,
       comments: juejinComments,
-      schedule: '每日 4 篇（与知乎同批发布）',
+      collectRate: juejinViews > 0 ? Number(((juejinCollects / juejinViews) * 100).toFixed(1)) : 0,
+      schedule: '每日 5 篇（与知乎同批发布）',
       latestTitle: (snapshot.juejin || [])[0]?.title || '',
       latestUrl: (snapshot.juejin || [])[0]?.url || '',
-      highlight: '推荐曝光最高（2.68 万次），且已开始向主站引流',
+      highlight: `推荐曝光最高（${(juejinImpressions / 10000).toFixed(2)} 万次），已开始向主站回流`,
     },
     {
       id: 'devto',
@@ -385,11 +669,12 @@ async function main() {
       impressions: null,
       likes: devtoLikes,
       collects: 0,
-      comments: devtoLive.reduce((s, x) => s + x.comments, 0),
-      schedule: '每日 1 篇自动同步（UTC 02:30）',
+      comments: devtoLive.reduce((s, x) => s + Number(x.comments || 0), 0),
+      collectRate: 0,
+      schedule: '每日 1 篇自动同步（11:20 / 16:30 / 22:30）',
       latestTitle: devtoLive[0]?.title || '',
       latestUrl: devtoLive[0]?.url || 'https://dev.to/hippo0913',
-      highlight: '冷启动第 2 天，英文旗舰文已置顶队列',
+      highlight: '英文旗舰系列持续同步，带 UTM 引流与 canonical 指向主站',
     },
     {
       id: 'qiita',
@@ -401,11 +686,12 @@ async function main() {
       impressions: null,
       likes: qiitaLikes,
       collects: qiitaCollects,
-      comments: qiitaLive.reduce((s, x) => s + x.comments, 0),
-      schedule: '每日 1 篇自动同步（UTC 03:30）',
+      comments: qiitaLive.reduce((s, x) => s + Number(x.comments || 0), 0),
+      collectRate: 0,
+      schedule: '每日 1 篇自动同步',
       latestTitle: qiitaLive[0]?.title || '',
       latestUrl: qiitaLive[0]?.url || 'https://qiita.com/ohe009528',
-      highlight: '日文技术圈同步中，已开始积累外链',
+      highlight: '日文技术圈稳定同步中，持续积累日文外链',
     },
     {
       id: 'zenn',
@@ -417,11 +703,12 @@ async function main() {
       impressions: null,
       likes: zennLikes,
       collects: zennCollects,
-      comments: zennLive.reduce((s, x) => s + x.comments, 0),
+      comments: zennLive.reduce((s, x) => s + Number(x.comments || 0), 0),
+      collectRate: 0,
       schedule: '每日 1 篇自动同步（Git 分支联动）',
       latestTitle: zennLive[0]?.title || '',
       latestUrl: zennLive[0]?.url || 'https://zenn.dev/hippo0913',
-      highlight: '日文深度阅读平台，与主站日文版双向联动',
+      highlight: '日文深度阅读阵地，与主站日文版双向联动',
     },
     {
       id: 'cnblogs',
@@ -434,38 +721,29 @@ async function main() {
       likes: cnblogsLikes,
       collects: 0,
       comments: 0,
-      schedule: '每日 1 篇自动同步（UTC 02:00）',
+      collectRate: 0,
+      schedule: '每日 1 篇自动同步',
       latestTitle: cnblogsList[0]?.title || '',
       latestUrl: cnblogsList[0]?.url || 'https://www.cnblogs.com/hippo0913/',
-      highlight: '中文百度/必应高权重入口，刚完成首篇上线',
+      highlight: '中文百度/必应高权重入口，稳步收录中',
     },
   ];
 
   const totalPublishedAcrossPlatforms = platforms.reduce((s, p) => s + p.published, 0);
   const totalAllViews = ga4Views + zhihuViews + juejinViews + cnblogsViews;
   const totalAllImpressions = gscImpressions + juejinImpressions;
-  const totalAllInteractions =
-    zhihuLikes + zhihuCollects + zhihuComments +
-    juejinLikes + juejinCollects + juejinComments +
-    devtoLikes + qiitaLikes + qiitaCollects + zennLikes + zennCollects + cnblogsLikes;
+  const totalLikes = zhihuLikes + juejinLikes + devtoLikes + qiitaLikes + zennLikes + cnblogsLikes;
+  const totalCollects = zhihuCollects + juejinCollects + qiitaCollects + zennCollects;
+  const totalComments = zhihuComments + juejinComments;
+  const totalAllInteractions = totalLikes + totalCollects + totalComments + customEvents.code_copy;
 
-  // Dynamic plain-Chinese takeaways based on real numbers
-  const topByTotal = rankedArticles[0];
-  const topJuejin = [...rankedArticles].sort((a, b) => b.juejin.views - a.juejin.views)[0];
-  const topGsc = opportunities[0];
-  const insights = [
-    topByTotal
-      ? `全网阅读冠军是《${topByTotal.title}》，累计 ${topByTotal.totalViews} 次阅读（知乎 ${topByTotal.zhihu.views} 读 / ${topByTotal.zhihu.collects} 收藏），说明“零侵入工程改造”题材在中文社区极受欢迎。`
-      : null,
-    topJuejin
-      ? `掘金渠道最吃香的是 Antigravity 硬核实战篇：《${topJuejin.title}》单篇拿到 ${topJuejin.juejin.impressions.toLocaleString()} 次推荐曝光、${topJuejin.juejin.views} 次阅读，且掘金（link.juejin.cn）已率先向主站导流。`
-      : null,
-    `Google 新站上线 7 天已收录 ${gscIndexed} 页，近 7 天累计 ${gscImpressions} 次曝光、${gscClicks} 次点击（覆盖 ${(snapshot.gsc?.countries || []).length} 个国家/地区），7 语种策略已经起势。`,
-    topGsc
-      ? `最值得立刻优化的页面是《${topGsc.title}》（${topGsc.locale}）：已有 ${topGsc.impressions} 次 Google 曝光、平均排名第 ${topGsc.position} 位但点击为 0，改写标题与首段摘要最容易见效。`
-      : null,
-  ].filter(Boolean);
-
+  const now = new Date();
+  const todayCst = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
   const nowCst = new Intl.DateTimeFormat('sv-SE', {
     timeZone: 'Asia/Shanghai',
     year: 'numeric',
@@ -473,10 +751,74 @@ async function main() {
     day: '2-digit',
     hour: '2-digit',
     minute: '2-digit',
-  }).format(new Date()) + ' CST';
+  }).format(now) + ' CST';
+
+  const todayHistoryRec = {
+    date: todayCst,
+    capturedAt: snapshot.capturedAt || nowCst,
+    totalViews: totalAllViews,
+    blogViews: ga4Views,
+    zhihuViews,
+    juejinViews,
+    cnblogsViews,
+    activeUsers: Number(snapshot.ga4?.activeUsers || 0),
+    sessions: totalSessions,
+    referralSessions,
+    gscIndexed,
+    gscImpressions,
+    gscClicks,
+    gscAvgPosition: Number(snapshot.gsc?.avgPosition || 0),
+    totalImpressions: totalAllImpressions,
+    juejinImpressions,
+    totalInteractions: totalAllInteractions,
+    collects: totalCollects,
+    likes: totalLikes,
+    comments: totalComments,
+    codeCopies: customEvents.code_copy,
+    totalPublished: totalPublishedAcrossPlatforms,
+  };
+
+  const history = updateHistory(todayHistoryRec, noHistory);
+  const priorRecords = history.filter(r => r.date < todayCst);
+  const prevDayRec = priorRecords.length ? priorRecords[priorRecords.length - 1] : null;
+  let weeklyBaseRec = null;
+  if (priorRecords.length) {
+    const targetMs = new Date(`${todayCst}T00:00:00+08:00`).getTime() - 7 * 86400 * 1000;
+    weeklyBaseRec = priorRecords.reduce((best, r) => {
+      const d1 = Math.abs(new Date(`${r.date}T00:00:00+08:00`).getTime() - targetMs);
+      const d2 = Math.abs(new Date(`${best.date}T00:00:00+08:00`).getTime() - targetMs);
+      return d1 < d2 ? r : best;
+    }, priorRecords[0]);
+  }
+  const deltas = {
+    daily: buildDeltaBlock(todayHistoryRec, prevDayRec, prevDayRec ? `较 ${prevDayRec.date}` : ''),
+    weekly: buildDeltaBlock(todayHistoryRec, weeklyBaseRec, weeklyBaseRec ? `较 ${weeklyBaseRec.date}` : ''),
+    historyDays: history.length,
+  };
+
+  // Dynamic plain-Chinese takeaways based on real numbers
+  const topByTotal = rankedArticles[0];
+  const topJuejin = [...rankedArticles].sort((a, b) => b.juejin.views - a.juejin.views)[0];
+  const topGsc = opportunities[0];
+  const topSeries = seriesSummary[0];
+  const insights = [
+    topByTotal
+      ? `全网阅读冠军是《${topByTotal.title}》，累计 ${topByTotal.totalViews.toLocaleString()} 次阅读（知乎 ${topByTotal.zhihu.views} 读 / ${topByTotal.zhihu.collects} 收藏），说明“零侵入工程改造”题材收藏率最高。`
+      : null,
+    topJuejin
+      ? `掘金最吃香的是硬核工程实战：《${topJuejin.title}》拿到 ${topJuejin.juejin.impressions.toLocaleString()} 次推荐曝光、${topJuejin.juejin.views} 次阅读，且掘金已率先向主站产生外链回流。`
+      : null,
+    topSeries
+      ? `4 大专栏中「${topSeries.name}」领跑全网阅读（${topSeries.totalViews.toLocaleString()} 读，收藏率 ${topSeries.collectRate}%），篇均表现最优。`
+      : null,
+    topGsc
+      ? `Google 搜索当前最值得优化的是《${topGsc.title}》（${topGsc.localeShort}）：已有 ${topGsc.impressions} 次曝光、平均第 ${topGsc.position} 位但点击为 0，改写标题与前 80 字摘要最易转化。`
+      : null,
+  ].filter(Boolean);
 
   const output = {
     updatedAt: nowCst,
+    capturedAt: snapshot.capturedAt || nowCst,
     periodLabel: snapshot.periodLabel || '近 28 天',
     overview: {
       basePosts: totalPosts,
@@ -495,9 +837,10 @@ async function main() {
       },
       totalInteractions: totalAllInteractions,
       breakdownInteractions: {
-        likes: zhihuLikes + juejinLikes + devtoLikes + qiitaLikes + zennLikes + cnblogsLikes,
-        collects: zhihuCollects + juejinCollects + qiitaCollects + zennCollects,
-        comments: zhihuComments + juejinComments,
+        likes: totalLikes,
+        collects: totalCollects,
+        comments: totalComments,
+        codeCopies: customEvents.code_copy,
       },
       gscIndexed,
       gscClicks,
@@ -507,13 +850,23 @@ async function main() {
       bingSiteExplorerIndexed: idxLog?.bingSiteExplorerIndexed ?? Number(snapshot.bing?.siteExplorerIndexed || 0),
       totalPublishedAcrossPlatforms,
       activeUsers: Number(snapshot.ga4?.activeUsers || 0),
-      sessions: Number(snapshot.ga4?.sessions || 0),
+      sessions: totalSessions,
+      externalSessions,
+      referralSessions,
+      organicSessions,
+      directSessions,
+      externalShare,
+      referralShare,
     },
+    deltas,
+    history: history.slice(-30),
     insights,
+    series: seriesSummary,
     ga4: {
       period: snapshot.ga4?.period || '',
-      sources: snapshot.ga4?.sources || [],
-      pages: snapshot.ga4?.pages || [],
+      sources: ga4Sources,
+      pagesHuman: ga4PagesHuman,
+      events: customEvents,
     },
     gsc: {
       period: snapshot.gsc?.period || '',
@@ -522,15 +875,15 @@ async function main() {
       devices: snapshot.gsc?.devices || [],
       countries: (snapshot.gsc?.countries || []).slice(0, 15),
       queries: (snapshot.gsc?.queries || []).slice(0, 30),
-      opportunities: opportunities.slice(0, 12),
+      opportunities: opportunities.slice(0, 15),
     },
     platforms,
-    articles: rankedArticles.slice(0, 35),
+    articles: rankedArticles,
   };
 
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   fs.writeFileSync(OUT_PATH, JSON.stringify(output, null, 2) + '\n', 'utf8');
-  console.log(`[stats] Generated ${path.relative(REPO_ROOT, OUT_PATH)} — views=${totalAllViews}, impressions=${totalAllImpressions}, interactions=${totalAllInteractions}, rankedArticles=${output.articles.length}, platformsSynced=${totalPublishedAcrossPlatforms}`);
+  console.log(`[stats] Generated ${path.relative(REPO_ROOT, OUT_PATH)} — views=${totalAllViews}, impressions=${totalAllImpressions}, interactions=${totalAllInteractions}, rankedArticles=${output.articles.length}, platformsSynced=${totalPublishedAcrossPlatforms}, historyDays=${history.length}`);
 }
 
 main().catch(err => {

@@ -174,7 +174,7 @@ function computeCanonicalUrl(dateStr, relPath) {
 }
 
 function normalizeUrl(u) {
-  return String(u || '').trim().replace(/\/+$/, '').toLowerCase();
+  return String(u || '').trim().split(/[?#]/)[0].replace(/\/+$/, '').toLowerCase();
 }
 
 function normalizeTitle(t) {
@@ -309,8 +309,11 @@ function convertMarkdownForCnblogs(rawBody, { title, canonicalUrl, cover }) {
     coverUrl = resolveInlineImageUrl(cover.trim());
     headerLines.push(`![${title}](${coverUrl})`, '');
   }
+  const trackedUrl = `${canonicalUrl}?utm_source=cnblogs&utm_medium=syndication`;
+  const trackedHomeUrl = `${SITE_ORIGIN}/?utm_source=cnblogs&utm_medium=syndication`;
+
   headerLines.push(
-    `> 本文首发于 [小河马的博客](${canonicalUrl})，完整系列目录与 7 语种版本请访问主站。`,
+    `> 本文首发于 [小河马的博客](${trackedUrl})，完整系列目录与 7 语种版本请访问主站。`,
     '',
   );
 
@@ -318,8 +321,8 @@ function convertMarkdownForCnblogs(rawBody, { title, canonicalUrl, cover }) {
     '',
     '---',
     '',
-    `> **原文链接**：[${title}](${canonicalUrl})`,
-    `> 更多 Google Antigravity（AGY）、Claude Code 与 Ubuntu 工程化实战笔记，欢迎访问 [小河马的博客](${SITE_ORIGIN}/)。`,
+    `> **原文链接**：[${title}](${trackedUrl})`,
+    `> 更多 Google Antigravity（AGY）、Claude Code 与 Ubuntu 工程化实战笔记，欢迎访问 [小河马的博客](${trackedHomeUrl})。`,
     '',
   ].join('\n');
 

@@ -287,12 +287,15 @@ function convertBodyForDevto(rawBody, canonicalUrl) {
     return `\n${quoted.join('\n')}\n`;
   });
 
+  const trackedUrl = `${canonicalUrl}?utm_source=devto&utm_medium=syndication`;
+  const trackedHomeUrl = `${EN_BASE}/?utm_source=devto&utm_medium=syndication`;
+
   // 3. Convert {% mermaid %}...{% endmermaid %} to fenced mermaid + interactive link
   text = text.replace(/\{%\s*mermaid[^%]*%\}([\s\S]*?)\{%\s*endmermaid\s*%\}/g, (_m, inner) => {
     const code = inner.trim();
     return [
       '',
-      `> **Architecture / Flow Diagram** — View the interactive rendered diagram in the [original post on hippo0913.com](${canonicalUrl}).`,
+      `> **Architecture / Flow Diagram** — View the interactive rendered diagram in the [original post on hippo0913.com](${trackedUrl}).`,
       '',
       '```mermaid',
       code,
@@ -315,7 +318,7 @@ function convertBodyForDevto(rawBody, canonicalUrl) {
 
   // 5. Collapse excessive blank lines and append attribution footer
   text = text.replace(/\n{3,}/g, '\n\n').trim();
-  const footer = `\n\n---\n\n*Originally published at [Hippo's Tech Blog](${canonicalUrl}). Browse the full multilingual archive (EN / ZH / JA / KO / ES / FR) at [hippo0913.com/en/](${EN_BASE}/).*\n`;
+  const footer = `\n\n---\n\n*Originally published at [Hippo's Tech Blog](${trackedUrl}). Browse the full multilingual archive (EN / ZH / JA / KO / ES / FR) at [hippo0913.com/en/](${trackedHomeUrl}).*\n`;
   return text + footer;
 }
 

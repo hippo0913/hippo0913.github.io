@@ -285,9 +285,12 @@ function buildZennMarkdown(post, published) {
   }
   text = parts.join('').replace(/\n{3,}/g, '\n\n').trim();
 
+  const trackedUrl = `${post.canonicalUrl}?utm_source=zenn&utm_medium=syndication`;
+  const trackedHomeUrl = `${JA_BASE}/?utm_source=zenn&utm_medium=syndication`;
+
   const introLines = [
     ':::message',
-    `この記事は筆者の技術ブログ [Hippo's Tech Blog](${post.canonicalUrl}) の日本語版クロスポストです。`,
+    `この記事は筆者の技術ブログ [Hippo's Tech Blog](${trackedUrl}) の日本語版クロスポストです。`,
   ];
   if (post.titleTruncated) {
     introLines.push(`完全タイトル：${post.fullTitle}`);
@@ -297,7 +300,7 @@ function buildZennMarkdown(post, published) {
     introLines.push('', `![](${post.coverUrl})`);
   }
 
-  const footer = `\n\n---\n\n元記事：[Hippo's Tech Blog](${post.canonicalUrl})（7 言語アーカイブ：[hippo0913.com/ja/](${JA_BASE}/)）\n`;
+  const footer = `\n\n---\n\n元記事：[Hippo's Tech Blog](${trackedUrl})（7 言語アーカイブ：[hippo0913.com/ja/](${trackedHomeUrl})）\n`;
   const topicsYaml = `[${post.topics.map((t) => JSON.stringify(t)).join(', ')}]`;
   const fm = [
     '---',

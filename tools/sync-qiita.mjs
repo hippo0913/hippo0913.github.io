@@ -288,16 +288,19 @@ function convertBodyForQiita(rawBody, canonicalUrl, coverUrl) {
   text = parts.join('');
   text = text.replace(/\n{3,}/g, '\n\n').trim();
 
+  const trackedUrl = `${canonicalUrl}?utm_source=qiita&utm_medium=syndication`;
+  const trackedHomeUrl = `${JA_BASE}/?utm_source=qiita&utm_medium=syndication`;
+
   const headerLines = [
     `:::note info`,
-    `この記事は筆者の技術ブログ [Hippo's Tech Blog](${canonicalUrl}) の日本語版クロスポストです。全シリーズの最新アップデートはオリジナルブログで公開しています。`,
+    `この記事は筆者の技術ブログ [Hippo's Tech Blog](${trackedUrl}) の日本語版クロスポストです。全シリーズの最新アップデートはオリジナルブログで公開しています。`,
     `:::`,
   ];
   if (coverUrl) {
     headerLines.push('', `![cover](${coverUrl})`);
   }
 
-  const footer = `\n\n---\n\n元記事：[Hippo's Tech Blog](${canonicalUrl})（日本語・英語・中国語ほか 7 言語アーカイブ：[hippo0913.com/ja/](${JA_BASE}/)）\n`;
+  const footer = `\n\n---\n\n元記事：[Hippo's Tech Blog](${trackedUrl})（日本語・英語・中国語ほか 7 言語アーカイブ：[hippo0913.com/ja/](${trackedHomeUrl})）\n`;
   return `${headerLines.join('\n')}\n\n${text}${footer}`;
 }
 

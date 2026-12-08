@@ -73,13 +73,20 @@ function optimizePublicOutput(targets) {
   const hasRootAssets = fs.existsSync(path.join(publicRoot, 'css', 'index.css')) &&
     fs.existsSync(path.join(publicRoot, 'js', 'main.js'))
 
-  // 0. 计算 custom-polish.css 内容哈希，构建期自动刷新 ?v=<hash> 彻底杜绝浏览器旧缓存
+  // 0. 计算 custom-polish.css 与 analytics-enhance.js 内容哈希，构建期自动刷新 ?v=<hash> 彻底杜绝浏览器旧缓存
   const customPolishPath = path.join(publicRoot, 'css', 'custom-polish.css')
   const customPolishHash = fs.existsSync(customPolishPath)
     ? crypto.createHash('sha256').update(fs.readFileSync(customPolishPath)).digest('hex').slice(0, 10)
     : null
   const customPolishRe = /\/css\/custom-polish\.css(?:\?v=[^"']+)?/g
   let stampedCssPages = 0
+
+  const analyticsJsPath = path.join(publicRoot, 'js', 'analytics-enhance.js')
+  const analyticsJsHash = fs.existsSync(analyticsJsPath)
+    ? crypto.createHash('sha256').update(fs.readFileSync(analyticsJsPath)).digest('hex').slice(0, 10)
+    : null
+  const analyticsJsRe = /\/js\/analytics-enhance\.js(?:\?v=[^"']+)?/g
+  let stampedJsPages = 0
 
   // 1. 剔除不含 Mermaid 图表页面中的 11.7KB 冗余内联 Mermaid 脚本（PJAX 跳入含图页时会自动执行目标页 .js-pjax）
   const mermaidScriptRe = /<script>\(\(\) => \{\s*const parseViewBox = viewBox =>[\s\S]*?document\.addEventListener\('DOMContentLoaded', loadMermaid\)\s*\}\)\(\)<\/script>/g
@@ -126,6 +133,15 @@ function optimizePublicOutput(targets) {
         if (next !== html) {
           html = next
           stampedCssPages += 1
+          changed = true
+        }
+      }
+
+      if (analyticsJsHash && html.includes('/js/analytics-enhance.js')) {
+        const next = html.replace(analyticsJsRe, `/js/analytics-enhance.js?v=${analyticsJsHash}`)
+        if (next !== html) {
+          html = next
+          stampedJsPages += 1
           changed = true
         }
       }
@@ -244,7 +260,7 @@ function optimizePublicOutput(targets) {
     console.log(`[build-all] Verified ${allHtml.length} HTML pages: 0 inline JS syntax errors, 0 broken internal links/images, ${localizedAssetCount} localized image asset(s) validated.`)
   }
 
-  console.log(`[build-all] Post-optimized: stripped Mermaid from ${strippedMermaidPages} pages (-${(savedMermaidBytes / 1024 / 1024).toFixed(2)} MB), stamped custom-polish.css?v=${customPolishHash || 'none'} on ${stampedCssPages} pages, deduplicated shared assets, generated sitemap_index.xml.`)
+  console.log(`[build-all] Post-optimized: stripped Mermaid from ${strippedMermaidPages} pages (-${(savedMermaidBytes / 1024 / 1024).toFixed(2)} MB), stamped custom-polish.css?v=${customPolishHash || 'none'} (${stampedCssPages}p) & analytics-enhance.js?v=${analyticsJsHash || 'none'} (${stampedJsPages}p), deduplicated shared assets, generated sitemap_index.xml.`)
 }
 
 function main() {

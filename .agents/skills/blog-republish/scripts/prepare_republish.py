@@ -148,6 +148,10 @@ def main() -> int:
         "categories": meta.get("categories", []),
         "tags": meta.get("tags", []),
         "canonical_url": canonical_url,
+        "utm_urls": {
+            "zhihu": f"{canonical_url}?utm_source=zhihu&utm_medium=syndication",
+            "juejin": f"{canonical_url}?utm_source=juejin&utm_medium=syndication",
+        },
         "cover_url": cover_url,
         "mermaid_blocks": mermaid_count,
         "has_tables": has_table,
