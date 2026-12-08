@@ -8,7 +8,7 @@ categories:
   - Linux 工具
 series: ubuntu-gnome
 series_index: 6
-description: 在 Ubuntu 上零侵入改造 vimplus 搭建现代 Vim 9 终端开发环境：用 coc.nvim + clangd 替代 YCM，配齐补全/跳转/悬停/重命名与 glow + 浏览器双模式 Markdown 预览。
+description: Ubuntu 零侵入改造 vimplus 搭建现代 Vim 9 开发环境：用 coc.nvim + clangd 替代 YCM，配齐补全跳转与 glow 双模式 Markdown 预览。
 cover: /img/covers/linux-tools.webp
 ---
 
@@ -213,7 +213,7 @@ vim -c "CocInstall -sync coc-clangd" -c "q" -c "q"
 
 `NERDTree` 和 `vim-airline` 依赖 Nerd Font 的图标字形。
 
-- **推荐（与本专栏桌面字体统一）**：直接使用第 3 篇配置好的 **`Sarasa Term SC Nerd`**（更纱黑体等宽 Nerd 版），中英文严格 2:1 等宽对齐，同时原生覆盖所有 Powerline、胶囊与文件类型图标；
+- **推荐（与本专栏桌面字体统一）**：直接使用第 3 篇配置好的 **`Sarasa Term SC Nerd`**（更纱黑体等宽 Nerd 版）。中英文严格 2:1 等宽对齐，同时原生覆盖所有 Powerline、胶囊与文件类型图标；
 - **仅写英文代码的轻量备选**：若暂未安装更纱黑体，也可先用 `vimplus` 自带字体兜底：
 
 ```bash

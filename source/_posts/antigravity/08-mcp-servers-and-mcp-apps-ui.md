@@ -14,7 +14,7 @@ description: 拆解 Antigravity 的 Stdio/HTTP MCP 接入、agy mcp 命令与懒
 cover: /img/antigravity/08-mcp-apps-cover.webp
 ---
 
-前面几篇聊的 Rules、Skills、Hooks，解决的都是“Agent 在本地怎么思考、按什么流程干活、执行前怎么拦截”。但真把 Antigravity 放进日常研发流里，很快就会碰到另一类刚需：查内部 Jira 工单、读第三方库最新文档、操纵本机浏览器排查页面、或者把排查结果直接渲染成一个可点可改的看板。
+前面几篇聊的 Rules、Skills、Hooks，解决的都是“Agent 在本地怎么思考、按什么流程干活、执行前怎么拦截”。但真把 Antigravity 放进日常研发流里，很快就会碰到另一类刚需。比如查内部 Jira 工单、读第三方库最新文档、操纵本机浏览器排查页面，或者把排查结果直接渲染成一个可点可改的看板。
 
 这些能力都靠 **MCP（Model Context Protocol）** 接进来。不过把 MCP 真正用顺，通常会卡在三个地方：
 
@@ -62,8 +62,8 @@ cover: /img/antigravity/08-mcp-apps-cover.webp
 
 两种传输的字段非常干净：
 
-- **Stdio（本地进程）**：Language Server 直接拉起本地可执行文件或脚本，通过标准输入输出通信。必填 `command`，可选 `args`（字符串数组）和 `env`（注入进程的环境变量键值对象）。
-- **Streamable HTTP（远程服务）**：遵循 MCP 2025-03-26 规范，只需填 `url`（为了兼容早期配置，旧键名 `serverUrl` 也能识别）。
+- Stdio（本地进程）由 Language Server 直接拉起本地可执行文件或脚本，通过标准输入输出通信。必填 `command`，可选 `args`（字符串数组）和 `env`（注入进程的环境变量键值对象）。
+- Streamable HTTP（远程服务）遵循 MCP 2025-03-26 规范，只需填 `url`（为了兼容早期配置，旧键名 `serverUrl` 也能识别）。
 
 {% note warning %}
 **高频大坑：不支持旧版 HTTP+SSE（MCP spec 2024-11-05）**
@@ -124,11 +124,11 @@ agy mcp add -e GITHUB_TOKEN=ghp_xxx gh -- docker run -i ghcr.io/github/mcp
 
 Antigravity 默认用 **Lazy Loading（懒加载）** 化解了这个问题：
 
-1. **首轮只暴露名录**：System Prompt 里只列出每个已连接 MCP Server 的名称和工具名列表，几百 Token 就够了，不塞详细参数 Schema；
-2. **Schema 落盘按需读取**：每个工具的完整 JSON 定义（以及可选的 `instructions.md` 最佳实践说明）被缓存到 `<appDataDir>/mcp/<serverName>/<toolName>.json`；
-3. **调前读定义、统一路由执行**：只有当模型判断某一步真的需要用某个 MCP 工具时，才会先 `read_file` 读对应的 `<toolName>.json` 拿准入参格式，再通过内置的 `call_mcp_tool`（如果是 MCP 资源，则用 `list_resources` / `read_resource`）路由给 Language Server 去执行。
+1. 首轮只暴露名录——System Prompt 里只列出每个已连接 MCP Server 的名称和工具名列表，几百 Token 就够了，不塞详细参数 Schema；
+2. Schema 落盘按需读取——每个工具的完整 JSON 定义（以及可选的 `instructions.md` 最佳实践说明）被缓存到 `<appDataDir>/mcp/<serverName>/<toolName>.json`；
+3. 调前读定义、统一路由执行——只有当模型判断某一步真的需要用某个 MCP 工具时，才会先 `read_file` 读对应的 `<toolName>.json` 拿准入参格式。随后再通过内置的 `call_mcp_tool`（MCP 资源则用 `list_resources` / `read_resource`）路由给 Language Server 执行。
 
-实操里再配合一条收纳习惯效果更好：**高频基础工具放全局，低频或项目专属 MCP 封装进插件**。插件里的 MCP 会自动带上 `<plugin>_<server>` 命名空间防重名，不用的时候一键禁用插件，连名录都不会出现在提示词里，比把十几个服务全堆在全局 `~/.gemini/config/mcp_config.json` 里清爽得多。
+实操里再配合一条收纳习惯效果更好：**高频基础工具放全局，低频或项目专属 MCP 封装进插件**。插件里的 MCP 会自动带上 `<plugin>_<server>` 命名空间防重名。不用的时候一键禁用插件，连名录都不会出现在提示词里，比把十几个服务全堆在全局 `~/.gemini/config/mcp_config.json` 里清爽得多。
 
 {% note info %}
 **延伸区分：Schema 懒加载 ≠ 进程/容器懒加载**
@@ -151,7 +151,7 @@ Antigravity 实现了 **MCP Apps（SEP-1865，`@modelcontextprotocol/ext-apps`�
 
 - **服务端**在同一个 MCP Server 上注册一个 `ui://` 协议的资源，MIME 类型必须严格写成 `text/html;profile=mcp-app`；
 - **工具声明**在 `_meta.ui.resourceUri` 里指向这个 `ui://` 地址（旧平铺写法 `_meta["ui/resourceUri"]` 仍兼容；但只要 URI 不是以 `ui://` 开头，宿主就会直接丢弃整个 UI 元数据）；
-- **宿主渲染**：每当工具运行（或用户从入口主动打开），Antigravity 会**实时拉取**该 `ui://` HTML 文档（上限 **10 MiB**，**绝不写入对话轨迹**），把它放进一个拥有独立 origin 的隔离 `iframe` 里，并通过 `postMessage` 上的 JSON-RPC 双向通信。
+- 宿主渲染方面，每当工具运行（或用户从入口主动打开），Antigravity 会**实时拉取**该 `ui://` HTML 文档（上限 **10 MiB**，**绝不写入对话轨迹**）。随后将其放进拥有独立 origin 的隔离 `iframe` 里，并通过 `postMessage` 上的 JSON-RPC 双向通信。
 
 完整交互闭环如下：
 
@@ -231,9 +231,9 @@ mcp.resource(
 
 写 MCP App 工具时，有三道数据边界必须提前设计好：
 
-1. **工具可见性（`visibility`）**：可选 `["model"]`、`["app"]` 或两者（省略或留空默认两者都有）。把保存状态、翻页查询、拉取全量明细这类纯 UI 交互接口标成 `["app"]`，既不会污染模型的工具列表，又能防止模型误调；反过来，如果某个工具 `visibility` 里不含 `"app"`，前端调用它会被宿主直接拦下。
-2. **返回体一分为二**：工具返回时同时填 `content`（给模型读的精简文字摘要）和 `structuredContent`（给前端渲染的结构化数据）。记住边界：**模型只看 `content`，App 会看到完整的 `CallToolResult` 对象**，不要把不想让模型读到的密钥或内部原始字段塞进返回结果。
-3. **1 MiB 轨迹结果上限**：Antigravity 存入对话轨迹的单次 `CallToolResult` 上限是 **1 MiB**。一旦超出，前端只会收到 `ontoolinput`（入参），收不到结果体。所以碰到大表格、长日志、大图元数据，主工具只返回轻量摘要和查询 ID，完整数据交给前端启动后调一个 `visibility: ["app"]` 的工具异步拉取。
+1. 工具可见性（`visibility`）可选 `["model"]`、`["app"]` 或两者（省略或留空默认两者都有）。把保存状态、翻页查询、拉取全量明细这类纯 UI 交互接口标成 `["app"]`，既不会污染模型的工具列表，又能防止模型误调；反过来，如果某个工具 `visibility` 里不含 `"app"`，前端调用它会被宿主直接拦下。
+2. 返回体一分为二——工具返回时同时填 `content`（给模型读的精简文字摘要）和 `structuredContent`（给前端渲染的结构化数据）。记住边界：**模型只看 `content`，App 会看到完整的 `CallToolResult` 对象**，不要把不想让模型读到的密钥或内部原始字段塞进返回结果。
+3. 1 MiB 轨迹结果上限——Antigravity 存入对话轨迹的单次 `CallToolResult` 上限是 **1 MiB**。一旦超出，前端只会收到 `ontoolinput`（入参），收不到结果体。所以碰到大表格、长日志、大图元数据，主工具只返回轻量摘要和查询 ID，完整数据交给前端启动后调一个 `visibility: ["app"]` 的工具异步拉取。
 
 ### 4. 前端 SDK、宿主能力与 AGY 专属扩展
 
@@ -292,9 +292,9 @@ const result = await app.request(
 
 写过浏览器插件或 WebView 的人，最容易在 MCP App 上踩三个安全与生命周期的坑：
 
-1. **别指望浏览器本地存储**：每个视图运行在独立新分配的 origin 的隔离 iframe 里，`localStorage`、`IndexedDB` 和 Cookie 要么直接不可用，要么在关闭/重载时被清空，而且跨视图互不共享。
-2. **AGY 不发送 `ui/resource-teardown`**：iframe 被关闭、切走或重载前**不会给前端任何提前通知**，在途的 `tools/call` 也会被直接中断。千万别等“关闭前再保存”，用户每次改动状态都必须立刻通过 `app.callServerTool()` 调 app-only 工具落盘到服务端。
-3. **默认 CSP 是 `default-src 'none'`**：只放行内联 `<script>`/`<style>` 和 `data:`/`blob:` 类型的图片、字体、媒体，直接 `fetch`、WebSocket、嵌套 iframe 和表单提交全都会被拦死。如果确实需要外链资源，必须在 `ui://` 资源的 `_meta.ui.csp` 里按分类声明**裸 origin**（支持 `*.` 通配子域和端口；只要混进路径、引号或关键词，整条会被静默丢弃）：
+1. 别指望浏览器本地存储。每个视图运行在独立新分配的 origin 的隔离 iframe 里，`localStorage`、`IndexedDB` 和 Cookie 要么直接不可用，要么在关闭/重载时被清空；而且跨视图互不共享。
+2. AGY 不发送 `ui/resource-teardown`。iframe 被关闭、切走或重载前**不会给前端任何提前通知**，在途的 `tools/call` 也会被直接中断。千万别等“关闭前再保存”，用户每次改动状态都必须立刻通过 `app.callServerTool()` 调 app-only 工具落盘到服务端。
+3. 默认 CSP 是 `default-src 'none'`。只放行内联 `<script>`/`<style>` 和 `data:`/`blob:` 类型的图片、字体、媒体，直接 `fetch`、WebSocket、嵌套 iframe 和表单提交全都会被拦死。如果确实需要外链资源，必须在 `ui://` 资源的 `_meta.ui.csp` 里按分类声明**裸 origin**（支持 `*.` 通配子域和端口；只要混进路径、引号或关键词，整条会被静默丢弃）：
    - `resourceDomains`：外部脚本、样式、图片、字体、媒体
    - `connectDomains`：`fetch`、XHR、WebSocket
    - `frameDomains`：嵌套 iframe
@@ -342,7 +342,7 @@ curl -sf -H "Content-Type: application/json" \
   "http://${ANTIGRAVITY_LS_ADDRESS:-localhost:5387}/exa.language_server_pb.LanguageServerService/RefreshMcpServers"
 ```
 
-至于前端 UI 调试，因为 `ui://` HTML 每次打开都会实时向服务端拉取，只要让服务端优先从一个环境变量（比如 `TASKS_APP_HTML`）读取本地打包好的 HTML 路径，改完页面代码后只要重新构建单文件、关掉再重开视图就能立刻看到最新界面，完全不用反复重启 MCP 进程。
+至于前端 UI 调试，因为 `ui://` HTML 每次打开都会实时向服务端拉取，只要让服务端优先从一个环境变量（比如 `TASKS_APP_HTML`）读取本地打包好的 HTML 路径即可。改完页面代码后重新构建单文件、关掉再重开视图，就能立刻看到最新界面，完全不用反复重启 MCP 进程。
 
 ### 2. MCP Apps 常见故障速查
 

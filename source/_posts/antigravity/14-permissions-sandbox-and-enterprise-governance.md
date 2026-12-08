@@ -14,11 +14,11 @@ description: 拆解 Antigravity 的 Deny > Ask > Allow 权限规则树、四大�
 cover: /img/antigravity/14-permissions-sandbox-cover.webp
 ---
 
-前面在 [第 05 篇](/2026/11/28/antigravity/05-rules-agents-md-and-budget/) 聊过 `AGENTS.md` 和 `.agents/rules/`，在 [第 07 篇](/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/) 聊过用 `PreToolUse` Hook 挂脚本做自定义拦截。写完这两篇之后，有朋友私信问我一个很实在的问题：既然 Rules 里写了“严禁删除文件、严禁读取密钥”，再加一层 Hook 脚本，是不是就已经够安全了？
+前面在 [第 05 篇](/2026/11/28/antigravity/05-rules-agents-md-and-budget/) 聊过 `AGENTS.md` 和 `.agents/rules/`，在 [第 07 篇](/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/) 聊过用 `PreToolUse` Hook 挂脚本做自定义拦截。写完这两篇之后，有朋友私信问了我一个很实在的问题。既然 Rules 里写了“严禁删除文件、严禁读取密钥”，再加一层 Hook 脚本，是不是就已经够安全了？
 
 我的实战结论很直接：不够，而且千万别把安全押在 Prompt 上。
 
-Rules 本质上是给模型看的软约束，上下文拉长、多步推理跑偏或者遇到外部网页里的提示词注入时，模型照样可能忽略它；Hooks 确实是硬拦截，但它依赖你自己把正则和判断逻辑写全，也管不住一条合法构建命令在后台悄悄读你家目录里的凭据、或者顺手往外网发包。
+Rules 本质上是给模型看的软约束，上下文拉长、多步推理跑偏或者遇到外部网页里的提示词注入时，模型照样可能忽略它；Hooks 确实是硬拦截，但它依赖你自己把正则和判断逻辑写全。就算写全了，Hook 也管不住一条合法构建命令在后台悄悄读你家目录里的凭据，或者顺手往外网发包。
 
 真正能在最后关头防误删、防泄密、防越权外联的，是 Google Antigravity 内建的三层硬隔离：权限引擎、OS 级终端沙盒、企业策略上限。这篇就把这三层防线的规则树、我本机 Linux 跑出来的 4 个真实沙盒坑，以及企业 MDM 下发 `admin_settings.json` 的治理方案一次讲透。
 
@@ -67,7 +67,7 @@ Antigravity 并不是只管终端命令，它把 Agent 能碰到的所有能力�
 
 整套权限引擎只有一条必须刻在脑子里的优先级铁律：Deny 永远大于 Ask，Ask 永远大于 Allow。
 
-只要你在全局设置、项目设置或者企业基线里的任意一层配了某条 Deny（或加入 Command Denylist），哪怕另一个地方配了 Allow，甚至你切到了更宽松的自动执行档位，命中 Deny 时系统都会立刻硬拒。
+只要你在全局设置、项目设置或者企业基线里的任意一层配了某条 Deny（或加入 Command Denylist），命中时系统都会立刻硬拒。哪怕另一个地方配了 Allow，甚至切到了更宽松的自动执行档位，也无法绕过。
 
 除此之外，系统默认保护 `~/.ssh`、`.env` 这类敏感路径。在 Antigravity 2.0 桌面端的 Settings 里，非工作区文件访问（Non-Workspace File Access）与外网访问（Internet Access Policy）还可以独立设成 `allow`、`ask` 或 `deny`，也能单独配置 Command Allowlist / Denylist 和 Browser Allowlist，并且支持在 Project-Level Settings 里按项目做细粒度覆盖。
 
@@ -100,7 +100,7 @@ Antigravity 并不是只管终端命令，它把 Agent 能碰到的所有能力�
 4. 后台符 `&`（需要异步运行应交给工具自身的后台任务机制，不要手写 `&`）
 5. 花括号展开 `{a,b}` 以及多余的引号或转义
 
-这直接解释了为什么我写项目 `AGENTS.md` 或自定义 Skill 时，总会要求命令保持直白字面量：直接调用目标二进制、直接写明路径和参数，少用 `xargs` 套娃和 `$(...)` 嵌套。既安全，也省得每隔两分钟点一次审批弹窗。
+这直接解释了为什么我写项目 `AGENTS.md` 或自定义 Skill 时，总会要求命令保持直白字面量。直接调用目标二进制、写明路径和参数，少用 `xargs` 套娃和 `$(...)` 嵌套。既安全，也省得每隔两分钟点一次审批弹窗。
 
 ![Antigravity 权限引擎规则树、OS 终端沙盒与企业治理优先级](/img/antigravity/14-permissions-sandbox-map.webp)
 
@@ -146,7 +146,7 @@ fatal: Unable to create '.git/index.lock': 只读文件系统
 ssh: Could not resolve hostname github.com: Temporary failure in name resolution
 ```
 
-这不是 Git 坏了，而是沙盒按挂载策略锁住了 `.git` 写锁并断掉了出站网络。正确做法不是把整套工作流移出沙盒，而是把代码编辑、校验、静态生成全部留在沙盒里做完，只在最后提交和推送的那一刻单独放行 Git 命令。
+这不是 Git 坏了，而是沙盒按挂载策略锁住了 `.git` 写锁并断掉了出站网络。正确做法不是把整套工作流移出沙盒，而是把代码编辑、校验、静态生成全部留在沙盒里做完。只在最后提交和推送的那一刻，再单独放行 Git 命令。
 
 #### 坑 2：yarn build 读 ~/.yarnrc 报 EACCES，其实根本不用出沙盒
 
@@ -235,7 +235,7 @@ gh run list --limit 3                    # 仅此单条申请审批放行
 
 ## 四、企业级治理：Gemini Enterprise 与 MDM 推送 admin_settings.json
 
-个人开发者管好自己的 Default 预设和沙盒就够了，但放到几十人甚至上千人的研发团队里，靠口头约定“大家记得开沙盒、别乱装插件”根本防不住失误。
+个人开发者管好自己的 Default 预设和沙盒就够了。但放到几十人甚至上千人的研发团队里，靠口头约定“大家记得开沙盒、别乱装插件”根本防不住失误。
 
 针对企业合规场景，管理员可以通过 Gemini Enterprise Admin Console 或现成的 MDM 工具（如 Jamf、Intune、Fleet 等），直接往员工电脑推送一份 root-owned 的系统级配置文件 `admin_settings.json`。
 
@@ -255,7 +255,7 @@ gh run list --limit 3                    # 仅此单条申请审批放行
 2. Project-Level Settings（项目级配置覆盖）
 3. User Global Settings（用户全局配置，如桌面端全局设置或 `~/.gemini/antigravity-cli/settings.json`）
 
-这意味着，只要管理员在 `admin_settings.json` 里定死了红线，员工哪怕去改自己的本地配置、在图形界面里点开关，或者在命令行传覆写参数，都无法突破企业基线的上限。
+这意味着，只要管理员在 `admin_settings.json` 里定死了红线，这套策略就具备强制力。员工哪怕去改自己的本地配置、在图形界面里点开关，或者在命令行传覆写参数，都无法突破企业基线的上限。
 
 ### 企业可强制锁定的 5 类核心治理项
 
@@ -268,7 +268,7 @@ gh run list --limit 3                    # 仅此单条申请审批放行
 5. 管控 Marketplace 与第三方插件白名单：收口插件和 MCP 安装来源，禁止私自接入未经安全审计的外部 Plugin 或第三方 MCP 服务，堵住供应链投毒入口。
 
 {% note info %}
-如果你所在的团队还没上全套 Gemini Enterprise，也可以先用“仓库级规则 + 团队基线配置 + CI 检查”做过渡：把高危命令写进团队共享 Denylist，把敏感目录访问锁死，等终端数量上来后再切 MDM 统一推送 `admin_settings.json`。
+如果你所在的团队还没上全套 Gemini Enterprise，也可以先用“仓库级规则 + 团队基线配置 + CI 检查”做过渡。先把高危命令写进团队共享 Denylist，把敏感目录访问锁死；等终端数量上来后，再切 MDM 统一推送 `admin_settings.json`。
 {% endnote %}
 
 ## 五、权限与沙盒最容易踩的 5 个坑

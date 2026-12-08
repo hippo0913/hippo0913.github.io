@@ -8,7 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 21
-description: 在 GitLab CI/CD 中集成 Claude Code，实现 Issue 自动转 MR、代码自动修复。支持 Claude API、AWS Bedrock、Google Vertex AI 三种后端，企业可按数据驻留需求选择。
+description: GitLab CI/CD 集成 Claude Code：用 @claude 实现 Issue 转 MR 与修复，详解 Claude API、Bedrock 与 Vertex AI 后端选型。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/gitlab-ci-cd
 ---

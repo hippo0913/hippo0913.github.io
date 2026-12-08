@@ -18,9 +18,9 @@ cover: /img/antigravity/13-ide-browser-cover.webp
 
 Antigravity 把编辑器和浏览器这两段链路拆成了三块可以自由组合的能力：
 
-- **Antigravity IDE**：基于 VS Code 构建的独立 AI-first IDE，直接把被动补全、局部指令和协作代理揉进同一个编辑画布；
-- **主流编辑器扩展 + `agy acp` 协议**：不想换掉手头用了好几年的 VS Code、JetBrains 或 Zed，直接通过 ACP 协议把同一套 Agent 能力挂进现有编辑器；
-- **浏览器自动化验收**：用内置 `/browser` 或 Chrome DevTools MCP 把“写完构建 → 打开真浏览器核验 DOM / 控制台 / 截图 → 发现问题自动回修”接成一条真闭环。
+- Antigravity IDE 是基于 VS Code 构建的独立 AI-first IDE，直接把被动补全、局部指令和协作代理揉进同一个编辑画布；
+- 主流编辑器扩展与 `agy acp` 协议适合不想换掉手头 VS Code、JetBrains 或 Zed 的开发者，通过 ACP 协议把同一套 Agent 能力挂进现有编辑器；
+- 浏览器自动化验收借助内置 `/browser` 或 Chrome DevTools MCP，把“写完构建 → 打开真浏览器核验 DOM / 控制台 / 截图 → 发现问题自动回修”接成一条真闭环。
 
 这篇对照官方 `ide` 手册与本机 `agy v1.5.19` 实测，把这三块怎么选、怎么接、怎么防踩坑一次写透。
 
@@ -34,8 +34,8 @@ Antigravity 把编辑器和浏览器这两段链路拆成了三块可以自由�
 
 Antigravity IDE 是一个基于 VS Code 构建的独立 AI-first 集成开发环境。它和上一篇聊的 Antigravity 2.0 桌面端并不是替代关系，而是共存互补：
 
-- **共用同一套项目与全局定制**：同样自动发现并加载 `<project-root>/.agents/` 下的规则、自定义 Skills 和 Plugins，也共享 `~/.gemini/config/` 里的全局配置，不需要在 CLI、桌面端和 IDE 之间抄三份规则；
-- **运行态产物目录彼此隔离**：Antigravity IDE 使用独立的 `antigravity-ide/` 目录存放自身产物和状态，和 `agy` CLI 的 `antigravity-cli/` 以及桌面端的 `antigravity/` 互不打架。
+- 共用同一套项目与全局定制：自动发现并加载 `<project-root>/.agents/` 下的规则、自定义 Skills 和 Plugins，也共享 `~/.gemini/config/` 里的全局配置，不需要在 CLI、桌面端和 IDE 之间抄三份规则；
+- 运行态产物目录彼此隔离：Antigravity IDE 使用独立的 `antigravity-ide/` 目录存放自身产物和状态，和 `agy` CLI 的 `antigravity-cli/` 以及桌面端的 `antigravity/` 互不打架。
 
 在交互设计上，Antigravity IDE 没有把所有活都塞进一个聊天框，而是按任务粒度分成了三种完全不同的 AI 模态。
 
@@ -43,26 +43,26 @@ Antigravity IDE 是一个基于 VS Code 构建的独立 AI-first 集成开发环
 
 这是你写代码时最无感、也最高频的一层。Antigravity Tab 会结合光标周边代码、已打开的标签页、终端最新输出，以及可选的剪贴板内容，实时预测你的下一步编辑意图，全部收束到一个 `Tab` 键上：
 
-- **Autocomplete 与 Supercomplete**：Autocomplete 负责在光标处接着补全代码；Supercomplete 走得更远，会直接弹出浮窗给出跨行的大块 diff 建议，里面既可以新增，也可以包含删除和替换；
-- **Tab to Jump**：改完结构体字段或函数签名后，它能预判你下一个要跳去修改的位置，按一下 `Tab` 光标直接飞过去；
-- **Tab to Import**：代码里顺手写了还没引入的模块或符号，按 `Tab` 接受补全的同时自动在文件顶部补齐 `import`；
-- **顺手的按键控制**：按 `Tab` 全量接受，按 `Esc` 取消；如果预测的后半段不合心意，按 `Cmd+Right`（macOS）或 `Ctrl+Right`（Linux）可以逐词接受，不用删一整行。
+- Autocomplete 负责在光标处接着补全代码；Supercomplete 走得更远，会直接弹出浮窗给出跨行的大块 diff 建议，里面既可以新增，也可以包含删除和替换；
+- Tab to Jump 能在改完结构体字段或函数签名后，预判下一个要跳去修改的位置，按一下 `Tab` 光标直接飞过去；
+- Tab to Import 在代码里顺手写了还没引入的模块或符号时，按 `Tab` 接受补全的同时自动在文件顶部补齐 `import`；
+- 按键控制同样顺手：按 `Tab` 全量接受，按 `Esc` 取消；如果预测的后半段不合心意，按 `Cmd+Right`（macOS）或 `Ctrl+Right`（Linux）可以逐词接受，不用删一整行。
 
 ### 2. 模态 B（局部指令）：Inline Command
 
 按 `Cmd+I`（macOS）或 `Ctrl+I`（Linux）唤起行内指令框，专门干指哪打哪的小范围改动：
 
-- **选中代码块再唤起**：让它重构、加异常处理、解释逻辑或改写法，AI 会严格把修改限制在选中块内，不碰选区之外的代码；
-- **不选代码直接唤起**：直接在当前光标位置生成全新代码；
-- **最趁手的场景**：给已有函数补 docstring、写一段清晰的中文注释、做单一函数的可读性改造，几秒钟原地搞定，不用切去侧边栏开一轮长对话。
+- 选中代码块再唤起，让它重构、加异常处理、解释逻辑或改写法，AI 会严格把修改限制在选中块内，不碰选区之外的代码；
+- 不选代码直接唤起，则直接在当前光标位置生成全新代码；
+- 日常最趁手的场景是给已有函数补 docstring、写一段中文注释，或做单一函数的可读性改造。几秒钟原地搞定，不用切去侧边栏开一轮长对话。
 
 ### 3. 模态 C（协作代理）：Sidebar Chat、Agent Mode 与 Planning Mode
 
 一旦任务跨了多个文件、需要跑命令验证，就该切到侧边栏的协作模态：
 
-- **Sidebar Chat**：提问、查上下文、和模型讨论方案的主面板；
-- **Agent Mode**：多步骤协作代理，能自己读代码、改多个文件、跑构建和测试命令、搜网页以及调用各种 MCP 工具；
-- **Planning Mode**：遇到拿不准的改动先走规划模式，在它真正动文件之前先审阅和微调分步计划，避免一顿狂改最后全回滚。
+- Sidebar Chat 是提问、查上下文、和模型讨论方案的主面板；
+- Agent Mode 是多步骤协作代理，能自己读代码、改多个文件、跑构建和测试命令、搜网页以及调用各种 MCP 工具；
+- Planning Mode 适合遇到拿不准的改动时先走规划，在它真正动文件之前先审阅和微调分步计划，避免一顿狂改最后全回滚。
 
 ### 4. 三大编辑器 UI 深度集成
 
@@ -82,7 +82,7 @@ Antigravity IDE 是一个基于 VS Code 构建的独立 AI-first 集成开发环
 
 很多团队或者老手根本不想换主编辑器——Java/Go 写惯了 JetBrains 的重构和调试器，前端离不开配置多年的 VS Code 插件链，或者平时就是 Zed、Xcode、Android Studio 的重度用户。
 
-Antigravity 没逼着大家全迁到自家 IDE，底层把 Agent 能力抽成了一套统一的 **ACP（Agent Client Protocol）stdio 服务器**。只要编辑器装了对应扩展或原生支持 ACP，后端启动一个 `agy acp` 进程，就能通过标准输入输出跑 JSON-RPC 协议，把同一套模型、规则、Skills、MCP 和沙盒能力接进你熟悉的编辑器里。
+Antigravity 没逼着大家全迁到自家 IDE，底层把 Agent 能力抽成了一套统一的 **ACP（Agent Client Protocol）stdio 服务器**。只要编辑器装了对应扩展或原生支持 ACP，后端启动一个 `agy acp` 进程，就能通过标准输入输出跑 JSON-RPC 协议。这样一来，同一套模型、规则、Skills、MCP 和沙盒能力都能直接接进你熟悉的编辑器里。
 
 ### 1. 本机实测 `agy acp --help` 关键参数
 
@@ -127,7 +127,7 @@ agy acp \
 
 ## 三、浏览器自动化：`/browser` 与 Chrome DevTools MCP 闭环验收
 
-写前端、做全栈，甚至像我现在写技术博客，最容易掉进一个假绿灯陷阱：本地 `npm run build` 零报错、单测全过、`hexo generate` 顺畅跑完，看起来一切正常，结果一部署上线点开浏览器，全是肉眼才看得出来的事故——
+写前端、做全栈，甚至像我现在写技术博客，最容易掉进一个假绿灯陷阱。本地 `npm run build` 零报错、单测全过、`hexo generate` 顺畅跑完，看起来一切正常；结果一部署上线点开浏览器，全是肉眼才看得出来的事故——
 
 - 图片开了懒加载或路径拼错，页面上挂着一块裂图占位符；
 - Mermaid 流程图节点里多了没加引号的括号或冒号，构建阶段完全不报错，到浏览器里渲染出一大块红字 `Syntax error in text`；
@@ -146,10 +146,10 @@ agy acp \
 
 当你需要做可重复、能写断言、能留截图证据的自动化验收时，接上 **Chrome DevTools MCP**（`chrome-devtools`）会趁手得多。本机接入后，日常验收最常串联的是这一组工具：
 
-- **页面生命周期**：`new_page` 开新标签、`navigate_page` 复用跳转、`close_page` 验收完顺手关页；
-- **结构与状态读取**：`take_snapshot` 抓无障碍树定位元素、`evaluate_script` 注入 JS 脚本跑批量 DOM 与样式断言；
-- **运行态审计**：`list_console_messages` 查前端报错和告警、`list_network_requests` 查 4xx/5xx 失败请求；
-- **视觉与性能兜底**：`take_screenshot` 截全页或首屏图做肉眼复核、`lighthouse_audit` 顺手跑一次性能与可访问性体检。
+- 页面生命周期用 `new_page` 开新标签、`navigate_page` 复用跳转、`close_page` 验收完顺手关页；
+- 结构与状态读取用 `take_snapshot` 抓无障碍树定位元素、`evaluate_script` 注入 JS 脚本跑批量 DOM 与样式断言；
+- 运行态审计用 `list_console_messages` 查前端报错和告警、`list_network_requests` 查 4xx/5xx 失败请求；
+- 视觉与性能兜底用 `take_screenshot` 截全页或首屏图做肉眼复核、`lighthouse_audit` 顺手跑一次性能与可访问性体检。
 
 把“写代码 + 选模态 + 构建 + 浏览器闭环验收”串成一条完整链路，大概长这样：
 
@@ -178,7 +178,7 @@ flowchart TD
 
 ### 1. 用 `browser-tab-group` 给会话自动归组，别把日常 Chrome 弄乱
 
-把 Chrome DevTools MCP 连到自己平时在用的 Chrome 上，很快就会遇到一件极其烦人的事：Agent 跑一轮验收顺手开五六个本地预览页，和你自己查资料、看邮件的标签混在一排，测完根本分不清哪个是 Agent 开的、哪个是自己留着的。
+把 Chrome DevTools MCP 连到自己平时在用的 Chrome 上，很快就会遇到一件极其烦人的事。Agent 跑一轮验收顺手开五六个本地预览页，和你自己查资料、看邮件的标签混在一排；测完根本分不清哪个是 Agent 开的、哪个是自己留着的。
 
 我本机落地的方案是写了一个轻量 Skill（放在 `~/.gemini/config/skills/browser-tab-group/`），配合本地小扩展和 `session-tab-url.py` 脚本：
 
@@ -188,7 +188,7 @@ python3 ~/.gemini/config/skills/browser-tab-group/scripts/session-tab-url.py \
   --url "http://127.0.0.1:4000/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/"
 ```
 
-输出会是一条类似 `chrome-extension://<ext_id>/group.html?group=<会话标题>&url=<目标地址>` 的地址。把这个 URL 传给 `new_page` 后，本地扩展会自动检查当前 Chrome 窗口里有没有同名的 Tab Group：没有就新建一个以当前会话标题命名的标签组，有就直接并进去，然后自动跳到目标页面。
+输出会是一条类似 `chrome-extension://<ext_id>/group.html?group=<会话标题>&url=<目标地址>` 的地址。把这个 URL 传给 `new_page` 后，本地扩展会自动检查当前 Chrome 窗口里有没有同名的 Tab Group。没有就新建一个以当前会话标题命名的标签组，有就直接并进去，然后自动跳到目标页面。
 
 后面如果还要连着验同一批页面，直接对组内已有标签调 `navigate_page` 复用，不再平白多开新页；全部验完调用 `close_page` 关掉，日常浏览器的标签栏干干净净。
 
@@ -200,7 +200,7 @@ python3 ~/.gemini/config/skills/browser-tab-group/scripts/session-tab-url.py \
 
 现代前端和 Hexo 主题（比如 Butterfly）默认都会给文章图片开懒加载（Lazy-load），图片在进入视口前只有一个 `1x1` 的占位像素。
 
-我一开始写验收脚本图省事，直接 `window.scrollTo(0, document.body.scrollHeight)` 一脚油门拉到底，结果脚本疯狂报警说中间几张配图 `naturalWidth === 1` 裂图了——其实图片好好的，只是瞬滚跨度太大，浏览器压根没来得及触发中间那几张图的 `IntersectionObserver` 或 `scroll` 回调。
+我一开始写验收脚本图省事，直接 `window.scrollTo(0, document.body.scrollHeight)` 一脚油门拉到底，结果脚本疯狂报警说中间几张配图 `naturalWidth === 1` 裂图了。其实图片好好的，只是瞬滚跨度太大，浏览器压根没来得及触发中间那几张图的 `IntersectionObserver` 或 `scroll` 回调。
 
 改成下面这种在 `evaluate_script` 里逐张滚到视口中央、主动派发 `scroll` 事件并等加载完成的写法后，误报立刻归零：
 
@@ -230,8 +230,8 @@ async () => {
 
 稳妥的隔离习惯有两条：
 
-- **白名单兜底**：在桌面端配置好 **Browser Allowlist**，只放行当前调试必须访问的本地域名和测试环境域名；
-- **干净上下文测试**：用 Chrome DevTools MCP 的 `new_page` 时，对需要干净环境或涉及敏感登录态的页面显式传入 `isolatedContext` 参数（例如 `isolatedContext: "audit"`），创建一个完全独立、不共享默认 Cookie 与本地存储的隔离浏览器上下文。需要注意一点：`chrome-extension://` 分组跳转 URL 不能和 `isolatedContext` 混用，走隔离上下文时直接把目标 URL 传给 `new_page` 即可。
+- 在桌面端配置好 **Browser Allowlist** 白名单，只放行当前调试必须访问的本地域名和测试环境域名；
+- 用 Chrome DevTools MCP 的 `new_page` 打开需要干净环境或涉及敏感登录态的页面时，显式传入 `isolatedContext` 参数（例如 `isolatedContext: "audit"`）。这会创建一个完全独立、不共享默认 Cookie 与本地存储的隔离浏览器上下文。需要注意一点：`chrome-extension://` 分组跳转 URL 不能和 `isolatedContext` 混用，走隔离上下文时直接把目标 URL 传给 `new_page` 即可。
 
 ---
 
@@ -246,7 +246,7 @@ async () => {
 3. **第三方编辑器挂 `agy acp` 时忘了开启 `--sandbox` 沙盒**
    在 CLI 或桌面端里大家往往记得开终端沙盒，可一换到第三方编辑器自己写 ACP 启动命令，顺手就只填了一个 `agy acp --stdio`。如果同时又在客户端里放宽了自动执行审批，等于直接裸奔。把 `--sandbox` 和 `--process-per-session` 写进默认启动参数里，省得事后提心吊胆。
 4. **浏览器验收只查 DOM 存在，不看控制台和真实截图**
-   只写脚本断言“文章节点渲染出来了”很容易放过隐蔽毛病：比如 CommonMark 标点紧贴加粗导致页面上露出原始 `**` 字符、CSS 表格把布局撑歪、或者某段脚本在控制台悄悄抛了异常。必须把 `list_console_messages`、`list_network_requests` 和 `take_screenshot` 绑在一起，脚本断言加视觉抽检双保险。
+   只写脚本断言“文章节点渲染出来了”很容易放过隐蔽毛病。比如 CommonMark 标点紧贴加粗导致页面上露出原始 `**` 字符，或者 CSS 表格把布局撑歪、某段脚本在控制台悄悄抛了异常。必须把 `list_console_messages`、`list_network_requests` 和 `take_screenshot` 绑在一起，脚本断言加视觉抽检双保险。
 5. **验收完忘了关临时标签页和本地预览端口**
    让 Agent 跑完一轮验收就急着提交代码，结果浏览器里挂着十几个 `127.0.0.1:4000` 僵死标签，后台的 `python3 -m http.server` 或 `hexo server` 还在占着端口，下一轮再启服务直接报 `Address already in use`。把 `close_page` 和清理临时预览进程写进验收收尾动作，养成顺手清场的习惯。
 

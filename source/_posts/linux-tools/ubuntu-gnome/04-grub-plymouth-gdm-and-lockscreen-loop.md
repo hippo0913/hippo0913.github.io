@@ -8,13 +8,13 @@ categories:
   - Linux 工具
 series: ubuntu-gnome
 series_index: 5
-description: 完成从开机到锁屏的最后一块拼图：GRUB Tela 日落主题与 progressive JPEG 渲染排坑、Plymouth bgrt 暗黑启动、GDM update-alternatives 无损改造、Bash trap RETURN 脚本排坑、锁屏衔接与全局一键回滚矩阵。
+description: 打通开机到锁屏最后一公里：GRUB Tela 主题与渐进式 JPEG 排坑、Plymouth bgrt 启动、GDM 无损改造、Bash trap 排坑与全局一键回滚。
 cover: /img/ubuntu-gnome/04-boot-loop-cover.webp
 ---
 
-前三篇把登录后 99% 的桌面体验都打磨妥了：桌面毛玻璃、双文件管理器一致性、中英混排字体与输入法、终端/Qt5/编辑器/Chrome 全部统一到了同一套暗色磨砂视觉基座上。但只要一重启电脑或随手按下 `Super+L` 锁屏，割裂感立刻扑面而来——纯黑字符界面的 GRUB 菜单、突兀的默认开机画面、一成不变的 Ubuntu 紫红 GDM 登录框，以及没有模糊衔接的生硬锁屏。
+前三篇把登录后 99% 的桌面体验都打磨妥了。桌面毛玻璃、双文件管理器一致性、中英混排字体与输入法，以及终端/Qt5/编辑器/Chrome 都已统一到同一套暗色磨砂视觉基座上。但只要一重启电脑或随手按下 `Super+L` 锁屏，割裂感立刻扑面而来。纯黑字符界面的 GRUB 菜单、突兀的默认开机画面、一成不变的 Ubuntu 紫红 GDM 登录框，还有生硬无模糊的锁屏界面，全都会瞬间出戏。
 
-如果说用户态美化改坏了最多切个主题或还原 `~/.config`，那么动到引导层和显示管理器就完全是另一回事了：改错配置可能直接卡在黑屏或进不了图形登录界面。因此本篇作为全系列终章，先立下一条系统级改造的最高铁律——**绝不暴力覆盖任何系统包受管原文件，每一环改动都必须走官方扩展通道或独立路径，并且全部封装 `--restore` 一键回滚至出厂态**。
+用户态美化改坏了最多切个主题或还原 `~/.config`，动到引导层和显示管理器就完全不同。改错配置可能直接卡在黑屏，甚至进不了图形登录界面。因此本篇作为全系列终章，先立下一条系统级改造铁律：**绝不暴力覆盖任何系统包受管原文件**。每一环改动都走官方扩展通道或独立路径，并全部封装 `--restore` 一键回滚至出厂态。
 
 <!-- more -->
 
@@ -24,7 +24,7 @@ cover: /img/ubuntu-gnome/04-boot-loop-cover.webp
 
 从按下电源键到日常锁屏解锁，Linux 桌面会依次经过 **GRUB 引导菜单 → Plymouth 内核启动画面 → GDM 系统登录界面 → GNOME 用户桌面 → 用户态锁屏** 五个阶段。
 
-为了让视觉一路延续同源的蓝紫日落海岛暗色氛围、同时把系统风险降到最低，全链路采用「正向分层叠加 + 独立入口随时回滚」的架构：
+为了延续同源的蓝紫日落海岛暗色氛围，同时把系统风险降到最低，全链路采用「正向分层叠加 + 独立入口随时回滚」的架构：
 
 {% mermaid %}
 flowchart LR
@@ -42,9 +42,9 @@ flowchart LR
 {% endmermaid %}
 
 可以看到，每一层的边界都非常清晰：
-- **引导层（GRUB + Plymouth）**：由 `apply-boot-theme.sh` 统一接管，改前保留出厂备份，支持 `--keep-plymouth` 保留原动画以及 `--restore` 完整复原；
-- **系统登录层（GDM）**：编译独立的 `.gresource` 文件并放在 `/usr/local/share/gnome-shell/`，通过 Ubuntu 原生 `update-alternatives` 机制挂载，不动系统包原文件一分一毫；
-- **用户会话层（桌面 + 锁屏）**：全在 `$HOME` 和用户 `dconf` 中生效，通过第 1 篇建立的 `restore.sh` 与 `dconf` 备份即可秒级还原。
+- 引导层（GRUB + Plymouth）由 `apply-boot-theme.sh` 统一接管，改前保留出厂备份，支持 `--keep-plymouth` 保留原动画以及 `--restore` 完整复原；
+- 系统登录层（GDM）编译独立的 `.gresource` 文件并放在 `/usr/local/share/gnome-shell/`，通过 Ubuntu 原生 `update-alternatives` 机制挂载，不动系统包原文件一分一毫；
+- 用户会话层（桌面 + 锁屏）全在 `$HOME` 和用户 `dconf` 中生效，通过第 1 篇建立的 `restore.sh` 与 `dconf` 备份即可秒级还原。
 
 下面逐环拆解实操步骤和实测踩坑。
 
@@ -69,8 +69,8 @@ sudo cp -r /tmp/grub2-themes/assets/assets-select/select-1080p/* /boot/grub/them
 
 直接把 `~/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg` 复制成 `/boot/grub/themes/tela-sunset/background.jpg` 看似最省事，实测却直接踩坑：
 
-1. **原图体积高达 11 MB**：GRUB 运行在内核尚未接管硬件加速的引导阶段，纯 CPU 单线程软解 11 MB 高分辨率大图不仅拖慢菜单弹出速度，还容易触发显存帧缓冲压力；
-2. **更致命的根因——Progressive JPEG（渐进式编码）**：很多高清摄影壁纸为了网页加载体验采用的是渐进式 JPEG（`SOF2` 帧头，多轮扫描渲染）。而 GRUB 内置的极简图片解码器（`jpeg` 模块）只可靠支持标准基线编码 **Baseline JPEG（`SOF0`）**，遇到 progressive JPEG 时经常直接解码失败，结果就是菜单文字悬在纯黑背景上，甚至连主题背景整块丢失。
+1. 原图体积高达 11 MB——GRUB 运行在内核尚未接管硬件加速的引导阶段。纯 CPU 单线程软解 11 MB 高分辨率大图不仅拖慢菜单弹出速度，还容易触发显存帧缓冲压力；
+2. 更致命的根因是 Progressive JPEG（渐进式编码）——很多高清摄影壁纸为了网页加载体验采用渐进式 JPEG（`SOF2` 帧头，多轮扫描渲染）。而 GRUB 内置的极简图片解码器（`jpeg` 模块）只可靠支持标准基线编码 **Baseline JPEG（`SOF0`）**。遇到 progressive JPEG 时经常直接解码失败，结果就是菜单文字悬在纯黑背景上，甚至连主题背景整块丢失。
 
 可以用 `file` 命令一眼验明正身：
 
@@ -82,9 +82,9 @@ file ~/Pictures/Wallpapers/Sunset/twilight-island-sea.jpg
 ### 3. Python Pillow 预处理：裁切 + 压暗 + 强制 Baseline 输出
 
 最稳妥的做法是用 Python 的 Pillow（`PIL`）对壁纸做三步标准化预处理：
-- **等比居中裁切至 `1920x1080`**：和 `GRUB_GFXMODE=1920x1080` 严丝合缝，避免 GRUB 引导期再做低质量缩放；
-- **轻微压暗至 `0.78` 倍亮度**：通过 `ImageEnhance.Brightness(...).enhance(0.78)` 压低高光，既保留暮色海岛的冷暖层次，又让 GRUB 白色启动项文字清晰不刺眼；
-- **强制 `progressive=False` 输出 Baseline JPEG**：实测原图从 **11 MB** 直接收敛到约 **246 KB**，冷启动瞬间秒出图。
+- 等比居中裁切至 `1920x1080`，和 `GRUB_GFXMODE=1920x1080` 严丝合缝，避免 GRUB 引导期再做低质量缩放；
+- 轻微压暗至 `0.78` 倍亮度，通过 `ImageEnhance.Brightness(...).enhance(0.78)` 压低高光，既保留暮色海岛的冷暖层次，又让 GRUB 白色启动项文字清晰不刺眼；
+- 强制 `progressive=False` 输出 Baseline JPEG，实测原图从 **11 MB** 直接收敛到约 **246 KB**，冷启动瞬间秒出图。
 
 ```python
 #!/usr/bin/env python3
@@ -145,7 +145,7 @@ GRUB_THEME="/boot/grub/themes/tela-sunset/theme.txt"
 
 GRUB 倒计时结束进入内核初始化阶段后，接管屏幕的是 **Plymouth**（Linux 启动期的图形缓冲动画服务）。
 
-与其折腾各种花哨、动辄卡帧的第三方开机动画，实测最耐看且最零侵入的方案其实是系统自带的 **`bgrt`** 主题——它直接读取主板 UEFI ACPI BGRT（Boot Graphics Resource Table）里的厂商 Logo，下方只保留一个极简暗色旋转加载圈，纯黑底色与上下游的暗色 GRUB、暗色 GDM 衔接非常自然。
+与其折腾各种花哨、动辄卡帧的第三方开机动画，实测最耐看且零侵入的方案其实是系统自带的 **`bgrt`** 主题。它直接读取主板 UEFI ACPI BGRT（Boot Graphics Resource Table）里的厂商 Logo，下方只保留一个极简暗色旋转加载圈。纯黑底色与上下游的暗色 GRUB、暗色 GDM 衔接非常自然。
 
 手动切换的核心只有两条命令：
 
@@ -155,9 +155,9 @@ sudo update-initramfs -u
 ```
 
 为了把 GRUB 壁纸处理、`/etc/default/grub` 幂等改写、Plymouth 切换以及备份回滚彻底工程化，我们把这一整套动作封装成 `apply-boot-theme.sh`：
-- **首次执行自动快照**：将原 `/etc/default/grub` 和原 `default.plymouth` 目标路径记录到 `/var/backups/ubuntu-gnome-boot-theme/`，重复执行不会冲掉最初的出厂快照；
-- **`--keep-plymouth` 开关**：如果你更偏爱原本的开机动画，或是在没有 UEFI BGRT Logo 的环境运行，传此参数即可只美化 GRUB 不碰 initramfs；
-- **`--restore` 一键回滚**：还原 `/etc/default/grub`、清理自定义主题目录、恢复原始 Plymouth 备选项，并自动重跑 `update-grub` 与 `update-initramfs -u`。
+- 首次执行自动快照——将原 `/etc/default/grub` 和原 `default.plymouth` 目标路径记录到 `/var/backups/ubuntu-gnome-boot-theme/`，重复执行不会冲掉最初的出厂快照；
+- `--keep-plymouth` 开关——如果你更偏爱原本的开机动画，或是在没有 UEFI BGRT Logo 的环境运行，传此参数即可只美化 GRUB 不碰 initramfs；
+- `--restore` 一键回滚——还原 `/etc/default/grub`、清理自定义主题目录、恢复原始 Plymouth 备选项，并自动重跑 `update-grub` 与 `update-initramfs -u`。
 
 <details>
 <summary>展开查看完整 apply-boot-theme.sh（含 --keep-plymouth 与 --restore）</summary>
@@ -363,8 +363,8 @@ sudo cp custom.gresource /usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gre
 ```
 
 这种暴力覆盖存在两个致命隐患：
-1. **升级即失忆**：`/usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource` 归系统包 `yaru-theme-gnome-shell` 管理，下一次日常 `apt upgrade` 就会静默把它冲回原厂紫红；
-2. **改错即黑屏**：一旦你编进去的 CSS 语法出错或资源清单漏了某个图标，GDM 进程启动失败就只能切 TTY 靠重新安装 deb 包救火。
+1. 升级即失忆——`/usr/share/gnome-shell/theme/Yaru/gnome-shell-theme.gresource` 归系统包 `yaru-theme-gnome-shell` 管理，下一次日常 `apt upgrade` 就会静默把它冲回原厂紫红；
+2. 改错即黑屏——一旦你编进去的 CSS 语法出错或资源清单漏了某个图标，GDM 进程启动失败就只能切 TTY 靠重新安装 deb 包救火。
 
 实际上，Ubuntu 早就为 GDM 预留了标准的 **`update-alternatives`** 切换通道（目标链接 `/usr/share/gnome-shell/gdm-theme.gresource`）。我们可以把定制后的主题编译成完全独立的 `/usr/local/share/gnome-shell/gdm-sunset-theme.gresource`，给它分配高于系统默认项的优先级。想回滚时，一条 `update-alternatives --remove` 瞬间退回原厂 Yaru，零残留、不怕升级覆盖。
 
@@ -481,7 +481,7 @@ build_gresource && install_alternative && update_gdm_dconf
 
 **深层根因**：
 1. Bash 的 `trap` 不是词法闭包，而是**按触发时刻的动态作用域求值**；
-2. `trap '...' RETURN` 在整个 Shell 进程中只有一个全局槽位，而且**并不会在函数首次返回后自动清零**——当后续再调用其他函数或从外层 `source`/子函数返回时，注册过的 `RETURN` trap 会被再次触发；
+2. `trap '...' RETURN` 在整个 Shell 进程中只有一个全局槽位，而且**并不会在函数首次返回后自动清零**。当后续再调用其他函数或从外层 `source`/子函数返回时，注册过的 `RETURN` trap 会被再次触发；
 3. 此时原先的 `local workdir` 早就脱离了作用域被销毁，在 `set -u`（`nounset`）开启的情况下，Bash 重新展开 `"$workdir"` 直接判定为未绑定变量并强制终止脚本。
 
 **彻底解法**：
@@ -837,7 +837,7 @@ dconf dump /org/gnome/shell/extensions/unlock-dialog-background/
 dconf dump /org/gnome/shell/extensions/blur-my-shell/lockscreen/
 ```
 
-按下 `Super+L` 试一下：桌面平滑淡入同源日落海岛的柔和毛玻璃锁屏，输完密码瞬间还原清晰桌面，从电源键到日常锁屏的视觉闭环至此全部闭合。
+按下 `Super+L` 试一下：桌面平滑淡入同源日落海岛的柔和毛玻璃锁屏，输完密码瞬间还原清晰桌面。从电源键到日常锁屏的视觉闭环至此全部闭合。
 
 ![用户态锁屏毛玻璃衔接效果（基于本机 twilight-island-sea.jpg 与 Blur my Shell 高斯模糊还原）](/img/ubuntu-gnome/04-lockscreen-blur.webp)
 
@@ -898,7 +898,7 @@ update-alternatives --display default.plymouth | head -n 5
 > - **Nautilus 实底覆写路径**：22.04 改 `~/.config/gtk-3.0/gtk.css`，24.04 改 `~/.config/gtk-4.0/gtk.css`（通过 `@import` 包装原主题避免破坏软链）；
 > - **Blur my Shell 参数**：22.04（v47）用 `opacity=190` / `brightness=1.0` / `hacks-level=3`（GNOME 42 X11 + 独显彻底防竖条伪影，轻薄本按需用 `2`），24.04（v78）用 `opacity=205` / `pipeline_default` `brightness=0.6` 并关闭 `dynamic-opacity`。
 
-到这里，从按下电源键看到压暗的 Tela 日落 GRUB 菜单，到极简 `bgrt` 加载动画、暗色磨砂 GDM 登录框，再到白天暖海面/夜晚蓝紫暮色无缝切换的毛玻璃桌面与跨生态应用栈，整条 Ubuntu GNOME 工程级美化链路就算彻底闭环了。
+到这里，按下电源键后依次经历压暗的 Tela 日落 GRUB 菜单、极简 `bgrt` 加载动画与暗色磨砂 GDM 登录框。进入系统后则是白天暖海面与夜晚蓝紫暮色切换的毛玻璃桌面和跨生态应用栈，整条 Ubuntu GNOME 工程级美化链路彻底闭环。
 
 > **终端开发套件延伸**：如果你日常还需要在终端里用 Vim 写 C/C++ 或预览 Markdown，可以继续阅读本专栏第 6 篇 👉 [Ubuntu vimplus 安装配置指南](/2026/04/01/linux-tools/vimplus-setup/)（基于 `vimplus` + `coc.nvim` + `clangd` 与 `glow` 搭建轻量终端 IDE）。
 

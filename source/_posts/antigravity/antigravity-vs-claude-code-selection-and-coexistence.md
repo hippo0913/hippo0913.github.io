@@ -9,7 +9,7 @@ tags:
   - 工作流与入门
 categories:
   - Antigravity 实战
-description: 深度重度使用 Google Antigravity（AGY）与 Claude Code 后的硬核横向对比：从产品形态、Rules/Skills 预算、Hooks 拦截改写、多 Agent 编排到 OS 沙盒的 8 维度拆解，附场景选型决策树与单仓库零冲突共存方案。
+description: Google Antigravity（AGY）与 Claude Code 8 维度对比：拆解 Rules 预算、Hooks 改写、多 Agent 与 OS 沙盒差异，附选型决策树与单仓共存方案。
 cover: /img/antigravity/agy-vs-claude-code-cover.webp
 ---
 
@@ -43,7 +43,7 @@ cover: /img/antigravity/agy-vs-claude-code-cover.webp
 | **二次开发与可编程接口** | 官方 `google-antigravity` 异步 Python SDK，可直接流式消费 `thoughts` 与强类型 `tool_calls` 做断言 | Claude Agent SDK + `claude -p --output-format stream-json` | 如果要把 Agent 嵌进内部评测或服务编排，AGY 的强类型 `tool_calls` 流很省胶水代码 |
 
 {% note info %}
-**先别把“迁移”和“选型”混为一谈**：如果你已经决定从 Claude Code / Cursor 单向迁到 AGY，具体文件映射表、工具名转换坑和 `migrate-agent-settings` 四步可逆迁移流程，已经在 [Python SDK 二次开发与 Claude Code 完整迁移对照](/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/) 写全了；本文重点解决“怎么选”和“怎么同时用好”。
+**先别把“迁移”和“选型”混为一谈**：如果你已经决定从 Claude Code / Cursor 单向迁到 AGY，不需要在这里反复权衡。具体文件映射表、工具名转换坑和 `migrate-agent-settings` 四步可逆迁移流程，已经在 [Python SDK 二次开发与 Claude Code 完整迁移对照](/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/) 写全了；本文重点解决“怎么选”和“怎么同时用好”。
 {% endnote %}
 
 ---
@@ -62,17 +62,17 @@ flowchart LR
 
 ### 1. 优先把 Google Antigravity（AGY）当主力的 4 种场景
 
-- **需要长时间无人值守跑闭环**：比如改完代码自动构建、推线上、挂 `/schedule` 盯 GitHub Actions 并在部署后拉起 Chrome DevTools 验收。AGY 的终端默认沙盒能把 90% 的只读与本地构建命令无弹窗放行，人不用守在屏幕前点确认。
-- **重度多 Agent / 流水线编排**：比如一次性把一篇长文并行翻译成 6 种语言并跑统一质检，或者用 `run_workflow` 对几十个模块做扇出审计并聚合报告。
-- **同时盯着多个项目与多端入口**：Antigravity 2.0 桌面端 + Remote Control + 独立 IDE 共用一份 `~/.gemini/config/`，从终端切到桌面看并行会话状态很连贯。
-- **要把 Agent 接进 Python 自动化评测**：直接用 `google-antigravity` SDK 断言 `tool_calls` 边界，比自己解析 CLI stdout 稳得多。
+- 需要长时间无人值守跑闭环时，比如改完代码自动构建、推线上、挂 `/schedule` 盯 GitHub Actions 并在部署后拉起 Chrome DevTools 验收。AGY 的终端默认沙盒能把 90% 的只读与本地构建命令无弹窗放行，人不用守在屏幕前点确认。
+- 重度多 Agent 与流水线编排也很适合 AGY。比如一次性把长文并行翻译成 6 种语言并跑统一质检，或用 `run_workflow` 对几十个模块做扇出审计并聚合报告。
+- 需要同时盯着多个项目与多端入口时，Antigravity 2.0 桌面端 + Remote Control + 独立 IDE 共用一份 `~/.gemini/config/`，从终端切到桌面看并行会话状态很连贯。
+- 要把 Agent 接进 Python 自动化评测时，直接用 `google-antigravity` SDK 断言 `tool_calls` 边界，比自己解析 CLI stdout 稳得多。
 
 ### 2. 优先把 Claude Code 当主力的 4 种场景
 
-- **复杂老代码库的深度推理与大块重构**：面对跨几十个文件的业务逻辑梳理、隐蔽并发 Bug 定位或一次性架构大改，Claude 模型在边界条件拿捏和代码审慎度上依然是第一梯队。
-- **纯终端极简主义 + 社区现成生态**：已经在团队里跑熟 `CLAUDE.md`、现成的社区 Skills 与官方 `claude-code-action`（GitHub PR 自动 Review / 修复），没有必要为了换工具而推翻现有流水线。
-- **精细化交互节奏**：习惯在终端里小步快跑、频繁用 Plan Mode 讨论设计再放手执行，Claude Code 的节奏非常跟手。
-- **CI/CD 原生挂接**：GitHub Actions、GitLab CI 与 Slack 联动文档齐备，团队落地阻力最小。
+- 面对复杂老代码库的深度推理与大块重构，如跨几十个文件的业务逻辑梳理、隐蔽并发 Bug 定位或一次性架构大改。这类高密度任务里，Claude 模型在边界条件拿捏和代码审慎度上依然是第一梯队。
+- 偏向纯终端极简主义与现成社区生态的团队，如果已经跑熟 `CLAUDE.md`、社区 Skills 与官方 `claude-code-action`（GitHub PR 自动 Review / 修复），没有必要为了换工具而推翻现有流水线。
+- 习惯精细化交互节奏的开发者，在终端里小步快跑、频繁用 Plan Mode 讨论设计再放手执行，Claude Code 的节奏非常跟手。
+- 需要 CI/CD 原生挂接时，Claude Code 的 GitHub Actions、GitLab CI 与 Slack 联动文档齐备，团队落地阻力最小。
 
 ### 3. 什么时候直接“双开共存”最划算？
 
@@ -150,8 +150,8 @@ your-repo/
 
 ### 3. Skills 复用与 MCP 懒加载防爆上下文
 
-- **Skills 只维护一份，按更严的格式写**：AGY 要求 `SKILL.md` 必须有完整的 YAML frontmatter（且 `name` 与目录名完全一致、`description` 非空），而 Claude Code 向下兼容这套格式。因此**统一以 AGY 规范编写 `SKILL.md`**，放进 `.agents/skills/`，再通过软链接或同步脚本暴露给 `.claude/skills/`，就能一稿双用。
-- **MCP 按需启用，绝不全量常驻**：两边都最怕把十几个 MCP Server 的上百个工具 Schema 全塞进首轮上下文。只把每天必用的 1~2 个通用 MCP 留在全局，项目专用的数据库/监控/浏览器 MCP 放到仓库级配置或按懒加载代理按需唤醒（具体做法可看 [MCP 懒加载代理与 Chrome 会话标签组](/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/)）。
+- Skills 只维护一份，按更严的格式写：AGY 要求 `SKILL.md` 必须有完整的 YAML frontmatter（且 `name` 与目录名完全一致、`description` 非空），而 Claude Code 向下兼容这套格式。因此**统一以 AGY 规范编写 `SKILL.md`**，放进 `.agents/skills/`，再通过软链接或同步脚本暴露给 `.claude/skills/`，就能一稿双用。
+- MCP 按需启用，绝不全量常驻：两边都最怕把十几个 MCP Server 的上百个工具 Schema 全塞进首轮上下文。只把每天必用的 1~2 个通用 MCP 留在全局，项目专用的数据库/监控/浏览器 MCP 放到仓库级配置，或通过懒加载代理按需唤醒。具体做法可看 [MCP 懒加载代理与 Chrome 会话标签组](/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/)。
 
 ### 4. 一份脚本同时承接两边 Hooks 的“双协议”技巧
 
@@ -202,12 +202,12 @@ if __name__ == "__main__":
 
 ### 打法 2：长时流水线交给 AGY，复杂核心重构交给 Claude Code
 
-- **AGY 承接工程交付链**：本地构建 → 自动化批量改写/多语种翻译 → 提交推送 → `/schedule` 盯 CI 状态 → Chrome DevTools 真机验收。靠默认沙盒 + 多 Agent 并行，把琐碎但耗时的环节压到全自动。
-- **Claude Code 承接高密度设计攻坚**：需求模糊时的方案权衡、遗留大模块的渐进式重构、核心算法与数据结构重设计。
+- AGY 承接工程交付链：本地构建 → 自动化批量改写/多语种翻译 → 提交推送 → `/schedule` 盯 CI 状态 → Chrome DevTools 真机验收。靠默认沙盒 + 多 Agent 并行，把琐碎但耗时的环节压到全自动。
+- Claude Code 承接高密度设计攻坚：需求模糊时的方案权衡、遗留大模块的渐进式重构、核心算法与数据结构重设计。
 
 ### 打法 3：配额错峰与故障无缝兜底
 
-重度使用时，单个平台偶尔会遇到高峰限流、模型容量抖动或长会话上下文老化。因为仓库已经按第三节做好了**单一事实源（`docs/ai-conventions.md` + 共享 Skills + 双协议 Hooks）**，遇到限流时直接 `git status` 检查工作区干净度，切到另一个工具读取同一份计划文档就能无缝续跑，完全不用重新交代一遍项目规矩。
+重度使用时，单个平台偶尔会遇到高峰限流、模型容量抖动或长会话上下文老化。因为仓库已经按第三节做好了**单一事实源（`docs/ai-conventions.md` + 共享 Skills + 双协议 Hooks）**，切换成本几乎为零。遇到限流时直接 `git status` 检查工作区干净度，切到另一个工具读取同一份计划文档就能接着跑，完全不用重新交代一遍项目规矩。
 
 ---
 
@@ -215,16 +215,16 @@ if __name__ == "__main__":
 
 一句话收口：
 
-- **只选一个起步**：偏爱**多端整合、默认沙盒长跑、多 Agent 与 Python 编排**，先上 **Google Antigravity（AGY）**；偏爱**纯终端深度重构、成熟社区生态与官方 CI 模板**，先上 **Claude Code**。
-- **长期重度开发**：别做单选题，花 20 分钟把仓库改造成 **`docs/ai-conventions.md` 单一事实源 + 薄适配器 + 双协议 Hooks**，把两款工具变成互为审查员与兜底备份的组合拳。
+- 只选一个起步：偏爱**多端整合、默认沙盒长跑、多 Agent 与 Python 编排**，先上 **Google Antigravity（AGY）**；偏爱**纯终端深度重构、成熟社区生态与官方 CI 模板**，先上 **Claude Code**。
+- 长期重度开发：别做单选题，花 20 分钟把仓库改造成 **`docs/ai-conventions.md` 单一事实源 + 薄适配器 + 双协议 Hooks**，把两款工具变成互为审查员与兜底备份的组合拳。
 
 想继续把某一边用透，可以直接按需跳进站内对应的完整体系：
 
-- **Google Antigravity 主线（15 篇）**：[Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)
-- **AGY 工程化进阶（6 篇）**：[Google Antigravity（AGY）工程化实战 · 目录](/2026/11/28/antigravity/antigravity-advanced-series-index/)
-- **AGY 高频速查**：[Google Antigravity（AGY）高频实战 FAQ：安装登录、/fork、Browser Extension 与多会话避坑](/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)
-- **从 Claude Code 单向迁移**：[Python SDK 二次开发与 Claude Code 完整迁移对照](/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/)
-- **双工具 SSOT 复用架构**：[一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构](/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)
-- **Claude Code 高频排障**：[Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查](/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)
-- **Claude Code 主线（32 篇）**：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
-- **Claude Code 进阶实战（11 篇）**：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)
+- Google Antigravity 主线（15 篇）：[Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)
+- AGY 工程化进阶（6 篇）：[Google Antigravity（AGY）工程化实战 · 目录](/2026/11/28/antigravity/antigravity-advanced-series-index/)
+- AGY 高频速查：[Google Antigravity（AGY）高频实战 FAQ：安装登录、/fork、Browser Extension 与多会话避坑](/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)
+- 从 Claude Code 单向迁移：[Python SDK 二次开发与 Claude Code 完整迁移对照](/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/)
+- 双工具 SSOT 复用架构：[一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构](/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)
+- Claude Code 高频排障：[Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查](/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)
+- Claude Code 主线（32 篇）：[Claude Code 从入门到上手 · 目录](/2026/03/12/ai-tools/claude-code-series-index/)
+- Claude Code 进阶实战（11 篇）：[Claude Code 实战进阶 · 目录](/2026/04/07/ai-tools/claude-code-advanced-series-index/)

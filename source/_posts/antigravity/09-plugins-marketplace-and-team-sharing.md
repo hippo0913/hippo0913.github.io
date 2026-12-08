@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 9
-description: 拆解 Google Antigravity Plugin 打包规范（plugin.json 字段与约束）、agy plugin CLI 校验与跨生态导入、skills.json/plugins.json 继承过滤机制，以及团队仓库共享的最佳落地形态。
+description: 拆解 Antigravity Plugin 规范（plugin.json）、agy plugin 校验与跨生态导入、skills.json/plugins.json 继承过滤及团队共享实践。
 cover: /img/antigravity/09-plugins-sharing-cover.webp
 ---
 
@@ -213,13 +213,13 @@ Error: validation failed in strict mode: 1 warning
 还要注意两个边界：
 
 - **内置插件不能卸载**：位于客户端 `/builtin/plugins/` 目录下的内置插件随版本分发，无法 `uninstall`，不想用时只能在面板或 CLI 里禁用；
-- **UI 链接只认 `customization://<dir>` 协议**：不要写成 `plugin://` 或 `plugins://`（客户端不识别，会渲染成死文本），而且 `<dir>` 必须是安装目录名——老版本从 Marketplace 安装的插件目录名甚至可能是一串数字 catalog ID（如 `-1870732469773246571`），用 `name` 去拼必然点不开。
+- **UI 链接只认 `customization://<dir>` 协议**：不要写成 `plugin://` 或 `plugins://`（客户端不识别，会渲染成死文本），而且 `<dir>` 必须是安装目录名。老版本从 Marketplace 安装的插件目录名甚至可能是一串数字 catalog ID（如 `-1870732469773246571`），用 `name` 去拼必然点不开。
 
 ---
 
 ## 四、团队仓库共享：`skills.json` 与 `plugins.json` 继承过滤
 
-不是所有团队共享都必须走“打包发版 → 全员 `agy plugin install`”。如果你的团队本来就在一个大 monorepo 里协作，或者公司内网有统一的只读共享目录，把技能和插件直接放进 Git 仓库并用配置文件声明，新人 `git clone` 就能零步骤自动生效。
+不是所有团队共享都必须走“打包发版 → 全员 `agy plugin install`”。如果你的团队本来就在一个大 monorepo 里协作，或者公司内网有统一的只读共享目录，完全可以把技能和插件直接放进 Git 仓库。用配置文件声明好之后，新人 `git clone` 就能零步骤自动生效。
 
 Antigravity 为这类场景提供了两份同构的 JSON 配置文件，放在项目的 `.agents/` 目录（或全局 `~/.gemini/config/`）下：
 
@@ -319,7 +319,7 @@ flowchart TD
    加载器对 `plugin.json` 的容错策略非常“安静”：未知顶层字段静默丢弃、非法 `logo` URL 静默不显示、超过 3 条的 `suggestedPrompts` 静默截断、缺 `version` 导致上架被拒。这些肉眼扫 JSON 极容易漏掉，把 `agy plugin validate . --strict` 写进仓库 CI 是最便宜的保险。
 
 5. **误解 `skills.json` / `plugins.json` 的扫描深度和 `exclude` 边界**
-   踩坑点有两个：一是以为 `entries` 会递归扫描深层目录——实际**只扫一级子目录**，如果把技能按领域又套了一层 `tools/agents/skills/backend/sql-audit/SKILL.md`，只写父目录 `tools/agents/skills` 是扫不到的，必须按分组分别列进 `entries`；二是以为在仓库 `skills.json` 顶层写 `exclude` 就能禁用掉同事自己装在 `~/.gemini/config/` 里的全局技能——官方文档明确说明，**顶层 `exclude` 只作用于显式配置的清单路径，永远不会过滤用户自身环境继承过来的定制**。
+   踩坑点有两个。一是以为 `entries` 会递归扫描深层目录，实际**只扫一级子目录**。如果把技能按领域又套了一层 `tools/agents/skills/backend/sql-audit/SKILL.md`，只写父目录 `tools/agents/skills` 是扫不到的，必须按分组分别列进 `entries`。二是以为在仓库 `skills.json` 顶层写 `exclude` 就能禁用掉同事装在 `~/.gemini/config/` 里的全局技能。官方文档明确说明，**顶层 `exclude` 只作用于显式配置的清单路径，永远不会过滤用户自身环境继承过来的定制**。
 
 ---
 

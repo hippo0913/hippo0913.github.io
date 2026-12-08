@@ -8,7 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 32
-description: 2026 年被称为"Agent Harness 元年"。Harness 是包裹在 AI 模型外面的脚手架，把一个只会聊天的 LLM 变成能持续可靠地完成复杂编码任务的工作系统。本文深入解读 Anthropic 官方的 Harness 设计哲学和实战案例。
+description: 拆解 Agent Harness 工程原理：如何用六大组件脚手架把对话式 LLM 变成可靠的编码工作系统，详解 Anthropic 双 Agent 与三智能体实战架构及避坑经验。
 cover: /img/covers/claude-extensions.webp
 ---
 
@@ -163,18 +163,18 @@ HumanLayer 团队花了数月时间在真实企业级项目中验证 Harness 设
 
 ### 有效的做法
 
-- **从简单开始**：Agent 真正失败了才加配置。不要预先设计"完美"的 Harness
-- **子智能体用于上下文隔离，而非角色扮演**："前端工程师 Agent"不如"做特定任务的干净小窗口 Agent"
-- **成功时静默，失败时才输出**：4000 行通过测试会淹没上下文，只显示错误信息
-- **用 CLI 替代冗余的 MCP**：GitHub、Docker 这些，模型在训练数据里已经见过了，直接用 shell 命令比装 MCP 更高效
-- **成本控制**：父会话用 Opus 做规划调度，子智能体用 Sonnet/Haiku 做执行
+- 从简单配置起步，等 Agent 真正失败后再补规则，不要预先设计"完美"的 Harness
+- 用子智能体做上下文隔离，而不是角色扮演——"做特定任务的干净小窗口 Agent"通常比"前端工程师 Agent"更可靠
+- 让测试与脚本在成功时静默、失败时才输出；4000 行通过日志会直接淹没上下文，只保留错误信息即可
+- 优先用 CLI 替代冗余的 MCP——GitHub、Docker 等工具已广泛出现在模型训练数据中，直接跑 shell 命令比挂 MCP 更高效
+- 按角色分层控制成本：父会话用 Opus 做规划调度，子智能体用 Sonnet 或 Haiku 执行具体任务
 
 ### 无效的做法
 
-- **一次性设计"完美"配置**：Harness 是迭代的产物，不是设计出来的
-- **安装几十个 MCP Server "以防万一"**：每个工具描述都吃上下文，不用的时候就是干扰
-- **用 LLM 自动生成 CLAUDE.md**：ETH Zurich 的研究（138 个 agentfile 测试）证实，LLM 生成的指令文件反而降低 20%+ 性能
-- **每次都跑完整测试套件**：太慢、太长、太吵。跑子集就够了
+- 试图一次性设计"完美"配置——Harness 是伴随失败案例迭代出来的，不是提前画图设计出来的
+- 为了"以防万一"装几十个 MCP Server，每个工具描述都会占用上下文，闲置时全是噪音干扰
+- 直接用 LLM 自动生成 `CLAUDE.md`——ETH Zurich 基于 138 个 agentfile 的测试表明，LLM 生成的指令文件反而会让性能下降 20% 以上
+- 每次改动都跑完整测试套件，既慢又会产生冗长输出，按需跑相关测试子集就够了
 
 ## 你已经在用 Harness 了
 

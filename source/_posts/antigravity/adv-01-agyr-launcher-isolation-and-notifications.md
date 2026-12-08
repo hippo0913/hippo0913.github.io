@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity-advanced
 series_index: 1
-description: 把 agy CLI 改造成高频主力工具的第一步：用 ~/.zshrc 的 agyr 封装解决 SSH 重复认证、目录级会话隔离与 Project 自动派生，再配合 Hooks、title.sh 和 agy-powerline 实现五色窗口状态与失焦提醒。
+description: 用 agyr 封装改造 agy CLI：解决 SSH 重复认证、目录级会话隔离与 Project 派生，配合 Hooks、title.sh 与 agy-powerline 实现五色状态和失焦提醒。
 cover: /img/antigravity/adv-01-cover.webp
 ---
 
@@ -19,9 +19,9 @@ cover: /img/antigravity/adv-01-cover.webp
 1. **SSH 连开发机反复要认证**：本机桌面明明已经登录过，SSH 进去敲 `agy` 却又弹 OOB 登录链接；
 2. **多仓库会话容易串台**：本地同时开三四个仓库，原生列表里一不留神点开隔壁项目的旧会话，轻则污染上下文，重则改错目录；
 3. **项目映射不想手动硬编码**：想按仓库分开 Project，又不想每新建一个仓库就去改一次 `~/.zshrc`；
-4. **多分屏切走就丢状态**：Terminator 里同时跑着几个会话，切去浏览器看两眼文档，完全不知道哪个窗口跑完了、哪个报错了、哪个正卡在 `ask_question` 等你选选项。
+4. **多分屏切走就丢状态**：Terminator 里同时跑着几个会话，切去浏览器看两眼文档，就丢了全局视角。哪个窗口跑完了、哪个报错了、哪个正卡在 `ask_question` 等你选选项，切回去前根本不知道。
 
-这篇把我自己本机实际在跑的一套方案拆开讲清楚：全链路只依赖 Python 标准库、`jq`、`xdotool` 和 `notify-send`，下面贴出的脚本与配置均来自本机真实文件（仅对用户名和主机名做了脱敏）。
+这篇把我自己本机实际在跑的一套方案拆开讲清楚。全链路只依赖 Python 标准库、`jq`、`xdotool` 和 `notify-send`；下面贴出的脚本与配置均来自本机真实文件（仅对用户名和主机名做了脱敏）。
 
 <!-- more -->
 
@@ -38,7 +38,7 @@ cover: /img/antigravity/adv-01-cover.webp
 平时进任意仓库只敲一个命令 `agyr`，后面的登录复用、会话筛选、Project 绑定、标题状态刷新和后台通知全部自动接管。
 
 {% note info %}
-**演进提示**：本文记录的是 Linux 首版落地架构（`~/.zshrc` 内联 `agyr()` + `title.sh` 五色标题）。后续为了跨平台复用（macOS + Linux）与可视化并发排查，已在 [#4 跨平台备份与一键还原](/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/) 拆出独立 `agyr.zsh` 并用纯 Python `title.py` 替代 `title.sh`，在 [#5 多会话 Chrome 护栏与橙色 UI 状态](/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/) 进一步升级为六色状态栏。若准备直接照搬配置，建议结合后两篇一起看。
+**演进提示**：本文记录的是 Linux 首版落地架构（`~/.zshrc` 内联 `agyr()` + `title.sh` 五色标题）。后续为了跨平台复用（macOS + Linux）与可视化并发排查，已在 [#4 跨平台备份与一键还原](/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/) 拆出独立 `agyr.zsh` 并用纯 Python `title.py` 替代 `title.sh`；在 [#5 多会话 Chrome 护栏与橙色 UI 状态](/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/) 中进一步升级为六色状态栏。若准备直接照搬配置，建议结合后两篇一起看。
 {% endnote %}
 
 ---
@@ -68,7 +68,7 @@ flowchart TD
 - SSH 会话里默认缺少 `XDG_RUNTIME_DIR` 和 `DBUS_SESSION_BUS_ADDRESS`，连不上本机已经解锁的桌面 Keyring；
 - 更隐蔽的一点是，**`agy` 只要检测到环境变量里有 `SSH_CONNECTION` / `SSH_CLIENT` / `SSH_TTY`，就会主动绕开桌面 Keyring**，改走远程 OOB 流程。
 
-解决方式分两步：在 `~/.zshrc` 里补齐运行时总线路径，但**绝不在外层 Shell 里全局 `unset SSH_*`**（否则会破坏终端提示符、剪贴板判断和其他工具的 SSH 检测），只在启动 `agy` 子进程的那一行临时剥掉这三个变量：
+解决方式分两步：在 `~/.zshrc` 里补齐运行时总线路径，但**绝不在外层 Shell 里全局 `unset SSH_*`**（否则会破坏终端提示符、剪贴板判断和其他工具的 SSH 检测）。只在启动 `agy` 子进程的那一行，临时剥掉这三个变量即可：
 
 ```zsh
 # SSH 登录时复用本机已解锁的桌面 Keyring (D-Bus) 与显示环境，避免 agy 重复认证
@@ -361,9 +361,9 @@ def load_conversations(cwd: str) -> list[dict]:
 
 ## 四、五色窗口标题 + 失焦桌面通知（`hooks.json` + `title.sh`）
 
-`agy` 支持在 `settings.json` 里配 `title` 脚本动态改终端标题，但它传给脚本的实时 JSON 里只有 `agent_state` 和 `tool_confirmation_pending`——能区分「空闲 / 运行中 / 等工具审批 / 出错」，**唯独区分不出“Agent 正在调用 `ask_question` 等你做选择题”**。
+`agy` 支持在 `settings.json` 里配 `title` 脚本动态改终端标题，但它传给脚本的实时 JSON 里只有 `agent_state` 和 `tool_confirmation_pending`。这能区分「空闲 / 运行中 / 等工具审批 / 出错」，**唯独区分不出“Agent 正在调用 `ask_question` 等你做选择题”**。
 
-在我日常工作流里，`ask_question` 恰恰是最容易把人晾住的场景：窗口标题还亮着“运行中”，我以为它在写代码，过了十分钟切回去一看，它其实早停下来等我选 A 还是 B 了。
+在我日常工作流里，`ask_question` 恰恰是最容易把人晾住的场景。窗口标题还亮着“运行中”，我以为它在写代码；过了十分钟切回去一看，它其实早停下来等我选 A 还是 B 了。
 
 ### 完整状态联动链路
 
@@ -603,7 +603,7 @@ fi
 
 ## 五、双行胶囊状态栏（`agy-powerline`）与 `settings.json` 挂载
 
-窗口标题解决“切去别处或开多分屏时一眼看状态”，而正在敲命令的当前终端底部，我直接用了社区的 `agy-powerline`（比手写 Shell 状态栏省事得多，还自带宽度自适应和配额节奏条）。
+窗口标题解决“切去别处或开多分屏时一眼看状态”。至于正在敲命令的当前终端底部，我直接用了社区的 `agy-powerline`（比手写 Shell 状态栏省事得多，还自带宽度自适应和配额节奏条）。
 
 我的 `~/.agy-powerline/statusline.config.json` 拆成两行，按“位置/代码状态”和“资源/配额状态”分工：
 

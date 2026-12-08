@@ -10,16 +10,16 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 11
-description: 拆解 Google Antigravity 会话内定时调度（/schedule）、持久化后台定时自动化（/automation 与 sidecar.json）、CRON_TZ 时区与 agent_permissions 最小授权机制，避开无人值守自动拒绝大坑。
+description: 拆解 Antigravity 定时调度（/schedule）、持久化后台自动化（/automation、sidecar.json）、CRON_TZ 与最小授权，避开无人值守自动拒绝坑。
 cover: /img/antigravity/11-sidecars-automation-cover.webp
 ---
 
 日常用 Antigravity 跑工程任务，迟早会碰到两类跟时间有关的需求：
 
 1. 当前会话里刚推了一个长耗时 CI 构建，或者拉起了一个后台子任务，你想让 Agent 隔 5 分钟看一眼进度，或者等 3 分钟还没回报就主动提醒自己；
-2. 你想让 Agent 在每个工作日早上 9 点自己醒过来，把挂掉 CI 的 GitHub PR 和博客巡检结果整理成日报写进本地目录——而且那时候你电脑终端根本没开着对话窗口。
+2. 你想让 Agent 在每个工作日早上 9 点自己醒过来，把挂掉 CI 的 GitHub PR 和博客巡检结果整理成日报写进本地目录。而且那时候你电脑终端根本没开着对话窗口。
 
-新手最容易把这两件事混为一谈：要么在 Bash 里硬写 `sleep 60` 死循环把命令通道卡死，要么在当前窗口敲了个 `/schedule` 满心以为明早 9 点会自动运行，结果晚上合上终端任务就跟着没了。
+新手最容易把这两件事混为一谈：要么在 Bash 里硬写 `sleep 60` 死循环把命令通道卡死，要么在当前窗口敲了个 `/schedule` 满心以为明早 9 点会自动运行。结果晚上合上终端，任务就跟着没了。
 
 Antigravity 实际上把定时能力严格拆成了两套机制：依附当前会话的 `/schedule`（底层是 `schedule` 工具），以及持久化到后台常驻管理的 `/automation`（底层是 `sidecar.json`）。搞清楚它们的边界，再补上无人值守最关键的 `agent_permissions` 预授权，定时任务才能真正稳稳跑起来。
 
@@ -46,7 +46,7 @@ Antigravity 实际上把定时能力严格拆成了两套机制：依附当前�
 
 `/schedule` 对应内置的 `schedule` 工具，专门解决会话内的等待和周期检查，用来彻底替代在终端里写 `sleep` 命令。它支持两种互斥模式：
 
-- 一次性倒计时（`DurationSeconds`）：设定秒数后后台计时，立刻返回控制权。最实用的是搭配 `TimerCondition` 参数——默认是 `never`（硬等时间到），也可以设成 `any`（收到任意消息就提前取消计时并唤醒）或某个具体的 `sender ID`（指定子 Agent 或后台任务一旦回报结果，计时器立刻撤销，不用白等剩余时间）。
+- 一次性倒计时（`DurationSeconds`）：设定秒数后后台计时，立刻返回控制权。最实用的是搭配 `TimerCondition` 参数，默认是 `never`（硬等时间到）；也可以设成 `any`（收到任意消息就提前取消计时并唤醒），或指定 `sender ID`（对应子 Agent 或后台任务一旦回报结果，计时器立刻撤销，免得白等）。
 - 5 字段 Cron 周期触发（`CronExpression`）：支持 `*/5 * * * *` 这类标准表达式。配套有三个精细控制项：
   - `MaxIterations`：限制最多触发几次，防止忘了关一直刷屏，不填则无限触发；
   - `ExactTiming`：默认是 `false`，系统会自动加一点随机抖动避免整点峰值扎堆；只有明确要求严格按钟表整点触发时才需要设为 `true`；
@@ -66,7 +66,7 @@ Antigravity 实际上把定时能力严格拆成了两套机制：依附当前�
 
 1. **内置定时调度**（`"builtin": "schedule"`）：由 `/automation` 引导创建，固定搭配 `"restart_policy": "always"`；
 2. **自定义后台命令**（`"command"` Sidecar）：跑你自己的常驻守护脚本或一次性后台工具。常驻守护同样配 `"restart_policy": "always"`，一次性任务则配 `"on-failure"` 或 `"never"`；
-3. **UI 侧栏与插件伴生服务**：回顾第 09 篇讲插件校验时，`agy plugin validate` 的统计输出里就明确包含 `sidecars` 计数，插件可以把自己的本地代理或伴生服务一并打包随插件启停。
+3. **UI 侧栏与插件伴生服务**：回顾第 09 篇讲插件校验时，`agy plugin validate` 的统计输出里就明确包含 `sidecars` 计数。插件可以把自己的本地代理或伴生服务一并打包，随插件启停。
 
 {% note info %}
 官方内置的 `automation` 技能有明确边界：`/automation` 只负责创建 Cron 定时自动化，不要拿它去生成通用 `"command"` 守护进程、UI 侧栏 Sidecar，也不要拿它替代会话内短时计时器。
@@ -121,7 +121,7 @@ Antigravity 实际上把定时能力严格拆成了两套机制：依附当前�
 2. **首项参数 args[0] 必须是带 CRON_TZ 的完整 5 字段 Cron 字符串**
    当 `"builtin": "schedule"` 时，`args[0]` 固定放调度表达式，绝不能省掉或把可执行程序顶到第 0 位。时区必须用标准 IANA 名称（如 `CRON_TZ=Asia/Shanghai`、`CRON_TZ=America/New_York`），禁止写成 `PST`、`CST` 这类缩写或 `+08:00` 偏移量。如果自定义 Cron 本身已经带了 `CRON_TZ=` 或 `TZ=` 前缀，保持原样即可，不要叠两层前缀。
 3. **Prompt 前必须加双横线分隔，本地脚本只写稳定绝对路径**
-   `args` 数组里的 `"agentapi"`、`"new-conversation"`、`"--"`、`"<prompt>"` 中，`"--"` 用来把命令行参数和 prompt 彻底隔开，防止 prompt 开头出现短横线被误解析成 flag。如果任务会调本地脚本，路径必须写死在长期稳定目录的绝对路径下，严禁把 `sidecar.json`、脚本文件或 `~/.gemini/config/` 里的软链接指向 `/tmp` 或随时会被清理的短期工作区。
+   `args` 数组里的 `"agentapi"`、`"new-conversation"`、`"--"`、`"<prompt>"` 中，`"--"` 用来把命令行参数和 prompt 彻底隔开，防止 prompt 开头出现短横线被误解析成 flag。如果任务会调本地脚本，路径必须写死在长期稳定目录的绝对路径下。严禁把 `sidecar.json`、脚本文件或 `~/.gemini/config/` 里的软链接指向 `/tmp` 或随时会被清理的短期工作区。
 4. **重启策略 restart_policy 只能用小写字面量**
    对于 `"builtin": "schedule"` 和常驻守护进程，必须填 `"always"`；`"on-failure"` 和 `"never"` 只给一次性 `"command"` Sidecar 用。千万别写成 proto 枚举名 `"SIDECAR_RESTART_POLICY_ALWAYS"`，也别按 Docker 习惯写成 `"unless-stopped"`。
 5. **Prompt 必须 100% 自包含**
@@ -137,7 +137,7 @@ Antigravity 实际上把定时能力严格拆成了两套机制：依附当前�
 
 很多人第一次配好 `sidecar.json`，去面板打开开关，满心期待第二天收日报，结果翻开新会话记录一看——工具调用全线报错被拒。
 
-原因不在 Cron，而在无人值守的权限模型。后台定时任务跑起来的时候，面前没有活人点“允许执行”，它所在的运行项目**只继承全局权限与预设，其余一切未提前批准的命令、文件读写、网络请求和 MCP 调用都会被直接自动拒绝**（auto-denied）。
+原因不在 Cron，而在无人值守的权限模型。后台定时任务跑起来的时候，面前没有活人点“允许执行”。它所在的运行项目**只继承全局权限与预设，其余一切未提前批准的命令、文件读写、网络请求和 MCP 调用都会被直接自动拒绝**（auto-denied）。
 
 所以官方 `/automation` 的标准创建流程专门设计了 5 步，核心就是把“试跑采集真实依赖”嵌进启用之前：
 

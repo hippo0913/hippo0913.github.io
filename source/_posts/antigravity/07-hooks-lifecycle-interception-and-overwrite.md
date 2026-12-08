@@ -18,7 +18,7 @@ cover: /img/antigravity/07-hooks-cover.webp
 
 Rules 写得再严厉，本质上还是塞进 Prompt 里的**软约束**。上下文一长、工具调用一多，模型照样可能忘掉末尾那句“绝对禁止 `git push --force`”，或者直接跑一条不带参数的裸 `pytest` 把几千行报错堆栈全刷进上下文。
 
-Antigravity 的 **Lifecycle Hooks** 就是用来兜底这类“不能靠模型自觉”的事情的。它不和模型商量，而是直接嵌在 Agent 执行循环的固定卡点上：每到特定阶段，运行时**同步阻塞**地把上下文通过 `stdin` 喂给你的外部脚本，再根据脚本 `stdout` 返回的 JSON 决定放行、硬拦、改写参数，或者把准备停工的 Agent 拉回去接着修测试。
+Antigravity 的 **Lifecycle Hooks** 就是用来兜底这类“不能靠模型自觉”的事情的。它不和模型商量，而是直接嵌在 Agent 执行循环的固定卡点上。每到特定阶段，运行时会**同步阻塞**地把上下文通过 `stdin` 喂给你的外部脚本；再根据脚本 `stdout` 返回的 JSON 决定放行、硬拦、改写参数，或者把准备停工的 Agent 拉回去接着修测试。
 
 <!-- more -->
 
@@ -202,7 +202,7 @@ flowchart TD
 
 ## 四、三大高频实战脚本（附本机验证输出）
 
-写 hook 脚本有个很省事的调试习惯：不用每次都启动一整轮真实对话去碰运气，直接用 `echo '{...}' | ./script` 喂一份模拟 payload，看 `stdout` 是不是合法 JSON、看 `stderr` 日志对不对，调通再挂进 `.agents/hooks.json`。
+写 hook 脚本有个很省事的调试习惯：不用每次都启动一整轮真实对话去碰运气。直接用 `echo '{...}' | ./script` 喂一份模拟 payload，看 `stdout` 是不是合法 JSON、看 `stderr` 日志对不对，调通再挂进 `.agents/hooks.json`。
 
 ![PreToolUse 阻断/改写与 Stop 防死循环 stdin/stdout 实测](/img/antigravity/07-hooks-protocol-demo.webp)
 
@@ -282,7 +282,7 @@ $ echo '{"hookEventName":"PreToolUse","cwd":"/home/user/demo-app","stepIdx":18,"
 
 关于 `overwrite`，有两个运行时行为一定要记牢：
 1. **它是顶层浅合并（shallow top-level merge）**：`overwrite` 里的每个 key 会直接替换工具 `args` 里对应的顶层 key。如果某个顶层字段本身是嵌套对象，它会被**整块替换**，不会做 deep merge——所以改嵌套对象时，必须先把原对象从 `stdin` 读出来合并完整再塞回 `overwrite`。
-2. **模型会收到改写通知**：实际执行并写入轨迹的是改写后的工具调用，而由于模型自己记住的是它最初发出的调用，Antigravity 会在返回给模型的工具结果前**自动拼接一段前缀提示**，明确告诉模型哪些参数键被 hook 改写了，避免模型对输出格式产生幻觉。
+2. **模型会收到改写通知**：实际执行并写入轨迹的是改写后的工具调用，而模型自己记住的是它最初发出的调用。为了避免模型对输出格式产生幻觉，Antigravity 会在返回给模型的工具结果前**自动拼接一段前缀提示**，明确告诉模型哪些参数键被 hook 改写了。
 
 ### 实战 2：`PostToolUse` 写文件后自动 Lint / Format
 
@@ -430,7 +430,7 @@ $ echo '{"hookEventName":"Stop","cwd":"/tmp/demo","executionNum":0,"terminationR
 | **Payload 键名风格** | 统一 **camelCase**（protojson：`conversationId`、`hookEventName`、`toolCall`、`stepIdx`） | 以 **snake_case** 为主（`session_id`、`hook_event_name`、`tool_name`、`tool_input`） |
 | **特有事件与改写能力** | 提供细粒度的 `PreInvocation` / `PostInvocation`（支持 `injectSteps`、`metadata.user_markdown`、`force_continue`）及 `PreToolUse` 的浅合并 `overwrite` 参数改写 | 侧重 `PreToolUse` / `PostToolUse` / `UserPromptSubmit` / `Stop` 等事件，参数改写字段结构与协议命名不同 |
 
-下一篇我们继续沿着定制化扩展往下走，把 MCP 外部工具接入、懒加载以及 MCP Apps 的 `ui://` 内嵌交互界面拆透。如果想直接看把 Hooks 落到多人业务仓库里的进阶写法（用词法解析 + heredoc + Python AST 防 `bash -c` / `python -c` 逃逸的双协议拦截器），可以直接延伸阅读 [工程化实战 #3：项目级 `.agent/` 隔离、双协议 Hooks 与只读 DB/Redis 插件](/2026/11/28/antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp/)。
+下一篇我们继续沿着定制化扩展往下走，把 MCP 外部工具接入、懒加载以及 MCP Apps 的 `ui://` 内嵌交互界面拆透。如果想直接看 Hooks 落到多人业务仓库里的进阶写法（用词法解析 + heredoc + Python AST 防 `bash -c` / `python -c` 逃逸），可以直接延伸阅读 [工程化实战 #3：项目级 `.agent/` 隔离、双协议 Hooks 与只读 DB/Redis 插件](/2026/11/28/antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp/)。
 
 ---
 

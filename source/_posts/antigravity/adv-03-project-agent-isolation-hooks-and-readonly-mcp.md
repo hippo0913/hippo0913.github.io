@@ -17,10 +17,10 @@ cover: /img/antigravity/adv-03-cover.webp
 前两篇改的都是自己电脑上的用户级体验，不侵入业务仓库。可一旦把 `agy` 带进真实的多人业务仓库，问题马上变成另一类：
 
 1. **多工具共存容易互相污染**：同一个仓库里，有的同事用 Cursor，有的用 Codex，有的用 Claude Code，我自己用 AGY。如果图省事让 `.agent/` 去引用 `.codex/` 或 `.claude/` 的脚本，哪天同事改了一把目录结构，AGY 这边就莫名其妙挂了；反之我也不该动别人维护的目录。
-2. **光写文档约束，Agent 还是会顺手破戒**：`AGENTS.md` 里明明白白写着“禁止在宿主机跑 `go test` / `pnpm dev`，统一进本机 K3s Pod”“非文档用途禁止跑 Docker”，但上下文一长，模型照样顺手敲出 `go test ./...` 或套一层 `bash -c`、`python -c` 绕过去。
-3. **查本地库既想要方便，又怕 Agent 删库或把密码打进日志**：联调问题时让 Agent 直接查一下本机 K3s 里的 PostgreSQL 和 Redis 极其省时间，但直接把带密码的连接串塞进命令参数或配置里，不仅不能提交 Git，连 `ps aux` 和 `stderr` 都可能把密码吐出来。
+2. **光写文档约束，Agent 还是会顺手破戒**：`AGENTS.md` 里明明白白写着“禁止在宿主机跑 `go test` / `pnpm dev`，统一进本机 K3s Pod”“非文档用途禁止跑 Docker”。但上下文一长，模型照样顺手敲出 `go test ./...`，或者套一层 `bash -c`、`python -c` 绕过去。
+3. **查本地库既想要方便，又怕 Agent 删库或把密码打进日志**：联调问题时让 Agent 直接查一下本机 K3s 里的 PostgreSQL 和 Redis 极其省时间。但如果直接把带密码的连接串塞进命令参数或配置里，不仅不能提交 Git，连 `ps aux` 和 `stderr` 都可能把密码吐出来。
 
-这篇结合我在一个 Go + Vue + K3s 微服务仓库里的实际落地配置（仓库名、环境变量前缀均已脱敏为 `app-cloud` / `APP_*`），把**目录隔离、防逃逸双协议 Hooks、本地只读 DB/Redis 插件**三块逐一拆开。
+这篇结合我在一个 Go + Vue + K3s 微服务仓库里的实际落地配置（仓库名、环境变量前缀均已脱敏为 `app-cloud` / `APP_*`）。下面把**目录隔离、防逃逸双协议 Hooks、本地只读 DB/Redis 插件**三块逐一拆开。
 
 <!-- more -->
 
@@ -30,7 +30,7 @@ cover: /img/antigravity/adv-03-cover.webp
 
 ## 一、多工具共存：把 `.agent/` 与公共 `scripts/` 划清界线
 
-仓库根目录同时挂着多个 AI 工具目录时，最稳的分层只有一条原则：**工具私有配置各管各的，真正干活的工程脚本全部下沉到仓库根目录 `scripts/`**。
+仓库根目录同时挂着多个 AI 工具目录时，最稳的分层只有一条原则。**工具私有配置各管各的，真正干活的工程脚本全部下沉到仓库根目录 `scripts/`**。
 
 ```text
 app-cloud/
@@ -254,7 +254,7 @@ def run_protocol(protocol):
 
 ### 3. `PostToolUse` 按路径指纹增量同步文档侧边栏（`hook-docs-sidebar.py`）
 
-文档站点用 VitePress，新增、删除或重命名 `docs/**/*.md` 后必须重跑侧边栏生成器，但**仅仅修改某篇 Markdown 的正文内容时根本不需要重新生成**——如果每次编辑文档都跑一次容器里的 `gen-sidebar.ts`，写篇文章会被卡得怀疑人生。
+文档站点用 VitePress，新增、删除或重命名 `docs/**/*.md` 后必须重跑侧边栏生成器，但**仅仅修改某篇 Markdown 的正文内容时根本不需要重新生成**。如果每次编辑文档都跑一次容器里的 `gen-sidebar.ts`，写篇文章会被卡得怀疑人生。
 
 `scripts/hook-docs-sidebar.py` 用四层过滤把这个开销压到几乎无感：
 

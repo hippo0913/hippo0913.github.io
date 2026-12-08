@@ -8,7 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 14
-description: Claude Code Desktop 是命令行版本的图形界面增强版，支持可视化 diff 审查、嵌入式应用预览、PR 自动修复与合并、并行会话（Git worktree 隔离）和计划任务，本文精读官方快速开始指南并补充实战踩坑经验。
+description: 精读 Claude Code Desktop 快速开始指南：详解可视化 diff 审查、嵌入式应用预览、PR 自动修复合并、Git worktree 并行会话与计划任务，附实战踩坑经验。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/desktop-quickstart
 ---

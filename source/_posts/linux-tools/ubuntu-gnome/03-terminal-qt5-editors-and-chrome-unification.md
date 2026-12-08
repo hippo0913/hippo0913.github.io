@@ -8,18 +8,18 @@ categories:
   - Linux 工具
 series: ubuntu-gnome
 series_index: 4
-description: 打通 Linux 桌面最容易“穿帮”的应用层：免 sudo 落地 eza/bat/btop/fastfetch，通过 qt5ct 21 色槽与 QSS 消除 Qt5 割裂，无损同步 VS Code/Cursor 与 Chrome 暗色主题（附 --restore 安全脚本）。
+description: 免 sudo 部署 eza/bat/btop/fastfetch，用 qt5ct 与 QSS 统一 Qt5 暗色，无损对齐 VS Code/Cursor 与 Chrome 主题。
 cover: /img/ubuntu-gnome/03-ecosystem-cover.webp
 ---
 
 做完前两篇的桌面毛玻璃基座、字体 `fontconfig` 强绑定和 `fcitx5` 调校之后，光看桌面空镜已经相当舒服了。但 Linux 桌面美化最常见的“破功瞬间”，往往发生在真正开始干活的那一秒：
 
 1. 打开打磨好的毛玻璃终端，一敲 `ls`、`cat`、`top`，满屏还是上世纪风格的黑白纯文本；
-2. 顺手启动一个 Qt5 应用（数据库工具、截图或音视频工具），迎面弹出一张灰白发亮、直角边框、图标错乱的窗口，直接把整套暗色桌面撕出一道口子；
+2. 顺手启动一个 Qt5 应用（数据库工具、截图或音视频工具），迎面弹出一张灰白发亮、直角边框、图标错乱的窗口。整套暗色桌面瞬间被撕出一道口子；
 3. 切回 VS Code 或 Cursor 写代码，编辑器和内置终端字体粗细突变、中文英文对不齐、Nerd 图标变成豆腐块；
 4. 打开 Chrome 查资料，标签栏、菜单栏和网页默认字体各唱各的调，更坑的是网上找来教程改了 `Preferences`，重启浏览器后改动竟然离奇消失。
 
-这一篇我们就把这四个最容易“穿帮”的应用层一次性打通。整篇延续本系列的工程原则：**配置落盘全程免 `sudo`**（CLI 工具装在 `~/.local/bin`，Qt5 走用户态 `qt5ct`，编辑器无损保留原有注释，Chrome 封装带 `--restore` 一键恢复的安全脚本），每一步都有明确的验收指标，随时可回滚。
+这一篇我们就把这四个最容易“穿帮”的应用层一次性打通。整篇延续本系列的工程原则，**配置落盘全程免 `sudo`**。CLI 工具装在 `~/.local/bin`，Qt5 走用户态 `qt5ct`，编辑器无损保留原有注释，Chrome 封装带 `--restore` 一键恢复的安全脚本。每一步都有明确的验收指标，随时可回滚。
 
 <!-- more -->
 
@@ -29,7 +29,7 @@ cover: /img/ubuntu-gnome/03-ecosystem-cover.webp
 
 在[第 2 篇](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/)里，我们已经把终端字体定在 `Sarasa Term SC Nerd 14`（严格中英 2:1 等宽 + Nerd 图标），配合 `Zsh + Powerlevel10k + Terminator` 的深蓝灰底色（`#131722` + `#89b4fa` 光标）和底图透底效果。
 
-接下来把日常最高频的 4 个终端工具——`eza`、`bat`、`btop`、`fastfetch`——全部以预编译单文件方式放到 `~/.local/bin/` 下：既不需要 `sudo` 动系统包，也不受 Ubuntu 22.04 官方源版本过老的限制，双机（22.04 / 24.04）还能直接 `rsync` 同步。
+接下来把日常最高频的 4 个终端工具——`eza`、`bat`、`btop`、`fastfetch`——全部以预编译单文件方式放到 `~/.local/bin/` 下。这样做既不需要 `sudo` 动系统包，也不受 Ubuntu 22.04 官方源版本过老的限制，双机（22.04 / 24.04）还能直接 `rsync` 同步。
 
 先确认 `~/.zshrc` 中已将 `~/.local/bin` 放在 `PATH` 最前面：
 
@@ -103,7 +103,7 @@ show_battery = False
 
 ### 1.4 `fastfetch`：天蓝极简仪表盘 + 跨框架验收探针
 
-`fastfetch` 不只是用来发截图装酷的——在本系列里它还有一个很实在的工程用途：**一行命令同时读取当前 Qt 与 GTK2/3/4 的主题、图标、字体状态**，后面调完 Qt5 直接靠它验收。
+`fastfetch` 不只是用来发截图装酷的，在本系列里它还有一个很实在的工程用途。**一行命令即可同时读取当前 Qt 与 GTK2/3/4 的主题、图标、字体状态**，后面调完 Qt5 直接靠它验收。
 
 写入 `~/.config/fastfetch/config.jsonc`：
 
@@ -211,10 +211,10 @@ wheel_scroll_lines=3
 
 有 4 个关键点必须核对清楚：
 
-1. **路径必须写绝对路径**：`qt5ct.conf` 里的 `color_scheme_path` 和 `stylesheets` **不支持 `~` 或 `$HOME` 展开**，请把上面 `/home/<user>` 替换为你实际的 `$HOME` 绝对路径。
-2. **`style=Fusion` + `custom_palette=true`**：`Fusion` 是 Qt 跨平台绘制最稳定、最容易被色板和 QSS 精准控制的引擎，搭配自定义 21 色槽不会出现第三方 GTK2 桥接主题偶发的控件错位或白字白底。
-3. **`icon_theme=Colloid-Dark` + `standard_dialogs=gtk3`**：图标与桌面完全一致；`standard_dialogs=gtk3` 会让 Qt5 应用在弹出“打开/保存文件”对话框时直接调用 GTK3 文件选择器，彻底告别割裂弹窗。
-4. **字号与 GNOME 精准对齐**：`general="Inter,11,..."` 对应 GNOME 的 `font-name='Inter 11'`，`fixed="Sarasa Term SC Nerd,13,..."` 对应 `monospace-font-name='Sarasa Term SC Nerd 13'`；再加上第 2 篇的 `fontconfig` 强绑定，Qt5 里的中文界面会自动平滑回退到 `HarmonyOS Sans SC`。
+1. `qt5ct.conf` 里的 `color_scheme_path` 和 `stylesheets` **不支持 `~` 或 `$HOME` 展开**，必须填写绝对路径，请把上面的 `/home/<user>` 替换为实际的 `$HOME` 绝对路径。
+2. `style=Fusion` 搭配 `custom_palette=true`——`Fusion` 是 Qt 跨平台绘制最稳定、最容易被色板和 QSS 精准控制的引擎。搭配自定义 21 色槽，不会出现第三方 GTK2 桥接主题偶发的控件错位或白字白底。
+3. `icon_theme=Colloid-Dark` 与 `standard_dialogs=gtk3`——图标与桌面完全一致；`standard_dialogs=gtk3` 会让 Qt5 应用在弹出“打开/保存文件”对话框时直接调用 GTK3 文件选择器，彻底告别割裂弹窗。
+4. 字号与 GNOME 精准对齐——`general="Inter,11,..."` 对应 GNOME 的 `font-name='Inter 11'`，`fixed="Sarasa Term SC Nerd,13,..."` 对应 `monospace-font-name='Sarasa Term SC Nerd 13'`；再加上第 2 篇的 `fontconfig` 强绑定，Qt5 里的中文界面会自动平滑回退到 `HarmonyOS Sans SC`。
 
 ### 2.3 21 色槽色板 + 圆角 QSS：把 `Fusion` 雕成 `Fluent-round-Dark`
 
@@ -423,9 +423,9 @@ cp ~/.config/Cursor/User/settings.json ~/.config/Cursor/User/settings.json.bak 2
 
 几个实测打磨过的细节：
 
-- **`editor.fontFamily` 首位锁 `Sarasa Term SC Nerd`**：代码注释里的中文与代码里的英文严格保持 2:1 等宽对齐（写 Markdown 表格、ASCII 架构图或中英混排对齐注释时尤其舒适），同时保留 `'JetBrains Mono', Consolas, monospace` 作为降级链；
-- **`terminal.integrated.fontFamily` 单独声明**：确保在编辑器下方集成终端里跑 Powerlevel10k、`eza`、`btop` 时图标与曲线全部正常渲染，不再出现方块乱码；
-- **`editor.fontWeight: "400"` + `editor.fontLigatures: true`**：锁定常规 400 字重避免部分 Linux 渲染下发虚，同时开启 `=>`、`!==`、`->`、`<=` 等编程连字。
+- `editor.fontFamily` 首位锁 `Sarasa Term SC Nerd`——代码注释里的中文与英文严格保持 2:1 等宽对齐（写 Markdown 表格、ASCII 架构图或中英混排对齐注释时尤其舒适）。同时保留 `'JetBrains Mono', Consolas, monospace` 作为降级链；
+- `terminal.integrated.fontFamily` 单独声明——确保在编辑器下方集成终端里跑 Powerlevel10k、`eza`、`btop` 时图标与曲线全部正常渲染，不再出现方块乱码；
+- `editor.fontWeight: "400"` 配合 `editor.fontLigatures: true`——锁定常规 400 字重避免部分 Linux 渲染下发虚，同时开启 `=>`、`!==`、`->`、`<=` 等编程连字。
 
 ![VS Code 应用 Catppuccin Mocha、Material Icon Theme 与 Sarasa Term SC Nerd 编程连字实拍](/img/ubuntu-gnome/03-vscode-cursor-mocha.webp)
 
@@ -437,7 +437,7 @@ cp ~/.config/Cursor/User/settings.json ~/.config/Cursor/User/settings.json.bak 2
 
 ### 4.1 排坑：为什么运行时改 `Preferences` 必然失效？
 
-Chrome 启动后会把 `~/.config/google-chrome/Default/Preferences` 整份读入内存维护。如果你在 Chrome 还在运行（甚至只是关了窗口、后台扩展进程仍在驻留）时直接编辑磁盘上的 `Preferences`，**Chrome 下一次定时落盘或正常退出时，会直接拿内存里的旧状态覆盖磁盘文件**，你刚刚写入的主题和字体键值瞬间蒸发。
+Chrome 启动后会把 `~/.config/google-chrome/Default/Preferences` 整份读入内存维护。如果你在 Chrome 还在运行（甚至只是关了窗口、后台扩展进程仍在驻留）时直接编辑磁盘上的 `Preferences`，改动很快就会失效。**Chrome 下一次定时落盘或正常退出时，会直接拿内存里的旧状态覆盖磁盘文件**，你刚刚写入的主题和字体键值瞬间蒸发。
 
 因此修改 Chrome 配置有一条铁律：**先确认 Chrome 进程完全退出，再备份并原子写入磁盘**。
 
@@ -449,7 +449,7 @@ Chrome 启动后会把 `~/.config/google-chrome/Default/Preferences` 整份读�
    - `0` = **`Classic`**（Chromium 默认经典主题，不跟随 GTK 外壳）
    - `1` = **`GTK`**（跟随当前 GNOME GTK 主题）
    - `2` = **`QT`**（跟随 Qt 主题）
-   **避坑提示**：在 `Fluent-round-Dark` 这类自带半透明 `headerbar` 的 GTK3 主题下，如果开启 GTK 集成（`system_theme = 1`），Chrome 会把半透明顶栏错误映射为灰底暗字，导致**未激活标签页与标签组文字对比度崩塌看不清**。因此最佳实践是保持 **`0`（Classic 经典主题）+ `color_scheme2 = 2`（深色模式）**，只同步网页三族字体，不开启 GTK 外壳集成。
+   **避坑提示**：在 `Fluent-round-Dark` 这类自带半透明 `headerbar` 的 GTK3 主题下，如果开启 GTK 集成（`system_theme = 1`），Chrome 会把半透明顶栏错误映射为灰底暗字。结果就是**未激活标签页与标签组文字对比度崩塌看不清**。因此最佳实践是保持 **`0`（Classic 经典主题）+ `color_scheme2 = 2`（深色模式）**，只同步网页三族字体，不开启 GTK 外壳集成。
 2. **`browser.theme.color_scheme2 = 2`**：
    显式锁定浏览器暗色配色方案（`2` = 暗色），标签栏、地址栏与内置设置页均保持高对比度原生深色，避免桌面会话变量切换时闪白。
 3. **`webkit.webprefs.fonts`**：
@@ -461,10 +461,10 @@ Chrome 启动后会把 `~/.config/google-chrome/Default/Preferences` 整份读�
 
 手改几万行压缩在一起的 `Preferences` 既容易改错 JSON 语法，又容易忘了备份。下面封装一个零第三方依赖（Bash + 系统自带 Python 3）的脚本 `~/.local/bin/apply-chrome-theme.sh`，核心做 4 层保护：
 
-1. **进程防覆写检测**：使用精确进程名匹配（`pgrep -x chrome` / `pgrep -x google-chrome`，刻意避开 `pgrep -f chrome` 防止误匹配到脚本自身文件名），只要检测到 Chrome 仍在运行立即报错中止；
-2. **自动时间戳备份**：每次修改前把原 `Preferences` 备份至 `~/.local/share/chrome-theme-backups/` 并更新 `latest` 软链；
-3. **同目录临时文件 + `os.replace()` 原子替换**：通过 Python 标准库 `json` 精准合并 3 个目标节点，先写完同目录临时文件再原子替换，即使中途异常也绝不会把 `Preferences` 写残；
-4. **内置 `--restore` 一键回滚**：不满意随时关掉 Chrome 跑一遍 `--restore`，原样还原修改前的配置。
+1. 进程防覆写检测——使用精确进程名匹配（`pgrep -x chrome` / `pgrep -x google-chrome`，刻意避开 `pgrep -f chrome` 防止误匹配到脚本自身文件名），只要检测到 Chrome 仍在运行立即报错中止；
+2. 自动时间戳备份——每次修改前把原 `Preferences` 备份至 `~/.local/share/chrome-theme-backups/` 并更新 `latest` 软链；
+3. 同目录临时文件 + `os.replace()` 原子替换——通过 Python 标准库 `json` 精准合并 3 个目标节点，先写完同目录临时文件再原子替换，即使中途异常也绝不会把 `Preferences` 写残；
+4. 内置 `--restore` 一键回滚——不满意随时关掉 Chrome 跑一遍 `--restore`，原样还原修改前的配置。
 
 <details>
 <summary>展开查看完整 apply-chrome-theme.sh</summary>
@@ -649,7 +649,7 @@ chmod +x ~/.local/bin/apply-chrome-theme.sh
 
 到这里，只要进入 GNOME 桌面，从顶栏、Dock、双文件管理器、字体、输入法，到终端 CLI、Qt5 工具、VS Code / Cursor 和 Chrome，已经实现了一整套低割裂的暗色工程体验。
 
-但还有最后十几秒会让人瞬间“出戏”——**按下电源键到输完登录密码进桌面的那一刻**：原生紫红配色的 GRUB 菜单、风格割裂的开机动画、原味紫灰的 GDM 登录界面以及锁屏背景。下一篇也是本系列的收官篇，我们用无损可回滚方案打通 **GRUB → Plymouth → GDM → 锁屏** 最后一公里闭环，并附上全系列的全局回滚速查矩阵。
+但还有最后十几秒会让人瞬间“出戏”，就是**按下电源键到输完登录密码进桌面的那一刻**。原生紫红配色的 GRUB 菜单、风格割裂的开机动画、原味紫灰的 GDM 登录界面以及锁屏背景，都会在这一刻集中暴露。下一篇也是本系列的收官篇，我们用无损可回滚方案打通 **GRUB → Plymouth → GDM → 锁屏** 最后一公里闭环，并附上全系列的全局回滚速查矩阵。
 
 ---
 

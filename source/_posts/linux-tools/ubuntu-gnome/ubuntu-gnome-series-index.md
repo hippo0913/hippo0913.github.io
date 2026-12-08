@@ -9,7 +9,7 @@ categories:
 series: ubuntu-gnome
 series_index: 0
 sticky: 5
-description: Ubuntu 22.04/24.04 开发工作站搭建连载目录：涵盖暗色磨砂 GNOME、字体输入法、GRUB 锁屏闭环、Vim 9，以及 VS Code/Cursor/tmux/Typora 统一配置。
+description: Ubuntu 22.04/24.04 开发工作站连载目录：涵盖暗色磨砂 GNOME、字体输入法、GRUB 锁屏闭环、Vim 9 及 VS Code/Cursor/tmux/Typora 配置。
 cover: /img/ubuntu-gnome/series-cover.webp
 ---
 
@@ -20,7 +20,7 @@ cover: /img/ubuntu-gnome/series-cover.webp
 - GTK 应用好不容易统一了，打开 Qt5 程序、终端工具和浏览器又各唱各的调；
 - 桌面再精致，重启那一刻先弹出刺眼的默认 GRUB、紫色 GDM 登录页和割裂的锁屏背景，整体感瞬间破功。
 
-这套 **Ubuntu 开发工作站搭建实战**（共 8 篇正文）就是一次围绕**“从零搭好一台主力 Linux 开发机：基础基建 + 全链路视觉统一 + 底层工程排坑 + 终端与高频开发工具套件 + 可复现可回滚”**的完整复盘：基于 **Ubuntu 22.04 LTS** 与 **Ubuntu 24.04 LTS** 双机实测，既覆盖新装桌面后的 GNOME 扩展与窗口习惯初始化、**深色磨砂玻璃（Dark Frosted Glass）+ 日落海岛冷暖昼夜视觉**全链路闭环，也覆盖经典 Vim 9 + `vimplus` 以及 VS Code / Cursor / `tmux` / `git-delta` / `fzf` / `zoxide` / Typora / Guake / gedit 的全栈美化与效率对齐，所有关键改动都留有备份与一键回滚方案。
+这套 **Ubuntu 开发工作站搭建实战**（共 8 篇正文）围绕**“基础基建 + 全链路视觉统一 + 底层工程排坑 + 终端与高频开发工具套件 + 可复现可回滚”**展开完整复盘。全系列基于 **Ubuntu 22.04 LTS** 与 **Ubuntu 24.04 LTS** 双机实测，先覆盖 GNOME 扩展与窗口习惯初始化；再打通**深色磨砂玻璃（Dark Frosted Glass）+ 日落海岛冷暖昼夜视觉**全链路闭环。随后补齐经典 Vim 9 + `vimplus` 及 VS Code / Cursor / `tmux` / `git-delta` / `fzf` / `zoxide` / Typora / Guake / gedit 的全栈美化与效率对齐，所有关键改动均提供备份与一键回滚方案。
 
 <!-- more -->
 
@@ -133,7 +133,7 @@ flowchart TD
 
 ## 阅读与复刻建议
 
-- **刚装完 Ubuntu，想从零配齐整套主力开发工作站**：按 `#1 → #2 → #3 → #4 → #5` 顺序推进，先搭好 GNOME 扩展与窗口习惯，再打通桌面视觉、字体输入法、应用生态和开关机闭环，最后用 `#5` 末尾的双机总检表逐项验收；接着继续补齐 `#6 vimplus`、`#7 Vim 9 美化性能篇` 与 `#8 常用开发软件效率对齐`。
+- **刚装完 Ubuntu，想从零配齐整套主力开发工作站**：按 `#1 → #2 → #3 → #4 → #5` 顺序推进，先搭好 GNOME 扩展与窗口习惯，再打通桌面视觉、字体输入法、应用生态和开关机闭环。完成后用 `#5` 末尾的双机总检表逐项验收；接着继续补齐 `#6 vimplus`、`#7 Vim 9 美化性能篇` 与 `#8 常用开发软件效率对齐`。
 - **只想单点解决手头某个顽固 Bug**：完全不必从头照抄，可以直接按症状跳到对应章节：
   - **刚装完系统不知装哪些扩展、X11/Wayland 怎么选、GNOME 内存高** → 直奔 [#1](/2026/04/02/linux-tools/gnome-setup/)；
   - **Nautilus 和 Nemo 毛玻璃深浅不一、22.04 上 Nautilus 根本不模糊或顶栏有残影** → 直奔 [#2](/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/) 的 `WM_CLASS` 大小写、X11 色深与 `hacks-level=3` 排坑；
@@ -150,7 +150,7 @@ flowchart TD
 
 ## 一键复刻与开源仓库
 
-本系列涉及的全部终端、编辑器、IDE、桌面美化配置与精简软件清单，已整理为零第三方依赖（纯 Python 3 标准库）的模块化迁移仓库并开源，已在 **Ubuntu 22.04（GNOME 42 / Python 3.10）** 与 **Ubuntu 24.04（GNOME 46 / Python 3.12）** 双版本实测通过：
+本系列涉及的全部终端、编辑器、IDE、桌面美化配置与精简软件清单，已整理为零第三方依赖（纯 Python 3 标准库）的模块化迁移仓库并开源。仓库已在 **Ubuntu 22.04（GNOME 42 / Python 3.10）** 与 **Ubuntu 24.04（GNOME 46 / Python 3.12）** 双版本实测通过：
 
 - 开源仓库：**https://github.com/hippo0913/dotfiles**
 - 支持交互式菜单（`./run.py`）、纯命令行套件（`--profile cli`）、完整桌面套件（`--profile desktop`）、只读体检（`--check`）、零写入预览（`--dry-run`）、离线资源包（`--assets-tar`）以及自动时间戳备份与一键回滚脚本（`restore.sh`）。

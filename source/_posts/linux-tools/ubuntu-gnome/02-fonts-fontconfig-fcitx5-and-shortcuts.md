@@ -16,10 +16,10 @@ cover: /img/ubuntu-gnome/02-fonts-cover.webp
 
 只要开始高强度写代码、看文档、切窗口，下面四个高频痛点很快就会把刚搭好的桌面质感拉垮：
 
-1. **中英字体发糊、终端不对齐**：默认回落字体字重断层，终端里中文和英文宽度对不齐，表格、树状目录和状态栏图标不是歪了就是变成豆腐块；
-2. **`fonts.conf` 配了像没配**：照着网上教程在 `~/.config/fontconfig/fonts.conf` 写了 `<alias>`，执行 `fc-match` 一看，系统照样回落到 `Noto Sans CJK SC` 和 `DejaVu Sans Mono`；
-3. **Chrome 地址栏 `Ctrl+C` 莫名失灵**：选中 URL 按复制完全没反应，切回其他软件又正常，排查半天才发现是输入法截胡；
-4. **`Win+D` 显示桌面失效**：刚调完键位或装完输入法，顺手按 `Win+D` 准备清场看桌面，结果纹丝不动。
+1. 中英字体发糊、终端不对齐——默认回落字体存在字重断层，终端里中英文宽度错位。表格、树状目录和状态栏图标不是歪了就是变成豆腐块；
+2. `fonts.conf` 配了像没配——照着网上教程在 `~/.config/fontconfig/fonts.conf` 写了 `<alias>`，执行 `fc-match` 一看，系统照样回落到 `Noto Sans CJK SC` 和 `DejaVu Sans Mono`；
+3. Chrome 地址栏 `Ctrl+C` 莫名失灵——选中 URL 按复制毫无反应，切回其他软件又正常，排查半天才发现是输入法截胡；
+4. `Win+D` 显示桌面失效——刚调完键位或装完输入法，顺手按 `Win+D` 准备清场看桌面，结果纹丝不动。
 
 这一篇按「字体选型 → `fontconfig` 强绑定 → 字号体感调优 → 双机 `rsync` 同步 → `fcitx5` 外观统一 → 输入法与快捷键排坑」的顺序，把这四块硬骨头一次性啃透。
 
@@ -60,7 +60,7 @@ ls -lh ~/.local/share/fonts/Inter ~/.local/share/fonts/HarmonyOS-Sans-SC
 - `antialias=true`：开启抗锯齿，消除斜线与曲线锯齿；
 - `hinting=true` + `hintstyle=hintslight`：微调对齐像素网格但不过度扭曲字形（`hintfull` 容易让中文笔画变僵硬）；
 - `rgba=rgb` + `lcdfilter=lcddefault`：开启标准 RGB 次像素渲染与 LCD 滤镜，在常规 LCD 显示器上显著提升锐度；
-- **按 `color` 属性分治 `embeddedbitmap`**：对 `color=false` 的非彩色字体禁用内置点阵（避免旧字体在小字号回退成粗糙像素点阵），同时显式对 `color=true` 保留 `embeddedbitmap=true`，避免 `Noto Color Emoji` 等彩色位图字体渲染为空白。
+- 按 `color` 属性分治 `embeddedbitmap`——对 `color=false` 的非彩色字体禁用内置点阵，避免旧字体在小字号回退成粗糙像素点阵。同时显式对 `color=true` 保留 `embeddedbitmap=true`，防止 `Noto Color Emoji` 等彩色位图字体渲染为空白。
 
 ---
 
@@ -105,9 +105,9 @@ flowchart TD
 
 绕过系统级语言偏好压制的标准解法，是放弃 `<alias>`，全部改用 `<match target="pattern">` 配合 `binding="strong"`，核心一共三组规则：
 
-1. **给 `Inter` 强追加中文回退**：当 GNOME Shell、Qt5、`fcitx5` 等应用直接指定 `Inter` 时，通过 `mode="append" binding="strong"` 紧跟 `HarmonyOS Sans SC`，保证英文/数字走 `Inter`，中文自动走 `HarmonyOS Sans SC`；
-2. **接管全局 `sans-serif` 与 `system-ui`**：用 `mode="prepend" binding="strong"` 把 `Inter`、`HarmonyOS Sans SC` 强前置到队列最顶端，覆盖网页和未指定具体字体的 GTK/Electron 应用；
-3. **接管全局 `monospace`**：用 `mode="prepend" binding="strong"` 强前置 `Sarasa Term SC Nerd`，统一终端、代码片段和系统等宽文本。
+1. 给 `Inter` 强追加中文回退——当 GNOME Shell、Qt5、`fcitx5` 等应用直接指定 `Inter` 时，通过 `mode="append" binding="strong"` 紧跟 `HarmonyOS Sans SC`，保证英文/数字走 `Inter`，中文自动走 `HarmonyOS Sans SC`；
+2. 接管全局 `sans-serif` 与 `system-ui`——用 `mode="prepend" binding="strong"` 把 `Inter`、`HarmonyOS Sans SC` 强前置到队列最顶端，覆盖网页和未指定具体字体的 GTK/Electron 应用；
+3. 接管全局 `monospace`——用 `mode="prepend" binding="strong"` 强前置 `Sarasa Term SC Nerd`，统一终端、代码片段和系统等宽文本。
 
 下面给出本机双环境（Ubuntu 22.04 / 24.04）实测通过的完整 `~/.config/fontconfig/fonts.conf`（改前建议先备份已有配置）：
 
@@ -213,9 +213,9 @@ fc-match -v "Noto Color Emoji" | grep -E 'color:|embeddedbitmap:'
 
 字体选对了，**字号定错照样难受**。这一步我实际踩过一轮真实的体感坑：
 
-- **第一版初设**：沿用习惯把 GNOME 系统 UI 设成 `Inter 10`，Terminator 设成 `Sarasa Term SC Nerd 11`。
-- **实测翻车点 1（Chrome 标签页偏小）**：在 Linux GNOME 下，Chrome 顶部的标签页标题、书签栏和右键菜单会直接继承系统的 `org.gnome.desktop.interface font-name`。`Inter 10` 在 GNOME 设置里勉强能看，但放到 Chrome 标签栏上一排小字挤在一起，看半小时就觉得费眼。
-- **实测翻车点 2（终端字形偏瘦高显小）**：`Sarasa Term SC Nerd` 为了严格守住「1 个中文字符 = 2 个英文字符宽度」的 `2:1` 铁律，英文字符的字宽天然比常规等宽字体更紧凑瘦高。同样标称 `11pt`，它在 Terminator 里的视觉占地比传统等宽字体明显小一圈。
+- 第一版初设沿用习惯，把 GNOME 系统 UI 设成 `Inter 10`，Terminator 设成 `Sarasa Term SC Nerd 11`。
+- 实测翻车点 1（Chrome 标签页偏小）——在 Linux GNOME 下，Chrome 顶部的标签页标题、书签栏和右键菜单会直接继承系统的 `org.gnome.desktop.interface font-name`。`Inter 10` 在 GNOME 设置里勉强能看，但放到 Chrome 标签栏上一排小字挤在一起，看半小时就觉得费眼。
+- 实测翻车点 2（终端字形偏瘦高显小）——`Sarasa Term SC Nerd` 严格守住「1 个中文字符 = 2 个英文字符宽度」的 `2:1` 铁律。因此英文字符字宽天然比常规等宽字体更紧凑瘦高，同样标称 `11pt`，它在 Terminator 里的视觉占地比传统等宽字体明显小一圈。
 
 反复微调并连续编码几天后，收敛出下面这套**最终舒适字号表**：
 
@@ -307,7 +307,7 @@ ssh <user>@<ubuntu-2404-host> '
 
 ## 五、`fcitx5` + `fcitx5-rime` 主题与字体统一
 
-整个桌面、顶栏、文件管理器和终端都已经是暗色毛玻璃 + `Inter` / `HarmonyOS Sans SC` 了，如果一敲中文弹出来的还是默认浅灰方块候选栏，或者主题里残留着 Linux 上根本不存在的 `SF Pro` 字体导致回落歪斜，日常打字体验会瞬间出戏。
+整个桌面、顶栏、文件管理器和终端都已经是暗色毛玻璃 + `Inter` / `HarmonyOS Sans SC` 了。一敲中文若弹出默认浅灰方块候选栏，或主题残留 Linux 上不存在的 `SF Pro` 导致回落歪斜，打字体验会瞬间出戏。
 
 我的主力输入法组合是 **`fcitx5` + `fcitx5-rime`**（小狼毫 / 中州韵的 Linux 原生前端），配置集中在 `~/.config/fcitx5/` 下的三个文件。
 
@@ -394,7 +394,7 @@ PreloadInputMethod=True
 
 皮肤选用暗色系的 `macOS-dark`（放入 `~/.local/share/fcitx5/themes/` 后即可在配置中直接引用），横向候选栏，开启 `PerScreenDPI=True` 适配多屏缩放。
 
-这里有一个容易被忽略的小细节：不少仿 macOS 主题的推荐配置里会写 `SF Pro`，在 Linux 上找不到该字体时会乱回落。我们直接把字体全量改为 **`Inter 11` / `Inter 10` / `Inter Semi-Bold 10`**——别忘了前面我们在 `fonts.conf` 里已经给 `Inter` 强绑定了 `HarmonyOS Sans SC`，所以候选栏里的序号/拼音自然走 `Inter`，中文候选词自动走 `HarmonyOS Sans SC`，和整个系统 UI 浑然一体：
+这里有一个容易被忽略的小细节：不少仿 macOS 主题的推荐配置里会写 `SF Pro`，在 Linux 上找不到该字体时会乱回落。我们直接把字体全量改为 **`Inter 11` / `Inter 10` / `Inter Semi-Bold 10`**。前面在 `fonts.conf` 里已经给 `Inter` 强绑定了 `HarmonyOS Sans SC`，因此候选栏里的序号/拼音自然走 `Inter`，中文候选词自动走 `HarmonyOS Sans SC`，和整个系统 UI 浑然一体：
 
 ```ini
 Vertical Candidate List=False
@@ -428,9 +428,9 @@ fcitx5-remote -r
 
 ### 排坑 3：Chrome 地址栏按 `Ctrl+C` 复制失效
 
-- **现象**：在 Chrome 地址栏（Omnibox）里按 `Ctrl+L` 全选 URL，接着按 `Ctrl+C` 复制，切到终端或文档里 `Ctrl+V` 贴出来的却还是上一次的剪贴板内容；有时候反复按两三次才偶尔成功，但只要切换到纯英文状态或换普通应用就一切正常。
-- **根因**：`fcitx5` 默认开启了**行内预编辑（Preedit）**——也就是把还没敲空格上屏的拼音直接渲染到目标应用的输入框里。Chrome / Chromium 的地址栏本身带自动补全与选区高亮机制，在激活了 Preedit 协议时会与输入框的焦点/选区事件产生竞态，导致组合键 `Ctrl+C` 被输入法前端吞掉，根本没传到浏览器的复制动作里。
-- **解法**：在 `~/.config/fcitx5/config` 的 `[Behavior]` 段把默认预编辑关掉（同时保留 `TogglePreedit=Control+Alt+P` 便于临时调试）：
+- 现象——在 Chrome 地址栏（Omnibox）里按 `Ctrl+L` 全选 URL，接着按 `Ctrl+C` 复制，切到终端或文档里 `Ctrl+V` 贴出来的却还是上一次的剪贴板内容；有时候反复按两三次才偶尔成功，但只要切换到纯英文状态或换普通应用就一切正常。
+- 根因——`fcitx5` 默认开启了**行内预编辑（Preedit）**，也就是把还没敲空格上屏的拼音直接渲染到目标应用的输入框里。Chrome / Chromium 的地址栏本身带自动补全与选区高亮机制，激活 Preedit 协议时会与输入框的焦点和选区事件产生竞态。结果组合键 `Ctrl+C` 被输入法前端吞掉，根本没传到浏览器的复制动作里。
+- 解法——在 `~/.config/fcitx5/config` 的 `[Behavior]` 段把默认预编辑关掉（同时保留 `TogglePreedit=Control+Alt+P` 便于临时调试）：
 
 ```ini
 [Behavior]
@@ -445,7 +445,7 @@ fcitx5-remote -r
 fcitx5 -dr
 ```
 
-- **验证**：切回 Chrome 地址栏，任意选中一段完整 URL，连续做 5 次 `Ctrl+L` → `Ctrl+C` → 粘贴测试；再按 `Control+space` 切中文打字，确认候选框照常在光标下方正常弹出（只是拼音显示在候选框顶部而非塞进地址栏内部），`Ctrl+C` 不再丢键。
+- 验证——切回 Chrome 地址栏，任意选中一段完整 URL，连续做 5 次 `Ctrl+L` → `Ctrl+C` → 粘贴测试；再按 `Control+space` 切中文打字，确认候选框照常在光标下方正常弹出（只是拼音显示在候选框顶部而非塞进地址栏内部），`Ctrl+C` 不再丢键。
 
 ### 排坑 4：`Win+D`（`Super+d`）显示桌面失效
 
@@ -462,8 +462,8 @@ gsettings set org.gnome.desktop.wm.keybindings show-desktop "['<Super>d', '<Prim
 ```
 
 这套键位和前面 `fcitx5` 的 `TriggerKeys=Control+space` 边界非常干净：
-- **切换中英文**：`Ctrl+Space`；
-- **一键显示 / 恢复桌面**：`Win+D`（`Super+d`）；
+- 切换中英文使用 `Ctrl+Space`；
+- 一键显示 / 恢复桌面使用 `Win+D`（`Super+d`）；
 - 互不抢键，盲按零失误。
 
 - **验证**：再次执行 `gsettings get org.gnome.desktop.wm.keybindings show-desktop` 确认输出包含 `'<Super>d'`，随后实按两次 `Win+D`，确认所有窗口能瞬间收起并原样恢复。
@@ -495,7 +495,7 @@ gsettings reset org.gnome.desktop.wm.keybindings show-desktop
 
 字体渲染、输入法与核心快捷键顺手之后，日常敲字的底座就算彻底稳了。不过此时如果你打开终端里的 `ls`/`cat`/系统监控，或者打开一个 Qt5 应用、VS Code / Cursor、Chrome 浏览器，还是会发现不同生态之间各有各的配色与样式。
 
-下一篇我们直接打通整套开发工具链：**[Ubuntu 开发工具链颜值统一：现代终端 CLI、Qt5、VS Code/Cursor 与 Chrome 暗色一体化](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/)**，把终端 CLI、Qt5、编辑器与浏览器全部拉齐到同一视觉体系。
+下一篇继续打通整套开发工具链：**[Ubuntu 开发工具链颜值统一：现代终端 CLI、Qt5、VS Code/Cursor 与 Chrome 暗色一体化](/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/)**。届时将把终端 CLI、Qt5、编辑器与浏览器全部拉齐到同一视觉体系。
 
 ---
 

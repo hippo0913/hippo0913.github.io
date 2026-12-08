@@ -8,7 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 23
-description: Claude Code 支持多种企业级部署方式：Teams/Enterprise 订阅、AWS Bedrock、Google Vertex AI、Microsoft Foundry 直连，配合企业代理和 LLM Gateway。本文详解各方案选型、配置方法与排错经验。
+description: Claude Code 企业部署选型：对比 Teams/Enterprise、AWS Bedrock、Vertex AI、Microsoft Foundry 及代理/LLM 网关配置与排错。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/third-party-integrations
 ---

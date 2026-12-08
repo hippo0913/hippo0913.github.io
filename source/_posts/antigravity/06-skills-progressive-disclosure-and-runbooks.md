@@ -48,9 +48,9 @@ Antigravity 专门把这类“平时用不着、一用就是一套固定动作�
 
 Skills 最值钱的设计叫**渐进式披露（Progressive Disclosure）**。它把一次技能调用拆成三层按需加载，而不是一股脑全塞进 System Prompt：
 
-1. **第 1 层（常驻摘要）**：会话启动时，Antigravity 只会把每个已挂载 Skill 的 `name`、`description` 和 `SKILL.md` 绝对路径拼成简短清单放进提示词，**完全不读正文**。哪怕一个 Skill 连带参考文档有几百 KB，平时在上下文里也就占 1~2 行（大概几十个 Token）。
-2. **第 2 层（按需展开）**：当你在输入框显式敲 `/<skill-name>`，或者模型比对完你的需求后觉得某个 `description` 命中了当前任务，才会主动调用 `read_file` 读取对应的 `SKILL.md` 全文。
-3. **第 3 层（深层按需）**：大块的协议文档放进 `references/`，复杂命令封装进 `scripts/`，模板放进 `resources/`，参考代码放进 `examples/`。模型只有在执行到 `SKILL.md` 里具体某一步时，才会按链接去读对应的子文档或运行脚本——整份手册里没走到的分支，一个字节都不会进上下文。
+1. 第 1 层（常驻摘要）——会话启动时，Antigravity 只会把每个已挂载 Skill 的 `name`、`description` 和 `SKILL.md` 绝对路径拼成简短清单放进提示词，**完全不读正文**。哪怕一个 Skill 连带参考文档有几百 KB，平时在上下文里也就占 1~2 行（大概几十个 Token）。
+2. 第 2 层（按需展开）——当你在输入框显式敲 `/<skill-name>`，或者模型比对完你的需求后觉得某个 `description` 命中了当前任务，才会主动调用 `read_file` 读取对应的 `SKILL.md` 全文。
+3. 第 3 层（深层按需）——大块的协议文档放进 `references/`，复杂命令封装进 `scripts/`，模板放进 `resources/`，参考代码放进 `examples/`。模型只有在执行到 `SKILL.md` 里具体某一步时，才会按链接去读对应的子文档或运行脚本——整份手册里没走到的分支，一个字节都不会进上下文。
 
 拿本机 `agy v1.5.19` 内置的 `agy-customizations` 自己来做个实测（用 `wc -l -c` 量的真实字节数）：
 
@@ -110,9 +110,9 @@ metadata:
 
 三个容易写错的细节单独拎出来说：
 
-1. **`name`（必填）**：全局唯一标识，统一用小写字母加短横线（kebab-case），建议和文件夹名保持一致，敲斜杠命令或排查冲突时一眼能对上。
-2. **`description`（必填，最关键字段）**：模型决定要不要翻开这本手册，**全靠这一段话**。官方建议用**第三人称**，把三件事写透：**做什么 + 什么时候触发 + 什么时候不要用**。别写成“一个很好用的发布工具”，要写成具体的触发条件和边界。
-3. **`metadata`（可选）与相对路径链接**：部分面向 UI 展示的 Skill 会附带 `metadata` 块，比如本机内置的 `mcp-app-development/SKILL.md` 就声明了 `metadata.icon: handyman`。在正文中引用自带脚本或参考文档时，直接用标准相对路径 Markdown 链接（如 `[prepare.sh](./scripts/prepare.sh)`），模型读到 `SKILL.md` 的绝对路径后就能准确推算出脚本位置。
+1. `name`（必填）：全局唯一标识，统一用小写字母加短横线（kebab-case），建议和文件夹名保持一致，敲斜杠命令或排查冲突时一眼能对上。
+2. `description`（必填，最关键字段）：模型决定要不要翻开这本手册，**全靠这一段话**。官方建议用**第三人称**，把三件事写透：**做什么 + 什么时候触发 + 什么时候不要用**。别写成“一个很好用的发布工具”，要写成具体的触发条件和边界。
+3. `metadata`（可选）与相对路径链接：部分面向 UI 展示的 Skill 会附带 `metadata` 块，比如本机内置的 `mcp-app-development/SKILL.md` 就声明了 `metadata.icon: handyman`。在正文中引用自带脚本或参考文档时，直接用标准相对路径 Markdown 链接（如 `[prepare.sh](./scripts/prepare.sh)`），模型读到 `SKILL.md` 的绝对路径后就能准确推算出脚本位置。
 
 ---
 
@@ -139,10 +139,10 @@ Antigravity 发现 Skills 的逻辑和 Rules 一脉相承，但多了一条针�
 ![本机内置与自定义 Skills 目录及 SKILL.md 结构实测](/img/antigravity/06-skills-layout-demo.webp)
 
 可以看到四类真实来源各自归位、互不干扰：
-- **本机内置（16 个）**：位于 `~/.gemini/antigravity-cli/builtin/skills/`，覆盖定制说明、工作流编排、MCP App 开发、多智能体 Swarm 协作等；
-- **个人全局自定义**：位于 `~/.gemini/config/skills/browser-tab-group/`，只有 34 行 `SKILL.md`（2,642 字节），把查询会话标题并拼接浏览器扩展重定向 URL 的逻辑封装进了 `scripts/session-tab-url.py`——典型的“薄说明 + 重脚本”；
-- **跨工具兼容目录**：位于 `~/.agents/skills/` 下的 `code-review`（29 行）、`debug-root-cause`（30 行）、`git-commit`（25 行），全部控制在 1.2~1.7 KB 以内，平时几乎零负担；
-- **插件附带 Skills**：安装启用了本地 `abc` 插件后，`~/.gemini/config/plugins/abc/skills/` 下的 `accept`、`config`、`connect`、`copy` 四个技能自动并入可用列表，不需要手动拷贝。
+- 本机内置（16 个）位于 `~/.gemini/antigravity-cli/builtin/skills/`，覆盖定制说明、工作流编排、MCP App 开发、多智能体 Swarm 协作等；
+- 个人全局自定义位于 `~/.gemini/config/skills/browser-tab-group/`，只有 34 行 `SKILL.md`（2,642 字节），把查询会话标题并拼接浏览器扩展重定向 URL 的逻辑封装进了 `scripts/session-tab-url.py`——典型的“薄说明 + 重脚本”；
+- 跨工具兼容目录 `~/.agents/skills/` 下的 `code-review`（29 行）、`debug-root-cause`（30 行）、`git-commit`（25 行），全部控制在 1.2~1.7 KB 以内，平时几乎零负担；
+- 插件附带 Skills 在安装启用本地 `abc` 插件后自动并入：`~/.gemini/config/plugins/abc/skills/` 下的 `accept`、`config`、`connect`、`copy` 四个技能直接进入可用列表，不需要手动拷贝。
 
 ---
 
@@ -232,10 +232,10 @@ exit "$FAIL"
 把锁表分级表、大表加字段双写步骤、各数据库版本的在线 DDL 兼容说明全部放进 `references/checklist.md`。普通加个新表或小改动时，模型跑完 `verify.sh` 就结束了，根本不用读这份几百行的参考表；只有碰到高风险 DDL，才按步骤 2 把它拉进上下文。
 
 回头对照官方手册给的四条最佳实践，这个例子每一条都踩在点上：
-- **渐进披露**：主文件不到 35 行，大文档藏在 `references/`；
-- **脚本封装复杂命令**：用 `scripts/verify.sh` 固化检查逻辑，模型不用现场手搓一堆容易漏转义的正则管道；
-- **显式验收步骤**：写死退出码判断、本地 dry-run 和“未执行不得声称安全”的汇报口径；
-- **不写废话常识**：不教模型什么是 SQL、怎么用 `git diff`，只写你们团队自己的检查门禁。
+- 渐进披露——主文件不到 35 行，大文档藏在 `references/`；
+- 脚本封装复杂命令——用 `scripts/verify.sh` 固化检查逻辑，模型不用现场手搓一堆容易漏转义的正则管道；
+- 显式验收步骤——写死退出码判断、本地 dry-run 和“未执行不得声称安全”的汇报口径；
+- 不写废话常识——不教模型什么是 SQL、怎么用 `git diff`，只写你们团队自己的检查门禁。
 
 ### 5. 用 `.agents/skills.json` 做团队 Monorepo 共享
 

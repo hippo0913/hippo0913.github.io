@@ -9,7 +9,7 @@ categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 7
-description: 用 Claude Code 搭建 Go 1.22 + Gin + GORM 后端的完整工作流示范：从写 CLAUDE.md 到分层骨架、CRUD API、JWT 中间件与本地联调，拆解每个环节 AI 帮了什么、人需要在哪里介入。
+description: 用 Claude Code 搭建 Go 1.22 + Gin + GORM 后端完整示范：从 CLAUDE.md、分层骨架、CRUD API 到 JWT 中间件与联调，拆解 AI 与人工介入边界。
 cover: /img/covers/claude-practice.webp
 ---
 

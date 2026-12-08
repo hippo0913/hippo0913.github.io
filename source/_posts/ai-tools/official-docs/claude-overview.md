@@ -8,7 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 2
-description: Claude Code 是 Anthropic 推出的代理式编码工具，支持终端、VS Code、JetBrains 等五种环境，可通过 curl 一行命令安装。本文精读官方 Overview 文档，帮你快速了解它的定位和集成能力。
+description: 精读 Claude Code 官方 Overview：解析 Anthropic 代理式编码工具定位，覆盖终端、VS Code、JetBrains 等五种运行环境、一行安装与核心集成能力。
 cover: /img/covers/claude-core.webp
 source_url: https://code.claude.com/docs/zh-CN/overview
 ---

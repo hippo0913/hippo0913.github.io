@@ -10,16 +10,16 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 12
-description: 拆解 Antigravity 2.0 桌面端界面结构、全局与项目级覆盖配置、与 agy CLI 的协作边界，并结合本机 Linux systemd 守护进程实测讲透 Remote Control 远程接管本地会话的配置与排错。
+description: 拆解 Antigravity 2.0 桌面端布局、全局与项目权限覆盖及 CLI 协作边界，结合 Linux systemd 实测讲透 Remote Control 远程接管配置与排错。
 cover: /img/antigravity/12-desktop-remote-cover.webp
 ---
 
 前面十一篇几乎都在终端里敲 `agy` CLI，你可能已经顺手到离不开命令行了。但真正把 Agent 用进日常开发后，很快会冒出两个纯终端很难伺候的场景：
 
 - **同时盯着三四个仓库跑长任务**：一边在项目 A 跑单测修复，一边在项目 B 做重构调研，一边还在等项目 C 的定时巡检吐报告。开一堆 tmux 窗格来回切，看 diff 和点审批都很费劲；
-- **人临时离开工位，但任务还在本机跑着**：下楼买杯咖啡、通勤坐地铁，或者晚上回家想起白天在公司电脑跑的迁移脚本卡在某一步审批了——难道为了点一下“允许执行”专门连 VPN 再开远程桌面？
+- **人临时离开工位，但任务还在本机跑着**：下楼买杯咖啡、通勤坐地铁，或者晚上回家想起公司电脑跑的迁移脚本卡在某一步审批了。难道为了点一下“允许执行”，还要专门连 VPN 再开远程桌面？
 
-Antigravity 2.0 桌面端和 Remote Control 远程控制就是为这两件事补位的。这篇对齐官方 Antigravity 2.0 手册与本机 Linux 下 `agy v1.5.19` 的实测记录，把桌面端界面结构、全局与项目级权限覆盖，以及本机远程守护进程的启动与 systemd 排错一次讲透。
+Antigravity 2.0 桌面端和 Remote Control 远程控制就是为这两件事补位的。这篇对齐官方 Antigravity 2.0 手册与本机 Linux 下 `agy v1.5.19` 的实测记录。下文把桌面端界面结构、全局与项目级权限覆盖，以及本机远程守护进程的启动与 systemd 排错一次讲透。
 
 <!-- more -->
 
@@ -29,7 +29,7 @@ Antigravity 2.0 桌面端和 Remote Control 远程控制就是为这两件事补
 
 ## 一、有了 `agy` CLI，为什么还需要 Antigravity 2.0 桌面端
 
-Antigravity 2.0 是一个独立于 IDE 的桌面 Electron 应用，设计定位并不是“把 CLI 套一层壳”，而是把**多项目会话编排、可视化权限审批、定时任务调度、自定义扩展管理、MCP Apps 侧边视图与多模态输入**收进同一个工作台。
+Antigravity 2.0 是一个独立于 IDE 的桌面 Electron 应用，设计定位并不是“把 CLI 套一层壳”。它把**多项目会话编排、可视化权限审批、定时任务调度、自定义扩展管理、MCP Apps 侧边视图与多模态输入**收进了同一个工作台。
 
 它和 `agy` CLI 并不是二选一，而是同一套配置底座上的两种前端形态：
 
@@ -72,15 +72,15 @@ Antigravity 2.0 是一个独立于 IDE 的桌面 Electron 应用，设计定位�
 
 中间主画布承担对话、计划确认和执行过程展示，日常最常用的是三个输入快捷机制：
 
-- `/` **斜杠命令菜单**：输入 `/` 弹出内置工作流和自定义命令列表，每条命令旁边都会带简短说明，像 `/plan`、`/grill-me`、`/boost`、`/schedule` 都不用死记拼写，选中就能直接拉起对应流程或专属子代理；
-- `@` **上下文引用**：输入 `@` 唤出引用菜单，可以精准挂载五类上下文——本地文件与目录、历史对话记录、当前终端会话输出、特定 Rule 文件（尤其是 `trigger: manual` 的手动规则），以及具体的 MCP Server 或工具；
-- **媒体拖放与粘贴**（Media Uploads）：直接把报错截图、设计稿、日志文本或 PDF 拖进输入框，或者截完图直接 `Ctrl+V` 粘贴，系统会把上传的媒体直接附带为当前这轮对话的多模态上下文。
+- `/` **斜杠命令菜单**：输入 `/` 弹出内置工作流和自定义命令列表，每条命令旁边都会带简短说明。像 `/plan`、`/grill-me`、`/boost`、`/schedule` 都不用死记拼写，选中就能直接拉起对应流程或专属子代理；
+- `@` **上下文引用**：输入 `@` 唤出引用菜单，可以精准挂载五类上下文。涵盖本地文件与目录、历史对话记录、当前终端会话输出、特定 Rule 文件（尤其是 `trigger: manual` 的手动规则），以及具体的 MCP Server 或工具；
+- **媒体拖放与粘贴**（Media Uploads）：直接把报错截图、设计稿、日志文本或 PDF 拖进输入框，或者截完图直接 `Ctrl+V` 粘贴。系统会把上传的媒体直接附带为当前这轮对话的多模态上下文。
 
 ### 3. 辅助面板（Side Pane / Aux Pane）
 
 右侧辅助面板是桌面端和纯终端拉开体验差距的另一块区域。在第 8 篇聊 MCP Apps 时提过 `aux_pane`：MCP 工具渲染出来的交互表单、架构预览、图表、Artifact 产物文档以及代码文件预览，都会停靠在右侧展开。
 
-这样一来，工作流就变成了“左侧发指令并跟踪步骤，右侧对照渲染结果或代码 diff 审阅”，不用在终端输出和外部浏览器标签页之间反复切窗。
+这样一来，工作流就变成了“左侧发指令并跟踪步骤，右侧对照渲染结果或代码 diff 审阅”。你不再需要在终端输出和外部浏览器标签页之间反复切窗。
 
 ---
 
@@ -127,7 +127,7 @@ Antigravity 2.0 是一个独立于 IDE 的桌面 Electron 应用，设计定位�
 | 个人实验 / 博客仓库 | 开启沙盒，`proceed-in-sandbox` | 出区 `ask` / 联网 `allow` | 放行 `npm run build`、`pytest` 等常用命令 |
 | 公司核心生产仓库 | 强制开启，`strict` | 出区 `deny` / 联网 `deny` | 显式拒绝读取 `.env*`、`~/.ssh` 与生产部署脚本 |
 
-把这层边界在项目级定死之后，下面要讲的 Remote Control 远程审批才能真正用得踏实——即便在手机小屏上点放行，你心里也清楚 Agent 绝对碰不到工作区之外的敏感文件，也发不出未授权外网请求。
+把这层边界在项目级定死之后，下面要讲的 Remote Control 远程审批才能真正用得踏实。即便在手机小屏上点放行，你心里也清楚 Agent 绝对碰不到工作区之外的敏感文件，也发不出未授权外网请求。
 
 ---
 
@@ -135,7 +135,7 @@ Antigravity 2.0 是一个独立于 IDE 的桌面 Electron 应用，设计定位�
 
 很多开发者第一次听说远程跑 Coding Agent，下意识会联想到云端沙盒（把仓库 push 到远端容器，重新拉依赖、配环境变量再跑）。但 **Remote Control 的原理和云端沙盒完全不同**。
 
-它不会把你的代码搬到云端重新搭环境，而是通过 **Google 账号认证的加密中继隧道**，让你在手机或异地电脑的浏览器打开 `antigravity.google.com`，直接连接、查看、指挥并审批**正跑在你本机工位电脑或开发服务器上的真实 Antigravity 会话**。
+它不会把你的代码搬到云端重新搭环境，而是通过 **Google 账号认证的加密中继隧道**建立连接。你在手机或异地电脑的浏览器打开 `antigravity.google.com`，就能直接查看、指挥并审批**正跑在你本机工位电脑或开发服务器上的真实 Antigravity 会话**。
 
 整条连接链路如下：
 
@@ -165,7 +165,7 @@ flowchart LR
 2. 同页面务必勾选 **Prevent Sleep**（Keep computer awake，防止休眠）与 **Run in background**（后台运行），避免合盖或锁屏后整台机器睡死；
 3. 打开 **Notifications** 通知开关，确保 Agent 跑完长任务或停在命令审批节点时，能第一时间收到推送提醒。
 
-配完之后，在手机或另一台电脑浏览器登录同一个 Google 账号访问 `antigravity.google.com`，就能在实例列表里看到这台宿主机，点进去继续发消息、看实时流式输出或点击 Approve / Deny。
+配完之后，在手机或另一台电脑浏览器登录同一个 Google 账号访问 `antigravity.google.com`，就能在实例列表里看到这台宿主机。点进去即可继续发消息、看实时流式输出或点击 Approve / Deny。
 
 ### 路径 B：本机 Linux `agy v1.5.19` CLI 守护进程实测
 
@@ -235,14 +235,14 @@ journalctl --user -u antigravity-cli-daemon.service -n 50
 {% endnote %}
 
 {% note info %}
-**延伸实战**：如果你主要在 Linux 终端里开多窗口跑 `agy` CLI，同时想把 `antigravity-cli-daemon.service` 常驻托管、SSH 复用桌面 Keyring 与多会话桌面通知/标题状态灯串起来，可以参考 [工程化实战 #1：`agyr` 启动器、项目隔离与多会话状态通知](/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/)。
+**延伸实战**：如果你主要在 Linux 终端里开多窗口跑 `agy` CLI，想把 `antigravity-cli-daemon.service` 常驻托管、SSH 复用桌面 Keyring 与多会话桌面通知/标题状态灯串起来；可以参考 [工程化实战 #1：`agyr` 启动器、项目隔离与多会话状态通知](/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/)。
 {% endnote %}
 
 ---
 
 ## 五、长跑后台与远程会话后的本地磁盘清理
 
-把桌面端和 Remote Control 用顺之后，你会发现自己开会话的频率明显变高——定时巡检每天吐记录、远程随时新开一条排查线程，几周下来本地磁盘里会攒出一堆历史轨迹和工具日志。
+把桌面端和 Remote Control 用顺之后，你会发现自己开会话的频率明显变高。定时巡检每天吐记录、远程随时新开一条排查线程，几周下来本地磁盘里会攒出一堆历史轨迹和工具日志。
 
 `agy` 内置了 `conversations` 子命令专门管这事，建议每隔一两周顺手清一次：
 

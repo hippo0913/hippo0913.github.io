@@ -16,12 +16,12 @@ cover: /img/antigravity/adv-06-cover.webp
 
 前五篇把 `agyr` 启动器、MCP 懒加载、Chrome 多会话标签护栏，以及一套私有环境备份库都跑顺了。但把这套体系真正铺开到「**日常开发机 + 无桌面 Linux 云主机 + 多个并行业务仓**」之后，很快又冒出四个更偏向团队与多机治理的新问题：
 
-1. **规范全靠“嘴说”总有漏网之鱼**：明明在 `AGENTS.md` 里写清了“博客禁止 `git add .`、禁止泄露本机路径和内网 IP、Go 代码提交前跑架构校验与 `gofmt`”，可一旦多会话赶工，Agent 还是偶尔直接结束回合、把带瑕疵的改动留给下一轮人肉兜底。
+1. **规范全靠“嘴说”总有漏网之鱼**：明明在 `AGENTS.md` 里写清了“博客禁止 `git add .`、禁止泄露本机路径和内网 IP、Go 代码提交前跑架构校验与 `gofmt`”。可一旦多会话赶工，Agent 还是偶尔直接结束回合，把带瑕疵的改动留给下一轮人肉兜底。
 2. **全局配置一大坨，跨机同步开始打架**：开发机需要 Chrome DevTools MCP 和公司内网 Jira MCP，但无桌面云主机既没有浏览器也没有内网 VPN。以前所有 Hook、Skill 和 MCP 都堆在全局 `~/.gemini/config/hooks.json` 和 `mcp_config.json` 里，一同步就全量覆盖，每次在云主机还原完还得手工注释。
 3. **重度跑任务时对配额消耗没有体感**：只看 `/usage` 瞬时余量很难判断当前任务烧配额有多快、还要多久触底；但又绝不想安装来路不明的闭源监控或持续消耗 token 的后台 Agent。
 4. **想摸底官方 Sidecar 机制，又怕常驻空转**：Sidecar 能在后台监听会话，但到底适不适合 CLI 场景、怎么做到零 token 消耗，必须用最小样板实测而不是拍脑袋。
 
-这篇记录我把整套 AGY 环境升级到「**项目级极速门禁 + 原生三插件拆分 + 跨机按需启停**」，并对**配额观测与 Sidecar 机制做实测评估与取舍**的完整过程和踩过的真坑。
+这篇记录我把整套 AGY 环境升级到「**项目级极速门禁 + 原生三插件拆分 + 跨机按需启停**」的完整过程。同时附上对**配额观测与 Sidecar 机制的实测评估与取舍**，以及踩过的真坑。
 
 <!-- more -->
 
@@ -31,7 +31,7 @@ cover: /img/antigravity/adv-06-cover.webp
 
 ## 一、项目级极速质量门禁：只查增量，绝不拖慢回合
 
-在项目里落地 `.agents/hooks.json` 时，第一条铁律是**克制耗时**：`Stop` Hook 每次在 Agent 准备结束回答时都会触发，如果往里面塞全量单元测试或 `hexo generate`，每次对话结尾硬卡十几秒，不出三天你就会自己把它删掉。
+在项目里落地 `.agents/hooks.json` 时，第一条铁律是**克制耗时**。`Stop` Hook 每次在 Agent 准备结束回答时都会触发；如果往里面塞全量单元测试或 `hexo generate`，每次对话结尾硬卡十几秒，不出三天你就会自己把它删掉。
 
 因此我给两个高频仓库定下的死指标是：**只检查 `git status` 里的增量变更文件，总耗时压在 1 秒以内**。
 
@@ -39,7 +39,7 @@ cover: /img/antigravity/adv-06-cover.webp
 
 博客仓（Hexo + Butterfly）配置了 `PreToolUse` + `Stop` 两道轻量门禁，由同一个 `.agents/hooks/blog-guard.py` 分发：
 
-- **`PreToolUse`（`run_command`）**：用 Python `shlex` 把命令行按 `;` / `&&` / `|` 拆成独立命令段，只检查真实执行的命令头与参数——精确拦截 `git add .` / `-A` / `--all`（防止把草稿或无关未跟踪文件一锅端暂存）和 `hexo server` / `npm run server`，同时避免把 `git commit -m "ban git add ."` 这种字符串误杀。
+- **`PreToolUse`（`run_command`）**：用 Python `shlex` 把命令行按 `;` / `&&` / `|` 拆成独立命令段，只检查真实执行的命令头与参数。这能精确拦截 `git add .` / `-A` / `--all`（防止把草稿或无关未跟踪文件一锅端暂存）和 `hexo server` / `npm run server`，同时避免误杀 `git commit -m "ban git add ."` 这种字符串。
 - **`Stop`（增量内容质检）**：只扫描当前有改动或未跟踪的 `source/_posts/**/*.md`，四项全查实测 **36ms**：
   1. 必填 frontmatter（`title`、`date`、`categories`）是否齐全；
   2. 是否误用了当前主题不兼容的短代码标签；
@@ -123,7 +123,7 @@ def inspect_current_turn(payload: dict) -> tuple[bool, bool, bool]:
 
 ## 二、先做 5 秒探针实验，再把全局配置拆成三个原生插件
 
-理顺项目级门禁后，下一个痛点就是全局 `~/.gemini/config/` 的“大杂烩”：Hook、Skill、MCP 全混在顶层配置文件里，想在无桌面云主机上关掉 Chrome 和 Jira，只能手动改 JSON，下次同步又被覆盖。
+理顺项目级门禁后，下一个痛点就是全局 `~/.gemini/config/` 的“大杂烩”。Hook、Skill、MCP 全混在顶层配置文件里；想在无桌面云主机上关掉 Chrome 和 Jira，只能手动改 JSON，下次同步又被覆盖。
 
 AGY 原生支持目录式插件（`~/.gemini/config/plugins/<plugin-name>/`），每个插件自带 `plugin.json`、`hooks.json`、`mcp_config.json` 和 `skills/`，并且可以用 `agy plugin enable/disable <name>` 一键开关。
 
@@ -222,7 +222,7 @@ flowchart LR
 - `agy-usage` 并不常驻在当前终端界面里，后台每 5 分钟拉起一次 `agy -p /usage`（单次约 1.9s CPU）唯一的价值，是为了攒连续曲线和 `Rate/h` 耗尽预测；
 - 而我日常只在乎“当前还剩多少余量”，在会话里直接敲原生 `/usage` 甚至更快，完全不需要一个后台轮询任务替我攒历史报表。
 
-想清楚这点后，果断执行 `agy-usage uninstall-timer` 并卸载清理二进制与数据目录，回归原生 `/usage`——**如果你确实需要画周/月配额趋势曲线或接入 Waybar/tmux 状态栏，它是个干净安全的好工具；如果只是偶尔看一眼余量，没必要留后台轮询。**
+想清楚这点后，果断执行 `agy-usage uninstall-timer` 并卸载清理二进制与数据目录，回归原生 `/usage`。**如果你确实需要画周/月配额趋势曲线或接入 Waybar/tmux 状态栏，它是个干净安全的好工具；如果只是偶尔看一眼余量，没必要留后台轮询。**
 
 ### 4.2 只读 Sidecar 样板：跑通全链路后保持默认停用
 
@@ -239,7 +239,7 @@ flowchart LR
 - [x] **项目级门禁**：博客仓 `PreToolUse` 精确拦截 `git add .`，`Stop` 增量质检 36ms；代码仓 4 项增量检查 < 0.9s；`transcriptPath` 扫描将拦截上限锁死为每轮 1 次，纯只读问答 0 误拦；
 - [x] **三插件重构**：`hippo-core`、`hippo-desktop-chrome`、`hippo-work-jira` 全部通过 `agy plugin validate --strict`（0 警告），旧全局 `hooks.json` 与 `mcp_config.json` 清空，全新会话 0 重复加载；
 - [x] **跨机按需启停**：`manifest.json` 加上 `"plugins"` 到 `strip_keys` 后，云主机 `disable` 桌面与内网两套插件，重跑 `sync.py pull/restore` 开关持久化无回退；
-- [x] **克制评估与零空转**：`agy-usage` 审源码并跑通全链路后因非刚需已彻底卸载清理，只读 Sidecar 样板跑通后默认停用且不推云主机，后台零多余轮询进程。
+- [x] **克制评估与零空转**：`agy-usage` 审源码并跑通全链路后，因非刚需已彻底卸载清理；只读 Sidecar 样板跑通后默认停用且不推云主机，后台零多余轮询进程。
 
 ---
 
@@ -250,7 +250,7 @@ flowchart LR
 - **仓库级规范交给 `<1s` 的 `.agents/hooks.json`**，用 `transcriptPath` 兜底防死循环和只读误拦；
 - **个人通用能力按运行环境拆成独立原生插件**，告别巨石配置和家目录硬编码；
 - **多机差异收口到 `strip_keys` 与 `agy plugin disable`**，一份备份仓同时伺候桌面开发机和无桌面云主机；
-- **对一切后台常驻组件保持克制**：先审源码、实测边界，没有真实高频刚需就果断停用或卸载，不为了“折腾完整”给机器塞满无意义的后台任务。
+- **对一切后台常驻组件保持克制**：先审源码、实测边界，没有真实高频刚需就果断停用或卸载。不要为了“折腾完整”，给机器塞满无意义的后台任务。
 
 ---
 

@@ -10,11 +10,11 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 5
-description: 对齐 Antigravity 官方 rules 手册与本地实测：拆解 AGENTS.md / GEMINI.md / .agents/rules/ 向上遍历规则、触发模式、24 KB 单文件上限与 20,000 Token 预算降级机制，以及多工具仓库共存写法。
+description: 拆解 Antigravity 规则体系：AGENTS.md 与 .agents/rules/ 遍历优先级、触发模式、24 KB 截断、20,000 Token 降级及多工具共存写法。
 cover: /img/antigravity/05-rules-budget-cover.webp
 ---
 
-很多人给项目写 Agent 规则，第一步就是往仓库根目录丢一个 `AGENTS.md`，然后越写越长：代码风格、Git 规范、前端组件约定、后端迁移脚本、上线检查清单全塞在一个 500 行的文件里。
+很多人给项目写 Agent 规则，第一步就是往仓库根目录丢一个 `AGENTS.md`，然后越写越长。代码风格、Git 规范、前端组件约定、后端迁移脚本、上线检查清单全塞在一个 500 行的文件里。
 
 用一阵就会发现两个很隐蔽的问题：
 
@@ -41,15 +41,15 @@ Antigravity 不会全盘扫描你的磁盘，而是按固定的目录约定发�
 
 有几个容易踩的目录细节需要留意：
 
-1. **目录名兼容**：仓库级配置目录推荐统一用 `.agents/`，系统同时也向后兼容 `.agent/`、`_agents/` 和 `_agent/`（部分老文档还会写 `~/.gemini/GEMINI.md` 或 `~/.gemini/AGENTS.md`，新版本建议收口到 `~/.gemini/config/` 下）。
-2. **向上遍历到仓库根**：假设你的 Git 根目录在 `repo/`，你在 `repo/services/billing/` 下启动 `agy`，系统会从当前工作目录（CWD）一路向上爬到包含 `.git` 的仓库根目录，沿途每一层的 `AGENTS.md`、`GEMINI.md` 和 `.agents/rules/` 都会被收集进来。
-3. **跨层叠加、近者优先**：子目录规则不会清空父目录或全局规则，而是叠加生效；只有两条规则直接冲突时，按下面这条优先级顺序裁决（从高到低）：
+1. 目录名兼容——仓库级配置目录推荐统一用 `.agents/`，系统同时也向后兼容 `.agent/`、`_agents/` 和 `_agent/`（部分老文档还会写 `~/.gemini/GEMINI.md` 或 `~/.gemini/AGENTS.md`，新版本建议收口到 `~/.gemini/config/` 下）。
+2. 向上遍历到仓库根——假设你的 Git 根目录在 `repo/`，在 `repo/services/billing/` 下启动 `agy` 时，系统会从当前工作目录（CWD）一路向上爬到包含 `.git` 的仓库根目录。沿途每一层的 `AGENTS.md`、`GEMINI.md` 和 `.agents/rules/` 都会被收集进来。
+3. 跨层叠加、近者优先——子目录规则不会清空父目录或全局规则，而是叠加生效；只有两条规则直接冲突时，按下面这条优先级顺序裁决（从高到低）：
    1. **工作区目录层级**（越靠近 CWD 的目录优先级越高，一路向上到仓库根）；
    2. **工作区显式声明配置**（如 `.agents/rules.json`、`skills.json`、`plugins.json`）；
    3. **全局自动发现**（`~/.gemini/config/`）；
    4. **内置定制项**（随客户端打包、按名称挂载的内置 Plugin 规则）；
    5. **全局显式声明配置**（全局 JSON 清单里手动注册的路径）。
-4. **按真实文件路径去重**：如果同一份规则文件被多条路径扫到（比如做过软链接，或者同时命中了多个触发条件），Antigravity 会按解析后的真实文件路径（realpath）去重，单轮对话里**绝不会重复注入两次**。
+4. 按真实文件路径去重。如果同一份规则文件被多条路径扫到（比如做过软链接，或同时命中多个触发条件），Antigravity 会按真实路径（realpath）去重，单轮对话里**绝不会重复注入两次**。
 
 整条发现与注入链路可以用下面这张图串起来：
 
@@ -138,7 +138,7 @@ description: 修改数据库表结构、编写或审查 SQL migration 脚本时�
 
 加载规则时，系统会自动把目标文件的内容**内联展开**到当前规则里。
 
-另外，如果你的共享规则仓库不在默认的 `.agents/rules/` 下（比如放在 monorepo 顶层的 `tools/agent-rules/`），可以在 `.agents/rules.json` 里用与 `skills.json` 相同的清单结构显式声明路径，配合 `entries`、`inherits`、`include_only` 和 `exclude` 做筛选与继承，团队成员 `git pull` 之后直接生效，不用手写拷贝脚本。
+另外，如果你的共享规则仓库不在默认的 `.agents/rules/` 下（比如放在 monorepo 顶层的 `tools/agent-rules/`），可以在 `.agents/rules.json` 里用与 `skills.json` 相同的清单结构显式声明路径。配合 `entries`、`inherits`、`include_only` 和 `exclude` 做筛选与继承，团队成员 `git pull` 之后就能直接生效，不用手写拷贝脚本。
 
 ---
 
@@ -148,9 +148,9 @@ description: 修改数据库表结构、编写或审查 SQL migration 脚本时�
 
 ### 1. 单文件上限：24 KB（24,000 bytes）
 
-- **计算口径**：不是只看当前 `.md` 文件本身的大小，而是**展开所有 `@[label](path)` 引用之后的最终总字节数**。
-- **超限行为**：超过 `24,000` 字节后，系统会在**行边界**做静默截断，后面的内容根本不会进入上下文。
-- **中文注意**：UTF-8 编码下一个汉字占 3 字节。换算下来，纯中文规则文件写到 **7,500–8,000 字**就已经逼近 24 KB 红线；如果你在里面又用 `@[label](path)` 引了一份 15 KB 的设计文档，主规则末尾大概率已经被切掉了。
+- 计算口径不是只看当前 `.md` 文件本身的大小，而是**展开所有 `@[label](path)` 引用之后的最终总字节数**。
+- 超过 `24,000` 字节后，系统会在**行边界**做静默截断，后面的内容根本不会进入上下文。
+- UTF-8 编码下一个汉字占 3 字节。换算下来，纯中文规则文件写到 **7,500–8,000 字**就已经逼近 24 KB 红线；如果你在里面又用 `@[label](path)` 引了一份 15 KB 的设计文档，主规则末尾大概率已经被切掉了。
 
 发版或提交大改动前，随手用 `wc -c` 扫一眼就能避开截断：
 
@@ -164,9 +164,9 @@ wc -l -c ~/.gemini/config/AGENTS.md ./AGENTS.md ./.agents/rules/*.md 2>/dev/null
 
 这里有三个设计细节非常关键：
 
-1. **和 Skills / MCP 预算彻底隔离**：这 20,000 Token 是 Rules 专属配额，不和 Skills、Workflows、Subagents、MCP 工具的定制元数据抢名额。
-2. **超预算不是硬丢弃，而是“降级为路径指针”**：当常驻规则总量超过 20,000 Token 时，超出部分的规则不会被直接删掉，而是从“完整内联文本”**降级成一条文件路径指针**放进提示词里。模型知道有这么一份规则文件，需要时自己调 `read_file` 去读。
-3. **内置 Plugin 规则豁免计费**：随客户端一起分发的内置插件自带规则（例如内置 `swarm` 插件附带的协作规则）不计入这 20,000 Token 预算，始终完整内联。
+1. 与 Skills / MCP 预算彻底隔离——这 20,000 Token 是 Rules 专属配额，不和 Skills、Workflows、Subagents、MCP 工具的定制元数据抢名额。
+2. 超预算不是硬丢弃，而是“降级为路径指针”。当常驻规则总量超过 20,000 Token 时，超出部分的规则不会被直接删掉，而是从“完整内联文本”**降级成一条文件路径指针**放进提示词里。模型知道有这么一份规则文件，需要时自己调 `read_file` 去读。
+3. 内置 Plugin 规则豁免计费——随客户端一起分发的内置插件自带规则（例如内置 `swarm` 插件附带的协作规则）不计入这 20,000 Token 预算，始终完整内联。
 
 {% note info %}
 **虽然超预算会降级而不是丢失，但不要指望靠降级兜底。** 一旦你的高频规则被挤成指针，模型每轮都要多花一次思考判断是否需要 `read_file`，不仅多跑一轮工具调用，还很容易在赶进度时直接漏看。实战里建议把**所有常驻规则加起来的体积控制在 3,000–5,000 Token 以内**（中文约 2,000–3,500 字），其余全部拆成 `glob`、`model_decision` 或干脆做成 Skill。
@@ -226,8 +226,8 @@ wc -l -c ~/.gemini/config/AGENTS.md ./AGENTS.md ./.agents/rules/*.md 2>/dev/null
 | 完全分离 | `CLAUDE.md` 留给 Claude Code，AGY 规则拆到 `.agents/rules/*.md` | 能充分利用 `glob` / `model_decision` 触发器，按文件类型精细加载 | 仓库基本信息若两边各写一份，后续改命令时容易漂移 |
 
 我自己在个人仓库和团队仓库的做法稍有区别：
-- **纯 Linux/macOS 个人项目**：核心仓库规则很简单（100 行以内）时，直接以 `AGENTS.md` 为唯一真源，必要时软链到 `CLAUDE.md` 最省心；
-- **多人协作或复杂项目**：把公共的架构约定、构建测试命令收进 `docs/agent-common.md`，根目录 `AGENTS.md` 和 `CLAUDE.md` 只做 10 行以内的薄入口，同时把前端、后端、SQL 迁移这类细粒度规范全部拆到 `.agents/rules/*.md` 用 `glob` 触发。
+- 纯 Linux/macOS 个人项目若核心规则很简单（100 行以内），直接以 `AGENTS.md` 为唯一真源，必要时软链到 `CLAUDE.md` 最省心；
+- 多人协作或复杂项目建议把公共架构约定、构建测试命令收进 `docs/agent-common.md`，根目录 `AGENTS.md` 和 `CLAUDE.md` 只做 10 行以内的薄入口。前端、后端、SQL 迁移这类细粒度规范全部拆到 `.agents/rules/*.md` 用 `glob` 触发。
 
 ---
 
@@ -244,7 +244,7 @@ wc -l -c ~/.gemini/config/AGENTS.md ./AGENTS.md ./.agents/rules/*.md 2>/dev/null
 4. **在全局 `~/.gemini/config/AGENTS.md` 里写死项目专属命令**
    把“提交前必须跑 `yarn build`”或“所有测试用 `pytest -n auto`”写进全局规则，等你切去写一个 Go 服务或写文档时，模型就会满仓库找不存在的 `yarn` 或 `pytest`。全局规则只留**与语言、框架、仓库无关的通用工作习惯**，具体命令全部下沉到项目根目录。
 5. **把必须 100% 拦死的硬红线只写在 Rule 里**
-   Rule 本质上还是 Prompt 层的**软约束**——模型上下文长了、任务复杂了，依然有小概率走神或误判。像“绝对禁止执行 `rm -rf`”“绝对禁止读取 `~/.ssh` 或 `.env`”“绝对禁止直接 `git push --force`”这种不能靠模型自觉兜底的硬红线，不要只靠在 `AGENTS.md` 里打十个感叹号，必须配在 `settings.json` 的 `permissions.deny`、终端沙盒，或者 `.agents/hooks.json` 的 `PreToolUse` 钩子里从执行层直接拦死。
+   Rule 本质上还是 Prompt 层的**软约束**——模型上下文长了、任务复杂了，依然有小概率走神或误判。像“绝对禁止执行 `rm -rf`”“绝对禁止读取 `~/.ssh` 或 `.env`”“绝对禁止直接 `git push --force`”这类硬红线，不能靠模型自觉兜底，也别只靠在 `AGENTS.md` 里打十个感叹号。务必把它们配进 `settings.json` 的 `permissions.deny`、终端沙盒，或者 `.agents/hooks.json` 的 `PreToolUse` 钩子里，从执行层直接拦死。
 
 ---
 

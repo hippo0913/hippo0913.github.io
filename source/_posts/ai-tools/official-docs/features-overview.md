@@ -8,7 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 26
-description: Claude Code 内置工具覆盖大多数编码任务，但你还可以通过 CLAUDE.md、Skills、Subagents、MCP、Hooks、Plugins 等扩展层来定制它。本文帮你理清 7 大扩展功能的作用、区别、优先级和上下文成本。
+description: 精读 Claude Code 扩展架构：理清 CLAUDE.md、Skills、Subagents、MCP、Hooks、Plugins 等七大扩展的定位、区别、优先级与上下文成本。
 cover: /img/covers/claude-core.webp
 source_url: https://code.claude.com/docs/zh-CN/features-overview
 ---
@@ -223,12 +223,12 @@ skills:
 
 给新手的建议，按需添加，不要一口气全上：
 
-1. **先从 CLAUDE.md 开始**：把项目最核心的约定写进去（包管理器、构建命令、目录结构）
-2. **遇到重复任务时加 Skill**：经常要做的代码审查、部署流程，做成可调用的 Skill
-3. **需要外部数据时加 MCP**：想让 Claude 查数据库、发 Slack、控制浏览器
-4. **要自动化时加 Hook**：保存后自动 lint、提交前自动跑测试
-5. **需要隔离或并行时用 Subagent**：大量文件搜索、多任务并行
-6. **复杂协作用 Agent team**：多角色审查、竞争假设验证
+1. 先从 `CLAUDE.md` 起步，把包管理器、构建命令和目录结构等最核心的项目约定写进去
+2. 遇到高频重复任务时再补 Skill，把常用的代码审查、部署流程封装成可调用入口
+3. 需要访问外部数据或服务时接入 MCP，例如查数据库、发 Slack 或控制浏览器
+4. 需要确定性自动化时配置 Hook，比如文件保存后自动 lint、提交前自动跑测试
+5. 面对大量文件搜索或多任务并行时交给 Subagent，把冗长中间输出隔离在独立上下文里
+6. 遇到多角色审查、竞争假设验证等复杂协作任务，再启用 Agent team
 
 ---
 

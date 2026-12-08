@@ -8,7 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 9
-description: Skills 是 Claude Code 的模块化能力扩展机制，通过 SKILL.md 文件定义，Claude 自动识别或用户手动调用。本文详解创建流程、Frontmatter 配置、参数传递、动态上下文注入和 Subagent 隔离运行。
+description: 精读 Claude Code Agent Skills：详解 SKILL.md 定义与自动触发机制、Frontmatter 配置、参数传递、动态上下文注入及 Subagent 隔离运行。
 cover: /img/covers/claude-extensions.webp
 source_url: https://code.claude.com/docs/zh-CN/skills
 ---

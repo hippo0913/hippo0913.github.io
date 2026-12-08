@@ -14,7 +14,7 @@ cover: /img/ubuntu-gnome/01-blur-cover.webp
 
 > hippo：之前写过一篇入门向的 [Ubuntu 22.04 GNOME 桌面环境配置指南](/2026/04/02/linux-tools/gnome-setup/)，把 Extension Manager、User Themes 和常用 `gsettings` 跑通了。但这套默认蓝灰桌面用久了总觉得少了点整体感——于是干脆把主力机和辅助开发机一起拉来做了一套**暗色磨砂玻璃（Dark Frosted Glass）+ 日落海岛冷暖过渡**的全链路工程化改造。
 
-本篇是整个工作站搭建系列的第 **2** 篇（全链路进阶第 1 篇），先把桌面的视觉地基打牢：做好一键备份回滚机制，配齐 GTK / Shell / 图标 / 光标与悬浮 Dock，用零常驻进程的 GNOME 原生 XML 实现昼夜动态壁纸，调通跨版本的 `Blur my Shell`，最后硬核排查并定量解决最让人强迫症发作的坑——**同屏打开单栏 Nautilus 和双栏 Nemo 时，毛玻璃透明度明显不一致**。
+本篇是整个工作站搭建系列的第 **2** 篇（全链路进阶第 1 篇），先把桌面的视觉地基打牢：做好一键备份回滚机制，配齐 GTK / Shell / 图标 / 光标与悬浮 Dock。接着用零常驻进程的 GNOME 原生 XML 实现昼夜动态壁纸，调通跨版本的 `Blur my Shell`。最后硬核排查并定量解决一个顽固细节——**同屏打开单栏 Nautilus 和双栏 Nemo 时，毛玻璃透明度明显不一致**。
 
 先交代本文涉及的两台真实测试环境（后续配置差异均以这两套基线为准）：
 
@@ -26,7 +26,7 @@ cover: /img/ubuntu-gnome/01-blur-cover.webp
 | 文件管理器 | Nautilus 42（GTK3）+ Nemo | Nautilus 46（GTK4 / libadwaita）+ Nemo |
 | 主力终端 | Terminator 2.1.1 | Terminator 2.1.3 |
 
-整套桌面的审美主线很简单：**白天是暖色平静海面，夜晚是蓝紫暮色海岛**；顶栏、Dock、文件管理器、终端等工具窗口统一收进深炭灰磨砂玻璃里，而浏览器与内容区保持不透明实底，兼顾颜值与长时间写代码的阅读舒适度。
+整套桌面的审美主线很简单：**白天是暖色平静海面，夜晚是蓝紫暮色海岛**；顶栏、Dock、文件管理器、终端等工具窗口统一收进深炭灰磨砂玻璃里。浏览器与内容区则保持不透明实底，兼顾颜值与长时间写代码的阅读舒适度。
 
 <!-- more -->
 
@@ -148,7 +148,7 @@ gsettings set $DOCK background-opacity 0.25
 
 ## 三、零后台进程、零 CPU 的 GNOME 原生 XML 昼夜动态壁纸
 
-很多人做昼夜动态壁纸会装第三方守护进程或写 `cron` 定时换图，其实 GNOME 的 `gnome-desktop` 底层原生就支持**时间轴 XML 壁纸**：由桌面合成器直接按系统时钟调度静态图与渐变过渡，**平时零常驻后台进程、零额外 CPU 占用**。
+很多人做昼夜动态壁纸会装第三方守护进程或写 `cron` 定时换图，其实 GNOME 的 `gnome-desktop` 底层原生就支持**时间轴 XML 壁纸**。它由桌面合成器直接按系统时钟调度静态图与渐变过渡，**平时零常驻后台进程、零额外 CPU 占用**。
 
 我们在 `~/Pictures/Wallpapers/Sunset/` 下放两张同场景冷暖壁纸：
 - `sunset-calm-sea.jpg`：白天使用的暖色平静海面；
@@ -203,7 +203,7 @@ gsettings set $DOCK background-opacity 0.25
 
 这四段时长加起来正好构成严格的 24 小时闭环：`41400.0 + 3600.0 + 39600.0 + 1800.0 = 86400.0` 秒。
 - `<starttime>` 定在过去某一天的 `06:00:00`，GNOME 会用当前时间减去起点再对 86400 取模，自动落入对应的时段。
-- `<transition type="overlay">` 表示在过渡窗口期内，由合成器按已过时间比例线性混合 `<from>` 与 `<to>` 两张纹理——每天傍晚 17:30 到 18:30 写着写着代码，你会发觉窗外的海面不知不觉从暖金渐变成了深邃的暮色蓝紫。
+- `<transition type="overlay">` 表示在过渡窗口期内，由合成器按已过时间比例线性混合 `<from>` 与 `<to>` 两张纹理。每天傍晚 17:30 到 18:30 写着写着代码，你会发觉窗外的海面不知不觉从暖金渐变成了深邃的暮色蓝紫。
 
 应用到桌面时，务必同时设置 `picture-uri` 和 `picture-uri-dark`（在 `prefer-dark` 暗色模式下，GNOME 只读取 `picture-uri-dark`）：
 
@@ -224,7 +224,7 @@ gsettings set org.gnome.desktop.background picture-options 'zoom'
 
 ### 为什么必须走白名单（`enable-all=false`）而排除浏览器？
 
-开应用窗口模糊时，千万别顺手把「模糊全部窗口（`enable-all`）」打开。实测只要对所有窗口生效，Chrome / Firefox、看图工具、视频播放器全会被一起降透——白底文档透出暖色海面，暗场视频透出桌面图标，既伤眼又干扰色彩判断。
+开应用窗口模糊时，千万别顺手把「模糊全部窗口（`enable-all`）」打开。实测只要对所有窗口生效，Chrome / Firefox、看图工具、视频播放器全会被一起降透。结果就是白底文档透出暖色海面，暗场视频透出桌面图标，既伤眼又干扰色彩判断。
 
 合理的工程边界是：**只对文件管理器、终端和系统工具类窗口开磨砂**，浏览器和 IDE 保持实底清晰显示。这是我双机长期验证后的精准白名单：
 
@@ -271,16 +271,16 @@ dconf write /org/gnome/shell/extensions/blur-my-shell/applications/dynamic-opaci
 ```
 
 {% note info %}
-**为什么 22.04（GNOME 42 X11 + NVIDIA）推荐直接设为 `hacks-level = 3`？** 在 `Blur my Shell` v47 中，`hacks-level=1/2` 只是用 `PaintSignals` 每隔 3 帧补刷一次，并未关闭 Mutter/Clutter 的局部裁剪重绘（上游 `gnome-shell#2857`），且新开模糊窗口时还会清掉旧窗口的补刷信号，因此在输入法候选框横向移动、终端光标闪烁等局部刷新场景下，窗口背后仍可能定格出垂直模糊竖条；`hacks-level=3` 会直接设置 `Clutter.DrawDebugFlag.DISABLE_CLIPPED_REDRAWS`，从合成器底层彻底关闭局部裁剪重绘，在**保留全部动态毛玻璃效果**的前提下根除伪影。
+**为什么 22.04（GNOME 42 X11 + NVIDIA）推荐直接设为 `hacks-level = 3`？** 在 `Blur my Shell` v47 中，`hacks-level=1/2` 只是用 `PaintSignals` 每隔 3 帧补刷一次，并未关闭 Mutter/Clutter 的局部裁剪重绘（上游 `gnome-shell#2857`），且新开模糊窗口时还会清掉旧窗口的补刷信号。因此在输入法候选框横向移动、终端光标闪烁等局部刷新场景下，窗口背后仍可能定格出垂直模糊竖条；`hacks-level=3` 会直接设置 `Clutter.DrawDebugFlag.DISABLE_CLIPPED_REDRAWS`，从合成器底层彻底关闭局部裁剪重绘，在**保留全部动态毛玻璃效果**的前提下根除伪影。
 
-**按硬件选型**：独显台式机直接用 `hacks-level=3`，额外开销很低且最干净；轻薄本或续航敏感用户若想保留 clipped redraws 省电，可保持 `hacks-level=2`，同时把高频局部刷新的终端移出 `applications` 模糊白名单（改用终端自带半透明或深色底图），顶栏按需开启静态模糊（`panel/static-blur=true`）。
+**按硬件选型**：独显台式机直接用 `hacks-level=3`，额外开销很低且最干净；轻薄本或续航敏感用户若想保留 clipped redraws 省电，可保持 `hacks-level=2`。同时把高频局部刷新的终端移出 `applications` 模糊白名单（改用终端自带半透明或深色底图），顶栏按需开启静态模糊（`panel/static-blur=true`）。
 {% endnote %}
 
 ### 22.04 v47 实测小修补：`blur-actor` 命名一致性
 
-在 Ubuntu 22.04 + `Blur my Shell` v47 上实测应用窗口模糊时，还顺手摸到一个藏在扩展源码里的细节：定位到 `~/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/components/applications.js`，查看 `set_window_opacity()` 的实现逻辑，它通过判断 `child.name !== "blur-actor"` 来跳过模糊背景层，确保只给窗口主体降透明度而不把底层的模糊效果层一起降淡。
+在 Ubuntu 22.04 + `Blur my Shell` v47 上实测应用窗口模糊时，还顺手摸到一个藏在扩展源码里的细节：定位到 `~/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/components/applications.js`，查看 `set_window_opacity()` 的实现逻辑。它通过判断 `child.name !== "blur-actor"` 来跳过模糊背景层，确保只给窗口主体降透明度而不把底层的模糊效果层一起降淡。
 
-如果在你当前安装的 v47 副本中，创建模糊层的 `new Clutter.Actor({ ... })` 没有显式声明 `name: "blur-actor"`（或名称与判断条件不一致），窗口降透时会把模糊层本身也一并削弱，导致毛玻璃发虚。核对并补齐一致的命名即可：
+检查当前安装的 v47 副本中，创建模糊层的 `new Clutter.Actor({ ... })` 是否显式声明了 `name: "blur-actor"`（且名称与判断条件一致）。若缺失或不一致，窗口降透时会把模糊层本身也一并削弱，导致毛玻璃发虚。核对并补齐一致的命名即可：
 
 ```javascript
 // ~/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/components/applications.js
@@ -332,7 +332,7 @@ Nautilus: WM_CLASS(STRING) = "org.gnome.Nautilus", "org.gnome.Nautilus"   | Dept
 Nemo:     WM_CLASS(STRING) = "nemo", "Nemo"                               | Depth: 24
 ```
 
-为了把“肉眼感觉偏白发灰”定量化，我还通过 `libX11` 的 `XGetImage` 在同一张日落壁纸的同一块屏幕坐标上做了两组采样：一方面读取 Root 窗口合成后的最终屏幕像素 `RGB`（量化肉眼看到的亮度与色偏），另一方面直接读取目标窗口自身 Pixmap 的 `ARGB` 像素（提取高 8 位 Alpha 通道，判断窗口本体是不是在进毛玻璃之前就已经半透了）——两个叠加在一起的根因瞬间水落石出。
+为了把“肉眼感觉偏白发灰”定量化，我还通过 `libX11` 的 `XGetImage` 在同一张日落壁纸的同一块屏幕坐标上做了两组采样。一方面读取 Root 窗口合成后的最终屏幕像素 `RGB`（量化肉眼看到的亮度与色偏）；另一方面直接读取目标窗口自身 Pixmap 的 `ARGB` 像素（提取高 8 位 Alpha 通道，判断窗口本体是不是在进毛玻璃之前就已经半透了）。两个叠加在一起的根因随之水落石出。
 
 ### 5.3 双重根因剖析
 
@@ -361,7 +361,7 @@ flowchart LR
 
 ### 5.4 完整修复方案
 
-治本的思路非常干净：**白名单同时兼容大小写，同时在用户级 GTK CSS 中把 Nautilus 自身的半透底色改回不透明深色实底**，让它的所有透明感只由 `Blur my Shell` 这一层统一掌管。
+治本的思路非常干净：**白名单同时兼容大小写，并在用户级 GTK CSS 中把 Nautilus 自身的半透底色改回不透明深色实底**。这样一来，它的所有透明感只由 `Blur my Shell` 这一层统一掌管。
 
 #### 第 1 步：白名单双写大小写
 
@@ -479,7 +479,7 @@ nautilus -q
 nautilus -q
 ```
 
-到这里，Ubuntu 22.04 / 24.04 双机的暗色磨砂玻璃骨架、日落昼夜动态壁纸与双文件管理器一致性已经全部落稳。不过当你打开终端和浏览器准备开始写代码时，下一个高频痛点马上就会冒头：**中文字体发虚、中英等宽对齐错位、系统配置抢优先级导致 `fonts.conf` 不生效，甚至在 Chrome 地址栏按 `Ctrl+C` 复制失败**。
+到这里，Ubuntu 22.04 / 24.04 双机的暗色磨砂玻璃骨架、日落昼夜动态壁纸与双文件管理器一致性已经全部落稳。不过当你打开终端和浏览器准备写代码时，新的痛点会接踵而至。**中文字体发虚、中英等宽对齐错位、系统配置抢优先级导致 `fonts.conf` 不生效，甚至 Chrome 地址栏按 `Ctrl+C` 复制失败**，都是马上要面对的问题。
 
 下一篇我们直接攻克整套字体渲染、`fontconfig` 强绑定、`fcitx5` 暗色皮肤与快捷键冲突排坑：[Ubuntu GNOME 字体、fontconfig 强绑定、fcitx5 输入法与快捷键排坑实战](/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/)。
 

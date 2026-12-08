@@ -1036,10 +1036,11 @@ html[lang="fr"] #recent-posts .recent-post-item > .recent-post-info > .article-t
   color: #ffffff;
 }
 
-/* Mermaid Excalidraw 手绘白板画布（深浅双主题点阵纸感 + 等宽协议标注） */
+/* Mermaid Excalidraw 手绘白板画布（深浅双主题点阵纸感 + 等宽协议标注 + 防文字裁切与按钮避让） */
 #article-container .mermaid-wrap {
+  position: relative;
   margin: 1.4rem 0;
-  padding: 20px 18px;
+  padding: 36px 20px 20px;
   border-radius: 12px;
   background-color: #fffdf9;
   background-image: radial-gradient(#e7e0d4 0.85px, transparent 0.85px);
@@ -1060,6 +1061,19 @@ html[lang="fr"] #recent-posts .recent-post-item > .recent-post-info > .article-t
   font-family: -apple-system, BlinkMacSystemFont, "Inter", "HarmonyOS Sans SC", "PingFang SC", sans-serif !important;
 }
 
+/* 锁定 foreignObject 字号与容器测宽完全一致，防止页面正文样式继承撑大导致右端裁切 */
+#article-container .mermaid-wrap svg foreignObject {
+  overflow: visible;
+}
+
+#article-container .mermaid-wrap svg .nodeLabel,
+#article-container .mermaid-wrap svg .cluster-label span,
+#article-container .mermaid-wrap svg .edgeLabel {
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+  letter-spacing: 0 !important;
+}
+
 #article-container .mermaid-wrap svg .messageText {
   font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace !important;
   font-size: 12.5px !important;
@@ -1067,13 +1081,15 @@ html[lang="fr"] #recent-posts .recent-post-item > .recent-post-info > .article-t
 
 /* Mermaid 查看按钮高对比度重绘与移动端防竖向滚动劫持 */
 #article-container .mermaid-wrap .mermaid-open-btn {
-  width: 32px;
-  height: 32px;
+  top: 6px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   border-radius: 6px;
-  background: #f1f5f9;
+  background: rgba(241, 245, 249, 0.9);
   color: #334155;
   border: 1px solid #cbd5e1;
   box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
@@ -1277,13 +1293,19 @@ html[lang="fr"] #recent-posts .recent-post-item > .recent-post-info > .article-t
     padding: 4px 14px 12px;
   }
 
+  #article-container .mermaid-wrap {
+    padding: 40px 10px 14px;
+  }
+
   #article-container .mermaid-wrap > svg {
     touch-action: pan-y !important;
   }
 
   #article-container .mermaid-wrap .mermaid-open-btn {
-    width: 36px;
-    height: 36px;
+    top: 6px;
+    right: 6px;
+    width: 28px;
+    height: 28px;
   }
 }
 
@@ -1432,17 +1454,17 @@ body.read-mode #article-container figure.highlight {
   box-shadow: none;
 }
 
-/* 修复深色模式下 Mermaid 边标签（.labelBkg / .edgeLabel）对比度不足 4.5:1 的无障碍问题 */
+/* 修复深色模式下 Mermaid 边标签（.labelBkg / .edgeLabel）对比度与暖炭黑画板协调性 */
 [data-theme="dark"] #article-container .mermaid-wrap .labelBkg,
 [data-theme="dark"] #article-container .mermaid-wrap foreignObject .labelBkg,
 [data-theme="dark"] #article-container .mermaid-wrap .edgeLabel {
-  background-color: #1e293b !important;
-  color: #f1f5f9 !important;
+  background-color: #262321 !important;
+  color: #f5f5f4 !important;
 }
 
 [data-theme="dark"] #article-container .mermaid-wrap .edgeLabel p,
 [data-theme="dark"] #article-container .mermaid-wrap .edgeLabel span {
-  color: #f1f5f9 !important;
+  color: #f5f5f4 !important;
   background-color: transparent !important;
 }
 

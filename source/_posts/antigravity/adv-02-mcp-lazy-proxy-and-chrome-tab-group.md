@@ -16,10 +16,10 @@ cover: /img/antigravity/adv-02-cover.webp
 
 给 `agy` 配齐全局 MCP 之后，很快会碰到两个很现实的副作用：
 
-1. **会话一开，后台资源就跟着起飞**：默认在 `mcp_config.json` 里直接挂 `chrome-devtools-mcp` 或 `docker run ... mcp-atlassian`，哪怕你只是进来改两行 Go 单测、压根不碰浏览器也不查 Jira，每次启动 `agy` 都会在后台弹出调试版 Chrome、或者拉起一个 Docker 容器。同时开四五个终端分屏，内存和容器列表瞬间爆炸。
-2. **多会话共用一个调试 Chrome，标签栏全乱成一锅粥**：好不容易把 Chrome 改成单实例复用，结果三个并发会话一起往同一个窗口里 `new_page`，十几个 `localhost`、Swagger、报错页混在一起，根本分不清哪个标签属于哪个会话，关都不敢乱关。
+1. **会话一开，后台资源就跟着起飞**：默认在 `mcp_config.json` 里直接挂 `chrome-devtools-mcp` 或 `docker run ... mcp-atlassian`。哪怕只是进来改两行 Go 单测、压根不碰浏览器也不查 Jira，每次启动 `agy` 都会在后台弹出调试版 Chrome，或者拉起一个 Docker 容器。同时开四五个终端分屏，内存和容器列表瞬间爆炸。
+2. **多会话共用一个调试 Chrome，标签栏全乱成一锅粥**：好不容易把 Chrome 改成单实例复用，结果三个并发会话一起往同一个窗口里 `new_page`。十几个 `localhost`、Swagger、报错页混在一起，根本分不清哪个标签属于哪个会话，关都不敢乱关。
 
-这篇记录我本机实际在跑的整套解法：用两段零第三方依赖的 Python stdio 代理彻底干掉冷启动开销，再用一段 70 行的 RPC 脚本 + 一个极简 Chrome MV3 扩展，让每个 AGY 会话打开的标签自动落进以会话标题命名的标签组。
+这篇记录我本机实际在跑的整套解法。先用两段零第三方依赖的 Python stdio 代理彻底干掉冷启动开销；再用一段 70 行的 RPC 脚本配合极简 Chrome MV3 扩展，让每个 AGY 会话打开的标签自动落进以会话标题命名的标签组。
 
 <!-- more -->
 
@@ -93,7 +93,7 @@ exec python3 /home/user/.gemini/bin/chrome-devtools-mcp-lazy.py "$@"
 
 1. **探测本地端口一定要绕开代理环境变量**：开发机通常挂着 `HTTP_PROXY` / `ALL_PROXY`。如果用 `urllib.request` 去探 `http://127.0.0.1:9223/json/version`，很容易被误转发到代理里报 502，代理脚本以为 Chrome 没起就疯狂重复拉起。这里直接用底层的 `http.client.HTTPConnection("127.0.0.1", 9223)`，完全无视环境变量。
 2. **文件锁防并发双开**：两个会话同时发起浏览器操作时，不加锁就会同时拉起两个 Chrome 抢同一个 `--user-data-dir` 导致其中一个崩溃。用 `fcntl.flock` 锁住 `<PROFILE_DIR>/.launch.lock`（15 秒超时），拿到锁后再 `is_ready()` 双检一次。
-3. **用 `systemd-run --user --collect` 脱离 CLI 生命周期**：如果直接把 Chrome 当作代理的子进程启动，关闭某个终端窗口时整个进程组可能一起被 `SIGHUP` 带走，害正在调试的其他会话断连。优先用 `systemd-run --user --unit=agy-debug-chrome --collect` 交给用户态 systemd 托管，没有 systemd 时才退回 `start_new_session=True`。
+3. **用 `systemd-run --user --collect` 脱离 CLI 生命周期**：直接把 Chrome 当作代理子进程启动时，关闭终端窗口可能用 `SIGHUP` 带走整个进程组，害其他调试会话断连。优先用 `systemd-run --user --unit=agy-debug-chrome --collect` 交给用户态 systemd 托管；没有 systemd 时，才退回 `start_new_session=True`。
 4. **必须配独立 `--user-data-dir`**：不要去蹭日常浏览器的默认 Profile，否则 Chrome 检测到已有实例运行会直接忽略 `--remote-debugging-port`。
 
 完整实现如下（已脱敏路径）：
@@ -258,7 +258,7 @@ if __name__ == "__main__":
 ```
 
 {% note info %}
-**演进提示**：上面的信号处理已补齐 `raise SystemExit(128 + signum)`，避免收到 `SIGTERM` 后仍卡死在阻塞的 `sys.stdin.buffer.readline()` 上。如果你在多终端并发共用同一个调试 Chrome，建议继续阅读 [#5 多会话 Chrome 护栏与橙色 UI 状态](/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/)，了解这套代理如何进一步升级为基于 CDP `targetId` 的双向防误触护栏。
+**演进提示**：上面的信号处理已补齐 `raise SystemExit(128 + signum)`，避免收到 `SIGTERM` 后仍卡死在阻塞的 `sys.stdin.buffer.readline()` 上。如果你在多终端并发共用同一个调试 Chrome，建议继续阅读 [#5 多会话 Chrome 护栏与橙色 UI 状态](/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/)。那篇会讲这套代理如何进一步升级为基于 CDP `targetId` 的双向防误触护栏。
 {% endnote %}
 
 顺便提一下启动参数里的两个好用开关：
@@ -529,7 +529,7 @@ if __name__ == "__main__":
 扩展放在 `~/.gemini/chrome-tab-group-ext/`，在调试 Chrome 的 `chrome://extensions` 里打开开发者模式加载一次，把生成的扩展 ID 写进同目录的 `extension_id` 文件即可。
 
 {% note info %}
-如果你希望同一份未打包扩展在多台电脑上保持完全相同的扩展 ID（避免每台机器重新抄 `extension_id`），可以在 `manifest.json` 中固定 `"key"` 字段，具体生成方法见 [#4 跨平台备份与一键还原](/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/)。
+如果你希望同一份未打包扩展在多台电脑上保持完全相同的扩展 ID，避免每台机器重新抄 `extension_id`，可以在 `manifest.json` 中固定 `"key"` 字段。具体生成方法见 [#4 跨平台备份与一键还原](/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/)。
 {% endnote %}
 
 `manifest.json` 只需要两个最小权限：
@@ -639,7 +639,7 @@ description: >-
 ```
 
 这里有三个真实踩过的坑值得单独拎出来：
-- **沙盒拦截本机回环**：开启终端沙盒时，默认禁止访问本机端口，`session-tab-url.py` 请求 `GetConversation` 会被拒。一定在脚本报错提示里写明“只对这一条辅助命令放开沙盒”，**绝对不要让 Agent 偷懒回退成工作区目录名**——否则同一仓库开三个会话，标签又全挤进同一个组里了。
+- **沙盒拦截本机回环**：开启终端沙盒时，默认禁止访问本机端口，`session-tab-url.py` 请求 `GetConversation` 会被拒。一定在脚本报错提示里写明“只对这一条辅助命令放开沙盒”，**绝对不要让 Agent 偷懒回退成工作区目录名**。否则同一仓库开三个会话，标签又全挤进同一个组里了。
 - **跳转竞态**：`new_page` 返回时页面可能还停在 `group.html` 正在执行 `chrome.tabs.update`，紧接着就 `click` 或 `take_snapshot` 会扑空，所以在 Skill 第 3 条明确要求先确认 URL 已跳到目标页。
 - **`isolatedContext` 不兼容扩展页**：无痕/隔离上下文里跑不了 `chrome-extension://`，碰到明确要求无登录态验证的场景直接传目标 URL 即可。
 

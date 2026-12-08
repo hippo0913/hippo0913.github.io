@@ -8,7 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 20
-description: Claude Code GitHub Actions 让你在 PR 和 Issue 里用 @claude 触发 AI 自动写代码、修 Bug、创建 PR。本文精读官方文档，详解 v1 配置、参数迁移、企业部署和踩坑经验。
+description: 精读 Claude Code GitHub Actions：在 PR 与 Issue 用 @claude 自动写代码、修 Bug、提 PR，详解 v1 配置、参数迁移、企业部署与踩坑经验。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/github-actions
 ---

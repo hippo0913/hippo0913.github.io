@@ -20,7 +20,7 @@ cover: /img/antigravity/adv-04-cover.webp
 
 我去 GitHub 翻了一圈现成的 Antigravity 备份工具（`antigravity-storage-manager`、`antigravity-sync` 等），发现它们大多只盯着 IDE 和聊天记录，覆盖不到 CLI 侧分散在 `~/.gemini/bin`、`~/.agents/skills`、`~/.agy-powerline`、`systemd` 和 `~/.zshrc` 里的自写脚本；而直接把整目录塞进 Git 或用 GNU Stow 软链，又会被 1.1 GB 的会话库、244 MB 的 `node_modules` 和程序随手写的缓存文件瞬间污染。
 
-这篇记录我最终落地的**零第三方依赖备份与新机初始化方案**：一套 `manifest.json` + `sync.py` + `init.sh`，配合跨平台改造和 `systemd --user` 每日定时推送，做到「平时零感知自动备份，换机一条 `./init.sh` 还原」。
+这篇记录我最终落地的**零第三方依赖备份与新机初始化方案**。通过一套 `manifest.json` + `sync.py` + `init.sh`，配合跨平台改造和 `systemd --user` 每日定时推送，做到「平时零感知自动备份，换机一条 `./init.sh` 还原」。
 
 <!-- more -->
 
@@ -185,7 +185,7 @@ print("PUB_KEY =", b64_key)
 
 ### 2. macOS 原生通知防注入写法（`ask-question-state.py`）
 
-顺带提一个小细节：用 Python 调 `osascript` 发 macOS 通知时，**千万别用 f-string 把标题/正文直接拼进 AppleScript 字符串里**（项目名带引号会直接语法报错或命令注入），改成 `on run argv` 通过命令行参数传递最干净：
+顺带提一个小细节：用 Python 调 `osascript` 发 macOS 通知时，**千万别用 f-string 把标题/正文直接拼进 AppleScript 字符串里**（项目名带引号会直接语法报错或命令注入）。改成 `on run argv` 通过命令行参数传递最干净：
 
 ```python
 if sys.platform == "darwin":
@@ -252,7 +252,7 @@ WantedBy=timers.target
 `Persistent=true` 保证哪怕 20:30 关着机，下次开机也会自动补跑；配套的 `service` 里调 `python3 .../sync.py push --quiet`，没变更时直接静默退出 0，有变更（比如记忆图谱或脚本更新）且通过安全扫描才自动提交并走 SSH 推送。
 
 {% note info %}
-配完 `systemd --user` 定时任务后，**一定要手动跑一次 `systemctl --user start <service>` 实测**，不要只看 `timer` 列表就以为稳了——`systemd` 后台环境变量很干净，实测跑通一次才能确认 SSH 密钥、Git 作者信息和推送链路在后台真的没问题。
+配完 `systemd --user` 定时任务后，**一定要手动跑一次 `systemctl --user start <service>` 实测**，不要只看 `timer` 列表就以为稳了。`systemd` 后台环境变量很干净，实测跑通一次才能确认 SSH 密钥、Git 作者信息和推送链路在后台真的没问题。
 {% endnote %}
 
 ---

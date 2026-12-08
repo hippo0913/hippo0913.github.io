@@ -8,17 +8,17 @@ categories:
   - Linux 工具
 series: ubuntu-gnome
 series_index: 7
-description: 不迁 Neovim、不改 ~/.vimplus/.vimrc，仅通过 3 个用户自定义文件将经典 Vim 9 + vimplus 升级为 Catppuccin Mocha 暗色毛玻璃、圆角实底浮窗、胶囊状态栏、130ms 冷启动与 Buffer 级大文件防卡死方案。
+description: 不迁 Neovim、不改 vimplus 核心，用 3 个用户文件为 Vim 9 打造 Catppuccin Mocha 暗色毛玻璃、圆角浮窗、130ms 冷启动与大文件防卡死方案。
 cover: /img/ubuntu-gnome/05-vim9-cover.webp
 ---
 
 提到“把 Vim 改造成现代编辑器”，社区里十篇教程有九篇第一句话就是“先迁 Neovim + LazyVim”。但如果你已经在 Ubuntu 上用顺手了 **经典 Vim 9 + `vimplus` + `coc.nvim`**，肌肉记忆全在逗号（`,`）键位上，其实完全没必要推倒重来换 Lua 生态。
 
-只需要改动 **3 个用户自定义文件**（绝不碰 `~/.vimplus/.vimrc`），就能把经典 Vim 9 打磨成一套视觉和性能双在线的现代暗色毛玻璃终端编辑器——并且与前面几篇打造的 Ubuntu 暗色磨砂桌面、VS Code / Cursor 配色彻底融为一体：
+只需要改动 **3 个用户自定义文件**（绝不碰 `~/.vimplus/.vimrc`），就能把经典 Vim 9 打磨成一套视觉和性能双在线的现代暗色毛玻璃终端编辑器。它还能与前几篇打造的 Ubuntu 暗色磨砂桌面、VS Code / Cursor 配色保持一致：
 
-- **统一暗色毛玻璃视觉**：`Catppuccin Mocha` 真彩色透出终端磨砂背景，同时让 `Pmenu` 补全菜单与 `coc.nvim` 悬浮文档保持**深色实底 + 天蓝圆角边框**，兼顾通透感与文字可读性；
+- **统一暗色毛玻璃视觉**：`Catppuccin Mocha` 真彩色透出终端磨砂背景；`Pmenu` 补全菜单与 `coc.nvim` 悬浮文档则保持**深色实底 + 天蓝圆角边框**，兼顾通透感与文字可读性；
 - **现代交互细节**：圆角胶囊风 `vim-airline` 状态栏/标签栏、极简分屏线、去除空行 `~` 波浪号、按模式自动切换终端光标形态，以及用 **Vim 9 原生 `leadmultispace`** 替代传统 `indentLine` 插件；
-- **克制且扎实的性能优化**：整套配置冷启动实测约 **130ms**，限制超长行语法高亮与同步扫描深度，并实现**真正 Buffer 级的 >2MB 大文件自动降级**，切回正常代码文件零残留。
+- **克制且扎实的性能优化**：整套配置冷启动实测约 **130ms**，限制超长行语法高亮与同步扫描深度。同时实现**真正 Buffer 级的 >2MB 大文件自动降级**，切回正常代码文件零残留。
 
 先看本机实测成品效果（Ubuntu 22.04 LTS + Terminator 暗色毛玻璃 + Vim 9.2 + `Sarasa Term SC Nerd`）：
 
@@ -212,9 +212,9 @@ augroup END
    - `indentLine` 基于 `conceal` 机制重写缓冲区渲染，既容易干扰 JSON/Markdown 引号显示，在大文件滚动时也会拖慢重绘；Vim 9 原生 `listchars=...,leadmultispace:│\ \ \ ` 由 C 内核直接绘制，零插件、零卡顿、不破坏文本；
    - `vimplus` 默认可能使用默认键码超时或 `0`，设成 `ttimeoutlen=10` 既能消除按 `Esc` 退出插入模式的肉眼延迟，又比 `0` 更稳妥（避免在 SSH / tmux 高抖动链路下误拆方向键转义序列）。
 5. **为什么大文件钩子不能简单写 `syntax off`，也不能只在 `BufReadPre` 设 `filetype=largefile`？**
-   - 网上传得最广的大文件一行流常写 `autocmd BufReadPre * ... | setlocal eventignore+=FileType foldmethod=manual noswapfile | syntax off`——这里其实有两个全局暗坑：`eventignore` 是纯全局选项，`setlocal eventignore+=FileType` 实际会永久修改全局 `&eventignore`，导致同实例后续打开的小文件不再触发 `FileType`；而 `syntax off` 会直接关掉整个 Vim 实例的语法高亮。
+   - 网上传得最广的大文件一行流常写 `autocmd BufReadPre * ... | setlocal eventignore+=FileType foldmethod=manual noswapfile | syntax off`，这里其实藏着两个全局暗坑。`eventignore` 是纯全局选项，`setlocal eventignore+=FileType` 实际会永久修改全局 `&eventignore`，导致同实例后续打开的小文件不再触发 `FileType`；而 `syntax off` 会直接关掉整个 Vim 实例的语法高亮。
    - 此外，如果仅仅去掉 `eventignore` 和 `syntax off`、只在 `BufReadPre` 里写 `setlocal filetype=largefile`，在 Vim 内核 `readfile()` 中 `did_filetype` 会在进入 `BufRead` 时被重置，`filetypedetect` 依然会触发 `*.cpp -> setf cpp`，进而让 `tagbar` 对几 MB 的 `.cpp` 同步调用 `ctags` 导致卡死。
-   - 上面的三段式钩子注册在 `~/.vimrc.custom.config` 中，执行顺序恰好位于 **`filetypedetect` 之后、`coc_nvim` 与 `TagbarAutoCmds` 之前**：`BufReadPre` 仅在读入瞬间屏蔽 `FileType,Syntax`；`BufReadPost / BufWinEnter`（加 `BufEnter` 兜底）第一时间恢复全局 `&eventignore`，同时对大文件落地 `noautocmd setlocal filetype=largefile` + `syntax=OFF` 让 `coc.nvim` 与 `tagbar` `0ms` 跳过，并用窗口脏标记 `w:large_file_win_dirty = 1` 在切回普通小文件时自动执行 `setlocal foldmethod< wrap< list< cursorline<` 完整还原窗口局部选项——真正做到**大文件秒开、小文件零副作用**。
+   - 上面的三段式钩子注册在 `~/.vimrc.custom.config` 中，执行顺序恰好位于 **`filetypedetect` 之后、`coc_nvim` 与 `TagbarAutoCmds` 之前**：`BufReadPre` 仅在读入瞬间屏蔽 `FileType,Syntax`；`BufReadPost / BufWinEnter`（加 `BufEnter` 兜底）第一时间恢复全局 `&eventignore`，同时对大文件落地 `noautocmd setlocal filetype=largefile` + `syntax=OFF` 让 `coc.nvim` 与 `tagbar` `0ms` 跳过。切回普通小文件时，窗口脏标记 `w:large_file_win_dirty = 1` 会触发 `setlocal foldmethod< wrap< list< cursorline<` 完整还原窗口局部选项，真正做到**大文件秒开、小文件零副作用**。
 
 ---
 
@@ -326,7 +326,7 @@ cp -a ~/.local/share/vim-beautify-backup/.vimrc.custom.config ~/.vimrc.custom.co
 cp -a ~/.local/share/vim-beautify-backup/coc-settings.json ~/.vim/coc-settings.json
 ```
 
-到这里，经典 Vim 9 + `vimplus` 在视觉和性能上都彻底对齐了桌面暗色毛玻璃体系。如果你还希望把日常离不开的 **VS Code / Cursor 细节精修、零插件 `tmux` 胶囊状态栏（含 Vim 真彩色与 LSP 波浪线透传）、`git-delta` / `fzf` / `fd` / `zoxide` 终端效率链，以及 Typora / Guake / gedit** 一并拉齐到同一套 `Catppuccin Mocha` 语言，可以继续看下一篇收官实战 👉 [Ubuntu 常用开发软件全链路美化与效率对齐：VS Code / Cursor / tmux / Git Delta / fzf / Typora 一站式实战](/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/)。
+到这里，经典 Vim 9 + `vimplus` 在视觉和性能上都彻底对齐了桌面暗色毛玻璃体系。接下来还可以把 **VS Code / Cursor 细节精修、零插件 `tmux` 胶囊状态栏（含 Vim 真彩色与 LSP 波浪线透传）、`git-delta` / `fzf` / `fd` / `zoxide` 终端效率链，以及 Typora / Guake / gedit** 一并拉齐到同一套 `Catppuccin Mocha` 视觉语言。详见下一篇收官实战 👉 [Ubuntu 常用开发软件全链路美化与效率对齐：VS Code / Cursor / tmux / Git Delta / fzf / Typora 一站式实战](/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/)。
 
 ---
 

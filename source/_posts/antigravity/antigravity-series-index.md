@@ -11,13 +11,13 @@ categories:
 series: antigravity
 series_index: 0
 sticky: 30
-description: Google Antigravity（AGY）15 篇实战连载目录：以 agy CLI 为主线，覆盖模型预算、斜杠命令、Rules/Skills/Hooks/MCP、多 Agent、沙盒与 Python SDK。
+description: Google Antigravity（AGY）15 篇实战目录：以 agy CLI 为主线，涵盖模型预算、斜杠命令、Rules/Skills/Hooks/MCP、多 Agent 与 SDK。
 cover: /img/antigravity/series-cover.webp
 ---
 
 这是一个单独开的 **Google Antigravity（AGY）** 系列，和站里之前的 Claude Code 系列完全分开。
 
-平时主力用 `agy` CLI，也会配合 Antigravity 2.0 桌面端、IDE 和 Python SDK。整个系列采用**单层 15 篇结构**，按 `antigravity.google/docs/` 官网手册的 5 大模块逐一对齐，每篇结合本机实测输出、配置写法和踩过的坑，尽量配上架构图、流程图或真实终端图，方便平时当中文手册随时翻查。
+平时主力用 `agy` CLI，也会配合 Antigravity 2.0 桌面端、IDE 和 Python SDK。整个系列采用**单层 15 篇结构**，按 `antigravity.google/docs/` 官网手册的 5 大模块逐一对齐。每篇结合本机实测输出、配置写法和踩过的坑，尽量配上架构图、流程图或真实终端图，方便平时当中文手册随时翻查。
 
 <!-- more -->
 
@@ -25,7 +25,7 @@ cover: /img/antigravity/series-cover.webp
 
 ## 连载路线
 
-15 篇拆成 5 个阶段：先打通上手、CLI、模型上下文与内置工作流命令，中间集中拆解 5 大定制化扩展，再往下展开多 Agent 自动化、多端与浏览器集成，最后落到权限沙盒和 Python SDK：
+15 篇拆成 5 个阶段。先打通上手、CLI、模型上下文与内置工作流命令，中间集中拆解 5 大定制化扩展；再往下展开多 Agent 自动化、多端与浏览器集成，最后落到权限沙盒和 Python SDK：
 
 {% mermaid %}
 flowchart LR
@@ -111,7 +111,7 @@ flowchart LR
 
 ## 姊妹专栏 · 工程化实战
 
-如果你想跳过基础概念，直接看 `agy` CLI 在多仓库隔离、SSH、重型 MCP 懒加载、Chrome 会话标签组与跨机备份里的真实脚本和踩坑复盘，可以继续阅读已完结的姊妹系列：
+如果你想跳过基础概念，直接看 `agy` CLI 在多仓库隔离、SSH、重型 MCP 懒加载、Chrome 会话标签组与跨机备份里的真实脚本和踩坑复盘，可以看另一套内容。下面列出已完结的姊妹系列与配套专题：
 
 - 👉 [Google Antigravity（AGY）工程化实战 · 目录（共 6 篇）](/2026/11/28/antigravity/antigravity-advanced-series-index/)
 - 👉 [Google Antigravity（AGY）高频实战 FAQ：安装登录、/fork、Browser Extension 与多会话避坑](/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)

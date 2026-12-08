@@ -8,7 +8,7 @@ categories:
   - Linux 工具
 series: ubuntu-gnome
 series_index: 8
-description: Ubuntu 22.04/24.04 双机实测：以 Catppuccin Mocha 统一精修 VS Code、Cursor、零插件 tmux、git-delta、fzf/fd/zoxide、Typora 与 Guake。
+description: Ubuntu 22.04/24.04 双机实测：以 Catppuccin Mocha 统一精修 VS Code、Cursor、零插件 tmux、git-delta、fzf 与 Typora。
 cover: /img/ubuntu-gnome/06-devtools-cover.webp
 ---
 
@@ -19,7 +19,7 @@ cover: /img/ubuntu-gnome/06-devtools-cover.webp
 - `git diff` 还是原始单调的红绿行，找文件和切目录全靠手敲 `find` + `cd`；
 - 顺手打开 Typora 写文档、按快捷键呼出 Guake 下拉终端或用 gedit 瞄一眼配置文件，视觉风格又瞬间出戏。
 
-这篇把上述四大模块一次性拉齐到整套专栏的统一视觉语言——**`Catppuccin Mocha` + `Fluent-round-Dark` + 强调蓝 `#89b4fa` + `Inter` / `HarmonyOS Sans SC` / `Sarasa Term SC Nerd`**，全部已在 **Ubuntu 22.04 LTS（Vim 9.2 / tmux 3.2a）** 与 **Ubuntu 24.04 LTS（Vim 9.1 / tmux 3.4）** 双机实测通过，所有避坑细节都已直接融入最终配置中，拿来即用。
+这篇把上述四大模块一次性拉齐到整套专栏的统一视觉语言——**`Catppuccin Mocha` + `Fluent-round-Dark` + 强调蓝 `#89b4fa` + `Inter` / `HarmonyOS Sans SC` / `Sarasa Term SC Nerd`**。全部配置已在 **Ubuntu 22.04 LTS（Vim 9.2 / tmux 3.2a）** 与 **Ubuntu 24.04 LTS（Vim 9.1 / tmux 3.4）** 双机实测通过，避坑细节均已融入最终配置，拿来即用。
 
 先看全篇改造总览表：
 
@@ -459,7 +459,7 @@ dconf dump /org/gnome/gedit/ > "$BACKUP_DIR/gedit.dconf" 2>/dev/null || true
 
 ### 3. 一键复刻与开源仓库
 
-本系列涉及的全部终端、编辑器、IDE、桌面美化配置与精简软件清单，已整理为零第三方依赖（纯 Python 3 标准库）的模块化迁移仓库并开源，已在 **Ubuntu 22.04（GNOME 42 / Python 3.10）** 与 **Ubuntu 24.04（GNOME 46 / Python 3.12）** 双版本实测通过：
+本系列涉及的全部终端、编辑器、IDE、桌面美化配置与精简软件清单，已整理为零第三方依赖（纯 Python 3 标准库）的模块化迁移仓库并开源。仓库已在 **Ubuntu 22.04（GNOME 42 / Python 3.10）** 与 **Ubuntu 24.04（GNOME 46 / Python 3.12）** 双版本实测通过：
 
 - 开源仓库：**https://github.com/hippo0913/dotfiles**
 - 支持交互式菜单（`./run.py`）、纯命令行套件（`--profile cli`）、完整桌面套件（`--profile desktop`）、只读体检（`--check`）、零写入预览（`--dry-run`）、离线资源包（`--assets-tar`）以及自动时间戳备份与一键回滚脚本（`restore.sh`）。
@@ -472,7 +472,7 @@ cd ~/dotfiles
 ./run.py                          # 交互式菜单按需安装
 ```
 
-到这里，从开机引导（GRUB / Plymouth / GDM）、GNOME 暗色毛玻璃桌面、字体与输入法、经典 Vim 9，一直到 VS Code / Cursor / tmux / Git Delta / fzf / Typora / Guake / gedit，整台 Ubuntu 开发工作站完成了**从内核引导到最后一个高频开发工具的全链路视觉统一与效率闭环**。
+到这里，从开机引导（GRUB / Plymouth / GDM）、GNOME 暗色毛玻璃桌面、字体与输入法、经典 Vim 9，一直到 VS Code / Cursor / tmux / Git Delta / fzf / Typora / Guake / gedit 全部落齐。整台 Ubuntu 开发工作站完成了**从内核引导到最后一个高频开发工具的全链路视觉统一与效率闭环**。
 
 ---
 

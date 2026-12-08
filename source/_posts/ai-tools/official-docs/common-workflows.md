@@ -8,7 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 7
-description: 精读 Claude Code 官方文档「常见工作流程」，覆盖理解新代码库、Plan Mode、Thinking Mode、Git Worktrees 并行开发、自定义斜杠命令等 12 种日常开发场景的实战指南。
+description: 精读 Claude Code 官方「常见工作流程」：覆盖理解新代码库、Plan Mode、Thinking Mode、Git Worktrees 并行开发与自定义斜杠命令等日常实战场景。
 cover: /img/covers/claude-workflow.webp
 source_url: https://code.claude.com/docs/zh-CN/common-workflows
 ---

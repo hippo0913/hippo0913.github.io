@@ -8,7 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 1
-description: 结合官方最佳实践和真实踩坑经验，整理出的 Claude Code 使用方法。从心智模型到六大工具（CLAUDE.md/Skills/Hooks/Subagents/MCP/Plugins）的本质与决策树，附完整项目结构和 SOP。
+description: 结合官方实践与踩坑经验，拆解 Claude Code 心智模型与 CLAUDE.md/Skills/Hooks/Subagents/MCP/Plugins 决策树，附项目结构与实战 SOP。
 cover: /img/covers/claude-workflow.webp
 ---
 

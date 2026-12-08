@@ -12,7 +12,7 @@ description: 速查 Google Antigravity（AGY）6 大高频问题：安装登录�
 cover: /img/antigravity/faq-troubleshooting-cover.webp
 ---
 
-把 **Google Antigravity（简称 AGY）** 从“尝鲜装一下”用到“每天当主力写代码”，我翻了翻自己和身边工程师最常卡住、也最常去搜索引擎里查的问题，其实高度集中在六件事上：
+把 **Google Antigravity（简称 AGY）** 从“尝鲜装一下”用到“每天当主力写代码”，踩坑其实高度集中。我翻了翻自己和身边工程师最常卡住、也最常去搜索引擎里查的问题，主要就落在六件事上：
 
 1. **AGY 到底是什么？** CLI、2.0 桌面端、IDE、Python SDK 四个东西该先装哪一个？
 2. **安装与首次登录之后**，怎么确认 CLI 环境没配歪、历史会话和权限存在哪？
@@ -94,7 +94,7 @@ agy -r <conversation-id>
 
 **一句话结论**：想保留当前完整上下文、同时安全试探“方案 B”时用 **`/fork`**；单纯走偏了想退回几轮前重来用 **`/rewind`**；上下文快满但方向正确时用 **`/compact`**。
 
-很多人在搜 `antigravity fork chat` 时，其实是遇到了同一个痛点：和 Agent 聊了 20 轮，好不容易把架构背景、报错日志和约束全喂进去了，结果前面出现两条互斥的技术路线——直接改怕把当前好好的上下文弄脏，新开空白会话又得把刚才 20 轮背景重新贴一遍。
+很多人在搜 `antigravity fork chat` 时，其实是遇到了同一个痛点。和 Agent 聊了 20 轮，好不容易把架构背景、报错日志和约束全喂进去了，结果前面出现两条互斥的技术路线。直接改怕把当前好好的上下文弄脏，新开空白会话又得把刚才 20 轮背景重新贴一遍。
 
 这就是 `/fork`（别名 `/branch`）存在的意义，它在 Antigravity 里有**两层用法**：
 
@@ -190,7 +190,7 @@ agy -p "检查 git diff 中的潜在空指针风险，返回风险列表" \
 | **多 Agent 编排** | Subagents / Agent Teams | Subagents + `/swarm` + `run_workflow`（Python 编排） | 复杂批量扇出任务直接用 `run_workflow` 代码编排更稳 |
 | **定时与远程控制** | Scheduled Tasks / Remote Control | 2.0 Scheduled Tasks + `agy remote-control` | Linux 下可托管为 `systemd` 用户服务常驻 |
 
-如果你正在评估两套工具的深度选型、配额分工以及同一仓库下 `AGENTS.md` + `CLAUDE.md` 零冲突共存，可以直接看这两篇配套专题：[Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南](/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) 与 [一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构](/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)；想速查 Claude Code 侧常见报错可直接看对标篇 [Claude Code 高频故障排查 FAQ](/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)，或对照翻阅本站的 [Claude Code 完整指南系列（32 篇）](/2026/03/12/ai-tools/claude-code-series-index/) 与 [Google Antigravity 实战系列（15 篇）](/2026/11/28/antigravity/antigravity-series-index/)。
+如果你正在评估两套工具的深度选型、配额分工以及同仓下 `AGENTS.md` + `CLAUDE.md` 共存，可以看这两篇配套专题。[Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南](/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) 与 [一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构](/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/) 已写全方案；想速查 Claude Code 报错可直接看 [Claude Code 高频故障排查 FAQ](/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)，或翻阅本站的 [Claude Code 完整指南系列（32 篇）](/2026/03/12/ai-tools/claude-code-series-index/) 与 [Google Antigravity 实战系列（15 篇）](/2026/11/28/antigravity/antigravity-series-index/)。
 
 ---
 

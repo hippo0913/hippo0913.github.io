@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 2
-description: Google Antigravity（agy CLI）安装登录与主力工作流实战：settings.json 配置、@ 和 ! 快捷输入、/fork 分叉会话与 /compact 压缩、--mode 与 --effort 组合，以及 -p 无头模式脚本化避坑。
+description: agy CLI 主力工作流实战：涵盖 settings.json、@ 和 ! 快捷输入、/fork 与 /compact、--mode/--effort 组合及 -p 无头模式避坑。
 cover: /img/antigravity/02-cli-workflow-cover.webp
 ---
 
@@ -90,11 +90,11 @@ CLI 的持久化配置在 `~/.gemini/antigravity-cli/settings.json`。可以在 
 
 挑几个容易忽略但很顺手的字段说一下：
 
-- **`statusLine` 与 `title`**：这两个字段都支持接本地脚本。`agy` 会以节流频率把当前会话的实时状态 JSON（包含 `agent_state`、`tool_confirmation_pending`、`workspace`、`vcs.branch`、`conversation_title`、`subagents` 等）通过 `stdin` 传给脚本。
+- `statusLine` 与 `title`：这两个字段都支持接本地脚本。`agy` 会以节流频率把当前会话的实时状态 JSON（包含 `agent_state`、`tool_confirmation_pending`、`workspace`、`vcs.branch`、`conversation_title`、`subagents` 等）通过 `stdin` 传给脚本。
   - `statusLine` 加上 `"stack_with_default": true` 可以保留官方默认那一行（显示当前模式、模型、effort 档位），同时在下面叠一层自定义信息。
   - `title` 用来动态改终端窗口标题。我配了一个 `title.sh`，根据 `agent_state` 和 `tool_confirmation_pending` 在标题最前面亮不同颜色圆点（🟢 空闲 / 🟣 跑任务 / 🟡 等审批 / 🔴 报错），同时开四五个终端窗口时一眼就能看出哪个卡在审批上。
-- **`trustedWorkspaces`**：你首次在某个目录确认信任后，CLI 会自动把路径追加进这个数组，不用每次重复弹窗。
-- **`--settings` 单次临时覆写**：如果只想某一次启动换个配置、又不想改磁盘上的 `settings.json`，直接传 `--settings`：
+- `trustedWorkspaces`：你首次在某个目录确认信任后，CLI 会自动把路径追加进这个数组，不用每次重复弹窗。
+- `--settings` 单次临时覆写：如果只想某一次启动换个配置、又不想改磁盘上的 `settings.json`，直接传 `--settings`：
 
 ```bash
 # 临时切到只读规划模式，退出后不保存
@@ -133,8 +133,8 @@ agy --settings ./ci-agy-settings.json -p "检查当前分支改动"
 
 先搞清楚这两个维度各自管什么：
 
-- **`--mode`（管权限与节奏）**：控制改文件和跑命令时要不要停下来问你。进到 TUI 里之后，随时按 **`Shift + Tab`** 就能循环切换，不用重启。
-- **`--effort`（管思考深度）**：控制模型每轮推理投入多少思考预算，共 `low`、`medium`、`high`、`xhigh`、`max` 五档（不同模型支持的档位不同，敲 `agy models` 能看到账号下所有可用模型和档位）。在会话里随时敲 `/effort medium` 或 `/effort high` 就能切。
+- `--mode`（管权限与节奏）：控制改文件和跑命令时要不要停下来问你。进到 TUI 里之后，随时按 **`Shift + Tab`** 就能循环切换，不用重启。
+- `--effort`（管思考深度）：控制模型每轮推理投入多少思考预算，共 `low`、`medium`、`high`、`xhigh`、`max` 五档（不同模型支持的档位不同，敲 `agy models` 能看到账号下所有可用模型和档位）。在会话里随时敲 `/effort medium` 或 `/effort high` 就能切。
 
 按下面这条路径选组合，基本不会踩空：
 
@@ -163,9 +163,9 @@ flowchart LR
 
 ### 1. `@` 和 `!`：比多打两百字管用
 
-- **`@`（精准挂上下文）**：输入 `@` 会弹出补全列表，支持文件路径、目录、历史会话、规则以及已连上的 MCP 资源。
+- `@`（精准挂上下文）：输入 `@` 会弹出补全列表，支持文件路径、目录、历史会话、规则以及已连上的 MCP 资源。
   - 别说“帮我看看博客表格样式为什么会断行”，直接写 `@source/css/table-polish.css 表格里第一列为什么被拆行了`。直接定位文件省掉好几轮搜文件调用，响应快、Token 省，也更不容易找错位置。
-- **`!`（不切窗口跑本地命令）**：行首加 `!` 直接在本机终端执行 Shell 命令，比如 `!git status`、`!git diff --stat`、`!yarn build`。结果直接印在当前流里，不用为了看一眼分支状态切 tmux pane。
+- `!`（不切窗口跑本地命令）：行首加 `!` 直接在本机终端执行 Shell 命令，比如 `!git status`、`!git diff --stat`、`!yarn build`。结果直接印在当前流里，不用为了看一眼分支状态切 tmux pane。
 
 ### 2. 每天真正会敲的高频斜杠命令
 
@@ -239,8 +239,8 @@ flowchart LR
 ![agy CLI 无头模式与 JSON Schema 实测输出](/img/antigravity/02-agy-print-json-demo.webp)
 
 看返回体里两个特别实用的字段：
-1. **`structured_output`**：只要传了 `--json-schema`，校验通过后的纯对象直接挂在 `.structured_output` 下，下游直接 `jq -r '.structured_output.xxx'` 取值，完全不用对 `.response` 做正则清洗。
-2. **`conversation_id`**：无头模式跑完同样会落盘会话记录。如果 CI 里的审查脚本报了一条奇怪的结论，直接把日志里的 `conversation_id` 复制下来，在本机敲 `agy -r <conversation_id>` 就能无缝接上那次上下文继续追问。
+1. `structured_output`：只要传了 `--json-schema`，校验通过后的纯对象直接挂在 `.structured_output` 下，下游直接 `jq -r '.structured_output.xxx'` 取值，完全不用对 `.response` 做正则清洗。
+2. `conversation_id`：无头模式跑完同样会落盘会话记录。如果 CI 里的审查脚本报了一条奇怪的结论，直接把日志里的 `conversation_id` 复制下来，在本机敲 `agy -r <conversation_id>` 就能无缝接上那次上下文继续追问。
 
 ### 3. 放进 CI 时必加的三个保险参数
 
@@ -256,9 +256,9 @@ git diff origin/main...HEAD | agy -p "审查 stdin 中的代码改动，列出�
 ```
 
 这三个参数建议写进脚本模板里：
-- **`--print-timeout 90s`**：默认是 `0s`（无限等待），CI 里不设超时一旦网络抖动或模型死循环就会白白耗光 runner 时长。
-- **`--disable-slash-commands`**：防止传进去的 diff、日志或 PR 描述里恰好出现 `/xxx` 开头的内容被误当成斜杠命令或 Skill 展开。
-- **`--model` 显式指定轻量模型**：批处理和 CI 巡检用 Flash 或低 effort 档位，速度和成本都更可控。
+- `--print-timeout 90s`：默认是 `0s`（无限等待），CI 里不设超时一旦网络抖动或模型死循环就会白白耗光 runner 时长。
+- `--disable-slash-commands`：防止传进去的 diff、日志或 PR 描述里恰好出现 `/xxx` 开头的内容被误当成斜杠命令或 Skill 展开。
+- `--model` 显式指定轻量模型：批处理和 CI 巡检用 Flash 或低 effort 档位，速度和成本都更可控。
 
 ---
 

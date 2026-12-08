@@ -9,7 +9,7 @@ categories:
   - AI 工具系列
 series: claude-code-advanced
 series_index: 11
-description: RAG（检索增强生成）是让大模型在回答前先"查资料"的技术。本文参考 Anthropic 官方 Cookbook，拆解 RAG 原理、最小实现、Contextual Retrieval 优化，并对比为什么 Claude Code 更偏向 grep/glob + 上下文工程。
+description: 参考 Anthropic Cookbook 拆解 RAG 原理、最小实现与 Contextual Retrieval，解析 Claude Code 偏向 grep/glob 上下文工程的原因。
 cover: /img/covers/claude-workflow.webp
 source_url: https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide
 ---

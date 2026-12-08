@@ -8,7 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 15
-description: VS Code 扩展是 Claude Code 的推荐图形界面，支持 inline diffs、@-mentions 引用文件、Plan 模式审批计划、checkpoints 回滚、内置 IDE MCP 服务器等功能。
+description: 精读 Claude Code VS Code 扩展：详解 inline diffs、@-mentions 引用、Plan 模式审批、checkpoints 回滚与内置 IDE MCP 服务器。
 cover: /img/covers/claude-integrations.webp
 source_url: https://code.claude.com/docs/zh-CN/vs-code
 ---
@@ -23,11 +23,11 @@ Claude Code 的 VS Code 扩展是官方推荐的图形化使用方式。它把 C
 
 和命令行版本相比，扩展有几个核心优势：
 
-- **内联 Diff（Inline Diffs）**：代码改动直接在编辑器里以 diff 形式展示，哪里改了一目了然
-- **Plan 模式**：Claude 先写计划，你审批后再执行，改什么由你说了算
-- **@-Mentions 精准引用**：用 `@` 引用文件、文件夹、终端输出，给 Claude 提供精确上下文
-- **多会话并行**：同时开多个对话窗口，并行处理不同任务
-- **Checkpoints 回滚**：随时撤销到对话中的任意节点，不怕改坏
+- 内联 Diff（Inline Diffs）直接在编辑器里展示代码改动，哪里改了一目了然
+- Plan 模式让 Claude 先输出实现计划，经你审批后再动手改代码
+- `@`-Mentions 支持直接引用文件、文件夹或终端输出，给 Claude 提供精确上下文
+- 支持多会话并行，可以同时打开多个对话窗口处理不同任务
+- Checkpoints 回滚机制允许随时退回到对话中的任意节点，不怕改坏代码
 
 扩展和 CLI 共享对话历史和 `~/.claude/settings.json` 配置，两者可以互相切换、互为补充。少数高级功能（如 `!` bash 快捷、Tab 补全）只在 CLI 中可用，日常使用扩展就够了。
 
@@ -72,10 +72,10 @@ Claude Code 的 VS Code 扩展是官方推荐的图形化使用方式。它把 C
 
 **提示框其他功能：**
 
-- **命令菜单**：输入 `/` 打开，支持 `/compact`（压缩上下文）、`/usage`（用量统计）、`/model`（切换模型）、`/mcp`（管理 MCP 服务器）、`/plugins`（管理插件）等
-- **上下文指示器**：显示当前对话引用了哪些文件和上下文
-- **扩展思考（Extended Thinking）**：开启后 Claude 会展示更详细的推理过程
-- **多行输入**：`Shift+Enter` 换行不发送，适合写长提示词
+- 输入 `/` 打开命令菜单，常用命令包括 `/compact`（压缩上下文）、`/usage`（用量统计）、`/model`（切换模型）、`/mcp`（管理 MCP 服务器）和 `/plugins`（管理插件）
+- 上下文指示器会实时显示当前对话引用了哪些文件和上下文
+- 开启扩展思考（Extended Thinking）后，Claude 会展示更完整的推理过程
+- 使用 `Shift+Enter` 可以换行而不立即发送，适合编写多行长提示词
 
 ### 2.2 @-Mentions 引用与终端输出
 
@@ -113,9 +113,9 @@ Claude Code 的 VS Code 扩展是官方推荐的图形化使用方式。它把 C
 
 Claude 面板不局限于右侧边栏，你可以把它拖拽到其他位置：
 
-- **次级边栏**（右侧第二栏）：编码时 Claude 保持可见，推荐布局
-- **主边栏**：和其他面板共享左侧
-- **编辑器区域**：和代码标签页并排显示
+- 拖到次级边栏（右侧第二栏），写代码时能让 Claude 面板始终保持可见，是推荐布局
+- 拖到主边栏，与其他侧栏面板共享左侧空间
+- 拖到编辑器区域，与代码标签页并排显示
 
 拖拽方式和普通 VS Code 面板一样：抓住面板标题栏拖到目标区域即可。
 
@@ -128,8 +128,8 @@ Claude 面板不局限于右侧边栏，你可以把它拖拽到其他位置：
 
 编辑器右上角的 Spark 图标会显示状态点：
 
-- **蓝色点**：有权限请求待处理（Claude 等你确认）
-- **橙色点**：后台任务已完成（Claude 在等你查看结果）
+- 蓝色圆点表示有待处理的权限请求，Claude 正在等你确认
+- 橙色圆点表示后台任务已经完成，可以回来查看结果
 
 **从 Claude.ai 恢复远程会话：**
 
@@ -143,8 +143,8 @@ Claude 面板不局限于右侧边栏，你可以把它拖拽到其他位置：
 
 VS Code 扩展有两类配置：
 
-1. **扩展设置**：在 VS Code `settings.json` 中，以 `claudeCode.` 为前缀
-2. **Claude Code 设置**（`~/.claude/settings.json`）：扩展和 CLI 共享，用于允许的命令、环境变量、hooks 和 MCP 服务器
+1. 扩展自身设置写在 VS Code 的 `settings.json` 中，配置键统一以 `claudeCode.` 为前缀
+2. Claude Code 全局设置位于 `~/.claude/settings.json`，由扩展和 CLI 共享，用来管理允许的命令、环境变量、hooks 和 MCP 服务器
 
 **扩展设置完整列表：**
 
@@ -309,9 +309,9 @@ rm -rf ~/.vscode/globalStorage/anthropic.claude-code
 
 **权限模式选择策略：**
 
-- **新手阶段**：用 Plan 模式，看清 Claude 要做什么再批准
-- **熟练之后**：切到 Auto-accept，减少确认步骤
-- **敏感项目**：用 Normal 模式，每一步都把控
+- 新手阶段建议用 Plan 模式，先看清 Claude 的改动计划再批准执行
+- 熟练之后可切到 Auto-accept 模式，减少重复确认步骤
+- 涉及敏感项目时保持 Normal 模式，每一步改动都由人工把控
 
 **CLI 与扩展配合：**
 
@@ -326,11 +326,11 @@ claude mcp add --transport http github https://api.githubcopilot.com/mcp/
 
 ### 3.3 我的建议
 
-1. **安全和隐私**：Auto 模式下 Claude 可以修改 `settings.json` 等配置文件。如果工作区处于受限模式（Restricted Mode），建议保持 Normal 或 Plan 模式，防止 Claude 修改敏感配置。
+1. 注意权限与配置安全：Auto 模式下 Claude 可以修改 `settings.json` 等配置文件。如果工作区处于受限模式（Restricted Mode），建议保持 Normal 或 Plan 模式，防止 Claude 改动敏感配置。
 
-2. **善用 @-mentions 聚焦上下文**：让 Claude 聚焦在特定文件或代码段，比让它"全局搜索"更高效。用 `Option+K` / `Alt+K` 快捷键快速插入引用。
+2. 善用 `@`-mentions 聚焦上下文：让 Claude 直接聚焦在特定文件或代码段，比全仓库搜索更高效，平时可用 `Option+K` / `Alt+K` 快捷键快速插入引用。
 
-3. **利用对话历史搜索**：面板顶部下拉菜单支持按关键字搜索历史对话，比从头描述需求快得多。
+3. 善用对话历史搜索：面板顶部下拉菜单支持按关键字检索历史对话，复盘或续接任务时比重新描述需求快得多。
 
 ---
 

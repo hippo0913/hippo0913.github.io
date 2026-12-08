@@ -8,7 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 11
-description: Subagents 是在自己的 context window 中运行的专门 AI 助手，具有独立权限和特定工具访问。本文详解配置格式、工具控制、前后台运行模式、memory/skills/mcpServers 新特性，以及常见使用模式。
+description: 精读 Claude Code Subagents：详解独立上下文与权限配置、工具控制、前后台运行模式，以及 memory/skills/mcpServers 新特性与常见编排模式。
 cover: /img/covers/claude-extensions.webp
 source_url: https://code.claude.com/docs/zh-CN/sub-agents
 ---

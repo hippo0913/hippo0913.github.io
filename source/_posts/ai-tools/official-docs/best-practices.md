@@ -8,7 +8,7 @@ tags:
 categories: [AI 工具系列]
 series: claude-code
 series_index: 6
-description: Claude Code 最佳实践官方文档精读，围绕 Context Window 管理这条主线，覆盖验证驱动开发、环境配置（CLAUDE.md、Skills、Hooks、MCP、Plugins）、会话管理、非交互模式与并行会话，以及避免常见失败模式的实战经验。
+description: 精读 Claude Code 最佳实践官方文档：以 Context Window 管理为主线，详解验证驱动开发、CLAUDE.md/Skills/Hooks/MCP 配置、会话控制与避坑策略。
 cover: /img/covers/claude-workflow.webp
 source_url: https://code.claude.com/docs/zh-CN/best-practices
 ---

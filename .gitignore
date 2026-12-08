@@ -16,3 +16,5 @@ public/
 .claude/plans/
 republish/
 _multiconfig.yml
+.marscode/
+tmp/
