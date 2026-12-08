@@ -297,6 +297,7 @@ async function main() {
             mermaidCount: document.querySelectorAll('.mermaid-wrap').length,
             mermaidSvgs: 0,
             mermaidErrors: 0,
+            mermaidBtnOverlaps: 0,
             searchResultCount: null,
             asideWordBreak: null
           };
@@ -344,6 +345,15 @@ async function main() {
             res.mermaidSvgs = document.querySelectorAll('.mermaid-wrap svg').length;
             document.querySelectorAll('.mermaid-wrap').forEach(w => {
               if (/Syntax error/i.test(w.textContent || '')) res.mermaidErrors++;
+              const svg = w.querySelector('svg');
+              const btn = w.querySelector('.mermaid-open-btn');
+              if (svg && btn) {
+                const sr = svg.getBoundingClientRect();
+                const br = btn.getBoundingClientRect();
+                if (br.width > 0 && br.height > 0 && br.bottom > sr.top + 2 && br.top < sr.bottom - 2 && br.left < sr.right - 2 && br.right > sr.left + 2) {
+                  res.mermaidBtnOverlaps++;
+                }
+              }
             });
           }
 
@@ -422,8 +432,8 @@ async function main() {
           pageProblems.push(`highlightTools=${audit.highlightToolsCount}/${audit.codeFiguresCount}`)
         }
         if (audit.zoomTest && !audit.zoomTest.ok) pageProblems.push(`zoomFailed=${JSON.stringify(audit.zoomTest)}`)
-        if (audit.mermaidCount > 0 && (audit.mermaidSvgs < audit.mermaidCount || audit.mermaidErrors > 0)) {
-          pageProblems.push(`mermaid=${audit.mermaidSvgs}/${audit.mermaidCount},errs=${audit.mermaidErrors}`)
+        if (audit.mermaidCount > 0 && (audit.mermaidSvgs < audit.mermaidCount || audit.mermaidErrors > 0 || audit.mermaidBtnOverlaps > 0)) {
+          pageProblems.push(`mermaid=${audit.mermaidSvgs}/${audit.mermaidCount},errs=${audit.mermaidErrors},btnOverlap=${audit.mermaidBtnOverlaps}`)
         }
         if (pg.name === 'home' && (!audit.searchResultCount || audit.searchResultCount === 0)) {
           pageProblems.push(`searchFailed=${audit.searchResultCount}`)

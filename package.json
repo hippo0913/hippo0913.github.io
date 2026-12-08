@@ -9,6 +9,7 @@
     "verify:browser": "node tools/verify-live-site.mjs --local",
     "verify:live": "node tools/verify-live-site.mjs --url https://hippo0913.com",
     "health": "node tools/blog-health.mjs",
+    "stats:update": "node tools/update-dashboard-data.mjs",
     "lint:content": "node tools/lint-content.mjs",
     "llms": "node tools/generate-llms.js",
     "clean": "node tools/build-all.js --clean",

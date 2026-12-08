@@ -26,8 +26,16 @@ jobs:
           cache: "npm"
       - name: Install Dependencies
         run: npm ci --omit=dev
+      - name: Lint Content Quality (Strict)
+        run: node tools/lint-content.mjs --strict
       - name: Verify Multilingual Translations
         run: python3 .agents/skills/blog-translate/scripts/verify_translation.py --all-langs
+      - name: Validate 4-Platform Sync Formatting
+        run: |
+          node tools/sync-devto.mjs --validate-all
+          node tools/sync-qiita.mjs --validate-all
+          node tools/sync-zenn.mjs --validate-all
+          node tools/sync-cnblogs.mjs --validate-all
       - name: Build
         run: npm run build
       - name: Browser Smoke Audit (7 Locales)
