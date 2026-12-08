@@ -190,7 +190,7 @@ Python SDK へ切り替える判断基準は、以下のいずれかに当ては
 | **マルチ Agent オーケストレーション** | Subagents / Agent Teams | Subagents + `/swarm` + `run_workflow`（Python 制御） | 大規模な並列ファンアウト処理は `run_workflow` のコード制御が安定 |
 | **定期実行とリモート制御** | Scheduled Tasks / Remote Control | 2.0 Scheduled Tasks + `agy remote-control` | Linux 環境では `systemd` ユーザーサービスとして常駐運用可能 |
 
-両ツールの実務運用をさらに比較・評価したい場合は、当ブログの [Claude Code 完全ガイドシリーズ（全 32 本）](/ja/2026/03/12/ai-tools/claude-code-series-index/) と [Google Antigravity 実践シリーズ（全 15 本）](/ja/2026/11/28/antigravity/antigravity-series-index/) もあわせて参照してください。
+両ツールの選定基準や単一リポジトリでの `AGENTS.md` + `CLAUDE.md` 併用構成を詳しく知りたい場合は、[Google Antigravity (AGY) vs Claude Code 実践選定・併用ガイド](/ja/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/)をご覧ください。当ブログの [Claude Code 完全ガイドシリーズ（全 32 本）](/ja/2026/03/12/ai-tools/claude-code-series-index/) と [Google Antigravity 実践シリーズ（全 15 本）](/ja/2026/11/28/antigravity/antigravity-series-index/) もあわせて参照できます。
 
 ---
 

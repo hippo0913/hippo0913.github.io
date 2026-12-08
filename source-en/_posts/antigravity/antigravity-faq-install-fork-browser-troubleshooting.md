@@ -190,7 +190,7 @@ For complete async lifecycle examples and migration details, see [Python SDK Dev
 | **Multi-agent orchestration** | Subagents / Agent Teams | Subagents + `/swarm` + `run_workflow` (Python orchestration) | For heavy parallel fan-out tasks, scripted `run_workflow` pipelines are significantly more reliable |
 | **Scheduled jobs & remote control** | Scheduled Tasks / Remote Control | 2.0 Scheduled Tasks + `agy remote-control` | On Linux, run it persistently as a `systemd` user service |
 
-If you are evaluating both platforms in depth, compare our [Claude Code Complete Guide Series (32 Posts)](/en/2026/03/12/ai-tools/claude-code-series-index/) alongside the [Google Antigravity Field Guide Series (15 Posts)](/en/2026/11/28/antigravity/antigravity-series-index/).
+If you are evaluating both platforms in depth—or want a zero-drift `AGENTS.md` + `CLAUDE.md` coexistence setup—read the dedicated comparison guide: [Google Antigravity (AGY) vs Claude Code: Selection & Dual-Tool Coexistence Guide](/en/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/). You can also browse our [Claude Code Complete Guide Series (32 Posts)](/en/2026/03/12/ai-tools/claude-code-series-index/) alongside the [Google Antigravity Field Guide Series (15 Posts)](/en/2026/11/28/antigravity/antigravity-series-index/).
 
 ---
 

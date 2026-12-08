@@ -106,6 +106,8 @@ Si vous avez déjà parcouru cette série, je vous recommande de poursuivre avec
 
 👉 [Claude Code en Production](/fr/2026/04/07/ai-tools/claude-code-advanced-series-index/) — Projets réels, pièges rencontrés et méthodes de travail au quotidien. Idéal pour les développeurs déjà à l'aise avec Claude Code qui souhaitent passer au niveau supérieur.
 
+👉 [Google Antigravity (AGY) vs Claude Code : guide pratique de choix et de coexistence](/fr/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) — Vous évaluez aussi Google Antigravity (AGY) ? Comparez les deux outils selon 8 critères d'ingénierie et découvrez comment les faire coexister sans dérive dans un même dépôt.
+
 ---
 
 *Dernière mise à jour : 2026-04-07*

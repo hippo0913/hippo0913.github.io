@@ -128,6 +128,8 @@ flowchart TD
 基礎概念をスキップして、マルチリポジトリ分離、SSH 環境、重量級 MCP の遅延起動、Chrome セッションタブグループ、複数マシン間のバックアップにおける実践スクリプトやポストモーテムを直接見たい方は、完結済みの姉妹シリーズもあわせてご覧ください。
 
 - 👉 [Google Antigravity (AGY) エンジニアリング実践 · 目次（全6回）](/ja/2026/11/28/antigravity/antigravity-advanced-series-index/)
+- 👉 [Google Antigravity (AGY) 実践 FAQ：インストール、/fork、Browser Extension・トラブルシューティング](/ja/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)
+- 👉 [Google Antigravity (AGY) vs Claude Code 実践選定・併用ガイド](/ja/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/)
 
 👉 第 1 回：[Google Antigravity (AGY) 入門：4つのエントリポイント、ディレクトリ構造とコアメカニズム](/ja/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
 

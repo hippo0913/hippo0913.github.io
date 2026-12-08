@@ -105,6 +105,8 @@ cover: /img/covers/claude-core.webp
 
 👉 [Claude Code 實戰進階](/zh-tw/2026/04/07/ai-tools/claude-code-advanced-series-index/) — 真實專案實戰、踩坑避坑、日常使用心法。適合已經上手 Claude Code、想進一步提升效率的開發者。
 
+👉 [Google Antigravity（AGY）vs Claude Code 實戰選型與雙工具協作指南](/zh-tw/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) — 如果你同時在評估 Google Antigravity（AGY），這篇拆解了兩者的 8 維度工程差異與單一儲存庫零衝突共存方案。
+
 ---
 
 *最後更新：2026-04-07*

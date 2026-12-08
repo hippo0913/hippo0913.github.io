@@ -128,6 +128,8 @@ flowchart TD
 기초 개념을 건너뛰고 `agy` CLI의 멀티 저장소 격리, SSH, 리소스 소모가 큰 MCP 지연 로딩, Chrome 세션 탭 그룹, 멀티 머신 백업에 쓰인 실제 스크립트와 시행착오 포스트모텀을 바로 보고 싶다면, 완결된 자매 시리즈를 이어서 참고하시기 바랍니다.
 
 - 👉 [Google Antigravity (AGY) 엔지니어링 실전 · 목차 (총 6편)](/ko/2026/11/28/antigravity/antigravity-advanced-series-index/)
+- 👉 [Google Antigravity (AGY) 실전 FAQ: 설치, /fork, Browser Extension 및 트러블슈팅](/ko/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)
+- 👉 [Google Antigravity (AGY) vs Claude Code 실전 선택 및 병행 가이드](/ko/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/)
 
 👉 1편 바로가기: [Google Antigravity (AGY) 입문: 4가지 진입점, 디렉터리 구조 및 핵심 메커니즘](/ko/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
 

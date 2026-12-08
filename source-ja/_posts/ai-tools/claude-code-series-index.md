@@ -107,6 +107,8 @@ cover: /img/covers/claude-core.webp
 
 👉 [Claude Code 実践応用](/ja/2026/04/07/ai-tools/claude-code-advanced-series-index/) — 実プロジェクトでの実践、落とし穴の回避策、日々の活用ノウハウ。すでに Claude Code を使い始めており、さらに開発効率を高めたい開発者向けの連載です。
 
+👉 [Google Antigravity (AGY) vs Claude Code 実践選定・併用ガイド](/ja/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) — Google Antigravity (AGY) もあわせて比較検討している方向けに、8つのエンジニアリング観点での実測比較と単一リポジトリでの競合ゼロ併用構成を解説しています。
+
 ---
 
 *最終更新：2026-04-07*

@@ -128,6 +128,8 @@ flowchart TD
 If you want to skip the fundamentals and jump straight into real scripts and postmortems covering `agy` CLI multi-repo isolation, SSH workflows, lazy-loading proxies for heavy MCP servers, Chrome session tab groups, and cross-machine backups, continue with the completed sister series:
 
 - 👉 [Google Antigravity (AGY) Engineering in Practice · Series Index](/en/2026/11/28/antigravity/antigravity-advanced-series-index/)
+- 👉 [Google Antigravity (AGY) Practical FAQ: Install, /fork Chat, Browser Extensions & Troubleshooting](/en/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)
+- 👉 [Google Antigravity (AGY) vs Claude Code: Selection & Dual-Tool Coexistence Guide](/en/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/)
 
 👉 Part 1: [Getting Started with Google Antigravity (AGY): Four Entry Points, Directory Layout & Core Mechanics](/en/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
 

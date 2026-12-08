@@ -190,7 +190,7 @@ agy -p "检查 git diff 中的潜在空指针风险，返回风险列表" \
 | **多 Agent 编排** | Subagents / Agent Teams | Subagents + `/swarm` + `run_workflow`（Python 编排） | 复杂批量扇出任务直接用 `run_workflow` 代码编排更稳 |
 | **定时与远程控制** | Scheduled Tasks / Remote Control | 2.0 Scheduled Tasks + `agy remote-control` | Linux 下可托管为 `systemd` 用户服务常驻 |
 
-如果你正在评估两套工具的深度用法，也可以对照翻阅本站的 [Claude Code 完整指南系列（32 篇）](/2026/03/12/ai-tools/claude-code-series-index/) 与 [Google Antigravity 实战系列（15 篇）](/2026/11/28/antigravity/antigravity-series-index/)。
+如果你正在评估两套工具的深度选型、配额分工以及同一仓库下 `AGENTS.md` + `CLAUDE.md` 零冲突共存，可以直接看这篇专题：[Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南](/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/)；也可以对照翻阅本站的 [Claude Code 完整指南系列（32 篇）](/2026/03/12/ai-tools/claude-code-series-index/) 与 [Google Antigravity 实战系列（15 篇）](/2026/11/28/antigravity/antigravity-series-index/)。
 
 ---
 

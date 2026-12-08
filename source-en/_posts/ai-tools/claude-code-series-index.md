@@ -106,6 +106,8 @@ Once you've finished this series, continue with:
 
 👉 [Claude Code in Practice](/en/2026/04/07/ai-tools/claude-code-advanced-series-index/) — Real-world projects, common pitfalls, and daily habits. Built for developers already using Claude Code who want to level up their workflow.
 
+👉 [Google Antigravity (AGY) vs Claude Code: Selection & Dual-Tool Coexistence Guide](/en/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) — Also evaluating Google Antigravity (AGY)? Compare both across 8 engineering dimensions and see how to run them side by side in one repo without config drift.
+
 ---
 
 *Last updated: 2026-04-07*

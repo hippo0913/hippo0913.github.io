@@ -18,9 +18,9 @@
       "synced_at": "2026-12-03T06:11:01Z"
     },
     "antigravity/antigravity-series-index.md": {
-      "source_sha256": "89ee873fa0f1b2529c0609cec387ad45e56e307dbd67e172baec6155759c3836",
-      "target_sha256": "819e99f7ecd4ecaf21f8bc57a5a90b437d6bf7f547a6e90e6b9fdf28601e6dc3",
-      "synced_at": "2026-12-03T11:21:20Z"
+      "source_sha256": "131a78754138bc7fb99a4ad3de476cfd1bdd29d3759192690b9537f0aca7b87b",
+      "target_sha256": "e0a8d74438d35a14f52c18cc34de6da1113fbe39269c04aca15542d0144d6687",
+      "synced_at": "2026-12-08T04:14:02Z"
     },
     "ai-tools/claude-code-advanced-series-index.md": {
       "source_sha256": "3d6ce0547927813530a1381986fd05416ef9a8edd69fbfab769d422e409e2f98",
@@ -28,9 +28,9 @@
       "synced_at": "2026-12-04T01:48:18Z"
     },
     "ai-tools/claude-code-series-index.md": {
-      "source_sha256": "36c7c2b3710ca87810d03be028cf66ed2a78198b65b317d07d0dac69ef0ee891",
-      "target_sha256": "a78c7c7fe6232750f3a74446c9783ac031cb986c8c2e2496c880d2b9aa2ac25b",
-      "synced_at": "2026-12-03T11:21:20Z"
+      "source_sha256": "c52d8312ff8024882e4cc7aef8ad81a7e31f8970259b33267c4d52d3d503cd7f",
+      "target_sha256": "78e9fa2e7ce074ae3fc5dff6fcfec0bcb90fa4345d0487f9809022e9f2adc29b",
+      "synced_at": "2026-12-08T04:14:02Z"
     },
     "antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp.md": {
       "source_sha256": "de0f788057da65d801dadba9b9f4bc4e2ebe400d2b5429a9eb0f0bddfd17408d",
@@ -388,9 +388,14 @@
       "synced_at": "2026-12-04T06:15:08Z"
     },
     "antigravity/antigravity-faq-install-fork-browser-troubleshooting.md": {
-      "source_sha256": "d32ee6b061275456d16fa7f6103d0b0b55f68da9f8e9e065d39accea3d76c7ac",
-      "target_sha256": "2293d7444fe0cb57a2538d8f07c911b4a77548b95e14aa0fd138e34c03c4bead",
-      "synced_at": "2026-12-07T11:39:58Z"
+      "source_sha256": "bd47717437a54c8ff5cba14a35b6acaa435c7a5c7bd92f2013b293f03e0fc7c2",
+      "target_sha256": "dbcf9819ef0433d5b719dcef2cfee2452968b26e97127b06bbe9f7800d164080",
+      "synced_at": "2026-12-08T04:14:02Z"
+    },
+    "antigravity/antigravity-vs-claude-code-selection-and-coexistence.md": {
+      "source_sha256": "cee692e1763de6246acef09a976e7a6161a05732d2fada49e5b8294b468fa102",
+      "target_sha256": "8a736a1d6d34f1b749a3b9f7c917c22694605dd167bf908730afa34c04ee3d2e",
+      "synced_at": "2026-12-08T04:14:02Z"
     }
   }
 }

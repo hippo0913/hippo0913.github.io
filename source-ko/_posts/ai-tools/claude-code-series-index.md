@@ -106,6 +106,8 @@ cover: /img/covers/claude-core.webp
 
 👉 [Claude Code 실전 심화](/ko/2026/04/07/ai-tools/claude-code-advanced-series-index/) — 실제 프로젝트 실전, 시행착오와 함정 피하기, 일상 활용 노하우를 담았습니다. Claude Code에 이미 익숙해졌고 생산성을 한 단계 더 끌어올리고 싶은 개발자분들께 추천합니다.
 
+👉 [Google Antigravity (AGY) vs Claude Code 실전 선택 및 병행 가이드](/ko/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) — Google Antigravity(AGY)도 함께 검토 중이라면 8가지 엔지니어링 관점 비교와 단일 저장소 무충돌 공존 아키텍처를 확인해 보세요.
+
 ---
 
 *최종 업데이트: 2026-04-07*

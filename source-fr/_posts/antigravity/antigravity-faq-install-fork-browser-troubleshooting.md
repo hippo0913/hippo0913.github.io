@@ -190,7 +190,7 @@ Retrouvez le code complet du cycle de vie asynchrone et les pièges courants dan
 | **Orchestration multi-agents** | Subagents / Agent Teams | Subagents + `/swarm` + `run_workflow` (orchestration Python) | Pour les tâches complexes en éventail par lots, l'orchestration par code avec `run_workflow` est plus fiable |
 | **Planification et contrôle à distance** | Scheduled Tasks / Remote Control | 2.0 Scheduled Tasks + `agy remote-control` | Sous Linux, peut tourner en service utilisateur `systemd` permanent |
 
-Si vous comparez en profondeur les deux écosystèmes, vous pouvez également parcourir en parallèle notre [Guide complet Claude Code (32 articles)](/fr/2026/03/12/ai-tools/claude-code-series-index/) et notre [Série pratique Google Antigravity (15 articles)](/fr/2026/11/28/antigravity/antigravity-series-index/).
+Si vous souhaitez approfondir le choix entre les deux outils ou mettre en place une coexistence `AGENTS.md` + `CLAUDE.md` sans dérive dans un même dépôt, consultez notre guide dédié : [Google Antigravity (AGY) vs Claude Code : guide pratique de choix et de coexistence](/fr/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/). Vous pouvez également parcourir en parallèle notre [Guide complet Claude Code (32 articles)](/fr/2026/03/12/ai-tools/claude-code-series-index/) et notre [Série pratique Google Antigravity (15 articles)](/fr/2026/11/28/antigravity/antigravity-series-index/).
 
 ---
 
