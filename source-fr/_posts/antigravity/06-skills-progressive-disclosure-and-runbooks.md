@@ -64,17 +64,14 @@ Voici la chaîne complète de déclenchement et de chargement à la demande :
 
 {% mermaid %}
 flowchart TD
-    U["L'utilisateur formule une tâche ou saisit /skill-name"] --> L1["Niveau 1 : analyse des résumés permanents des Skills<br/>(uniquement name + description + chemin de SKILL.md)"]
-    L1 --> M{"Invocation explicite ou correspondance sur description ?"}
-    M -- "Aucune correspondance" --> N["Ignore le corps de tous les Skills et traite la requête normalement"]
-    M -- "Correspondance" --> L2["Niveau 2 : appelle read_file pour lire l'intégralité de SKILL.md"]
-    L2 --> S{"Les étapes nécessitent-elles des ressources ou scripts externes ?"}
-    S -- "Détails à consulter" --> R["Niveau 3 : lecture à la demande de references/ ou examples/"]
-    S -- "Vérification à exécuter" --> SC["Niveau 3 : exécution des scripts encapsulés dans scripts/"]
-    S -- "Étapes autonomes" --> V
-    R --> V["Vérifie les résultats selon les critères d'acceptation de SKILL.md"]
+    U["Tâche / /skill-name"] --> L1["L1 : Index Skills<br/>name + description"]
+    L1 --> M{"Correspondance ?"}
+    M -- "Non" --> N["Ignorer le corps"]
+    M -- "Oui" --> L2["L2 : read_file SKILL.md"]
+    L2 --> R["L3 : Lire references/"]
+    L2 --> SC["L3 : Lancer scripts/"]
+    R --> V["Valider selon critères"]
     SC --> V
-    V --> O["Produit une conclusion étayée de preuves ou des pistes de correction"]
 {% endmermaid %}
 
 ---

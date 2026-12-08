@@ -253,13 +253,13 @@ Si tienes dudas sobre qué mecanismo encaja mejor con la tarea que tienes delant
 
 {% mermaid %}
 flowchart TD
-    S["Un solo agente alcanza límites de contexto, tiempo o revisión"] --> Q1{"¿Hay 4 o menos subtareas independientes entre sí?"}
-    Q1 -->|Sí| A1["invoke_subagent: elige research / self / image-generator según necesidad"]
-    Q1 -->|No| Q2{"¿Se puede expresar la orquestación como código determinista (bucles, fan-out, pipeline, agregación JSON)?"}
-    Q2 -->|Sí| A2["run_workflow: script asíncrono en Python + parallel/pipeline + schema"]
-    Q2 -->|No| A3["/swarm: Coordinator + Workers con nombre (workspace: share) + Verifier"]
-    A2 --> N2["Para tareas que editan código, asigna workspace: share a cada agent"]
-    A3 --> N3["Con más de 8 miembros divide en Channels; si se agota la cuota cambia con action: model"]
+    S["Cuello de botella"] --> Q1{"¿<= 4 subtareas independientes?"}
+    Q1 -- "Sí" --> A1["invoke_subagent<br/>research / self / image"]
+    Q1 -- "No" --> Q2{"¿Orquestación determinista en código?"}
+    Q2 -- "Sí" --> A2["run_workflow<br/>Python parallel / pipeline"]
+    Q2 -- "No" --> A3["Tablero /swarm<br/>Coordinator + Workers"]
+    A2 --> N2["Código: workspace: share"]
+    A3 --> N3["> 8 miembros: Channels"]
 {% endmermaid %}
 
 Para cerrar, recopilo los cuatro errores en los que más fácil es caer al trabajar con múltiples agentes y que más cuota desperdician:

@@ -64,17 +64,14 @@ Skills の最大の価値は、**段階的開示（Progressive Disclosure）**�
 
 {% mermaid %}
 flowchart TD
-    U["ユーザーがタスク要件を入力、または /skill-name を直接実行"] --> L1["第 1 層：常駐 Skill サマリーをスキャン<br/>(name + description + SKILL.md のパスのみ)"]
-    L1 --> M{"明示的な指定または description が一致したか？"}
-    M -- "不一致" --> N["すべての Skill 本文をスキップし、通常どおり処理"]
-    M -- "一致" --> L2["第 2 層：read_file で SKILL.md 全文を読み込み"]
-    L2 --> S{"手順に外部資料やスクリプトが必要か？"}
-    S -- "詳細の確認が必要" --> R["第 3 層：必要に応じて references/ や examples/ を読み込み"]
-    S -- "チェック実行が必要" --> SC["第 3 層：scripts/ のカプセル化スクリプトを実行"]
-    S -- "手順ガイドのみ" --> V
-    R --> V["SKILL.md の受け入れ基準に沿って結果を検証"]
+    U["ユーザータスク / /skill-name"] --> L1["L1: Skill 要約をスキャン<br/>name + description"]
+    L1 --> M{"一致したか?"}
+    M -- "いいえ" --> N["Skill 本文をスキップ"]
+    M -- "はい" --> L2["L2: read_file で SKILL.md 読込"]
+    L2 --> R["L3: 必要時に references/ 読込"]
+    L2 --> SC["L3: scripts/ で検証実行"]
+    R --> V["受入基準に沿って出力検証"]
     SC --> V
-    V --> O["根拠付きの結論または修正案を出力"]
 {% endmermaid %}
 
 ---

@@ -53,14 +53,11 @@ cover: /img/antigravity/agy-vs-claude-code-cover.webp
 「総合スコアがどちらの方が高いか」で悩むよりも、今週もっとも比重が大きいワークフローの種類で切り分けるのが現実的です。
 
 {% mermaid %}
-flowchart TD
-    START["現在の主戦場を明確にする"] --> Q1{"コア要件はマルチセッション並列 /<br/>Python ワークフロー自動化 / OS サンドボックス長時間稼働か？"}
-    Q1 -->|"はい"| AGY["Google Antigravity (AGY) を主力に選定<br/>/swarm · run_workflow · 2.0 デスクトップ版を活用"]
-    Q1 -->|"いいえ"| Q2{"コア要件は単一リポジトリの深いリファクタリング /<br/>軽快な CLI 対話 / 公式 GitHub Actions CI か？"}
-    Q2 -->|"はい"| CC["Claude Code を主力に選定<br/>CLAUDE.md · Worktree Subagents · CI テンプレートを活用"]
-    Q2 -->|"いいえ"| Q3{"チーム内で好みが分かれる、または<br/>デュアルモデル相互レビュー / クォータ補完が必要か？"}
-    Q3 -->|"はい"| DUAL["単一リポジトリのデュアルツール共存構成<br/>共通コア規約 + 薄いアダプター + 相互レビュー"]
-    Q3 -->|"いいえ"| TRIAL["まずは同一リポジトリで実案件を各 3 日間試行<br/>修正精度と手動介入の回数で最終判断"]
+flowchart LR
+    START["コア要件"] --> AGY["並列セッション / Python 制御 / サンドボックス<br/>主力に Antigravity (AGY)"]
+    START --> CC["深いリファクタ / 軽快 CLI / 公式 CI<br/>主力に Claude Code"]
+    START --> DUAL["相互 Review / クォータ補完<br/>単一リポで併用"]
+    START --> TRIAL["迷う場合<br/>同一リポで各 3 日実測"]
 {% endmermaid %}
 
 ### 1. Google Antigravity (AGY) を優先して主力にすべき 4 つのシーン
@@ -91,8 +88,8 @@ flowchart TD
 
 {% mermaid %}
 flowchart LR
-    SSOT["リポジトリの単一情報源<br/>docs/ai-conventions.md<br/>scripts/guard-check.py"] --> AGY_ADAPT["AGY アダプター層<br/>AGENTS.md（参照インデックス）<br/>.agents/hooks.json<br/>.agents/skills/"]
-    SSOT --> CC_ADAPT["Claude Code アダプター層<br/>CLAUDE.md（@docs/ai-conventions.md）<br/>.claude/settings.json<br/>.claude/skills/"]
+    SSOT["単一情報源<br/>docs/ai-conventions.md"] --> AGY_ADAPT["AGY 適合層<br/>AGENTS.md / .agents/"]
+    SSOT --> CC_ADAPT["Claude Code 適合層<br/>CLAUDE.md / .claude/"]
     AGY_ADAPT --> RUNTIME_A["agy CLI / 2.0 / IDE"]
     CC_ADAPT --> RUNTIME_C["claude CLI / VS Code / CI"]
 {% endmermaid %}
@@ -227,5 +224,7 @@ if __name__ == "__main__":
 - **AGY エンジニアリング実践（全 6 回）**：[Google Antigravity (AGY) エンジニアリング実践 · 目次](/ja/2026/11/28/antigravity/antigravity-advanced-series-index/)
 - **AGY 頻出トラブル早見表**：[Google Antigravity (AGY) 実践 FAQ：インストールとログイン、/fork セッション分岐、Browser Extension とマルチセッションの落とし穴早見表](/ja/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)
 - **Claude Code からの片方向移行**：[Python SDK による拡張開発と Claude Code からの完全移行対照](/ja/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/)
+- **デュアルツール SSOT 共通化設計**：[単一規約で両ツールを駆動：AGENTS.md・Skills・MCP 共通化アーキテクチャ](/ja/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)
+- **Claude Code 頻出トラブル早見表**：[Claude Code 頻出トラブル FAQ：認証・MCP・Hooks・コンテキスト早見表](/ja/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)
 - **Claude Code 本編（全 32 回）**：[Claude Code 入門ガイド · 目次](/ja/2026/03/12/ai-tools/claude-code-series-index/)
 - **Claude Code 実践応用（全 11 回）**：[Claude Code 実践応用 · 目次](/ja/2026/04/07/ai-tools/claude-code-advanced-series-index/)

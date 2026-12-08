@@ -53,14 +53,11 @@ On paper, both tools look remarkably similar: terminal CLIs, MCP support, Rules/
 Instead of debating which tool has a higher aggregate score, slice the decision by the heaviest workflow on your plate this week:
 
 {% mermaid %}
-flowchart TD
-    START["Identify your primary workload"] --> Q1{"Need multi-session concurrency /<br/>Python workflow orchestration / long sandboxed runs?"}
-    Q1 -->|"Yes"| AGY["Primary: Google Antigravity (AGY)<br/>Use /swarm · run_workflow · 2.0 Desktop"]
-    Q1 -->|"No"| Q2{"Need deep single-repo refactoring /<br/>snappy CLI loops / turnkey GitHub Actions CI?"}
-    Q2 -->|"Yes"| CC["Primary: Claude Code<br/>Use CLAUDE.md · Worktree Subagents · CI Templates"]
-    Q2 -->|"No"| Q3{"Mixed team preferences, or need<br/>cross-model review / quota redundancy?"}
-    Q3 -->|"Yes"| DUAL["Single-repo dual-tool coexistence<br/>Shared core spec + thin adapters + cross-review"]
-    Q3 -->|"No"| TRIAL["Run 3 days of real tasks per tool in one repo<br/>Decide by first-pass accuracy & prompt interruptions"]
+flowchart LR
+    START["Core Need"] --> AGY["Swarm / Python / Sandbox<br/>Lead with Antigravity (AGY)"]
+    START --> CC["Deep refactor / CLI / CI<br/>Lead with Claude Code"]
+    START --> DUAL["Cross-review / quota split<br/>Single-repo coexistence"]
+    START --> TRIAL["Unsure<br/>3-day trial in same repo"]
 {% endmermaid %}
 
 ### 1. Four Scenarios Where Google Antigravity (AGY) Should Lead
@@ -91,8 +88,8 @@ Preventing config drift comes down to one rule: **write business conventions and
 
 {% mermaid %}
 flowchart LR
-    SSOT["Repo Single Source of Truth<br/>docs/ai-conventions.md<br/>scripts/guard-check.py"] --> AGY_ADAPT["AGY Adapter Layer<br/>AGENTS.md (pointer)<br/>.agents/hooks.json<br/>.agents/skills/"]
-    SSOT --> CC_ADAPT["Claude Code Adapter Layer<br/>CLAUDE.md (@docs/ai-conventions.md)<br/>.claude/settings.json<br/>.claude/skills/"]
+    SSOT["Single Source of Truth<br/>docs/ai-conventions.md"] --> AGY_ADAPT["AGY Adapter<br/>AGENTS.md / .agents/"]
+    SSOT --> CC_ADAPT["Claude Code Adapter<br/>CLAUDE.md / .claude/"]
     AGY_ADAPT --> RUNTIME_A["agy CLI / 2.0 / IDE"]
     CC_ADAPT --> RUNTIME_C["claude CLI / VS Code / CI"]
 {% endmermaid %}
@@ -227,5 +224,7 @@ To dive deeper into either ecosystem, jump straight into the corresponding serie
 - **AGY Engineering in Practice (6 posts)**: [Google Antigravity (AGY) Engineering in Practice · Series Index](/en/2026/11/28/antigravity/antigravity-advanced-series-index/)
 - **AGY Quick FAQ**: [Google Antigravity (AGY) FAQ: agy install, /fork Chat, Browser Extensions & Troubleshooting](/en/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)
 - **One-Way Migration from Claude Code**: [Google Antigravity Python SDK & Complete Claude Code Migration Guide](/en/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/)
+- **Dual-Tool SSOT Architecture**: [One Spec Driving Two Agents: Cross-Tool SSOT Architecture for AGENTS.md, Skills & MCP](/en/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)
+- **Claude Code Quick FAQ**: [Claude Code Troubleshooting FAQ: Auth, MCP, Hooks & Context Cheatsheet](/en/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)
 - **Claude Code Main Series (32 posts)**: [Claude Code Complete Guide · Series Index](/en/2026/03/12/ai-tools/claude-code-series-index/)
 - **Claude Code Advanced Series (11 posts)**: [Claude Code in Practice · Series Index](/en/2026/04/07/ai-tools/claude-code-advanced-series-index/)

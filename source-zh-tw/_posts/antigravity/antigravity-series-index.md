@@ -28,44 +28,30 @@ cover: /img/antigravity/series-cover.webp
 15 篇拆成 5 個階段：先打通上手、CLI、模型上下文與內建工作流指令，中間集中拆解 5 大客製化擴充，再往下展開多 Agent 自動化、多端與瀏覽器整合，最後落到權限沙盒與 Python SDK：
 
 {% mermaid %}
-flowchart TD
-    S0["#0 系列目錄（目前頁面）"] --> S1["#1 上手 AGY：四個入口與目錄結構"]
-    S1 --> S2["#2 agy CLI 日常工作流與高頻指令"]
-    S2 --> S3["#3 模型選擇、Thinking Levels 與上下文管理"]
-    S3 --> S4["#4 核心工作流指令：/plan /learn /goal /grill-me /boost"]
-
-    subgraph CUSTOM["客製化與擴充體系"]
-        S5["#5 Rules：AGENTS.md / GEMINI.md 與預算"]
-        S6["#6 Skills：SKILL.md 漸進載入"]
-        S7["#7 Hooks：hooks.json 攔截與改寫"]
-        S8["#8 MCP 與 MCP Apps"]
-        S9["#9 Plugins 與團隊組態共享"]
+flowchart LR
+    subgraph CORE["基礎主線"]
+        G1["#1–#2 架構與 agy CLI"]
+        G2["#3–#4 模型預算與斜線指令"]
     end
 
-    S4 --> S5
-    S5 --> S6
-    S6 --> S7
-    S7 --> S8
-    S8 --> S9
-
-    subgraph AUTO["多 Agent 與背景自動化"]
-        S10["#10 Subagents / Swarm / Python Workflows"]
-        S11["#11 Sidecars 與 /schedule 排程任務"]
+    subgraph EXT["客製化擴充"]
+        G3["#5–#6 Rules 與 Skills"]
+        G4["#7–#8 Hooks 與 MCP Apps"]
+        G5["#9 Plugins 團隊共享"]
     end
 
-    subgraph SURFACE["多端與瀏覽器"]
-        S12["#12 Antigravity 2.0 與 Remote Control"]
-        S13["#13 IDE、主流編輯器擴充功能與瀏覽器自動化"]
+    subgraph SCALE["編排與多端"]
+        G6["#10–#11 多 Agent 與 Sidecars"]
+        G7["#12–#13 桌面端、IDE 與瀏覽器"]
     end
 
-    S9 --> S10
-    S10 --> S11
-    S1 --> S12
-    S12 --> S13
+    subgraph GOV["治理與整合"]
+        G8["#14 權限沙盒與企業治理"]
+        G9["#15 Python SDK 與遷移"]
+    end
 
-    S11 --> S14["#14 權限引擎、終端機沙盒與企業策略治理"]
-    S13 --> S14
-    S14 --> S15["#15 Python SDK 與 Claude Code 完整遷移對照"]
+    G1 --> G2 --> G3 --> G4 --> G5 --> G6 --> G8 --> G9
+    G1 --> G7 --> G8
 {% endmermaid %}
 
 ---

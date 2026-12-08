@@ -101,17 +101,16 @@ Aussi bien au niveau utilisateur (`~/.gemini/config/hooks/deny-docker-agy.py`) q
 
 {% mermaid %}
 flowchart TD
-    CMD["Chaîne brute CommandLine"] --> HD["strip_heredocs()<br/>Suit les guillemets multilignes pour écarter le corps des heredocs<br/>Inspecte tout de même les substitutions dans les heredocs non quotés"]
-    HD --> SUB["substitutions()<br/>Extrait récursivement les commandes dans $(...) et backticks<br/>Respecte la sémantique des guillemets simples"]
-    SUB --> LEX["Découpage lexical shlex<br/>Segmente sur ; & | ( ) { } et retours à la ligne"]
-    LEX --> WRAP{"Wrapper ou interpréteur détecté ?"}
-    WRAP -- "env -S / sudo / timeout / xargs / busybox" --> REC1["Retire les options puis inspecte récursivement le segment interne"]
-    WRAP -- "sh/bash -c / eval / find -exec / kubectl exec --" --> REC2["Inspecte récursivement la chaîne de commande interne"]
-    WRAP -- "python -c ou stdin" --> AST["Extraction statique via ast.parse<br/>Arguments littéraux de subprocess.* / os.system"]
-    WRAP -- "Commande cible" --> RULE{"Politique d'interdiction déclenchée ?"}
+    CMD["CommandLine brute"] --> HD["strip_heredocs()<br/>Retire les heredocs quotés"]
+    HD --> SUB["substitutions()<br/>Extrait $(...) et backticks"]
+    SUB --> LEX["Découpage shlex"]
+    LEX --> WRAP{"Wrapper / interpréteur ?"}
+    WRAP -- "env / sudo / xargs / sh -c" --> REC["Déballage récursif"]
+    WRAP -- "python -c / stdin" --> AST["ast.parse commandes littérales"]
+    WRAP -- "Commande simple" --> RULE{"Politique bloquée ?"}
     AST --> RULE
-    RULE -- "Oui" --> DENY["Renvoie decision: deny + motif explicite"]
-    RULE -- "Non" --> ALLOW["Renvoie decision: allow"]
+    RULE -- "Oui" --> DENY["decision: deny"]
+    RULE -- "Non" --> ALLOW["decision: allow"]
 {% endmermaid %}
 
 ### 1. Deux détails techniques clés du pare-feu Docker utilisateur (`deny-docker-agy.py`)
@@ -325,12 +324,12 @@ Ma solution consiste à intégrer au dépôt un plugin AGY de niveau projet, `.a
 
 {% mermaid %}
 flowchart LR
-    MC["mcp_config.json<br/>Résout $PLUGIN_ROOT"] --> L["launcher.py db|redis"]
-    L --> V["Vérifie la version locale verrouillée<br/>dbhub@1.2.1 / redis-mcp@1.0.0"]
-    L --> C["Charge dynamiquement<br/>IP LAN carte physique + workloads.json<br/>+ tmp/k8s-local/secrets.json"]
-    C -- "db" --> PG["env APP_DB_DSN<br/>dbhub.toml : readonly=true, max_rows=100"]
-    C -- "redis" --> RD["env APP_REDIS_URL<br/>mcp-redis.mjs injecte argv puis delete env"]
-    PG --> SIL["dup2(/dev/null, fd=2)<br/>Lancement via os.execvpe"]
+    MC["mcp_config.json"] --> L["launcher.py db|redis"]
+    L --> V["Vérifier version figée<br/>dbhub / redis-mcp"]
+    L --> C["Lire IP LAN + secrets.json"]
+    C -- "db" --> PG["APP_DB_DSN<br/>dbhub readonly=true"]
+    C -- "redis" --> RD["APP_REDIS_URL<br/>delete env après lecture"]
+    PG --> SIL["stderr→/dev/null<br/>os.execvpe"]
     RD --> SIL
 {% endmermaid %}
 

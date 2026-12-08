@@ -218,14 +218,14 @@ The biggest win here is **complete reversibility**: to run an A/B comparison or 
 
 {% mermaid %}
 flowchart TD
-    A["Step 1: Read-Only Discovery<br/>Claude Code / Codex / Cursor / Gemini CLI"] --> B{"Step 2: Route by Asset Type"}
-    B -->|"MCP / Skills / Commands<br/>Subagents / Rules"| C["Step 3: Write Reversible Single Plugin<br/>~/.gemini/config/plugins/migrated-settings/"]
-    B -->|"Claude plugins/<br/>Gemini extensions/"| D["Use Native Import Commands<br/>agy plugin import claude / gemini"]
-    B -->|"Hooks / Permissions<br/>Cursor DB Rules / Legacy SSE"| E["Handle Manually Under New Contract<br/>Rewrite Rules or Bridge via mcp-remote"]
-    C --> F["Step 4: Validate JSON Syntax<br/>Deliver customization://migrated-settings"]
-    F --> G{"Any MCP variables Declared?"}
-    G -->|"Yes: Plugin Disabled by Default"| H["Fill Variables on Plugin Page & Enable"]
-    G -->|"No: Auto-Loaded"| I["Active on the Next Turn"]
+    A["1. Read-only asset scan"] --> B{"2. Route by type"}
+    B -- "MCP / Skills / Rules" --> C["Write reversible plugin<br/>plugins/migrated-settings/"]
+    B -- "Claude/Gemini plugins" --> D["Native import<br/>agy plugin import"]
+    B -- "Hooks / Permissions" --> E["Rewrite to new contract"]
+    C --> F["Validate JSON & deliver"]
+    F --> G{"Has MCP variables?"}
+    G -- "Yes" --> H["Fill vars & enable"]
+    G -- "No" --> I["Active next session"]
 {% endmermaid %}
 
 ### 3.2 Four-Ecosystem Configuration Path Map

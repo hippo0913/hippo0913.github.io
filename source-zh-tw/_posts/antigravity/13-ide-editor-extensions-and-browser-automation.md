@@ -155,20 +155,17 @@ agy acp \
 
 {% mermaid %}
 flowchart TD
-    A["開始編碼任務"] --> B{"改動範圍評估"}
-    B -- "補全 / 順手跳點" --> C["Antigravity Tab"]
-    B -- "單函式 / 局部註解" --> D["Inline Command (Cmd+I / Ctrl+I)"]
-    B -- "跨檔案重構 / 新功能" --> E["Agent Mode / agy acp 擴充功能"]
-    C --> F["本機建置並啟動預覽服務"]
+    A["編碼任務"] --> C["補全: Antigravity Tab"]
+    A --> D["局部改寫: Inline (Cmd/Ctrl+I)"]
+    A --> E["跨檔案: Agent / agy acp"]
+    C --> F["本機建置與起服務"]
     D --> F
     E --> F
-    F --> G["/browser 或 Chrome DevTools MCP 開啟預覽頁"]
-    G --> H["逐張捲動觸發延遲載入 + evaluate_script 斷言<br/>核驗圖片 / Mermaid SVG / 表格溢位"]
-    H --> I["list_console_messages + list_network_requests<br/>+ take_screenshot 視覺複核"]
-    I --> J{"驗收全部通過？"}
-    J -- "發現異常" --> K["定位原始碼並自動回修"]
-    K --> F
-    J -- "全部通過" --> L["close_page 關閉暫時分頁 + 停止本機服務"]
+    F --> G["/browser / DevTools MCP 開啟"]
+    G --> H["DOM 斷言 + 主控台/網路檢查"]
+    H --> J{"驗收通過?"}
+    J -- "失敗" --> F
+    J -- "通過" --> L["close_page 清理收尾"]
 {% endmermaid %}
 
 ---

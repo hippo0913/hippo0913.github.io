@@ -64,17 +64,14 @@ Here is the full trigger and on-demand expansion flow:
 
 {% mermaid %}
 flowchart TD
-    U["User submits task or invokes /skill-name"] --> L1["Tier 1: Scan always-on Skill summaries<br/>(name + description + SKILL.md path only)"]
-    L1 --> M{"Explicitly invoked or description matched?"}
-    M -- "No match" --> N["Skip all Skill bodies; handle request normally"]
-    M -- "Matched" --> L2["Tier 2: Call read_file to load full SKILL.md"]
-    L2 --> S{"Does the step need external docs or scripts?"}
-    S -- "Need reference details" --> R["Tier 3: Read references/ or examples/ on demand"]
-    S -- "Need automated checks" --> SC["Tier 3: Run encapsulated scripts/"]
-    S -- "Pure step-by-step guidance" --> V
-    R --> V["Verify results against SKILL.md done criteria"]
+    U["Task / /skill-name"] --> L1["L1: Scan Skill summary<br/>name + description"]
+    L1 --> M{"Matched?"}
+    M -- "No" --> N["Skip Skill body"]
+    M -- "Yes" --> L2["L2: read_file SKILL.md"]
+    L2 --> R["L3: Read references/"]
+    L2 --> SC["L3: Run scripts/ checks"]
+    R --> V["Verify done criteria"]
     SC --> V
-    V --> O["Output evidence-backed conclusions or fixes"]
 {% endmermaid %}
 
 ---

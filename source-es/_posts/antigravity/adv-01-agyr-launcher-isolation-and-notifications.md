@@ -49,21 +49,16 @@ Veamos primero la lógica de decisión al arrancar `agyr`: cuándo reenvía argu
 
 {% mermaid %}
 flowchart TD
-    IN["Ejecutar agyr [args...] en terminal"] --> SSH{"¿SSH_* presente y D-Bus local disponible?"}
-    SSH -- "Sí" --> UNSET["Subproceso env -u SSH_* para reutilizar Keyring"]
-    SSH -- "No" --> RAW["Invocar command agy directamente"]
-    UNSET --> TTY{"¿Terminal interactiva sin args o solo -r?"}
-    RAW --> TTY
-    TTY -- "Sin args" --> PICK1["agy-pick.py --new-first<br/>+ Nueva sesión primero"]
-    TTY -- "Solo -r / --resume" --> PICK2["agy-pick.py<br/>Historial reciente primero"]
-    TTY -- "Otros args" --> SUB
-    PICK1 --> SUB{"¿Subcomando o -h/-v?"}
-    PICK2 --> SUB
-    SUB -- "Sí (mcp/plugin/models...)" --> PASS["Reenviar tal cual, sin flags de sesión"]
-    SUB -- "No" --> HAS{"¿Ya incluye --project / -r / -c?"}
-    HAS -- "Sí" --> EXEC["Ejecutar agy"]
-    HAS -- "No" --> PROJ["agy-project.py deriva y crea Project JSON<br/>añade --project <slug>"]
-    PROJ --> EXEC
+    IN["agyr [args...]"] --> SSH{"¿SSH_* y D-Bus local?"}
+    SSH -- "Sí" --> UNSET["env -u SSH_* usa Keyring"]
+    SSH -- "No" --> TTY{"¿Sin args o solo -r?"}
+    UNSET --> TTY
+    TTY -- "Sin args / -r" --> PICK["agy-pick.py elige sesión"]
+    TTY -- "Otros args" --> SUB{"¿Subcomando o -h/-v?"}
+    PICK --> SUB
+    SUB -- "Sí" --> PASS["Reenvío tal cual command agy"]
+    SUB -- "No" --> PROJ["agy-project.py añade --project"]
+    PROJ --> EXEC["exec agy"]
 {% endmermaid %}
 
 ### 1. Reutilizar el Keyring de escritorio ya desbloqueado por SSH

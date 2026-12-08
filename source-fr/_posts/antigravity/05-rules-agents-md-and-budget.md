@@ -55,20 +55,15 @@ L'ensemble de la chaîne de découverte et d'injection se résume dans le diagra
 
 {% mermaid %}
 flowchart TD
-    S["Démarrage de session dans le CWD"] --> W["Remontée du CWD jusqu'à la racine .git<br/>Collecte d'AGENTS.md / GEMINI.md / .agents/rules/"]
-    W --> G["Fusion avec ~/.gemini/config/ et les règles des plugins activés"]
-    G --> D["Déduplication par chemin réel (realpath)"]
-    D --> T{"Vérification du mode de déclenchement"}
-    T -- "Fichier autonome / always_on" --> E["Développement des références @[label](path)"]
-    T -- "model_decision" --> M["Injection du nom et du champ description uniquement<br/>Le modèle décide à la demande de charger le reste"]
-    T -- "glob" --> GL["Chargement uniquement lors d'une lecture/écriture sur un chemin correspondant"]
-    T -- "manual" --> MN["Silencieux par défaut, chargé uniquement sur mention @ dans la session"]
-    E --> C{"Taille développée > 24 000 octets ?"}
-    C -- "Oui" --> TR["Troncature silencieuse en fin de ligne sous 24 Ko"]
-    C -- "Non" --> B
-    TR --> B{"Imputation sur le budget Rules de 20 000 tokens<br/>(règles des plugins intégrés exemptées)"}
-    B -- "Dans le budget" --> IN["Inclusion intégrale dans le System Prompt"]
-    B -- "Budget dépassé" --> PT["Dégradation en pointeur de chemin<br/>Le modèle appelle read_file au besoin"]
+    S["Session (CWD)"] --> W["Scan jusqu'à .git<br/>Fusion global + plugins"]
+    W --> T{"Mode de déclenchement"}
+    T -- "always_on" --> E["Développer @ref<br/>Tronquer > 24 Ko"]
+    T -- "model_decision" --> M["Description seule"]
+    T -- "glob" --> GL["Chargé si chemin match"]
+    T -- "manual" --> MN["Chargé sur mention @"]
+    E --> B{"Budget 20K tokens"}
+    B -- "OK" --> IN["Inclus en System Prompt"]
+    B -- "Dépassé" --> PT["Pointeur de chemin"]
 {% endmermaid %}
 
 ---

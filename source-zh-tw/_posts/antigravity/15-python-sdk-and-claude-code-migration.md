@@ -218,14 +218,14 @@ AGY 內建了 `migrate-agent-settings` 技能，直接在對話中告訴它「�
 
 {% mermaid %}
 flowchart TD
-    A["Step 1: 唯讀盤點舊工具資產<br/>Claude Code / Codex / Cursor / Gemini CLI"] --> B{"Step 2: 依資產類型分流"}
-    B -->|"MCP / Skills / Commands<br/>Subagents / Rules"| C["Step 3: 寫入可逆單一外掛<br/>~/.gemini/config/plugins/migrated-settings/"]
-    B -->|"Claude plugins/<br/>Gemini extensions/"| D["使用原生指令直接匯入<br/>agy plugin import claude / gemini"]
-    B -->|"Hooks / Permissions<br/>Cursor DB 規則 / 舊 SSE"| E["人工依新契約處理<br/>重寫規則或以 mcp-remote 橋接"]
-    C --> F["Step 4: 驗證 JSON 合法性<br/>交付 customization://migrated-settings"]
-    F --> G{"是否宣告了 MCP variables?"}
-    G -->|"是: 外掛預設停用"| H["在外掛頁填完變數後手動啟用"]
-    G -->|"否: 自動載入"| I["下一輪對話直接生效"]
+    A["1. 唯讀盤點舊工具資產"] --> B{"2. 依類型分流"}
+    B -- "MCP / Skills / Rules" --> C["寫入可逆外掛<br/>plugins/migrated-settings/"]
+    B -- "Claude/Gemini 外掛" --> D["原生直導<br/>agy plugin import"]
+    B -- "Hooks / Permissions" --> E["依新契約人工重寫"]
+    C --> F["驗證 JSON 並交付"]
+    F --> G{"含 MCP variables?"}
+    G -- "是" --> H["填完變數後手動啟用"]
+    G -- "否" --> I["下輪工作階段自動生效"]
 {% endmermaid %}
 
 ### 3.2 四大生態系設定檔對照總表

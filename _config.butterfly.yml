@@ -64,7 +64,7 @@ social:
 favicon: /img/favicon.svg
 
 avatar:
-  img: /img/xx.jpg
+  img: /img/xx.webp
   effect: false
 
 # Disable all banner images
@@ -114,7 +114,7 @@ cover:
 
 # Replace Broken Images
 error_img:
-  flink: /img/xx.jpg
+  flink: /img/xx.webp
   post_page: /img/fallback-cover.svg
 
 # A simple 404 page
@@ -959,7 +959,7 @@ mermaid:
   code_write: false
   # built-in themes: default / forest / dark / neutral
   theme:
-    light: default
+    light: neutral
     dark: dark
   # Enable "Open in New Tab" button to view diagram in a separate window
   open_in_new_tab: true

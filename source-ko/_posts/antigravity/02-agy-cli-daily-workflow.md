@@ -139,14 +139,11 @@ agy --settings ./ci-agy-settings.json -p "현재 브랜치 변경 사항 점검"
 아래 의사결정 흐름을 따라 조합을 고르면 대부분의 상황에서 무리 없이 최적의 속도와 안정성을 얻을 수 있습니다.
 
 {% mermaid %}
-flowchart TD
-    T["개발 작업 수신"] --> Q1{"수정 파일이 3개 초과이거나<br/>요구사항이 아직 덜 정리되었는가?"}
-    Q1 -- "예" --> P["--mode plan + --effort high/xhigh<br/>먼저 코드를 읽고 설계안을 도출, 승인 후 실행 전환"]
-    Q1 -- "아니오" --> Q2{"복잡한 버그 추적이나<br/>하위 호출 흐름 파악이 필요한가?"}
-    Q2 -- "예" --> D["--mode auto + --effort high<br/>샌드박스 내에서 명령을 자동 실행해 재현 및 원인 파악"]
-    Q2 -- "아니오" --> Q3{"파일 수정만 맡기고<br/>명령 실행은 직접 검토할 것인가?"}
-    Q3 -- "예" --> E["--mode accept-edits + --effort low/medium<br/>파일 쓰기는 자동 승인, 셸 명령은 건별 승인"]
-    Q3 -- "아니오" --> F["--mode auto + --effort low/medium<br/>간단한 작업은 샌드박스 내에서 수정과 자체 테스트까지 완료"]
+flowchart LR
+    T["작업 유형"] --> P["다중 파일 / 요구 미정렬<br/>--mode plan --effort high"]
+    T --> D["복잡한 버그 진단<br/>--mode auto --effort high"]
+    T --> E["파일 수정 자동, 명령 건별 승인<br/>--mode accept-edits"]
+    T --> F["소규모 수정 및 즉시 테스트<br/>--mode auto --effort low"]
 {% endmermaid %}
 
 네 가지 모드의 구체적인 경계는 아래 표로 비교할 수 있습니다.

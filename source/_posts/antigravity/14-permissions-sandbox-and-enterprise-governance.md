@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 14
-description: 拆解 Google Antigravity 的 Deny > Ask > Allow 权限规则树、四大执行预设、Linux/macOS/Windows 操作系统级终端沙盒实测避坑，以及 Gemini Enterprise 与 MDM admin_settings.json 企业治理方案。
+description: 拆解 Antigravity 的 Deny > Ask > Allow 权限规则树、四大执行预设、OS 终端沙盒实测避坑，以及 MDM admin_settings.json 企业治理。
 cover: /img/antigravity/14-permissions-sandbox-cover.webp
 ---
 

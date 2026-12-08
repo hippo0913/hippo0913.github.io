@@ -92,14 +92,13 @@ fc-match monospace
 
 {% mermaid %}
 flowchart TD
-    A["앱이 폰트 패밀리 요청 (sans-serif / Inter / monospace)"] --> B["fontconfig가 시스템 및 사용자 규칙 로드"]
-    B --> C{"사용자 규칙의 바인딩 방식은?"}
-    C -->|"기존 alias (weak 약한 바인딩)"| D["/etc/fonts/conf.d/64-language-selector-prefer.conf에 의해 밀림"]
-    D --> E["Noto Sans CJK SC / DejaVu Sans Mono로 폴백"]
-    C -->|"match target=pattern + binding=strong 강제 바인딩"| F["매칭 큐 최상단에 강제 전치 / 강제 추가"]
-    F --> G["sans-serif / system-ui → Inter + HarmonyOS Sans SC"]
-    F --> H["Inter → HarmonyOS Sans SC 강제 추가로 중문 폴백"]
-    F --> I["monospace → Sarasa Term SC Nerd"]
+    A["앱이 폰트 패밀리 요청"] --> C{"fontconfig 바인딩 모드"}
+    C -- "alias (weak)" --> D["64-language-selector에 밀림"]
+    D --> E["Noto Sans CJK / DejaVu 폴백"]
+    C -- "binding=strong" --> F["매칭 큐 최상단에 전치"]
+    F --> G["sans-serif → Inter + HarmonyOS Sans"]
+    F --> H["Inter → HarmonyOS Sans 강제 폴백"]
+    F --> I["monospace → Sarasa Term Nerd"]
 {% endmermaid %}
 
 ### 3. 해결책: `<match target="pattern">` + `binding="strong"` 핵심 규칙 3세트

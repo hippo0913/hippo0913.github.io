@@ -49,21 +49,16 @@ cover: /img/antigravity/adv-01-cover.webp
 
 {% mermaid %}
 flowchart TD
-    IN["ターミナルで agyr [args...] を実行"] --> SSH{"SSH_* が設定され、ローカル D-Bus が利用可能か?"}
-    SSH -- "はい" --> UNSET["子プロセスのみ env -u SSH_* でデスクトップ Keyring を再利用"]
-    SSH -- "いいえ" --> RAW["そのまま command agy を呼び出す"]
-    UNSET --> TTY{"対話 TTY で無引数、または -r のみか?"}
-    RAW --> TTY
-    TTY -- "無引数" --> PICK1["agy-pick.py --new-first<br/>+ 新規セッションを先頭に表示"]
-    TTY -- "-r / --resume のみ" --> PICK2["agy-pick.py<br/>最新セッションを先頭に表示"]
-    TTY -- "その他の引数" --> SUB
-    PICK1 --> SUB{"サブコマンドまたは -h/-v か?"}
-    PICK2 --> SUB
-    SUB -- "はい (mcp/plugin/models...)" --> PASS["セッション引数を付けずにそのままパススルー"]
-    SUB -- "いいえ" --> HAS{"--project / -r / -c が指定済みか?"}
-    HAS -- "はい" --> EXEC["agy を実行"]
-    HAS -- "いいえ" --> PROJ["agy-project.py で Project JSON を導出・遅延作成<br/>--project <slug> を付与"]
-    PROJ --> EXEC
+    IN["agyr [args...]"] --> SSH{"SSH_* かつローカル D-Bus 可用?"}
+    SSH -- "はい" --> UNSET["env -u SSH_* で Keyring 再利用"]
+    SSH -- "いいえ" --> TTY{"無引数または -r のみ?"}
+    UNSET --> TTY
+    TTY -- "無引数 / -r" --> PICK["agy-pick.py でセッション選択"]
+    TTY -- "その他の引数" --> SUB{"サブコマンドまたは -h/-v?"}
+    PICK --> SUB
+    SUB -- "はい" --> PASS["そのまま command agy へ透過"]
+    SUB -- "いいえ" --> PROJ["agy-project.py で --project 付与"]
+    PROJ --> EXEC["exec agy"]
 {% endmermaid %}
 
 ### 1. SSH 経由でロック解除済みのローカルデスクトップ Keyring を再利用する

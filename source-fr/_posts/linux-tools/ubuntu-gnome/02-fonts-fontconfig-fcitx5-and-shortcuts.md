@@ -92,14 +92,13 @@ Le schéma suivant résume la chaîne de résolution et d'interception dans `fon
 
 {% mermaid %}
 flowchart TD
-    A["L'application demande une famille (sans-serif / Inter / monospace)"] --> B["fontconfig charge les règles système et utilisateur"]
-    B --> C{"Quel type de liaison utilise la règle utilisateur ?"}
-    C -->|"alias classique (liaison faible weak)"| D["Écrasée par /etc/fonts/conf.d/64-language-selector-prefer.conf"]
-    D --> E["Repli sur Noto Sans CJK SC / DejaVu Sans Mono"]
-    C -->|"match target=pattern + binding=strong"| F["Préfixage / ajout prioritaire en tête de file"]
-    F --> G["sans-serif / system-ui -> Inter + HarmonyOS Sans SC"]
-    F --> H["Inter -> ajout fort de HarmonyOS Sans SC pour le CJK"]
-    F --> I["monospace -> Sarasa Term SC Nerd"]
+    A["Requête de famille de police"] --> C{"Mode de liaison fontconfig"}
+    C -- "alias (weak)" --> D["Écrasé par 64-language-selector"]
+    D --> E["Repli Noto Sans CJK / DejaVu"]
+    C -- "binding=strong" --> F["Placé en tête de file"]
+    F --> G["sans-serif → Inter + HarmonyOS"]
+    F --> H["Inter → repli fort HarmonyOS"]
+    F --> I["monospace → Sarasa Term Nerd"]
 {% endmermaid %}
 
 ### 3. Solution : trois blocs clés avec `<match target="pattern">` et `binding="strong"`

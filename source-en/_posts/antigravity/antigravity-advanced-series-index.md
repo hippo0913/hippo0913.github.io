@@ -36,12 +36,11 @@ Six focused engineering deep-dives, each backed by sanitized runnable scripts an
 
 {% mermaid %}
 flowchart LR
-    IDX["#0 Engineering Series Index"] --> P1["#1 Launcher, Isolation & Status Bar<br/>agyr / agy-pick / agy-project / title"]
-    P1 --> P2["#2 Lazy MCP Proxy & Chrome Tab Groups<br/>lazy stdio proxy / MV3 extension"]
-    P2 --> P3["#3 Project .agent/ Isolation & Dual Hooks<br/>AST guards / K3s read-only DB & Redis"]
-    P3 --> P4["#4 Backup, Cross-Platform & Bootstrap<br/>sync.py / init.sh / systemd timer"]
-    P4 --> P5["#5 Parallel Chrome Guard & Orange State<br/>CDP targetId lock / desktop mutex / 🟠"]
-    P5 --> P6["#6 Fast Stop Gate & 3-Plugin Split<br/>sub-1s gate / 3 plugins / strip_keys"]
+    P1["#1 Launcher & 5-Color Bar<br/>agyr / agy-pick"] --> P2["#2 Lazy MCP & Tab Groups<br/>stdio proxy / MV3"]
+    P2 --> P3["#3 Isolation & Dual Hooks<br/>AST Hook / K3s MCP"]
+    P3 --> P4["#4 Backup & Bootstrap<br/>sync.py / init.sh"]
+    P4 --> P5["#5 Chrome Guard & Mutex<br/>targetId / flock / 🟠"]
+    P5 --> P6["#6 Stop Gate & 3 Plugins<br/>Stop Hook / strip_keys"]
 {% endmermaid %}
 
 ---

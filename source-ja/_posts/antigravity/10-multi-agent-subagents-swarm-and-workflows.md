@@ -253,13 +253,13 @@ print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 {% mermaid %}
 flowchart TD
-    S["シングル Agent でコンテキスト・所要時間・レビューの限界に到達"] --> Q1{"タスク数は 4 以下で、かつ互いに独立しているか？"}
-    Q1 -->|はい| A1["invoke_subagent：用途に応じて research / self / image-generator を選択"]
-    Q1 -->|いいえ| Q2{"オーケストレーションを決定的なコードで書けるか（ループ・ファンアウト・パイプライン・JSON 集約）？"}
-    Q2 -->|はい| A2["run_workflow：Python 非同期スクリプト + parallel/pipeline + schema"]
-    Q2 -->|いいえ| A3["/swarm：Coordinator 分割 + 名前付き Worker（workspace: share）+ Verifier"]
-    A2 --> N2["コード編集系タスクでは agent に workspace: share を指定する"]
-    A3 --> N3["8 名超は Channels 分割、クォータ枯渇時はその場で action: model で続行"]
+    S["単一 Agent の限界"] --> Q1{"4件以下の独立サブタスク?"}
+    Q1 -- "はい" --> A1["invoke_subagent<br/>research / self / image"]
+    Q1 -- "いいえ" --> Q2{"決定論的コードで制御可能?"}
+    Q2 -- "はい" --> A2["run_workflow<br/>Python parallel / pipeline"]
+    Q2 -- "いいえ" --> A3["/swarm 共有ボード<br/>Coordinator + Workers"]
+    A2 --> N2["編集系は workspace: share"]
+    A3 --> N3["8名超は Channels 分割"]
 {% endmermaid %}
 
 最後に、私自身がマルチ Agent の実践で最も踏みやすく、かつクォータを無駄にしやすい 4 つの落とし穴をまとめておきます。

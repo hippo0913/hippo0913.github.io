@@ -55,20 +55,15 @@ Todo el flujo de descubrimiento e inyección se resume en el siguiente diagrama:
 
 {% mermaid %}
 flowchart TD
-    S["Iniciar sesión en CWD"] --> W["Recorrer hacia arriba desde CWD hasta la raíz .git<br/>Recopilar AGENTS.md / GEMINI.md / .agents/rules/"]
-    W --> G["Combinar ~/.gemini/config/ global y reglas de plugins activos"]
-    G --> D["Deduplicar por ruta real del archivo"]
-    D --> T{"Comprobar modo de activación"}
-    T -- "Archivo independiente / always_on" --> E["Expandir referencias @[label](path)"]
-    T -- "model_decision" --> M["Inyectar solo nombre y description<br/>El modelo decide si cargarla bajo demanda"]
-    T -- "glob" --> GL["Cargar solo al leer o escribir rutas coincidentes"]
-    T -- "manual" --> MN["Inactiva por defecto; solo se carga al mencionarla con @"]
-    E --> C{"¿Supera 24,000 bytes tras expandir?"}
-    C -- "Sí" --> TR["Truncar silenciosamente en límite de línea bajo 24 KB"]
-    C -- "No" --> B
-    TR --> B{"Computar en presupuesto de 20,000 tokens<br/>(reglas de plugins integrados exentas)"}
-    B -- "Dentro del presupuesto" --> IN["Incrustar completa en el System Prompt"]
-    B -- "Presupuesto excedido" --> PT["Degradar a puntero de ruta de archivo<br/>El modelo llama a read_file si la necesita"]
+    S["Inicio sesión (CWD)"] --> W["Subir hasta raíz .git<br/>Combinar globales y plugins"]
+    W --> T{"Modo de activación"}
+    T -- "always_on" --> E["Expandir @refs<br/>Truncar > 24KB por línea"]
+    T -- "model_decision" --> M["Solo inyectar description"]
+    T -- "glob" --> GL["Cargar al coincidir ruta"]
+    T -- "manual" --> MN["Solo al mencionar con @"]
+    E --> B{"Presupuesto 20K tokens"}
+    B -- "Dentro" --> IN["Incluir en System Prompt"]
+    B -- "Excedido" --> PT["Degradar a puntero de ruta"]
 {% endmermaid %}
 
 ---

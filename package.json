@@ -8,6 +8,9 @@
     "build:en": "node tools/build-all.js --lang en",
     "verify:browser": "node tools/verify-live-site.mjs --local",
     "verify:live": "node tools/verify-live-site.mjs --url https://hippo0913.com",
+    "health": "node tools/blog-health.mjs",
+    "lint:content": "node tools/lint-content.mjs",
+    "llms": "node tools/generate-llms.js",
     "clean": "node tools/build-all.js --clean",
     "deploy": "hexo deploy",
     "server": "hexo server"

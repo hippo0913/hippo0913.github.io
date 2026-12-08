@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 1
-description: Google Antigravity（AGY）是什么、怎么安装上手？一篇理清 CLI/2.0 桌面端/IDE/Python SDK 四个入口怎么选、/plan 工作流、.agents 与 ~/.gemini 目录结构及沙盒权限机制，附 agy 实测与 Claude Code 对照表。
+description: Google Antigravity（AGY）上手实战：理清 CLI、2.0 桌面端、IDE、Python SDK 四入口选型、.agents 目录结构与沙盒权限，附 Claude Code 对照。
 cover: /img/antigravity/01-overview-cover.webp
 ---
 
@@ -96,22 +96,20 @@ flowchart TD
 
 {% mermaid %}
 flowchart LR
-    Q0["想加一条规则或能力"] --> Q1{"必须 100% 强制执行<br/>不能靠模型自觉？"}
-    Q1 -- "是" --> A_HOOK["Hooks<br/>(hooks.json)"]
-    Q1 -- "否" --> Q2{"每次对话都要遵守？"}
-    Q2 -- "是" --> A_RULE["Rules<br/>(AGENTS.md / GEMINI.md)"]
-    Q2 -- "否" --> Q3{"特定任务才用的 SOP？"}
-    Q3 -- "是" --> A_SKILL["Skills<br/>(SKILL.md)"]
-    Q3 -- "否" --> Q4{"要接外部服务或工具？"}
-    Q4 -- "是" --> A_MCP["MCP Servers<br/>(mcp_config.json)"]
-    Q4 -- "否" --> Q5{"需要隔开上下文或并行？"}
-    Q5 -- "是" --> A_MULTI["Subagents / Swarm<br/>/ run_workflow"]
-    Q5 -- "否" --> A_BASE["直接对话 + /plan"]
+    Q0["定制需求"] --> Q1{"必须硬拦截?"}
+    Q1 -- "是" --> A_HOOK["Hooks<br/>hooks.json"]
+    Q1 -- "否" --> Q2{"全会话常驻?"}
+    Q2 -- "是" --> A_RULE["Rules<br/>AGENTS.md"]
+    Q2 -- "否" --> Q3{"特定流程 / 外部工具?"}
+    Q3 -- "流程 SOP" --> A_SKILL["Skills<br/>SKILL.md"]
+    Q3 -- "外部服务" --> A_MCP["MCP<br/>mcp_config.json"]
+    Q3 -- "并行隔离" --> A_MULTI["Subagents / Swarm"]
+    Q3 -- "临时任务" --> A_BASE["直接对话 + /plan"]
 
-    A_HOOK -. "团队共用" .-> A_PLUGIN["打包成 Plugin<br/>+ skills.json / plugins.json"]
-    A_RULE -. "团队共用" .-> A_PLUGIN
-    A_SKILL -. "团队共用" .-> A_PLUGIN
-    A_MCP -. "团队共用" .-> A_PLUGIN
+    A_HOOK -.->|"团队打包"| A_PLUGIN["Plugin"]
+    A_RULE -.-> A_PLUGIN
+    A_SKILL -.-> A_PLUGIN
+    A_MCP -.-> A_PLUGIN
 {% endmermaid %}
 
 **上手取舍**：第一周其实只用管 **Rules（写个简短的 `AGENTS.md`）** 就够了；重复敲过三次以上的流程再抽成 **Skill**；真的遇到模型老忘、或者涉及删库/推代码的硬限制，再上 **Hooks**。没必要第一天就折腾 Plugins 和多 Agent。

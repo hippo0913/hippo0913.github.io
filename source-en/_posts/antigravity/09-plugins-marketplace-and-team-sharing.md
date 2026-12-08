@@ -293,16 +293,13 @@ Once `tools/agents/` and `.agents/*.json` are committed to Git, use this decisio
 
 {% mermaid %}
 flowchart TD
-    S["Team needs to share Agent customizations"] --> Q1{"Existing Claude Code or<br/>Gemini CLI extension?"}
-    Q1 -- "Yes" --> IMP["Run agy plugin import<br/>Migrate manifest & auto-stage hooks/hooks.json"]
-    Q1 -- "No" --> Q2{"Bundles MCP / Hooks /<br/>multiple components needing one toggle?"}
-    Q2 -- "No: rules & skills only" --> VCS["Place in tools/agents/ & .agents/rules/<br/>Inherit & filter via .agents/skills.json"]
-    VCS --> VCS_END["Commit to Git: active on clone"]
-    Q2 -- "Yes: cohesive multi-component unit" --> PKG["Organize along one boundary<br/>Write plugin.json (name/version/description)"]
-    PKG --> VAL["Run agy plugin validate --strict<br/>Fix all Errors & Warnings"]
-    VAL --> Q3{"Distribution scope?"}
-    Q3 -- "Single-repo team sharing" --> MP1["Commit to repo & mount via .agents/plugins.json"]
-    Q3 -- "Cross-repo / public distribution" --> MP2["Publish Git repo or Marketplace<br/>Install via agy plugin install"]
+    S["Share team setup"] --> Q1{"Existing Claude/Gemini ext?"}
+    Q1 -- "Yes" --> IMP["agy plugin import<br/>Migrate manifest & hooks"]
+    Q1 -- "No" --> Q2{"Bundles MCP / Hooks?"}
+    Q2 -- "No: rules/skills" --> VCS[".agents/rules + skills.json<br/>Share via repo Git"]
+    Q2 -- "Yes: multi-part" --> PKG["Author plugin.json<br/>agy plugin validate --strict"]
+    PKG --> MP1["Single repo: plugins.json"]
+    PKG --> MP2["Multi-repo: plugin install"]
 {% endmermaid %}
 
 ---

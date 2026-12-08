@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity-advanced
 series_index: 6
-description: 当 Antigravity CLI 同时跑在本机开发机、无桌面云主机和多个业务仓库时，如何用 <1s 增量 Stop 门禁与 transcriptPath 防死循环兜住代码质量，拆成三个原生插件并用一行 strip_keys 实现跨机按需启停，以及对配额监控 agy-usage 与只读 Sidecar 的实测评估与克制取舍。
+description: 跨机工程化实战：用 <1s 增量 Stop 门禁防死循环，拆分三套原生插件配 strip_keys 按需启停，附 agy-usage 与 Sidecar 实测取舍。
 cover: /img/antigravity/adv-06-cover.webp
 ---
 
@@ -190,10 +190,10 @@ AGY 执行 `agy plugin disable <name>` 时，会把各插件的开关记录在 `
 
 {% mermaid %}
 flowchart LR
-    REPO["私有备份仓 (3 套插件全量同源同步)<br/>manifest.json: strip_keys += plugins"] --> DEV["开发机 (Desktop)<br/>plugins 全部保持启用"]
-    REPO --> CLOUD["无桌面云主机 (Linux)<br/>agy plugin disable chrome & jira"]
-    CLOUD --> PULL["每晚 sync.py pull 自动还原<br/>保留本机 plugins 与 hostname"]
-    PULL --> VERIFY["新会话仅加载 hippo-core<br/>无多余 MCP / 无桌面 Hook 报错"]
+    REPO["私有备份仓<br/>strip_keys += plugins"] --> DEV["开发机 (Desktop)<br/>3 套插件全启用"]
+    REPO --> CLOUD["无桌面云主机<br/>disable chrome & jira"]
+    CLOUD --> PULL["每晚 sync.py pull<br/>保留本机 plugins"]
+    PULL --> VERIFY["仅加载 hippo-core<br/>零桌面 Hook 报错"]
 {% endmermaid %}
 
 在无桌面云主机实测验证了完整闭环：

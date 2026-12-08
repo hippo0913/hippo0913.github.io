@@ -141,12 +141,12 @@ Antigravity 2.0은 IDE와 독립적으로 동작하는 데스크톱 Electron 애
 
 {% mermaid %}
 flowchart LR
-    M["모바일 / 외부 브라우저<br/>antigravity.google.com"] <-->|"Google 계정 인증<br/>암호화 릴레이 터널"| R["Google 암호화 릴레이 서비스<br/>VPN / 공인 포트 포워딩 불필요"]
-    R <-->|"아웃바운드 상시 연결"| H["호스트 실행 환경<br/>Antigravity 2.0 App 또는<br/>antigravity-cli-daemon.service"]
-    H --> F["로컬 파일 시스템 및 미커밋 Git 브랜치"]
-    H --> E["로컬 .env 시크릿 및 프라이빗 의존성 캐시"]
-    H --> I["사내 인트라넷 서비스 / DB 접근 권한"]
-    H --> P["로컬 127.0.0.1 프리뷰 포트"]
+    M["모바일 / 브라우저<br/>antigravity.google.com"] <-->|"OAuth + 암호화 터널"| R["Google 암호화 릴레이<br/>VPN·포트포워딩 불필요"]
+    R <-->|"아웃바운드 지속 연결"| H["호스트 런타임<br/>2.0 App / cli-daemon"]
+    H --> F["로컬 코드 및 Git 브랜치"]
+    H --> E["로컬 .env 및 의존성 캐시"]
+    H --> I["사내 서비스 / 데이터베이스"]
+    H --> P["127.0.0.1 로컬 포트"]
 {% endmermaid %}
 
 실행 주체가 끝까지 내 호스트 머신에 머무르기 때문에, 클라우드 컨테이너로는 대체하기 어려운 세 가지 장점이 생깁니다.

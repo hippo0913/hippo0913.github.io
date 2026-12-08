@@ -96,22 +96,20 @@ Si vous hésitez sur l'endroit où placer un besoin précis, suivez simplement c
 
 {% mermaid %}
 flowchart LR
-    Q0["Ajouter une règle ou une capacité"] --> Q1{"Exécution obligatoire à 100 %<br/>sans compter sur la discipline du modèle ?"}
-    Q1 -- "Oui" --> A_HOOK["Hooks<br/>(hooks.json)"]
-    Q1 -- "Non" --> Q2{"À respecter à chaque conversation ?"}
-    Q2 -- "Oui" --> A_RULE["Rules<br/>(AGENTS.md / GEMINI.md)"]
-    Q2 -- "Non" --> Q3{"SOP dédiée à une tâche spécifique ?"}
-    Q3 -- "Oui" --> A_SKILL["Skills<br/>(SKILL.md)"]
-    Q3 -- "Non" --> Q4{"Connecter un service ou un outil externe ?"}
-    Q4 -- "Oui" --> A_MCP["MCP Servers<br/>(mcp_config.json)"]
-    Q4 -- "Non" --> Q5{"Besoin d'isoler le contexte ou de paralléliser ?"}
-    Q5 -- "Oui" --> A_MULTI["Subagents / Swarm<br/>/ run_workflow"]
-    Q5 -- "Non" --> A_BASE["Conversation directe + /plan"]
+    Q0["Besoin"] --> Q1{"Blocage strict ?"}
+    Q1 -- "Oui" --> A_HOOK["Hooks<br/>hooks.json"]
+    Q1 -- "Non" --> Q2{"Actif partout ?"}
+    Q2 -- "Oui" --> A_RULE["Rules<br/>AGENTS.md"]
+    Q2 -- "Non" --> Q3{"SOP ou outil externe ?"}
+    Q3 -- "SOP" --> A_SKILL["Skills<br/>SKILL.md"]
+    Q3 -- "Service" --> A_MCP["MCP<br/>mcp_config.json"]
+    Q3 -- "Parallèle" --> A_MULTI["Subagents / Swarm"]
+    Q3 -- "Ponctuel" --> A_BASE["Chat direct + /plan"]
 
-    A_HOOK -. "Partage en équipe" .-> A_PLUGIN["Empaqueter en Plugin<br/>+ skills.json / plugins.json"]
-    A_RULE -. "Partage en équipe" .-> A_PLUGIN
-    A_SKILL -. "Partage en équipe" .-> A_PLUGIN
-    A_MCP -. "Partage en équipe" .-> A_PLUGIN
+    A_HOOK -.->|"Pack équipe"| A_PLUGIN["Plugin"]
+    A_RULE -.-> A_PLUGIN
+    A_SKILL -.-> A_PLUGIN
+    A_MCP -.-> A_PLUGIN
 {% endmermaid %}
 
 **Arbitrage pour bien démarrer** : la première semaine, contentez-vous des **Rules** (un fichier `AGENTS.md` court et précis). Dès qu'une procédure se répète plus de trois fois, extrayez-la dans un **Skill**. Enfin, si vous constatez que le modèle oublie régulièrement une consigne ou qu'il faut poser un garde-fou strict (suppression de base, push Git), ajoutez un **Hook**. Inutile de vous lancer dans les Plugins et le multi-agents dès le premier jour.

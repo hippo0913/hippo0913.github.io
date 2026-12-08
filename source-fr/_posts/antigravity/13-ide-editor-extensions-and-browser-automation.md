@@ -155,20 +155,17 @@ En reliant « choix du mode d'édition + écriture du code + build + validation 
 
 {% mermaid %}
 flowchart TD
-    A["Démarrer la tâche de code"] --> B{"Évaluer la portée des changements"}
-    B -- "Complétion / saut rapide" --> C["Antigravity Tab"]
-    B -- "Une fonction / commentaire local" --> D["Inline Command (Cmd+I / Ctrl+I)"]
-    B -- "Refactoring multi-fichiers / nouvelle feature" --> E["Agent Mode / extension agy acp"]
-    C --> F["Build local et lancement du serveur de prévisualisation"]
+    A["Tâche de code"] --> C["Complétion : Antigravity Tab"]
+    A --> D["Local : Inline (Cmd/Ctrl+I)"]
+    A --> E["Multi-fichiers : Agent / acp"]
+    C --> F["Build local et serveur"]
     D --> F
     E --> F
-    F --> G["Ouvrir la page via /browser ou Chrome DevTools MCP"]
-    G --> H["Défilement image par image pour le lazy-load + assertions evaluate_script<br/>Contrôle images / SVG Mermaid / débordement de tableaux"]
-    H --> I["list_console_messages + list_network_requests<br/>+ revue visuelle take_screenshot"]
-    I --> J{"Toutes les vérifications passent ?"}
-    J -- "Anomalie détectée" --> K["Localiser la source et corriger automatiquement"]
-    K --> F
-    J -- "Tout est validé" --> L["Fermer l'onglet via close_page + arrêter le serveur local"]
+    F --> G["/browser / DevTools MCP"]
+    G --> H["Assertions DOM + Console/Réseau"]
+    H --> J{"Validation OK ?"}
+    J -- "Échec" --> F
+    J -- "OK" --> L["close_page et nettoyage"]
 {% endmermaid %}
 
 ---

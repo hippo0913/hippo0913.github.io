@@ -114,18 +114,15 @@ Orchestrator が特に威力を発揮するのは、**「中程度以上の複�
 
 {% mermaid %}
 flowchart TD
-    S["タスクを開始"] --> Q1{"複雑な推論や<br/>複数ファイル横断の変更が必要か？"}
-    Q1 -- "いいえ：小修正 / CI スクリプト" --> L1["軽量モデル + low / medium<br/>例：gemini-4-hydrogen-low<br/>または gemini-3.8-flash-low"]
-    Q1 -- "はい" --> Q2{"機械的な編集や<br/>ビルド・テスト反復が多いか？"}
-    Q2 -- "はい" --> O1["Orchestrator を直接使用<br/>例：gemini-pro-orchestrator-neon<br/>（計画と実行を自動分担）"]
-    Q2 -- "いいえ" --> Q3{"手動で思考深度を最大化し<br/>難解な原因調査や設計を行うか？"}
-    Q3 -- "はい" --> H1["単体の主力モデル + high / xhigh<br/>例：gemini-4-neon-xhigh<br/>または gemini-4-carbon-high"]
-    Q3 -- "いいえ" --> M1["単体の主力モデル + medium<br/>例：gemini-4-neon-medium"]
-    O1 --> R1{"実装後に別視点で<br/>重要な diff をレビューしたいか？"}
+    S["タスク複雑度"] --> Q1{"複雑な推論が必要?"}
+    Q1 -- "いいえ" --> L1["軽量モデル + low<br/>flash-low / hydrogen-low"]
+    Q1 -- "はい" --> Q2{"反復的な編集とビルド?"}
+    Q2 -- "はい" --> O1["Orchestrator<br/>pro-orchestrator-neon"]
+    Q2 -- "いいえ" --> H1["主力モデル + high/xhigh<br/>neon-xhigh / carbon-high"]
+    O1 --> R1{"クロスレビューが必要?"}
     H1 --> R1
-    M1 --> R1
-    R1 -- "はい" --> C1["1 ターンだけ一時切替<br/>/model claude-opus-5-5-high ..."]
-    R1 -- "いいえ" --> E1["元のモデルを維持し、プレフィックスキャッシュを保つ"]
+    R1 -- "はい" --> C1["1ターンだけ /model 切替<br/>claude-opus-5-5-high"]
+    R1 -- "いいえ" --> E1["元モデル維持でキャッシュ保全"]
 {% endmermaid %}
 
 ---

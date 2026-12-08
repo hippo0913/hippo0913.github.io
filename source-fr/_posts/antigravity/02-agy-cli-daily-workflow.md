@@ -139,14 +139,11 @@ Commencez par bien distinguer le rôle de chacun de ces deux réglages :
 En suivant l'arbre de décision ci-dessous, vous tomberez presque toujours sur la bonne combinaison :
 
 {% mermaid %}
-flowchart TD
-    T["Nouvelle tâche de développement"] --> Q1{"Plus de 3 fichiers touchés<br/>ou besoin encore flou ?"}
-    Q1 -- "Oui" --> P["--mode plan + --effort high/xhigh<br/>Lire le code, proposer un plan, valider avant d'exécuter"]
-    Q1 -- "Non" --> Q2{"Débogage complexe<br/>ou chaîne technique à élucider ?"}
-    Q2 -- "Oui" --> D["--mode auto + --effort high<br/>Reproduire et isoler en sandbox automatiquement"]
-    Q2 -- "Non" --> Q3{"Laisser éditer les fichiers<br/>mais valider chaque commande ?"}
-    Q3 -- "Oui" --> E["--mode accept-edits + --effort low/medium<br/>Écriture auto, approbation commande par commande"]
-    Q3 -- "Non" --> F["--mode auto + --effort low/medium<br/>Petite tâche exécutée et testée en sandbox"]
+flowchart LR
+    T["Type de tâche"] --> P["Multi-fichiers / flou<br/>--mode plan --effort high"]
+    T --> D["Bug complexe<br/>--mode auto --effort high"]
+    T --> E["Édition auto, cmd validée<br/>--mode accept-edits"]
+    T --> F["Petite retouche<br/>--mode auto --effort low"]
 {% endmermaid %}
 
 Voici le tableau comparatif précis des quatre modes :

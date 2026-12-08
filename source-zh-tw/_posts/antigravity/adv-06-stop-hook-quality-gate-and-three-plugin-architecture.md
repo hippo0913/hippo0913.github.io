@@ -190,10 +190,10 @@ AGY 執行 `agy plugin disable <name>` 時，會把各外掛的開關記錄在 `
 
 {% mermaid %}
 flowchart LR
-    REPO["私有備份儲存庫 (3 套外掛全量同源同步)<br/>manifest.json: strip_keys += plugins"] --> DEV["開發機 (Desktop)<br/>plugins 全部保持啟用"]
-    REPO --> CLOUD["無桌面雲端主機 (Linux)<br/>agy plugin disable chrome & jira"]
-    CLOUD --> PULL["每晚 sync.py pull 自動還原<br/>保留本機 plugins 與 hostname"]
-    PULL --> VERIFY["新工作階段僅載入 hippo-core<br/>無多餘 MCP / 無桌面 Hook 報錯"]
+    REPO["私有備份倉<br/>strip_keys += plugins"] --> DEV["開發機 (Desktop)<br/>3 套外掛全啟用"]
+    REPO --> CLOUD["無桌面雲端主機<br/>disable chrome & jira"]
+    CLOUD --> PULL["每晚 sync.py pull<br/>保留本機 plugins"]
+    PULL --> VERIFY["僅載入 hippo-core<br/>零桌面 Hook 報錯"]
 {% endmermaid %}
 
 在無桌面雲端主機實測驗證了完整閉環：

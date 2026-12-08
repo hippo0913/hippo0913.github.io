@@ -69,15 +69,14 @@ cover: /img/antigravity/adv-04-cover.webp
 
 {% mermaid %}
 flowchart LR
-    LOC["本機檔案<br/>~/.gemini · ~/.agents · ~/.agy-powerline"] --> EXP["sync.py export"]
-    EXP --> NORM["路徑正規化<br/>$HOME → __HOME__<br/>node → __NODE__"]
-    NORM --> STRIP["strip_keys 剝離單機欄位<br/>trustedWorkspaces / remoteControlHostname"]
-    STRIP --> CHK{"sync.py check<br/>防洩密 / 2MB 上限 / 禁止檔名"}
-    CHK -- "命中異常" --> BLOCK["阻斷提交 + 桌面告警"]
-    CHK -- "通過" --> GIT["私有 Git 儲存庫<br/>(ai-env-backup)"]
+    LOC["本機組態<br/>~/.gemini · ~/.agents"] --> EXP["sync.py export"]
+    EXP --> NORM["路徑佔位正規化<br/>__HOME__ / __NODE__"]
+    NORM --> STRIP["strip_keys 剝離單機欄位"]
+    STRIP --> CHK{"sync.py check<br/>防洩密 / 2MB 上限"}
+    CHK -- "異常" --> BLOCK["阻斷 + 桌面告警"]
+    CHK -- "通過" --> GIT["私有 Git 備份倉"]
     GIT --> RES["sync.py restore"]
-    RES --> MERGE["展開 __HOME__/__NODE__<br/>保留目標機既有單機欄位"]
-    MERGE --> NEW["新機 / 其他裝置"]
+    RES --> NEW["新機展開並合併單機欄位"]
 {% endmermaid %}
 
 ### 1. 為什麼必須做 JSON 欄位級合併（`strip_keys`）

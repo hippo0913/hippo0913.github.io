@@ -114,18 +114,15 @@ agy --model gemini-4-neon-xhigh --mode plan
 
 {% mermaid %}
 flowchart TD
-    S["開始一個任務"] --> Q1{"是否需要複雜推理<br/>或跨多檔案改寫？"}
-    Q1 -- "否：小修小補 / CI 腳本" --> L1["輕量模型 + low / medium<br/>如 gemini-4-hydrogen-low<br/>或 gemini-3.8-flash-low"]
-    Q1 -- "是" --> Q2{"是否包含大量機械式編輯<br/>與反覆編譯測試？"}
-    Q2 -- "是" --> O1["直接用 Orchestrator<br/>如 gemini-pro-orchestrator-neon<br/>（規劃與執行自動分工）"]
-    Q2 -- "否" --> Q3{"需要手動開滿思考深度<br/>追查疑難根因或定架構？"}
-    Q3 -- "是" --> H1["獨立主力模型 + high / xhigh<br/>如 gemini-4-neon-xhigh<br/>或 gemini-4-carbon-high"]
-    Q3 -- "否" --> M1["獨立主力模型 + medium<br/>如 gemini-4-neon-medium"]
-    O1 --> R1{"寫完需要換視角做<br/>關鍵 diff 覆核？"}
+    S["任務複雜度"] --> Q1{"需要複雜推理?"}
+    Q1 -- "否" --> L1["輕量模型 + low<br/>flash-low / hydrogen-low"]
+    Q1 -- "是" --> Q2{"多步機械編輯 + 編譯?"}
+    Q2 -- "是" --> O1["Orchestrator<br/>pro-orchestrator-neon"]
+    Q2 -- "否" --> H1["主力模型 + high/xhigh<br/>neon-xhigh / carbon-high"]
+    O1 --> R1{"需要交叉 Review?"}
     H1 --> R1
-    M1 --> R1
-    R1 -- "是" --> C1["單輪暫時切模型<br/>/model claude-opus-5-5-high ..."]
-    R1 -- "否" --> E1["維持原模型繼續，保住前綴快取"]
+    R1 -- "是" --> C1["單輪切換 /model<br/>claude-opus-5-5-high"]
+    R1 -- "否" --> E1["保持原模型保前綴快取"]
 {% endmermaid %}
 
 ---

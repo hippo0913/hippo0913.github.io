@@ -293,16 +293,13 @@ Antigravity는 이런 시나리오를 위해 프로젝트의 `.agents/` 디렉�
 
 {% mermaid %}
 flowchart TD
-    S["팀에서 Agent 커스터마이징 공유 필요"] --> Q1{"기존 Claude Code 또는<br/>Gemini CLI 확장이 이미 있는가?"}
-    Q1 -- "예" --> IMP["agy plugin import 실행<br/>매니페스트 자동 마이그레이션 및 hooks/hooks.json 스테이징"]
-    Q1 -- "아니오" --> Q2{"MCP / Hook 등 다중 컴포넌트가 묶여<br/>통합 스위치가 필요한가?"}
-    Q2 -- "아니오: 순수 규칙과 스킬" --> VCS["저장소 tools/agents/ 및 .agents/rules/에 배치<br/>.agents/skills.json으로 상속 및 필터링"]
-    VCS --> VCS_END["Git에 커밋: 신규 멤버 clone 시 즉시 자동 적용"]
-    Q2 -- "예: 다중 컴포넌트 완결형 기능" --> PKG["단일 경계로 디렉터리 구성<br/>plugin.json 작성(name/version/description 필수)"]
-    PKG --> VAL["agy plugin validate --strict 실행<br/>모든 Error 및 Warning 제거"]
-    VAL --> Q3{"배포 범위는?"}
-    Q3 -- "단일 저장소 팀 공용" --> MP1["저장소에 넣고 .agents/plugins.json으로 마운트"]
-    Q3 -- "멀티 저장소 / 공개 배포" --> MP2["Git 저장소 또는 Marketplace에 배포<br/>팀원이 agy plugin install로 원클릭 설치"]
+    S["팀 공유 커스터마이징"] --> Q1{"기존 Claude/Gemini 확장 보유?"}
+    Q1 -- "예" --> IMP["agy plugin import<br/>매니페스트 및 hooks 이관"]
+    Q1 -- "아니요" --> Q2{"MCP / Hook 연동 포함?"}
+    Q2 -- "아니요: 순수 규칙·스킬" --> VCS[".agents/rules + skills.json<br/>저장소 Git으로 공유"]
+    Q2 -- "예: 다중 컴포넌트 구성" --> PKG["plugin.json 작성<br/>agy plugin validate --strict"]
+    PKG --> MP1["단일 저장소: .agents/plugins.json"]
+    PKG --> MP2["다중 저장소: Marketplace / plugin install"]
 {% endmermaid %}
 
 ---

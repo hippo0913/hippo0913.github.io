@@ -49,21 +49,16 @@ Commençons par la logique de routage complète d'`agyr` au démarrage : quels c
 
 {% mermaid %}
 flowchart TD
-    IN["Commande terminal : agyr [args...]"] --> SSH{"Variables SSH_* détectées et D-Bus local disponible ?"}
-    SSH -- "Oui" --> UNSET["Sous-processus env -u SSH_* pour réutiliser le Keyring bureau"]
-    SSH -- "Non" --> RAW["Appel direct à command agy"]
-    UNSET --> TTY{"Terminal interactif sans argument ou uniquement -r ?"}
-    RAW --> TTY
-    TTY -- "Sans argument" --> PICK1["agy-pick.py --new-first<br/>+ Nouvelle session en premier"]
-    TTY -- "Uniquement -r / --resume" --> PICK2["agy-pick.py<br/>Historique récent en premier"]
-    TTY -- "Autres arguments" --> SUB
-    PICK1 --> SUB{"Sous-commande ou -h / -v ?"}
-    PICK2 --> SUB
-    SUB -- "Oui (mcp/plugin/models...)" --> PASS["Transmission directe sans option de session"]
-    SUB -- "Non" --> HAS{"--project / -r / -c déjà présent ?"}
-    HAS -- "Oui" --> EXEC["Exécuter agy"]
-    HAS -- "Non" --> PROJ["agy-project.py déduit et crée le Project JSON à la volée<br/>Ajoute --project <slug>"]
-    PROJ --> EXEC
+    IN["agyr [args...]"] --> SSH{"SSH_* et D-Bus local ?"}
+    SSH -- "Oui" --> UNSET["env -u SSH_* (Keyring)"]
+    SSH -- "Non" --> TTY{"Sans arg ou -r ?"}
+    UNSET --> TTY
+    TTY -- "Sans arg / -r" --> PICK["agy-pick.py (session)"]
+    TTY -- "Autres args" --> SUB{"Sous-cmd ou -h/-v ?"}
+    PICK --> SUB
+    SUB -- "Oui" --> PASS["Transmettre à command agy"]
+    SUB -- "Non" --> PROJ["agy-project.py (--project)"]
+    PROJ --> EXEC["exec agy"]
 {% endmermaid %}
 
 ### 1. Réutiliser le Keyring bureau déjà déverrouillé en SSH

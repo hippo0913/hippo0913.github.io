@@ -92,14 +92,13 @@ Here is how `fontconfig` evaluates weak versus strong bindings:
 
 {% mermaid %}
 flowchart TD
-    A["App requests font family (sans-serif / Inter / monospace)"] --> B["fontconfig loads system and user rules"]
-    B --> C{"Which binding does user config use?"}
-    C -->|"Traditional alias (weak binding)"| D["Overridden by /etc/fonts/conf.d/64-language-selector-prefer.conf"]
-    D --> E["Falls back to Noto Sans CJK SC / DejaVu Sans Mono"]
-    C -->|"match target=pattern + binding=strong"| F["Strongly prepended / appended to match list"]
-    F --> G["sans-serif / system-ui → Inter + HarmonyOS Sans SC"]
-    F --> H["Inter → appends HarmonyOS Sans SC for CJK fallback"]
-    F --> I["monospace → Sarasa Term SC Nerd"]
+    A["App requests font family"] --> C{"fontconfig binding"}
+    C -- "alias (weak)" --> D["Overridden by 64-lang-prefer"]
+    D --> E["Fallback Noto CJK / DejaVu"]
+    C -- "binding=strong" --> F["Prepended to match list"]
+    F --> G["sans-serif → Inter + HOS SC"]
+    F --> H["Inter → HarmonyOS Sans SC"]
+    F --> I["monospace → Sarasa Term Nerd"]
 {% endmermaid %}
 
 ### 3. Fix: Three `<match target="pattern">` Rules with `binding="strong"`

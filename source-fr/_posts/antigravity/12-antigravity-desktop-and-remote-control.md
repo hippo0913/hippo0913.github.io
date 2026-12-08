@@ -141,12 +141,12 @@ La chaîne de connexion complète se présente ainsi :
 
 {% mermaid %}
 flowchart LR
-    M["Smartphone / Navigateur distant<br/>antigravity.google.com"] <-->|"Authentification compte Google<br/>Tunnel relais chiffré"| R["Service relais chiffré Google<br/>Sans VPN ni redirection de port"]
-    R <-->|"Connexion sortante persistante"| H["Hôte d'exécution local<br/>App Antigravity 2.0 ou<br/>antigravity-cli-daemon.service"]
-    H --> F["Système de fichiers local et branches Git non commitées"]
-    H --> E["Secrets .env locaux et caches de dépendances privées"]
-    H --> I["Accès aux services intranet et bases de données internes"]
-    H --> P["Ports de prévisualisation locaux 127.0.0.1"]
+    M["Mobile / Navigateur<br/>antigravity.google.com"] <-->|"OAuth + tunnel chiffré"| R["Relais chiffré Google<br/>Sans VPN ni port"]
+    R <-->|"Connexion sortante"| H["Hôte local<br/>App 2.0 / cli-daemon"]
+    H --> F["Code local et branches Git"]
+    H --> E[".env et cache local"]
+    H --> I["Intranet / bases internes"]
+    H --> P["Ports 127.0.0.1"]
 {% endmermaid %}
 
 Comme l'exécution reste intégralement sur votre machine hôte, cette approche offre trois avantages qu'un conteneur cloud peine à égaler :

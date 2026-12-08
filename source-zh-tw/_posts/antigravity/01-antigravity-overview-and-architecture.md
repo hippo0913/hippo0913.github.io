@@ -96,22 +96,20 @@ flowchart TD
 
 {% mermaid %}
 flowchart LR
-    Q0["想加一條規則或能力"] --> Q1{"必須 100% 強制執行<br/>不能靠模型自覺？"}
-    Q1 -- "是" --> A_HOOK["Hooks<br/>(hooks.json)"]
-    Q1 -- "否" --> Q2{"每次對話都要遵守？"}
-    Q2 -- "是" --> A_RULE["Rules<br/>(AGENTS.md / GEMINI.md)"]
-    Q2 -- "否" --> Q3{"特定任務才用的 SOP？"}
-    Q3 -- "是" --> A_SKILL["Skills<br/>(SKILL.md)"]
-    Q3 -- "否" --> Q4{"要串接外部服務或工具？"}
-    Q4 -- "是" --> A_MCP["MCP Servers<br/>(mcp_config.json)"]
-    Q4 -- "否" --> Q5{"需要隔開上下文或並行？"}
-    Q5 -- "是" --> A_MULTI["Subagents / Swarm<br/>/ run_workflow"]
-    Q5 -- "否" --> A_BASE["直接對話 + /plan"]
+    Q0["客製化需求"] --> Q1{"必須硬攔截?"}
+    Q1 -- "是" --> A_HOOK["Hooks<br/>hooks.json"]
+    Q1 -- "否" --> Q2{"全工作階段常駐?"}
+    Q2 -- "是" --> A_RULE["Rules<br/>AGENTS.md"]
+    Q2 -- "否" --> Q3{"特定流程 / 外部工具?"}
+    Q3 -- "流程 SOP" --> A_SKILL["Skills<br/>SKILL.md"]
+    Q3 -- "外部服務" --> A_MCP["MCP<br/>mcp_config.json"]
+    Q3 -- "並行隔離" --> A_MULTI["Subagents / Swarm"]
+    Q3 -- "臨時任務" --> A_BASE["直接對話 + /plan"]
 
-    A_HOOK -. "團隊共用" .-> A_PLUGIN["打包成 Plugin<br/>+ skills.json / plugins.json"]
-    A_RULE -. "團隊共用" .-> A_PLUGIN
-    A_SKILL -. "團隊共用" .-> A_PLUGIN
-    A_MCP -. "團隊共用" .-> A_PLUGIN
+    A_HOOK -.->|"團隊打包"| A_PLUGIN["Plugin"]
+    A_RULE -.-> A_PLUGIN
+    A_SKILL -.-> A_PLUGIN
+    A_MCP -.-> A_PLUGIN
 {% endmermaid %}
 
 **上手取捨**：第一週其實只要管 **Rules（寫個簡短的 `AGENTS.md`）** 就夠了；重複執行過三次以上的流程再抽成 **Skill**；真的遇到模型老是忘記，或涉及刪資料庫 / 推送程式碼的硬性限制，再上 **Hooks**。沒必要第一天就急著研究 Plugins 與多 Agent。

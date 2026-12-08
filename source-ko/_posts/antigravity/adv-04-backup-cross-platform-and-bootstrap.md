@@ -69,15 +69,14 @@ GitHub에서 기존 Antigravity 백업 도구(`antigravity-storage-manager`, `an
 
 {% mermaid %}
 flowchart LR
-    LOC["로컬 파일<br/>~/.gemini · ~/.agents · ~/.agy-powerline"] --> EXP["sync.py export"]
-    EXP --> NORM["경로 정규화<br/>$HOME → __HOME__<br/>node → __NODE__"]
-    NORM --> STRIP["strip_keys로 머신 전용 필드 제거<br/>trustedWorkspaces / remoteControlHostname"]
-    STRIP --> CHK{"sync.py check<br/>기밀 유출 / 2MB 상한 / 금지 파일명"}
-    CHK -- "이상 탐지" --> BLOCK["커밋 차단 + 데스크톱 알림"]
-    CHK -- "통과" --> GIT["비공개 Git 저장소<br/>(ai-env-backup)"]
+    LOC["로컬 설정<br/>~/.gemini · ~/.agents"] --> EXP["sync.py export"]
+    EXP --> NORM["경로 플레이스홀더 정규화<br/>__HOME__ / __NODE__"]
+    NORM --> STRIP["strip_keys로 머신 전용 필드 제거"]
+    STRIP --> CHK{"sync.py check<br/>비밀 유출 / 2MB 상한"}
+    CHK -- "이상 감지" --> BLOCK["차단 + 데스크톱 경고"]
+    CHK -- "통과" --> GIT["비공개 Git 백업 저장소"]
     GIT --> RES["sync.py restore"]
-    RES --> MERGE["__HOME__/__NODE__ 치환<br/>대상 머신의 기존 전용 필드 유지"]
-    MERGE --> NEW["새 머신 / 다른 장비"]
+    RES --> NEW["새 머신에 전개 및 로컬 필드 병합"]
 {% endmermaid %}
 
 ### 1. JSON 필드 단위 병합(`strip_keys`)이 필수인 이유

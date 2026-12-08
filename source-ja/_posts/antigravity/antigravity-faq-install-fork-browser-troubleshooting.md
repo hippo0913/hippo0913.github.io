@@ -1,5 +1,5 @@
 ---
-title: "Google Antigravity (AGY) 実践 FAQ：インストールとログイン、/fork セッション分岐、Browser Extension とマルチセッションの落とし穴早見表"
+title: "Google Antigravity (AGY) 実践 FAQ：導入・/fork・ブラウザ拡張の早見表"
 date: 2026-12-07 19:30:00
 updated: 2026-12-07 19:30:00
 tags:
@@ -190,7 +190,7 @@ Python SDK へ切り替える判断基準は、以下のいずれかに当ては
 | **マルチ Agent オーケストレーション** | Subagents / Agent Teams | Subagents + `/swarm` + `run_workflow`（Python 制御） | 大規模な並列ファンアウト処理は `run_workflow` のコード制御が安定 |
 | **定期実行とリモート制御** | Scheduled Tasks / Remote Control | 2.0 Scheduled Tasks + `agy remote-control` | Linux 環境では `systemd` ユーザーサービスとして常駐運用可能 |
 
-両ツールの選定基準や単一リポジトリでの `AGENTS.md` + `CLAUDE.md` 併用構成を詳しく知りたい場合は、[Google Antigravity (AGY) vs Claude Code 実践選定・併用ガイド](/ja/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/)をご覧ください。当ブログの [Claude Code 完全ガイドシリーズ（全 32 本）](/ja/2026/03/12/ai-tools/claude-code-series-index/) と [Google Antigravity 実践シリーズ（全 15 本）](/ja/2026/11/28/antigravity/antigravity-series-index/) もあわせて参照できます。
+両ツールの選定基準やクォータ分担、単一リポジトリでの `AGENTS.md` + `CLAUDE.md` 競合ゼロ共存を詳しく知りたい場合は、[Google Antigravity (AGY) vs Claude Code 実践選定とデュアルツール併用ガイド](/ja/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) と [単一規約で両ツールを駆動：AGENTS.md・Skills・MCP 共通化アーキテクチャ](/ja/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/) をあわせてご覧ください。Claude Code 側の頻出エラーを素早く確認したい場合は対になる [Claude Code 頻出トラブル FAQ](/ja/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/) を、体系的に学びたい場合は当ブログの [Claude Code 完全ガイドシリーズ（全 32 本）](/ja/2026/03/12/ai-tools/claude-code-series-index/) と [Google Antigravity 実践シリーズ（全 15 本）](/ja/2026/11/28/antigravity/antigravity-series-index/) も参照できます。
 
 ---
 

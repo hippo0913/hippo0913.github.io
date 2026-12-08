@@ -1,5 +1,5 @@
 ---
-title: "Ubuntu 定番開発ソフトのエンドツーエンド外観統一と効率化実践：VS Code / Cursor / tmux / Git Delta / fzf / Typora オールインワン構築"
+title: "Ubuntu 開発ツール外観統一実践：VS Code / Cursor / tmux / Delta / fzf / Typora"
 date: 2026-12-04 11:05:00
 updated: 2026-12-04 14:15:00
 tags:

@@ -69,15 +69,14 @@ El flujo de datos completo es el siguiente:
 
 {% mermaid %}
 flowchart LR
-    LOC["Archivos locales<br/>~/.gemini · ~/.agents · ~/.agy-powerline"] --> EXP["sync.py export"]
-    EXP --> NORM["Normalización de rutas<br/>$HOME → __HOME__<br/>node → __NODE__"]
-    NORM --> STRIP["strip_keys elimina campos por máquina<br/>trustedWorkspaces / remoteControlHostname"]
-    STRIP --> CHK{"sync.py check<br/>Antifiltración / límite 2 MB / nombres prohibidos"}
-    CHK -- "Alerta detectada" --> BLOCK["Bloquear commit + alerta de escritorio"]
-    CHK -- "Aprobado" --> GIT["Repositorio Git privado<br/>(ai-env-backup)"]
+    LOC["Config local<br/>~/.gemini · ~/.agents"] --> EXP["sync.py export"]
+    EXP --> NORM["Normalizar rutas<br/>__HOME__ / __NODE__"]
+    NORM --> STRIP["strip_keys quita campos host"]
+    STRIP --> CHK{"sync.py check<br/>Secretos / límite 2MB"}
+    CHK -- "Alerta" --> BLOCK["Bloquear + aviso escritorio"]
+    CHK -- "OK" --> GIT["Repo Git privado"]
     GIT --> RES["sync.py restore"]
-    RES --> MERGE["Expandir __HOME__/__NODE__<br/>Conservar campos locales existentes"]
-    MERGE --> NEW["Nueva máquina / otro equipo"]
+    RES --> NEW["Expandir y conservar host"]
 {% endmermaid %}
 
 ### 1. Por qué es imprescindible fusionar campos JSON (`strip_keys`)

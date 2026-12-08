@@ -27,6 +27,13 @@ const SITE_ORIGIN = 'https://hippo0913.com';
 const JA_BASE = `${SITE_ORIGIN}/ja`;
 const USER_AGENT = 'hippo-blog-zenn-sync/1.0 (+https://hippo0913.com/ja/)';
 
+const FLAGSHIP_PRIORITY_SLUGS = [
+  'antigravity-vs-claude-code-selection-and-coexistence',
+  'antigravity-faq-install-fork-browser-troubleshooting',
+  'claude-code-faq-troubleshooting-cheatsheet',
+  'dual-agent-ssot-agents-md-skills-mcp-architecture',
+];
+
 const SERIES_META = {
   'ubuntu-gnome': {
     priority: 0,
@@ -344,13 +351,15 @@ function loadAllPosts() {
     const topics = buildZennTopics(fm.tags, seriesKey);
     const emoji = SERIES_META[seriesKey].emoji;
 
+    const rawSlug = path.basename(relNoExt);
+    const flagshipIdx = FLAGSHIP_PRIORITY_SLUGS.indexOf(rawSlug);
     const post = {
       relPath,
       zennSlug,
       date: dateStr,
       seriesKey,
-      seriesPriority: SERIES_META[seriesKey].priority,
-      seriesOrder: order,
+      seriesPriority: flagshipIdx !== -1 ? -1 : SERIES_META[seriesKey].priority,
+      seriesOrder: flagshipIdx !== -1 ? flagshipIdx : order,
       fullTitle,
       zennTitle,
       titleTruncated,

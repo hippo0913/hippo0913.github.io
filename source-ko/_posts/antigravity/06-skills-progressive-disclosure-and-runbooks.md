@@ -64,17 +64,14 @@ Skills에서 가장 가치 있는 설계는 **점진적 공개(Progressive Discl
 
 {% mermaid %}
 flowchart TD
-    U["사용자가 작업 요청 또는 /skill-name 직접 입력"] --> L1["1단계: 상주 Skill 요약 스캔<br/>(name + description + SKILL.md 경로만 포함)"]
-    L1 --> M{"명시적 호출 또는 description 일치 여부"}
-    M -- "미일치" --> N["모든 Skill 본문을 건너뛰고 일반 요청 처리"]
-    M -- "일치" --> L2["2단계: read_file 호출로 SKILL.md 전문 읽기"]
-    L2 --> S{"단계 실행에 외부 자료나 스크립트가 필요한가?"}
-    S -- "세부 사항 참조 필요" --> R["3단계: 필요 시 references/ 또는 examples/ 읽기"]
-    S -- "검사 실행 필요" --> SC["3단계: scripts/ 래핑 스크립트 실행"]
-    S -- "순수 단계 안내" --> V
-    R --> V["SKILL.md 인수 조건에 따라 결과 검증"]
+    U["사용자 작업 / /skill-name"] --> L1["L1: Skill 요약 스캔<br/>name + description"]
+    L1 --> M{"일치 여부?"}
+    M -- "아니요" --> N["Skill 본문 건너뜀"]
+    M -- "예" --> L2["L2: read_file로 SKILL.md 읽기"]
+    L2 --> R["L3: 필요 시 references/ 읽기"]
+    L2 --> SC["L3: scripts/ 검증 실행"]
+    R --> V["완료 기준에 따라 출력 검수"]
     SC --> V
-    V --> O["근거를 포함한 결론 또는 수정 제안 출력"]
 {% endmermaid %}
 
 ---

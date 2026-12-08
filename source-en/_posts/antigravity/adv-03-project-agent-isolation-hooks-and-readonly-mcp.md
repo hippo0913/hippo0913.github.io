@@ -101,17 +101,16 @@ In both my user-level Hook (`~/.gemini/config/hooks/deny-docker-agy.py`) and pro
 
 {% mermaid %}
 flowchart TD
-    CMD["Raw CommandLine string"] --> HD["strip_heredocs()<br/>Track multi-line quotes & strip heredoc bodies<br/>Still inspect unquoted bodies for command substitution"]
-    HD --> SUB["substitutions()<br/>Recursively extract $(...) & backtick commands<br/>Respect single-quote semantics"]
-    SUB --> LEX["shlex lexical split<br/>Segment on ; & | ( ) { } and newlines"]
-    LEX --> WRAP{"Wrapper or interpreter?"}
-    WRAP -- "env -S / sudo / timeout / xargs / busybox" --> REC1["Strip flags & recursively inspect inner segment"]
-    WRAP -- "sh/bash -c / eval / find -exec / kubectl exec --" --> REC2["Recursively inspect inner command string"]
-    WRAP -- "python -c or stdin" --> AST["ast.parse static extraction<br/>Resolve literal subprocess.* / os.system args"]
-    WRAP -- "Target command" --> RULE{"Matches deny policy?"}
+    CMD["Raw CommandLine"] --> HD["strip_heredocs()<br/>Strip quoted heredocs"]
+    HD --> SUB["substitutions()<br/>Extract $(...) & backticks"]
+    SUB --> LEX["shlex lexical split"]
+    LEX --> WRAP{"Wrapper / interpreter?"}
+    WRAP -- "env / sudo / xargs / sh -c" --> REC["Unwrap & recurse inspect"]
+    WRAP -- "python -c / stdin" --> AST["ast.parse literal cmds"]
+    WRAP -- "Normal cmd" --> RULE{"Matches deny policy?"}
     AST --> RULE
-    RULE -- "Yes" --> DENY["Return decision: deny + explicit reason"]
-    RULE -- "No" --> ALLOW["Return decision: allow"]
+    RULE -- "Yes" --> DENY["decision: deny"]
+    RULE -- "No" --> ALLOW["decision: allow"]
 {% endmermaid %}
 
 ### 1. Two Hardened Details in the User-Level Docker Firewall (`deny-docker-agy.py`)
@@ -325,12 +324,12 @@ To solve all three, I built a project-level AGY plugin under `.agent/plugins/loc
 
 {% mermaid %}
 flowchart LR
-    MC["mcp_config.json<br/>Resolve $PLUGIN_ROOT"] --> L["launcher.py db|redis"]
-    L --> V["Verify pinned local versions<br/>dbhub@1.2.1 / redis-mcp@1.0.0"]
-    L --> C["Dynamically load<br/>NIC LAN IP + workloads.json<br/>+ tmp/k8s-local/secrets.json"]
-    C -- "db" --> PG["env APP_DB_DSN<br/>dbhub.toml: readonly=true, max_rows=100"]
-    C -- "redis" --> RD["env APP_REDIS_URL<br/>mcp-redis.mjs sets argv in-process & deletes env"]
-    PG --> SIL["dup2(/dev/null, fd=2)<br/>Launch via os.execvpe"]
+    MC["mcp_config.json"] --> L["launcher.py db|redis"]
+    L --> V["Verify pinned version<br/>dbhub / redis-mcp"]
+    L --> C["Load LAN IP + secrets.json"]
+    C -- "db" --> PG["APP_DB_DSN<br/>dbhub readonly=true"]
+    C -- "redis" --> RD["APP_REDIS_URL<br/>delete env after read"]
+    PG --> SIL["stderr -> /dev/null<br/>os.execvpe"]
     RD --> SIL
 {% endmermaid %}
 

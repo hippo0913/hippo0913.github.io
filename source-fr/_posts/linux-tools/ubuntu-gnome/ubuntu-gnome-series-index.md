@@ -62,45 +62,12 @@ L'ensemble de cette personnalisation ne consiste pas à empiler des plugins au h
 
 {% mermaid %}
 flowchart TD
-    PWR["Appui sur le bouton d'alimentation"] --> GRUB["Menu de démarrage GRUB : Tela 1080p et JPEG baseline assombri"]
-    GRUB --> PLY["Écran de démarrage Plymouth : bgrt sombre minimaliste natif"]
-    PLY --> GDM["Écran de connexion GDM : gresource indépendant via update-alternatives"]
-
-    subgraph DESKTOP["Couche 1 · Ossature visuelle du bureau (#1)"]
-        SHELL["GNOME Shell 42 / 46 (X11) + Fluent-round-Dark"]
-        DOCK["Icônes Colloid-Dark + curseur Bibata-Modern-Ice + Dash to Dock"]
-        WALL["Fond d'écran dynamique XML jour/nuit natif (zéro processus en arrière-plan)"]
-        BLUR["Flou sélectif Blur my Shell + correctif fond opaque Nautilus"]
-        SHELL --- DOCK
-        WALL --> BLUR
-        SHELL --- BLUR
-    end
-
-    GDM --> SHELL
-
-    subgraph TEXT["Couche 2 · Rendu des polices et saisie (#2)"]
-        FONT["Liaison forte fontconfig : Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd"]
-        IME["fcitx5 + Rime (macOS-dark / Preedit désactivé pour préserver Ctrl+C)"]
-        FONT --> IME
-    end
-
-    SHELL --> FONT
-
-    subgraph ECO["Couche 3 · Harmonisation de l'écosystème applicatif (#3)"]
-        CLI["Suite terminal : Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
-        QT5["Cohérence Qt5 : qt5ct + Fusion + palette 21 couleurs + QSS arrondi"]
-        EDITOR["Éditeurs : VS Code / Cursor (Catppuccin Mocha + ligatures)"]
-        CHROME["Intégration sombre Chrome : script hors ligne mode sombre Classic et polices"]
-    end
-
-    IME --> CLI
-    IME --> QT5
-    IME --> EDITOR
-    IME --> CHROME
-
-    LOCK["Couche 4 · Boucle d'écran de verrouillage (#4) : unlockDialogBackground + flou Blur my Shell"]
-    BLUR --> LOCK
-    LOCK -.->|"Déverrouillage et retour au bureau"| SHELL
+    BOOT["Chaîne de boot (#4)<br/>GRUB → Plymouth → GDM"] --> SHELL["Ossature visuelle (#1)<br/>GNOME + Fluent-Dark + Blur"]
+    SHELL --> TEXT["Polices et saisie (#2)<br/>fontconfig strong + fcitx5"]
+    TEXT --> CLI["Terminal et éditeurs (#3/#5/#6)<br/>Zsh · Vim 9 · VS Code · tmux"]
+    TEXT --> GUI["Qt5 et navigateur (#3)<br/>qt5ct Fusion · Chrome sombre"]
+    SHELL --> LOCK["Écran de verrouillage (#4)<br/>gdm-gresource + flou"]
+    LOCK -.->|"Déverrouiller"| SHELL
 {% endmermaid %}
 
 ---

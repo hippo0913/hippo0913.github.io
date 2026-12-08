@@ -139,14 +139,11 @@ First, separate what each dimension controls:
 Follow this decision tree and you will rarely pick the wrong combination:
 
 {% mermaid %}
-flowchart TD
-    T["Incoming dev task"] --> Q1{"Touches >3 files<br/>or requirements still unclear?"}
-    Q1 -- "Yes" --> P["--mode plan + --effort high/xhigh<br/>Read code and draft a plan first, then execute"]
-    Q1 -- "No" --> Q2{"Debugging a complex issue<br/>or tracing deep internals?"}
-    Q2 -- "Yes" --> D["--mode auto + --effort high<br/>Auto-run commands in sandbox to reproduce and isolate"]
-    Q2 -- "No" --> Q3{"Auto-approve file edits<br/>but gate shell commands?"}
-    Q3 -- "Yes" --> E["--mode accept-edits + --effort low/medium<br/>Writes run freely; shell commands prompt individually"]
-    Q3 -- "No" --> F["--mode auto + --effort low/medium<br/>Small tasks run and self-test inside sandbox"]
+flowchart LR
+    T["Task type"] --> P["Multi-file / unclear<br/>--mode plan --effort high"]
+    T --> D["Complex bug RCA<br/>--mode auto --effort high"]
+    T --> E["Auto-edit, gate shell<br/>--mode accept-edits"]
+    T --> F["Small self-tested fix<br/>--mode auto --effort low"]
 {% endmermaid %}
 
 Here is how the four execution modes compare:

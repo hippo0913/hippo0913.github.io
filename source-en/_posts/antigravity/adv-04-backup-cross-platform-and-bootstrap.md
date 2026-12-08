@@ -69,15 +69,14 @@ Here is the end-to-end data flow:
 
 {% mermaid %}
 flowchart LR
-    LOC["Local Files<br/>~/.gemini · ~/.agents · ~/.agy-powerline"] --> EXP["sync.py export"]
-    EXP --> NORM["Path Normalization<br/>$HOME → __HOME__<br/>node → __NODE__"]
-    NORM --> STRIP["strip_keys Drops Host Fields<br/>trustedWorkspaces / remoteControlHostname"]
-    STRIP --> CHK{"sync.py check<br/>Secrets / 2MB Cap / Blocked Names"}
-    CHK -- "Violation" --> BLOCK["Block Commit + Desktop Alert"]
-    CHK -- "Pass" --> GIT["Private Git Repo<br/>(ai-env-backup)"]
+    LOC["Local Config<br/>~/.gemini · ~/.agents"] --> EXP["sync.py export"]
+    EXP --> NORM["Normalize paths<br/>__HOME__ / __NODE__"]
+    NORM --> STRIP["strip_keys drop host keys"]
+    STRIP --> CHK{"sync.py check<br/>Secrets / 2MB cap"}
+    CHK -- "Fail" --> BLOCK["Block + desktop alert"]
+    CHK -- "Pass" --> GIT["Private Git Backup Repo"]
     GIT --> RES["sync.py restore"]
-    RES --> MERGE["Expand __HOME__/__NODE__<br/>Preserve Existing Host Fields"]
-    MERGE --> NEW["New Machine / Other Host"]
+    RES --> NEW["Expand & keep host fields"]
 {% endmermaid %}
 
 ### 1. Why Field-Level JSON Merging (`strip_keys`) Is Mandatory

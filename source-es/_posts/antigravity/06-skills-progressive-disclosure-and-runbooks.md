@@ -64,17 +64,14 @@ El flujo completo de activación y expansión bajo demanda es el siguiente:
 
 {% mermaid %}
 flowchart TD
-    U["El usuario plantea una tarea o escribe /skill-name"] --> L1["Capa 1: escanear resúmenes residentes de Skills<br/>(solo name + description + ruta de SKILL.md)"]
-    L1 --> M{"¿Mención explícita o coincidencia de description?"}
-    M -- "Sin coincidencia" --> N["Omitir el cuerpo de los Skills y procesar normalmente"]
-    M -- "Coincidencia" --> L2["Capa 2: invocar read_file para leer SKILL.md completo"]
-    L2 --> S{"¿El paso requiere material externo o scripts?"}
-    S -- "Consultar detalles" --> R["Capa 3: leer references/ o examples/ bajo demanda"]
-    S -- "Ejecutar comprobaciones" --> SC["Capa 3: ejecutar scripts encapsulados en scripts/"]
-    S -- "Solo guía de pasos" --> V
-    R --> V["Verificar resultados según los criterios de aceptación de SKILL.md"]
+    U["Tarea / /skill-name"] --> L1["L1: Escanear resumen<br/>name + description"]
+    L1 --> M{"¿Coincide?"}
+    M -- "No" --> N["Omitir cuerpo del Skill"]
+    M -- "Sí" --> L2["L2: read_file de SKILL.md"]
+    L2 --> R["L3: Leer references/ bajo demanda"]
+    L2 --> SC["L3: Ejecutar scripts/ de control"]
+    R --> V["Validar según criterios"]
     SC --> V
-    V --> O["Entregar conclusiones con evidencia o sugerencias de corrección"]
 {% endmermaid %}
 
 ---

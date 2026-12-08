@@ -53,14 +53,11 @@ cover: /img/antigravity/agy-vs-claude-code-cover.webp
 "어느 쪽의 종합 점수가 더 높은가"를 고민하기보다, 이번 주에 본인이 가장 많은 시간을 쓰는 주력 워크플로우 유형으로 바로 나누어 보는 편이 훨씬 정확합니다.
 
 {% mermaid %}
-flowchart TD
-    START["현재 주력 작업 성격 정의"] --> Q1{"핵심 요구가 멀티 세션 병렬 작업 /<br/>Python 워크플로우 오케스트레이션 / 네이티브 샌드박스 장기 실행인가?"}
-    Q1 -->|"예"| AGY["메인으로 Google Antigravity (AGY) 선택<br/>/swarm · run_workflow · 2.0 데스크톱 앱 활용"]
-    Q1 -->|"아니요"| Q2{"핵심 요구가 단일 저장소 심층 리팩터링 /<br/>초경량 CLI 상호작용 / 기성 GitHub Actions CI인가?"}
-    Q2 -->|"예"| CC["메인으로 Claude Code 선택<br/>CLAUDE.md · Worktree Subagents · CI 템플릿 활용"]
-    Q2 -->|"아니요"| Q3{"팀원마다 선호 도구가 다르거나,<br/>듀얼 모델 교차 리뷰 / 할당량 상호 보완이 필요한가?"}
-    Q3 -->|"예"| DUAL["단일 저장소 듀얼 도구 공존 아키텍처<br/>핵심 규칙 공유 + 얇은 어댑터 + 교차 Review"]
-    Q3 -->|"아니요"| TRIAL["단일 저장소에서 각 도구로 3일씩 실무 테스트<br/>정답률과 수동 개입 횟수로 최종 결정"]
+flowchart LR
+    START["핵심 요구"] --> AGY["멀티 세션 / Python 오케스트레이션 / 샌드박스<br/>메인으로 Antigravity (AGY) 선택"]
+    START --> CC["심층 리팩터링 / 초경량 CLI / 기성 CI<br/>메인으로 Claude Code 선택"]
+    START --> DUAL["교차 Review / 할당량 보완<br/>단일 저장소 듀얼 도구 공존"]
+    START --> TRIAL["판단이 애매할 때<br/>동일 저장소 3일씩 실전 테스트"]
 {% endmermaid %}
 
 ### 1. Google Antigravity (AGY)를 메인으로 두면 좋은 4가지 시나리오
@@ -91,8 +88,8 @@ flowchart TD
 
 {% mermaid %}
 flowchart LR
-    SSOT["저장소 단일 진실 공급원<br/>docs/ai-conventions.md<br/>scripts/guard-check.py"] --> AGY_ADAPT["AGY 어댑터 계층<br/>AGENTS.md (인덱스 참조)<br/>.agents/hooks.json<br/>.agents/skills/"]
-    SSOT --> CC_ADAPT["Claude Code 어댑터 계층<br/>CLAUDE.md (@docs/ai-conventions.md)<br/>.claude/settings.json<br/>.claude/skills/"]
+    SSOT["단일 진실 공급원<br/>docs/ai-conventions.md"] --> AGY_ADAPT["AGY 어댑터<br/>AGENTS.md / .agents/"]
+    SSOT --> CC_ADAPT["Claude Code 어댑터<br/>CLAUDE.md / .claude/"]
     AGY_ADAPT --> RUNTIME_A["agy CLI / 2.0 / IDE"]
     CC_ADAPT --> RUNTIME_C["claude CLI / VS Code / CI"]
 {% endmermaid %}
@@ -227,5 +224,7 @@ AI 도구를 집중적으로 쓰다 보면 특정 플랫폼에서 피크 시간�
 - **AGY 엔지니어링 심화 시리즈 (6편)**: [Google Antigravity (AGY) 엔지니어링 실전 · 목차](/ko/2026/11/28/antigravity/antigravity-advanced-series-index/)
 - **AGY 실전 FAQ 빠른 참조**: [Google Antigravity (AGY) 핵심 실전 FAQ: 설치·로그인, /fork 분기 세션, Browser Extension 및 멀티 세션 시행착오 빠른 참조](/ko/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)
 - **Claude Code에서 단방향 마이그레이션**: [Python SDK 확장 개발과 Claude Code 완벽 마이그레이션 비교](/ko/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/)
+- **듀얼 도구 SSOT 재사용 아키텍처**: [하나의 규칙으로 듀얼 도구 구동: AGENTS.md, Skills, MCP 크로스 도구 재사용 아키텍처](/ko/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)
+- **Claude Code 핵심 트러블슈팅**: [Claude Code 핵심 트러블슈팅 FAQ: 인증, MCP, Hooks 및 컨텍스트 빠른 참조](/ko/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)
 - **Claude Code 메인 시리즈 (32편)**: [Claude Code 입문 가이드 · 목차](/ko/2026/03/12/ai-tools/claude-code-series-index/)
 - **Claude Code 실전 심화 (11편)**: [Claude Code 실전 심화 · 목차](/ko/2026/04/07/ai-tools/claude-code-advanced-series-index/)

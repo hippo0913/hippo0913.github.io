@@ -293,16 +293,13 @@ Une fois `tools/agents/` et `.agents/*.json` versionnés dans Git, l'arbre de d�
 
 {% mermaid %}
 flowchart TD
-    S["L'équipe souhaite partager des personnalisations d'Agent"] --> Q1{"Existe-t-il déjà une extension<br/>Claude Code ou Gemini CLI ?"}
-    Q1 -- "Oui" --> IMP["Exécuter agy plugin import<br/>Migration auto du manifeste et déplacement de hooks/hooks.json"]
-    Q1 -- "Non" --> Q2{"Faut-il coupler MCP, Hooks ou<br/>plusieurs composants sous un seul interrupteur ?"}
-    Q2 -- "Non : Rules et Skills uniquement" --> VCS["Placer dans tools/agents/ et .agents/rules/<br/>Hériter et filtrer via .agents/skills.json"]
-    VCS --> VCS_END["Versionner dans Git : actif dès le git clone"]
-    Q2 -- "Oui : capacité multi-composants" --> PKG["Structurer selon une frontière unique<br/>Rédiger plugin.json (name/version/description requis)"]
-    PKG --> VAL["Exécuter agy plugin validate --strict<br/>Zéro Error et zéro Warning"]
-    VAL --> Q3{"Portée de diffusion ?"}
-    Q3 -- "Un seul dépôt d'équipe" --> MP1["Placer dans le dépôt et monter via .agents/plugins.json"]
-    Q3 -- "Multi-dépôts / distribution publique" --> MP2["Publier sur un dépôt Git ou le Marketplace<br/>Installation en une commande via agy plugin install"]
+    S["Partage équipe"] --> Q1{"Extension Claude/Gemini ?"}
+    Q1 -- "Oui" --> IMP["agy plugin import<br/>Manifeste + hooks"]
+    Q1 -- "Non" --> Q2{"Couplage MCP / Hook ?"}
+    Q2 -- "Non : Rules/Skills" --> VCS[".agents/rules + skills.json<br/>Partagé via Git"]
+    Q2 -- "Oui : Multi-composants" --> PKG["Rédiger plugin.json<br/>agy plugin validate --strict"]
+    PKG --> MP1["Dépôt : .agents/plugins.json"]
+    PKG --> MP2["Multi-dépôts : Marketplace"]
 {% endmermaid %}
 
 ---

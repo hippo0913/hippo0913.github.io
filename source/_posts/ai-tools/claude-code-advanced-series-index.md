@@ -1,7 +1,7 @@
 ---
 title: Claude Code 实战进阶 · 目录
 date: 2026-04-07 10:00:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-08 14:00:00
 tags:
   - Claude Code
   - 工程化实战
@@ -63,6 +63,14 @@ cover: /img/covers/claude-practice.webp
 |---|------|------|
 | 11 | [一文搞懂 RAG：让 AI 拥有"记忆外挂"的技术原理](/2026/04/07/ai-tools/what-is-rag/) | 拆解 RAG 原理与 Contextual Retrieval，深入对比为什么 Claude Code 更偏向 `grep`/`glob` + 上下文工程而非传统向量 RAG。 |
 
+### 高频速查与跨工具架构
+
+| 专题 | 文章 | 简介 |
+|---|------|------|
+| FAQ | [Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查](/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/) | 按“症状 → 一句话结论 → 排查命令”覆盖 6 大高频报错，30 秒定位止血。 |
+| 跨工具 | [一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构](/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/) | 用单源真相（SSOT）架构让同一份规则、Skills、双协议 Hooks 与 MCP 同时驱动 Claude Code 与 Antigravity。 |
+| 选型 | [Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南](/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) | 8 维对比、决策树与 3 套双工具协同高收益打法。 |
+
 ---
 
-*最后更新：2026-12-03*
+*最后更新：2026-12-08*

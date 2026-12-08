@@ -253,13 +253,13 @@ If you are unsure which orchestration pattern fits your current task, walk throu
 
 {% mermaid %}
 flowchart TD
-    S["Single Agent hits context, latency, or review limits"] --> Q1{"4 or fewer independent tasks?"}
-    Q1 -->|Yes| A1["invoke_subagent: pick research / self / image-generator"]
-    Q1 -->|No| Q2{"Can orchestration be written as deterministic code (loops/fan-out/pipelines/JSON aggregation)?"}
-    Q2 -->|Yes| A2["run_workflow: async Python script + parallel/pipeline + schema"]
-    Q2 -->|No| A3["/swarm: Coordinator + named Workers (workspace: share) + Verifier"]
-    A2 --> N2["Set workspace: share for code-writing agents"]
-    A3 --> N3["Use Channels above 8 workers; switch models in place via action: model when quota runs out"]
+    S["Single Agent limit"] --> Q1{"<= 4 independent tasks?"}
+    Q1 -- "Yes" --> A1["invoke_subagent<br/>research / self / image"]
+    Q1 -- "No" --> Q2{"Deterministic code flow?"}
+    Q2 -- "Yes" --> A2["run_workflow<br/>Python parallel / pipeline"]
+    Q2 -- "No" --> A3["/swarm board<br/>Coordinator + Workers"]
+    A2 --> N2["Writes use workspace: share"]
+    A3 --> N3["Use Channels above 8"]
 {% endmermaid %}
 
 Finally, here are the four most expensive pitfalls I run into when orchestrating multiple agents:

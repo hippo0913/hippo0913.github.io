@@ -92,14 +92,13 @@ XML の構文ミスもなく、ファイル権限も正常で、`fc-list` にも
 
 {% mermaid %}
 flowchart TD
-    A["アプリがフォントファミリーを要求 (sans-serif / Inter / monospace)"] --> B["fontconfig がシステムとユーザーのルールを読み込み"]
-    B --> C{"ユーザールールのバインディング方式は?"}
-    C -->|"従来の alias (weak 弱バインディング)"| D["/etc/fonts/conf.d/64-language-selector-prefer.conf に上書きされる"]
-    D --> E["Noto Sans CJK SC / DejaVu Sans Mono にフォールバック"]
-    C -->|"match target=pattern + binding=strong 強バインディング"| F["候補キュー最前列へ強制前置 / 強制追加"]
-    F --> G["sans-serif / system-ui → Inter + HarmonyOS Sans SC"]
-    F --> H["Inter → CJK フォールバックとして HarmonyOS Sans SC を強制追加"]
-    F --> I["monospace → Sarasa Term SC Nerd"]
+    A["アプリがフォント要求"] --> C{"fontconfig 結合モード"}
+    C -- "alias (weak)" --> D["64-language-selector に上書き"]
+    D --> E["Noto Sans CJK / DejaVu へ退避"]
+    C -- "binding=strong" --> F["候補キュー先頭へ強制配置"]
+    F --> G["sans-serif → Inter + HarmonyOS Sans"]
+    F --> H["Inter → HarmonyOS Sans を強制追加"]
+    F --> I["monospace → Sarasa Term Nerd"]
 {% endmermaid %}
 
 ### 3. 解決策：`<match target="pattern">` + `binding="strong"` の 3 つのコアルール

@@ -64,17 +64,14 @@ Skills 最值钱的设计叫**渐进式披露（Progressive Disclosure）**。�
 
 {% mermaid %}
 flowchart TD
-    U["用户提出任务需求或直接敲 /skill-name"] --> L1["第 1 层：扫描常驻 Skill 摘要<br/>(仅含 name + description + SKILL.md 路径)"]
-    L1 --> M{"是否显式点名或 description 命中？"}
-    M -- "未命中" --> N["跳过所有 Skill 正文，正常处理请求"]
-    M -- "命中" --> L2["第 2 层：调用 read_file 读取 SKILL.md 全文"]
-    L2 --> S{"步骤是否需要外部资料或脚本？"}
-    S -- "需要查阅细节" --> R["第 3 层：按需读取 references/ 或 examples/"]
-    S -- "需要执行检查" --> SC["第 3 层：运行 scripts/ 封装脚本"]
-    S -- "纯步骤指引" --> V
-    R --> V["按 SKILL.md 验收条款检查结果"]
+    U["用户任务 / /skill-name"] --> L1["L1: 扫描 Skill 摘要<br/>name + description"]
+    L1 --> M{"是否命中?"}
+    M -- "否" --> N["跳过 Skill 正文"]
+    M -- "是" --> L2["L2: read_file 读 SKILL.md"]
+    L2 --> R["L3: 按需读 references/"]
+    L2 --> SC["L3: 执行 scripts/ 检查"]
+    R --> V["按验收条款核验输出"]
     SC --> V
-    V --> O["输出带证据的结论或修复建议"]
 {% endmermaid %}
 
 ---

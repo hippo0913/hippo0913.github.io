@@ -49,21 +49,16 @@ cover: /img/antigravity/adv-01-cover.webp
 
 {% mermaid %}
 flowchart TD
-    IN["터미널에서 agyr [args...] 실행"] --> SSH{"SSH_* 감지 및 로컬 D-Bus 가용?"}
-    SSH -- "예" --> UNSET["서브프로세스 env -u SSH_* 로 데스크톱 Keyring 재사용"]
-    SSH -- "아니오" --> RAW["command agy 직접 호출"]
-    UNSET --> TTY{"대화형 터미널이며 무인자 / -r 단독?"}
-    RAW --> TTY
-    TTY -- "무인자" --> PICK1["agy-pick.py --new-first<br/>+ 새 세션을 맨 위에 표시"]
-    TTY -- "-r / --resume 단독" --> PICK2["agy-pick.py<br/>최근 이력을 맨 위에 표시"]
-    TTY -- "기타 인자" --> SUB
-    PICK1 --> SUB{"서브커맨드 또는 -h/-v 여부?"}
-    PICK2 --> SUB
-    SUB -- "예 (mcp/plugin/models...)" --> PASS["세션 인자 추가 없이 그대로 전달"]
-    SUB -- "아니오" --> HAS{"--project / -r / -c 이미 지정?"}
-    HAS -- "예" --> EXEC["agy 실행"]
-    HAS -- "아니오" --> PROJ["agy-project.py로 Project JSON 파생 및 지연 생성<br/>--project <slug> 추가"]
-    PROJ --> EXEC
+    IN["agyr [args...]"] --> SSH{"SSH_* 있고 로컬 D-Bus 활성?"}
+    SSH -- "예" --> UNSET["env -u SSH_*로 Keyring 재사용"]
+    SSH -- "아니요" --> TTY{"인자 없음 또는 -r만?"}
+    UNSET --> TTY
+    TTY -- "인자 없음 / -r" --> PICK["agy-pick.py로 세션 선택"]
+    TTY -- "기타 인자" --> SUB{"하위 명령 또는 -h/-v?"}
+    PICK --> SUB
+    SUB -- "예" --> PASS["command agy로 그대로 전달"]
+    SUB -- "아니요" --> PROJ["agy-project.py로 --project 주입"]
+    PROJ --> EXEC["exec agy"]
 {% endmermaid %}
 
 ### 1. SSH 환경에서 잠금 해제된 로컬 데스크톱 Keyring 재사용하기

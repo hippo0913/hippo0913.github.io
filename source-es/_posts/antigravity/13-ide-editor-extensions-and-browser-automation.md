@@ -155,20 +155,17 @@ El flujo completo que une codificación, elección de modalidad, compilación y 
 
 {% mermaid %}
 flowchart TD
-    A["Iniciar tarea de código"] --> B{"Evaluar alcance del cambio"}
-    B -- "Autocompletado / salto rápido" --> C["Antigravity Tab"]
-    B -- "Una función / comentarios locales" --> D["Inline Command (Cmd+I / Ctrl+I)"]
-    B -- "Refactorización multiarchivo / nueva funcionalidad" --> E["Agent Mode / extensión agy acp"]
-    C --> F["Compilar en local e iniciar vista previa"]
+    A["Tarea de código"] --> C["Autocompletado: Antigravity Tab"]
+    A --> D["Edición local: Inline (Cmd/Ctrl+I)"]
+    A --> E["Multiarchivo: Agent / agy acp"]
+    C --> F["Compilar e iniciar servicio"]
     D --> F
     E --> F
-    F --> G["Abrir vista previa con /browser o Chrome DevTools MCP"]
-    G --> H["Desplazar imagen por imagen para carga diferida + aserciones con evaluate_script<br/>Verificar imágenes / Mermaid SVG / desbordamiento de tablas"]
-    H --> I["list_console_messages + list_network_requests<br/>+ revisión visual con take_screenshot"]
-    I --> J{"¿Todas las comprobaciones pasan?"}
-    J -- "Anomalías detectadas" --> K["Localizar en el código fuente y corregir automáticamente"]
-    K --> F
-    J -- "Todo aprobado" --> L["Cerrar pestañas temporales con close_page + detener servicio local"]
+    F --> G["Abrir con /browser / DevTools MCP"]
+    G --> H["Aserciones DOM + consola/red"]
+    H --> J{"¿Verificación OK?"}
+    J -- "Error" --> F
+    J -- "OK" --> L["Limpiar con close_page"]
 {% endmermaid %}
 
 ---

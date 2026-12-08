@@ -96,22 +96,20 @@ When you are unsure where a new rule or capability belongs, follow this decision
 
 {% mermaid %}
 flowchart LR
-    Q0["Add a rule or capability"] --> Q1{"Must be 100% code-enforced<br/>rather than model-adhered?"}
-    Q1 -- "Yes" --> A_HOOK["Hooks<br/>(hooks.json)"]
-    Q1 -- "No" --> Q2{"Apply to every session?"}
-    Q2 -- "Yes" --> A_RULE["Rules<br/>(AGENTS.md / GEMINI.md)"]
-    Q2 -- "No" --> Q3{"Task-specific SOP?"}
-    Q3 -- "Yes" --> A_SKILL["Skills<br/>(SKILL.md)"]
-    Q3 -- "No" --> Q4{"Connect external tools/services?"}
-    Q4 -- "Yes" --> A_MCP["MCP Servers<br/>(mcp_config.json)"]
-    Q4 -- "No" --> Q5{"Need isolated context or parallelism?"}
-    Q5 -- "Yes" --> A_MULTI["Subagents / Swarm<br/>/ run_workflow"]
-    Q5 -- "No" --> A_BASE["Direct chat + /plan"]
+    Q0["Custom need"] --> Q1{"Hard block?"}
+    Q1 -- "Yes" --> A_HOOK["Hooks<br/>hooks.json"]
+    Q1 -- "No" --> Q2{"Every session?"}
+    Q2 -- "Yes" --> A_RULE["Rules<br/>AGENTS.md"]
+    Q2 -- "No" --> Q3{"SOP / External tool?"}
+    Q3 -- "SOP" --> A_SKILL["Skills<br/>SKILL.md"]
+    Q3 -- "External" --> A_MCP["MCP<br/>mcp_config.json"]
+    Q3 -- "Parallel" --> A_MULTI["Subagents / Swarm"]
+    Q3 -- "Ad-hoc" --> A_BASE["Direct chat + /plan"]
 
-    A_HOOK -. "Share with team" .-> A_PLUGIN["Package as Plugin<br/>+ skills.json / plugins.json"]
-    A_RULE -. "Share with team" .-> A_PLUGIN
-    A_SKILL -. "Share with team" .-> A_PLUGIN
-    A_MCP -. "Share with team" .-> A_PLUGIN
+    A_HOOK -.->|"Team bundle"| A_PLUGIN["Plugin"]
+    A_RULE -.-> A_PLUGIN
+    A_SKILL -.-> A_PLUGIN
+    A_MCP -.-> A_PLUGIN
 {% endmermaid %}
 
 **Day-one trade-off**: During your first week, stick to **Rules**—a concise `AGENTS.md` is plenty. Extract a workflow into a **Skill** only after you have repeated it three or more times. Reach for **Hooks** only when the model keeps forgetting a rule or when you need hard enforcement against destructive actions like dropping tables or force-pushing. Skip Plugins and Multi-Agent setups until you actually need them.

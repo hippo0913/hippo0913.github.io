@@ -139,14 +139,11 @@ Primero conviene tener claro qué controla cada dimensión:
 Seguir este árbol de decisión evita casi cualquier paso en falso:
 
 {% mermaid %}
-flowchart TD
-    T["Recibes una tarea de desarrollo"] --> Q1{"¿Afecta a más de 3 archivos<br/>o faltan requisitos por definir?"}
-    Q1 -- "Sí" --> P["--mode plan + --effort high/xhigh<br/>Lee el código y propone un plan; pasa a ejecución tras revisión"]
-    Q1 -- "No" --> Q2{"¿Hay que depurar un bug complejo<br/>o rastrear una cadena interna?"}
-    Q2 -- "Sí" --> D["--mode auto + --effort high<br/>Ejecuta comandos en el sandbox para reproducir y localizar el fallo"]
-    Q2 -- "No" --> Q3{"¿Solo quieres que edite archivos<br/>y aprobar tú los comandos?"}
-    Q3 -- "Sí" --> E["--mode accept-edits + --effort low/medium<br/>Edición de archivos automática; aprobación uno a uno en Shell"]
-    Q3 -- "No" --> F["--mode auto + --effort low/medium<br/>Tareas pequeñas ejecutadas y probadas en el sandbox"]
+flowchart LR
+    T["Tipo de tarea"] --> P["Multiarchivo / sin definir<br/>--mode plan --effort high"]
+    T --> D["Bug complejo<br/>--mode auto --effort high"]
+    T --> E["Edita auto, aprueba Shell<br/>--mode accept-edits"]
+    T --> F["Ajuste rápido con test<br/>--mode auto --effort low"]
 {% endmermaid %}
 
 A continuación se comparan los límites exactos de los cuatro modos:

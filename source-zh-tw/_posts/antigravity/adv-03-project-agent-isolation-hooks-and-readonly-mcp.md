@@ -101,17 +101,16 @@ description: 專案下 Antigravity (AGY) 專屬隔離邊界與本機執行約束
 
 {% mermaid %}
 flowchart TD
-    CMD["CommandLine 原始字串"] --> HD["strip_heredocs()<br/>追蹤跨行引號剝離 heredoc 內文<br/>未加引號的內文仍檢查命令替換"]
-    HD --> SUB["substitutions()<br/>遞迴擷取 $(...) 與反引號內部指令<br/>尊重單引號語意"]
-    SUB --> LEX["shlex 詞法切分<br/>依 ; & | ( ) { } 換行分段"]
+    CMD["CommandLine 原串"] --> HD["strip_heredocs()<br/>剝離引號 heredoc 正文"]
+    HD --> SUB["substitutions()<br/>遞迴擷取 $(...) 與反引號"]
+    SUB --> LEX["shlex 詞法分段"]
     LEX --> WRAP{"遇到包裝器 / 直譯器?"}
-    WRAP -- "env -S / sudo / timeout / xargs / busybox" --> REC1["剝離選項後遞迴檢查內部區段"]
-    WRAP -- "sh/bash -c / eval / find -exec / kubectl exec --" --> REC2["遞迴 inspect 內部指令字串"]
-    WRAP -- "python -c 或 stdin" --> AST["ast.parse 靜態擷取<br/>subprocess.* / os.system 字面參數"]
-    WRAP -- "目標指令" --> RULE{"命中禁用策略?"}
+    WRAP -- "env / sudo / xargs / sh -c" --> REC["剝殼遞迴 inspect"]
+    WRAP -- "python -c / stdin" --> AST["ast.parse 擷取字面量指令"]
+    WRAP -- "普通指令" --> RULE{"命中禁用策略?"}
     AST --> RULE
-    RULE -- "是" --> DENY["回傳 decision: deny + 明確原因"]
-    RULE -- "否" --> ALLOW["回傳 decision: allow"]
+    RULE -- "是" --> DENY["decision: deny"]
+    RULE -- "否" --> ALLOW["decision: allow"]
 {% endmermaid %}
 
 ### 1. 使用者層級 Docker 防火牆裡的兩個關鍵實作細節（`deny-docker-agy.py`）
@@ -325,12 +324,12 @@ def synchronize(root, runner_root=None):
 
 {% mermaid %}
 flowchart LR
-    MC["mcp_config.json<br/>解析 $PLUGIN_ROOT"] --> L["launcher.py db|redis"]
-    L --> V["驗證本機鎖定版本<br/>dbhub@1.2.1 / redis-mcp@1.0.0"]
-    L --> C["動態讀取<br/>實體網卡 LAN IP + workloads.json<br/>+ tmp/k8s-local/secrets.json"]
-    C -- "db" --> PG["env APP_DB_DSN<br/>dbhub.toml: readonly=true, max_rows=100"]
-    C -- "redis" --> RD["env APP_REDIS_URL<br/>mcp-redis.mjs 程序內覆寫 argv 並 delete env"]
-    PG --> SIL["dup2(/dev/null, fd=2)<br/>os.execvpe 啟動"]
+    MC["mcp_config.json"] --> L["launcher.py db|redis"]
+    L --> V["驗證鎖定版本<br/>dbhub / redis-mcp"]
+    L --> C["動態讀 LAN IP + secrets.json"]
+    C -- "db" --> PG["APP_DB_DSN<br/>dbhub readonly=true"]
+    C -- "redis" --> RD["APP_REDIS_URL<br/>讀後 delete env"]
+    PG --> SIL["stderr→/dev/null<br/>os.execvpe"]
     RD --> SIL
 {% endmermaid %}
 

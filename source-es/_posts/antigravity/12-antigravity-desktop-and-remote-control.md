@@ -141,12 +141,12 @@ La cadena de conexión completa funciona así:
 
 {% mermaid %}
 flowchart LR
-    M["Móvil / navegador remoto<br/>antigravity.google.com"] <-->|"Autenticación cuenta Google<br/>Túnel de retransmisión cifrado"| R["Servicio de retransmisión cifrado de Google<br/>Sin VPN ni reenvío de puertos públicos"]
-    R <-->|"Conexión saliente persistente"| H["Host en ejecución<br/>Antigravity 2.0 App o<br/>antigravity-cli-daemon.service"]
-    H --> F["Sistema de archivos local y ramas Git sin commit"]
-    H --> E["Claves .env locales y caché de dependencias privadas"]
-    H --> I["Servicios de intranet corporativa / acceso a bases de datos"]
-    H --> P["Puertos locales de vista previa 127.0.0.1"]
+    M["Móvil / navegador<br/>antigravity.google.com"] <-->|"OAuth + túnel cifrado"| R["Retransmisión Google<br/>Sin VPN ni puertos"]
+    R <-->|"Conexión saliente"| H["Host local<br/>2.0 App / cli-daemon"]
+    H --> F["Código local y ramas Git"]
+    H --> E[".env local y caché"]
+    H --> I["Intranet / bases de datos"]
+    H --> P["Puertos 127.0.0.1"]
 {% endmermaid %}
 
 Como el motor de ejecución permanece en tu propio equipo anfitrión, aporta tres ventajas muy difíciles de sustituir con un contenedor en la nube:

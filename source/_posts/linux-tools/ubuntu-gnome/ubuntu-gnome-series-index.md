@@ -9,7 +9,7 @@ categories:
 series: ubuntu-gnome
 series_index: 0
 sticky: 5
-description: Ubuntu 22.04 / 24.04 主力开发工作站从零搭建连载目录：覆盖 GNOME 基础配置、暗色磨砂玻璃全链路美化、字体/输入法/终端/Qt5/编辑器/Chrome 工程统一、GRUB 到锁屏闭环，以及 Vim 9、VS Code/Cursor、tmux、delta/fzf/zoxide 与 Typora 效率美化全链路。
+description: Ubuntu 22.04/24.04 开发工作站搭建连载目录：涵盖暗色磨砂 GNOME、字体输入法、GRUB 锁屏闭环、Vim 9，以及 VS Code/Cursor/tmux/Typora 统一配置。
 cover: /img/ubuntu-gnome/series-cover.webp
 ---
 
@@ -62,45 +62,12 @@ cover: /img/ubuntu-gnome/series-cover.webp
 
 {% mermaid %}
 flowchart TD
-    PWR["按下电源键"] --> GRUB["GRUB 启动菜单：Tela 1080p 与压暗 baseline JPEG"]
-    GRUB --> PLY["Plymouth 开机动画：原生极简暗黑 bgrt"]
-    PLY --> GDM["GDM 登录界面：update-alternatives 挂载独立 gresource"]
-
-    subgraph DESKTOP["第一层 · 桌面视觉骨架（#1）"]
-        SHELL["GNOME Shell 42 / 46（X11）+ Fluent-round-Dark"]
-        DOCK["Colloid-Dark 图标 + Bibata-Modern-Ice 光标 + Dash to Dock"]
-        WALL["原生 XML 昼夜动态壁纸（零后台进程）"]
-        BLUR["Blur my Shell 白名单毛玻璃 + Nautilus 实底修复"]
-        SHELL --- DOCK
-        WALL --> BLUR
-        SHELL --- BLUR
-    end
-
-    GDM --> SHELL
-
-    subgraph TEXT["第二层 · 文字渲染与输入交互（#2）"]
-        FONT["fontconfig 强绑定：Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd"]
-        IME["fcitx5 + Rime（macOS-dark / 关闭 Preedit 防抢 Ctrl+C）"]
-        FONT --> IME
-    end
-
-    SHELL --> FONT
-
-    subgraph ECO["第三层 · 全栈应用生态对齐（#3）"]
-        CLI["终端套件：Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
-        QT5["Qt5 去割裂：qt5ct + Fusion + 21 色槽 + 圆角 QSS"]
-        EDITOR["编辑器联动：VS Code / Cursor（Catppuccin Mocha + 连字）"]
-        CHROME["Chrome 暗色一体化：离线脚本写入 Classic 深色与字体"]
-    end
-
-    IME --> CLI
-    IME --> QT5
-    IME --> EDITOR
-    IME --> CHROME
-
-    LOCK["第四层 · 锁屏回环（#4）：unlockDialogBackground + Blur my Shell 锁屏模糊"]
-    BLUR --> LOCK
-    LOCK -.->|"唤醒解锁返回桌面"| SHELL
+    BOOT["启动链路 (#4)<br/>GRUB → Plymouth → GDM"] --> SHELL["视觉骨架 (#1)<br/>GNOME + Fluent-Dark + Blur"]
+    SHELL --> TEXT["字体与输入 (#2)<br/>fontconfig 强绑定 + fcitx5"]
+    TEXT --> CLI["终端与编辑器 (#3/#5/#6)<br/>Zsh · Vim 9 · VS Code · tmux"]
+    TEXT --> GUI["Qt5 与浏览器 (#3)<br/>qt5ct Fusion · Chrome 暗色"]
+    SHELL --> LOCK["锁屏回环 (#4)<br/>gdm-gresource + 锁屏模糊"]
+    LOCK -.->|"解锁返回"| SHELL
 {% endmermaid %}
 
 ---

@@ -62,45 +62,12 @@ Esta personalización no consiste en apilar complementos al azar, sino en desaco
 
 {% mermaid %}
 flowchart TD
-    PWR["Pulsar botón de encendido"] --> GRUB["Menú de arranque GRUB: Tela 1080p y JPEG baseline oscurecido"]
-    GRUB --> PLY["Animación Plymouth: bgrt oscuro minimalista nativo"]
-    PLY --> GDM["Pantalla de inicio GDM: gresource independiente vía update-alternatives"]
-
-    subgraph DESKTOP["Capa 1 · Base visual del escritorio (#1)"]
-        SHELL["GNOME Shell 42 / 46 (X11) + Fluent-round-Dark"]
-        DOCK["Iconos Colloid-Dark + Cursor Bibata-Modern-Ice + Dash to Dock"]
-        WALL["Fondo dinámico día/noche XML nativo (cero procesos en segundo plano)"]
-        BLUR["Cristal esmerilado por lista blanca en Blur my Shell + base opaca para Nautilus"]
-        SHELL --- DOCK
-        WALL --> BLUR
-        SHELL --- BLUR
-    end
-
-    GDM --> SHELL
-
-    subgraph TEXT["Capa 2 · Renderizado de texto e interacción (#2)"]
-        FONT["Vinculación fuerte fontconfig: Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd"]
-        IME["fcitx5 + Rime (macOS-dark / desactivar Preedit para no interceptar Ctrl+C)"]
-        FONT --> IME
-    end
-
-    SHELL --> FONT
-
-    subgraph ECO["Capa 3 · Alineación del ecosistema de aplicaciones (#3)"]
-        CLI["Suite de terminal: Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
-        QT5["Unificación Qt5: qt5ct + Fusion + 21 roles de color + QSS redondeado"]
-        EDITOR["Editores sincronizados: VS Code / Cursor (Catppuccin Mocha + ligaduras)"]
-        CHROME["Chrome oscuro integrado: script offline para modo oscuro Classic y fuentes"]
-    end
-
-    IME --> CLI
-    IME --> QT5
-    IME --> EDITOR
-    IME --> CHROME
-
-    LOCK["Capa 4 · Ciclo de pantalla de bloqueo (#4): unlockDialogBackground + desenfoque Blur my Shell"]
-    BLUR --> LOCK
-    LOCK -.->|"Despertar y desbloquear hacia el escritorio"| SHELL
+    BOOT["Arranque (#4)<br/>GRUB → Plymouth → GDM"] --> SHELL["Base visual (#1)<br/>GNOME + Fluent-Dark + Blur"]
+    SHELL --> TEXT["Fuentes e IME (#2)<br/>fontconfig strong + fcitx5"]
+    TEXT --> CLI["Terminal y editores (#3/#5/#6)<br/>Zsh · Vim 9 · VS Code · tmux"]
+    TEXT --> GUI["Qt5 y navegador (#3)<br/>qt5ct Fusion · Chrome oscuro"]
+    SHELL --> LOCK["Pantalla bloqueo (#4)<br/>gdm-gresource + desenfoque"]
+    LOCK -.->|"Desbloquear"| SHELL
 {% endmermaid %}
 
 ---

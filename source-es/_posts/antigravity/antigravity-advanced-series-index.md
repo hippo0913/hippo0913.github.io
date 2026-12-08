@@ -35,12 +35,11 @@ Dividida en 6 entregas prácticas por dominio de problema, cada una acompañada 
 
 {% mermaid %}
 flowchart LR
-    IDX["#0 Índice de ingeniería práctica"] --> P1["#1 Lanzador, aislamiento y notificaciones de terminal<br/>agyr / agy-pick / agy-project / title"]
-    P1 --> P2["#2 Proxy MCP de carga diferida y grupos de pestañas Chrome<br/>lazy stdio proxy / extensión MV3"]
-    P2 --> P3["#3 Aislamiento .agent/, Hooks duales y plugins solo lectura<br/>bloqueo AST / K3s DB & Redis MCP"]
-    P3 --> P4["#4 Respaldo local, adaptación multiplataforma e init<br/>sync.py / init.sh / systemd timer"]
-    P4 --> P5["#5 Control paralelo de Chrome y sexto color de estado<br/>aislamiento CDP targetId / mutex escritorio / 🟠"]
-    P5 --> P6["#6 Puerta ultrarrápida y arquitectura de tres plugins<br/>Stop anti-bucle / tres plugins / strip_keys"]
+    P1["#1 Lanzador y 5 colores<br/>agyr / agy-pick"] --> P2["#2 MCP diferido y pestañas<br/>stdio proxy / MV3"]
+    P2 --> P3["#3 Aislamiento y solo lectura<br/>AST Hook / K3s MCP"]
+    P3 --> P4["#4 Respaldo e inicio rápido<br/>sync.py / init.sh"]
+    P4 --> P5["#5 Chrome multisesión<br/>targetId / mutex / 🟠"]
+    P5 --> P6["#6 Puerta rápida y 3 plugins<br/>Stop Hook / strip_keys"]
 {% endmermaid %}
 
 ---

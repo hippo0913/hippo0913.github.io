@@ -55,20 +55,15 @@ The full discovery and injection pipeline looks like this:
 
 {% mermaid %}
 flowchart TD
-    S["Start session in CWD"] --> W["Walk upward from CWD to .git root<br/>Collect AGENTS.md / GEMINI.md / .agents/rules/"]
-    W --> G["Merge global ~/.gemini/config/ and enabled plugin rules"]
-    G --> D["Deduplicate by resolved realpath"]
-    D --> T{"Check trigger mode"}
-    T -- "Standalone file / always_on" --> E["Expand @[label](path) references"]
-    T -- "model_decision" --> M["Inject name and description only<br/>Model loads full text on demand"]
-    T -- "glob" --> GL["Load only when reading/writing matching paths"]
-    T -- "manual" --> MN["Silent by default; load only when @-mentioned"]
-    E --> C{"Expanded size exceeds 24,000 bytes?"}
-    C -- "Yes" --> TR["Silently truncate at line boundary within 24 KB"]
-    C -- "No" --> B
-    TR --> B{"Count against 20,000-token rules budget<br/>(Built-in plugin rules exempt)"}
-    B -- "Within budget" --> IN["Inline full text into System Prompt"]
-    B -- "Over budget" --> PT["Degrade to file-path pointer<br/>Model calls read_file if needed"]
+    S["Start session (CWD)"] --> W["Walk up to .git root<br/>Merge global/plugin rules"]
+    W --> T{"Trigger mode"}
+    T -- "always_on" --> E["Expand @refs<br/>Cap 24KB at line end"]
+    T -- "model_decision" --> M["Inject description only"]
+    T -- "glob" --> GL["Load on path match"]
+    T -- "manual" --> MN["Load on @-mention"]
+    E --> B{"20K token rules budget"}
+    B -- "Within" --> IN["Inline in System Prompt"]
+    B -- "Over" --> PT["Degrade to path pointer"]
 {% endmermaid %}
 
 ---

@@ -293,16 +293,13 @@ Antigravity 為這類場景提供了兩份同構的 JSON 組態檔，放在專�
 
 {% mermaid %}
 flowchart TD
-    S["團隊需要共享 Agent 客製化"] --> Q1{"是否已有現成的 Claude Code<br/>或 Gemini CLI 擴充功能？"}
-    Q1 -- "是" --> IMP["執行 agy plugin import<br/>自動遷移清單並 stage hooks/hooks.json"]
-    Q1 -- "否" --> Q2{"是否綁定了 MCP / Hook /<br/>多元件需要統一開關？"}
-    Q2 -- "否：純規則與技能" --> VCS["放進儲存庫 tools/agents/ 與 .agents/rules/<br/>用 .agents/skills.json 繼承與過濾"]
-    VCS --> VCS_END["提交進 Git：新人 clone 即自動生效"]
-    Q2 -- "是：多元件閉環能力" --> PKG["依單一邊界整理目錄<br/>撰寫 plugin.json（必填 name/version/description）"]
-    PKG --> VAL["執行 agy plugin validate --strict<br/>清零全部 Error 與 Warning"]
-    VAL --> Q3{"分發範圍？"}
-    Q3 -- "單一儲存庫團隊共用" --> MP1["放入儲存庫並用 .agents/plugins.json 掛載"]
-    Q3 -- "跨儲存庫 / 公開分發" --> MP2["發佈 Git 儲存庫或 Marketplace<br/>成員用 agy plugin install 一鍵安裝"]
+    S["團隊共享客製化"] --> Q1{"已有 Claude/Gemini 擴充?"}
+    Q1 -- "是" --> IMP["agy plugin import<br/>遷移清單與 hooks"]
+    Q1 -- "否" --> Q2{"含 MCP / Hook 聯動?"}
+    Q2 -- "否: 純規則技能" --> VCS[".agents/rules + skills.json<br/>隨儲存庫 Git 共享"]
+    Q2 -- "是: 多元件閉環" --> PKG["撰寫 plugin.json<br/>agy plugin validate --strict"]
+    PKG --> MP1["單倉: .agents/plugins.json"]
+    PKG --> MP2["跨倉: Marketplace / plugin install"]
 {% endmermaid %}
 
 ---

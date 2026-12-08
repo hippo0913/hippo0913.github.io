@@ -253,13 +253,13 @@ Si vous hésitez sur le mode le mieux adapté à votre tâche du moment, cet arb
 
 {% mermaid %}
 flowchart TD
-    S["Agent unique limité par le contexte, le temps ou la revue"] --> Q1{"Au plus 4 tâches indépendantes ?"}
-    Q1 -->|Oui| A1["invoke_subagent : choisir research / self / image-generator selon le besoin"]
-    Q1 -->|Non| Q2{"Orchestration exprimable en code déterministe (boucle / fan-out / pipeline / agrégation JSON) ?"}
-    Q2 -->|Oui| A2["run_workflow : script Python asynchrone + parallel/pipeline + schema"]
-    Q2 -->|Non| A3["/swarm : découpage Coordinator + Workers nommés (workspace: share) + Verifier"]
-    A2 --> N2["Pour l'édition de code, penser à configurer workspace: share sur agent"]
-    A3 --> N3["Au-delà de 8 membres, ouvrir des Channels ; quota épuisé -> action: model sur place"]
+    S["Agent unique saturé"] --> Q1{"<= 4 sous-tâches ?"}
+    Q1 -- "Oui" --> A1["invoke_subagent<br/>research / self / image"]
+    Q1 -- "Non" --> Q2{"Orchestration en code ?"}
+    Q2 -- "Oui" --> A2["run_workflow<br/>Python parallel / pipeline"]
+    Q2 -- "Non" --> A3["/swarm<br/>Coordinator + Workers"]
+    A2 --> N2["Édition : workspace share"]
+    A3 --> N3["> 8 membres : Channels"]
 {% endmermaid %}
 
 Pour finir, voici les quatre pièges dans lesquels je suis tombé le plus souvent en multi-agents — et qui coûtent le plus cher en quota :

@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity-advanced
 series_index: 3
-description: 多 AI 编程工具共存的真实业务仓库工程化落地方案：用 .agent/ 规则实现零跨工具依赖，用静态词法/heredoc/Python AST 写防逃逸双协议 Hooks，再构建一个凭据不入 Git、不进 ps aux、不漏 stderr 的本地 K3s 只读 PostgreSQL/Redis MCP 插件。
+description: 多 AI 工具共存仓库的工程化实践：.agent/ 隔离、词法/AST 防逃逸双协议 Hooks，以及凭据脱敏的本地 K3s 只读 PG/Redis MCP 插件。
 cover: /img/antigravity/adv-03-cover.webp
 ---
 
@@ -101,17 +101,16 @@ description: 项目下 Antigravity (AGY) 专属隔离边界与本地运行约束
 
 {% mermaid %}
 flowchart TD
-    CMD["CommandLine 原始字符串"] --> HD["strip_heredocs()<br/>追踪跨行引号剥离 heredoc 正文<br/>未加引号的正文仍检查命令替换"]
-    HD --> SUB["substitutions()<br/>递归提取 $(...) 与反引号内部命令<br/>尊重单引号语义"]
-    SUB --> LEX["shlex 词法切分<br/>按 ; & | ( ) { } 换行分段"]
+    CMD["CommandLine 原串"] --> HD["strip_heredocs()<br/>剥离引号 heredoc 正文"]
+    HD --> SUB["substitutions()<br/>递归提取 $(...) 与反引号"]
+    SUB --> LEX["shlex 词法分段"]
     LEX --> WRAP{"遇到包装器 / 解释器?"}
-    WRAP -- "env -S / sudo / timeout / xargs / busybox" --> REC1["剥离选项后递归检查内部段"]
-    WRAP -- "sh/bash -c / eval / find -exec / kubectl exec --" --> REC2["递归 inspect 内部命令串"]
-    WRAP -- "python -c 或 stdin" --> AST["ast.parse 静态提取<br/>subprocess.* / os.system 字面量参数"]
-    WRAP -- "目标命令" --> RULE{"命中禁用策略?"}
+    WRAP -- "env / sudo / xargs / sh -c" --> REC["剥壳递归 inspect"]
+    WRAP -- "python -c / stdin" --> AST["ast.parse 提取字面量命令"]
+    WRAP -- "普通命令" --> RULE{"命中禁用策略?"}
     AST --> RULE
-    RULE -- "是" --> DENY["返回 decision: deny + 明确原因"]
-    RULE -- "否" --> ALLOW["返回 decision: allow"]
+    RULE -- "是" --> DENY["decision: deny"]
+    RULE -- "否" --> ALLOW["decision: allow"]
 {% endmermaid %}
 
 ### 1. 用户级 Docker 防火墙里的两个硬核细节（`deny-docker-agy.py`）
@@ -325,12 +324,12 @@ def synchronize(root, runner_root=None):
 
 {% mermaid %}
 flowchart LR
-    MC["mcp_config.json<br/>解析 $PLUGIN_ROOT"] --> L["launcher.py db|redis"]
-    L --> V["校验本地锁定版本<br/>dbhub@1.2.1 / redis-mcp@1.0.0"]
-    L --> C["动态读取<br/>物理网卡 LAN IP + workloads.json<br/>+ tmp/k8s-local/secrets.json"]
-    C -- "db" --> PG["env APP_DB_DSN<br/>dbhub.toml: readonly=true, max_rows=100"]
-    C -- "redis" --> RD["env APP_REDIS_URL<br/>mcp-redis.mjs 进程内写 argv 并 delete env"]
-    PG --> SIL["dup2(/dev/null, fd=2)<br/>os.execvpe 启动"]
+    MC["mcp_config.json"] --> L["launcher.py db|redis"]
+    L --> V["校验锁定版本<br/>dbhub / redis-mcp"]
+    L --> C["动态读 LAN IP + secrets.json"]
+    C -- "db" --> PG["APP_DB_DSN<br/>dbhub readonly=true"]
+    C -- "redis" --> RD["APP_REDIS_URL<br/>读后 delete env"]
+    PG --> SIL["stderr→/dev/null<br/>os.execvpe"]
     RD --> SIL
 {% endmermaid %}
 

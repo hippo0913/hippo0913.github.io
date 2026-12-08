@@ -218,14 +218,14 @@ AGY には `migrate-agent-settings` スキルが標準搭載されており、�
 
 {% mermaid %}
 flowchart TD
-    A["Step 1: 既存ツールの資産を読み取り専用で棚卸し<br/>Claude Code / Codex / Cursor / Gemini CLI"] --> B{"Step 2: 資産タイプ別に振り分け"}
-    B -->|"MCP / Skills / Commands<br/>Subagents / Rules"| C["Step 3: 可逆な単一プラグインへ書き出し<br/>~/.gemini/config/plugins/migrated-settings/"]
-    B -->|"Claude plugins/<br/>Gemini extensions/"| D["ネイティブコマンドで直接インポート<br/>agy plugin import claude / gemini"]
-    B -->|"Hooks / Permissions<br/>Cursor DB ルール / 旧 SSE"| E["新仕様に沿って手動対応<br/>ルール書き換えまたは mcp-remote ブリッジ"]
-    C --> F["Step 4: JSON 構文を検証<br/>customization://migrated-settings を引き渡し"]
-    F --> G{"MCP variables の宣言あり?"}
-    G -->|"はい: プラグインはデフォルト無効"| H["プラグイン画面で変数を入力後に手動で有効化"]
-    G -->|"いいえ: 自動ロード"| I["次の対話ターンから即座に有効化"]
+    A["1. 既存資産を読取専用で棚卸し"] --> B{"2. 種別ごとに振分け"}
+    B -- "MCP / Skills / Rules" --> C["可逆プラグインへ書出<br/>plugins/migrated-settings/"]
+    B -- "Claude/Gemini 拡張" --> D["ネイティブ取込<br/>agy plugin import"]
+    B -- "Hooks / Permissions" --> E["新仕様で手動書換え"]
+    C --> F["JSON 検証して引渡し"]
+    F --> G{"MCP variables あり?"}
+    G -- "はい" --> H["変数入力後に手動有効化"]
+    G -- "いいえ" --> I["次ターンから自動有効化"]
 {% endmermaid %}
 
 ### 3.2 4つのエコシステムの設定ファイル対応一覧

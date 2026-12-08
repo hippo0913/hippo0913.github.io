@@ -53,14 +53,11 @@ En surface, les deux outils se ressemblent beaucoup : chacun propose une CLI ter
 Plutôt que de chercher « lequel obtient la meilleure note globale », tranchez directement à partir du type de workflow qui domine votre semaine :
 
 {% mermaid %}
-flowchart TD
-    START["Définir votre scénario principal"] --> Q1{"Besoin clé : sessions multiples en parallèle /<br/>orchestration Python / longues tâches en sandbox native ?"}
-    Q1 -->|"Oui"| AGY["Outil principal : Google Antigravity (AGY)<br/>avec /swarm · run_workflow · Desktop 2.0"]
-    Q1 -->|"Non"| Q2{"Besoin clé : refactoring profond sur un dépôt /<br/>CLI ultra-rapide / CI GitHub Actions prête à l'emploi ?"}
-    Q2 -->|"Oui"| CC["Outil principal : Claude Code<br/>avec CLAUDE.md · Worktree Subagents · modèles CI"]
-    Q2 -->|"Non"| Q3{"Habitudes variées dans l'équipe, ou besoin de<br/>revue croisée multi-modèles / complémentarité de quotas ?"}
-    Q3 -->|"Oui"| DUAL["Architecture de cohabitation dans un même dépôt<br/>Règles partagées + adaptateurs fins + revue croisée"]
-    Q3 -->|"Non"| TRIAL["Tester chacun 3 jours sur des tâches réelles dans un même dépôt<br/>Trancher selon le taux de succès et les interruptions manuelles"]
+flowchart LR
+    START["Besoin clé"] --> AGY["Multi-sessions / Python / Sandbox<br/>Choisir Antigravity (AGY)"]
+    START --> CC["Refactoring / CLI rapide / CI<br/>Choisir Claude Code"]
+    START --> DUAL["Revue croisée / Quotas<br/>Cohabitation même dépôt"]
+    START --> TRIAL["Indécis<br/>Tester 3 jours sur le même dépôt"]
 {% endmermaid %}
 
 ### 1. Les 4 scénarios où privilégier Google Antigravity (AGY) comme outil principal
@@ -91,8 +88,8 @@ Un seul principe suffit à supprimer toute dérive de configuration : **les règ
 
 {% mermaid %}
 flowchart LR
-    SSOT["Source unique de vérité du dépôt<br/>docs/ai-conventions.md<br/>scripts/guard-check.py"] --> AGY_ADAPT["Adaptateur AGY<br/>AGENTS.md (référence d'index)<br/>.agents/hooks.json<br/>.agents/skills/"]
-    SSOT --> CC_ADAPT["Adaptateur Claude Code<br/>CLAUDE.md (@docs/ai-conventions.md)<br/>.claude/settings.json<br/>.claude/skills/"]
+    SSOT["Source unique<br/>docs/ai-conventions.md"] --> AGY_ADAPT["Adaptateur AGY<br/>AGENTS.md / .agents/"]
+    SSOT --> CC_ADAPT["Adaptateur Claude Code<br/>CLAUDE.md / .claude/"]
     AGY_ADAPT --> RUNTIME_A["agy CLI / 2.0 / IDE"]
     CC_ADAPT --> RUNTIME_C["claude CLI / VS Code / CI"]
 {% endmermaid %}
@@ -227,5 +224,7 @@ Pour approfondir l'un ou l'autre écosystème, accédez directement aux dossiers
 - **Ingénierie avancée AGY (6 articles)** : [Google Antigravity (AGY) · Ingénierie en pratique — Sommaire](/fr/2026/11/28/antigravity/antigravity-advanced-series-index/)
 - **FAQ pratique AGY** : [FAQ pratique Google Antigravity (AGY) : installation, /fork, Browser Extension et dépannage multi-sessions](/fr/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)
 - **Migration directe depuis Claude Code** : [Développement avec le SDK Python et guide complet de migration depuis Claude Code](/fr/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/)
+- **Architecture SSOT multi-outils** : [Une seule source de vérité pour deux outils : architecture de réutilisation AGENTS.md, Skills et MCP](/fr/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)
+- **Dépannage rapide Claude Code** : [FAQ dépannage Claude Code : authentification, MCP, Hooks et gestion du contexte](/fr/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)
 - **Série principale Claude Code (32 articles)** : [Guide Complet Claude Code — Sommaire](/fr/2026/03/12/ai-tools/claude-code-series-index/)
 - **Pratique avancée Claude Code (11 articles)** : [Claude Code en Production — Sommaire](/fr/2026/04/07/ai-tools/claude-code-advanced-series-index/)

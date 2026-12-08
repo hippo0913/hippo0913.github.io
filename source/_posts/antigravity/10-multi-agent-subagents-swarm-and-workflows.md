@@ -253,13 +253,13 @@ print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 {% mermaid %}
 flowchart TD
-    S["单 Agent 遇到上下文/耗时/审查瓶颈"] --> Q1{"任务数是否少于等于 4 且彼此独立？"}
-    Q1 -->|是| A1["invoke_subagent：按需选 research / self / image-generator"]
-    Q1 -->|否| Q2{"编排逻辑是否能写成确定性代码（循环/扇出/流水线/JSON 聚合）？"}
-    Q2 -->|是| A2["run_workflow：Python 异步脚本 + parallel/pipeline + schema"]
-    Q2 -->|否| A3["/swarm：Coordinator 拆解 + 命名 Worker（workspace: share）+ Verifier"]
-    A2 --> N2["写代码类任务记得给 agent 配 workspace: share"]
-    A3 --> N3["超过 8 人拆 Channels，配额打满原地 action: model 续跑"]
+    S["单 Agent 遇瓶颈"] --> Q1{"<= 4 个独立子任务?"}
+    Q1 -- "是" --> A1["invoke_subagent<br/>research / self / image"]
+    Q1 -- "否" --> Q2{"能否写成确定性代码编排?"}
+    Q2 -- "是" --> A2["run_workflow<br/>Python parallel / pipeline"]
+    Q2 -- "否" --> A3["/swarm 协作板<br/>Coordinator + Workers"]
+    A2 --> N2["写代码配 workspace: share"]
+    A3 --> N3["超 8 人拆 Channels"]
 {% endmermaid %}
 
 最后整理四个我自己在多 Agent 实战中最容易踩、也最浪费配额的坑：

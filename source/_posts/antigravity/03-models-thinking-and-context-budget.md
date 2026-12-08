@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 3
-description: 对齐 Antigravity 官方 models 与 context-and-tokens 手册：结合本机 agy v1.5.19 实测模型列表，讲清 Gemini/Claude/Orchestrator 选型、Thinking Levels 思考档位、上下文窗口构成、MCP 懒加载以及 /context 与 /compact 实战习惯。
+description: 结合 agy 实测模型列表，拆解 Gemini/Claude 模型选型、Thinking Levels 思考档位、上下文窗口预算、MCP 懒加载与 /context /compact 实战习惯。
 cover: /img/antigravity/03-models-context-cover.webp
 ---
 
@@ -114,18 +114,15 @@ agy --model gemini-4-neon-xhigh --mode plan
 
 {% mermaid %}
 flowchart TD
-    S["开始一个任务"] --> Q1{"是否需要复杂推理<br/>或跨多文件改写？"}
-    Q1 -- "否：小修小补 / CI 脚本" --> L1["轻量模型 + low / medium<br/>如 gemini-4-hydrogen-low<br/>或 gemini-3.8-flash-low"]
-    Q1 -- "是" --> Q2{"是否包含大量机械编辑<br/>与反复编译测试？"}
-    Q2 -- "是" --> O1["直接用 Orchestrator<br/>如 gemini-pro-orchestrator-neon<br/>（规划与执行自动分工）"]
-    Q2 -- "否" --> Q3{"需要手动拉满思考深度<br/>啃疑难根因或定架构？"}
-    Q3 -- "是" --> H1["独立主力模型 + high / xhigh<br/>如 gemini-4-neon-xhigh<br/>或 gemini-4-carbon-high"]
-    Q3 -- "否" --> M1["独立主力模型 + medium<br/>如 gemini-4-neon-medium"]
-    O1 --> R1{"写完需要换视角做<br/>关键 diff 复核？"}
+    S["任务复杂度"] --> Q1{"需要复杂推理?"}
+    Q1 -- "否" --> L1["轻量模型 + low<br/>flash-low / hydrogen-low"]
+    Q1 -- "是" --> Q2{"多步机械编辑 + 编译?"}
+    Q2 -- "是" --> O1["Orchestrator<br/>pro-orchestrator-neon"]
+    Q2 -- "否" --> H1["主力模型 + high/xhigh<br/>neon-xhigh / carbon-high"]
+    O1 --> R1{"需要交叉 Review?"}
     H1 --> R1
-    M1 --> R1
-    R1 -- "是" --> C1["单轮临时切模型<br/>/model claude-opus-5-5-high ..."]
-    R1 -- "否" --> E1["保持原模型继续，保住前缀缓存"]
+    R1 -- "是" --> C1["单轮切换 /model<br/>claude-opus-5-5-high"]
+    R1 -- "否" --> E1["保持原模型保前缀缓存"]
 {% endmermaid %}
 
 ---

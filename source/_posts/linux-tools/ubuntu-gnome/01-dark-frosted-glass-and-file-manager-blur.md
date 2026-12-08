@@ -8,7 +8,7 @@ categories:
   - Linux 工具
 series: ubuntu-gnome
 series_index: 2
-description: 基于 Ubuntu 22.04 与 24.04 双机实测：搭建 Fluent-round-Dark + Colloid-Dark + 原生 XML 昼夜动态壁纸 + Blur my Shell 磨砂框架，深度排查并定量修复单栏 Nautilus 与双栏 Nemo 透明度不一致问题。
+description: Ubuntu 22.04/24.04 双机实测：搭建暗色磨砂玻璃 GNOME 框架与原生昼夜动态壁纸，定量排查修复 Nautilus 与 Nemo 透明度不一致。
 cover: /img/ubuntu-gnome/01-blur-cover.webp
 ---
 

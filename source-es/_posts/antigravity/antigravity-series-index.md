@@ -28,44 +28,30 @@ En el trabajo diario utilizo principalmente `agy` CLI, combinándolo también co
 Las 15 entregas se organizan en 5 etapas: primero cubrimos los primeros pasos, el CLI, la gestión de modelos y contexto, y los comandos integrados de flujo de trabajo; en el bloque central profundizamos en los 5 mecanismos principales de personalización y extensión; después abordamos la automatización multi-agente, las interfaces multiplataforma y la integración con el navegador; y cerramos con el sandbox de permisos y el Python SDK:
 
 {% mermaid %}
-flowchart TD
-    S0["#0 Índice de la serie (página actual)"] --> S1["#1 Primeros pasos con AGY: cuatro entradas y estructura"]
-    S1 --> S2["#2 Flujo diario con agy CLI y comandos frecuentes"]
-    S2 --> S3["#3 Selección de modelos, Thinking Levels y contexto"]
-    S3 --> S4["#4 Comandos clave: /plan /learn /goal /grill-me /boost"]
-
-    subgraph CUSTOM["Personalización y sistema de extensiones"]
-        S5["#5 Rules: AGENTS.md / GEMINI.md y presupuesto"]
-        S6["#6 Skills: carga progresiva con SKILL.md"]
-        S7["#7 Hooks: interceptación y reescritura con hooks.json"]
-        S8["#8 MCP y MCP Apps"]
-        S9["#9 Plugins y configuración compartida en equipo"]
+flowchart LR
+    subgraph CORE["Base principal"]
+        G1["#1–#2 Arquitectura y agy CLI"]
+        G2["#3–#4 Modelos y comandos slash"]
     end
 
-    S4 --> S5
-    S5 --> S6
-    S6 --> S7
-    S7 --> S8
-    S8 --> S9
-
-    subgraph AUTO["Multi-agente y automatización en segundo plano"]
-        S10["#10 Subagents / Swarm / Python Workflows"]
-        S11["#11 Sidecars y tareas programadas con /schedule"]
+    subgraph EXT["Extensiones"]
+        G3["#5–#6 Rules y Skills"]
+        G4["#7–#8 Hooks y MCP Apps"]
+        G5["#9 Plugins en equipo"]
     end
 
-    subgraph SURFACE["Multiplataforma y navegador"]
-        S12["#12 Antigravity 2.0 y Remote Control"]
-        S13["#13 IDE, extensiones de editores y navegador"]
+    subgraph SCALE["Orquestación y superficies"]
+        G6["#10–#11 Multiagente y Sidecars"]
+        G7["#12–#13 Desktop, IDE y navegador"]
     end
 
-    S9 --> S10
-    S10 --> S11
-    S1 --> S12
-    S12 --> S13
+    subgraph GOV["Gobernanza e integración"]
+        G8["#14 Permisos y sandbox"]
+        G9["#15 Python SDK y migración"]
+    end
 
-    S11 --> S14["#14 Motor de permisos, sandbox y gobernanza empresarial"]
-    S13 --> S14
-    S14 --> S15["#15 Python SDK y guía de migración desde Claude Code"]
+    G1 --> G2 --> G3 --> G4 --> G5 --> G6 --> G8 --> G9
+    G1 --> G7 --> G8
 {% endmermaid %}
 
 ---

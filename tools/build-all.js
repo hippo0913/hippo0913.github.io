@@ -6,6 +6,7 @@ const path = require('path')
 const vm = require('vm')
 const { spawnSync } = require('child_process')
 const { SITE_ORIGIN, LOCALES } = require('../scripts/i18n-locales')
+const { generateLlmsFiles } = require('./generate-llms')
 
 const REPO_ROOT = path.resolve(__dirname, '..')
 const HEXO_BIN = path.join(REPO_ROOT, 'node_modules', '.bin', 'hexo')
@@ -240,6 +241,10 @@ function main() {
   }
 
   const startAll = Date.now()
+  if (!cleanOnly) {
+    const llmsRes = generateLlmsFiles()
+    console.log(`[build-all] Synced source/llms.txt & source/llms-full.txt (${llmsRes.postCount} posts/locale, ${llmsRes.totalPages} pages).`)
+  }
   for (const loc of targets) {
     cleanTemp()
     const cmd = cleanOnly ? 'clean' : 'generate'

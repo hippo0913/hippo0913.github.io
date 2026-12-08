@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 8
-description: 拆解 Google Antigravity 的 MCP 接入（Stdio / Streamable HTTP）、agy mcp 命令与懒加载省 Token 机制，并深入基于 SEP-1865 的 MCP Apps（ui:// 隔离 iframe、侧边栏入口、CSP 与热重载调试）。
+description: 拆解 Antigravity 的 Stdio/HTTP MCP 接入、agy mcp 命令与懒加载省 Token 机制，以及 SEP-1865 MCP Apps 的 ui:// 内嵌界面调试。
 cover: /img/antigravity/08-mcp-apps-cover.webp
 ---
 

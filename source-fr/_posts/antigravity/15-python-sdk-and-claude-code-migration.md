@@ -218,14 +218,14 @@ Le principal avantage de cette approche est sa **réversibilité totale** : pour
 
 {% mermaid %}
 flowchart TD
-    A["Étape 1 : Inventaire lecture seule des anciens actifs<br/>Claude Code / Codex / Cursor / Gemini CLI"] --> B{"Étape 2 : Routage par type d'actif"}
-    B -->|"MCP / Skills / Commands<br/>Subagents / Rules"| C["Étape 3 : Écriture dans un plugin réversible unique<br/>~/.gemini/config/plugins/migrated-settings/"]
-    B -->|"Claude plugins/<br/>Gemini extensions/"| D["Import direct via commande native<br/>agy plugin import claude / gemini"]
-    B -->|"Hooks / Permissions<br/>Règles DB Cursor / ancien SSE"| E["Traitement manuel selon le nouveau contrat<br/>Réécriture des règles ou pont mcp-remote"]
-    C --> F["Étape 4 : Validation de la syntaxe JSON<br/>Livraison via customization://migrated-settings"]
-    F --> G{"Des variables MCP sont-elles déclarées ?"}
-    G -->|"Oui : plugin désactivé par défaut"| H["Renseigner les variables dans la page du plugin puis activer manuellement"]
-    G -->|"Non : chargement automatique"| I["Actif dès la conversation suivante"]
+    A["1. Inventaire lecture seule"] --> B{"2. Routage par type"}
+    B -- "MCP / Skills / Rules" --> C["Plugin réversible<br/>plugins/migrated-settings/"]
+    B -- "Plugins Claude/Gemini" --> D["Import natif<br/>agy plugin import"]
+    B -- "Hooks / Permissions" --> E["Réécriture manuelle"]
+    C --> F["Valider JSON et livrer"]
+    F --> G{"Variables MCP ?"}
+    G -- "Oui" --> H["Renseigner puis activer"]
+    G -- "Non" --> I["Actif au tour suivant"]
 {% endmermaid %}
 
 ### 3.2 Tableau récapitulatif des fichiers de configuration des quatre écosystèmes

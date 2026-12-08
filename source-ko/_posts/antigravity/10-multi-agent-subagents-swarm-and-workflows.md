@@ -253,13 +253,13 @@ print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 {% mermaid %}
 flowchart TD
-    S["단일 Agent에서 컨텍스트/소요 시간/리뷰 병목 발생"] --> Q1{"작업 수가 4개 이하이며 서로 독립적인가?"}
-    Q1 -->|예| A1["invoke_subagent: 필요에 따라 research / self / image-generator 선택"]
-    Q1 -->|아니오| Q2{"오케스트레이션 로직을 결정적 코드(루프/팬아웃/파이프라인/JSON 집계)로 작성할 수 있는가?"}
-    Q2 -->|예| A2["run_workflow: Python 비동기 스크립트 + parallel/pipeline + schema"]
-    Q2 -->|아니오| A3["/swarm: Coordinator 분배 + 명명된 Worker(workspace: share) + Verifier"]
-    A2 --> N2["코드 수정 작업은 agent에 workspace: share 설정 필수"]
-    A3 --> N3["8명 초과 시 Channels 분리, 할당량 소진 시 제자리에서 action: model로 이어서 실행"]
+    S["단일 Agent 병목 발생"] --> Q1{"독립 하위 작업 4개 이하?"}
+    Q1 -- "예" --> A1["invoke_subagent<br/>research / self / image"]
+    Q1 -- "아니요" --> Q2{"결정론적 코드 오케스트레이션 가능?"}
+    Q2 -- "예" --> A2["run_workflow<br/>Python parallel / pipeline"]
+    Q2 -- "아니요" --> A3["/swarm 협업 보드<br/>Coordinator + Workers"]
+    A2 --> N2["코드 수정 시 workspace: share"]
+    A3 --> N3["8명 초과 시 Channels 분리"]
 {% endmermaid %}
 
 마지막으로 멀티 Agent 실전에서 가장 자주 밟고, 할당량도 가장 크게 낭비하게 되는 네 가지 함정을 정리합니다.

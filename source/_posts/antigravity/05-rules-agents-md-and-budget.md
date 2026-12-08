@@ -55,20 +55,15 @@ Antigravity 不会全盘扫描你的磁盘，而是按固定的目录约定发�
 
 {% mermaid %}
 flowchart TD
-    S["在 CWD 启动会话"] --> W["从 CWD 向上遍历至 .git 根目录<br/>收集 AGENTS.md / GEMINI.md / .agents/rules/"]
-    W --> G["合并全局 ~/.gemini/config/ 与启用插件的规则"]
-    G --> D["按真实文件路径去重"]
-    D --> T{"检查触发模式"}
-    T -- "独立文件 / always_on" --> E["展开 @[label](path) 引用"]
-    T -- "model_decision" --> M["仅注入名称与 description<br/>由模型按需决定是否加载"]
-    T -- "glob" --> GL["读写命中对应路径时才加载"]
-    T -- "manual" --> MN["平时静默，仅在会话中 @ 提及时加载"]
-    E --> C{"展开后超过 24,000 bytes？"}
-    C -- "是" --> TR["按行边界静默截断至 24 KB 以内"]
-    C -- "否" --> B
-    TR --> B{"计入 20,000 Token 规则预算<br/>（内置插件规则豁免）"}
-    B -- "未超预算" --> IN["完整内联进 System Prompt"]
-    B -- "超出预算" --> PT["降级为文件路径指针<br/>模型需要时自行 read_file"]
+    S["启动会话 (CWD)"] --> W["向上扫描至 .git 根<br/>合并全局与插件规则并去重"]
+    W --> T{"触发模式"}
+    T -- "always_on" --> E["展开 @引用<br/>超 24KB 按行截断"]
+    T -- "model_decision" --> M["仅注入 description"]
+    T -- "glob" --> GL["命中路径时加载"]
+    T -- "manual" --> MN["仅 @ 提及时加载"]
+    E --> B{"20K Token 规则预算"}
+    B -- "未超" --> IN["内联进 System Prompt"]
+    B -- "超出" --> PT["降级为文件路径指针"]
 {% endmermaid %}
 
 ---

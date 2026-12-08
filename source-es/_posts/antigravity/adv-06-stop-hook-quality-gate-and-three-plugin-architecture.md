@@ -190,10 +190,10 @@ De este modo, el flujo de respaldo y restauración se bifurca de forma limpia y 
 
 {% mermaid %}
 flowchart LR
-    REPO["Repositorio privado de respaldo (3 plugins sincronizados)<br/>manifest.json: strip_keys += plugins"] --> DEV["Estación de desarrollo (Desktop)<br/>Todos los plugins activos"]
-    REPO --> CLOUD["Servidor cloud sin escritorio (Linux)<br/>agy plugin disable chrome & jira"]
-    CLOUD --> PULL["Restauración nocturna con sync.py pull<br/>Conserva plugins locales y hostname"]
-    PULL --> VERIFY["Nuevas sesiones cargan solo hippo-core<br/>Sin MCP sobrantes ni errores de Hooks de escritorio"]
+    REPO["Repo de respaldo<br/>strip_keys += plugins"] --> DEV["Equipo Desktop<br/>3 plugins activos"]
+    REPO --> CLOUD["Servidor cloud<br/>disable chrome & jira"]
+    CLOUD --> PULL["sync.py pull nocturno<br/>Conserva plugins locales"]
+    PULL --> VERIFY["Solo carga hippo-core<br/>Cero errores de Hook"]
 {% endmermaid %}
 
 Verifiqué el ciclo completo directamente en el servidor Linux en la nube sin entorno gráfico:

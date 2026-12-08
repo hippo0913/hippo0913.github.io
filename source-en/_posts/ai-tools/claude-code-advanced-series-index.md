@@ -1,7 +1,7 @@
 ---
 title: "Claude Code in Practice · Series Index"
 date: 2026-04-07 10:00:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-08 14:00:00
 tags:
   - Claude Code
   - Engineering
@@ -63,6 +63,14 @@ This series assumes you have already:
 |---|------|------|
 | 11 | [Understanding RAG: How Retrieval-Augmented Generation Gives AI External Memory](/en/2026/04/07/ai-tools/what-is-rag/) | Breaks down RAG fundamentals and Contextual Retrieval, and compares why Claude Code favors `grep`/`glob` plus context engineering over traditional vector RAG. |
 
+### Quick-Reference FAQ & Cross-Tool Architecture
+
+| Topic | Article | Summary |
+|---|------|------|
+| FAQ | [Claude Code Troubleshooting FAQ: Auth, MCP, Hooks & Context Cheatsheet](/en/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/) | Covers the 6 highest-frequency errors in a "Symptom → One-Line Answer → Command" format for 30-second triage. |
+| Cross-Tool | [One Spec Driving Two Agents: Cross-Tool SSOT Architecture for AGENTS.md, Skills & MCP](/en/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/) | A Single Source of Truth (SSOT) architecture driving both Claude Code and Antigravity from one set of rules, Skills, dual-protocol Hooks, and MCP configs. |
+| Selection | [Google Antigravity (AGY) vs Claude Code: Practical Selection & Dual-Tool Coexistence Guide](/en/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) | An 8-dimension engineering comparison, decision tree, and 3 high-leverage dual-tool workflows. |
+
 ---
 
-*Last updated: 2026-12-03*
+*Last updated: 2026-12-08*

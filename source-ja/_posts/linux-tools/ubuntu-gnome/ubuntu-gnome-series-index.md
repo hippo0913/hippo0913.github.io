@@ -62,45 +62,12 @@ cover: /img/ubuntu-gnome/series-cover.webp
 
 {% mermaid %}
 flowchart TD
-    PWR["電源オン"] --> GRUB["GRUB ブートメニュー：Tela 1080p と輝度調整済み baseline JPEG"]
-    GRUB --> PLY["Plymouth 起動アニメーション：標準ミニマルダーク bgrt"]
-    PLY --> GDM["GDM ログイン画面：update-alternatives で独立 gresource をマウント"]
-
-    subgraph DESKTOP["第 1 層 · デスクトップのビジュアル骨格（#1）"]
-        SHELL["GNOME Shell 42 / 46（X11）+ Fluent-round-Dark"]
-        DOCK["Colloid-Dark アイコン + Bibata-Modern-Ice カーソル + Dash to Dock"]
-        WALL["ネイティブ XML 昼夜ダイナミック壁紙（常駐プロセスなし）"]
-        BLUR["Blur my Shell ホワイトリストブラー + Nautilus 不透明ベース修正"]
-        SHELL --- DOCK
-        WALL --> BLUR
-        SHELL --- BLUR
-    end
-
-    GDM --> SHELL
-
-    subgraph TEXT["第 2 層 · 文字レンダリングと入力操作（#2）"]
-        FONT["fontconfig 強バインディング：Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd"]
-        IME["fcitx5 + Rime（macOS-dark / Preedit 無効化で Ctrl+C 競合を防止）"]
-        FONT --> IME
-    end
-
-    SHELL --> FONT
-
-    subgraph ECO["第 3 層 · アプリエコシステム全体の統一（#3）"]
-        CLI["ターミナル群：Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
-        QT5["Qt5 の統一：qt5ct + Fusion + 21 カラースロット + 角丸 QSS"]
-        EDITOR["エディタ連携：VS Code / Cursor（Catppuccin Mocha + リガチャ）"]
-        CHROME["Chrome ダーク一体化：オフラインスクリプトで Classic ダークとフォントを反映"]
-    end
-
-    IME --> CLI
-    IME --> QT5
-    IME --> EDITOR
-    IME --> CHROME
-
-    LOCK["第 4 層 · ロック画面ループ（#4）：unlockDialogBackground + Blur my Shell ロック画面ブラー"]
-    BLUR --> LOCK
-    LOCK -.->|"ロック解除してデスクトップへ復帰"| SHELL
+    BOOT["起動経路 (#4)<br/>GRUB → Plymouth → GDM"] --> SHELL["視覚骨格 (#1)<br/>GNOME + Fluent-Dark + Blur"]
+    SHELL --> TEXT["フォント・入力 (#2)<br/>fontconfig 強結合 + fcitx5"]
+    TEXT --> CLI["端末・エディタ (#3/#5/#6)<br/>Zsh · Vim 9 · VS Code · tmux"]
+    TEXT --> GUI["Qt5・ブラウザ (#3)<br/>qt5ct Fusion · Chrome 暗色"]
+    SHELL --> LOCK["ロック画面 (#4)<br/>gdm-gresource + ブラー"]
+    LOCK -.->|"解除して復帰"| SHELL
 {% endmermaid %}
 
 ---

@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 7
-description: 深入拆解 Google Antigravity hooks.json 的 6 个生命周期事件、camelCase stdio 协议、PreToolUse 阻断与 shallow overwrite 参数改写、Stop 钩子 continuationActive 防死循环与实战脚本。
+description: 拆解 Antigravity hooks.json 的 6 个生命周期事件、stdio 协议、PreToolUse 阻断与参数改写、Stop 钩子防死循环与实战脚本。
 cover: /img/antigravity/07-hooks-cover.webp
 ---
 

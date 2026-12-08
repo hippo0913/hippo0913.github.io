@@ -1,7 +1,7 @@
 ---
 title: "Claude Code 実践応用 · 目次"
 date: 2026-04-07 10:00:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-08 14:00:00
 tags:
   - Claude Code
   - エンジニアリング実践
@@ -63,6 +63,14 @@ cover: /img/covers/claude-practice.webp
 |---|------|------|
 | 11 | [1 本でわかる RAG：AI に「外部記憶」を持たせる技術原理](/ja/2026/04/07/ai-tools/what-is-rag/) | RAG の仕組みと Contextual Retrieval を分解し、Claude Code が従来のベクトル RAG ではなく `grep`/`glob` とコンテキストエンジニアリングを重視する理由を比較します。 |
 
+### 頻出早見表とクロスツールアーキテクチャ
+
+| トピック | 記事 | 概要 |
+|---|------|------|
+| FAQ | [Claude Code 頻出トラブル FAQ：認証・MCP・Hooks・コンテキスト早見表](/ja/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/) | 「症状 → 一言での結論 → 切り分けコマンド」の形式で 6 大頻出エラーを網羅し、30 秒で原因特定・対処できます。 |
+| クロスツール | [単一規約で両ツールを駆動：AGENTS.md・Skills・MCP 共通化アーキテクチャ](/ja/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/) | 単一情報源（SSOT）設計により、1 つのルール・Skills・デュアルプロトコル Hooks・MCP で Claude Code と Antigravity を同時に駆動します。 |
+| 選定 | [Google Antigravity (AGY) vs Claude Code 実践選定とデュアルツール併用ガイド](/ja/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) | 8 軸比較、選定デシジョンツリー、そして高 ROI なデュアルツール併用パターン 3 選を解説します。 |
+
 ---
 
-*最終更新：2026-12-03*
+*最終更新：2026-12-08*

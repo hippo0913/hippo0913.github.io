@@ -28,44 +28,30 @@ Au quotidien, j'utilise principalement la CLI `agy`, complétée par l'applicati
 Les 15 articles se répartissent en 5 phases : on commence par la prise en main, la CLI, les modèles, le contexte et les commandes de workflow intégrées ; puis on détaille les 5 piliers d'extension et de personnalisation ; on poursuit avec l'automatisation multi-agents ainsi que l'intégration multi-supports et navigateur ; enfin, on conclut avec le moteur de permissions, la sandbox et le SDK Python :
 
 {% mermaid %}
-flowchart TD
-    S0["#0 Sommaire de la série (page actuelle)"] --> S1["#1 Prise en main d'AGY : 4 points d'entrée et répertoires"]
-    S1 --> S2["#2 CLI agy : workflow quotidien et commandes clés"]
-    S2 --> S3["#3 Choix des modèles, Thinking Levels et contexte"]
-    S3 --> S4["#4 Commandes de workflow : /plan /learn /goal /grill-me /boost"]
-
-    subgraph CUSTOM["Personnalisation et écosystème d'extensions"]
-        S5["#5 Rules : AGENTS.md / GEMINI.md et budget"]
-        S6["#6 Skills : chargement progressif avec SKILL.md"]
-        S7["#7 Hooks : interception et réécriture via hooks.json"]
-        S8["#8 MCP et MCP Apps"]
-        S9["#9 Plugins et partage de configuration en équipe"]
+flowchart LR
+    subgraph CORE["Bases"]
+        G1["#1–#2 Architecture et agy CLI"]
+        G2["#3–#4 Modèles et commandes slash"]
     end
 
-    S4 --> S5
-    S5 --> S6
-    S6 --> S7
-    S7 --> S8
-    S8 --> S9
-
-    subgraph AUTO["Multi-agents et automatisation en arrière-plan"]
-        S10["#10 Subagents / Swarm / Python Workflows"]
-        S11["#11 Sidecars et tâches planifiées /schedule"]
+    subgraph EXT["Extensions"]
+        G3["#5–#6 Rules et Skills"]
+        G4["#7–#8 Hooks et MCP Apps"]
+        G5["#9 Plugins et partage"]
     end
 
-    subgraph SURFACE["Multi-supports et navigateur"]
-        S12["#12 Antigravity 2.0 et Remote Control"]
-        S13["#13 IDE, extensions d'éditeurs et automatisation navigateur"]
+    subgraph SCALE["Orchestration et surfaces"]
+        G6["#10–#11 Multi-agents et Sidecars"]
+        G7["#12–#13 Desktop, IDE et navigateur"]
     end
 
-    S9 --> S10
-    S10 --> S11
-    S1 --> S12
-    S12 --> S13
+    subgraph GOV["Gouvernance et SDK"]
+        G8["#14 Permissions et sandbox"]
+        G9["#15 Python SDK et migration"]
+    end
 
-    S11 --> S14["#14 Moteur de permissions, sandbox terminal et gouvernance"]
-    S13 --> S14
-    S14 --> S15["#15 SDK Python et guide de migration depuis Claude Code"]
+    G1 --> G2 --> G3 --> G4 --> G5 --> G6 --> G8 --> G9
+    G1 --> G7 --> G8
 {% endmermaid %}
 
 ---

@@ -28,44 +28,30 @@ cover: /img/antigravity/series-cover.webp
 전체 15편은 5단계로 나뉩니다. 먼저 입문, CLI, 모델·컨텍스트 관리, 내장 워크플로우 명령어를 익힌 뒤, 중반부에서 5대 커스터마이징 확장 체계를 집중 분석합니다. 이어서 멀티 Agent 자동화와 멀티 클라이언트·브라우저 연동을 살펴보고, 마지막으로 권한·샌드박스 및 Python SDK로 마무리합니다.
 
 {% mermaid %}
-flowchart TD
-    S0["#0 시리즈 목차 (현재 페이지)"] --> S1["#1 AGY 입문: 4가지 진입점과 디렉터리 구조"]
-    S1 --> S2["#2 agy CLI 일상 워크플로우와 핵심 명령어"]
-    S2 --> S3["#3 모델 선택, Thinking Levels 및 컨텍스트 관리"]
-    S3 --> S4["#4 핵심 워크플로우 명령어: /plan /learn /goal /grill-me /boost"]
-
-    subgraph CUSTOM["커스터마이징 및 확장 체계"]
-        S5["#5 Rules: AGENTS.md / GEMINI.md와 예산"]
-        S6["#6 Skills: SKILL.md 점진적 로딩"]
-        S7["#7 Hooks: hooks.json 가로채기 및 재작성"]
-        S8["#8 MCP와 MCP Apps"]
-        S9["#9 Plugins와 팀 설정 공유"]
+flowchart LR
+    subgraph CORE["기초 메인 트랙"]
+        G1["#1–#2 아키텍처와 agy CLI"]
+        G2["#3–#4 모델 예산과 슬래시 명령"]
     end
 
-    S4 --> S5
-    S5 --> S6
-    S6 --> S7
-    S7 --> S8
-    S8 --> S9
-
-    subgraph AUTO["멀티 Agent 및 백그라운드 자동화"]
-        S10["#10 Subagents / Swarm / Python Workflows"]
-        S11["#11 Sidecars와 /schedule 예약 작업"]
+    subgraph EXT["커스터마이징 확장"]
+        G3["#5–#6 Rules와 Skills"]
+        G4["#7–#8 Hooks와 MCP Apps"]
+        G5["#9 Plugins 팀 공유"]
     end
 
-    subgraph SURFACE["멀티 클라이언트 및 브라우저"]
-        S12["#12 Antigravity 2.0과 Remote Control"]
-        S13["#13 IDE, 주요 에디터 확장 및 브라우저 자동화"]
+    subgraph SCALE["오케스트레이션과 멀티 클라이언트"]
+        G6["#10–#11 멀티 Agent와 Sidecars"]
+        G7["#12–#13 데스크톱, IDE, 브라우저"]
     end
 
-    S9 --> S10
-    S10 --> S11
-    S1 --> S12
-    S12 --> S13
+    subgraph GOV["거버넌스와 통합"]
+        G8["#14 권한 샌드박스와 기업 거버넌스"]
+        G9["#15 Python SDK와 마이그레이션"]
+    end
 
-    S11 --> S14["#14 권한 엔진, 터미널 샌드박스 및 엔터프라이즈 정책 거버넌스"]
-    S13 --> S14
-    S14 --> S15["#15 Python SDK와 Claude Code 완벽 마이그레이션 비교"]
+    G1 --> G2 --> G3 --> G4 --> G5 --> G6 --> G8 --> G9
+    G1 --> G7 --> G8
 {% endmermaid %}
 
 ---

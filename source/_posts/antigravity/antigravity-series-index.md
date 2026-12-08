@@ -11,7 +11,7 @@ categories:
 series: antigravity
 series_index: 0
 sticky: 30
-description: Google Antigravity（AGY）15 篇单层实战连载目录：完整对齐官网手册模块，以 agy CLI 为主线，覆盖模型与上下文预算、核心斜杠命令、Rules/Skills/Hooks/MCP/Plugins 定制化、多 Agent 与 Sidecars、桌面端/IDE/浏览器、安全沙盒及 Python SDK。
+description: Google Antigravity（AGY）15 篇实战连载目录：以 agy CLI 为主线，覆盖模型预算、斜杠命令、Rules/Skills/Hooks/MCP、多 Agent、沙盒与 Python SDK。
 cover: /img/antigravity/series-cover.webp
 ---
 
@@ -28,44 +28,30 @@ cover: /img/antigravity/series-cover.webp
 15 篇拆成 5 个阶段：先打通上手、CLI、模型上下文与内置工作流命令，中间集中拆解 5 大定制化扩展，再往下展开多 Agent 自动化、多端与浏览器集成，最后落到权限沙盒和 Python SDK：
 
 {% mermaid %}
-flowchart TD
-    S0["#0 系列目录（当前页）"] --> S1["#1 上手 AGY：四个入口与目录结构"]
-    S1 --> S2["#2 agy CLI 日常工作流与高频命令"]
-    S2 --> S3["#3 模型选择、Thinking Levels 与上下文管理"]
-    S3 --> S4["#4 核心工作流命令：/plan /learn /goal /grill-me /boost"]
-
-    subgraph CUSTOM["定制化与扩展体系"]
-        S5["#5 Rules：AGENTS.md / GEMINI.md 与预算"]
-        S6["#6 Skills：SKILL.md 渐进加载"]
-        S7["#7 Hooks：hooks.json 拦截与改写"]
-        S8["#8 MCP 与 MCP Apps"]
-        S9["#9 Plugins 与团队配置共享"]
+flowchart LR
+    subgraph CORE["基础主线"]
+        G1["#1–#2 架构与 agy CLI"]
+        G2["#3–#4 模型预算与斜杠命令"]
     end
 
-    S4 --> S5
-    S5 --> S6
-    S6 --> S7
-    S7 --> S8
-    S8 --> S9
-
-    subgraph AUTO["多 Agent 与后台自动化"]
-        S10["#10 Subagents / Swarm / Python Workflows"]
-        S11["#11 Sidecars 与 /schedule 定时任务"]
+    subgraph EXT["定制化扩展"]
+        G3["#5–#6 Rules 与 Skills"]
+        G4["#7–#8 Hooks 与 MCP Apps"]
+        G5["#9 Plugins 团队共享"]
     end
 
-    subgraph SURFACE["多端与浏览器"]
-        S12["#12 Antigravity 2.0 与 Remote Control"]
-        S13["#13 IDE、主流编辑器扩展与浏览器自动化"]
+    subgraph SCALE["编排与多端"]
+        G6["#10–#11 多 Agent 与 Sidecars"]
+        G7["#12–#13 桌面端、IDE 与浏览器"]
     end
 
-    S9 --> S10
-    S10 --> S11
-    S1 --> S12
-    S12 --> S13
+    subgraph GOV["治理与集成"]
+        G8["#14 权限沙盒与企业治理"]
+        G9["#15 Python SDK 与迁移"]
+    end
 
-    S11 --> S14["#14 权限引擎、终端沙盒与企业策略治理"]
-    S13 --> S14
-    S14 --> S15["#15 Python SDK 与 Claude Code 完整迁移对照"]
+    G1 --> G2 --> G3 --> G4 --> G5 --> G6 --> G8 --> G9
+    G1 --> G7 --> G8
 {% endmermaid %}
 
 ---

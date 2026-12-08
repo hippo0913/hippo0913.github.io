@@ -155,20 +155,17 @@ Connecting coding, modality selection, local builds, and closed-loop browser ver
 
 {% mermaid %}
 flowchart TD
-    A["Start coding task"] --> B{"Assess change scope"}
-    B -- "Completion / quick jumps" --> C["Antigravity Tab"]
-    B -- "Single function / local comments" --> D["Inline Command (Cmd+I / Ctrl+I)"]
-    B -- "Cross-file refactor / new feature" --> E["Agent Mode / agy acp Extension"]
-    C --> F["Build locally & start preview server"]
+    A["Coding task"] --> C["Complete: Antigravity Tab"]
+    A --> D["Local edit: Inline (Cmd+I)"]
+    A --> E["Multi-file: Agent / agy acp"]
+    C --> F["Local build & dev server"]
     D --> F
     E --> F
-    F --> G["Open preview with /browser or Chrome DevTools MCP"]
-    G --> H["Scroll each image to trigger lazy-load + evaluate_script assertions<br/>Verify images / Mermaid SVG / table overflow"]
-    H --> I["list_console_messages + list_network_requests<br/>+ take_screenshot visual check"]
-    I --> J{"All checks pass?"}
-    J -- "Issues found" --> K["Locate source & auto-fix"]
-    K --> F
-    J -- "All passed" --> L["close_page on temp tabs + stop local server"]
+    F --> G["Open via /browser or MCP"]
+    G --> H["DOM + console/net checks"]
+    H --> J{"Checks pass?"}
+    J -- "Fail" --> F
+    J -- "Pass" --> L["close_page & clean up"]
 {% endmermaid %}
 
 ---

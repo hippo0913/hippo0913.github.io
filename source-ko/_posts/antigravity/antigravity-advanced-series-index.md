@@ -35,12 +35,11 @@ cover: /img/antigravity/adv-series-cover.webp
 
 {% mermaid %}
 flowchart LR
-    IDX["#0 엔지니어링 실전 목차"] --> P1["#1 런처, 세션 격리 및 터미널 상태 알림<br/>agyr / agy-pick / agy-project / title"]
-    P1 --> P2["#2 MCP 지연 로딩 프록시와 Chrome 세션 탭 그룹<br/>lazy stdio proxy / MV3 확장"]
-    P2 --> P3["#3 프로젝트 .agent/ 격리, 듀얼 프로토콜 Hooks 및 읽기 전용 플러그인<br/>AST 차단 / K3s DB & Redis MCP"]
-    P3 --> P4["#4 로컬 백업, 크로스 플랫폼 전환 및 새 머신 원클릭 초기화<br/>sync.py / init.sh / systemd timer"]
-    P4 --> P5["#5 멀티 세션 Chrome 병렬 제어와 6번째 상태등<br/>CDP targetId 격리 / 데스크톱 뮤텍스 / 🟠"]
-    P5 --> P6["#6 프로젝트 초고속 게이트와 3-플러그인 멀티 머신 온디맨드 제어<br/>Stop 무한루프 방지 / 3-플러그인 / strip_keys"]
+    P1["#1 런처와 5색 알림<br/>agyr / agy-pick"] --> P2["#2 MCP 지연 로딩과 탭 그룹<br/>stdio proxy / MV3"]
+    P2 --> P3["#3 격리·이중 프로토콜·읽기 전용<br/>AST Hook / K3s MCP"]
+    P3 --> P4["#4 백업·크로스 플랫폼·초기화<br/>sync.py / init.sh"]
+    P4 --> P5["#5 멀티 세션 Chrome 격리<br/>targetId / 뮤텍스 / 🟠"]
+    P5 --> P6["#6 초고속 게이트와 3-플러그인<br/>Stop Hook / strip_keys"]
 {% endmermaid %}
 
 ---

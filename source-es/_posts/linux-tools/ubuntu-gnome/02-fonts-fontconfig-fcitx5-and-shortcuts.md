@@ -92,14 +92,13 @@ El siguiente diagrama muestra con claridad la cadena de coincidencia e intercept
 
 {% mermaid %}
 flowchart TD
-    A["La aplicación solicita una familia de fuentes (sans-serif / Inter / monospace)"] --> B["fontconfig carga las reglas del sistema y del usuario"]
-    B --> C{"¿Qué tipo de vinculación usan las reglas del usuario?"}
-    C -->|"alias tradicional (vinculación débil weak)"| D["Anulado por /etc/fonts/conf.d/64-language-selector-prefer.conf"]
-    D --> E["Recae en Noto Sans CJK SC / DejaVu Sans Mono"]
-    C -->|"match target=pattern + binding=strong"| F["Antepone o añade con prioridad fuerte al inicio de la cola"]
-    F --> G["sans-serif / system-ui → Inter + HarmonyOS Sans SC"]
-    F --> H["Inter → añade HarmonyOS Sans SC con prioridad fuerte para CJK"]
-    F --> I["monospace → Sarasa Term SC Nerd"]
+    A["App solicita familia de fuente"] --> C{"Modo de enlace fontconfig"}
+    C -- "alias (weak)" --> D["Anulado por 64-language-selector"]
+    D --> E["Recae en Noto Sans CJK / DejaVu"]
+    C -- "binding=strong" --> F["Antepone al inicio de la cola"]
+    F --> G["sans-serif → Inter + HarmonyOS Sans"]
+    F --> H["Inter → añade HarmonyOS Sans"]
+    F --> I["monospace → Sarasa Term Nerd"]
 {% endmermaid %}
 
 ### 3. Solución: tres grupos de reglas con `<match target="pattern">` + `binding="strong"`

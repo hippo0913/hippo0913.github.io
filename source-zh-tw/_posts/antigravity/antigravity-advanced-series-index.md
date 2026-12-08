@@ -35,12 +35,11 @@ cover: /img/antigravity/adv-series-cover.webp
 
 {% mermaid %}
 flowchart LR
-    IDX["#0 工程化實戰目錄"] --> P1["#1 啟動器、工作階段隔離與終端機狀態通知<br/>agyr / agy-pick / agy-project / title"]
-    P1 --> P2["#2 MCP 延遲載入代理與 Chrome 工作階段分頁群組<br/>lazy stdio proxy / MV3 擴充功能"]
-    P2 --> P3["#3 專案級 .agent/ 隔離、雙協定 Hooks 與唯讀外掛<br/>AST 攔截 / K3s DB & Redis MCP"]
-    P3 --> P4["#4 本機備份、跨平台改造與新機一鍵初始化<br/>sync.py / init.sh / systemd timer"]
-    P4 --> P5["#5 多工作階段並行操控 Chrome 與第六色狀態燈<br/>CDP targetId 隔離 / 桌面互斥鎖 / 🟠"]
-    P5 --> P6["#6 專案級極速門禁與三外掛跨機按需啟停<br/>Stop 防無窮迴圈 / 三外掛 / strip_keys"]
+    P1["#1 啟動器與五色通知<br/>agyr / agy-pick"] --> P2["#2 MCP 延遲載入與分頁組<br/>stdio proxy / MV3"]
+    P2 --> P3["#3 隔離、雙協定與唯讀外掛<br/>AST Hook / K3s MCP"]
+    P3 --> P4["#4 備份、跨平台與初始化<br/>sync.py / init.sh"]
+    P4 --> P5["#5 多工作階段 Chrome 隔離<br/>targetId / 互斥鎖 / 🟠"]
+    P5 --> P6["#6 極速門禁與三外掛拆分<br/>Stop Hook / strip_keys"]
 {% endmermaid %}
 
 ---

@@ -102,17 +102,16 @@ Rules ファイルはあくまで「ソフトな制約」にすぎません。�
 
 {% mermaid %}
 flowchart TD
-    CMD["CommandLine 生文字列"] --> HD["strip_heredocs()<br/>複数行クォートを追跡し heredoc 本文を除去<br/>未クォート本文はコマンド置換を引き続き検査"]
-    HD --> SUB["substitutions()<br/>$(...) とバッククォート内部コマンドを再帰抽出<br/>シングルクォート仕様を尊重"]
-    SUB --> LEX["shlex 字句分割<br/>; & | ( ) { } 改行でセグメント分割"]
-    LEX --> WRAP{"ラッパー / インタープリターを検出?"}
-    WRAP -- "env -S / sudo / timeout / xargs / busybox" --> REC1["オプションを除去して内部セグメントを再帰検査"]
-    WRAP -- "sh/bash -c / eval / find -exec / kubectl exec --" --> REC2["内部コマンド文字列を再帰的に inspect"]
-    WRAP -- "python -c または stdin" --> AST["ast.parse で静的抽出<br/>subprocess.* / os.system のリテラル引数"]
-    WRAP -- "対象コマンド" --> RULE{"禁止ポリシーに一致?"}
+    CMD["CommandLine 原文"] --> HD["strip_heredocs()<br/>クォート heredoc 本文を除去"]
+    HD --> SUB["substitutions()<br/>$(...) とバッククォートを再帰抽出"]
+    SUB --> LEX["shlex 字句分割"]
+    LEX --> WRAP{"ラッパー / 実行系を検出?"}
+    WRAP -- "env / sudo / xargs / sh -c" --> REC["外殻を剥がして再帰 inspect"]
+    WRAP -- "python -c / stdin" --> AST["ast.parse でリテラル命令抽出"]
+    WRAP -- "通常コマンド" --> RULE{"禁止ポリシー一致?"}
     AST --> RULE
-    RULE -- "はい" --> DENY["decision: deny と明確な理由を返却"]
-    RULE -- "いいえ" --> ALLOW["decision: allow を返却"]
+    RULE -- "はい" --> DENY["decision: deny"]
+    RULE -- "いいえ" --> ALLOW["decision: allow"]
 {% endmermaid %}
 
 ### 1. ユーザーレベル Docker ファイアウォールの重要ディテール（`deny-docker-agy.py`）
@@ -327,12 +326,12 @@ def synchronize(root, runner_root=None):
 
 {% mermaid %}
 flowchart LR
-    MC["mcp_config.json<br/>$PLUGIN_ROOT を解決"] --> L["launcher.py db|redis"]
-    L --> V["ローカル固定バージョンを検証<br/>dbhub@1.2.1 / redis-mcp@1.0.0"]
-    L --> C["動的読み込み<br/>物理 NIC の LAN IP + workloads.json<br/>+ tmp/k8s-local/secrets.json"]
-    C -- "db" --> PG["env APP_DB_DSN<br/>dbhub.toml: readonly=true, max_rows=100"]
-    C -- "redis" --> RD["env APP_REDIS_URL<br/>mcp-redis.mjs がプロセス内で argv 書き換え後に env 削除"]
-    PG --> SIL["dup2(/dev/null, fd=2)<br/>os.execvpe で起動"]
+    MC["mcp_config.json"] --> L["launcher.py db|redis"]
+    L --> V["固定バージョン検証<br/>dbhub / redis-mcp"]
+    L --> C["LAN IP + secrets.json を動的読込"]
+    C -- "db" --> PG["APP_DB_DSN<br/>dbhub readonly=true"]
+    C -- "redis" --> RD["APP_REDIS_URL<br/>読込後に env 削除"]
+    PG --> SIL["stderr→/dev/null<br/>os.execvpe"]
     RD --> SIL
 {% endmermaid %}
 

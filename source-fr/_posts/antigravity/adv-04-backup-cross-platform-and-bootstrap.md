@@ -69,15 +69,14 @@ Voici le flux complet des données :
 
 {% mermaid %}
 flowchart LR
-    LOC["Fichiers locaux<br/>~/.gemini · ~/.agents · ~/.agy-powerline"] --> EXP["sync.py export"]
-    EXP --> NORM["Normalisation des chemins<br/>$HOME → __HOME__<br/>node → __NODE__"]
-    NORM --> STRIP["strip_keys : retrait des champs locaux<br/>trustedWorkspaces / remoteControlHostname"]
-    STRIP --> CHK{"sync.py check<br/>anti-fuite / limite 2 Mo / noms interdits"}
-    CHK -- "Anomalie détectée" --> BLOCK["Blocage du commit + alerte bureau"]
-    CHK -- "Valide" --> GIT["Dépôt Git privé<br/>(ai-env-backup)"]
+    LOC["Config locale<br/>~/.gemini · ~/.agents"] --> EXP["sync.py export"]
+    EXP --> NORM["Normaliser chemins<br/>__HOME__ / __NODE__"]
+    NORM --> STRIP["strip_keys champs locaux"]
+    STRIP --> CHK{"sync.py check<br/>Anti-fuite / 2 Mo"}
+    CHK -- "Anomalie" --> BLOCK["Blocage + alerte"]
+    CHK -- "OK" --> GIT["Dépôt Git privé"]
     GIT --> RES["sync.py restore"]
-    RES --> MERGE["Expansion __HOME__/__NODE__<br/>préservation des champs locaux existants"]
-    MERGE --> NEW["Nouvelle machine / autre poste"]
+    RES --> NEW["Expansion + fusion locale"]
 {% endmermaid %}
 
 ### 1. Pourquoi la fusion JSON au niveau des clés (`strip_keys`) est indispensable

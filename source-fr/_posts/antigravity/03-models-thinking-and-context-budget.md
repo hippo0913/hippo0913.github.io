@@ -114,18 +114,15 @@ Ce tour s'exécute ponctuellement avec `claude-opus-5-5-high`, puis la session c
 
 {% mermaid %}
 flowchart TD
-    S["Démarrer une tâche"] --> Q1{"Raisonnement complexe<br/>ou refonte multi-fichiers ?"}
-    Q1 -- "Non : retouche rapide / script CI" --> L1["Modèle léger + low / medium<br/>ex. gemini-4-hydrogen-low<br/>ou gemini-3.8-flash-low"]
-    Q1 -- "Oui" --> Q2{"Beaucoup d'éditions mécaniques<br/>et de cycles build/tests ?"}
-    Q2 -- "Oui" --> O1["Utiliser directement Orchestrator<br/>ex. gemini-pro-orchestrator-neon<br/>(planification et exécution séparées)"]
-    Q2 -- "Non" --> Q3{"Besoin de forcer le raisonnement<br/>pour un bug complexe ou une architecture ?"}
-    Q3 -- "Oui" --> H1["Modèle principal autonome + high / xhigh<br/>ex. gemini-4-neon-xhigh<br/>ou gemini-4-carbon-high"]
-    Q3 -- "Non" --> M1["Modèle principal autonome + medium<br/>ex. gemini-4-neon-medium"]
-    O1 --> R1{"Besoin d'un regard croisé<br/>sur un diff critique ?"}
+    S["Complexité"] --> Q1{"Raisonnement complexe ?"}
+    Q1 -- "Non" --> L1["Modèle léger + low<br/>flash-low / hydrogen-low"]
+    Q1 -- "Oui" --> Q2{"Éditions + builds en série ?"}
+    Q2 -- "Oui" --> O1["Orchestrator<br/>pro-orchestrator-neon"]
+    Q2 -- "Non" --> H1["Principal + high/xhigh<br/>neon-xhigh / carbon-high"]
+    O1 --> R1{"Revue croisée ?"}
     H1 --> R1
-    M1 --> R1
-    R1 -- "Oui" --> C1["Changement ponctuel sur un tour<br/>/model claude-opus-5-5-high ..."]
-    R1 -- "Non" --> E1["Garder le même modèle pour préserver le cache de préfixe"]
+    R1 -- "Oui" --> C1["/model sur 1 tour<br/>claude-opus-5-5-high"]
+    R1 -- "Non" --> E1["Garder le modèle (cache)"]
 {% endmermaid %}
 
 ---

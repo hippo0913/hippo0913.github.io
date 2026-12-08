@@ -155,20 +155,17 @@ Agent が検索やリンク遷移の過程で意図しないドメインへ移�
 
 {% mermaid %}
 flowchart TD
-    A["コーディングタスク開始"] --> B{"変更範囲の評価"}
-    B -- "補完 / ちょっとしたジャンプ" --> C["Antigravity Tab"]
-    B -- "単一関数 / 局所コメント" --> D["Inline Command (Cmd+I / Ctrl+I)"]
-    B -- "複数ファイル改修 / 新機能" --> E["Agent Mode / agy acp 拡張"]
-    C --> F["ローカルビルドしてプレビュー起動"]
+    A["コーディングタスク"] --> C["補完: Antigravity Tab"]
+    A --> D["局所修正: Inline (Cmd/Ctrl+I)"]
+    A --> E["複数ファイル: Agent / agy acp"]
+    C --> F["ローカルビルド・起動"]
     D --> F
     E --> F
-    F --> G["/browser または Chrome DevTools MCP でプレビュー表示"]
-    G --> H["1枚ずつスクロールして遅延画像を読み込み + evaluate_script 検証<br/>画像 / Mermaid SVG / テーブルはみ出しを確認"]
-    H --> I["list_console_messages + list_network_requests<br/>+ take_screenshot による視覚確認"]
-    I --> J{"すべての検証に合格？"}
-    J -- "異常を検出" --> K["該当ソースを特定して自動修正"]
-    K --> F
-    J -- "全項目パス" --> L["close_page で一時タブを閉じローカルサーバーを停止"]
+    F --> G["/browser / DevTools MCP 表示"]
+    G --> H["DOM 検証 + Console/Network 点検"]
+    H --> J{"検証合格?"}
+    J -- "失敗" --> F
+    J -- "合格" --> L["close_page で後始末"]
 {% endmermaid %}
 
 ---

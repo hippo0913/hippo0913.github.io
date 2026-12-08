@@ -92,14 +92,13 @@ fc-match monospace
 
 {% mermaid %}
 flowchart TD
-    A["應用程式請求字型家族 (sans-serif / Inter / monospace)"] --> B["fontconfig 載入系統與使用者規則"]
-    B --> C{"使用者規則採用哪種綁定?"}
-    C -->|"傳統 alias (weak 弱綁定)"| D["被 /etc/fonts/conf.d/64-language-selector-prefer.conf 壓制"]
-    D --> E["回退到 Noto Sans CJK SC / DejaVu Sans Mono"]
-    C -->|"match target=pattern + binding=strong 強綁定"| F["強前置 / 強追加到比對佇列最前"]
-    F --> G["sans-serif / system-ui → Inter + HarmonyOS Sans SC"]
-    F --> H["Inter → 強追加 HarmonyOS Sans SC 兜底中文"]
-    F --> I["monospace → Sarasa Term SC Nerd"]
+    A["應用請求字型家族"] --> C{"fontconfig 綁定模式"}
+    C -- "alias (weak)" --> D["被 64-language-selector 壓制"]
+    D --> E["回落 Noto Sans CJK / DejaVu"]
+    C -- "binding=strong" --> F["前置到比對佇列最前"]
+    F --> G["sans-serif → Inter + 鴻蒙黑體"]
+    F --> H["Inter → 強追加鴻蒙黑體補字"]
+    F --> I["monospace → Sarasa Term Nerd"]
 {% endmermaid %}
 
 ### 3. 解法：`<match target="pattern">` + `binding="strong"` 三組核心規則

@@ -141,12 +141,12 @@ Antigravity 2.0 是一个独立于 IDE 的桌面 Electron 应用，设计定位�
 
 {% mermaid %}
 flowchart LR
-    M["手机 / 异地浏览器<br/>antigravity.google.com"] <-->|"Google 账号认证<br/>加密中继隧道"| R["Google 加密中继服务<br/>无需 VPN / 公网端口映射"]
-    R <-->|"出站长连接"| H["宿主机运行端<br/>Antigravity 2.0 App 或<br/>antigravity-cli-daemon.service"]
-    H --> F["本地文件系统与未提交 Git 分支"]
-    H --> E["本机 .env 密钥与私有依赖缓存"]
-    H --> I["公司内网服务 / 数据库访问权限"]
-    H --> P["本机 127.0.0.1 预览端口"]
+    M["手机 / 浏览器<br/>antigravity.google.com"] <-->|"OAuth + 加密隧道"| R["Google 加密中继<br/>免 VPN / 端口映射"]
+    R <-->|"出站长连接"| H["宿主机运行端<br/>2.0 App / cli-daemon"]
+    H --> F["本地代码与 Git 分支"]
+    H --> E["本机 .env 与依赖缓存"]
+    H --> I["内网服务 / 数据库"]
+    H --> P["127.0.0.1 本地端口"]
 {% endmermaid %}
 
 因为执行端始终留在你自己的宿主机上，它带来了三个云端容器很难替代的好处：

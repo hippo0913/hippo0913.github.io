@@ -30,6 +30,13 @@ const DEFAULT_METAWEBLOG_URL = 'https://rpc.cnblogs.com/metaweblog/hippo0913';
 const DEFAULT_USERNAME = 'hippo0913';
 const USER_AGENT = 'hippo-blog-cnblogs-sync/1.0 (+https://hippo0913.com/)';
 
+const FLAGSHIP_PRIORITY_SLUGS = [
+  'antigravity-vs-claude-code-selection-and-coexistence',
+  'antigravity-faq-install-fork-browser-troubleshooting',
+  'claude-code-faq-troubleshooting-cheatsheet',
+  'dual-agent-ssot-agents-md-skills-mcp-architecture',
+];
+
 const SERIES_META = {
   'ubuntu-gnome': { priority: 0, defaultTags: ['Ubuntu', 'Linux', 'GNOME', '开发环境'] },
   'antigravity-advanced': { priority: 1, defaultTags: ['Antigravity', 'AI Agent', 'MCP', '工程实践'] },
@@ -375,8 +382,12 @@ function loadAllPosts() {
     if (!data.title) throw new Error(`Missing title in ${relPath}`);
     const canonicalUrl = computeCanonicalUrl(data.date, relPath);
     const seriesKey = data.series && SERIES_META[data.series] ? data.series : 'other';
-    const seriesPriority = (SERIES_META[seriesKey] || SERIES_META.other).priority;
-    const seriesIndex = Number.isFinite(Number(data.series_index)) ? Number(data.series_index) : 9999;
+    const slug = path.basename(relPath, '.md');
+    const flagshipIdx = FLAGSHIP_PRIORITY_SLUGS.indexOf(slug);
+    const seriesPriority = flagshipIdx !== -1 ? -1 : (SERIES_META[seriesKey] || SERIES_META.other).priority;
+    const seriesIndex = flagshipIdx !== -1
+      ? flagshipIdx
+      : Number.isFinite(Number(data.series_index)) ? Number(data.series_index) : 9999;
     const converted = convertMarkdownForCnblogs(body, {
       title: data.title,
       canonicalUrl,

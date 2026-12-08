@@ -69,15 +69,14 @@ AGY のバックアップのためだけに `chezmoi` を入れて `.tmpl` 記�
 
 {% mermaid %}
 flowchart LR
-    LOC["ローカルファイル<br/>~/.gemini · ~/.agents · ~/.agy-powerline"] --> EXP["sync.py export"]
-    EXP --> NORM["パス正規化<br/>$HOME → __HOME__<br/>node → __NODE__"]
-    NORM --> STRIP["strip_keys でホスト固有キーを除去<br/>trustedWorkspaces / remoteControlHostname"]
-    STRIP --> CHK{"sync.py check<br/>シークレット検出 / 2MB 上限 / 禁止ファイル名"}
-    CHK -- "異常検知" --> BLOCK["コミット遮断 + デスクトップ警告"]
-    CHK -- "通過" --> GIT["プライベート Git リポジトリ<br/>(ai-env-backup)"]
+    LOC["ローカル設定<br/>~/.gemini · ~/.agents"] --> EXP["sync.py export"]
+    EXP --> NORM["パス正規化<br/>__HOME__ / __NODE__"]
+    NORM --> STRIP["strip_keys でホスト固有項目を除外"]
+    STRIP --> CHK{"sync.py check<br/>漏洩検査 / 2MB 上限"}
+    CHK -- "異常" --> BLOCK["遮断 + デスクトップ警告"]
+    CHK -- "通過" --> GIT["プライベート Git リポ"]
     GIT --> RES["sync.py restore"]
-    RES --> MERGE["__HOME__/__NODE__ を展開<br/>移行先の既存ローカルキーを保持"]
-    MERGE --> NEW["新規マシン / 別ホスト"]
+    RES --> NEW["新環境で展開し固有項目を統合"]
 {% endmermaid %}
 
 ### 1. なぜ JSON のフィールド単位マージ（`strip_keys`）が必須なのか

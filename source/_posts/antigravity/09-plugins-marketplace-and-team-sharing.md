@@ -293,16 +293,13 @@ Antigravity 为这类场景提供了两份同构的 JSON 配置文件，放在�
 
 {% mermaid %}
 flowchart TD
-    S["团队需要共享 Agent 定制"] --> Q1{"是否已有现成的 Claude Code<br/>或 Gemini CLI 扩展？"}
-    Q1 -- "是" --> IMP["执行 agy plugin import<br/>自动迁移清单并 stage hooks/hooks.json"]
-    Q1 -- "否" --> Q2{"是否绑定了 MCP / Hook /<br/>多组件需要统一开关？"}
-    Q2 -- "否：纯规则与技能" --> VCS["放进仓库 tools/agents/ 与 .agents/rules/<br/>用 .agents/skills.json 继承与过滤"]
-    VCS --> VCS_END["提交进 Git：新人 clone 即自动生效"]
-    Q2 -- "是：多组件闭环能力" --> PKG["按单一边界整理目录<br/>编写 plugin.json（必填 name/version/description）"]
-    PKG --> VAL["运行 agy plugin validate --strict<br/>清零全部 Error 与 Warning"]
-    VAL --> Q3{"分发范围？"}
-    Q3 -- "单仓库团队共用" --> MP1["放入仓库并用 .agents/plugins.json 挂载"]
-    Q3 -- "跨仓库 / 公开分发" --> MP2["发布 Git 仓库或 Marketplace<br/>成员用 agy plugin install 一键安装"]
+    S["团队共享定制"] --> Q1{"已有 Claude/Gemini 扩展?"}
+    Q1 -- "是" --> IMP["agy plugin import<br/>迁移清单与 hooks"]
+    Q1 -- "否" --> Q2{"含 MCP / Hook 联动?"}
+    Q2 -- "否: 纯规则技能" --> VCS[".agents/rules + skills.json<br/>随仓库 Git 共享"]
+    Q2 -- "是: 多组件闭环" --> PKG["编写 plugin.json<br/>agy plugin validate --strict"]
+    PKG --> MP1["单仓: .agents/plugins.json"]
+    PKG --> MP2["跨仓: Marketplace / plugin install"]
 {% endmermaid %}
 
 ---

@@ -38,6 +38,57 @@ function escapeAttr(str) {
     .replace(/'/g, '&#39;')
 }
 
+function stripHtmlText(str) {
+  return decodeEntities(String(str || '').replace(/<[^>]+>/g, ' '))
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+
+function extractFaqEntities(html) {
+  const containerMatch = html.match(/<article\b[^>]*id="article-container"[^>]*>([\s\S]*?)<\/article>/i)
+  const body = containerMatch ? containerMatch[1] : html
+  const entities = []
+  const h2Re = /<h2\b[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2\b|$)/gi
+  const answerLeadRe = /^(?:一句话结论|一句話結論|TL;DR|One-line|Short answer|Bottom line|一言(?:で|結論)|結論|한\s*줄\s*결론|결론|Respuesta en una frase|Conclusión en una frase|En una frase|En resumen|Respuesta rápida|En une phrase|En bref|En résumé|Réponse courte)/i
+  const sectionPrefixRe = /^(?:[一二三四五六七八九十]+[、.．]\s*|\d+[.、)）]\s*|Q\d+\s*[:：.\-]\s*)/i
+
+  let m
+  while ((m = h2Re.exec(body)) !== null) {
+    const rawHeading = stripHtmlText(m[1])
+    if (!rawHeading) continue
+    const sectionHtml = m[2]
+    const pMatches = [...sectionHtml.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+      .map(pm => stripHtmlText(pm[1]))
+      .filter(text => text.length >= 20)
+    if (!pMatches.length) continue
+
+    const isQuestion = /[?？]/.test(rawHeading) || answerLeadRe.test(pMatches[0])
+    if (!isQuestion) continue
+
+    const question = rawHeading.replace(sectionPrefixRe, '').trim()
+    let answer = pMatches[0]
+    if (answer.length < 90 && pMatches[1]) {
+      answer = `${answer} ${pMatches[1]}`
+    }
+    if (answer.length > 480) {
+      answer = `${answer.slice(0, 477).trim()}...`
+    }
+    if (question.length >= 6 && answer.length >= 25) {
+      entities.push({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: answer
+        }
+      })
+    }
+    if (entities.length >= 12) break
+  }
+  return entities
+}
+
 function readImageDimensions(filePath) {
   try {
     const ext = path.extname(filePath).toLowerCase()
@@ -229,7 +280,23 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
             itemListElement: items
           }
 
-          return `<script type="application/ld+json">${safeJsonLd(ld)}</script><script type="application/ld+json">${safeJsonLd(breadcrumb)}</script>`
+          let out = `<script type="application/ld+json">${safeJsonLd(ld)}</script><script type="application/ld+json">${safeJsonLd(breadcrumb)}</script>`
+
+          // 2b. 对 FAQ 类文章自动注入 FAQPage JSON-LD 结构化数据（覆盖全 7 语种）
+          if (/\bfaq\b|[-/]faq[-/]/i.test(rawPath) && !/"@type"\s*:\s*"FAQPage"/i.test(html)) {
+            const faqEntities = extractFaqEntities(html)
+            if (faqEntities.length >= 2) {
+              const faqLd = {
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                inLanguage: curLoc.hreflang,
+                mainEntity: faqEntities
+              }
+              out += `<script type="application/ld+json">${safeJsonLd(faqLd)}</script>`
+            }
+          }
+
+          return out
         } catch (err) {
           return match
         }

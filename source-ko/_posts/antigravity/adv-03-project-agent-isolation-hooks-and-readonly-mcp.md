@@ -101,17 +101,16 @@ description: 프로젝트 내 Antigravity (AGY) 전용 격리 경계 및 로컬 
 
 {% mermaid %}
 flowchart TD
-    CMD["CommandLine 원본 문자열"] --> HD["strip_heredocs()<br/>멀티라인 따옴표를 추적해 heredoc 본문 제거<br/>따옴표 없는 본문은 명령 치환 검사 유지"]
-    HD --> SUB["substitutions()<br/>$(...) 및 백틱 내부 명령을 재귀 추출<br/>작은따옴표 의미론 준수"]
-    SUB --> LEX["shlex 어휘 분할<br/>; & | ( ) { } 및 개행 기준으로 구문 분리"]
-    LEX --> WRAP{"래퍼 / 인터프리터인가?"}
-    WRAP -- "env -S / sudo / timeout / xargs / busybox" --> REC1["옵션 제거 후 내부 세그먼트 재귀 검사"]
-    WRAP -- "sh/bash -c / eval / find -exec / kubectl exec --" --> REC2["내부 명령 문자열 재귀 inspect"]
-    WRAP -- "python -c 또는 stdin" --> AST["ast.parse 정적 추출<br/>subprocess.* / os.system 리터럴 인자 분석"]
-    WRAP -- "대상 명령" --> RULE{"차단 정책에 걸리는가?"}
+    CMD["CommandLine 원본 문자열"] --> HD["strip_heredocs()<br/>따옴표 heredoc 본문 제거"]
+    HD --> SUB["substitutions()<br/>$(...) 및 백틱 재귀 추출"]
+    SUB --> LEX["shlex 어휘 분할"]
+    LEX --> WRAP{"래퍼 / 인터프리터 감지?"}
+    WRAP -- "env / sudo / xargs / sh -c" --> REC["래퍼 벗기고 재귀 inspect"]
+    WRAP -- "python -c / stdin" --> AST["ast.parse로 리터럴 명령 추출"]
+    WRAP -- "일반 명령" --> RULE{"차단 정책 일치?"}
     AST --> RULE
-    RULE -- "예" --> DENY["decision: deny + 명확한 사유 반환"]
-    RULE -- "아니오" --> ALLOW["decision: allow 반환"]
+    RULE -- "예" --> DENY["decision: deny"]
+    RULE -- "아니요" --> ALLOW["decision: allow"]
 {% endmermaid %}
 
 ### 1. 사용자 단위 Docker 방화벽의 핵심 디테일 두 가지 (`deny-docker-agy.py`)
@@ -325,12 +324,12 @@ def synchronize(root, runner_root=None):
 
 {% mermaid %}
 flowchart LR
-    MC["mcp_config.json<br/>$PLUGIN_ROOT 해석"] --> L["launcher.py db|redis"]
-    L --> V["로컬 고정 버전 검증<br/>dbhub@1.2.1 / redis-mcp@1.0.0"]
-    L --> C["동적 로드<br/>물리 NIC LAN IP + workloads.json<br/>+ tmp/k8s-local/secrets.json"]
-    C -- "db" --> PG["env APP_DB_DSN<br/>dbhub.toml: readonly=true, max_rows=100"]
-    C -- "redis" --> RD["env APP_REDIS_URL<br/>mcp-redis.mjs 프로세스 내 argv 주입 및 env 삭제"]
-    PG --> SIL["dup2(/dev/null, fd=2)<br/>os.execvpe 실행"]
+    MC["mcp_config.json"] --> L["launcher.py db|redis"]
+    L --> V["고정 버전 검증<br/>dbhub / redis-mcp"]
+    L --> C["LAN IP + secrets.json 동적 로드"]
+    C -- "db" --> PG["APP_DB_DSN<br/>dbhub readonly=true"]
+    C -- "redis" --> RD["APP_REDIS_URL<br/>읽은 직후 env 삭제"]
+    PG --> SIL["stderr→/dev/null<br/>os.execvpe"]
     RD --> SIL
 {% endmermaid %}
 

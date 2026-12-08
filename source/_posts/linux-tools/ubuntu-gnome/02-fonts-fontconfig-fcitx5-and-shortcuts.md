@@ -8,7 +8,7 @@ categories:
   - Linux 工具
 series: ubuntu-gnome
 series_index: 3
-description: 深度打造 Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd 字体体系，彻底解决 Ubuntu fontconfig <alias> 失效、字号体感调优、双机 rsync 同步、fcitx5 macOS-dark 美化、Chrome Ctrl+C 失效与 Win+D 显示桌面冲突。
+description: Ubuntu 搭建 Inter + 鸿蒙黑体 + 更纱字体体系，解决 fontconfig 失效、双机 rsync 同步、fcitx5 暗色美化与 Chrome/Win+D 快捷键冲突。
 cover: /img/ubuntu-gnome/02-fonts-cover.webp
 ---
 
@@ -92,14 +92,13 @@ fc-match monospace
 
 {% mermaid %}
 flowchart TD
-    A["应用请求字体家族 (sans-serif / Inter / monospace)"] --> B["fontconfig 加载系统与用户规则"]
-    B --> C{"用户规则采用哪种绑定?"}
-    C -->|"传统 alias (weak 弱绑定)"| D["被 /etc/fonts/conf.d/64-language-selector-prefer.conf 压制"]
-    D --> E["回落到 Noto Sans CJK SC / DejaVu Sans Mono"]
-    C -->|"match target=pattern + binding=strong 强绑定"| F["强前置 / 强追加到匹配队列最前"]
-    F --> G["sans-serif / system-ui → Inter + HarmonyOS Sans SC"]
-    F --> H["Inter → 强追加 HarmonyOS Sans SC 兜底中文"]
-    F --> I["monospace → Sarasa Term SC Nerd"]
+    A["应用请求字体家族"] --> C{"fontconfig 绑定模式"}
+    C -- "alias (weak)" --> D["被 64-language-selector 压制"]
+    D --> E["回落 Noto Sans CJK / DejaVu"]
+    C -- "binding=strong" --> F["前置到匹配队列最前"]
+    F --> G["sans-serif → Inter + 鸿蒙黑体"]
+    F --> H["Inter → 强追加鸿蒙黑体兜底"]
+    F --> I["monospace → Sarasa Term Nerd"]
 {% endmermaid %}
 
 ### 3. 解法：`<match target="pattern">` + `binding="strong"` 三组核心规则

@@ -190,7 +190,7 @@ agy -p "git diff에서 잠재적인 널 포인터 위험을 점검하고 위험 
 | **멀티 Agent 오케스트레이션** | Subagents / Agent Teams | Subagents + `/swarm` + `run_workflow` (Python 오케스트레이션) | 복잡한 대량 팬아웃 작업은 `run_workflow` 코드 오케스트레이션이 더 안정적 |
 | **예약 실행 및 원격 제어** | Scheduled Tasks / Remote Control | 2.0 Scheduled Tasks + `agy remote-control` | Linux 환경에서는 `systemd` 사용자 서비스로 상주 운영 가능 |
 
-두 도구의 심층 선택 기준과 단일 저장소 `AGENTS.md` + `CLAUDE.md` 무충돌 공존 구성을 자세히 보려면 [Google Antigravity (AGY) vs Claude Code 실전 선택 및 병행 가이드](/ko/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/)를 확인하세요. 이 블로그의 [Claude Code 완전 가이드 시리즈 (32편)](/ko/2026/03/12/ai-tools/claude-code-series-index/)와 [Google Antigravity 실전 시리즈 (15편)](/ko/2026/11/28/antigravity/antigravity-series-index/)도 함께 참고할 수 있습니다.
+두 도구의 심층 선택 기준, 할당량 분배 및 단일 저장소 `AGENTS.md` + `CLAUDE.md` 무충돌 공존 구성을 자세히 보려면 [Google Antigravity (AGY) vs Claude Code 실전 선택 기준과 듀얼 도구 협업 가이드](/ko/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/)와 [하나의 규칙으로 듀얼 도구 구동: AGENTS.md, Skills, MCP 크로스 도구 재사용 아키텍처](/ko/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)를 바로 확인하세요. Claude Code 측의 주요 에러를 빠르게 찾아보고 싶다면 대칭 편인 [Claude Code 핵심 트러블슈팅 FAQ](/ko/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)를 참고하거나, 이 블로그의 [Claude Code 완전 가이드 시리즈 (32편)](/ko/2026/03/12/ai-tools/claude-code-series-index/)와 [Google Antigravity 실전 시리즈 (15편)](/ko/2026/11/28/antigravity/antigravity-series-index/)를 함께 살펴보실 수 있습니다.
 
 ---
 

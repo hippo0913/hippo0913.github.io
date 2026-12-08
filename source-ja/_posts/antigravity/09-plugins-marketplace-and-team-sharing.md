@@ -293,16 +293,13 @@ Antigravity はこうしたユースケース向けに、同じ構造を持つ 2
 
 {% mermaid %}
 flowchart TD
-    S["チームで Agent カスタマイズを共有したい"] --> Q1{"既存の Claude Code または<br/>Gemini CLI 拡張機能があるか？"}
-    Q1 -- "はい" --> IMP["agy plugin import を実行<br/>マニフェスト自動移行と hooks/hooks.json のステージング"]
-    Q1 -- "いいえ" --> Q2{"MCP / Hook など複数コンポーネントを<br/>単一スイッチで束ねる必要があるか？"}
-    Q2 -- "いいえ：ルールと Skill のみ" --> VCS["リポジトリの tools/agents/ と .agents/rules/ に配置<br/>.agents/skills.json で継承とフィルタリングを設定"]
-    VCS --> VCS_END["Git にコミット：新規メンバーは clone で即自動適用"]
-    Q2 -- "はい：複数コンポーネントの完結パッケージ" --> PKG["単一境界でディレクトリを整理<br/>plugin.json を記述（name/version/description 必須）"]
-    PKG --> VAL["agy plugin validate --strict を実行<br/>すべての Error と Warning をゼロにする"]
-    VAL --> Q3{"配布範囲は？"}
-    Q3 -- "単一リポジトリ内のチーム共有" --> MP1["リポジトリへ配置し .agents/plugins.json でマウント"]
-    Q3 -- "複数リポジトリ横断 / 公開配布" --> MP2["Git リポジトリまたは Marketplace へ公開<br/>メンバーは agy plugin install でワンクリック導入"]
+    S["チーム設定共有"] --> Q1{"既存の Claude/Gemini 拡張あり?"}
+    Q1 -- "はい" --> IMP["agy plugin import<br/>マニフェストと hooks を移行"]
+    Q1 -- "いいえ" --> Q2{"MCP / Hook 連携を含む?"}
+    Q2 -- "いいえ: 規則・スキルのみ" --> VCS[".agents/rules + skills.json<br/>リポジトリ Git で共有"]
+    Q2 -- "はい: 複合コンポーネント" --> PKG["plugin.json を記述<br/>agy plugin validate --strict"]
+    PKG --> MP1["単一リポ: .agents/plugins.json"]
+    PKG --> MP2["複数リポ: Marketplace / plugin install"]
 {% endmermaid %}
 
 ---

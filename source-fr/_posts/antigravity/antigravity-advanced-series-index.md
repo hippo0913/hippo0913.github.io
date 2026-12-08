@@ -35,12 +35,11 @@ La série est découpée en 6 dossiers thématiques, chacun accompagné de scrip
 
 {% mermaid %}
 flowchart LR
-    IDX["#0 Sommaire d'ingénierie"] --> P1["#1 Lanceur, isolation de session et alertes terminal<br/>agyr / agy-pick / agy-project / title"]
-    P1 --> P2["#2 Proxy MCP à chargement différé et groupes d'onglets Chrome<br/>lazy stdio proxy / extension MV3"]
-    P2 --> P3["#3 Isolation projet .agent/, Hooks double protocole et plugins lecture seule<br/>blocage AST / K3s DB & Redis MCP"]
-    P3 --> P4["#4 Sauvegarde locale, portage multiplateforme et bootstrap en une commande<br/>sync.py / init.sh / systemd timer"]
-    P4 --> P5["#5 Contrôle Chrome multi-sessions et 6e couleur d'état<br/>isolation CDP targetId / mutex bureau / 🟠"]
-    P5 --> P6["#6 Porte de contrôle ultra-rapide et architecture en 3 plugins multi-hôtes<br/>anti-boucle Stop / 3 plugins / strip_keys"]
+    P1["#1 Lanceur et alertes<br/>agyr / agy-pick"] --> P2["#2 Proxy MCP et onglets<br/>stdio proxy / MV3"]
+    P2 --> P3["#3 Isolation et plugins RO<br/>Hook AST / K3s MCP"]
+    P3 --> P4["#4 Sauvegarde et init<br/>sync.py / init.sh"]
+    P4 --> P5["#5 Chrome multi-sessions<br/>targetId / mutex / 🟠"]
+    P5 --> P6["#6 Porte Stop et 3 plugins<br/>Stop Hook / strip_keys"]
 {% endmermaid %}
 
 ---

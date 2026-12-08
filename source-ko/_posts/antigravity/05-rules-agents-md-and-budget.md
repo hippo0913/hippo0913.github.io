@@ -55,20 +55,15 @@ Antigravity는 디스크 전체를 무작정 스캔하지 않고 정해진 디�
 
 {% mermaid %}
 flowchart TD
-    S["CWD에서 세션 시작"] --> W["CWD에서 .git 루트까지 상위 탐색<br/>AGENTS.md / GEMINI.md / .agents/rules/ 수집"]
-    W --> G["전역 ~/.gemini/config/ 및 활성 플러그인 규칙 병합"]
-    G --> D["실제 파일 경로(realpath) 기준 중복 제거"]
-    D --> T{"트리거 모드 확인"}
-    T -- "독립 파일 / always_on" --> E["@[label](path) 참조 확장"]
-    T -- "model_decision" --> M["이름과 description만 주입<br/>모델이 필요 시 로드 여부 결정"]
-    T -- "glob" --> GL["해당 경로 패턴 파일 읽기/쓰기 시에만 로드"]
-    T -- "manual" --> MN["평소 비활성, 세션에서 @ 멘션 시에만 로드"]
-    E --> C{"확장 후 24,000 bytes 초과 여부"}
-    C -- "예" --> TR["줄 경계 기준으로 24 KB 이내로 조용히 절단"]
-    C -- "아니오" --> B
-    TR --> B{"20,000 토큰 규칙 예산에 합산<br/>(내장 플러그인 규칙 제외)"}
-    B -- "예산 이내" --> IN["System Prompt에 전문 인라인 주입"]
-    B -- "예산 초과" --> PT["파일 경로 포인터로 폴백<br/>모델이 필요 시 직접 read_file 호출"]
+    S["세션 시작 (CWD)"] --> W[".git 루트까지 상위 탐색<br/>전역·플러그인 규칙 병합 및 중복 제거"]
+    W --> T{"트리거 모드"}
+    T -- "always_on" --> E["@참조 전개<br/>24KB 초과 시 줄 단위 절단"]
+    T -- "model_decision" --> M["description만 주입"]
+    T -- "glob" --> GL["경로 일치 시 로드"]
+    T -- "manual" --> MN["@ 언급 시에만 로드"]
+    E --> B{"20K 토큰 규칙 예산"}
+    B -- "이내" --> IN["System Prompt에 인라인 주입"]
+    B -- "초과" --> PT["파일 경로 포인터로 강등"]
 {% endmermaid %}
 
 ---

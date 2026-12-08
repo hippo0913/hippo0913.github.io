@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 13
-description: 拆解 Antigravity IDE 的 Tab/Inline/Agent 三模态交互、基于 agy acp 协议接入 VS Code/JetBrains/Zed/Xcode 扩展，以及 Antigravity 浏览器扩展、/browser 与 Chrome DevTools MCP 自动化闭环实战。
+description: 拆解 Antigravity IDE 三模态交互、agy acp 接入 VS Code/JetBrains/Zed，以及浏览器扩展、/browser 与 Chrome DevTools MCP 闭环。
 cover: /img/antigravity/13-ide-browser-cover.webp
 ---
 
@@ -155,20 +155,17 @@ agy acp \
 
 {% mermaid %}
 flowchart TD
-    A["开始编码任务"] --> B{"改动范围评估"}
-    B -- "补全 / 顺手跳点" --> C["Antigravity Tab"]
-    B -- "单函数 / 局部注释" --> D["Inline Command (Cmd+I / Ctrl+I)"]
-    B -- "跨文件重构 / 新功能" --> E["Agent Mode / agy acp 扩展"]
-    C --> F["本地构建并启动预览服务"]
+    A["编码任务"] --> C["补全: Antigravity Tab"]
+    A --> D["局部改写: Inline (Cmd/Ctrl+I)"]
+    A --> E["跨文件: Agent / agy acp"]
+    C --> F["本地构建与起服务"]
     D --> F
     E --> F
-    F --> G["/browser 或 Chrome DevTools MCP 打开预览页"]
-    G --> H["逐张滚动触发懒加载 + evaluate_script 断言<br/>核验图片 / Mermaid SVG / 表格溢出"]
-    H --> I["list_console_messages + list_network_requests<br/>+ take_screenshot 视觉复核"]
-    I --> J{"验收全部通过？"}
-    J -- "发现异常" --> K["定位源码并自动回修"]
-    K --> F
-    J -- "全部通过" --> L["close_page 关临时标签 + 停本地服务"]
+    F --> G["/browser / DevTools MCP 打开"]
+    G --> H["DOM 断言 + 控制台/网络检查"]
+    H --> J{"验收通过?"}
+    J -- "失败" --> F
+    J -- "通过" --> L["close_page 清理收尾"]
 {% endmermaid %}
 
 ---

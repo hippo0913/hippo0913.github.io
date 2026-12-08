@@ -1,7 +1,7 @@
 ---
 title: "Claude Code 실전 심화 · 목차"
 date: 2026-04-07 10:00:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-08 14:00:00
 tags:
   - Claude Code
   - 엔지니어링 실전
@@ -63,6 +63,14 @@ cover: /img/covers/claude-practice.webp
 |---|------|------|
 | 11 | [한 편으로 이해하는 RAG: AI에 '외부 기억 장치'를 달아 주는 기술 원리](/ko/2026/04/07/ai-tools/what-is-rag/) | RAG 원리와 Contextual Retrieval을 정리하고, Claude Code가 기존 벡터 RAG 대신 `grep`/`glob`과 컨텍스트 엔지니어링을 선호하는 이유를 비교합니다. |
 
+### 핵심 빠른 참조 및 크로스 도구 아키텍처
+
+| 주제 | 글 제목 | 요약 |
+|---|------|------|
+| FAQ | [Claude Code 핵심 트러블슈팅 FAQ: 인증, MCP, Hooks 및 컨텍스트 빠른 참조](/ko/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/) | "증상 → 한 줄 결론 → 진단 명령어" 구성으로 6대 핵심 에러를 30초 만에 좁혀 해결합니다. |
+| 크로스 도구 | [하나의 규칙으로 듀얼 도구 구동: AGENTS.md, Skills, MCP 크로스 도구 재사용 아키텍처](/ko/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/) | 단일 진실 공급원(SSOT) 아키텍처로 동일한 규칙, Skills, 이중 프로토콜 Hooks 및 MCP로 Claude Code와 Antigravity를 함께 구동합니다. |
+| 선택 기준 | [Google Antigravity (AGY) vs Claude Code 실전 선택 기준과 듀얼 도구 협업 가이드](/ko/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) | 8가지 차원 비교, 의사결정 트리 및 3가지 듀얼 도구 협업 고효율 전략을 정리합니다. |
+
 ---
 
-*최종 업데이트: 2026-12-03*
+*최종 업데이트: 2026-12-08*

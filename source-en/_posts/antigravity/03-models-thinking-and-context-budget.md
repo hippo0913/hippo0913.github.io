@@ -114,18 +114,15 @@ That single turn executes on `claude-opus-5-5-high`, and your session automatica
 
 {% mermaid %}
 flowchart TD
-    S["Start a task"] --> Q1{"Complex reasoning or<br/>multi-file changes?"}
-    Q1 -- "No: small fixes / CI scripts" --> L1["Lightweight model + low / medium<br/>e.g. gemini-4-hydrogen-low<br/>or gemini-3.8-flash-low"]
-    Q1 -- "Yes" --> Q2{"Heavy mechanical edits<br/>& repeated build/test loops?"}
-    Q2 -- "Yes" --> O1["Use Orchestrator<br/>e.g. gemini-pro-orchestrator-neon<br/>(auto split: planning + execution)"]
-    Q2 -- "No" --> Q3{"Need max manual thinking depth<br/>for deep RCA or architecture?"}
-    Q3 -- "Yes" --> H1["Standalone mainline + high / xhigh<br/>e.g. gemini-4-neon-xhigh<br/>or gemini-4-carbon-high"]
-    Q3 -- "No" --> M1["Standalone mainline + medium<br/>e.g. gemini-4-neon-medium"]
-    O1 --> R1{"Need a second perspective<br/>on a critical diff?"}
+    S["Task complexity"] --> Q1{"Deep reasoning?"}
+    Q1 -- "No" --> L1["Light model + low<br/>flash-low / hydrogen-low"]
+    Q1 -- "Yes" --> Q2{"Multi-step edit + build?"}
+    Q2 -- "Yes" --> O1["Orchestrator<br/>pro-orchestrator-neon"]
+    Q2 -- "No" --> H1["Main model + high/xhigh<br/>neon-xhigh / carbon-high"]
+    O1 --> R1{"Cross-model review?"}
     H1 --> R1
-    M1 --> R1
-    R1 -- "Yes" --> C1["One-off model switch<br/>/model claude-opus-5-5-high ..."]
-    R1 -- "No" --> E1["Stay on current model to preserve prefix cache"]
+    R1 -- "Yes" --> C1["One-turn /model<br/>claude-opus-5-5-high"]
+    R1 -- "No" --> E1["Keep model & prefix cache"]
 {% endmermaid %}
 
 ---

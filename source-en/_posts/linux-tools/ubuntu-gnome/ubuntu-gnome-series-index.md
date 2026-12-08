@@ -62,45 +62,12 @@ Rather than piling on extensions ad hoc, this setup decouples customization alon
 
 {% mermaid %}
 flowchart TD
-    PWR["Power On"] --> GRUB["GRUB Boot Menu: Tela 1080p + darkened baseline JPEG"]
-    GRUB --> PLY["Plymouth Splash: native minimal dark bgrt"]
-    PLY --> GDM["GDM Login: standalone gresource via update-alternatives"]
-
-    subgraph DESKTOP["Layer 1 · Desktop Visual Skeleton (#1)"]
-        SHELL["GNOME Shell 42 / 46 (X11) + Fluent-round-Dark"]
-        DOCK["Colloid-Dark Icons + Bibata-Modern-Ice Cursor + Dash to Dock"]
-        WALL["Native XML Day/Night Wallpaper (Zero Daemons)"]
-        BLUR["Blur my Shell Allowlist + Nautilus Opaque Fix"]
-        SHELL --- DOCK
-        WALL --> BLUR
-        SHELL --- BLUR
-    end
-
-    GDM --> SHELL
-
-    subgraph TEXT["Layer 2 · Typography & Input (#2)"]
-        FONT["fontconfig strong binding: Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd"]
-        IME["fcitx5 + Rime (macOS-dark / Preedit off for Ctrl+C fix)"]
-        FONT --> IME
-    end
-
-    SHELL --> FONT
-
-    subgraph ECO["Layer 3 · Full App Ecosystem Alignment (#3)"]
-        CLI["Terminal Suite: Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
-        QT5["Qt5 Alignment: qt5ct + Fusion + 21-Role Palette + Rounded QSS"]
-        EDITOR["Editors: VS Code / Cursor (Catppuccin Mocha + Ligatures)"]
-        CHROME["Chrome Dark Unification: offline script for Classic dark mode & fonts"]
-    end
-
-    IME --> CLI
-    IME --> QT5
-    IME --> EDITOR
-    IME --> CHROME
-
-    LOCK["Layer 4 · Lockscreen Loop (#4): unlockDialogBackground + Blur my Shell Lockscreen Blur"]
-    BLUR --> LOCK
-    LOCK -.->|"Unlock & return to desktop"| SHELL
+    BOOT["Boot Chain (#4)<br/>GRUB → Plymouth → GDM"] --> SHELL["Desktop Shell (#1)<br/>GNOME + Fluent-Dark + Blur"]
+    SHELL --> TEXT["Fonts & IME (#2)<br/>fontconfig + fcitx5"]
+    TEXT --> CLI["CLI & Editors (#3/#5/#6)<br/>Zsh · Vim 9 · VS Code · tmux"]
+    TEXT --> GUI["Qt5 & Browser (#3)<br/>qt5ct Fusion · Chrome Dark"]
+    SHELL --> LOCK["Lockscreen (#4)<br/>gdm-gresource + lock blur"]
+    LOCK -.->|"Unlock"| SHELL
 {% endmermaid %}
 
 ---

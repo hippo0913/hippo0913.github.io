@@ -55,20 +55,15 @@ Antigravity 不會全盤掃描你的磁碟，而是依固定的目錄約定發�
 
 {% mermaid %}
 flowchart TD
-    S["在 CWD 啟動工作階段"] --> W["從 CWD 向上走訪至 .git 根目錄<br/>收集 AGENTS.md / GEMINI.md / .agents/rules/"]
-    W --> G["合併全域 ~/.gemini/config/ 與啟用外掛的規則"]
-    G --> D["依真實檔案路徑去重"]
-    D --> T{"檢查觸發模式"}
-    T -- "獨立檔案 / always_on" --> E["展開 @[label](path) 引用"]
-    T -- "model_decision" --> M["僅注入名稱與 description<br/>由模型依需求決定是否載入"]
-    T -- "glob" --> GL["讀寫命中對應路徑時才載入"]
-    T -- "manual" --> MN["平時靜默，僅在工作階段中 @ 提即時載入"]
-    E --> C{"展開後超過 24,000 bytes？"}
-    C -- "是" --> TR["依行邊界靜默截斷至 24 KB 以內"]
-    C -- "否" --> B
-    TR --> B{"計入 20,000 Token 規則預算<br/>（內建外掛規則豁免）"}
-    B -- "未超預算" --> IN["完整內嵌進 System Prompt"]
-    B -- "超出預算" --> PT["降級為檔案路徑指標<br/>模型需要時自行 read_file"]
+    S["啟動工作階段 (CWD)"] --> W["向上掃描至 .git 根<br/>合併全域與外掛規則並去重"]
+    W --> T{"觸發模式"}
+    T -- "always_on" --> E["展開 @引用<br/>超 24KB 按行截斷"]
+    T -- "model_decision" --> M["僅注入 description"]
+    T -- "glob" --> GL["命中路徑時載入"]
+    T -- "manual" --> MN["僅 @ 提即時載入"]
+    E --> B{"20K Token 規則預算"}
+    B -- "未超" --> IN["內嵌進 System Prompt"]
+    B -- "超出" --> PT["降級為檔案路徑指標"]
 {% endmermaid %}
 
 ---

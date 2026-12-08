@@ -1,5 +1,5 @@
 ---
-title: Ubuntu 常用开发软件全链路美化与效率对齐：VS Code / Cursor / tmux / Git Delta / fzf / Typora 一站式实战
+title: Ubuntu 开发软件美化实战：VS Code/Cursor/tmux/Delta/fzf/Typora
 date: 2026-12-04 11:05:00
 updated: 2026-12-04 14:15:00
 tags:
@@ -8,7 +8,7 @@ categories:
   - Linux 工具
 series: ubuntu-gnome
 series_index: 8
-description: Ubuntu 22.04 / 24.04 双机实测：以 Catppuccin Mocha + Fluent-round-Dark + Inter / HarmonyOS Sans SC / Sarasa 统一精修 VS Code、Cursor、零插件 tmux、git-delta、fzf/fd/zoxide、Typora、Guake 与 gedit。
+description: Ubuntu 22.04/24.04 双机实测：以 Catppuccin Mocha 统一精修 VS Code、Cursor、零插件 tmux、git-delta、fzf/fd/zoxide、Typora 与 Guake。
 cover: /img/ubuntu-gnome/06-devtools-cover.webp
 ---
 

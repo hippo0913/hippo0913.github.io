@@ -62,45 +62,12 @@ cover: /img/ubuntu-gnome/series-cover.webp
 
 {% mermaid %}
 flowchart TD
-    PWR["按下電源鍵"] --> GRUB["GRUB 開機選單：Tela 1080p 與調暗 baseline JPEG"]
-    GRUB --> PLY["Plymouth 開機動畫：原生極簡暗黑 bgrt"]
-    PLY --> GDM["GDM 登入介面：update-alternatives 掛載獨立 gresource"]
-
-    subgraph DESKTOP["第一層 · 桌面視覺骨架（#1）"]
-        SHELL["GNOME Shell 42 / 46（X11）+ Fluent-round-Dark"]
-        DOCK["Colloid-Dark 圖示 + Bibata-Modern-Ice 游標 + Dash to Dock"]
-        WALL["原生 XML 晝夜動態桌布（零背景程序）"]
-        BLUR["Blur my Shell 白名單毛玻璃 + Nautilus 實底修復"]
-        SHELL --- DOCK
-        WALL --> BLUR
-        SHELL --- BLUR
-    end
-
-    GDM --> SHELL
-
-    subgraph TEXT["第二層 · 文字渲染與輸入互動（#2）"]
-        FONT["fontconfig 強綁定：Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd"]
-        IME["fcitx5 + Rime（macOS-dark / 關閉 Preedit 防搶 Ctrl+C）"]
-        FONT --> IME
-    end
-
-    SHELL --> FONT
-
-    subgraph ECO["第三層 · 全端應用生態對齊（#3）"]
-        CLI["終端機套件：Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
-        QT5["Qt5 消除割裂：qt5ct + Fusion + 21 色槽 + 圓角 QSS"]
-        EDITOR["編輯器聯動：VS Code / Cursor（Catppuccin Mocha + 連字）"]
-        CHROME["Chrome 暗色一體化：離線腳本寫入 Classic 深色與字型"]
-    end
-
-    IME --> CLI
-    IME --> QT5
-    IME --> EDITOR
-    IME --> CHROME
-
-    LOCK["第四層 · 鎖定畫面閉環（#4）：unlockDialogBackground + Blur my Shell 鎖定畫面模糊"]
-    BLUR --> LOCK
-    LOCK -.->|"喚醒解鎖返回桌面"| SHELL
+    BOOT["啟動鏈路 (#4)<br/>GRUB → Plymouth → GDM"] --> SHELL["視覺骨架 (#1)<br/>GNOME + Fluent-Dark + Blur"]
+    SHELL --> TEXT["字型與輸入 (#2)<br/>fontconfig 強綁定 + fcitx5"]
+    TEXT --> CLI["終端機與編輯器 (#3/#5/#6)<br/>Zsh · Vim 9 · VS Code · tmux"]
+    TEXT --> GUI["Qt5 與瀏覽器 (#3)<br/>qt5ct Fusion · Chrome 暗色"]
+    SHELL --> LOCK["鎖定畫面 (#4)<br/>gdm-gresource + 鎖定模糊"]
+    LOCK -.->|"解鎖返回"| SHELL
 {% endmermaid %}
 
 ---

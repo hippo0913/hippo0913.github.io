@@ -190,10 +190,10 @@ AGY에서 `agy plugin disable <name>`을 실행하면 각 플러그인의 활성
 
 {% mermaid %}
 flowchart LR
-    REPO["프라이빗 백업 저장소 (3개 플러그인 동일 소스 전체 동기화)<br/>manifest.json: strip_keys += plugins"] --> DEV["개발 머신 (Desktop)<br/>plugins 전체 활성화 유지"]
-    REPO --> CLOUD["헤드리스 클라우드 호스트 (Linux)<br/>agy plugin disable chrome & jira"]
-    CLOUD --> PULL["매일 밤 sync.py pull 자동 복원<br/>로컬 plugins 및 hostname 보존"]
-    PULL --> VERIFY["새 세션에서 hippo-core만 로드<br/>불필요한 MCP / 데스크톱 Hook 오류 없음"]
+    REPO["비공개 백업 저장소<br/>strip_keys += plugins"] --> DEV["개발 머신 (Desktop)<br/>3개 플러그인 모두 활성"]
+    REPO --> CLOUD["헤드리스 클라우드 서버<br/>chrome·jira 비활성화"]
+    CLOUD --> PULL["매일 밤 sync.py pull<br/>로컬 plugins 설정 보존"]
+    PULL --> VERIFY["hippo-core만 로드<br/>데스크톱 Hook 에러 0건"]
 {% endmermaid %}
 
 헤드리스 클라우드 호스트에서 전체 사이클을 직접 검증했습니다.

@@ -218,14 +218,14 @@ AGY에는 `migrate-agent-settings` 스킬이 내장되어 있어 대화창에 "�
 
 {% mermaid %}
 flowchart TD
-    A["Step 1: 기존 도구 자산 읽기 전용 스캔<br/>Claude Code / Codex / Cursor / Gemini CLI"] --> B{"Step 2: 자산 유형별 분류"}
-    B -->|"MCP / Skills / Commands<br/>Subagents / Rules"| C["Step 3: 가역적 단일 플러그인 기록<br/>~/.gemini/config/plugins/migrated-settings/"]
-    B -->|"Claude plugins/<br/>Gemini extensions/"| D["네이티브 명령어로 직접 가져오기<br/>agy plugin import claude / gemini"]
-    B -->|"Hooks / Permissions<br/>Cursor DB 규칙 / 구형 SSE"| E["새 규격에 맞춰 수동 처리<br/>규칙 재작성 또는 mcp-remote 브리지"]
-    C --> F["Step 4: JSON 유효성 검증<br/>customization://migrated-settings 인계"]
-    F --> G{"MCP variables가 선언되었는가?"}
-    G -->|"예: 플러그인 기본 비활성화"| H["플러그인 페이지에서 변수 입력 후 수동 활성화"]
-    G -->|"아니오: 자동 로드"| I["다음 대화 턴부터 즉시 적용"]
+    A["1. 기존 도구 자산 읽기 전용 점검"] --> B{"2. 유형별 분류"}
+    B -- "MCP / Skills / Rules" --> C["가역 플러그인 생성<br/>plugins/migrated-settings/"]
+    B -- "Claude/Gemini 플러그인" --> D["네이티브 직접 가져오기<br/>agy plugin import"]
+    B -- "Hooks / Permissions" --> E["새 규약에 맞춰 수동 재작성"]
+    C --> F["JSON 검증 후 인도"]
+    F --> G{"MCP variables 포함?"}
+    G -- "예" --> H["변수 입력 후 수동 활성화"]
+    G -- "아니요" --> I["다음 세션부터 자동 적용"]
 {% endmermaid %}
 
 ### 3.2 4개 생태계 설정 파일 매핑 총정리

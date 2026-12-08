@@ -190,10 +190,10 @@ AGY で `agy plugin disable <name>` を実行すると、各プラグインの�
 
 {% mermaid %}
 flowchart LR
-    REPO["プライベートバックアップリポジトリ (3プラグインを同一ソースで同期)<br/>manifest.json: strip_keys += plugins"] --> DEV["開発マシン (Desktop)<br/>すべての plugins を有効維持"]
-    REPO --> CLOUD["デスクトップなしクラウドホスト (Linux)<br/>agy plugin disable chrome & jira"]
-    CLOUD --> PULL["毎晩の sync.py pull で自動復元<br/>ローカルの plugins と hostname を保持"]
-    PULL --> VERIFY["新規セッションは hippo-core のみロード<br/>不要な MCP / デスクトップ Hook エラーなし"]
+    REPO["プライベートバックアップ<br/>strip_keys += plugins"] --> DEV["開発マシン (Desktop)<br/>3プラグイン全有効"]
+    REPO --> CLOUD["ヘッドレスクラウド<br/>disable chrome & jira"]
+    CLOUD --> PULL["毎晩 sync.py pull<br/>ローカル plugins を保持"]
+    PULL --> VERIFY["hippo-core のみロード<br/>デスクトップ Hook エラーゼロ"]
 {% endmermaid %}
 
 デスクトップなしのクラウドホスト上で、一連のループを実測検証しました。

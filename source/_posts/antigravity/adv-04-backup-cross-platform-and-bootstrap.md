@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity-advanced
 series_index: 4
-description: 前三篇攒下一堆脚本、Hooks、Skills 和扩展后，怎么把 1.4 GB 的 ~/.gemini 浓缩成 1.1 MB 私有备份库？拆解白名单 sync.py、多机 JSON 字段合并、防泄密门禁、跨 macOS/Windows 脚本改造、Chrome 扩展固定 ID 与新机一键 init.sh。
+description: 把 1.4GB 的 ~/.gemini 浓缩成 1.1MB 私有备份库：拆解白名单 sync.py、多机合并、防泄密门禁、跨平台改造与新机一键 init.sh。
 cover: /img/antigravity/adv-04-cover.webp
 ---
 
@@ -69,15 +69,14 @@ cover: /img/antigravity/adv-04-cover.webp
 
 {% mermaid %}
 flowchart LR
-    LOC["本机文件<br/>~/.gemini · ~/.agents · ~/.agy-powerline"] --> EXP["sync.py export"]
-    EXP --> NORM["路径归一化<br/>$HOME → __HOME__<br/>node → __NODE__"]
-    NORM --> STRIP["strip_keys 剥离单机字段<br/>trustedWorkspaces / remoteControlHostname"]
-    STRIP --> CHK{"sync.py check<br/>防泄密 / 2MB 上限 / 禁文件名"}
-    CHK -- "命中异常" --> BLOCK["阻断提交 + 桌面告警"]
-    CHK -- "通过" --> GIT["私有 Git 仓库<br/>(ai-env-backup)"]
+    LOC["本机配置<br/>~/.gemini · ~/.agents"] --> EXP["sync.py export"]
+    EXP --> NORM["路径占位归一化<br/>__HOME__ / __NODE__"]
+    NORM --> STRIP["strip_keys 剥离单机字段"]
+    STRIP --> CHK{"sync.py check<br/>防泄密 / 2MB 上限"}
+    CHK -- "异常" --> BLOCK["阻断 + 桌面告警"]
+    CHK -- "通过" --> GIT["私有 Git 备份仓"]
     GIT --> RES["sync.py restore"]
-    RES --> MERGE["展开 __HOME__/__NODE__<br/>保留目标机已有单机字段"]
-    MERGE --> NEW["新机 / 其他设备"]
+    RES --> NEW["新机展开并合并单机字段"]
 {% endmermaid %}
 
 ### 1. 为什么必须做 JSON 字段级合并（`strip_keys`）

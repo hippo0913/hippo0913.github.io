@@ -3,29 +3,29 @@
   "lang": "zh-tw",
   "entries": {
     "antigravity/antigravity-advanced-series-index.md": {
-      "source_sha256": "324ec95125a9656537dca81923aaf143d17214b6db394dc3afbb7c3e17d802ac",
-      "target_sha256": "1f05cdbb63ff1a017e64b712a702d9c0a6d137100c49c1e51d337e3a6d62699b",
-      "synced_at": "2026-12-03T06:11:01Z"
+      "source_sha256": "e7affa339b40fdb397a877b4a4119dd9784b503e738943ae6f48be25de4af27a",
+      "target_sha256": "b077a75adb9fd57526c8c96b2d8fd195db066594afce16118624578aa3c08836",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/adv-01-agyr-launcher-isolation-and-notifications.md": {
-      "source_sha256": "1714915d2ded709d1d289a9706cab390e377d71cdfd999c081a3d95e8eee578f",
-      "target_sha256": "44e6749039eed26b6374448d87954dcb866f135b55afe72410f594b346607780",
-      "synced_at": "2026-12-03T06:11:01Z"
+      "source_sha256": "1e3e912ad82d5b4d6d484c9e05b0b224225b8b3cf9cf32a67d7eff95398ad16c",
+      "target_sha256": "0ed91583c75212601bae9397df82bdc61db71f022d9f13cf55fe4d8553db56f8",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group.md": {
-      "source_sha256": "bc75a1b453d8f7f305122b4020053f28a16dacd494fb3d0534d7b7b7df71eb51",
-      "target_sha256": "220f80e01ffc571fbf56a7cbfd0d88c5b9363235b4727245e594e63dc14931c6",
-      "synced_at": "2026-12-03T06:11:01Z"
+      "source_sha256": "2225a48d20284397c359147bb0623c81881c330e8143f109408d526a932d07db",
+      "target_sha256": "754252e5b2a2d2d0d3d687f86848dd31477d27064baead20513491af609a08fc",
+      "synced_at": "2026-12-08T05:58:33Z"
     },
     "antigravity/antigravity-series-index.md": {
-      "source_sha256": "131a78754138bc7fb99a4ad3de476cfd1bdd29d3759192690b9537f0aca7b87b",
-      "target_sha256": "8af809fb002ce05bc5a5addc05a75cda93ddae4b464e0db5f2719f5dfb1c63a9",
-      "synced_at": "2026-12-08T04:14:02Z"
+      "source_sha256": "6ae945dd20591d6532a8003431383c3e7da89bd3db3c2bb80cb192a088a8aa38",
+      "target_sha256": "5e19bce4989e2df113ee67833d100aca4b272b3594b470b8bdd6415b5243a03c",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "ai-tools/claude-code-advanced-series-index.md": {
-      "source_sha256": "3d6ce0547927813530a1381986fd05416ef9a8edd69fbfab769d422e409e2f98",
-      "target_sha256": "f87c10affa31fef41d97a698c54d245a9663a8b44045c8ededcaeb0cdc3c1a0b",
-      "synced_at": "2026-12-04T01:48:18Z"
+      "source_sha256": "9b108d27feb41663fcec2cdadf0551bdbb6f6b88382e2ef7a24c48ec7b774d98",
+      "target_sha256": "495e78662d6d00ede210244ae6350155cef61162798a414ecfe6ddff1b5f9c62",
+      "synced_at": "2026-12-08T05:29:03Z"
     },
     "ai-tools/claude-code-series-index.md": {
       "source_sha256": "c52d8312ff8024882e4cc7aef8ad81a7e31f8970259b33267c4d52d3d503cd7f",
@@ -33,14 +33,14 @@
       "synced_at": "2026-12-08T04:14:02Z"
     },
     "antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp.md": {
-      "source_sha256": "de0f788057da65d801dadba9b9f4bc4e2ebe400d2b5429a9eb0f0bddfd17408d",
-      "target_sha256": "77b4d67c28b17b806e774b85476d97f624c575797641cd71cf74730ac88cf583",
-      "synced_at": "2026-12-03T07:41:49Z"
+      "source_sha256": "78c6be4b38d9b31eab9c6216638857cc923ccdb0387f1fe1f59a50288660283f",
+      "target_sha256": "fd2c761bd906b0a55225db417a6577638ef688cf4e94ffb2c7637a9dbdf2fe9b",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/adv-04-backup-cross-platform-and-bootstrap.md": {
-      "source_sha256": "5afbd31c9043c663e7da72476fa9f4f0d184ff95daebfe82fc4777c51ef8ea47",
-      "target_sha256": "190faf2f88fc1e76de26eb03a6009698d5451efc60701af58c2924504da4ed76",
-      "synced_at": "2026-12-03T07:47:24Z"
+      "source_sha256": "99a7d3cb33c7c55271a8e883a9f900e0a7ccd727448b0957f8759c9885f9a211",
+      "target_sha256": "1b1f6a44ba17549b8ed358f43eca676cb467af31a675b784e59919a29d69e1b1",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state.md": {
       "source_sha256": "c5c6784665a0dcc67f038c4afbe783a3d461385a9a22e9c04a597feee16b8e3e",
@@ -48,24 +48,24 @@
       "synced_at": "2026-12-03T07:47:24Z"
     },
     "antigravity/adv-06-stop-hook-quality-gate-and-three-plugin-architecture.md": {
-      "source_sha256": "a7a511c99dc99890b210411bc94bd7cd51f71a757a812d23f014fede93156617",
-      "target_sha256": "79b0dcfe518cbb8a8d0801e0b111dbeb04810c642e7a876558dcdb3fa4a19424",
-      "synced_at": "2026-12-03T07:47:24Z"
+      "source_sha256": "e48bd12dd3b885e2e36acd2e0df902465f4432764ca200e568b0362b6250a08e",
+      "target_sha256": "ed21aef4da83903f9ac1bbbda7db080a5dd4248aa38f81e1fa393c81412460dc",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/01-antigravity-overview-and-architecture.md": {
-      "source_sha256": "2f83ed2b783ac146d7ca2bdf69deca6236a0f36b107378a66863c4ee25b6cd1e",
-      "target_sha256": "402d1d74d1e97118abf344021617e908980d8628e71d28f416d764da9092f56f",
-      "synced_at": "2026-12-07T11:32:26Z"
+      "source_sha256": "085e5152b1e23689d4ba98fcea131bc7f54d18bfd8123152caab50f7bf811ccf",
+      "target_sha256": "bc7bd7ebcbea85069c6c092933fddee2f76ed712e2bd687d8cab2273dadce764",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/02-agy-cli-daily-workflow.md": {
-      "source_sha256": "2f9c4f31f226214f5ca33f41da00c017541d910b77a81aa1a04ce3f258c8f7a5",
-      "target_sha256": "b05b89caab18f53385fd09d5997b65d428140db456a1ef1f506f78e5b270197e",
-      "synced_at": "2026-12-07T11:32:26Z"
+      "source_sha256": "b0cd8dc093ac7649c488bdb47ea1dbcb5d47cd287d43c3002671d7e1b1c8628d",
+      "target_sha256": "828e58eaa9780d50d14e05a40b0478051b0abdc21ede23f6e00e2cc50807896c",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/03-models-thinking-and-context-budget.md": {
-      "source_sha256": "b707929f9c496448d42a38a312fe0bc031038b6fd4d8d86d1a9c4427ec4c2bd6",
-      "target_sha256": "982f012eb9b89f66a7add159d8a78452d638b82968b6a3a61132e627f5a1282e",
-      "synced_at": "2026-12-03T07:58:22Z"
+      "source_sha256": "775ad99679988841f460e625d6ee49cb0d278db2d3303157928a304acd331625",
+      "target_sha256": "c182ea0137434c6257826d3fa074c9962ac422c3f008f9ddb8313add55a5aaa8",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/04-core-workflow-slash-commands.md": {
       "source_sha256": "8b2cf4f2673e6f77c42e1a3a152c2d3e7e2e8023035962b5374bf4008963facb",
@@ -73,34 +73,34 @@
       "synced_at": "2026-12-03T07:58:22Z"
     },
     "antigravity/05-rules-agents-md-and-budget.md": {
-      "source_sha256": "fd829197272eed64373016eba1923cfafa10caaf7558c8f460db60cdd996a845",
-      "target_sha256": "68e7f3669ab2c778fb83571bc12986f4a176decd445edfa80acf9e5322ce86b3",
-      "synced_at": "2026-12-03T08:03:30Z"
+      "source_sha256": "17926faef8d8677c7e44cb5cbea59225e8b19c82f8d9cb4e47c5a0afe245f5ec",
+      "target_sha256": "1ca31581adfb43e56bf26596677c09fe96faf66b902e43b9f23456f2947a440e",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/06-skills-progressive-disclosure-and-runbooks.md": {
-      "source_sha256": "1e2fd47f0dd454c149720f6993dc4bb4be2824683d7269cf050f65ba969e8e62",
-      "target_sha256": "65015056fc3b7cc9a38fa9ad17a49ad6ead312e90493a09c94a343d1234d6a32",
-      "synced_at": "2026-12-03T08:03:30Z"
+      "source_sha256": "f7f2f3db0450f64b37241c4be8cfa7000f3bf542797a85d8e7d83a516a165cb2",
+      "target_sha256": "542e52f1a5e3f58a59e8bf82b9bc25b77ccb3c951819caa906ca19be8f8c4df3",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/07-hooks-lifecycle-interception-and-overwrite.md": {
-      "source_sha256": "c83cec1eebd831e859a4105c5b9db14fa014db8715a5bf179112c2326bcddc20",
-      "target_sha256": "8ca74fa3f4d675647d68abdcd87aa1cfbd55e06701549c3c23d4d860522d1f75",
-      "synced_at": "2026-12-03T08:08:58Z"
+      "source_sha256": "8cfd1e5b60f8f0a7a2a0c94d5386daed1f4fc49af2f13ed408f373e75c9dc3e8",
+      "target_sha256": "e4d59b16d178a9f15fc7e0051a1496c1157857bc1adbea0cf4cd0c3ff09f1067",
+      "synced_at": "2026-12-08T05:58:33Z"
     },
     "antigravity/08-mcp-servers-and-mcp-apps-ui.md": {
-      "source_sha256": "70a7573784e56b5e8ccd3c9949533d7449f049b215f07db6cba1b7e2c0df1ef7",
-      "target_sha256": "213ef42de8fcdd0d812bcaaa19441cdd788549028c6184d2746804ca9c90336c",
-      "synced_at": "2026-12-03T08:08:58Z"
+      "source_sha256": "96b16afa4fe805a3eae05386d2b74ad2902dc4f9b20258c93c8c445fd2a01053",
+      "target_sha256": "41bebf64fe698a8196625bfcedf515979531a753a7702c925c2788b0e5ae5929",
+      "synced_at": "2026-12-08T05:58:33Z"
     },
     "antigravity/09-plugins-marketplace-and-team-sharing.md": {
-      "source_sha256": "b573259cc1e9bf4e75e279191c682ab12a9d629db5aa11c811c6a70f6f068d63",
-      "target_sha256": "b7960559e35447ced2128c9f51497209ee974ae32f7b445e7ae36087802dc16a",
-      "synced_at": "2026-12-03T08:13:57Z"
+      "source_sha256": "b1dee63953c6c55326e54ac0d2c528e7168ac65f3ec9f712f7c13e7cf6afbf15",
+      "target_sha256": "345986408c8582e201c271568c1236d075ddea96c290f0e5672f7ffe74e9ace1",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/10-multi-agent-subagents-swarm-and-workflows.md": {
-      "source_sha256": "4ad8e69a80a05fe336c34031fbbe5fbcba5e572d0f7186e21e46901b3632c640",
-      "target_sha256": "ae0d837f3ae2e665b3843dd3ae4b07738cd141e5a1682bdb067a0768ef394044",
-      "synced_at": "2026-12-03T08:13:57Z"
+      "source_sha256": "b4988294123f96c581dcdb0e2f03d039e31902ca22e7a47e772318013c5540d8",
+      "target_sha256": "bb1f0289cdffc238c2d78b42a80a1f64be30cb0a4281faa8dea7f0f945a4bb8d",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/11-sidecars-schedule-and-automations.md": {
       "source_sha256": "b05d2c56ee9748e40e5e1ce4c82a841074800ffe5535d095acaabdced6176971",
@@ -108,24 +108,24 @@
       "synced_at": "2026-12-03T08:18:16Z"
     },
     "antigravity/12-antigravity-desktop-and-remote-control.md": {
-      "source_sha256": "7cf80d37c86b9224de8671b37cab54b378dea2ede26fcc792eb50b6c8e6e2c14",
-      "target_sha256": "be67f4dda6507570d05f401ed56392a17407e4c663d56586b35e09b2883e82ea",
-      "synced_at": "2026-12-03T08:18:16Z"
+      "source_sha256": "cdc1b0c3190ef03331c258a9dcd6185af746952b657a964f19c053ecbdba8b32",
+      "target_sha256": "add2068ce71098fe0c8918abad22a920e48c8f64bac6b7d669dbea659803811c",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/13-ide-editor-extensions-and-browser-automation.md": {
-      "source_sha256": "cf9fbfecbc61eda49cfb0ad2a8c10a17f99c853e184237124ece1b4c48a08638",
-      "target_sha256": "b9a99e7a8c69da48855aca89bb183810e32b29a1a99414733c5ef81198822e46",
-      "synced_at": "2026-12-07T11:32:26Z"
+      "source_sha256": "be5a6872c7ab1af77f88d4761cfcb01f5fc756c22f8a0650cd6d4caf583d9a7d",
+      "target_sha256": "486cc85f3e26788163ff1f322a9b378cfa2a7b5b727ca4b82efa55291662af5f",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "antigravity/14-permissions-sandbox-and-enterprise-governance.md": {
-      "source_sha256": "3b264040225c014e015b256b895e0dc8579c0584bf114bbf90784bda38379723",
-      "target_sha256": "08de44e0090af8d8b82dbf3a1a389e708e474bb75733399da45a6f5cc7beb7bb",
-      "synced_at": "2026-12-03T08:22:37Z"
+      "source_sha256": "9a054a57d70d5bf1d47dc82b41cbec9c93a47253c3eca7d8af6c9d951ea23aab",
+      "target_sha256": "0b356ba192717c17aac4f112ace2347c535a346458c4aa8986abfc8e3a1e2941",
+      "synced_at": "2026-12-08T05:58:33Z"
     },
     "antigravity/15-python-sdk-and-claude-code-migration.md": {
-      "source_sha256": "bbf0f7ecbaaed5c1e3cda2f4aba095a8d466b011ff432fa29960d2cd8afb6992",
-      "target_sha256": "f8a34a2045737824c778a272f73ffe69df96e63132f93ba62a7d107ac82cb93e",
-      "synced_at": "2026-12-03T11:21:20Z"
+      "source_sha256": "17df58d84bcb318b862ccbd9d5f0ac7360537c50a0c77c5d879c3478baf71da2",
+      "target_sha256": "4c8e1a9a8b7e85ce384316479a1174b468ec44d1c303badd2420830eccb9516c",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "ai-tools/claude-code-pitfalls-common-mistakes.md": {
       "source_sha256": "7268d67bbe0792ef1643c4e0b3f6e9cc13ef2d2a4a9b4e7fb94d4e54c58bb0b8",
@@ -353,19 +353,19 @@
       "synced_at": "2026-12-04T04:13:49Z"
     },
     "linux-tools/ubuntu-gnome/ubuntu-gnome-series-index.md": {
-      "source_sha256": "2a19d2183f168fed1fb46d3ea4c96d7c169df0ca7b02cb1c75c23721ce66f7cf",
-      "target_sha256": "d6bfa7952426a4732e402dc96c0896bf2b54150baba52bf76afc710ac3fac90e",
-      "synced_at": "2026-12-04T06:15:08Z"
+      "source_sha256": "e314cecd4e7166ad257fe822f1cbeed53314fa6505eb2810bfd4a779ae4769b1",
+      "target_sha256": "13dd2f55cc36b7a65feab35769b1624d2d5313c0fe1cd1469f49caad584f2225",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur.md": {
-      "source_sha256": "d090110ef75b95685b4063b2c7ab8a2a88a92fc6243e85b332c03ac49caf1e55",
-      "target_sha256": "32f00277142bf09b996bfd78ce094feb546d76897e2474e0c92ccbdaddb071c0",
-      "synced_at": "2026-12-04T03:33:33Z"
+      "source_sha256": "f6037b8ec543e3f948a5b248e81f1e600f780e68acd6392bcce59ac5214126df",
+      "target_sha256": "6bd0aaf5cff1ea2a6232f6c5e9d1776b854a5c1e0cc6e4be126f5251fcc5ef7f",
+      "synced_at": "2026-12-08T05:58:33Z"
     },
     "linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts.md": {
-      "source_sha256": "d1f2ad6a35fd67718346d4a7bd568e768815c4584a7c795563c66ac6ddc567e3",
-      "target_sha256": "8803140587b7456471f68e3a5ebe49112add26a89fec53d6703878704b403fa4",
-      "synced_at": "2026-12-04T03:33:33Z"
+      "source_sha256": "86218eea567c5e75c5020b95136f664d43524de9481cb742a87e15e19c63fcb9",
+      "target_sha256": "646ba94465597aff430877e3b67755e8c0904d633bffed1b58c7e9fbb9c2c00a",
+      "synced_at": "2026-12-08T06:06:56Z"
     },
     "linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification.md": {
       "source_sha256": "f699869127f42d55641ec29efc687562597ab71f70e3836bdf1d54585def5902",
@@ -383,19 +383,29 @@
       "synced_at": "2026-12-04T03:33:33Z"
     },
     "linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora.md": {
-      "source_sha256": "f6db6aa3ceccd40da56d8f00b4ca949154cfd954cbc93c2b051f6fd635e4d943",
+      "source_sha256": "ef7e6d341bb73a1899db3b2aa904e6cadf1a9a8b92276005cac780d38451412c",
       "target_sha256": "6222218df2f73dffb573584ec56e3a415516c10a7166309b5e432b0a56e129cb",
-      "synced_at": "2026-12-04T06:15:08Z"
+      "synced_at": "2026-12-08T05:58:33Z"
     },
     "antigravity/antigravity-faq-install-fork-browser-troubleshooting.md": {
-      "source_sha256": "bd47717437a54c8ff5cba14a35b6acaa435c7a5c7bd92f2013b293f03e0fc7c2",
-      "target_sha256": "aa9361af0c963419e32ae8f4e296909ac72d72b0fd779c3c93b573e331e5c380",
-      "synced_at": "2026-12-08T04:14:02Z"
+      "source_sha256": "e116751ad62406299edf9d1bb7379f7c1bbf4b22e9b0c029735d48dbf3e7215a",
+      "target_sha256": "4a6c7375c53da02c85efb5d99f5f6ebf93082aadb81ef3290facdeef925872c3",
+      "synced_at": "2026-12-08T05:58:33Z"
     },
     "antigravity/antigravity-vs-claude-code-selection-and-coexistence.md": {
-      "source_sha256": "cee692e1763de6246acef09a976e7a6161a05732d2fada49e5b8294b468fa102",
-      "target_sha256": "6ffb6c9c4631525cb8e026961242bb77e8298497eef88c3f1cbf4778d2e75ee7",
-      "synced_at": "2026-12-08T04:14:02Z"
+      "source_sha256": "585c4cbf6b6f534def182b3427072d6f96a08c19352c51738225e0f14e97b8d5",
+      "target_sha256": "6c1a2e5e5e535ed7a2bc2c0c97de07cc1160d2f5f9e46590db7ab6e5043da349",
+      "synced_at": "2026-12-08T06:06:56Z"
+    },
+    "ai-tools/claude-code-faq-troubleshooting-cheatsheet.md": {
+      "source_sha256": "fb3c3e7a682c584eb91f62d6b9cf64f47a1b203cd168ba4b8bc452546bc64b8c",
+      "target_sha256": "544df171bc0891d9a8d04ffd7ce427a3364777bb875619b4dbd967ff6e555733",
+      "synced_at": "2026-12-08T05:58:33Z"
+    },
+    "ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture.md": {
+      "source_sha256": "9c799126df9d26d5d616b87b0a47a4a2dc9aa434413d3e72ea9abd7f89c22b62",
+      "target_sha256": "9822a9cb77f84aafb9f0038f41227cc18780856e3f70bedf0158a359960e93a1",
+      "synced_at": "2026-12-08T05:58:33Z"
     }
   }
 }

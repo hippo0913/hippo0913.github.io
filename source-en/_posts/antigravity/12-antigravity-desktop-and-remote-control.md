@@ -141,12 +141,12 @@ Here is the end-to-end connection path:
 
 {% mermaid %}
 flowchart LR
-    M["Phone / Remote Browser<br/>antigravity.google.com"] <-->|"Google Account Auth<br/>Encrypted Relay Tunnel"| R["Google Encrypted Relay<br/>No VPN / No Port Forwarding"]
-    R <-->|"Outbound Persistent Connection"| H["Host Runtime<br/>Antigravity 2.0 App or<br/>antigravity-cli-daemon.service"]
-    H --> F["Local Filesystem & Uncommitted Git Branches"]
-    H --> E["Local .env Secrets & Private Dependency Caches"]
-    H --> I["Corporate Intranet Services / Database Access"]
-    H --> P["Local 127.0.0.1 Preview Ports"]
+    M["Phone / Browser<br/>antigravity.google.com"] <-->|"OAuth + TLS tunnel"| R["Google Encrypted Relay<br/>No VPN / port forward"]
+    R <-->|"Outbound long-lived"| H["Host Runtime<br/>2.0 App / cli-daemon"]
+    H --> F["Local code & Git branch"]
+    H --> E["Local .env & caches"]
+    H --> I["Intranet / DB services"]
+    H --> P["127.0.0.1 local ports"]
 {% endmermaid %}
 
 Because execution stays on your own host machine, you get three advantages cloud containers cannot easily replicate:

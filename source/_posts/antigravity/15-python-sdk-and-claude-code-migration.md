@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 15
-description: 拆解 google-antigravity Python SDK 的异步上下文管理、CapabilitiesConfig 权限开关与 thoughts/tool_calls 流式监听，并给出从 Claude Code、Cursor、Codex、Gemini CLI 无痛迁移到 AGY 的完整实操清单。
+description: 拆解 google-antigravity Python SDK 异步控制与流式监听，并给出从 Claude Code、Cursor、Codex 迁移到 AGY 的实操清单。
 cover: /img/antigravity/15-sdk-migration-cover.webp
 ---
 
@@ -218,14 +218,14 @@ AGY 内置了 `migrate-agent-settings` 技能，直接在对话里告诉它“�
 
 {% mermaid %}
 flowchart TD
-    A["Step 1: 只读盘点旧工具资产<br/>Claude Code / Codex / Cursor / Gemini CLI"] --> B{"Step 2: 按资产类型分流"}
-    B -->|"MCP / Skills / Commands<br/>Subagents / Rules"| C["Step 3: 写入可逆单插件<br/>~/.gemini/config/plugins/migrated-settings/"]
-    B -->|"Claude plugins/<br/>Gemini extensions/"| D["使用原生命令直导<br/>agy plugin import claude / gemini"]
-    B -->|"Hooks / Permissions<br/>Cursor DB 规则 / 旧 SSE"| E["人工按新契约处理<br/>重写规则或 mcp-remote 桥接"]
-    C --> F["Step 4: 校验 JSON 合法性<br/>交付 customization://migrated-settings"]
-    F --> G{"是否声明了 MCP variables?"}
-    G -->|"是: 插件默认禁用"| H["在插件页填完变量后手动启用"]
-    G -->|"否: 自动加载"| I["下一轮对话直接生效"]
+    A["1. 只读盘点旧工具资产"] --> B{"2. 按类型分流"}
+    B -- "MCP / Skills / Rules" --> C["写入可逆插件<br/>plugins/migrated-settings/"]
+    B -- "Claude/Gemini 插件" --> D["原生直导<br/>agy plugin import"]
+    B -- "Hooks / Permissions" --> E["按新契约人工重写"]
+    C --> F["校验 JSON 并交付"]
+    F --> G{"含 MCP variables?"}
+    G -- "是" --> H["填完变量后手动启用"]
+    G -- "否" --> I["下轮会话自动生效"]
 {% endmermaid %}
 
 ### 3.2 四生态配置文件映射总表

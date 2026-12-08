@@ -35,12 +35,11 @@ cover: /img/antigravity/adv-series-cover.webp
 
 {% mermaid %}
 flowchart LR
-    IDX["#0 エンジニアリング実践 目次"] --> P1["#1 ラッパー、セッション分離と状態通知<br/>agyr / agy-pick / agy-project / title"]
-    P1 --> P2["#2 MCP 遅延起動プロキシと Chrome タブグループ<br/>lazy stdio proxy / MV3 拡張機能"]
-    P2 --> P3["#3 プロジェクト .agent/ 分離、デュアル Hooks と読み取り専用プラグイン<br/>AST ブロック / K3s DB & Redis MCP"]
-    P3 --> P4["#4 ローカル環境バックアップ、クロスプラットフォーム対応と初期構築<br/>sync.py / init.sh / systemd timer"]
-    P4 --> P5["#5 マルチセッション並行 Chrome 制御と第6の状態色<br/>CDP targetId 分離 / デスクトップ排他ロック / 🟠"]
-    P5 --> P6["#6 超高速 Stop ゲートと3プラグインのホスト別オンオフ<br/>Stop 無限ループ防止 / 3プラグイン / strip_keys"]
+    P1["#1 ラッパーと5色通知<br/>agyr / agy-pick"] --> P2["#2 MCP 遅延起動とタブグループ<br/>stdio proxy / MV3"]
+    P2 --> P3["#3 分離・両Hooks・読取専用<br/>AST Hook / K3s MCP"]
+    P3 --> P4["#4 バックアップと初期構築<br/>sync.py / init.sh"]
+    P4 --> P5["#5 マルチ Chrome 隔離<br/>targetId / 排他ロック / 🟠"]
+    P5 --> P6["#6 超高速ゲートと3分割<br/>Stop Hook / strip_keys"]
 {% endmermaid %}
 
 ---

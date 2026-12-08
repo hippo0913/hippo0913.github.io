@@ -49,21 +49,16 @@ cover: /img/antigravity/adv-01-cover.webp
 
 {% mermaid %}
 flowchart TD
-    IN["终端敲 agyr [args...]"] --> SSH{"检测到 SSH_* 且本机 D-Bus 可用?"}
-    SSH -- "是" --> UNSET["子进程 env -u SSH_* 复用桌面 Keyring"]
-    SSH -- "否" --> RAW["直接调用 command agy"]
-    UNSET --> TTY{"交互终端且无参 / 仅 -r?"}
-    RAW --> TTY
-    TTY -- "无参" --> PICK1["agy-pick.py --new-first<br/>+ 新建会话排第一"]
-    TTY -- "仅 -r / --resume" --> PICK2["agy-pick.py<br/>最近历史排第一"]
-    TTY -- "其他参数" --> SUB
-    PICK1 --> SUB{"是否子命令或 -h/-v?"}
-    PICK2 --> SUB
-    SUB -- "是 (mcp/plugin/models...)" --> PASS["原样透传，不加会话参数"]
-    SUB -- "否" --> HAS{"已传 --project / -r / -c?"}
-    HAS -- "是" --> EXEC["执行 agy"]
-    HAS -- "否" --> PROJ["agy-project.py 推导并懒建 Project JSON<br/>追加 --project <slug>"]
-    PROJ --> EXEC
+    IN["agyr [args...]"] --> SSH{"SSH_* 且本机 D-Bus 可用?"}
+    SSH -- "是" --> UNSET["env -u SSH_* 复用 Keyring"]
+    SSH -- "否" --> TTY{"无参或仅 -r?"}
+    UNSET --> TTY
+    TTY -- "无参 / -r" --> PICK["agy-pick.py 选会话"]
+    TTY -- "其他参数" --> SUB{"子命令或 -h/-v?"}
+    PICK --> SUB
+    SUB -- "是" --> PASS["原样透传 command agy"]
+    SUB -- "否" --> PROJ["agy-project.py 补 --project"]
+    PROJ --> EXEC["exec agy"]
 {% endmermaid %}
 
 ### 1. SSH 下复用本机已解锁的桌面 Keyring

@@ -96,22 +96,20 @@ Cuando dudes dónde encaja un requisito concreto, recorre este diagrama de decis
 
 {% mermaid %}
 flowchart LR
-    Q0["Quieres añadir una regla o capacidad"] --> Q1{"¿Debe aplicarse al 100% de forma obligatoria<br/>sin depender del criterio del modelo?"}
-    Q1 -- "Sí" --> A_HOOK["Hooks<br/>(hooks.json)"]
-    Q1 -- "No" --> Q2{"¿Debe cumplirse en cada conversación?"}
-    Q2 -- "Sí" --> A_RULE["Rules<br/>(AGENTS.md / GEMINI.md)"]
-    Q2 -- "No" --> Q3{"¿Es un procedimiento (SOP) solo para tareas específicas?"}
-    Q3 -- "Sí" --> A_SKILL["Skills<br/>(SKILL.md)"]
-    Q3 -- "No" --> Q4{"¿Necesitas conectar servicios o herramientas externas?"}
-    Q4 -- "Sí" --> A_MCP["MCP Servers<br/>(mcp_config.json)"]
-    Q4 -- "No" --> Q5{"¿Requiere aislar el contexto o trabajar en paralelo?"}
-    Q5 -- "Sí" --> A_MULTI["Subagents / Swarm<br/>/ run_workflow"]
-    Q5 -- "No" --> A_BASE["Conversación directa + /plan"]
+    Q0["Personalización"] --> Q1{"¿Bloqueo estricto?"}
+    Q1 -- "Sí" --> A_HOOK["Hooks<br/>hooks.json"]
+    Q1 -- "No" --> Q2{"¿Siempre activa?"}
+    Q2 -- "Sí" --> A_RULE["Rules<br/>AGENTS.md"]
+    Q2 -- "No" --> Q3{"¿Flujo / herramienta externa?"}
+    Q3 -- "Flujo SOP" --> A_SKILL["Skills<br/>SKILL.md"]
+    Q3 -- "Servicio externo" --> A_MCP["MCP<br/>mcp_config.json"]
+    Q3 -- "Aislamiento paralelo" --> A_MULTI["Subagents / Swarm"]
+    Q3 -- "Tarea puntual" --> A_BASE["Chat directo + /plan"]
 
-    A_HOOK -. "Uso compartido en equipo" .-> A_PLUGIN["Empaquetar como Plugin<br/>+ skills.json / plugins.json"]
-    A_RULE -. "Uso compartido en equipo" .-> A_PLUGIN
-    A_SKILL -. "Uso compartido en equipo" .-> A_PLUGIN
-    A_MCP -. "Uso compartido en equipo" .-> A_PLUGIN
+    A_HOOK -.->|"Paquete equipo"| A_PLUGIN["Plugin"]
+    A_RULE -.-> A_PLUGIN
+    A_SKILL -.-> A_PLUGIN
+    A_MCP -.-> A_PLUGIN
 {% endmermaid %}
 
 **Criterio práctico para empezar**: durante la primera semana te basta con **Rules (un `AGENTS.md` breve y claro)**; cuando te veas repitiendo el mismo procedimiento más de tres veces, extráelo a un **Skill**; y reserva los **Hooks** para reglas que el modelo tienda a olvidar o restricciones estrictas como impedir borrados destructivos o envíos no autorizados. No hace falta abordar Plugins ni orquestación multi-agente el primer día.

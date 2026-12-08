@@ -1,5 +1,5 @@
 ---
-title: Google Antigravity（AGY）高频实战 FAQ：安装登录、/fork 分叉会话、Browser Extension 与多会话避坑速查
+title: Google Antigravity（AGY）实战 FAQ：安装、/fork 与浏览器扩展避坑速查
 date: 2026-12-07 19:30:00
 updated: 2026-12-07 19:30:00
 tags:
@@ -8,7 +8,7 @@ tags:
   - 工作流与入门
 categories:
   - Antigravity 实战
-description: 一篇速查 Google Antigravity（AGY）最高频的 6 类实操问题：AGY 是什么与安装登录、/fork 分叉会话与 /rewind 区别、Antigravity IDE 浏览器扩展与 /browser 自动化怎么选、编辑器扩展接入、Python SDK 边界，以及与 Claude Code 的选型对照。
+description: 速查 Google Antigravity（AGY）6 大高频问题：安装登录、/fork 与 /rewind 区别、浏览器与编辑器扩展选型、Python SDK 边界及 Claude Code 对照。
 cover: /img/antigravity/faq-troubleshooting-cover.webp
 ---
 
@@ -190,7 +190,7 @@ agy -p "检查 git diff 中的潜在空指针风险，返回风险列表" \
 | **多 Agent 编排** | Subagents / Agent Teams | Subagents + `/swarm` + `run_workflow`（Python 编排） | 复杂批量扇出任务直接用 `run_workflow` 代码编排更稳 |
 | **定时与远程控制** | Scheduled Tasks / Remote Control | 2.0 Scheduled Tasks + `agy remote-control` | Linux 下可托管为 `systemd` 用户服务常驻 |
 
-如果你正在评估两套工具的深度选型、配额分工以及同一仓库下 `AGENTS.md` + `CLAUDE.md` 零冲突共存，可以直接看这篇专题：[Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南](/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/)；也可以对照翻阅本站的 [Claude Code 完整指南系列（32 篇）](/2026/03/12/ai-tools/claude-code-series-index/) 与 [Google Antigravity 实战系列（15 篇）](/2026/11/28/antigravity/antigravity-series-index/)。
+如果你正在评估两套工具的深度选型、配额分工以及同一仓库下 `AGENTS.md` + `CLAUDE.md` 零冲突共存，可以直接看这两篇配套专题：[Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南](/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) 与 [一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构](/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)；想速查 Claude Code 侧常见报错可直接看对标篇 [Claude Code 高频故障排查 FAQ](/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)，或对照翻阅本站的 [Claude Code 完整指南系列（32 篇）](/2026/03/12/ai-tools/claude-code-series-index/) 与 [Google Antigravity 实战系列（15 篇）](/2026/11/28/antigravity/antigravity-series-index/)。
 
 ---
 

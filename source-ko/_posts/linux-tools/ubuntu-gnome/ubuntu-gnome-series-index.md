@@ -62,45 +62,12 @@ cover: /img/ubuntu-gnome/series-cover.webp
 
 {% mermaid %}
 flowchart TD
-    PWR["전원 버튼 누름"] --> GRUB["GRUB 부팅 메뉴: Tela 1080p 및 밝기 낮춘 baseline JPEG"]
-    GRUB --> PLY["Plymouth 부팅 애니메이션: 네이티브 미니멀 다크 bgrt"]
-    PLY --> GDM["GDM 로그인 화면: update-alternatives로 독립 gresource 마운트"]
-
-    subgraph DESKTOP["1계층 · 데스크톱 시각 골격 (#1)"]
-        SHELL["GNOME Shell 42 / 46 (X11) + Fluent-round-Dark"]
-        DOCK["Colloid-Dark 아이콘 + Bibata-Modern-Ice 커서 + Dash to Dock"]
-        WALL["네이티브 XML 주야간 다이내믹 배경화면 (백그라운드 프로세스 없음)"]
-        BLUR["Blur my Shell 화이트리스트 블러 + Nautilus 단색 배경 수정"]
-        SHELL --- DOCK
-        WALL --> BLUR
-        SHELL --- BLUR
-    end
-
-    GDM --> SHELL
-
-    subgraph TEXT["2계층 · 텍스트 렌더링 및 입력 인터랙션 (#2)"]
-        FONT["fontconfig 강제 바인딩: Inter + HarmonyOS Sans SC + Sarasa Term SC Nerd"]
-        IME["fcitx5 + Rime (macOS-dark / Preedit 비활성화로 Ctrl+C 충돌 방지)"]
-        FONT --> IME
-    end
-
-    SHELL --> FONT
-
-    subgraph ECO["3계층 · 풀스택 앱 생태계 정렬 (#3)"]
-        CLI["터미널 도구: Zsh + P10k + Terminator + eza / bat / btop / fastfetch"]
-        QT5["Qt5 이질감 해소: qt5ct + Fusion + 21색 팔레트 + 둥근 모서리 QSS"]
-        EDITOR["에디터 연동: VS Code / Cursor (Catppuccin Mocha + 합자)"]
-        CHROME["Chrome 다크 통합: 오프라인 스크립트로 Classic 다크 및 폰트 기록"]
-    end
-
-    IME --> CLI
-    IME --> QT5
-    IME --> EDITOR
-    IME --> CHROME
-
-    LOCK["4계층 · 잠금 화면 루프 (#4): unlockDialogBackground + Blur my Shell 잠금 화면 블러"]
-    BLUR --> LOCK
-    LOCK -.->|"절전 해제 및 잠금 해제로 데스크톱 복귀"| SHELL
+    BOOT["부팅 체인 (#4)<br/>GRUB → Plymouth → GDM"] --> SHELL["시각 골격 (#1)<br/>GNOME + Fluent-Dark + Blur"]
+    SHELL --> TEXT["폰트 및 입력 (#2)<br/>fontconfig 강제 바인딩 + fcitx5"]
+    TEXT --> CLI["터미널 및 에디터 (#3/#5/#6)<br/>Zsh · Vim 9 · VS Code · tmux"]
+    TEXT --> GUI["Qt5 및 브라우저 (#3)<br/>qt5ct Fusion · Chrome 다크"]
+    SHELL --> LOCK["잠금 화면 루프 (#4)<br/>gdm-gresource + 잠금 화면 블러"]
+    LOCK -.->|"잠금 해제 복귀"| SHELL
 {% endmermaid %}
 
 ---

@@ -1,7 +1,7 @@
 ---
 title: Claude Code 實戰進階 · 目錄
 date: 2026-04-07 10:00:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-08 14:00:00
 tags:
   - Claude Code
   - 工程化實戰
@@ -63,6 +63,14 @@ cover: /img/covers/claude-practice.webp
 |---|------|------|
 | 11 | [一文搞懂 RAG：讓 AI 擁有「記憶外掛」的技術原理](/zh-tw/2026/04/07/ai-tools/what-is-rag/) | 拆解 RAG 原理與 Contextual Retrieval，深入對比為什麼 Claude Code 更偏向 `grep`/`glob` + 上下文工程而非傳統向量 RAG。 |
 
+### 高頻速查與跨工具架構
+
+| 主題 | 文章 | 簡介 |
+|---|------|------|
+| FAQ | [Claude Code 高頻故障排除 FAQ：認證、MCP、Hooks 與上下文速查](/zh-tw/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/) | 按「症狀 → 一句話結論 → 排查指令」涵蓋 6 大高頻報錯，30 秒定位止血。 |
+| 跨工具 | [一套規範驅動雙工具：AGENTS.md、Skills 與 MCP 跨工具複用架構](/zh-tw/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/) | 用單一事實源（SSOT）架構讓同一份規則、Skills、雙協定 Hooks 與 MCP 同時驅動 Claude Code 與 Antigravity。 |
+| 選型 | [Google Antigravity（AGY）vs Claude Code 實戰選型與雙工具協作指南](/zh-tw/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) | 8 維對比、決策樹與 3 套雙工具協同高收益打法。 |
+
 ---
 
-*最後更新：2026-12-03*
+*最後更新：2026-12-08*

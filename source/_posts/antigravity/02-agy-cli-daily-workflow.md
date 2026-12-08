@@ -139,14 +139,11 @@ agy --settings ./ci-agy-settings.json -p "检查当前分支改动"
 按下面这条路径选组合，基本不会踩空：
 
 {% mermaid %}
-flowchart TD
-    T["接到一个开发任务"] --> Q1{"改动超过 3 个文件<br/>或需求还没完全对齐？"}
-    Q1 -- "是" --> P["--mode plan + --effort high/xhigh<br/>先读代码出方案，人工确认后再切执行"]
-    Q1 -- "否" --> Q2{"需要排查复杂 Bug<br/>或理清底层链路？"}
-    Q2 -- "是" --> D["--mode auto + --effort high<br/>沙盒内自动跑命令复现并定位"]
-    Q2 -- "否" --> Q3{"只想让它改文件<br/>命令由我把关？"}
-    Q3 -- "是" --> E["--mode accept-edits + --effort low/medium<br/>写文件免确认，Shell 命令逐条审批"]
-    Q3 -- "否" --> F["--mode auto + --effort low/medium<br/>小需求直接沙盒内跑完自测"]
+flowchart LR
+    T["任务类型"] --> P["跨文件 / 未对齐<br/>--mode plan --effort high"]
+    T --> D["复杂 Bug 排查<br/>--mode auto --effort high"]
+    T --> E["改文件免确认、命令逐条审<br/>--mode accept-edits"]
+    T --> F["小改动直接自测<br/>--mode auto --effort low"]
 {% endmermaid %}
 
 四种模式的具体边界放在一张表里对比：

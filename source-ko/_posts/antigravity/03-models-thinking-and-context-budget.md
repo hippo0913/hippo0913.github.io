@@ -114,18 +114,15 @@ Orchestrator가 가장 빛을 발하는 전형적인 상황은 **"중간 이상�
 
 {% mermaid %}
 flowchart TD
-    S["작업 시작"] --> Q1{"복잡한 추론이나<br/>다중 파일 수정이 필요한가?"}
-    Q1 -- "아니오: 간단한 수정 / CI 스크립트" --> L1["경량 모델 + low / medium<br/>예: gemini-4-hydrogen-low<br/>또는 gemini-3.8-flash-low"]
-    Q1 -- "예" --> Q2{"기계적인 대량 편집과<br/>반복 빌드·테스트가 많은가?"}
-    Q2 -- "예" --> O1["Orchestrator 바로 사용<br/>예: gemini-pro-orchestrator-neon<br/>(계획과 실행 자동 분업)"]
-    Q2 -- "아니오" --> Q3{"사고 깊이를 수동으로 최대화해<br/>난제 원인 분석·아키텍처를 정해야 하는가?"}
-    Q3 -- "예" --> H1["독립 주력 모델 + high / xhigh<br/>예: gemini-4-neon-xhigh<br/>또는 gemini-4-carbon-high"]
-    Q3 -- "아니오" --> M1["독립 주력 모델 + medium<br/>예: gemini-4-neon-medium"]
-    O1 --> R1{"구현 후 다른 시각으로<br/>핵심 diff 재검토가 필요한가?"}
+    S["작업 복잡도"] --> Q1{"복잡한 추론이 필요한가?"}
+    Q1 -- "아니요" --> L1["경량 모델 + low<br/>flash-low / hydrogen-low"]
+    Q1 -- "예" --> Q2{"다단계 기계적 편집 + 빌드?"}
+    Q2 -- "예" --> O1["Orchestrator<br/>pro-orchestrator-neon"]
+    Q2 -- "아니요" --> H1["메인 모델 + high/xhigh<br/>neon-xhigh / carbon-high"]
+    O1 --> R1{"교차 Review 필요?"}
     H1 --> R1
-    M1 --> R1
-    R1 -- "예" --> C1["한 턴 임시 모델 전환<br/>/model claude-opus-5-5-high ..."]
-    R1 -- "아니오" --> E1["기존 모델 유지로 프리픽스 캐시 보존"]
+    R1 -- "예" --> C1["단일 턴 /model 전환<br/>claude-opus-5-5-high"]
+    R1 -- "아니요" --> E1["기존 모델 유지로 캐시 보존"]
 {% endmermaid %}
 
 ---

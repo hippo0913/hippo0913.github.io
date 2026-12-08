@@ -218,14 +218,14 @@ La mayor ventaja de este enfoque es que resulta **completamente reversible**: cu
 
 {% mermaid %}
 flowchart TD
-    A["Paso 1: Inventario en solo lectura de activos previos<br/>Claude Code / Codex / Cursor / Gemini CLI"] --> B{"Paso 2: Clasificación por tipo de activo"}
-    B -->|"MCP / Skills / Commands<br/>Subagents / Rules"| C["Paso 3: Escritura en un único plugin reversible<br/>~/.gemini/config/plugins/migrated-settings/"]
-    B -->|"Claude plugins/<br/>Gemini extensions/"| D["Importación directa con comando nativo<br/>agy plugin import claude / gemini"]
-    B -->|"Hooks / Permissions<br/>Reglas DB de Cursor / SSE antiguo"| E["Tratamiento manual bajo el nuevo contrato<br/>Reescribir reglas o puente mcp-remote"]
-    C --> F["Paso 4: Validación de JSON<br/>Entrega de customization://migrated-settings"]
-    F --> G{"¿Declara variables MCP?"}
-    G -->|"Sí: el plugin inicia deshabilitado"| H["Completar variables en la página del plugin y habilitarlo manualmente"]
-    G -->|"No: carga automática"| I["Activo directamente en la siguiente conversación"]
+    A["1. Inventario solo lectura"] --> B{"2. Clasificar por tipo"}
+    B -- "MCP / Skills / Rules" --> C["Plugin reversible<br/>plugins/migrated-settings/"]
+    B -- "Plugins Claude/Gemini" --> D["Importación nativa<br/>agy plugin import"]
+    B -- "Hooks / Permissions" --> E["Reescritura manual"]
+    C --> F["Validar JSON y entregar"]
+    F --> G{"¿Variables MCP?"}
+    G -- "Sí" --> H["Completar y habilitar"]
+    G -- "No" --> I["Activo en nueva sesión"]
 {% endmermaid %}
 
 ### 3.2 Tabla maestra de correspondencia de rutas en los cuatro ecosistemas

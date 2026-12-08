@@ -53,14 +53,11 @@ cover: /img/antigravity/agy-vs-claude-code-cover.webp
 與其糾結「誰綜合分更高」，不如直接按你手邊這週最重的工作流類型做切分：
 
 {% mermaid %}
-flowchart TD
-    START["明確目前主戰場"] --> Q1{"核心需求是多工作階段並行 /<br/>Python 工作流編排 / 原生沙盒長跑?"}
-    Q1 -->|"是"| AGY["主力選 Google Antigravity（AGY）<br/>配合 /swarm · run_workflow · 2.0 桌面端"]
-    Q1 -->|"否"| Q2{"核心需求是深度單一儲存庫重構 /<br/>極速 CLI 互動 / 現成 GitHub Actions CI?"}
-    Q2 -->|"是"| CC["主力選 Claude Code<br/>配合 CLAUDE.md · Worktree Subagents · CI 範本"]
-    Q2 -->|"否"| Q3{"團隊成員習慣不同，或需要<br/>雙模型交叉審查 / 配額互補?"}
-    Q3 -->|"是"| DUAL["單一儲存庫雙工具共存架構<br/>共用核心規範 + 薄配接層 + 交叉 Review"]
-    Q3 -->|"否"| TRIAL["先在單一儲存庫各跑 3 天真實需求<br/>依修改正確率與人工打斷次數拍板"]
+flowchart LR
+    START["核心訴求"] --> AGY["多工作階段 / Python 編排 / 沙盒<br/>主力選 Antigravity (AGY)"]
+    START --> CC["深度重構 / 極速 CLI / 現成 CI<br/>主力選 Claude Code"]
+    START --> DUAL["交叉 Review / 配額互補<br/>單倉雙工具共存"]
+    START --> TRIAL["拿不準<br/>同倉各跑 3 天實測"]
 {% endmermaid %}
 
 ### 1. 優先把 Google Antigravity（AGY）當主力的 4 種場景
@@ -91,8 +88,8 @@ flowchart TD
 
 {% mermaid %}
 flowchart LR
-    SSOT["儲存庫單一事實源<br/>docs/ai-conventions.md<br/>scripts/guard-check.py"] --> AGY_ADAPT["AGY 配接層<br/>AGENTS.md（索引引用）<br/>.agents/hooks.json<br/>.agents/skills/"]
-    SSOT --> CC_ADAPT["Claude Code 配接層<br/>CLAUDE.md（@docs/ai-conventions.md）<br/>.claude/settings.json<br/>.claude/skills/"]
+    SSOT["單一事實源<br/>docs/ai-conventions.md"] --> AGY_ADAPT["AGY 配接<br/>AGENTS.md / .agents/"]
+    SSOT --> CC_ADAPT["Claude Code 配接<br/>CLAUDE.md / .claude/"]
     AGY_ADAPT --> RUNTIME_A["agy CLI / 2.0 / IDE"]
     CC_ADAPT --> RUNTIME_C["claude CLI / VS Code / CI"]
 {% endmermaid %}
@@ -227,5 +224,7 @@ if __name__ == "__main__":
 - **AGY 工程化進階（6 篇）**：[Google Antigravity（AGY）工程化實戰 · 目錄](/zh-tw/2026/11/28/antigravity/antigravity-advanced-series-index/)
 - **AGY 高頻速查**：[Google Antigravity（AGY）高頻實戰 FAQ：安裝登入、/fork、Browser Extension 與多工作階段避坑](/zh-tw/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)
 - **從 Claude Code 單向遷移**：[Python SDK 二次開發與 Claude Code 完整遷移對照](/zh-tw/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/)
+- **雙工具 SSOT 複用架構**：[一套規範驅動雙工具：AGENTS.md、Skills 與 MCP 跨工具複用架構](/zh-tw/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)
+- **Claude Code 高頻排錯**：[Claude Code 高頻故障排除 FAQ：認證、MCP、Hooks 與上下文速查](/zh-tw/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)
 - **Claude Code 主線（32 篇）**：[Claude Code 從入門到上手 · 目錄](/zh-tw/2026/03/12/ai-tools/claude-code-series-index/)
 - **Claude Code 進階實戰（11 篇）**：[Claude Code 實戰進階 · 目錄](/zh-tw/2026/04/07/ai-tools/claude-code-advanced-series-index/)

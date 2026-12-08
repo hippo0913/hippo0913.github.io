@@ -139,14 +139,11 @@ agy --settings ./ci-agy-settings.json -p "現在のブランチの変更を確�
 次のフローに沿って組み合わせを選べば、大きく外すことはまずありません。
 
 {% mermaid %}
-flowchart TD
-    T["開発タスクを受け取る"] --> Q1{"変更が 3 ファイル超<br/>または要件が未確定か？"}
-    Q1 -- "はい" --> P["--mode plan + --effort high/xhigh<br/>まずコードを読んで設計案を出し、確認後に実行へ切替"]
-    Q1 -- "いいえ" --> Q2{"複雑なバグ調査や<br/>内部処理フローの把握が必要か？"}
-    Q2 -- "はい" --> D["--mode auto + --effort high<br/>サンドボックス内で自動実行し再現・原因特定"]
-    Q2 -- "いいえ" --> Q3{"ファイル編集だけ任せ、<br/>コマンドは自分で承認したいか？"}
-    Q3 -- "はい" --> E["--mode accept-edits + --effort low/medium<br/>ファイル書き込みは自動承認、Shell コマンドは都度確認"]
-    Q3 -- "いいえ" --> F["--mode auto + --effort low/medium<br/>小規模な変更はサンドボックス内で実装からテストまで完結"]
+flowchart LR
+    T["タスク種別"] --> P["複数ファイル / 要件未確定<br/>--mode plan --effort high"]
+    T --> D["複雑なバグ調査<br/>--mode auto --effort high"]
+    T --> E["編集は自動・コマンドは確認<br/>--mode accept-edits"]
+    T --> F["小修正を自律テスト<br/>--mode auto --effort low"]
 {% endmermaid %}
 
 4 つのモードの境界を一覧表で比較すると次のようになります。

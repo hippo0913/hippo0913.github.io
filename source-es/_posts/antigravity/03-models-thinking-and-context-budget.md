@@ -114,18 +114,15 @@ Ese turno se ejecutará en exclusiva con `claude-opus-5-5-high` y, al terminar, 
 
 {% mermaid %}
 flowchart TD
-    S["Iniciar una tarea"] --> Q1{"¿Requiere razonamiento complejo<br/>o cambios en varios archivos?"}
-    Q1 -- "No: ajustes menores / scripts de CI" --> L1["Modelo ligero + low / medium<br/>ej. gemini-4-hydrogen-low<br/>o gemini-3.8-flash-low"]
-    Q1 -- "Sí" --> Q2{"¿Implica mucha edición mecánica<br/>y ciclos repetidos de compilación y tests?"}
-    Q2 -- "Sí" --> O1["Usar Orchestrator directamente<br/>ej. gemini-pro-orchestrator-neon<br/>(planificación y ejecución separadas)"]
-    Q2 -- "No" --> Q3{"¿Necesitas forzar la profundidad máxima<br/>para causa raíz o arquitectura?"}
-    Q3 -- "Sí" --> H1["Modelo principal independiente + high / xhigh<br/>ej. gemini-4-neon-xhigh<br/>o gemini-4-carbon-high"]
-    Q3 -- "No" --> M1["Modelo principal independiente + medium<br/>ej. gemini-4-neon-medium"]
-    O1 --> R1{"¿Conviene cambiar de perspectiva<br/>para revisar un diff crítico?"}
+    S["Complejidad"] --> Q1{"¿Razonamiento complejo?"}
+    Q1 -- "No" --> L1["Modelo ligero + low<br/>flash-low / hydrogen-low"]
+    Q1 -- "Sí" --> Q2{"¿Edición mecánica + build?"}
+    Q2 -- "Sí" --> O1["Orchestrator<br/>pro-orchestrator-neon"]
+    Q2 -- "No" --> H1["Principal + high/xhigh<br/>neon-xhigh / carbon-high"]
+    O1 --> R1{"¿Revisión cruzada?"}
     H1 --> R1
-    M1 --> R1
-    R1 -- "Sí" --> C1["Cambio temporal de un solo turno<br/>/model claude-opus-5-5-high ..."]
-    R1 -- "No" --> E1["Seguir con el modelo actual y conservar la caché de prefijo"]
+    R1 -- "Sí" --> C1["Cambio 1 turno /model<br/>claude-opus-5-5-high"]
+    R1 -- "No" --> E1["Mantener caché de prefijo"]
 {% endmermaid %}
 
 ---

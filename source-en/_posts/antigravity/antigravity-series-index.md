@@ -28,44 +28,30 @@ My daily driver is `agy` CLI, paired with the Antigravity 2.0 desktop app, IDE, 
 The 15 articles are organized into five stages: first covering onboarding, CLI workflows, model/context mechanics, and built-in workflow commands; next breaking down all five customization pillars; then expanding into multi-agent automation, multi-surface clients, and browser integration; and finally closing with permissions, sandboxing, and the Python SDK:
 
 {% mermaid %}
-flowchart TD
-    S0["#0 Series Index (You Are Here)"] --> S1["#1 Getting Started with AGY: Four Entry Points & Layout"]
-    S1 --> S2["#2 agy CLI Daily Workflow & High-Frequency Commands"]
-    S2 --> S3["#3 Model Selection, Thinking Levels & Context Management"]
-    S3 --> S4["#4 Core Workflow Commands: /plan /learn /goal /grill-me /boost"]
-
-    subgraph CUSTOM["Customization & Extension System"]
-        S5["#5 Rules: AGENTS.md / GEMINI.md & Budgets"]
-        S6["#6 Skills: SKILL.md Progressive Disclosure"]
-        S7["#7 Hooks: hooks.json Interception & Overwrite"]
-        S8["#8 MCP & MCP Apps"]
-        S9["#9 Plugins & Team Config Sharing"]
+flowchart LR
+    subgraph CORE["Core Foundations"]
+        G1["#1–#2 Layout & agy CLI"]
+        G2["#3–#4 Models & Commands"]
     end
 
-    S4 --> S5
-    S5 --> S6
-    S6 --> S7
-    S7 --> S8
-    S8 --> S9
-
-    subgraph AUTO["Multi-Agent & Background Automation"]
-        S10["#10 Subagents / Swarm / Python Workflows"]
-        S11["#11 Sidecars & /schedule Timers"]
+    subgraph EXT["Extensions"]
+        G3["#5–#6 Rules & Skills"]
+        G4["#7–#8 Hooks & MCP Apps"]
+        G5["#9 Plugins & Sharing"]
     end
 
-    subgraph SURFACE["Multi-Surface & Browser"]
-        S12["#12 Antigravity 2.0 & Remote Control"]
-        S13["#13 IDE, Editor Extensions & Browser Automation"]
+    subgraph SCALE["Scale & Surfaces"]
+        G6["#10–#11 Agents & Sidecars"]
+        G7["#12–#13 Desktop, IDE & Web"]
     end
 
-    S9 --> S10
-    S10 --> S11
-    S1 --> S12
-    S12 --> S13
+    subgraph GOV["Governance & SDK"]
+        G8["#14 Sandbox & Policy"]
+        G9["#15 Python SDK & Migrate"]
+    end
 
-    S11 --> S14["#14 Permissions Engine, Terminal Sandbox & Enterprise Policy"]
-    S13 --> S14
-    S14 --> S15["#15 Python SDK & Complete Claude Code Migration Map"]
+    G1 --> G2 --> G3 --> G4 --> G5 --> G6 --> G8 --> G9
+    G1 --> G7 --> G8
 {% endmermaid %}
 
 ---

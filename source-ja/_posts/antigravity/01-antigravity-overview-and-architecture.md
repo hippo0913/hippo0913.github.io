@@ -96,22 +96,20 @@ flowchart TD
 
 {% mermaid %}
 flowchart LR
-    Q0["ルールや機能を追加したい"] --> Q1{"モデルの自主性に任せず<br/>100% 強制実行が必要か？"}
-    Q1 -- "はい" --> A_HOOK["Hooks<br/>(hooks.json)"]
-    Q1 -- "いいえ" --> Q2{"毎回の会話で必ず守るべきか？"}
-    Q2 -- "はい" --> A_RULE["Rules<br/>(AGENTS.md / GEMINI.md)"]
-    Q2 -- "いいえ" --> Q3{"特定タスク専用の SOP か？"}
-    Q3 -- "はい" --> A_SKILL["Skills<br/>(SKILL.md)"]
-    Q3 -- "いいえ" --> Q4{"外部サービスやツールと連携するか？"}
-    Q4 -- "はい" --> A_MCP["MCP Servers<br/>(mcp_config.json)"]
-    Q4 -- "いいえ" --> Q5{"コンテキスト分離や並列実行が必要か？"}
-    Q5 -- "はい" --> A_MULTI["Subagents / Swarm<br/>/ run_workflow"]
-    Q5 -- "いいえ" --> A_BASE["通常会話 + /plan"]
+    Q0["カスタマイズ要件"] --> Q1{"強制ブロック必須?"}
+    Q1 -- "はい" --> A_HOOK["Hooks<br/>hooks.json"]
+    Q1 -- "いいえ" --> Q2{"全セッション常駐?"}
+    Q2 -- "はい" --> A_RULE["Rules<br/>AGENTS.md"]
+    Q2 -- "いいえ" --> Q3{"特定手順 / 外部ツール?"}
+    Q3 -- "手順 SOP" --> A_SKILL["Skills<br/>SKILL.md"]
+    Q3 -- "外部サービス" --> A_MCP["MCP<br/>mcp_config.json"]
+    Q3 -- "並列分離" --> A_MULTI["Subagents / Swarm"]
+    Q3 -- "単発タスク" --> A_BASE["通常対話 + /plan"]
 
-    A_HOOK -. "チームで共有" .-> A_PLUGIN["Plugin としてパッケージ化<br/>+ skills.json / plugins.json"]
-    A_RULE -. "チームで共有" .-> A_PLUGIN
-    A_SKILL -. "チームで共有" .-> A_PLUGIN
-    A_MCP -. "チームで共有" .-> A_PLUGIN
+    A_HOOK -.->|"チーム配布"| A_PLUGIN["Plugin"]
+    A_RULE -.-> A_PLUGIN
+    A_SKILL -.-> A_PLUGIN
+    A_MCP -.-> A_PLUGIN
 {% endmermaid %}
 
 **導入時の優先順位**：最初の 1 週間は **Rules（簡潔な `AGENTS.md` を 1 つ書くだけ）** で十分です。3 回以上繰り返した定型手順が出てきたら **Skill** として切り出し、モデルがどうしても見落としがちな制約や、DB 削除・push 禁止のようなハードなガードレールが必要になってから **Hooks** を導入してください。初日から Plugins やマルチ Agent まで作り込む必要はありません。

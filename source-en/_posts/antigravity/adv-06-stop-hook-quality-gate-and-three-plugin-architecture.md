@@ -190,10 +190,10 @@ Backup and restore now diverge cleanly by machine role:
 
 {% mermaid %}
 flowchart LR
-    REPO["Private Backup Repo (All 3 Plugins Synced)<br/>manifest.json: strip_keys += plugins"] --> DEV["Desktop Devbox<br/>All plugins remain enabled"]
-    REPO --> CLOUD["Headless Cloud Host (Linux)<br/>agy plugin disable chrome & jira"]
-    CLOUD --> PULL["Nightly sync.py pull Auto-Restore<br/>Preserves local plugins & hostname"]
-    PULL --> VERIFY["New Session Loads hippo-core Only<br/>No extra MCPs / No desktop hook errors"]
+    REPO["Private Backup Repo<br/>strip_keys += plugins"] --> DEV["Devbox (Desktop)<br/>All 3 plugins enabled"]
+    REPO --> CLOUD["Headless Cloud Host<br/>disable chrome & jira"]
+    CLOUD --> PULL["Nightly sync.py pull<br/>Preserve local plugins"]
+    PULL --> VERIFY["Loads hippo-core only<br/>Zero desktop Hook errors"]
 {% endmermaid %}
 
 End-to-end verification on a headless cloud host confirmed the entire loop:

@@ -35,12 +35,11 @@ cover: /img/antigravity/adv-series-cover.webp
 
 {% mermaid %}
 flowchart LR
-    IDX["#0 工程化实战目录"] --> P1["#1 启动器、会话隔离与终端状态通知<br/>agyr / agy-pick / agy-project / title"]
-    P1 --> P2["#2 MCP 懒加载代理与 Chrome 会话标签组<br/>lazy stdio proxy / MV3 扩展"]
-    P2 --> P3["#3 项目级 .agent/ 隔离、双协议 Hooks 与只读插件<br/>AST 拦截 / K3s DB & Redis MCP"]
-    P3 --> P4["#4 本机备份、跨平台改造与新机一键初始化<br/>sync.py / init.sh / systemd timer"]
-    P4 --> P5["#5 多会话并行控 Chrome 与第六色状态灯<br/>CDP targetId 隔离 / 桌面互斥锁 / 🟠"]
-    P5 --> P6["#6 项目级极速门禁与三插件跨机按需启停<br/>Stop 防死循环 / 三插件 / strip_keys"]
+    P1["#1 启动器与五色通知<br/>agyr / agy-pick"] --> P2["#2 MCP 懒加载与标签组<br/>stdio proxy / MV3"]
+    P2 --> P3["#3 隔离、双协议与只读插件<br/>AST Hook / K3s MCP"]
+    P3 --> P4["#4 备份、跨平台与初始化<br/>sync.py / init.sh"]
+    P4 --> P5["#5 多会话 Chrome 隔离<br/>targetId / 互斥锁 / 🟠"]
+    P5 --> P6["#6 极速门禁与三插件拆分<br/>Stop Hook / strip_keys"]
 {% endmermaid %}
 
 ---

@@ -49,21 +49,16 @@ Here is the full launch decision flow for `agyr`—showing when arguments pass s
 
 {% mermaid %}
 flowchart TD
-    IN["Run agyr [args...] in terminal"] --> SSH{"SSH_* set and local D-Bus available?"}
-    SSH -- "Yes" --> UNSET["Subprocess env -u SSH_* to reuse desktop keyring"]
-    SSH -- "No" --> RAW["Invoke command agy directly"]
-    UNSET --> TTY{"Interactive TTY with no args or -r only?"}
-    RAW --> TTY
-    TTY -- "No args" --> PICK1["agy-pick.py --new-first<br/>+ New session listed first"]
-    TTY -- "Only -r / --resume" --> PICK2["agy-pick.py<br/>Most recent session listed first"]
-    TTY -- "Other args" --> SUB
-    PICK1 --> SUB{"Subcommand or -h/-v?"}
-    PICK2 --> SUB
-    SUB -- "Yes (mcp/plugin/models...)" --> PASS["Pass through verbatim without session flags"]
-    SUB -- "No" --> HAS{"--project / -r / -c already passed?"}
-    HAS -- "Yes" --> EXEC["Execute agy"]
-    HAS -- "No" --> PROJ["agy-project.py derives & lazily creates Project JSON<br/>Append --project <slug>"]
-    PROJ --> EXEC
+    IN["agyr [args...]"] --> SSH{"SSH_* & local D-Bus?"}
+    SSH -- "Yes" --> UNSET["env -u SSH_* reuse keyring"]
+    SSH -- "No" --> TTY{"No args or -r only?"}
+    UNSET --> TTY
+    TTY -- "No args / -r" --> PICK["agy-pick.py pick session"]
+    TTY -- "Other args" --> SUB{"Subcommand or -h/-v?"}
+    PICK --> SUB
+    SUB -- "Yes" --> PASS["Pass through command agy"]
+    SUB -- "No" --> PROJ["agy-project.py --project"]
+    PROJ --> EXEC["exec agy"]
 {% endmermaid %}
 
 ### 1. Reusing an Unlocked Local Desktop Keyring over SSH

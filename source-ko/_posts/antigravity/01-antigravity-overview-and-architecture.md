@@ -96,22 +96,20 @@ Antigravity 문서를 처음 펼쳤을 때 가장 헷갈리기 쉬운 부분이 
 
 {% mermaid %}
 flowchart LR
-    Q0["규칙이나 기능을 추가하고 싶음"] --> Q1{"모델의 자율에 맡길 수 없고<br/>100% 강제 실행해야 하는가?"}
-    Q1 -- "예" --> A_HOOK["Hooks<br/>(hooks.json)"]
-    Q1 -- "아니오" --> Q2{"매 대화마다 지켜야 하는가?"}
-    Q2 -- "예" --> A_RULE["Rules<br/>(AGENTS.md / GEMINI.md)"]
-    Q2 -- "아니오" --> Q3{"특정 작업에만 쓰는 SOP인가?"}
-    Q3 -- "예" --> A_SKILL["Skills<br/>(SKILL.md)"]
-    Q3 -- "아니오" --> Q4{"외부 서비스나 도구를 연동해야 하는가?"}
-    Q4 -- "예" --> A_MCP["MCP Servers<br/>(mcp_config.json)"]
-    Q4 -- "아니오" --> Q5{"컨텍스트 격리나 병렬 처리가 필요한가?"}
-    Q5 -- "예" --> A_MULTI["Subagents / Swarm<br/>/ run_workflow"]
-    Q5 -- "아니오" --> A_BASE["직접 대화 + /plan"]
+    Q0["커스텀 요구"] --> Q1{"강제 차단이 필수인가?"}
+    Q1 -- "예" --> A_HOOK["Hooks<br/>hooks.json"]
+    Q1 -- "아니요" --> Q2{"모든 세션에 상시 적용?"}
+    Q2 -- "예" --> A_RULE["Rules<br/>AGENTS.md"]
+    Q2 -- "아니요" --> Q3{"특정 절차 / 외부 도구?"}
+    Q3 -- "절차 SOP" --> A_SKILL["Skills<br/>SKILL.md"]
+    Q3 -- "외부 서비스" --> A_MCP["MCP<br/>mcp_config.json"]
+    Q3 -- "병렬 격리" --> A_MULTI["Subagents / Swarm"]
+    Q3 -- "일회성 작업" --> A_BASE["직접 대화 + /plan"]
 
-    A_HOOK -. "팀 공유" .-> A_PLUGIN["Plugin으로 패키징<br/>+ skills.json / plugins.json"]
-    A_RULE -. "팀 공유" .-> A_PLUGIN
-    A_SKILL -. "팀 공유" .-> A_PLUGIN
-    A_MCP -. "팀 공유" .-> A_PLUGIN
+    A_HOOK -.->|"팀 배포 패키징"| A_PLUGIN["Plugin"]
+    A_RULE -.-> A_PLUGIN
+    A_SKILL -.-> A_PLUGIN
+    A_MCP -.-> A_PLUGIN
 {% endmermaid %}
 
 **입문 시 선택 기준**: 첫 주에는 사실 **Rules(간결한 `AGENTS.md` 작성)** 하나만 챙겨도 충분합니다. 세 번 이상 반복 입력하게 되는 절차만 **Skill**로 추출하고, 모델이 계속 누락하거나 DB 삭제·코드 푸시처럼 반드시 막아야 하는 하드 제약이 생겼을 때 **Hooks**를 도입합니다. 첫날부터 Plugins와 멀티 Agent까지 구성할 필요는 없습니다.

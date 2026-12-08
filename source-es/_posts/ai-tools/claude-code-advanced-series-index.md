@@ -1,7 +1,7 @@
 ---
 title: "Claude Code en Producción · Índice de la Serie"
 date: 2026-04-07 10:00:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-08 14:00:00
 tags:
   - Claude Code
   - Ingeniería Práctica
@@ -63,6 +63,14 @@ Esta serie asume que ya:
 |---|------|------|
 | 11 | [Guía completa de RAG: el principio técnico para darle una «memoria externa» a la IA](/es/2026/04/07/ai-tools/what-is-rag/) | Desglosa los principios de RAG y Contextual Retrieval, y compara por qué Claude Code prefiere `grep`/`glob` e ingeniería de contexto frente al RAG vectorial tradicional. |
 
+### Referencia rápida y arquitectura multiherramienta
+
+| Tema | Artículo | Resumen |
+|---|------|------|
+| FAQ | [FAQ de resolución de problemas en Claude Code: guía rápida de autenticación, MCP, Hooks y contexto](/es/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/) | Cubre los 6 fallos más frecuentes con formato «síntoma → respuesta en una frase → comandos» para diagnosticar en 30 segundos. |
+| Multiherramienta | [Una sola norma para dos herramientas: arquitectura SSOT de reutilización para AGENTS.md, Skills y MCP](/es/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/) | Arquitectura de fuente única de verdad (SSOT) para impulsar Claude Code y Antigravity con las mismas reglas, Skills, Hooks de doble protocolo y MCP. |
+| Selección | [Google Antigravity (AGY) vs Claude Code: guía práctica de selección y coexistencia en un mismo repositorio](/es/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) | Comparativa en 8 dimensiones, árbol de decisión y 3 estrategias de alto retorno para combinar ambas herramientas. |
+
 ---
 
-*Última actualización: 2026-12-03*
+*Última actualización: 2026-12-08*

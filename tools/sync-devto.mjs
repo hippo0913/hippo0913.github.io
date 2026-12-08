@@ -27,6 +27,13 @@ const EN_BASE = `${SITE_ORIGIN}/en`;
 const DEVTO_API = 'https://dev.to/api';
 const USER_AGENT = 'hippo-blog-devto-sync/1.0 (+https://hippo0913.com/en/)';
 
+const FLAGSHIP_PRIORITY_SLUGS = [
+  'antigravity-vs-claude-code-selection-and-coexistence',
+  'antigravity-faq-install-fork-browser-troubleshooting',
+  'claude-code-faq-troubleshooting-cheatsheet',
+  'dual-agent-ssot-agents-md-skills-mcp-architecture',
+];
+
 const SERIES_META = {
   'ubuntu-gnome': {
     priority: 0,
@@ -352,13 +359,15 @@ function loadAllPosts() {
     const bodyMarkdown = convertBodyForDevto(body, canonicalUrl);
     const inlineImages = extractInlineImageUrls(bodyMarkdown);
 
+    const slug = path.basename(relNoExt);
+    const flagshipIdx = FLAGSHIP_PRIORITY_SLUGS.indexOf(slug);
     posts.push({
       relPath,
-      slug: path.basename(relNoExt),
+      slug,
       date: dateStr,
       seriesKey,
-      seriesPriority: SERIES_META[seriesKey].priority,
-      seriesOrder: order,
+      seriesPriority: flagshipIdx !== -1 ? -1 : SERIES_META[seriesKey].priority,
+      seriesOrder: flagshipIdx !== -1 ? flagshipIdx : order,
       seriesTitle,
       title,
       description,

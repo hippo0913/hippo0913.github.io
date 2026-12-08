@@ -190,10 +190,10 @@ Le flux de sauvegarde et de restauration diverge alors naturellement par profil 
 
 {% mermaid %}
 flowchart LR
-    REPO["Dépôt de sauvegarde privé (synchro intégrale des 3 plugins)<br/>manifest.json : strip_keys += plugins"] --> DEV["Poste de développement (Desktop)<br/>Tous les plugins restent activés"]
-    REPO --> CLOUD["Hôte cloud sans bureau (Linux)<br/>agy plugin disable chrome & jira"]
-    CLOUD --> PULL["Restauration nocturne via sync.py pull<br/>Préserve plugins et hostname locaux"]
-    PULL --> VERIFY["Nouvelle session : seul hippo-core est chargé<br/>Aucun MCP superflu / aucune erreur de Hook bureau"]
+    REPO["Dépôt privé<br/>strip_keys += plugins"] --> DEV["Poste dev (Desktop)<br/>3 plugins actifs"]
+    REPO --> CLOUD["Serveur cloud headless<br/>disable chrome & jira"]
+    CLOUD --> PULL["sync.py pull nocturne<br/>Garde plugins locaux"]
+    PULL --> VERIFY["hippo-core seul<br/>Zéro erreur Hook bureau"]
 {% endmermaid %}
 
 Boucle complète vérifiée sur le serveur cloud sans interface graphique :

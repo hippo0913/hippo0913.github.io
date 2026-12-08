@@ -155,20 +155,17 @@ Agent가 자동 검색이나 링크 클릭 과정에서 접근하면 안 되는 
 
 {% mermaid %}
 flowchart TD
-    A["코딩 작업 시작"] --> B{"변경 범위 평가"}
-    B -- "자동완성 / 다음 위치 이동" --> C["Antigravity Tab"]
-    B -- "단일 함수 / 부분 주석" --> D["Inline Command (Cmd+I / Ctrl+I)"]
-    B -- "다중 파일 리팩터링 / 신규 기능" --> E["Agent Mode / agy acp 확장"]
-    C --> F["로컬 빌드 및 프리뷰 서버 실행"]
+    A["코딩 작업"] --> C["자동완성: Antigravity Tab"]
+    A --> D["국소 수정: Inline (Cmd/Ctrl+I)"]
+    A --> E["다중 파일: Agent / agy acp"]
+    C --> F["로컬 빌드 및 서버 기동"]
     D --> F
     E --> F
-    F --> G["/browser 또는 Chrome DevTools MCP로 프리뷰 페이지 열기"]
-    G --> H["이미지별 스크롤로 지연 로딩 트리거 + evaluate_script 단언<br/>이미지 / Mermaid SVG / 테이블 오버플로 검증"]
-    H --> I["list_console_messages + list_network_requests<br/>+ take_screenshot 시각적 검수"]
-    I --> J{"검증 모두 통과?"}
-    J -- "이상 발견" --> K["소스 위치 파악 및 자동 수정"]
-    K --> F
-    J -- "모두 통과" --> L["close_page로 임시 탭 닫기 + 로컬 서버 중지"]
+    F --> G["/browser / DevTools MCP로 열기"]
+    G --> H["DOM 단언 + 콘솔/네트워크 점검"]
+    H --> J{"검증 통과?"}
+    J -- "실패" --> F
+    J -- "통과" --> L["close_page로 정리 완료"]
 {% endmermaid %}
 
 ---

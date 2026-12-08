@@ -101,17 +101,16 @@ Tanto a nivel de usuario (`~/.gemini/config/hooks/deny-docker-agy.py`) como a ni
 
 {% mermaid %}
 flowchart TD
-    CMD["Cadena original CommandLine"] --> HD["strip_heredocs()<br/>Rastrea comillas multilínea y retira cuerpo heredoc<br/>En cuerpos sin comillas sigue inspeccionando sustituciones"]
-    HD --> SUB["substitutions()<br/>Extrae recursivamente comandos en $(...) y comillas invertidas<br/>Respetando la semántica de comillas simples"]
-    SUB --> LEX["Tokenización léxica con shlex<br/>Segmenta por ; & | ( ) { } y saltos de línea"]
-    LEX --> WRAP{"¿Envoltorio o intérprete?"}
-    WRAP -- "env -S / sudo / timeout / xargs / busybox" --> REC1["Retira opciones e inspecciona recursivamente el segmento interno"]
-    WRAP -- "sh/bash -c / eval / find -exec / kubectl exec --" --> REC2["Ejecuta inspect() recursivo sobre la cadena interna"]
-    WRAP -- "python -c o stdin" --> AST["ast.parse extrae estáticamente<br/>argumentos literales de subprocess.* / os.system"]
-    WRAP -- "Comando objetivo" --> RULE{"¿Coincide con política prohibida?"}
+    CMD["CommandLine original"] --> HD["strip_heredocs()<br/>Retira cuerpo heredoc"]
+    HD --> SUB["substitutions()<br/>Extrae $(...) y backticks"]
+    SUB --> LEX["Segmentación léxica shlex"]
+    LEX --> WRAP{"¿Envoltorio / intérprete?"}
+    WRAP -- "env / sudo / xargs / sh -c" --> REC["Inspección recursiva"]
+    WRAP -- "python -c / stdin" --> AST["ast.parse extrae literales"]
+    WRAP -- "Comando normal" --> RULE{"¿Política prohibida?"}
     AST --> RULE
-    RULE -- "Sí" --> DENY["Devuelve decision: deny + motivo explícito"]
-    RULE -- "No" --> ALLOW["Devuelve decision: allow"]
+    RULE -- "Sí" --> DENY["decision: deny"]
+    RULE -- "No" --> ALLOW["decision: allow"]
 {% endmermaid %}
 
 ### 1. Dos detalles clave del cortafuegos de Docker a nivel de usuario (`deny-docker-agy.py`)
@@ -325,12 +324,12 @@ Mi solución consiste en empaquetar un plugin de AGY a nivel de proyecto en `.ag
 
 {% mermaid %}
 flowchart LR
-    MC["mcp_config.json<br/>Resuelve $PLUGIN_ROOT"] --> L["launcher.py db|redis"]
-    L --> V["Verifica versiones locales fijadas<br/>dbhub@1.2.1 / redis-mcp@1.0.0"]
-    L --> C["Lee dinámicamente<br/>IP LAN física + workloads.json<br/>+ tmp/k8s-local/secrets.json"]
-    C -- "db" --> PG["env APP_DB_DSN<br/>dbhub.toml: readonly=true, max_rows=100"]
-    C -- "redis" --> RD["env APP_REDIS_URL<br/>mcp-redis.mjs escribe argv en proceso y borra env"]
-    PG --> SIL["dup2(/dev/null, fd=2)<br/>Arranque con os.execvpe"]
+    MC["mcp_config.json"] --> L["launcher.py db|redis"]
+    L --> V["Valida versión fijada<br/>dbhub / redis-mcp"]
+    L --> C["Lee IP LAN + secrets.json"]
+    C -- "db" --> PG["APP_DB_DSN<br/>dbhub readonly=true"]
+    C -- "redis" --> RD["APP_REDIS_URL<br/>Borra env tras leer"]
+    PG --> SIL["stderr→/dev/null<br/>os.execvpe"]
     RD --> SIL
 {% endmermaid %}
 

@@ -1,7 +1,7 @@
 ---
 title: "Claude Code en Production — Sommaire"
 date: 2026-04-07 10:00:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-08 14:00:00
 tags:
   - Claude Code
   - Ingénierie
@@ -63,6 +63,14 @@ Cette série suppose que vous avez déjà :
 |---|---------|--------|
 | 11 | [Comprendre le RAG en un article : les principes techniques derrière la « mémoire externe » de l'IA](/fr/2026/04/07/ai-tools/what-is-rag/) | Décrypte le fonctionnement du RAG et de Contextual Retrieval, et compare pourquoi Claude Code privilégie `grep`/`glob` et l'ingénierie du contexte plutôt que le RAG vectoriel classique. |
 
+### FAQ de dépannage et architecture multi-outils
+
+| Thème | Article | Résumé |
+|---|---------|--------|
+| FAQ | [FAQ dépannage Claude Code : authentification, MCP, Hooks et gestion du contexte](/fr/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/) | Couvre les 6 pannes les plus fréquentes selon le format « Symptôme → Diagnostic → Commandes » pour isoler un problème en 30 secondes. |
+| Multi-outils | [Une seule source de vérité pour deux outils : architecture de réutilisation AGENTS.md, Skills et MCP](/fr/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/) | Architecture SSOT permettant de piloter Claude Code et Antigravity avec un seul jeu de règles, Skills, Hooks double protocole et MCP. |
+| Comparatif | [Google Antigravity (AGY) vs Claude Code : guide pratique de choix et de cohabitation](/fr/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) | Comparatif sur 8 axes d'ingénierie, arbre de décision et 3 workflows de cohabitation à fort rendement. |
+
 ---
 
-*Dernière mise à jour : 2026-12-03*
+*Dernière mise à jour : 2026-12-08*
