@@ -1,11 +1,11 @@
 [
   {
     "date": "2026-12-08",
-    "capturedAt": "2026-12-08T16:35:00+08:00",
-    "totalViews": 3170,
+    "capturedAt": "2026-12-08T22:50:00+08:00",
+    "totalViews": 3389,
     "blogViews": 18,
-    "zhihuViews": 1878,
-    "juejinViews": 1274,
+    "zhihuViews": 2006,
+    "juejinViews": 1365,
     "cnblogsViews": 0,
     "activeUsers": 5,
     "sessions": 6,
@@ -14,13 +14,13 @@
     "gscImpressions": 377,
     "gscClicks": 4,
     "gscAvgPosition": 22.3,
-    "totalImpressions": 27409,
-    "juejinImpressions": 27032,
-    "totalInteractions": 77,
-    "collects": 48,
+    "totalImpressions": 27890,
+    "juejinImpressions": 27513,
+    "totalInteractions": 81,
+    "collects": 52,
     "likes": 26,
     "comments": 3,
     "codeCopies": 0,
-    "totalPublished": 56
+    "totalPublished": 62
   }
 ]

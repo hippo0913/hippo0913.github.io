@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T16:35:00+08:00",
+  "capturedAt": "2026-12-08T22:50:00+08:00",
   "periodLabel": "2026-11-30 ~ 2026-12-08",
   "gsc": {
     "period": "2026-11-30 ~ 2026-12-06",
@@ -1929,10 +1929,28 @@
   },
   "zhihu": [
     {
+      "slug": "claude-code-faq-troubleshooting-cheatsheet",
+      "title": "Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查",
+      "url": "https://zhuanlan.zhihu.com/p/2113748510856291619",
+      "views": 2,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "slug": "antigravity-faq-install-fork-browser-troubleshooting",
+      "title": "Google Antigravity（AGY）实战 FAQ：安装、/fork 与浏览器扩展避坑速查",
+      "url": "https://zhuanlan.zhihu.com/p/2113703266668240973",
+      "views": 10,
+      "likes": 0,
+      "collects": 1,
+      "comments": 0
+    },
+    {
       "slug": "antigravity-vs-claude-code-selection-and-coexistence",
       "title": "Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南",
       "url": "https://zhuanlan.zhihu.com/p/2113658126968819799",
-      "views": 11,
+      "views": 21,
       "likes": 0,
       "collects": 0,
       "comments": 0
@@ -1941,7 +1959,7 @@
       "slug": "10-multi-agent-subagents-swarm-and-workflows",
       "title": "Google Antigravity 多 Agent 编排实战：Subagents、/swarm 与 Python Workflows",
       "url": "https://zhuanlan.zhihu.com/p/2113612627058479705",
-      "views": 39,
+      "views": 42,
       "likes": 0,
       "collects": 2,
       "comments": 0
@@ -1950,7 +1968,7 @@
       "slug": "09-plugins-marketplace-and-team-sharing",
       "title": "Google Antigravity Plugins 与团队共享实战：plugin.json、Marketplace 与配置继承",
       "url": "https://zhuanlan.zhihu.com/p/2113566989226726000",
-      "views": 7,
+      "views": 8,
       "likes": 0,
       "collects": 0,
       "comments": 0
@@ -1959,7 +1977,7 @@
       "slug": "08-mcp-servers-and-mcp-apps-ui",
       "title": "Google Antigravity MCP 与 MCP Apps 实战：外部工具接入、懒加载与 ui:// 内嵌界面",
       "url": "https://zhuanlan.zhihu.com/p/2113386540122625355",
-      "views": 9,
+      "views": 10,
       "likes": 1,
       "collects": 0,
       "comments": 0
@@ -1968,7 +1986,7 @@
       "slug": "07-hooks-lifecycle-interception-and-overwrite",
       "title": "Google Antigravity Hooks 实战：用 hooks.json 做生命周期拦截与参数改写",
       "url": "https://zhuanlan.zhihu.com/p/2113341292994367875",
-      "views": 21,
+      "views": 24,
       "likes": 1,
       "collects": 1,
       "comments": 0
@@ -1977,7 +1995,7 @@
       "slug": "06-skills-progressive-disclosure-and-runbooks",
       "title": "Google Antigravity Skills：SKILL.md 渐进加载与自定义流程包",
       "url": "https://zhuanlan.zhihu.com/p/2113295318133559434",
-      "views": 36,
+      "views": 38,
       "likes": 2,
       "collects": 0,
       "comments": 0
@@ -1986,7 +2004,7 @@
       "slug": "05-rules-agents-md-and-budget",
       "title": "AGY Rules：AGENTS.md / GEMINI.md 分层发现与上下文预算",
       "url": "https://zhuanlan.zhihu.com/p/2113204974121399499",
-      "views": 96,
+      "views": 97,
       "likes": 2,
       "collects": 7,
       "comments": 0
@@ -2004,7 +2022,7 @@
       "slug": "03-models-thinking-and-context-budget",
       "title": "Antigravity 模型选择、Thinking Levels 与上下文 Token 管理",
       "url": "https://zhuanlan.zhihu.com/p/2112978073574496143",
-      "views": 32,
+      "views": 34,
       "likes": 0,
       "collects": 0,
       "comments": 0
@@ -2013,7 +2031,7 @@
       "slug": "02-agy-cli-daily-workflow",
       "title": "agy CLI 日常工作流与高频命令",
       "url": "https://zhuanlan.zhihu.com/p/2112932990347232039",
-      "views": 22,
+      "views": 23,
       "likes": 0,
       "collects": 1,
       "comments": 0
@@ -2076,7 +2094,7 @@
       "slug": "adv-01-agyr-launcher-isolation-and-notifications",
       "title": "改造 agy 启动体验：agyr 启动器、目录级会话隔离与终端五色通知",
       "url": "https://zhuanlan.zhihu.com/p/2112299338105873109",
-      "views": 78,
+      "views": 79,
       "likes": 3,
       "collects": 3,
       "comments": 0
@@ -2085,7 +2103,7 @@
       "slug": "06-dev-tools-unification-vscode-tmux-delta-fzf-typora",
       "title": "Ubuntu 22.04/24.04 常用开发软件全链路美化与效率对齐实战：VS Code / Cursor / tmux / Git Delta / fzf / Typora",
       "url": "https://zhuanlan.zhihu.com/p/2112254182111690880",
-      "views": 209,
+      "views": 218,
       "likes": 2,
       "collects": 5,
       "comments": 0
@@ -2094,9 +2112,9 @@
       "slug": "05-vim9-vimplus-frosted-glass-and-performance",
       "title": "不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器",
       "url": "https://zhuanlan.zhihu.com/p/2112208403359609009",
-      "views": 788,
+      "views": 870,
       "likes": 3,
-      "collects": 21,
+      "collects": 24,
       "comments": 3
     },
     {
@@ -2147,12 +2165,34 @@
   ],
   "juejin": [
     {
+      "slug": "claude-code-faq-troubleshooting-cheatsheet",
+      "title": "Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查",
+      "url": "https://juejin.cn/spost/7716732354774056975",
+      "date": "2026-12-08 21:41",
+      "impressions": 2,
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "antigravity-faq-install-fork-browser-troubleshooting",
+      "title": "Google Antigravity（AGY）实战 FAQ：安装、/fork 与浏览器扩展避坑速查",
+      "url": "https://juejin.cn/spost/7716855622969016335",
+      "date": "2026-12-08 18:40",
+      "impressions": 4,
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
       "slug": "antigravity-vs-claude-code-selection-and-coexistence",
       "title": "Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南",
       "url": "https://juejin.cn/spost/7716736054165930018",
       "date": "2026-12-08 15:43",
-      "impressions": 0,
-      "views": 3,
+      "impressions": 2,
+      "views": 5,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2162,8 +2202,8 @@
       "title": "Antigravity 多 Agent 编排：Subagents、/swarm 与 Workflows",
       "url": "https://juejin.cn/spost/7716488543509938216",
       "date": "2026-12-08 12:40",
-      "impressions": 5,
-      "views": 2,
+      "impressions": 6,
+      "views": 3,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2173,8 +2213,8 @@
       "title": "Antigravity 插件实战：plugin.json、Marketplace 与团队共享",
       "url": "https://juejin.cn/spost/7716511949892993059",
       "date": "2026-12-08 09:40",
-      "impressions": 10,
-      "views": 4,
+      "impressions": 11,
+      "views": 5,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2184,8 +2224,8 @@
       "title": "Google Antigravity MCP 与 MCP Apps：工具接入、懒加载与 ui:// 界面",
       "url": "https://juejin.cn/spost/7716496227806576675",
       "date": "2026-12-07 21:50",
-      "impressions": 20,
-      "views": 9,
+      "impressions": 21,
+      "views": 10,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2195,7 +2235,7 @@
       "title": "Google Antigravity Hooks 实战：用 hooks.json 做生命周期拦截与参数改写",
       "url": "https://juejin.cn/spost/7716494925198098467",
       "date": "2026-12-07 18:45",
-      "impressions": 14,
+      "impressions": 15,
       "views": 6,
       "likes": 0,
       "comments": 0,
@@ -2206,8 +2246,8 @@
       "title": "Google Antigravity Skills：SKILL.md 渐进加载与自定义流程包",
       "url": "https://juejin.cn/spost/7716422467376480271",
       "date": "2026-12-07 15:43",
-      "impressions": 18,
-      "views": 12,
+      "impressions": 19,
+      "views": 13,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2217,8 +2257,8 @@
       "title": "AGY Rules：AGENTS.md / GEMINI.md 分层发现与上下文预算",
       "url": "https://juejin.cn/spost/7715745958068338722",
       "date": "2026-12-07 09:41",
-      "impressions": 26,
-      "views": 15,
+      "impressions": 27,
+      "views": 19,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2229,7 +2269,7 @@
       "url": "https://juejin.cn/spost/7715764755037798400",
       "date": "2026-12-06 21:44",
       "impressions": 15,
-      "views": 13,
+      "views": 14,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2239,8 +2279,8 @@
       "title": "Antigravity 模型选择、Thinking Levels 与上下文 Token 管理",
       "url": "https://juejin.cn/spost/7715514055365525539",
       "date": "2026-12-06 18:43",
-      "impressions": 3297,
-      "views": 90,
+      "impressions": 3440,
+      "views": 97,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2251,7 +2291,7 @@
       "url": "https://juejin.cn/spost/7715492239976529955",
       "date": "2026-12-06 15:42",
       "impressions": 23,
-      "views": 38,
+      "views": 45,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2272,8 +2312,8 @@
       "title": "从单机配置到跨机工程化：项目级极速门禁、三插件拆分与按需启停实战",
       "url": "https://juejin.cn/spost/7715514055364149283",
       "date": "2026-12-06 09:42",
-      "impressions": 5303,
-      "views": 110,
+      "impressions": 5364,
+      "views": 120,
       "likes": 0,
       "comments": 0,
       "collects": 1
@@ -2283,8 +2323,8 @@
       "title": "多会话并行控 Chrome 不打架：标签归属隔离、桌面输入互斥与第六色状态灯实战",
       "url": "https://juejin.cn/spost/7715391159489839104",
       "date": "2026-12-05 21:40",
-      "impressions": 4657,
-      "views": 165,
+      "impressions": 4720,
+      "views": 171,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2294,8 +2334,8 @@
       "title": "本机 AGY 环境备份、跨平台改造与新机一键初始化实战",
       "url": "https://juejin.cn/spost/7715391159489478656",
       "date": "2026-12-05 18:39",
-      "impressions": 4062,
-      "views": 137,
+      "impressions": 4103,
+      "views": 145,
       "likes": 0,
       "comments": 0,
       "collects": 1
@@ -2305,8 +2345,8 @@
       "title": "项目级 .agent/ 隔离、双协议 Hooks 与只读 DB/Redis 插件实战",
       "url": "https://juejin.cn/spost/7715394391153885224",
       "date": "2026-12-05 15:40",
-      "impressions": 3859,
-      "views": 146,
+      "impressions": 3902,
+      "views": 154,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2316,8 +2356,8 @@
       "title": "MCP 懒加载代理与 Chrome 会话标签组：按需拉起浏览器、容器与标签归组实战",
       "url": "https://juejin.cn/spost/7715390924097208335",
       "date": "2026-12-05 09:40",
-      "impressions": 3066,
-      "views": 138,
+      "impressions": 3101,
+      "views": 145,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2327,8 +2367,8 @@
       "title": "改造 agy 启动体验：agyr 启动器、目录级会话隔离与终端五色通知",
       "url": "https://juejin.cn/spost/7715391200488505344",
       "date": "2026-12-04 21:48",
-      "impressions": 1387,
-      "views": 124,
+      "impressions": 1412,
+      "views": 132,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2338,8 +2378,8 @@
       "title": "Ubuntu 开发软件全链路美化：VS Code/Cursor/tmux/delta/fzf 实战",
       "url": "https://juejin.cn/spost/7715390951086522403",
       "date": "2026-12-04 18:43",
-      "impressions": 1048,
-      "views": 116,
+      "impressions": 1103,
+      "views": 123,
       "likes": 1,
       "comments": 0,
       "collects": 0
@@ -2372,7 +2412,7 @@
       "url": "https://juejin.cn/spost/7714978879199232034",
       "date": "2026-12-04 09:56",
       "impressions": 30,
-      "views": 32,
+      "views": 33,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2393,8 +2433,8 @@
       "title": "Google Antigravity（AGY）15 篇实战目录：CLI/Hooks/MCP 与迁移",
       "url": "https://juejin.cn/spost/7714602890698571810",
       "date": "2026-12-03 09:42",
-      "impressions": 42,
-      "views": 16,
+      "impressions": 43,
+      "views": 20,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2405,13 +2445,21 @@
       "url": "https://juejin.cn/spost/7714536746366304296",
       "date": "2026-12-02 21:55",
       "impressions": 46,
-      "views": 22,
+      "views": 23,
       "likes": 0,
       "comments": 0,
       "collects": 0
     }
   ],
   "cnblogs": [
+    {
+      "slug": "antigravity-vs-claude-code-selection-and-coexistence",
+      "title": "Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南",
+      "url": "https://www.cnblogs.com/hippo0913/p/23910381",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
     {
       "slug": "antigravity-advanced-series-index",
       "title": "Google Antigravity（AGY）工程化实战 · 目录",
