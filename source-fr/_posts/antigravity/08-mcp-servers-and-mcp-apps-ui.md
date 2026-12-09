@@ -1,5 +1,5 @@
 ---
-title: "MCP et MCP Apps : intégration d'outils externes et interfaces embarquées ui://"
+title: "Google Antigravity MCP et MCP Apps : agy mcp et ui://"
 date: 2026-11-28 18:50:00
 updated: 2026-11-28 18:50:00
 tags:
@@ -10,19 +10,19 @@ categories:
   - Guide Pratique Antigravity
 series: antigravity
 series_index: 8
-description: "Décryptage de l'intégration MCP dans Google Antigravity (Stdio / Streamable HTTP), des commandes agy mcp et du chargement différé (Lazy Loading) pour économiser des tokens, puis plongée dans MCP Apps basé sur SEP-1865 (iframe isolé ui://, points d'entrée latéraux, CSP et rechargement à chaud)."
+description: "Configuration MCP Antigravity : Stdio/Streamable HTTP (sans /sse), agy mcp, Lazy Loading pour réduire les tokens et débogage d'interfaces ui://."
 cover: /img/antigravity/08-mcp-apps-cover.webp
 ---
 
-Les articles précédents consacrés aux Rules, Skills et Hooks répondaient tous à la même famille de questions : « comment l'Agent réfléchit en local, quel workflow il suit et comment intercepter ses actions avant exécution ». Mais dès que vous intégrez Antigravity à votre flux de développement quotidien, un autre besoin incontournable apparaît très vite : consulter un ticket Jira interne, lire la documentation à jour d'une bibliothèque tierce, piloter votre navigateur local pour diagnostiquer une page, ou encore afficher les résultats d'analyse sous forme d'un tableau interactif directement cliquable et modifiable.
+**Google Antigravity MCP (`mcp_config.json`)** connecte à l'Agent des outils externes — Jira, bases de données, recherche documentaire ou débogage du navigateur local — via Stdio ou Streamable HTTP, tandis que **MCP Apps (`ui://`)** permet au serveur de rendre directement des tableaux et formulaires interactifs dans un iframe isolé.
 
-Toutes ces capacités arrivent grâce au **MCP (Model Context Protocol)**. En pratique, toutefois, son adoption achoppe généralement sur trois obstacles :
+En pratique, intégrer MCP dans un flux de développement quotidien achoppe généralement sur trois obstacles :
 
-1. **Impossible de se connecter à un service distant** : vous renseignez une ancienne URL `/sse` trouvée dans une documentation datée, et le handshake échoue systématiquement ;
+1. **Impossible de se connecter à un service distant** : vous renseignez une ancienne URL `/sse` trouvée dans une documentation datée, et le handshake échoue immédiatement ;
 2. **Le coût en contexte explose d'un coup** : à peine avez-vous branché trois ou quatre serveurs comme `chrome-devtools`, `memory` et `context7` que 10 000 à 20 000 tokens sont déjà consommés avant même d'avoir écrit la moindre ligne de code ;
 3. **Les sorties en texte brut nuisent à l'ergonomie** : listes de tickets, tableaux de tâches et schémas de bases de données s'impriment en centaines de lignes de Markdown, et changer un simple statut oblige à relancer le modèle par un nouveau prompt.
 
-Dans cet article, à partir de mesures réalisées en local sur `agy v1.5.19`, de la documentation officielle `mcp_servers.md` et de la spécification `mcp-app-development`, nous allons passer au crible la configuration des transports MCP d'Antigravity, la gestion en CLI, le mécanisme de **Lazy Loading** pour économiser des tokens, ainsi que les **MCP Apps (interfaces interactives embarquées `ui://`)**, encore trop peu exploitées.
+À partir de mesures réalisées en local sur `agy v1.5.19` et des spécifications officielles `mcp_servers.md` et `mcp-app-development`, cet article passe au crible les règles strictes des options `agy mcp`, le mécanisme de **Lazy Loading** pour économiser des tokens et le dépannage des interfaces embarquées `ui://` (pour l'encapsulation des serveurs MCP lourds, voir [Ingénierie #2 : Proxy MCP à chargement différé](/fr/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/) ; pour l'installation et les pannes globales courantes, voir la [FAQ pratique Antigravity](/fr/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)).
 
 <!-- more -->
 
@@ -62,8 +62,8 @@ Voici à quoi ressemble un fichier `mcp_config.json` standard :
 
 Les champs de chaque transport sont particulièrement épurés :
 
-- **Stdio (processus local)** : le Language Server lance directement un exécutable ou un script local et communique via l'entrée/sortie standard. Le champ `command` est obligatoire, tandis que `args` (tableau de chaînes) et `env` (objet clé/valeur de variables d'environnement injectées au processus) sont optionnels.
-- **Streamable HTTP (service distant)** : conforme à la spécification MCP 2025-03-26, il suffit de renseigner `url` (pour assurer la rétrocompatibilité avec les anciennes configurations, l'ancienne clé `serverUrl` est également reconnue).
+- En mode Stdio (processus local), le Language Server lance directement un exécutable ou un script local et communique via l'entrée/sortie standard. Le champ `command` est obligatoire, tandis que `args` (tableau de chaînes) et `env` (objet clé/valeur de variables d'environnement injectées au processus) sont optionnels.
+- En mode Streamable HTTP (service distant), conforme à la spécification MCP 2025-03-26, il suffit de renseigner `url` (pour assurer la rétrocompatibilité avec les anciennes configurations, l'ancienne clé `serverUrl` est également reconnue).
 
 {% note warning %}
 **Piège classique : l'ancien transport HTTP+SSE (spécification MCP 2024-11-05) n'est pas pris en charge**
@@ -124,11 +124,11 @@ Avec seulement 4 serveurs courants, les seules définitions JSON d'outils repré
 
 Antigravity résout ce problème par défaut grâce au **Lazy Loading (chargement différé)** :
 
-1. **Une simple liste au premier tour** : le System Prompt n'affiche que le nom de chaque serveur MCP connecté et la liste des noms de ses outils — quelques centaines de tokens suffisent, sans injecter le schéma détaillé des paramètres ;
-2. **Mise en cache des schémas sur disque et lecture à la demande** : la définition JSON complète de chaque outil (ainsi que le fichier optionnel `instructions.md` de bonnes pratiques) est mise en cache dans `<appDataDir>/mcp/<serverName>/<toolName>.json` ;
-3. **Lecture juste avant appel et routage unifié** : uniquement lorsque le modèle juge qu'un outil MCP précis est nécessaire à une étape donnée, il appelle d'abord `read_file` sur le `<toolName>.json` correspondant pour connaître exactement les arguments attendus, puis passe par l'outil intégré `call_mcp_tool` (ou `list_resources` / `read_resource` pour les ressources MCP) qui route la requête vers le Language Server.
+1. Une simple liste au premier tour — le System Prompt n'affiche que le nom de chaque serveur MCP connecté et la liste des noms de ses outils : quelques centaines de tokens suffisent, sans injecter le schéma détaillé des paramètres ;
+2. Mise en cache des schémas sur disque et lecture à la demande — la définition JSON complète de chaque outil (ainsi que le fichier optionnel `instructions.md` de bonnes pratiques) est mise en cache dans `<appDataDir>/mcp/<serverName>/<toolName>.json` ;
+3. Lecture juste avant appel et routage unifié — uniquement lorsque le modèle juge qu'un outil MCP précis est nécessaire à une étape donnée, il appelle d'abord `read_file` sur le `<toolName>.json` correspondant pour connaître exactement les arguments attendus. Il passe ensuite par l'outil intégré `call_mcp_tool` (ou `list_resources` / `read_resource` pour les ressources MCP) qui route la requête vers le Language Server.
 
-En pratique, combinez ce mécanisme avec une bonne règle d'hygiène : **placez vos outils transverses à haute fréquence en global, et empaquetez les MCP occasionnels ou spécifiques à un projet dans des plugins**. Les serveurs MCP d'un plugin reçoivent automatiquement l'espace de noms `<plugin>_<server>` pour éviter toute collision ; lorsque vous n'en avez pas besoin, désactiver le plugin en un clic retire même son nom de la liste dans le prompt, ce qui est bien plus propre que d'entasser une quinzaine de serveurs dans `~/.gemini/config/mcp_config.json`.
+En pratique, combinez ce mécanisme avec une bonne règle d'hygiène : **placez vos outils transverses à haute fréquence en global, et empaquetez les MCP occasionnels ou spécifiques à un projet dans des plugins**. Les serveurs MCP d'un plugin reçoivent automatiquement l'espace de noms `<plugin>_<server>` pour éviter toute collision. Lorsque vous n'en avez pas besoin, désactiver le plugin en un clic retire même son nom de la liste dans le prompt, ce qui est bien plus propre que d'entasser une quinzaine de serveurs dans `~/.gemini/config/mcp_config.json`.
 
 {% note info %}
 **Distinction importante : chargement différé des schémas ≠ démarrage différé des processus/conteneurs**
@@ -151,7 +151,7 @@ Une MCP App se compose de deux volets, côté serveur et côté frontend :
 
 - **Côté serveur**, le même serveur MCP enregistre une ressource au schéma `ui://`, avec un type MIME qui doit être strictement `text/html;profile=mcp-app` ;
 - **La déclaration de l'outil** pointe vers cette adresse `ui://` via `_meta.ui.resourceUri` (l'ancienne syntaxe plate `_meta["ui/resourceUri"]` reste acceptée ; en revanche, dès que l'URI ne commence pas par `ui://`, l'hôte ignore purement et simplement toutes les métadonnées UI) ;
-- **Rendu par l'hôte** : à chaque exécution de l'outil (ou ouverture manuelle depuis un point d'entrée), Antigravity **récupère en direct** le document HTML `ui://` (limite fixée à **10 MiB**, **jamais enregistré dans la trace de conversation**), le charge dans un `iframe` isolé disposant de sa propre `origin`, et établit une communication bidirectionnelle JSON-RPC sur `postMessage`.
+- Côté rendu hôte, à chaque exécution de l'outil (ou ouverture manuelle depuis un point d'entrée), Antigravity **récupère en direct** le document HTML `ui://` (limite fixée à **10 MiB**, **jamais enregistré dans la trace de conversation**). Il le charge ensuite dans un `iframe` isolé disposant de sa propre `origin`, et établit une communication bidirectionnelle JSON-RPC sur `postMessage`.
 
 Voici la boucle d'interaction complète :
 
@@ -231,9 +231,9 @@ Les différences entre ces trois points d'entrée sont structurantes et dictent 
 
 Lors de la conception d'outils pour une MCP App, trois frontières de données doivent être pensées dès le départ :
 
-1. **Visibilité des outils (`visibility`)** : accepte `["model"]`, `["app"]` ou les deux (omise ou vide, la valeur par défaut autorise les deux). Marquez les endpoints purement UI — sauvegarde d'état, pagination, récupération de détails complets — en `["app"]` : vous évitez à la fois de polluer le catalogue d'outils du modèle et de l'exposer à des appels accidentels. Inversement, si la `visibility` d'un outil n'inclut pas `"app"`, tout appel venant du frontend est bloqué net par l'hôte.
-2. **Réponse en deux parties** : renseignez simultanément `content` (un résumé textuel concis destiné au modèle) et `structuredContent` (les données structurées destinées au rendu frontend). Gardez cette limite en tête : **le modèle ne voit que `content`, tandis que l'App reçoit l'objet `CallToolResult` complet**. N'injectez jamais de secrets ou de champs bruts internes que vous ne souhaitez pas exposer au modèle dans la réponse.
-3. **Plafond de 1 MiB dans la trace de conversation** : Antigravity plafonne à **1 MiB** chaque `CallToolResult` persisté dans la trace de conversation. Au-delà, le frontend reçoit bien `ontoolinput` (les arguments), mais jamais le corps du résultat. Pour les grands tableaux, les longs journaux ou les métadonnées volumineuses, faites renvoyer par l'outil principal un résumé léger accompagné d'un identifiant de requête, puis laissez le frontend charger le jeu complet de façon asynchrone via un outil `visibility: ["app"]` une fois monté.
+1. La visibilité des outils (`visibility`) accepte `["model"]`, `["app"]` ou les deux (omise ou vide, la valeur par défaut autorise les deux). Marquez les endpoints purement UI — sauvegarde d'état, pagination, récupération de détails complets — en `["app"]` : vous évitez à la fois de polluer le catalogue d'outils du modèle et de l'exposer à des appels accidentels. Inversement, si la `visibility` d'un outil n'inclut pas `"app"`, tout appel venant du frontend est bloqué net par l'hôte.
+2. Réponse en deux parties — renseignez simultanément `content` (un résumé textuel concis destiné au modèle) et `structuredContent` (les données structurées destinées au rendu frontend). Gardez cette limite en tête : **le modèle ne voit que `content`, tandis que l'App reçoit l'objet `CallToolResult` complet**. N'injectez jamais de secrets ou de champs bruts internes que vous ne souhaitez pas exposer au modèle dans la réponse.
+3. Plafond de 1 MiB dans la trace de conversation — Antigravity plafonne à **1 MiB** chaque `CallToolResult` persisté dans la trace de conversation. Au-delà, le frontend reçoit bien `ontoolinput` (les arguments), mais jamais le corps du résultat. Pour les grands tableaux, les longs journaux ou les métadonnées volumineuses, faites renvoyer par l'outil principal un résumé léger accompagné d'un identifiant de requête, puis laissez le frontend charger le jeu complet de façon asynchrone via un outil `visibility: ["app"]` une fois monté.
 
 ### 4. SDK frontend, capacités de l'hôte et extensions spécifiques à AGY
 
@@ -292,9 +292,9 @@ const result = await app.request(
 
 Les développeurs habitués aux extensions de navigateur ou aux WebViews tombent presque toujours dans trois pièges liés à la sécurité et au cycle de vie des MCP Apps :
 
-1. **Ne comptez pas sur le stockage local du navigateur** : chaque vue tourne dans un iframe isolé doté d'une `origin` fraîchement allouée. `localStorage`, `IndexedDB` et les cookies sont soit indisponibles, soit vidés à la fermeture/rechargement, et ne sont jamais partagés entre deux vues.
-2. **AGY n'envoie pas `ui/resource-teardown`** : avant qu'un iframe soit fermé, masqué ou rechargé, **aucun préavis n'est envoyé au frontend** et tous les `tools/call` en cours sont immédiatement interrompus. N'attendez jamais « la fermeture pour sauvegarder » : persistez chaque modification côté serveur dès qu'elle survient, via `app.callServerTool()` sur un outil `app-only`.
-3. **La CSP par défaut est `default-src 'none'`** : seuls les `<script>`/`<style>` inline ainsi que les images, polices et médias en `data:`/`blob:` sont autorisés ; `fetch`, WebSocket, iframes imbriqués et soumissions de formulaires sont bloqués par défaut. Si vous avez réellement besoin de ressources externes, déclarez des **origins nues** par catégorie dans `_meta.ui.csp` de la ressource `ui://` (les sous-domaines joker `*.` et les ports sont acceptés ; en revanche, la présence d'un chemin, de guillemets ou d'un mot-clé fait rejeter silencieusement toute l'entrée) :
+1. Ne comptez pas sur le stockage local du navigateur. Chaque vue tourne dans un iframe isolé doté d'une `origin` fraîchement allouée. `localStorage`, `IndexedDB` et les cookies sont soit indisponibles, soit vidés à la fermeture/rechargement, et ne sont jamais partagés entre deux vues.
+2. AGY n'envoie pas `ui/resource-teardown`. Avant qu'un iframe soit fermé, masqué ou rechargé, **aucun préavis n'est envoyé au frontend** et tous les `tools/call` en cours sont immédiatement interrompus. N'attendez jamais « la fermeture pour sauvegarder » : persistez chaque modification côté serveur dès qu'elle survient, via `app.callServerTool()` sur un outil `app-only`.
+3. La CSP par défaut est `default-src 'none'`. Seuls les `<script>`/`<style>` inline ainsi que les images, polices et médias en `data:`/`blob:` sont autorisés ; `fetch`, WebSocket, iframes imbriqués et soumissions de formulaires sont bloqués par défaut. Si vous avez réellement besoin de ressources externes, déclarez des **origins nues** par catégorie dans `_meta.ui.csp` de la ressource `ui://` (les sous-domaines joker `*.` et les ports sont acceptés ; en revanche, la présence d'un chemin, de guillemets ou d'un mot-clé fait rejeter silencieusement toute l'entrée) :
    - `resourceDomains` : scripts, styles, images, polices et médias externes
    - `connectDomains` : `fetch`, XHR, WebSocket
    - `frameDomains` : iframes imbriqués

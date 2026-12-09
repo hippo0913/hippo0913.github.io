@@ -87,9 +87,9 @@
       "synced_at": "2026-12-08T06:54:48Z"
     },
     "antigravity/08-mcp-servers-and-mcp-apps-ui.md": {
-      "source_sha256": "cb1d432c051cea1b57a2dda59b0c702231a30fc07905b662a08faa239867d08d",
-      "target_sha256": "ab813edd9718e55fc75e120bca0634e23c496e9e0d89a166e67e5c8a36bb0141",
-      "synced_at": "2026-12-08T06:54:48Z"
+      "source_sha256": "a036106ca8f61b1d159b75d9a2f32be23475970a061f781f784fbff43180a04e",
+      "target_sha256": "ccaabdb6fee3983326f3a23154b955bbefbc5dfa98300332748f4fd0d8be765f",
+      "synced_at": "2026-12-09T11:03:53Z"
     },
     "antigravity/09-plugins-marketplace-and-team-sharing.md": {
       "source_sha256": "d413a9b1742a0a04d69f1cc09a15c920425f7c7b2bc85e5acc728204f3b0919f",

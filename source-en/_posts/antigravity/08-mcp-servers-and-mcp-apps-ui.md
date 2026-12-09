@@ -1,5 +1,5 @@
 ---
-title: "MCP & MCP Apps: External Tool Integration & ui:// Embedded Interfaces"
+title: "Google Antigravity MCP & MCP Apps: agy mcp & ui://"
 date: 2026-11-28 18:50:00
 updated: 2026-11-28 18:50:00
 tags:
@@ -10,19 +10,19 @@ categories:
   - Antigravity
 series: antigravity
 series_index: 8
-description: "A deep dive into Google Antigravity's MCP integration (Stdio and Streamable HTTP), agy mcp CLI management, schema lazy loading for token savings, and SEP-1865 MCP Apps (isolated ui:// iframes, sidebar entrypoints, CSP, and hot-reload debugging)."
+description: "Configure Google Antigravity MCP: Stdio & Streamable HTTP (avoiding /sse), agy mcp CLI, schema lazy loading to save tokens, and ui:// MCP Apps debugging."
 cover: /img/antigravity/08-mcp-apps-cover.webp
 ---
 
-Rules, Skills, and Hooks handle how an agent reasons locally, follows runbooks, and intercepts actions before execution. Bring Antigravity into your daily engineering workflow, however, and you quickly hit a different set of requirements: querying internal Jira tickets, fetching up-to-date library docs, driving a local browser to debug a page, or rendering diagnostic output as an interactive board you can actually click and edit.
+**Google Antigravity MCP (`mcp_config.json`)** connects external tools—Jira, databases, documentation search, and local browser debugging—to the agent over Stdio or Streamable HTTP. **MCP Apps (`ui://`)** go a step further, letting an MCP server render interactive boards and forms directly inside an isolated iframe.
 
-**MCP (Model Context Protocol)** wires all of these external capabilities in. Yet getting MCP to run smoothly in practice usually trips over three friction points:
+Putting MCP into a daily engineering workflow usually stalls on three issues:
 
-1. **Remote servers refuse to connect**: You copy a `/sse` endpoint from an older guide into your config, and the handshake fails every time.
-2. **Context costs spike overnight**: You attach three or four everyday servers—`chrome-devtools`, `memory`, `context7`—and burn 10,000–20,000 tokens before writing a single line of code.
-3. **Plain-text output makes poor UI**: Ticket lists, task boards, and database schemas get dumped as hundreds of lines of Markdown; updating a single status requires typing another prompt and waiting for the model to re-run.
+1. **Remote servers refuse to connect**: You copy a `/sse` URL from older docs into your config, and the handshake fails immediately.
+2. **Context costs spike**: You attach three or four everyday servers (`chrome-devtools`, `memory`, `context7`) and burn 10,000–20,000 tokens before writing a single line of code.
+3. **Plain-text output makes poor UI**: Ticket lists, task boards, and database schemas dump as hundreds of lines of Markdown; changing one status requires typing another prompt and waiting for the model to re-run.
 
-Based on hands-on verification with `agy v1.5.19`, the official `mcp_servers.md` docs, and the `mcp-app-development` spec, this guide breaks down Antigravity's MCP transports, CLI management, schema Lazy Loading, and **MCP Apps (`ui://` embedded interactive interfaces)**—one of the most underused features in the platform.
+Based on hands-on testing with `agy v1.5.19` and the official `mcp_servers.md` / `mcp-app-development` specs, this guide covers `agy mcp` flag-order rules, schema Lazy Loading for token savings, and `ui://` embedded UI troubleshooting (see [Engineering in Practice #2: Lazy MCP Proxies](/en/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/) for wrapping heavy MCP servers, and [Antigravity Field Guide FAQ](/en/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/) for install and global troubleshooting).
 
 <!-- more -->
 
@@ -62,8 +62,8 @@ A standard `mcp_config.json` looks like this:
 
 The schema for both transports is minimal:
 
-- **Stdio (local process)**: The Language Server spawns a local binary or script and communicates over stdin/stdout. Requires `command`, with optional `args` (string array) and `env` (key-value map injected into the process environment).
-- **Streamable HTTP (remote service)**: Implements the MCP `2025-03-26` specification. You only need `url` (the legacy key `serverUrl` is still accepted for backward compatibility).
+- Stdio (local process) spawns a local binary or script via the Language Server and communicates over stdin/stdout. It requires `command`, with optional `args` (string array) and `env` (key-value map injected into the process environment).
+- Streamable HTTP (remote service) implements the MCP `2025-03-26` specification and only requires `url` (the legacy key `serverUrl` is still accepted for backward compatibility).
 
 {% note warning %}
 **Common Pitfall: Legacy HTTP+SSE (MCP spec `2024-11-05`) Is Not Supported**
@@ -124,9 +124,9 @@ Just four common servers add up to **64,774 bytes** of tool definitions—roughl
 
 Antigravity avoids this with **Lazy Loading** by default:
 
-1. **Expose only the directory on turn one**: The system prompt lists only connected server names and tool names—a few hundred tokens total, with zero parameter schemas inline.
-2. **Cache full schemas on disk**: Each tool's full JSON schema (plus an optional `instructions.md` best-practices guide) is written to `<appDataDir>/mcp/<serverName>/<toolName>.json`.
-3. **Read on demand, route centrally**: Only when the model decides a step actually needs a specific MCP tool does it call `read_file` on `<toolName>.json` to inspect the exact input schema, then invoke the built-in `call_mcp_tool` (or `list_resources` / `read_resource` for MCP resources) through the Language Server.
+1. Expose only the directory on turn one—the system prompt lists only connected server names and tool names (a few hundred tokens total), with zero parameter schemas inline.
+2. Cache full schemas on disk—each tool's full JSON schema (plus an optional `instructions.md` best-practices guide) is written to `<appDataDir>/mcp/<serverName>/<toolName>.json`.
+3. Read on demand, route centrally—only when the model decides a step actually needs a specific MCP tool does it call `read_file` on `<toolName>.json` to inspect the exact input schema, then invoke the built-in `call_mcp_tool` (or `list_resources` / `read_resource` for MCP resources) through the Language Server.
 
 Pairing Lazy Loading with one simple organizational habit pays off even more: **keep high-frequency core tools global, and package low-frequency or project-specific MCP servers inside plugins**. Plugin servers automatically receive a `<plugin>_<server>` namespace to prevent collisions, and disabling a plugin removes even its tool directory from the prompt—far cleaner than piling a dozen servers into `~/.gemini/config/mcp_config.json`.
 
@@ -231,9 +231,9 @@ Understanding the differences between the three host entrypoints directly shapes
 
 Design around three data boundaries before writing your first MCP App tool:
 
-1. **Tool `visibility`**: Accepts `["model"]`, `["app"]`, or both (omitted or empty defaults to both). Mark pure UI actions—saving state, paginating tables, fetching full record details—as `["app"]` so they neither clutter the model's tool list nor get invoked by accident. Conversely, if a tool's `visibility` excludes `"app"`, the host blocks frontend calls to it.
-2. **Split `content` vs. `structuredContent`**: Return a concise text summary in `content` (for the model) alongside structured data in `structuredContent` (for the UI). Respect the security boundary: **the model reads `content` while the app receives the full `CallToolResult`**, so never place secrets or internal raw fields you do not want exposed into the result payload.
-3. **1 MiB transcript result cap**: Antigravity caps each persisted `CallToolResult` in the conversation transcript at **1 MiB**. Exceed it, and the frontend receives `ontoolinput` (the arguments) without any result payload. For large tables, long logs, or heavy image metadata, have the primary tool return a lightweight summary plus a query ID, then let the frontend fetch the full dataset asynchronously through a `visibility: ["app"]` tool after mount.
+1. Tool `visibility` accepts `["model"]`, `["app"]`, or both (omitted or empty defaults to both). Mark pure UI actions—saving state, paginating tables, fetching full record details—as `["app"]` so they neither clutter the model's tool list nor get invoked by accident. Conversely, if a tool's `visibility` excludes `"app"`, the host blocks frontend calls to it.
+2. Split `content` vs. `structuredContent`—return a concise text summary in `content` (for the model) alongside structured data in `structuredContent` (for the UI). Respect the security boundary: **the model reads `content` while the app receives the full `CallToolResult`**, so never place secrets or internal raw fields you do not want exposed into the result payload.
+3. 1 MiB transcript result cap—Antigravity caps each persisted `CallToolResult` in the conversation transcript at **1 MiB**. Exceed it, and the frontend receives `ontoolinput` (the arguments) without any result payload. For large tables, long logs, or heavy image metadata, have the primary tool return a lightweight summary plus a query ID, then let the frontend fetch the full dataset asynchronously through a `visibility: ["app"]` tool after mount.
 
 ### 4. Frontend SDK, Host Capabilities, and AGY Extensions
 
@@ -292,9 +292,9 @@ const result = await app.request(
 
 Developers coming from browser extensions or WebViews consistently hit three security and lifecycle gotchas with MCP Apps:
 
-1. **Do not rely on browser storage**: Every view runs inside an isolated iframe with a freshly allocated origin. `localStorage`, `IndexedDB`, and cookies are either unavailable or wiped on close/reload, and never shared across views.
-2. **AGY does not emit `ui/resource-teardown`**: Closing, switching away from, or reloading an iframe gives **zero advance warning**, and in-flight `tools/call` requests are aborted immediately. Never defer writes until "on close"—persist every user mutation right away via `app.callServerTool()` to an app-only tool on your server.
-3. **The default CSP is `default-src 'none'`**: Only inline `<script>`/`<style>` plus `data:`/`blob:` images, fonts, and media are allowed. Direct `fetch`, WebSockets, nested iframes, and form submissions are blocked by default. If you genuinely need external resources, declare **bare origins** by category under `_meta.ui.csp` on the `ui://` resource (`*.` wildcard subdomains and ports are allowed; adding paths, quotes, or CSP keywords silently drops the entire entry):
+1. Do not rely on browser storage. Every view runs inside an isolated iframe with a freshly allocated origin. `localStorage`, `IndexedDB`, and cookies are either unavailable or wiped on close/reload, and are never shared across views.
+2. AGY does not emit `ui/resource-teardown`. Closing, switching away from, or reloading an iframe gives **zero advance warning**, and in-flight `tools/call` requests are aborted immediately. Never defer writes until "on close"—persist every user mutation right away via `app.callServerTool()` to an app-only tool on your server.
+3. The default CSP is `default-src 'none'`. Only inline `<script>`/`<style>` plus `data:`/`blob:` images, fonts, and media are allowed. Direct `fetch`, WebSockets, nested iframes, and form submissions are blocked by default. If you genuinely need external resources, declare **bare origins** by category under `_meta.ui.csp` on the `ui://` resource (`*.` wildcard subdomains and ports are allowed; adding paths, quotes, or CSP keywords silently drops the entire entry):
    - `resourceDomains`: external scripts, stylesheets, images, fonts, and media
    - `connectDomains`: `fetch`, XHR, and WebSockets
    - `frameDomains`: nested iframes

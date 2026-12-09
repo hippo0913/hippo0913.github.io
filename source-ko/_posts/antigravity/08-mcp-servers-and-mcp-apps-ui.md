@@ -1,5 +1,5 @@
 ---
-title: "MCP와 MCP Apps: 외부 도구 연동 및 ui:// 임베디드 인터페이스"
+title: "Antigravity MCP·MCP Apps 실전"
 date: 2026-11-28 18:50:00
 updated: 2026-11-28 18:50:00
 tags:
@@ -10,19 +10,19 @@ categories:
   - Antigravity 실전
 series: antigravity
 series_index: 8
-description: "Google Antigravity의 MCP 연동(Stdio / Streamable HTTP), agy mcp 명령어 및 지연 로딩 토큰 절약 메커니즘을 해부하고, SEP-1865 기반 MCP Apps(ui:// 격리 iframe, 사이드바 진입점, CSP 및 핫 리로드 디버깅)까지 심층적으로 다룹니다."
+description: "Antigravity MCP 실측: Stdio/Streamable HTTP(/sse 회피), agy mcp, 지연 로딩 토큰 절약과 ui:// 임베디드 UI 디버깅."
 cover: /img/antigravity/08-mcp-apps-cover.webp
 ---
 
-앞선 몇 편에서 다룬 Rules, Skills, Hooks는 모두 "에이전트가 로컬에서 어떻게 사고하고, 어떤 절차로 일하며, 실행 전에 어떻게 가로채고 제어할 것인가"를 해결하는 메커니즘입니다. 하지만 막상 Antigravity를 일상 개발 워크플로우에 투입해 보면 곧바로 또 다른 필수 요구사항을 마주하게 됩니다. 사내 Jira 이슈를 조회하거나, 서드파티 라이브러리의 최신 문서를 읽고, 로컬 브라우저를 제어해 화면 장애를 추적하거나, 아예 분석 결과를 클릭해서 바로 수정할 수 있는 칸반 보드로 렌더링하고 싶어지는 것입니다.
+**Google Antigravity MCP(`mcp_config.json`)**는 Jira, 데이터베이스, 문서 검색, 로컬 브라우저 디버깅 같은 외부 도구를 Stdio 또는 Streamable HTTP 방식으로 Agent에 연동하며, **MCP Apps(`ui://`)**는 서버가 격리된 iframe 안에 클릭으로 조작 가능한 칸반 보드와 폼 UI를 직접 렌더링할 수 있게 해 줍니다.
 
-이러한 외부 연동 기능은 모두 **MCP(Model Context Protocol)**를 통해 연결됩니다. 다만 MCP를 실무에서 매끄럽게 활용하려다 보면 보통 세 군데에서 발목이 잡힙니다.
+MCP를 일상 개발 워크플로우에 본격적으로 투입해 보면 보통 세 군데에서 발목이 잡힙니다.
 
-1. **원격 서버 연결 실패**: 오래된 문서에 적힌 `/sse` 주소를 설정에 넣었다가 핸드셰이크 단계에서 계속 실패합니다.
+1. **원격 서버 연결 실패**: 오래된 문서의 `/sse` 주소를 설정에 넣었다가 핸드셰이크에서 바로 실패합니다.
 2. **컨텍스트 비용 급증**: `chrome-devtools`, `memory`, `context7` 등 서버 서너 개만 연결했을 뿐인데 코드 한 줄 쓰기도 전에 컨텍스트에서 1~2만 토큰이 먼저 빠져나갑니다.
-3. **순수 텍스트 출력의 열악한 UX**: 이슈 목록, 태스크 보드, DB 테이블 스키마 미리보기가 전부 수백 줄짜리 Markdown으로 쏟아지다 보니, 상태 하나 바꾸려고 해도 다시 채팅을 입력해 모델을 재실행해야 합니다.
+3. **순수 텍스트 출력의 열악한 UX**: 이슈 목록, 태스크 보드, DB 테이블 스키마가 전부 수백 줄짜리 Markdown으로 쏟아지다 보니, 상태 하나 바꾸려고 해도 다시 채팅을 입력해 모델을 재실행해야 합니다.
 
-이 글에서는 로컬 `agy v1.5.19` 실측 결과와 공식 `mcp_servers.md` 및 `mcp-app-development` 명세를 바탕으로, Antigravity의 MCP 전송 방식 설정, CLI 관리, Lazy Loading 토큰 절약 메커니즘, 그리고 아직 많은 사용자가 활용하지 못하고 있는 **MCP Apps(`ui://` 임베디드 인터랙티브 인터페이스)**까지 한 번에 정리합니다.
+이 글은 로컬 `agy v1.5.19` 실측 결과와 공식 `mcp_servers.md` / `mcp-app-development` 명세를 바탕으로, `agy mcp` 명령어 인자 순서 규칙, Lazy Loading 토큰 절약 메커니즘, `ui://` 임베디드 UI 트러블슈팅을 정리합니다(무거운 MCP 프록시 래핑은 [엔지니어링 실전 #2: MCP 지연 로딩 프록시](/ko/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/), 설치 및 전역 주요 장애 해결은 [Antigravity 실전 FAQ](/ko/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)를 참고하시기 바랍니다).
 
 <!-- more -->
 
@@ -62,8 +62,8 @@ Antigravity에서는 모든 MCP Server 설정을 `mcp_config.json`에 일관되�
 
 두 전송 방식의 설정 필드는 매우 간결합니다.
 
-- **Stdio(로컬 프로세스)**: Language Server가 로컬 실행 파일이나 스크립트를 직접 띄워 표준 입출력(stdin/stdout)으로 통신합니다. `command`는 필수이며, `args`(문자열 배열)와 `env`(프로세스에 주입할 환경 변수 키-값 객체)는 선택 항목입니다.
-- **Streamable HTTP(원격 서비스)**: MCP 2025-03-26 명세를 따르며 `url`만 입력하면 됩니다(초기 설정과의 호환을 위해 구 키 이름인 `serverUrl`도 인식합니다).
+- Stdio(로컬 프로세스)는 Language Server가 로컬 실행 파일이나 스크립트를 직접 띄워 표준 입출력(stdin/stdout)으로 통신합니다. `command`는 필수이며, `args`(문자열 배열)와 `env`(프로세스에 주입할 환경 변수 키-값 객체)는 선택 항목입니다.
+- Streamable HTTP(원격 서비스)는 MCP 2025-03-26 명세를 따르며 `url`만 입력하면 됩니다(초기 설정과의 호환을 위해 구 키 이름인 `serverUrl`도 인식합니다).
 
 {% note warning %}
 **자주 겪는 치명적 함정: 구버전 HTTP+SSE(MCP spec 2024-11-05) 미지원**
@@ -124,11 +124,11 @@ agy mcp add -e GITHUB_TOKEN=ghp_xxx gh -- docker run -i ghcr.io/github/mcp
 
 Antigravity는 기본적으로 **지연 로딩(Lazy Loading)** 방식으로 이 문제를 해결합니다.
 
-1. **첫 턴에는 목록만 노출**: System Prompt에는 연결된 각 MCP Server 이름과 소속 도구 이름 목록만 나열합니다. 수백 토큰이면 충분하며 상세 파라미터 Schema는 넣지 않습니다.
-2. **Schema는 디스크에 저장하고 필요할 때만 조회**: 각 도구의 전체 JSON 정의(및 선택 사항인 `instructions.md` 모범 사례 문서)는 `<appDataDir>/mcp/<serverName>/<toolName>.json`에 캐시됩니다.
-3. **호출 직전 스키마 확인 및 통합 라우팅 실행**: 모델이 특정 단계에서 해당 MCP 도구가 실제로 필요하다고 판단할 때만 먼저 `read_file`로 `<toolName>.json`을 읽어 정확한 입력 형식을 확인한 뒤, 내장 `call_mcp_tool`(MCP 리소스라면 `list_resources` / `read_resource`)을 통해 Language Server로 실행을 라우팅합니다.
+1. 첫 턴에는 목록만 노출합니다. System Prompt에는 연결된 각 MCP Server 이름과 소속 도구 이름 목록만 나열하므로 수백 토큰이면 충분하며, 상세 파라미터 Schema는 넣지 않습니다.
+2. Schema는 디스크에 저장하고 필요할 때만 조회합니다. 각 도구의 전체 JSON 정의(및 선택 사항인 `instructions.md` 모범 사례 문서)는 `<appDataDir>/mcp/<serverName>/<toolName>.json`에 캐시됩니다.
+3. 호출 직전 스키마를 읽고 통합 라우팅으로 실행합니다. 모델이 특정 단계에서 해당 MCP 도구가 실제로 필요하다고 판단할 때만 먼저 `read_file`로 `<toolName>.json`을 읽어 정확한 입력 형식을 확인합니다. 그다음 내장 `call_mcp_tool`(MCP 리소스라면 `list_resources` / `read_resource`)을 통해 Language Server로 실행을 라우팅합니다.
 
-실무에서는 여기에 한 가지 정리 습관을 더하면 효과가 훨씬 커집니다. **자주 쓰는 범용 도구는 전역에 두고, 사용 빈도가 낮거나 특정 프로젝트 전용인 MCP는 플러그인으로 패키징하는 것입니다.** 플러그인 내부 MCP는 `<plugin>_<server>` 네임스페이스가 자동으로 붙어 이름 충돌을 막아 주며, 쓰지 않을 때 플러그인만 끄면 도구 목록조차 프롬프트에 올라가지 않아 전역 `~/.gemini/config/mcp_config.json`에 서버 십여 개를 몰아넣는 것보다 훨씬 깔끔합니다.
+실무에서는 여기에 한 가지 정리 습관을 더하면 효과가 훨씬 커집니다. **자주 쓰는 범용 도구는 전역에 두고, 사용 빈도가 낮거나 특정 프로젝트 전용인 MCP는 플러그인으로 패키징하는 것입니다.** 플러그인 내부 MCP는 `<plugin>_<server>` 네임스페이스가 자동으로 붙어 이름 충돌을 막아 줍니다. 쓰지 않을 때 플러그인만 끄면 도구 목록조차 프롬프트에 올라가지 않아 전역 `~/.gemini/config/mcp_config.json`에 서버 십여 개를 몰아넣는 것보다 훨씬 깔끔합니다.
 
 {% note info %}
 **심화 구분: Schema 지연 로딩 ≠ 프로세스/컨테이너 지연 로딩**
@@ -149,9 +149,9 @@ Antigravity는 **MCP Apps(SEP-1865, `@modelcontextprotocol/ext-apps`)**를 구�
 
 하나의 MCP App은 서버 측과 프론트엔드 측 두 부분으로 구성됩니다.
 
-- **서버 측**: 동일한 MCP Server에 `ui://` 프로토콜 리소스를 등록합니다. 이때 MIME 타입은 반드시 `text/html;profile=mcp-app`으로 정확히 지정해야 합니다.
-- **도구 선언**: `_meta.ui.resourceUri` 필드에 이 `ui://` 주소를 지정합니다(구 평면 표기법인 `_meta["ui/resourceUri"]`도 여전히 호환되지만, URI가 `ui://`로 시작하지 않으면 호스트가 UI 메타데이터 전체를 그대로 폐기합니다).
-- **호스트 렌더링**: 도구가 실행되거나 사용자가 진입점에서 직접 열 때마다, Antigravity는 해당 `ui://` HTML 문서를 **실시간으로 가져와**(최대 **10 MiB**, **대화 기록에는 절대 저장하지 않음**) 독립된 origin을 가진 격리 `iframe`에 렌더링하고 `postMessage` 기반 JSON-RPC로 양방향 통신합니다.
+- **서버 측**에서는 동일한 MCP Server에 `ui://` 프로토콜 리소스를 등록합니다. 이때 MIME 타입은 반드시 `text/html;profile=mcp-app`으로 정확히 지정해야 합니다.
+- **도구 선언**에서는 `_meta.ui.resourceUri` 필드에 이 `ui://` 주소를 지정합니다(구 평면 표기법인 `_meta["ui/resourceUri"]`도 여전히 호환되지만, URI가 `ui://`로 시작하지 않으면 호스트가 UI 메타데이터 전체를 그대로 폐기합니다).
+- 호스트 렌더링 측면에서는 도구가 실행되거나 사용자가 진입점에서 직접 열 때마다 Antigravity가 해당 `ui://` HTML 문서를 **실시간으로 가져옵니다**(최대 **10 MiB**, **대화 기록에는 절대 저장하지 않음**). 이어서 독립된 origin을 가진 격리 `iframe`에 렌더링하고 `postMessage` 기반 JSON-RPC로 양방향 통신합니다.
 
 전체 인터랙션 흐름은 다음과 같습니다.
 
@@ -231,9 +231,9 @@ mcp.resource(
 
 MCP App 도구를 설계할 때는 다음 세 가지 데이터 경계를 미리 잡아 두어야 합니다.
 
-1. **도구 가시성(`visibility`)**: `["model"]`, `["app"]`, 또는 둘 다 지정할 수 있습니다(생략하거나 비워 두면 기본값으로 둘 다 포함). 상태 저장, 페이지네이션 조회, 전체 상세 목록 가져오기 같은 순수 UI 상호작용 API를 `["app"]`으로 제한하면 모델의 도구 목록을 어지럽히지 않으면서 모델의 오호출도 방지할 수 있습니다. 반대로 어떤 도구의 `visibility`에 `"app"`이 빠져 있으면 프론트엔드에서 해당 도구를 호출할 때 호스트가 즉시 차단합니다.
-2. **응답 본문 이원화**: 도구가 결과를 반환할 때는 `content`(모델이 읽을 간결한 텍스트 요약)와 `structuredContent`(프론트엔드가 렌더링할 구조화 데이터)를 함께 채웁니다. 경계를 명확히 기억해야 합니다. **모델은 `content`만 보고, App은 전체 `CallToolResult` 객체를 받습니다.** 다만 모델에 노출하고 싶지 않은 비밀 키나 민감한 내부 원본 필드는 애초에 반환 결과에 넣지 않는 것이 안전합니다.
-3. **1 MiB 대화 기록 결과 상한**: Antigravity가 대화 기록에 저장하는 단일 `CallToolResult`의 상한은 **1 MiB**입니다. 이 한도를 넘기면 프론트엔드는 `ontoolinput`(입력 인자)만 받고 결과 본문은 받지 못합니다. 따라서 대용량 테이블, 긴 로그, 큰 이미지 메타데이터를 다룰 때는 메인 도구에서 가벼운 요약과 조회 ID만 돌려주고, 실제 전체 데이터는 프론트엔드가 마운트된 뒤 `visibility: ["app"]` 도구를 호출해 비동기로 가져오도록 설계해야 합니다.
+1. 도구 가시성(`visibility`)은 `["model"]`, `["app"]`, 또는 둘 다 지정할 수 있습니다(생략하거나 비워 두면 기본값으로 둘 다 포함). 상태 저장, 페이지네이션 조회, 전체 상세 목록 가져오기 같은 순수 UI 상호작용 API를 `["app"]`으로 제한하면 모델의 도구 목록을 어지럽히지 않으면서 모델의 오호출도 방지할 수 있습니다. 반대로 어떤 도구의 `visibility`에 `"app"`이 빠져 있으면 프론트엔드에서 해당 도구를 호출할 때 호스트가 즉시 차단합니다.
+2. 응답 본문 이원화 — 도구가 결과를 반환할 때는 `content`(모델이 읽을 간결한 텍스트 요약)와 `structuredContent`(프론트엔드가 렌더링할 구조화 데이터)를 함께 채웁니다. 경계를 명확히 기억해야 합니다. **모델은 `content`만 보고, App은 전체 `CallToolResult` 객체를 받습니다.** 모델에 노출하고 싶지 않은 비밀 키나 민감한 내부 원본 필드는 애초에 반환 결과에 넣지 않는 것이 안전합니다.
+3. 1 MiB 대화 기록 결과 상한 — Antigravity가 대화 기록에 저장하는 단일 `CallToolResult`의 상한은 **1 MiB**입니다. 이 한도를 넘기면 프론트엔드는 `ontoolinput`(입력 인자)만 받고 결과 본문은 받지 못합니다. 따라서 대용량 테이블, 긴 로그, 큰 이미지 메타데이터를 다룰 때는 메인 도구에서 가벼운 요약과 조회 ID만 돌려주고, 실제 전체 데이터는 프론트엔드가 마운트된 뒤 `visibility: ["app"]` 도구를 호출해 비동기로 가져오도록 설계해야 합니다.
 
 ### 4. 프론트엔드 SDK, 호스트 기능(Capabilities) 및 AGY 전용 확장
 
@@ -292,9 +292,9 @@ const result = await app.request(
 
 브라우저 확장 프로그램이나 WebView를 개발해 본 경험이 있는 개발자일수록 MCP App에서 다음 세 가지 보안·생명주기 함정에 빠지기 쉽습니다.
 
-1. **브라우저 로컬 저장소에 의존해서는 안 됩니다**: 각 뷰는 매번 새로 할당된 독립 origin의 격리 `iframe` 안에서 실행되므로, `localStorage`, `IndexedDB`, Cookie는 아예 사용할 수 없거나 닫기/새로고침 시 초기화되며 다른 뷰와도 전혀 공유되지 않습니다.
-2. **AGY는 `ui/resource-teardown`을 보내지 않습니다**: `iframe`이 닫히거나 전환되거나 리로드되기 전에 **프론트엔드에 아무런 사전 알림도 주지 않으며**, 진행 중이던 `tools/call` 요청도 즉시 중단됩니다. "창이 닫힐 때 저장하자"는 식으로 설계하면 안 되고, 사용자가 상태를 바꿀 때마다 즉시 `app.callServerTool()`로 app-only 도구를 호출해 서버 측에 영속화해야 합니다.
-3. **기본 CSP는 `default-src 'none'`입니다**: 인라인 `<script>`/`<style>`과 `data:`/`blob:` 형태의 이미지·폰트·미디어만 허용되며, 직접 `fetch`, WebSocket, 중첩 iframe, 폼 제출은 전부 차단됩니다. 정말 외부 리소스가 필요하다면 `ui://` 리소스의 `_meta.ui.csp`에 용도별로 **순수 origin(bare origin)**을 선언해야 합니다(`*.` 서브도메인 와일드카드와 포트는 지원하지만 경로, 따옴표, 키워드가 섞이면 해당 항목 전체가 조용히 무시됩니다).
+1. 브라우저 로컬 저장소에 의존해서는 안 됩니다. 각 뷰는 매번 새로 할당된 독립 origin의 격리 `iframe` 안에서 실행되므로, `localStorage`, `IndexedDB`, Cookie는 아예 사용할 수 없거나 닫기/새로고침 시 초기화됩니다. 또한 다른 뷰와도 전혀 공유되지 않습니다.
+2. AGY는 `ui/resource-teardown`을 보내지 않습니다. `iframe`이 닫히거나 전환되거나 리로드되기 전에 **프론트엔드에 아무런 사전 알림도 주지 않으며**, 진행 중이던 `tools/call` 요청도 즉시 중단됩니다. "창이 닫힐 때 저장하자"는 식으로 설계하면 안 되고, 사용자가 상태를 바꿀 때마다 즉시 `app.callServerTool()`로 app-only 도구를 호출해 서버 측에 영속화해야 합니다.
+3. 기본 CSP는 `default-src 'none'`입니다. 인라인 `<script>`/`<style>`과 `data:`/`blob:` 형태의 이미지·폰트·미디어만 허용되며, 직접 `fetch`, WebSocket, 중첩 iframe, 폼 제출은 전부 차단됩니다. 정말 외부 리소스가 필요하다면 `ui://` 리소스의 `_meta.ui.csp`에 용도별로 **순수 origin(bare origin)**을 선언해야 합니다(`*.` 서브도메인 와일드카드와 포트는 지원하지만 경로, 따옴표, 키워드가 섞이면 해당 항목 전체가 조용히 무시됩니다).
    - `resourceDomains`: 외부 스크립트, 스타일시트, 이미지, 폰트, 미디어
    - `connectDomains`: `fetch`, XHR, WebSocket
    - `frameDomains`: 중첩 iframe
