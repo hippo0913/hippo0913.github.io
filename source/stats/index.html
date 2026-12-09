@@ -84,23 +84,6 @@
     border: 1px solid var(--border);
     border-radius: 999px; padding: 5px 12px;
   }
-  .owner-btn {
-    display: inline-flex; align-items: center; gap: 7px;
-    padding: 5px 12px; border-radius: 999px;
-    font-size: 12px; font-weight: 500;
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--text-2); cursor: pointer;
-    transition: all 0.15s;
-  }
-  .owner-btn:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.06); }
-  .owner-btn.active {
-    background: var(--green-soft);
-    border-color: var(--green-border);
-    color: var(--green);
-  }
-  .owner-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); }
-  .owner-btn.active .owner-dot { background: var(--green); box-shadow: 0 0 6px var(--green); }
   .home-link {
     font-size: 12px; color: var(--muted); padding: 5px 11px;
     border-radius: 999px; border: 1px solid var(--border);
@@ -718,10 +701,6 @@
     </div>
     <div class="top-actions">
       <span class="meta-pill num" id="updated-pill">数据加载中...</span>
-      <button type="button" class="owner-btn" id="owner-toggle" title="打开本看板默认排除当前浏览器的主站访问统计，点击可临时切换">
-        <span class="owner-dot"></span>
-        <span id="owner-toggle-text">已排除本机访问</span>
-      </button>
       <a class="home-link" href="/" target="_blank" rel="noopener">打开博客主站 ↗</a>
     </div>
   </header>
@@ -1047,34 +1026,10 @@
     return `<span class="tag ${cls} num">${sign}${fmt(d)}${pct}</span>`;
   }
 
-  /* ===== Owner Self-Visit Exclusion: Auto-ON by default on /stats/ ===== */
-  function initOwnerExclusion() {
-    try {
-      const cur = localStorage.getItem(OWNER_KEY);
-      if (cur === null) {
-        localStorage.setItem(OWNER_KEY, '1');
-      }
-    } catch (_) {}
-    syncOwnerButton();
-  }
-
-  function syncOwnerButton() {
-    const btn = document.getElementById('owner-toggle');
-    const txt = document.getElementById('owner-toggle-text');
-    let on = true;
-    try { on = localStorage.getItem(OWNER_KEY) === '1'; } catch (_) {}
-    btn.classList.toggle('active', on);
-    txt.textContent = on ? '已排除本机访问' : '未排除本机访问';
-  }
-
-  document.getElementById('owner-toggle').addEventListener('click', () => {
-    try {
-      const cur = localStorage.getItem(OWNER_KEY) === '1';
-      localStorage.setItem(OWNER_KEY, cur ? '0' : '1');
-    } catch (_) {}
-    syncOwnerButton();
-  });
-  initOwnerExclusion();
+  /* ===== Owner Self-Visit Exclusion: silently enabled by default ===== */
+  try {
+    if (localStorage.getItem(OWNER_KEY) === null) localStorage.setItem(OWNER_KEY, '1');
+  } catch (_) {}
 
   /* ===== Tab Navigation ===== */
   function switchTab(tabId) {
