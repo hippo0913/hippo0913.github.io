@@ -1,7 +1,7 @@
 ---
 title: Ubuntu 开发工作站搭建实战 · 目录
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 14:15:00
+updated: 2026-12-09 15:30:00
 tags:
   - Linux 环境
 categories:
@@ -23,6 +23,19 @@ cover: /img/ubuntu-gnome/series-cover.webp
 这套 **Ubuntu 开发工作站搭建实战**（共 8 篇正文）围绕**“基础基建 + 全链路视觉统一 + 底层工程排坑 + 终端与高频开发工具套件 + 可复现可回滚”**展开完整复盘。全系列基于 **Ubuntu 22.04 LTS** 与 **Ubuntu 24.04 LTS** 双机实测，先覆盖 GNOME 扩展与窗口习惯初始化；再打通**深色磨砂玻璃（Dark Frosted Glass）+ 日落海岛冷暖昼夜视觉**全链路闭环。随后补齐经典 Vim 9 + `vimplus` 及 VS Code / Cursor / `tmux` / `git-delta` / `fzf` / `zoxide` / Typora / Guake / gedit 的全栈美化与效率对齐，所有关键改动均提供备份与一键回滚方案。
 
 <!-- more -->
+
+---
+
+## 配套开源套件（按需模块化安装）
+
+不想逐篇文章复制配置？本系列核心配置（`gnome-blur`、`fonts-ime`、`vim9-frosted`、`dev-tools-theme` 四大独立模块）已经打包成 MIT 开源仓库 **[`hippo0913/ubuntu-dev-workstation-kit`](https://github.com/hippo0913/ubuntu-dev-workstation-kit)**，支持 `--dry-run` 演练、按模块单选以及自动快照 `--restore` 一键回滚：
+
+```bash
+git clone https://github.com/hippo0913/ubuntu-dev-workstation-kit.git
+cd ubuntu-dev-workstation-kit
+./apply.sh --dry-run            # 先预览全部改动（零写入）
+./apply.sh --only vim9-frosted  # 也可仅启用单个模块
+```
 
 ---
 
@@ -128,6 +141,7 @@ flowchart TD
 | 06 | [Ubuntu vimplus 安装配置指南](/2026/04/01/linux-tools/vimplus-setup/) | **终端 C/C++ IDE 层**：零侵入改造 `vimplus`，用 `coc.nvim` + `clangd` 替代老旧 YCM，配齐补全/跳转/悬停/重命名，并集成 `<F7>/<F8>` 浏览器与 `glow` 终端双模式 Markdown 预览 | ✅ 已发布 |
 | 07 | [不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器](/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **终端编辑器视觉与性能层**：仅改 3 个用户自定义文件，落地 `Catppuccin Mocha` 分层透底、圆角深色实底 `coc.nvim` 浮窗、圆角胶囊 Airline、Vim 9 原生 `leadmultispace` 缩进线、~130ms 冷启动与双机实测 >2MB Buffer 级大文件 33.7ms 秒开保护 | ✅ 已发布 |
 | 08 | [Ubuntu 常用开发软件全链路美化与效率对齐：VS Code / Cursor / tmux / Git Delta / fzf / Typora 一站式实战](/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **全栈开发工具效率收口层**：VS Code & Cursor 细节精修与双端 `clangd` 对齐、零插件原生 `tmux` 胶囊状态栏与真彩色/波浪线/双通道剪贴板、`delta`/`fzf`/`fd`/`zoxide`/`bat` 终端效率链，以及 Typora / Guake / gedit 视觉收口 | ✅ 已发布 |
+| 09 | [Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解](/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/) | **Vim 9 故障排坑速查层**：编译特性体检、`tmux` 24-bit 真彩与弯波浪线透传、毛玻璃透明失效与实底浮窗、Airline 乱码、`coc.nvim` + `clangd` 报错与大文件全局污染排坑 | ✅ 已发布 |
 
 ---
 

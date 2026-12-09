@@ -1,7 +1,7 @@
 ---
-title: Antigravity 2.0 桌面端与 Remote Control 远程控制
+title: Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战
 date: 2026-11-28 19:30:00
-updated: 2026-11-28 19:30:00
+updated: 2026-12-09 15:40:00
 tags:
   - Antigravity
   - Gemini
@@ -10,16 +10,18 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 12
-description: 拆解 Antigravity 2.0 桌面端布局、全局与项目权限覆盖及 CLI 协作边界，结合 Linux systemd 实测讲透 Remote Control 远程接管配置与排错。
+description: Google Antigravity 2.0 桌面端与 agy remote-control 实战：拆解项目级权限覆盖、免 VPN 加密远程接管与 Linux systemd 排错。
 cover: /img/antigravity/12-desktop-remote-cover.webp
 ---
 
-前面十一篇几乎都在终端里敲 `agy` CLI，你可能已经顺手到离不开命令行了。但真正把 Agent 用进日常开发后，很快会冒出两个纯终端很难伺候的场景：
+**Antigravity 2.0 桌面端**是与 `agy` CLI 共享 `~/.gemini/config/` 配置的多项目图形工作台，**Remote Control** 则通过 Google 加密出站隧道让你在手机或异地浏览器直接接管并审批本机正在跑的 Agent 会话，全程免配 VPN 和端口映射。
+
+如果你已经习惯在终端敲 `agy` CLI，真正把 Agent 放进日常多仓开发后，很快会撞上两个纯终端不好处理的场景：
 
 - **同时盯着三四个仓库跑长任务**：一边在项目 A 跑单测修复，一边在项目 B 做重构调研，一边还在等项目 C 的定时巡检吐报告。开一堆 tmux 窗格来回切，看 diff 和点审批都很费劲；
 - **人临时离开工位，但任务还在本机跑着**：下楼买杯咖啡、通勤坐地铁，或者晚上回家想起公司电脑跑的迁移脚本卡在某一步审批了。难道为了点一下“允许执行”，还要专门连 VPN 再开远程桌面？
 
-Antigravity 2.0 桌面端和 Remote Control 远程控制就是为这两件事补位的。这篇对齐官方 Antigravity 2.0 手册与本机 Linux 下 `agy v1.5.19` 的实测记录。下文把桌面端界面结构、全局与项目级权限覆盖，以及本机远程守护进程的启动与 systemd 排错一次讲透。
+这篇对齐官方 Antigravity 2.0 手册与本机 Linux 下 `agy v1.5.19` 的实测记录，把桌面端界面布局、5 项项目级权限覆盖、`agy remote-control start/status/stop` 与 `systemd` D-Bus 报错排错一次讲透（其他安装、`/fork` 与浏览器扩展常见故障见 [Antigravity 安装与排坑 FAQ](/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)）。
 
 <!-- more -->
 

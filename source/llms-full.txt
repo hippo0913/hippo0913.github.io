@@ -1,6 +1,6 @@
 # Hippo's Tech Blog — Full Article Index (hippo0913.com)
 
-> Complete catalog of all 81 engineering articles (567 localized pages across 7 languages: zh-CN, en, ja, ko, zh-TW, es, fr). Every article exists at `/<lang>/YYYY/MM/DD/<slug>/` (omit `/<lang>` for Simplified Chinese).
+> Complete catalog of all 82 engineering articles (574 localized pages across 7 languages: zh-CN, en, ja, ko, zh-TW, es, fr). Every article exists at `/<lang>/YYYY/MM/DD/<slug>/` (omit `/<lang>` for Simplified Chinese).
 
 ## Flagship Guides, FAQs & Cross-Tool Architecture (4)
 
@@ -16,10 +16,10 @@
   - EN: https://hippo0913.com/en/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/
   - ZH: https://hippo0913.com/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/ — Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南
   - Summary: A hands-on engineering comparison of Google Antigravity (AGY) and Claude Code across 8 core dimensions—surfaces, Rules/Skills budgets, Hooks interception and parameter rewriting, multi-agent orchestration, and OS sandboxes—with a selection decision tree and a zero-conflict single-repo coexistence architecture.
-- **Google Antigravity (AGY) FAQ: agy install, /fork Chat, Browser Extensions & Troubleshooting** (2026-12-07)
+- **Google Antigravity (AGY) FAQ: Install, /fork & Extensions** (2026-12-07)
   - EN: https://hippo0913.com/en/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/
   - ZH: https://hippo0913.com/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/ — Google Antigravity（AGY）实战 FAQ：安装、/fork 与浏览器扩展避坑速查
-  - Summary: Google Antigravity (AGY) FAQ covering the 6 most common practical questions: agy install and login checks, /fork chat vs /rewind, Antigravity browser extension and /browser automation, how to use extensions in Antigravity, Python SDK vs agy -p, and Antigravity vs Claude Code.
+  - Summary: Google Antigravity (AGY) FAQ: agy install & login, /fork vs /rewind, IDE & browser extensions, Python SDK vs agy -p, and Claude Code comparison.
 
 ## Google Antigravity (AGY) Engineering in Practice (7)
 
@@ -74,10 +74,10 @@
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/04-core-workflow-slash-commands/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/04-core-workflow-slash-commands/ — 核心工作流命令：/plan、/learn、/goal、/grill-me 与 /boost
   - Summary: Aligned with the official Antigravity commands and /learn docs: trigger boundaries, practical combinations, and pitfalls for /plan, /grill-me, /boost, /goal, /learn, /compact, and /schedule.
-- **Rules: AGENTS.md / GEMINI.md Hierarchical Discovery & Context Budgets** (2026-11-28)
+- **Antigravity Rules: AGENTS.md, GEMINI.md & Context Budget** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/05-rules-agents-md-and-budget/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/05-rules-agents-md-and-budget/ — Rules：AGENTS.md / GEMINI.md 分层发现与上下文预算
-  - Summary: Aligned with the official Antigravity rules docs and local verification: AGENTS.md / GEMINI.md / .agents/rules/ upward traversal, trigger modes, the 24 KB per-file cap and 20,000-token budget fallback, plus multi-tool coexistence with CLAUDE.md.
+  - Summary: Antigravity Rules guide: AGENTS.md and .agents/rules/ precedence, trigger modes, 24 KB truncation, 20,000-token fallback, and CLAUDE.md coexistence.
 - **Skills: SKILL.md Progressive Disclosure & Custom Runbooks** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/06-skills-progressive-disclosure-and-runbooks/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/06-skills-progressive-disclosure-and-runbooks/ — Skills：SKILL.md 渐进加载与自定义流程包
@@ -104,7 +104,7 @@
   - Summary: Break down Google Antigravity's in-session scheduling (/schedule), persistent background automations (/automation and sidecar.json), CRON_TZ timezone rules, and least-privilege agent_permissions—avoiding unattended auto-deny pitfalls.
 - **Antigravity 2.0 Desktop App & Remote Control** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/
-  - ZH: https://hippo0913.com/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/ — Antigravity 2.0 桌面端与 Remote Control 远程控制
+  - ZH: https://hippo0913.com/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/ — Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战
   - Summary: Break down the Antigravity 2.0 desktop app layout, global vs. project-level permission overrides, and how it complements agy CLI—plus hands-on Linux systemd daemon setup and troubleshooting for taking over local sessions via Remote Control.
 - **Antigravity IDE & Browser Extension: /browser & agy acp** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/
@@ -305,7 +305,7 @@
   - ZH: https://hippo0913.com/2026/03/31/ai-tools/claude-code-harness-engineering/ — Claude Code 的超能力引擎：深入理解 Agent Harness
   - Summary: 2026 is shaping up to be the year of the Agent Harness—the runtime scaffolding wrapped around an LLM that turns a chat model into a reliable, long-running coding system. This post breaks down Anthropic's harness design philosophy, multi-agent architectures, and hard-won field lessons.
 
-## Ubuntu Developer Workstation Setup (9)
+## Ubuntu Developer Workstation Setup (10)
 
 - **Ubuntu Workstation Setup · Series Index** (2026-12-03)
   - EN: https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/
@@ -315,10 +315,10 @@
   - EN: https://hippo0913.com/en/2026/04/02/linux-tools/gnome-setup/
   - ZH: https://hippo0913.com/2026/04/02/linux-tools/gnome-setup/ — Ubuntu 22.04 GNOME 桌面环境配置指南
   - Summary: A practical GNOME desktop configuration guide for Ubuntu 22.04 (GNOME 42.9 on X11), covering animation tuning, themes, recommended extensions, gsettings tweaks, common pitfalls, and dconf backup/restore.
-- **Ubuntu GNOME Dark Frosted-Glass Desktop Framework and Dual File Manager Blur Opacity Fix (22.04 / 24.04)** (2026-12-03)
+- **Ubuntu 22.04/24.04 GNOME Frosted Glass & Blur my Shell Fix** (2026-12-03)
   - EN: https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/
   - ZH: https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/ — Ubuntu GNOME 暗色磨砂玻璃桌面框架与双文件管理器透明度统一排坑（22.04 / 24.04）
-  - Summary: Tested on Ubuntu 22.04 and 24.04: build a dark frosted-glass GNOME desktop with Fluent-round-Dark, Colloid-Dark, native XML day/night wallpaper, and Blur my Shell, then diagnose and quantitatively fix the opacity mismatch between Nautilus and Nemo.
+  - Summary: Build a dark frosted-glass GNOME desktop on Ubuntu 22.04/24.04 with Fluent-round-Dark, Blur my Shell allowlists, and an opaque CSS fix for Nautilus/Nemo.
 - **Ubuntu Font Rendering, Strict fontconfig Binding, fcitx5 Theming, and Shortcut Pitfalls** (2026-12-03)
   - EN: https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/
   - ZH: https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/ — Ubuntu 字体渲染、fontconfig 强绑定、fcitx5 美化与快捷键排坑实录
@@ -343,3 +343,7 @@
   - EN: https://hippo0913.com/en/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/
   - ZH: https://hippo0913.com/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/ — Ubuntu 开发软件美化实战：VS Code/Cursor/tmux/Delta/fzf/Typora
   - Summary: Verified on Ubuntu 22.04 and 24.04: unify VS Code, Cursor, plugin-free tmux, git-delta, fzf/fd/zoxide, Typora, Guake, and gedit around Catppuccin Mocha, Fluent-round-Dark, and Inter / HarmonyOS Sans SC / Sarasa typography.
+- **Vim 9 + vimplus Troubleshooting: Truecolor, CoC & Blur** (2026-12-09)
+  - EN: https://hippo0913.com/en/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/
+  - ZH: https://hippo0913.com/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/ — Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解
+  - Summary: Ubuntu 22.04/24.04 Vim 9 + vimplus cheatsheet: fix tmux truecolor, frosted-glass blur, coc.nvim floats, large-file leaks, and slow cold starts.

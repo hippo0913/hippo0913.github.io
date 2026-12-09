@@ -1,7 +1,7 @@
 ---
 title: "Ubuntu 개발 워크스테이션 구축 · 목차"
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 14:15:00
+updated: 2026-12-09 15:30:00
 tags:
   - Linux 환경
 categories:
@@ -23,6 +23,19 @@ cover: /img/ubuntu-gnome/series-cover.webp
 이 **Ubuntu 개발 워크스테이션 구축** 시리즈(본문 총 8편)는 **"처음부터 메인 Linux 개발 머신 완성하기: 기본 인프라 + 풀체인 시각 통일 + 저수준 엔지니어링 트러블슈팅 + 터미널 및 핵심 개발 도구 스위트 + 재현 및 롤백 가능"**을 중심으로 정리한 완전한 구축 포스트모텀입니다. **Ubuntu 22.04 LTS**와 **Ubuntu 24.04 LTS** 듀얼 머신 실측을 바탕으로, 신규 설치 직후의 GNOME 확장 및 창 동작 초기화와 **다크 반투명 유리(Dark Frosted Glass) + 석양 섬 주야간 한난 톤 비주얼** 풀체인 완결 루프는 물론, 클래식 Vim 9 + `vimplus`와 VS Code / Cursor / `tmux` / `git-delta` / `fzf` / `zoxide` / Typora / Guake / gedit의 풀스택 커스터마이징과 생산성 정렬까지 모두 다루며, 모든 핵심 변경 사항에는 백업과 원클릭 롤백 방안을 마련해 두었습니다.
 
 <!-- more -->
+
+---
+
+## 함께 제공되는 오픈소스 툴킷 (모듈별 선택 적용)
+
+각 글에서 설정을 일일이 복사하는 대신, 이 시리즈의 핵심 4개 모듈(`gnome-blur`, `fonts-ime`, `vim9-frosted`, `dev-tools-theme`)을 MIT 라이선스로 패키징한 **[`hippo0913/ubuntu-dev-workstation-kit`](https://github.com/hippo0913/ubuntu-dev-workstation-kit)**을 바로 적용할 수 있습니다. `--dry-run` 미리보기, `--only` 개별 모듈 설치, 자동 백업 기반 `--restore` 롤백을 지원합니다.
+
+```bash
+git clone https://github.com/hippo0913/ubuntu-dev-workstation-kit.git
+cd ubuntu-dev-workstation-kit
+./apply.sh --dry-run            # 변경 사항 먼저 미리보기 (디스크 수정 없음)
+./apply.sh --only vim9-frosted  # 원하는 모듈 하나만 선택 적용 가능
+```
 
 ---
 
@@ -128,6 +141,7 @@ Linux 데스크톱 커스터마이징에서 가장 우려되는 상황은 "수�
 | 06 | [Ubuntu vimplus 설치 및 설정 가이드](/ko/2026/04/01/linux-tools/vimplus-setup/) | **터미널 C/C++ IDE 계층**: 비침습 방식으로 `vimplus`를 개조해 오래된 YCM 대신 `coc.nvim` + `clangd`를 도입하고, 자동 완성/정의 이동/호버 문서/이름 변경과 `<F7>/<F8>` 브라우저 및 `glow` 터미널 듀얼 모드 Markdown 미리보기를 통합 | ✅ 발행됨 |
 | 07 | [Neovim 전환 없이 비침습적으로 클래식 Vim 9 + vimplus를 모던 다크 반투명 유리 에디터로 개조하기](/ko/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **터미널 에디터 비주얼 및 성능 계층**: 사용자 커스텀 파일 3개만 수정해 `Catppuccin Mocha` 계층형 투명 배경, 둥근 다크 단색 `coc.nvim` 팝업, 둥근 캡슐형 Airline, Vim 9 네이티브 `leadmultispace` 들여쓰기 가이드선, ~130ms 콜드 스타트 및 듀얼 머신 실측 >2MB 버퍼 단위 대용량 파일 33.7ms 즉시 열기 보호 적용 | ✅ 발행됨 |
 | 08 | [Ubuntu 핵심 개발 소프트웨어 풀체인 커스터마이징 및 생산성 정렬: VS Code / Cursor / tmux / Git Delta / fzf / Typora 올인원 실전](/ko/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **풀스택 개발 도구 생산성 마무리 계층**: VS Code & Cursor 세부 다듬기 및 양쪽 `clangd` 정렬, 무플러그인 네이티브 `tmux` 캡슐형 상태 바 및 트루컬러/물결 밑줄/듀얼 채널 클립보드, `delta`/`fzf`/`fd`/`zoxide`/`bat` 터미널 생산성 체인, 그리고 Typora / Guake / gedit 비주얼 통일 | ✅ 발행됨 |
+| 09 | [Vim 9 + vimplus 트러블슈팅 빠른 참조](/ko/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/) | **Vim 9 트러블슈팅 빠른 참조 계층**: 컴파일 특성 점검, `tmux` 24-bit 트루컬러 및 물결 밑줄 패스스루, 반투명 유리 깨짐과 단색 팝업, Airline 깨짐, `coc.nvim` + `clangd` 오류 및 대용량 파일 전역 오염 해결 | ✅ 발행됨 |
 
 ---
 

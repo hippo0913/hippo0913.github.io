@@ -1,7 +1,7 @@
 ---
 title: Ubuntu 開發工作站建置實戰 · 目錄
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 14:15:00
+updated: 2026-12-09 15:30:00
 tags:
   - Linux 環境
 categories:
@@ -23,6 +23,19 @@ cover: /img/ubuntu-gnome/series-cover.webp
 這套 **Ubuntu 開發工作站建置實戰**（共 8 篇正文）就是一次圍繞**「從零建置一台主力 Linux 開發機：基礎建設 + 全鏈路視覺統一 + 底層工程排錯 + 終端機與高頻開發工具套件 + 可重現可還原」**的完整復盤：基於 **Ubuntu 22.04 LTS** 與 **Ubuntu 24.04 LTS** 雙機實測，既涵蓋新裝桌面後的 GNOME 擴充功能與視窗習慣初始化、**深色霧面玻璃（Dark Frosted Glass）+ 日落海島冷暖晝夜視覺**全鏈路閉環，也涵蓋經典 Vim 9 + `vimplus` 以及 VS Code / Cursor / `tmux` / `git-delta` / `fzf` / `zoxide` / Typora / Guake / gedit 的全端美化與效率對齊，所有關鍵改動都留有備份與一鍵還原方案。
 
 <!-- more -->
+
+---
+
+## 配套開源套件（按需模組化安裝）
+
+不想逐篇文章複製設定？本系列核心設定（`gnome-blur`、`fonts-ime`、`vim9-frosted`、`dev-tools-theme` 四大獨立模組）已打包成 MIT 開源儲存庫 **[`hippo0913/ubuntu-dev-workstation-kit`](https://github.com/hippo0913/ubuntu-dev-workstation-kit)**，支援 `--dry-run` 演練、按模組單選與自動快照 `--restore` 一鍵還原：
+
+```bash
+git clone https://github.com/hippo0913/ubuntu-dev-workstation-kit.git
+cd ubuntu-dev-workstation-kit
+./apply.sh --dry-run            # 先預覽全部改動（零寫入）
+./apply.sh --only vim9-frosted  # 也可僅啟用單一模組
+```
 
 ---
 
@@ -128,6 +141,7 @@ flowchart TD
 | 06 | [Ubuntu vimplus 安裝設定指南](/zh-tw/2026/04/01/linux-tools/vimplus-setup/) | **終端機 C/C++ IDE 層**：零侵入改造 `vimplus`，以 `coc.nvim` + `clangd` 取代老舊 YCM，配齊補全／跳轉／懸停／重新命名，並整合 `<F7>/<F8>` 瀏覽器與 `glow` 終端機雙模式 Markdown 預覽 | ✅ 已發布 |
 | 07 | [不遷 Neovim：零侵入將經典 Vim 9 + vimplus 改造成現代暗色毛玻璃編輯器](/zh-tw/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **終端機編輯器視覺與效能層**：僅改 3 個使用者自訂檔案，落地 `Catppuccin Mocha` 分層透底、圓角深色實底 `coc.nvim` 浮窗、圓角膠囊 Airline、Vim 9 原生 `leadmultispace` 縮排線、~130ms 冷啟動與雙機實測 >2MB Buffer 級大檔案 33.7ms 秒開保護 | ✅ 已發布 |
 | 08 | [Ubuntu 常用開發軟體全鏈路美化與效率對齊：VS Code / Cursor / tmux / Git Delta / fzf / Typora 一站式實戰](/zh-tw/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **全端開發工具效率收尾層**：VS Code & Cursor 細節精修與雙端 `clangd` 對齊、零外掛原生 `tmux` 膠囊狀態列與真彩色/波浪線/雙通道剪貼簿、`delta`/`fzf`/`fd`/`zoxide`/`bat` 終端機效率鏈，以及 Typora / Guake / gedit 視覺收尾 | ✅ 已發布 |
+| 09 | [Vim 9 + vimplus 排錯速查：真彩與毛玻璃](/zh-tw/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/) | **Vim 9 故障排錯速查層**：編譯特性健檢、`tmux` 24-bit 真彩與彎波浪線透傳、毛玻璃透明失效與實底浮窗、Airline 亂碼、`coc.nvim` + `clangd` 報錯與大檔案全域汙染排錯 | ✅ 已發布 |
 
 ---
 

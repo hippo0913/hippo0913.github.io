@@ -1,14 +1,14 @@
 ---
-title: "Ubuntu GNOME: cristal esmerilado oscuro y unificación de transparencia en gestores de archivos duales (22.04 / 24.04)"
+title: "Ubuntu 22.04/24.04 GNOME: Cristal Esmerilado y Blur Fix"
 date: 2026-12-03 18:10:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-09 15:40:00
 tags:
   - Entorno Linux
 categories:
   - Herramientas Linux
 series: ubuntu-gnome
 series_index: 2
-description: "Pruebas reales en Ubuntu 22.04 y 24.04: configuración de Fluent-round-Dark + Colloid-Dark + fondo dinámico día/noche en XML nativo + estructura esmerilada con Blur my Shell, junto con el diagnóstico a fondo y la corrección cuantitativa de la desigualdad de transparencia entre Nautilus (panel único) y Nemo (doble panel)."
+description: "Configura un escritorio GNOME oscuro con Blur my Shell en Ubuntu 22.04/24.04, fondo XML día/noche y solución CSS para igualar la opacidad Nautilus/Nemo."
 cover: /img/ubuntu-gnome/01-blur-cover.webp
 ---
 

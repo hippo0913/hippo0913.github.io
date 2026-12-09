@@ -1,7 +1,7 @@
 ---
 title: "Ubuntu Workstation Setup · Series Index"
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 14:15:00
+updated: 2026-12-09 15:30:00
 tags:
   - Linux
 categories:
@@ -23,6 +23,19 @@ I previously published an introductory [Ubuntu 22.04 GNOME Desktop Configuration
 This **Ubuntu Workstation Setup** series (8 parts) is a complete engineering walkthrough built around **assembling a daily-driver Linux workstation from scratch: solid GNOME fundamentals, end-to-end visual unification, low-level troubleshooting, a terminal and daily dev-tools suite, and full reproducibility with rollback**. Tested across both **Ubuntu 22.04 LTS** and **Ubuntu 24.04 LTS**, it covers initial GNOME extension and window-behavior setup, a cohesive **Dark Frosted Glass + day/night sunset-island** visual loop, and full-stack theming and workflow alignment across classic Vim 9 + `vimplus` as well as VS Code / Cursor / `tmux` / `git-delta` / `fzf` / `zoxide` / Typora / Guake / gedit. Every major change ships with automated backups and one-command `--restore` rollback.
 
 <!-- more -->
+
+---
+
+## Companion Open-Source Toolkit (Modular Install)
+
+Prefer applying the configs directly instead of copy-pasting across six posts? The core modules from this series (`gnome-blur`, `fonts-ime`, `vim9-frosted`, and `dev-tools-theme`) are packaged in **[`hippo0913/ubuntu-dev-workstation-kit`](https://github.com/hippo0913/ubuntu-dev-workstation-kit)** (MIT license), supporting `--dry-run` previews, selective `--only` installs, and automatic snapshot `--restore`:
+
+```bash
+git clone https://github.com/hippo0913/ubuntu-dev-workstation-kit.git
+cd ubuntu-dev-workstation-kit
+./apply.sh --dry-run            # Preview all changes first (zero writes)
+./apply.sh --only vim9-frosted  # Or apply a single module selectively
+```
 
 ---
 
@@ -128,6 +141,7 @@ The 8 articles in this series are organized into two tracks—**Desktop Fundamen
 | 06 | [Ubuntu vimplus Setup and Configuration Guide](/en/2026/04/01/linux-tools/vimplus-setup/) | **Terminal C/C++ IDE Layer**: Non-invasively modernizes `vimplus` by replacing legacy YCM with `coc.nvim` + `clangd`, sets up full completion/navigation/hover/rename bindings, and integrates dual-mode Markdown preview via `<F7>/<F8>` browser sync and `glow` in the terminal | ✅ Published |
 | 07 | [No Neovim Required: Non-Invasively Turn Classic Vim 9 + vimplus into a Modern Dark Frosted-Glass Editor](/en/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **Terminal Editor Visuals & Performance Layer**: Edits only 3 user custom files to deliver layered transparent `Catppuccin Mocha`, opaque rounded dark `coc.nvim` popups, pill-shaped Airline, native Vim 9 `leadmultispace` indent guides, ~130ms cold start, and dual-machine verified >2MB buffer-local large-file 33.7ms instant-open protection | ✅ Published |
 | 08 | [End-to-End Ubuntu Dev Tools Visual & Workflow Unification: VS Code, Cursor, tmux, Git Delta, fzf, and Typora](/en/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **Full-Stack Dev-Tools Polish Layer**: Fine-tuned VS Code & Cursor settings with dual-editor `clangd` parity, plugin-free native `tmux` pill status bar with truecolor/undercurl/dual-channel clipboard, `delta`/`fzf`/`fd`/`zoxide`/`bat` terminal productivity chain, and Typora / Guake / gedit visual alignment | ✅ Published |
+| 09 | [Vim 9 + vimplus Troubleshooting: Truecolor, CoC & Blur](/en/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/) | **Vim 9 Troubleshooting Cheatsheet**: Compile-time feature checks, `tmux` 24-bit truecolor and undercurl forwarding, frosted-glass transparency and opaque floats, broken Airline glyphs, `coc.nvim` + `clangd` fixes, and large-file global leak prevention | ✅ Published |
 
 ---
 

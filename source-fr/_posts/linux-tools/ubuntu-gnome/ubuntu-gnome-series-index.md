@@ -1,7 +1,7 @@
 ---
 title: "Configuration Poste Ubuntu — Sommaire"
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 14:15:00
+updated: 2026-12-09 15:30:00
 tags:
   - Environnement Linux
 categories:
@@ -23,6 +23,19 @@ J'avais déjà rédigé un guide plutôt introductif, [Guide de configuration de
 Cette série **Configuration Poste Ubuntu** (8 articles complets) est un retour d'expérience intégral autour d'un objectif précis : **« bâtir de zéro un poste de développement Linux principal : socle système + cohérence visuelle de bout en bout + résolution des pièges bas niveau + suite terminal et outils de développement quotidiens + reproductibilité et rollback »**. Testée en conditions réelles sur **Ubuntu 22.04 LTS** et **Ubuntu 24.04 LTS**, elle couvre aussi bien l'initialisation des extensions GNOME et des comportements de fenêtres après installation que la boucle visuelle complète **verre dépoli sombre (Dark Frosted Glass) + thème jour/nuit île au coucher du soleil**, ainsi que l'harmonisation esthétique et de productivité de bout en bout pour Vim 9 + `vimplus`, VS Code / Cursor / `tmux` / `git-delta` / `fzf` / `zoxide` / Typora / Guake / gedit. Chaque modification critique dispose de sauvegardes dédiées et d'un retour arrière en une commande.
 
 <!-- more -->
+
+---
+
+## Boîte à outils open source associée (installation modulaire)
+
+Si vous préférez appliquer les configurations directement plutôt que de les copier article par article, les quatre modules clés de cette série (`gnome-blur`, `fonts-ime`, `vim9-frosted` et `dev-tools-theme`) sont regroupés dans **[`hippo0913/ubuntu-dev-workstation-kit`](https://github.com/hippo0913/ubuntu-dev-workstation-kit)** (licence MIT), avec aperçu `--dry-run`, installation ciblée `--only` et restauration automatique `--restore` :
+
+```bash
+git clone https://github.com/hippo0913/ubuntu-dev-workstation-kit.git
+cd ubuntu-dev-workstation-kit
+./apply.sh --dry-run            # Prévisualise tous les changements sans rien écrire
+./apply.sh --only vim9-frosted  # Ou applique uniquement un module précis
+```
 
 ---
 
@@ -128,6 +141,7 @@ Cette série comporte 8 articles, répartis en deux grands blocs — **« Socle 
 | 06 | [Guide d'installation et de configuration de vimplus sur Ubuntu](/fr/2026/04/01/linux-tools/vimplus-setup/) | **IDE C/C++ en terminal** : adaptation non intrusive de `vimplus`, remplacement de l'ancien YCM par `coc.nvim` + `clangd`, configuration complète complétion/navigation/survol/renommage et aperçu Markdown bimode navigateur `<F7>/<F8>` et terminal `glow` | ✅ Publié |
 | 07 | [Sans migrer vers Neovim : transformer un Vim 9 + vimplus classique en éditeur moderne en verre dépoli sombre sans modification intrusive](/fr/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **Esthétique et performances de l'éditeur terminal** : seulement 3 fichiers utilisateur modifiés pour obtenir un fond transparent par couches `Catppuccin Mocha`, des popups `coc.nvim` sombres opaques à coins arrondis, une barre Airline en pilules arrondies, des guides d'indentation natifs Vim 9 (`leadmultispace`), un démarrage à froid en ~130 ms et une protection anti-gel par buffer testée sur les deux machines (ouverture en 33,7 ms pour les fichiers >2 Mo) | ✅ Publié |
 | 08 | [Harmonisation esthétique et productivité complète des outils de développement sous Ubuntu : guide pratique VS Code / Cursor / tmux / Git Delta / fzf / Typora](/fr/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **Couche de finition des outils de développement full-stack** : peaufinage de VS Code & Cursor et alignement `clangd` sur les deux machines, barre d'état `tmux` native en pilules sans plugin avec couleurs vraies / soulignements ondulés / presse-papiers double canal, chaîne de productivité terminal `delta` / `fzf` / `fd` / `zoxide` / `bat` et harmonisation visuelle de Typora / Guake / gedit | ✅ Publié |
+| 09 | [Vim 9 + vimplus : dépannage tmux, CoC, flou et démarrage](/fr/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/) | **Couche de dépannage rapide Vim 9** : contrôle des options de compilation, relais couleurs vraies 24 bits et soulignements ondulés sous `tmux`, transparence verre dépoli inactive et popups opaques, glyphes Airline cassés, erreurs `coc.nvim` + `clangd` et pollution globale sur gros fichiers | ✅ Publié |
 
 ---
 

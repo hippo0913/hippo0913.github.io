@@ -1,7 +1,7 @@
 ---
 title: "Configuración de Estación Ubuntu · Índice"
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 14:15:00
+updated: 2026-12-09 15:30:00
 tags:
   - Entorno Linux
 categories:
@@ -23,6 +23,19 @@ Hace tiempo escribí una guía más introductoria, [Guía de configuración del 
 Esta serie **Configuración de Estación Ubuntu** (8 artículos principales) es un análisis post-mortem completo orientado a **«construir desde cero una máquina Linux de desarrollo principal: base del escritorio + unificación visual de extremo a extremo + resolución de problemas reales a bajo nivel + suite de terminal y herramientas de desarrollo de uso frecuente + configuración reproducible y reversible»**. Probada en paralelo en **Ubuntu 22.04 LTS** y **Ubuntu 24.04 LTS**, cubre tanto la puesta en marcha inicial de extensiones y hábitos de ventanas en GNOME y el ciclo visual completo de **cristal esmerilado oscuro (Dark Frosted Glass) + transición día/noche de isla al atardecer**, como la personalización y alineación de productividad de pila completa para el clásico Vim 9 + `vimplus`, además de VS Code / Cursor / `tmux` / `git-delta` / `fzf` / `zoxide` / Typora / Guake / gedit. Todos los cambios críticos incluyen copias de seguridad y planes de reversión en un solo paso.
 
 <!-- more -->
+
+---
+
+## Kit open-source complementario (instalación modular)
+
+Si prefieres aplicar las configuraciones directamente en lugar de copiarlas entrega por entrega, los cuatro módulos clave de esta serie (`gnome-blur`, `fonts-ime`, `vim9-frosted` y `dev-tools-theme`) están empaquetados en **[`hippo0913/ubuntu-dev-workstation-kit`](https://github.com/hippo0913/ubuntu-dev-workstation-kit)** (licencia MIT), con vista previa `--dry-run`, selección por módulo `--only` y reversión automática `--restore`:
+
+```bash
+git clone https://github.com/hippo0913/ubuntu-dev-workstation-kit.git
+cd ubuntu-dev-workstation-kit
+./apply.sh --dry-run            # Previsualiza todos los cambios (sin escribir en disco)
+./apply.sh --only vim9-frosted  # O aplica solo un módulo específico
+```
 
 ---
 
@@ -128,6 +141,7 @@ La serie consta de 8 entregas divididas en dos bloques —**«Base del escritori
 | 06 | [Guía de instalación y configuración de vimplus en Ubuntu](/es/2026/04/01/linux-tools/vimplus-setup/) | **Capa IDE C/C++ en terminal**: transformación no invasiva de `vimplus` sustituyendo el obsoleto YCM por `coc.nvim` + `clangd`, con autocompletado, navegación, documentación flotante y renombrado completos, además de vista previa dual de Markdown en navegador (`<F7>/<F8>`) y terminal con `glow` | ✅ Publicado |
 | 07 | [Sin migrar a Neovim: transforma Vim 9 + vimplus en un editor moderno con cristal esmerilado oscuro sin cambios invasivos](/es/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **Capa de estética y rendimiento del editor en terminal**: modificando solo 3 archivos personalizados de usuario, aplica fondo transparente por capas `Catppuccin Mocha`, ventanas flotantes de `coc.nvim` con bordes redondeados y fondo oscuro sólido, Airline con estilo cápsula, líneas de indentación nativas `leadmultispace` de Vim 9, arranque en frío de ~130 ms y protección por buffer validada en ambos equipos con apertura en 33.7 ms para archivos grandes >2 MB | ✅ Publicado |
 | 08 | [Personalización integral y alineación de productividad en herramientas de desarrollo de Ubuntu: guía completa para VS Code / Cursor / tmux / Git Delta / fzf / Typora](/es/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **Capa de cierre visual y productividad del stack de desarrollo**: ajuste fino de VS Code y Cursor con alineación dual de `clangd`, barra de estado en cápsula nativa de `tmux` sin plugins con color verdadero, subrayado ondulado y portapapeles de doble canal, cadena de productividad en terminal `delta`/`fzf`/`fd`/`zoxide`/`bat` y cierre visual en Typora / Guake / gedit | ✅ Publicado |
+| 09 | [Vim 9 + vimplus: solución de fallos en tmux, CoC y blur](/es/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/) | **Capa de diagnóstico y solución de fallos para Vim 9**: verificación de opciones compiladas, paso transparente de color verdadero de 24-bit y subrayado ondulado en `tmux`, transparencia esmerilada rota y ventanas flotantes sólidas, glifos rotos en Airline, errores de `coc.nvim` + `clangd` y contaminación global por archivos grandes | ✅ Publicado |
 
 ---
 

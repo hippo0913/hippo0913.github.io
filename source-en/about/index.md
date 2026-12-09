@@ -1,7 +1,7 @@
 ---
 title: About
 date: 2026-03-11 13:27:23
-updated: 2026-12-09 13:30:00
+updated: 2026-12-09 15:30:00
 ---
 
 ## About Me
@@ -43,6 +43,8 @@ Hands-on scripts proven on daily dev machines, packaged into standalone MIT-lice
 
 - **[`hippo0913/agy-multi-session-kit`](https://github.com/hippo0913/agy-multi-session-kit)** (MIT · Pure Python 3 stdlib + Zsh/Bash, zero external dependencies)  
   A multi-session engineering toolkit for Google Antigravity (`agy` CLI): bundles the `agyr` launcher, repo-scoped session picker, lazy-loading Chrome MCP guardrail proxy, lexical desktop-input lease mutex, and 6-color terminal status alerts—complete with a dry-run installer and automated test suite. Read the architecture deep-dives in the [Antigravity Engineering Series](/en/2026/11/28/antigravity/antigravity-advanced-series-index/).
+- **[`hippo0913/ubuntu-dev-workstation-kit`](https://github.com/hippo0913/ubuntu-dev-workstation-kit)** (MIT · Modular installer with `--dry-run` & `--restore`)  
+  A dark frosted-glass GNOME workstation & classic Vim 9 (`vimplus`) + Catppuccin Mocha toolkit for Ubuntu 22.04 / 24.04 LTS, split into 4 opt-in modules (`gnome-blur`, `fonts-ime`, `vim9-frosted`, `dev-tools-theme`) with automatic snapshots and stdlib tests. Read the full walkthroughs in the [Ubuntu Workstation Setup Series](/en/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/).
 
 ## Series & Guides
 

@@ -352,9 +352,9 @@
       "synced_at": "2026-12-08T06:54:48Z"
     },
     "linux-tools/ubuntu-gnome/ubuntu-gnome-series-index.md": {
-      "source_sha256": "45e1ccc07208cad810e50e13e412b7d720c7f014909a853a9b381852880c954c",
-      "target_sha256": "19d7593fe61c3fe0635d831c0905fb10f6738d5eaa978a698f75b7341d321dc1",
-      "synced_at": "2026-12-08T06:54:48Z"
+      "source_sha256": "3383564b3f08cad1c74d283b4a461ec6499bd59c40f7d90b387b41c0a5ad0db0",
+      "target_sha256": "a33e7c61caf43b137339d9c9c64c96d0f6c704dd52c3d6a655b67df4db829ce0",
+      "synced_at": "2026-12-09T07:35:34Z"
     },
     "linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur.md": {
       "source_sha256": "26ed66660fff8ea6fda81d2e93113d5592e46e7fe868d5b3889ca95abaf859e9",
@@ -405,6 +405,11 @@
       "source_sha256": "9c799126df9d26d5d616b87b0a47a4a2dc9aa434413d3e72ea9abd7f89c22b62",
       "target_sha256": "e3fd891af3a73f5c7d09de4f22234623bda9cf26d501b09750f7d14c6e933680",
       "synced_at": "2026-12-08T05:58:33Z"
+    },
+    "linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet.md": {
+      "source_sha256": "e7f54a7f329efb7a43a73eb08ef0ae0dbf8fb0fe97bfe5488779abd8b0151772",
+      "target_sha256": "71869d40445cc97d8c4ce59977562c449b033dc757d80ce58056b9d44cc18cbf",
+      "synced_at": "2026-12-09T07:37:35Z"
     }
   }
 }

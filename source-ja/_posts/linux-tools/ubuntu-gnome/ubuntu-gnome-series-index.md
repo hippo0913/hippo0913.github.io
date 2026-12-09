@@ -1,7 +1,7 @@
 ---
 title: "Ubuntu 開発ワークステーション構築 · 目次"
 date: 2026-12-03 18:00:00
-updated: 2026-12-04 14:15:00
+updated: 2026-12-09 15:30:00
 tags:
   - Linux 環境
 categories:
@@ -23,6 +23,19 @@ cover: /img/ubuntu-gnome/series-cover.webp
 本連載 **「Ubuntu 開発ワークステーション構築」**（全 8 回）は、**「主力 Linux 開発マシンをゼロから組み上げる：基礎環境構築 + エンドツーエンドのビジュアル統一 + 低レイヤーの落とし穴解消 + ターミナルと高頻度開発ツールスイート + 再現性・ロールバック性の確保」**をテーマにした包括的な実践記録です。**Ubuntu 22.04 LTS** と **Ubuntu 24.04 LTS** の 2 台の実機で検証しており、新装デスクトップ向けの GNOME 拡張・ウィンドウ操作習慣の初期設定から、**ダークすりガラス調（Dark Frosted Glass）＋夕暮れの海と島をイメージした昼夜ビジュアル**のフルループ構築、さらに定番の Vim 9 + `vimplus` および VS Code / Cursor / `tmux` / `git-delta` / `fzf` / `zoxide` / Typora / Guake / gedit のフルスタックな外観統一と開発効率の底上げまでを一貫してカバーします。主要な変更にはすべてバックアップとワンコマンド・ロールバック手順を備えています。
 
 <!-- more -->
+
+---
+
+## コンパニオン OSS ツールキット（モジュール選択導入）
+
+各記事から設定を個別にコピーする代わりに、本シリーズの主要 4 モジュール（`gnome-blur`・`fonts-ime`・`vim9-frosted`・`dev-tools-theme`）を MIT ライセンスでまとめた **[`hippo0913/ubuntu-dev-workstation-kit`](https://github.com/hippo0913/ubuntu-dev-workstation-kit)** を公開しています。`--dry-run` による事前確認、モジュール単位の `--only` 適用、自動バックアップからの `--restore` に対応しています。
+
+```bash
+git clone https://github.com/hippo0913/ubuntu-dev-workstation-kit.git
+cd ubuntu-dev-workstation-kit
+./apply.sh --dry-run            # 先に変更内容を確認（書き込みなし）
+./apply.sh --only vim9-frosted  # 単一モジュールのみ適用も可能
+```
 
 ---
 
@@ -128,6 +141,7 @@ Linux デスクトップのカスタマイズで最も怖いのは、「いじ�
 | 06 | [Ubuntu vimplus インストール・設定ガイド](/ja/2026/04/01/linux-tools/vimplus-setup/) | **ターミナル C/C++ IDE 層**：`vimplus` を非侵襲で改造し、旧来の YCM を `coc.nvim` + `clangd` へ置き換え。補完・ジャンプ・ホバー・リネームを整え、`<F7>/<F8>` ブラウザと `glow` ターミナルのデュアルモード Markdown プレビューを統合 | ✅ 公開済み |
 | 07 | [Neovim へ移行せずに実現：定番 Vim 9 + vimplus を非侵襲でモダンなダークすりガラス調エディタに改造する](/ja/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **ターミナルエディタ外観・性能層**：3 つのユーザーカスタムファイルのみを編集し、`Catppuccin Mocha` の階層透過、角丸ダーク不透明な `coc.nvim` フローティングウィンドウ、角丸カプセル型 Airline、Vim 9 ネイティブ `leadmultispace` インデントガイド、約 130ms コールドスタート、2 台実測の 2MB 超 Buffer 単位大容量ファイル 33.7ms 即時オープン保護を実装 | ✅ 公開済み |
 | 08 | [Ubuntu 定番開発ソフトのエンドツーエンド外観統一と効率化実践：VS Code / Cursor / tmux / Git Delta / fzf / Typora オールインワン構築](/ja/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **フルスタック開発ツール効率化・仕上げ層**：VS Code & Cursor の細部チューニングと両端での `clangd` 統一、プラグイン不要のネイティブ `tmux` カプセル型ステータスバーと True Color／波線アンダーライン／デュアルチャネルクリップボード、`delta`/`fzf`/`fd`/`zoxide`/`bat` ターミナル効率化チェーン、さらに Typora / Guake / gedit のビジュアル仕上げ | ✅ 公開済み |
+| 09 | [Vim 9 + vimplus 頻出トラブル解決早見表](/ja/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/) | **Vim 9 トラブル解決早見表層**：ビルド機能チェック、`tmux` 24-bit True Color と波線アンダーラインの透過伝送、ダークすりガラス透過失効と不透明ポップアップ、Airline 文字化け、`coc.nvim` + `clangd` エラー、大容量ファイルによるグローバル汚染の対処 | ✅ 公開済み |
 
 ---
 

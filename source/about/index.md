@@ -1,7 +1,7 @@
 ---
 title: 关于
 date: 2026-03-11 13:27:23
-updated: 2026-12-09 13:30:00
+updated: 2026-12-09 15:30:00
 ---
 
 ## 关于我
@@ -43,6 +43,8 @@ updated: 2026-12-09 13:30:00
 
 - **[`hippo0913/agy-multi-session-kit`](https://github.com/hippo0913/agy-multi-session-kit)**（MIT · 纯 Python 3 标准库 + Zsh/Bash，零第三方依赖）  
   面向 Google Antigravity（`agy` CLI）的多会话工程化套件：打包了 `agyr` 启动器、目录级会话选择器、Chrome MCP 双向护栏与懒加载代理、物理桌面输入互斥锁，以及六色终端状态灯与失焦提醒，附带一键软链安装脚本与自动化测试。对应原理拆解见 [Antigravity 工程化实战目录](/2026/11/28/antigravity/antigravity-advanced-series-index/)。
+- **[`hippo0913/ubuntu-dev-workstation-kit`](https://github.com/hippo0913/ubuntu-dev-workstation-kit)**（MIT · 模块化安装 + 自动快照与一键 `--restore`）  
+  面向 Ubuntu 22.04 / 24.04 LTS 的暗色毛玻璃工作站与经典 Vim 9（`vimplus`）+ Catppuccin Mocha 全链路配置套件：拆分为 `gnome-blur`、`fonts-ime`、`vim9-frosted`、`dev-tools-theme` 四个独立模块，支持 `--dry-run` 预览与按需单选。对应 6 篇实测长文见 [Ubuntu 开发工作站搭建实战目录](/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/)。
 
 ## 专栏与资源导航
 

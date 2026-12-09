@@ -1,14 +1,14 @@
 ---
-title: "Ubuntu GNOME Dark Frosted-Glass Desktop Framework and Dual File Manager Blur Opacity Fix (22.04 / 24.04)"
+title: "Ubuntu 22.04/24.04 GNOME Frosted Glass & Blur my Shell Fix"
 date: 2026-12-03 18:10:00
-updated: 2026-12-03 22:05:00
+updated: 2026-12-09 15:40:00
 tags:
   - Linux
 categories:
   - Linux Tools
 series: ubuntu-gnome
 series_index: 2
-description: "Tested on Ubuntu 22.04 and 24.04: build a dark frosted-glass GNOME desktop with Fluent-round-Dark, Colloid-Dark, native XML day/night wallpaper, and Blur my Shell, then diagnose and quantitatively fix the opacity mismatch between Nautilus and Nemo."
+description: "Build a dark frosted-glass GNOME desktop on Ubuntu 22.04/24.04 with Fluent-round-Dark, Blur my Shell allowlists, and an opaque CSS fix for Nautilus/Nemo."
 cover: /img/ubuntu-gnome/01-blur-cover.webp
 ---
 
