@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T15:45:00+08:00",
+  "updatedAt": "2026-12-09T17:30:00+08:00",
   "schedule": {
     "cron": "每周日 23:10",
     "cooldownDays": 21,
@@ -8,6 +8,23 @@
     "maxNewPostsPerWeek": 1
   },
   "weeklyRuns": [
+    {
+      "id": "run-2026-12-09-w3",
+      "date": "2026-12-09",
+      "label": "12 月第 2 周（第 3 波高潜冲首页 + Zenn 限流守护）",
+      "status": "ok",
+      "gatesPassed": true,
+      "optimizedIds": [
+        "exp-20261209-08",
+        "exp-20261209-09",
+        "exp-20261209-10",
+        "exp-20261209-11"
+      ],
+      "reviewedIds": [],
+      "newPostIds": [],
+      "newPostNote": "本轮聚焦 4 篇非冷静期高潜页（排名 #4.0 ~ #15.8）抢首页点击，并修复 Zenn 24h 限流积压守卫。",
+      "issues": []
+    },
     {
       "id": "run-2026-12-09-w2",
       "date": "2026-12-09",
@@ -261,6 +278,130 @@
       "reviewNote": "",
       "humanReason": "西语页已排在第 14.9 名（第二页中上），但原标题 115 字符、简介 325 字符，核心关键词 Blur my Shell 和 Nautilus/Nemo 在搜索结果里根本露不出来。",
       "humanAction": "把西语标题压到 55 字符、简介精简到 152 字符，直给 Ubuntu 22.04/24.04、Blur my Shell 与 Nautilus/Nemo 透明修复。"
+    },
+    {
+      "id": "exp-20261209-08",
+      "slug": "antigravity-series-index",
+      "locale": "en",
+      "filePath": "source-en/_posts/antigravity/antigravity-series-index.md",
+      "url": "https://hippo0913.com/en/2026/11/28/antigravity/antigravity-series-index/",
+      "title": "Google Antigravity (AGY) Guide: agy CLI, Rules & MCP",
+      "startedAt": "2026-12-09",
+      "cooldownUntil": "2026-12-30",
+      "status": "observing",
+      "commitSha": "a55931a",
+      "before": {
+        "title": "Google Antigravity (AGY) Field Guide · Series Index",
+        "description": "A 15-part flat field guide to Google Antigravity (AGY), aligned with the official docs and centered on agy CLI: models and context budgets, core slash commands, Rules/Skills/Hooks/MCP/Plugins customization, multi-agent workflows and Sidecars, desktop/IDE/browser integration, security sandboxes, and the Python SDK."
+      },
+      "afterEdit": {
+        "title": "Google Antigravity (AGY) Guide: agy CLI, Rules & MCP",
+        "description": "15-part hands-on Google Antigravity (AGY) guide: agy CLI workflows, /plan & /goal, AGENTS.md rules, Skills, Hooks, MCP Apps, sandboxing, and Python SDK."
+      },
+      "baseline": {
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.2
+      },
+      "after": null,
+      "reviewedAt": null,
+      "reviewNote": "",
+      "humanReason": "英文系列总览页已经排在 Google 第 4.2 名，但原标题偏内部目录口吻、缺少 agy CLI/Rules/MCP 触发词，而且简介长达 321 字符被搜索结果拦腰截断。",
+      "humanAction": "把英文标题改成 52 字符的高意图实操标题，简介压缩到 152 字符让核心模块一次露全，首屏直接点明 15 篇实战结构。"
+    },
+    {
+      "id": "exp-20261209-09",
+      "slug": "12-antigravity-desktop-and-remote-control",
+      "locale": "zh-TW",
+      "filePath": "source-zh-tw/_posts/antigravity/12-antigravity-desktop-and-remote-control.md",
+      "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
+      "title": "Google Antigravity 2.0 桌面端與 Remote Control 遠端控制實戰",
+      "startedAt": "2026-12-09",
+      "cooldownUntil": "2026-12-30",
+      "status": "observing",
+      "commitSha": "a55931a",
+      "before": {
+        "title": "Antigravity 2.0 桌面與 agy 遠端控制",
+        "description": "Google Antigravity 2.0 桌面端與 agy remote-control 實戰：拆解專案級權限覆寫、免 VPN 加密遠端接管與 Linux systemd 排錯。"
+      },
+      "afterEdit": {
+        "title": "Google Antigravity 2.0 桌面端與 Remote Control 遠端控制實戰",
+        "description": "Google Antigravity 2.0 桌面端與 agy remote-control 實戰：專案級權限覆寫、免 VPN 手機遠端核准與 systemd 排錯。"
+      },
+      "baseline": {
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 4.0
+      },
+      "after": null,
+      "reviewedAt": null,
+      "reviewNote": "",
+      "humanReason": "繁中页在 Google 已经排到第 4.0 名，但原标题少了 Google 品牌词和 Remote Control 英文功能名，搜索结果里不够抓眼。",
+      "humanAction": "在繁中标题补齐 Google Antigravity 2.0 与 Remote Control 关键词，并把简介精简为手机远程核准与 systemd 排错直给卖点。"
+    },
+    {
+      "id": "exp-20261209-10",
+      "slug": "08-mcp-servers-and-mcp-apps-ui",
+      "locale": "zh-CN",
+      "filePath": "source/_posts/antigravity/08-mcp-servers-and-mcp-apps-ui.md",
+      "url": "https://hippo0913.com/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/",
+      "title": "Google Antigravity MCP 与 MCP Apps 实战：agy mcp、懒加载与 ui://",
+      "startedAt": "2026-12-09",
+      "cooldownUntil": "2026-12-30",
+      "status": "observing",
+      "commitSha": "a55931a",
+      "before": {
+        "title": "MCP 与 MCP Apps：外部工具接入与 ui:// 内嵌界面",
+        "description": "拆解 Antigravity 的 Stdio/HTTP MCP 接入、agy mcp 命令与懒加载省 Token 机制，以及 SEP-1865 MCP Apps 的 ui:// 内嵌界面调试。"
+      },
+      "afterEdit": {
+        "title": "Google Antigravity MCP 与 MCP Apps 实战：agy mcp、懒加载与 ui://",
+        "description": "实测 Antigravity MCP 配置：Stdio/Streamable HTTP（避开 /sse 坑）、agy mcp 命令、懒加载省 Token 与 ui:// 内嵌界面调试。"
+      },
+      "baseline": {
+        "impressions": 5,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 5.8
+      },
+      "after": null,
+      "reviewedAt": null,
+      "reviewNote": "",
+      "humanReason": "中文 MCP 实战页已经排在第 5.8 名但还没点击，因为原标题没有写 Google Antigravity 和 agy mcp 锚点，首屏也先铺垫前文而非直给定义。",
+      "humanAction": "标题补齐 Google Antigravity 与 agy mcp 关键词，简介直点 /sse 连接大坑，首屏改成直答式定义并打通到懒加载代理实战与 FAQ 内链。"
+    },
+    {
+      "id": "exp-20261209-11",
+      "slug": "04-core-workflow-slash-commands",
+      "locale": "zh-CN",
+      "filePath": "source/_posts/antigravity/04-core-workflow-slash-commands.md",
+      "url": "https://hippo0913.com/2026/11/28/antigravity/04-core-workflow-slash-commands/",
+      "title": "Google Antigravity 工作流命令：/plan、/grill-me、/goal 与 /learn",
+      "startedAt": "2026-12-09",
+      "cooldownUntil": "2026-12-30",
+      "status": "observing",
+      "commitSha": "a55931a",
+      "before": {
+        "title": "核心工作流命令：/plan、/learn、/goal、/grill-me 与 /boost",
+        "description": "拆解 Antigravity 工作流斜杠命令：/plan、/grill-me、/boost、/goal、/learn、/compact 与 /schedule 的边界、组合打法与踩坑提醒。"
+      },
+      "afterEdit": {
+        "title": "Google Antigravity 工作流命令：/plan、/grill-me、/goal 与 /learn",
+        "description": "Google Antigravity（agy）核心斜杠命令实战：/grill-me、/plan、/goal、/boost 与 /learn 的触发边界、组合流程及自动化避坑。"
+      },
+      "baseline": {
+        "impressions": 6,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 15.8
+      },
+      "after": null,
+      "reviewedAt": null,
+      "reviewNote": "",
+      "humanReason": "中文工作流命令页卡在第 15.8 名（第二页中部），原标题完全没出现 Google Antigravity 或 agy 工具名，搜索相关性被稀释。",
+      "humanAction": "标题前置 Google Antigravity 品牌锚点，首屏改为一句话直答协议定位，并补充到 Antigravity 实战 FAQ 的双向跳转。"
     }
   ],
   "autoPosts": [
