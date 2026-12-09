@@ -1,5 +1,5 @@
 ---
-title: "Antigravity 2.0 Desktop App & Remote Control"
+title: "Google Antigravity 2.0 Desktop App & agy Remote Control"
 date: 2026-11-28 19:30:00
 updated: 2026-11-28 19:30:00
 tags:
@@ -10,16 +10,18 @@ categories:
   - Antigravity
 series: antigravity
 series_index: 12
-description: "Break down the Antigravity 2.0 desktop app layout, global vs. project-level permission overrides, and how it complements agy CLI—plus hands-on Linux systemd daemon setup and troubleshooting for taking over local sessions via Remote Control."
+description: "Google Antigravity 2.0 desktop app and agy remote-control guide: project-level overrides, VPN-free encrypted remote takeover, and Linux systemd fixes."
 cover: /img/antigravity/12-desktop-remote-cover.webp
 ---
 
-Over the first eleven posts, nearly everything ran inside the terminal with `agy` CLI. Once an agent becomes part of your daily workflow, however, two scenarios quickly outgrow a terminal-only setup:
+The **Antigravity 2.0 desktop app** is a multi-project graphical workbench that shares `~/.gemini/config/` with `agy` CLI, while **Remote Control** uses an encrypted outbound Google relay tunnel so you can take over and approve live local agent sessions from a phone or remote browser without configuring a VPN or port forwarding.
+
+Even if you already live in the terminal with `agy` CLI, bringing an agent into daily multi-repo work quickly hits two cases where a terminal-only workflow falls short:
 
 - **Juggling long-running tasks across three or four repositories at once**: fixing unit tests in Project A, running a refactoring investigation in Project B, and waiting on a scheduled audit report in Project C. Flipping through a grid of tmux panes makes reviewing diffs and clicking approvals exhausting.
 - **Stepping away from your desk while local jobs keep running**: grabbing coffee, commuting on the subway, or realizing at home that a migration script on your office machine paused at an approval prompt. Connecting to a VPN and spinning up remote desktop just to click "Allow" is pure friction.
 
-The Antigravity 2.0 desktop app and Remote Control fill exactly those two gaps. Aligned with the official Antigravity 2.0 manual and verified locally on Linux with `agy v1.5.19`, this post covers the desktop layout, global vs. project-level permission overrides, and how to launch and troubleshoot the local remote-control `systemd` daemon.
+Aligned with the official Antigravity 2.0 manual and verified locally on Linux with `agy v1.5.19`, this guide covers the desktop layout, the 5 project-level permission overrides, `agy remote-control start/status/stop`, and `systemd` D-Bus troubleshooting (for installation, `/fork`, and browser extension issues, see the [Antigravity Install & Troubleshooting FAQ](/en/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)).
 
 <!-- more -->
 
@@ -80,7 +82,7 @@ The central canvas drives conversations, plan reviews, and live execution traces
 
 The right-hand side pane is where the desktop app pulls noticeably ahead of a plain terminal. As covered in Part 8 on MCP Apps (`aux_pane`), interactive forms rendered by MCP tools, architecture previews, diagrams, generated Artifact documents, and code file previews all dock neatly on the right.
 
-That turns your workflow into a split layout: issue instructions and follow execution steps on the left while reviewing rendered output or code diffs on the right—without bouncing between terminal output and external browser tabs.
+That turns your workflow into a split layout: issue instructions and follow execution steps on the left while reviewing rendered output or code diffs on the right. You no longer need to bounce between terminal output and external browser tabs.
 
 ---
 
@@ -127,7 +129,7 @@ Here is a practical two-tier setup. Suppose Global Settings default to `request-
 | Personal lab / blog repo | Sandbox on, `proceed-in-sandbox` | Outside workspace: `ask` / Internet: `allow` | Allow routine commands such as `npm run build` and `pytest` |
 | Company production repo | Sandbox forced on, `strict` | Outside workspace: `deny` / Internet: `deny` | Explicitly deny reading `.env*`, `~/.ssh`, and production deploy scripts |
 
-Locking these boundaries at the project level is what makes approving tasks via Remote Control safe in practice—even when tapping "Approve" on a phone screen, you know the agent cannot touch sensitive files outside the workspace or send unauthorized outbound requests.
+Locking these boundaries at the project level is what makes approving tasks via Remote Control safe in practice. Even when tapping "Approve" on a phone screen, you know the agent cannot touch sensitive files outside the workspace or send unauthorized outbound requests.
 
 ---
 
@@ -135,7 +137,7 @@ Locking these boundaries at the project level is what makes approving tasks via 
 
 When engineers hear "remote coding agent," they usually picture a cloud sandbox that clones the repo into a remote container, reinstalls dependencies, and rebuilds environment variables. **Remote Control works completely differently.**
 
-It never ships your codebase off to a fresh cloud container. Instead, it establishes an **encrypted relay tunnel authenticated with your Google account**, letting you open `antigravity.google.com` from a phone or another computer to inspect, steer, and approve **live Antigravity sessions running directly on your desk workstation or dev server**.
+It never ships your codebase off to a fresh cloud container. Instead, it connects over an **encrypted relay tunnel authenticated with your Google account**. Open `antigravity.google.com` from a phone or another computer to inspect, steer, and approve **live Antigravity sessions running directly on your desk workstation or dev server**.
 
 Here is the end-to-end connection path:
 
@@ -153,7 +155,7 @@ Because execution stays on your own host machine, you get three advantages cloud
 
 - **Zero environment sync overhead**: Uncommitted local edits, `.env` secrets, warm build caches, intranet databases, and private package registries are already right there.
 - **No network-tunneling chores**: Your host initiates an encrypted outbound connection—no corporate VPN tickets, router port forwarding, Tailscale, or Frp required.
-- **Seamless local handoff**: The agent can boot a test server on `127.0.0.1` to verify its changes, and when you walk back to your desk, the exact same workspace and conversation thread are waiting for you.
+- **Direct local handoff**: The agent can boot a test server on `127.0.0.1` to verify its changes, and when you walk back to your desk, the exact same workspace and conversation thread are waiting for you.
 
 There are two ways to enable Remote Control: the desktop app toggle, or the `agy` CLI daemon on Linux and headless servers.
 
@@ -165,7 +167,7 @@ If you run Antigravity 2.0 on macOS, Windows, or desktop Linux:
 2. On the same page, enable **Prevent Sleep** (Keep computer awake) and **Run in background** so closing the lid or locking the screen does not suspend the host.
 3. Enable **Notifications** so you get immediate alerts when a long run finishes or blocks on an approval prompt.
 
-Once enabled, sign in with the same Google account at `antigravity.google.com` on your phone or another browser. Your workstation appears in the instance list—click in to send follow-up prompts, stream live output, or tap Approve / Deny.
+Once enabled, sign in with the same Google account at `antigravity.google.com` on your phone or another browser, and your workstation will appear in the instance list. Click in to send follow-up prompts, stream live output, or tap Approve / Deny.
 
 ### Path B: Hands-On Linux `agy v1.5.19` CLI Daemon Setup
 
@@ -235,14 +237,14 @@ Inside minimal Docker containers or older WSL1 environments where `systemd` is n
 {% endnote %}
 
 {% note info %}
-**Further Reading**: If you primarily run multiple `agy` CLI panes on Linux and want to combine a persistent `antigravity-cli-daemon.service`, SSH keyring reuse, directory-scoped session isolation, and multi-session terminal titles/notifications, see [Engineering in Practice #1: Upgrading the agy Launch Experience — `agyr` Wrapper, Directory-Scoped Session Isolation, and 5-Color Terminal Notifications](/en/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/).
+**Further Reading**: If you primarily run multiple `agy` CLI panes on Linux and want to combine a persistent `antigravity-cli-daemon.service`, SSH keyring reuse, directory-scoped session isolation, and multi-session terminal titles/notifications, see [Engineering in Practice #1: `agyr` Launcher, Directory-Scoped Session Isolation, and 5-Color Terminal Notifications](/en/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/).
 {% endnote %}
 
 ---
 
 ## 5. Cleaning Up Local Disk Space After Long-Running & Remote Sessions
 
-Once the desktop app and Remote Control become part of your routine, session volume climbs fast—daily scheduled audits write transcripts, and quick remote debugging threads pile up. Within a few weeks, local history and tool logs can occupy noticeable disk space.
+Once the desktop app and Remote Control become part of your routine, session volume climbs fast. Daily scheduled audits write transcripts, and quick remote debugging threads pile up, leaving noticeable history and tool logs on local disk within a few weeks.
 
 `agy` ships a built-in `conversations` subcommand for housekeeping; running it every week or two keeps storage tidy:
 

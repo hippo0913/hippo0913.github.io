@@ -1,5 +1,5 @@
 ---
-title: "Aplicación de escritorio Antigravity 2.0 y Remote Control"
+title: "Google Antigravity 2.0: escritorio y agy Remote Control"
 date: 2026-11-28 19:30:00
 updated: 2026-11-28 19:30:00
 tags:
@@ -10,16 +10,18 @@ categories:
   - Guía Práctica de Antigravity
 series: antigravity
 series_index: 12
-description: "Análisis de la estructura de la interfaz de escritorio de Antigravity 2.0, la configuración global y las sobrescrituras por proyecto, los límites de colaboración con agy CLI y una guía práctica basada en pruebas reales con el daemon systemd en Linux para configurar y depurar el control remoto de sesiones locales mediante Remote Control."
+description: "Guía de Google Antigravity 2.0 de escritorio y agy remote-control: permisos por proyecto, acceso remoto cifrado sin VPN y depuración systemd en Linux."
 cover: /img/antigravity/12-desktop-remote-cover.webp
 ---
 
-En las once entregas anteriores prácticamente todo ocurrió tecleando `agy` CLI en la terminal, y es probable que ya te sientas tan cómodo con la línea de comandos que no quieras soltarla. Sin embargo, cuando integras realmente el agente en tu desarrollo diario, pronto surgen dos escenarios que resultan incómodos de manejar solo desde la terminal:
+**La aplicación de escritorio Antigravity 2.0** es un banco de trabajo gráfico multiproyecto que comparte la configuración de `~/.gemini/config/` con `agy` CLI; por su parte, **Remote Control** emplea un túnel saliente cifrado de Google para que puedas tomar el control y aprobar sesiones locales del agente desde el móvil o cualquier navegador remoto, sin configurar VPN ni redirección de puertos.
+
+Si ya estás acostumbrado a usar `agy` CLI en la terminal, en cuanto integras el agente en el desarrollo diario con múltiples repositorios surgen enseguida dos escenarios incómodos de gestionar solo desde la línea de comandos:
 
 - **Supervisar tareas largas en tres o cuatro repositorios a la vez**: mientras en el proyecto A se corrigen pruebas unitarias, en el proyecto B realizas una investigación de refactorización y en el proyecto C esperas el informe de una inspección programada. Alternar entre múltiples paneles de tmux para revisar diffs y aprobar acciones se vuelve agotador;
 - **Alejarte temporalmente del puesto mientras las tareas siguen corriendo en local**: bajas a comprar un café, vas en el metro o ya en casa por la noche recuerdas que el script de migración que dejaste corriendo en el equipo de la oficina quedó detenido en un paso de aprobación. ¿De verdad vas a conectar la VPN y abrir un escritorio remoto solo para pulsar «Permitir ejecución»?
 
-La aplicación de escritorio Antigravity 2.0 y Remote Control existen precisamente para cubrir estos dos frentes. Este artículo alinea el manual oficial de Antigravity 2.0 con pruebas reales ejecutadas en Linux con `agy v1.5.19` para explicar a fondo la estructura de la interfaz de escritorio, las sobrescrituras de permisos globales y por proyecto, y el arranque y la resolución de problemas del daemon remoto con `systemd`.
+Esta guía alinea el manual oficial de Antigravity 2.0 con pruebas reales en Linux usando `agy v1.5.19` para cubrir de una vez la distribución de la interfaz de escritorio, las 5 sobrescrituras de permisos por proyecto, `agy remote-control start/status/stop` y la depuración de errores de D-Bus en `systemd` (para otros fallos frecuentes de instalación, `/fork` o extensiones del navegador, consulta el [FAQ de instalación y solución de problemas de Antigravity](/es/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)).
 
 <!-- more -->
 
@@ -80,7 +82,7 @@ El lienzo central aloja el diálogo, la confirmación de planes y el seguimiento
 
 El panel auxiliar derecho es otra de las áreas donde la experiencia de escritorio marca una clara diferencia frente a la terminal pura. Como comentamos al hablar de MCP Apps en la entrega 8 sobre `aux_pane`, los formularios interactivos renderizados por herramientas MCP, las vistas previas de arquitectura, los diagramas, los documentos de artefactos y las vistas previas de archivos de código se acoplan y despliegan en este panel lateral.
 
-De este modo, el flujo pasa a ser «dar instrucciones y seguir los pasos a la izquierda, mientras a la derecha revisas el resultado renderizado o el diff de código», evitando saltar constantemente entre la salida de la terminal y pestañas externas del navegador.
+De este modo, el flujo pasa a ser «dar instrucciones y seguir los pasos a la izquierda, mientras a la derecha revisas el resultado renderizado o el diff de código». Ya no necesitas alternar constantemente entre la salida de la terminal y pestañas externas del navegador.
 
 ---
 
@@ -127,7 +129,7 @@ Veamos un ejemplo muy práctico de estrategia en capas. Si la configuración glo
 | Laboratorio personal / repositorio del blog | Sandbox activado, `proceed-in-sandbox` | Fuera del workspace `ask` / red `allow` | Autorizar comandos frecuentes como `npm run build` y `pytest` |
 | Repositorio crítico de producción | Sandbox obligatorio, `strict` | Fuera del workspace `deny` / red `deny` | Denegar explícitamente la lectura de `.env*`, `~/.ssh` y scripts de despliegue a producción |
 
-Una vez fijado este perímetro a nivel de proyecto, las aprobaciones remotas con Remote Control se vuelven verdaderamente tranquilizadoras: incluso al pulsar «Aprobar» desde la pantalla pequeña del móvil, sabes con certeza que el agente no podrá tocar archivos sensibles fuera del espacio de trabajo ni lanzar peticiones de red no autorizadas.
+Una vez fijado este perímetro a nivel de proyecto, las aprobaciones remotas con Remote Control se vuelven verdaderamente tranquilizadoras. Incluso al pulsar «Aprobar» desde la pantalla pequeña del móvil, sabes con certeza que el agente no podrá tocar archivos sensibles fuera del espacio de trabajo ni lanzar peticiones de red no autorizadas.
 
 ---
 
@@ -135,7 +137,7 @@ Una vez fijado este perímetro a nivel de proyecto, las aprobaciones remotas con
 
 Cuando muchos desarrolladores oyen por primera vez hablar de controlar remotamente un agente de programación, piensan automáticamente en un sandbox en la nube (hacer `git push` del repositorio a un contenedor remoto, reinstalar dependencias, configurar variables de entorno y volver a ejecutar). Sin embargo, **el principio de funcionamiento de Remote Control es completamente distinto al de un sandbox en la nube**.
 
-No traslada tu código a la nube para reconstruir el entorno; en su lugar, establece un **túnel de retransmisión cifrado autenticado con tu cuenta de Google**, de modo que al abrir `antigravity.google.com` en el navegador de tu móvil o de otro equipo remoto te conectas, supervisas, diriges y apruebas **la sesión real de Antigravity que sigue ejecutándose en tu estación de trabajo local o servidor de desarrollo**.
+No traslada tu código a la nube para reconstruir el entorno, sino que establece conexión mediante un **túnel de retransmisión cifrado autenticado con tu cuenta de Google**. Al abrir `antigravity.google.com` en el navegador de tu móvil o de otro equipo remoto, puedes ver, dirigir y aprobar directamente **la sesión real de Antigravity que sigue ejecutándose en tu estación de trabajo local o servidor de desarrollo**.
 
 La cadena de conexión completa funciona así:
 
@@ -165,7 +167,7 @@ Si trabajas normalmente con Antigravity 2.0 en macOS, Windows o Linux con entorn
 2. En esa misma página, marca sin falta **Prevent Sleep** (`Keep computer awake`, evitar suspensión) y **Run in background** (ejecución en segundo plano) para que el equipo no se suspenda al cerrar la tapa o bloquear la pantalla;
 3. Activa **Notifications** para recibir avisos al instante cuando el agente finalice una tarea larga o se detenga esperando la aprobación de un comando.
 
-Una vez configurado, inicia sesión con la misma cuenta de Google en `antigravity.google.com` desde tu móvil u otro equipo: verás tu equipo anfitrión en la lista de instancias y podrás entrar para seguir enviando mensajes, ver la salida en streaming en tiempo real o pulsar `Approve` / `Deny`.
+Una vez configurado, inicia sesión con la misma cuenta de Google en `antigravity.google.com` desde tu móvil u otro equipo para ver tu equipo anfitrión en la lista de instancias. Entra en ella para seguir enviando mensajes, ver la salida en streaming en tiempo real o pulsar `Approve` / `Deny`.
 
 ### Vía B: pruebas reales del daemon `agy v1.5.19` CLI en Linux
 
@@ -183,27 +185,27 @@ agy remote-control --help
 #   status   Show the daemon's status
 #   stop     Stop the daemon and unregister it
 
-# Registrar e iniciar el demonio (se recomienda incluir siempre --name para distinguirlo fácilmente con varias máquinas)
+# Registrar e iniciar el daemon (se recomienda incluir siempre --name para distinguirlo fácilmente con varias máquinas)
 agy remote-control start --name office-linux-box
 
 # Válido solo en la sesión de inicio actual; se detiene al cerrar sesión (útil en equipos prestados o pruebas breves)
 agy remote-control start --name temp-dev-box --session
 
-# Consultar el estado del demonio y el nombre de la instancia
+# Consultar el estado del daemon y el nombre de la instancia
 agy remote-control status
 
-# Detener y anular el registro del demonio
+# Detener y anular el registro del daemon
 agy remote-control stop
 ```
 
 Conviene recordar un par de parámetros muy útiles:
 
-- `--name <instance-name>`: define el nombre de instancia con el que esta máquina aparecerá en la web de Remote Control (por ejemplo, `office-linux-box` o `home-mac`). Si no lo pasas, el daemon genera un nombre aleatorio por defecto al arrancar por primera vez, lo que facilita las confusiones cuando gestionas varios equipos;
+- `--name <instance-name>`: define el nombre de instancia con el que esta máquina aparecerá en la web de Remote Control (por ejemplo, `office-linux-box` o `home-mac`). Si no lo pasas, el daemon genera automáticamente un nombre por defecto al arrancar por primera vez, lo que facilita las confusiones cuando gestionas varios equipos;
 - **Arranque persistente por defecto vs. sesión temporal**: sin `--session`, `start` registra el daemon como un servicio residente que arranca con el sistema; al añadir `--session`, el servicio queda ligado únicamente a la sesión de inicio actual y se detiene automáticamente al cerrar sesión.
 
 #### Error real y diagnóstico en entornos Linux sin interfaz gráfica o por SSH
 
-Si ejecutas `agy remote-control status` directamente desde un shell no interactivo, una sesión SSH minimalista, un contenedor o una terminal en sandbox en Linux, es muy frecuente toparse con este error real (salida literal obtenida en pruebas locales):
+Si ejecutas `agy remote-control status` directamente desde un shell sin inicio de sesión (non-login shell), una sesión SSH minimalista, un contenedor o una terminal en sandbox en Linux, es muy frecuente toparse con este error real (salida literal obtenida en pruebas locales):
 
 ```text
 $ agy remote-control status
@@ -221,10 +223,10 @@ Para dejar este daemon funcionando de forma estable en un servidor Linux, sigue 
 export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/bus"
 
-# 2. Habilitar systemd linger para evitar que los demonios de usuario se detengan automáticamente al cerrar SSH
+# 2. Habilitar systemd linger para evitar que los daemons de usuario se detengan automáticamente al cerrar SSH
 loginctl enable-linger "$USER"
 
-# 3. Iniciar el demonio y verificar los registros de systemd
+# 3. Iniciar el daemon y verificar los registros de systemd
 agy remote-control start --name office-linux-box
 agy remote-control status
 journalctl --user -u antigravity-cli-daemon.service -n 50
@@ -235,14 +237,14 @@ En contenedores Docker minimalistas o entornos antiguos/WSL1 donde `systemd` no 
 {% endnote %}
 
 {% note info %}
-**Lectura práctica recomendada**: si trabajas principalmente con múltiples ventanas de `agy` CLI en terminal Linux y quieres enlazar el alojamiento persistente de `antigravity-cli-daemon.service`, la reutilización del Keyring de escritorio por SSH y las notificaciones de escritorio junto con indicadores de estado en el título para múltiples sesiones, consulta [Ingeniería en práctica #1: lanzador `agyr`, aislamiento de sesiones y notificaciones de estado](/es/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/).
+**Lectura práctica recomendada**: si trabajas principalmente con múltiples ventanas de `agy` CLI en terminal Linux y quieres enlazar el alojamiento persistente de `antigravity-cli-daemon.service`, la reutilización del Keyring de escritorio por SSH y las notificaciones de escritorio junto con indicadores de estado en el título para múltiples sesiones, consulta [Ingeniería en práctica #1: lanzador `agyr`, aislamiento por proyecto y notificaciones de estado multisesión](/es/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/).
 {% endnote %}
 
 ---
 
 ## 5. Limpieza de disco local tras sesiones prolongadas en segundo plano y control remoto
 
-Cuando empiezas a utilizar con soltura la aplicación de escritorio y Remote Control, notarás que abres sesiones con mucha mayor frecuencia: las inspecciones programadas generan registros a diario y desde remoto creas hilos de diagnóstico en cualquier momento. Al cabo de unas semanas, el disco local acaba acumulando una gran cantidad de trazas históricas y logs de herramientas.
+Cuando empiezas a utilizar con soltura la aplicación de escritorio y Remote Control, notarás que abres sesiones con mucha mayor frecuencia. Las inspecciones programadas generan registros a diario y desde remoto creas hilos de diagnóstico en cualquier momento; al cabo de unas semanas, el disco local acaba acumulando una gran cantidad de trazas históricas y logs de herramientas.
 
 `agy` incorpora el subcomando `conversations` precisamente para gestionar esto; merece la pena pasar una limpieza cada una o dos semanas:
 

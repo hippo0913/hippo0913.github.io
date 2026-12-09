@@ -1,5 +1,5 @@
 ---
-title: Antigravity 2.0 데스크톱 앱과 Remote Control 원격 제어
+title: "Antigravity 2.0: 데스크톱·원격 제어"
 date: 2026-11-28 19:30:00
 updated: 2026-11-28 19:30:00
 tags:
@@ -10,16 +10,18 @@ categories:
   - Antigravity 실전
 series: antigravity
 series_index: 12
-description: Antigravity 2.0 데스크톱 앱의 인터페이스 구조, 전역 및 프로젝트 단위 오버라이드 설정, agy CLI와의 역할 분담을 해부하고, 로컬 Linux systemd 데몬 실측 결과를 바탕으로 Remote Control 원격 세션 제어 설정과 트러블슈팅을 완벽하게 정리합니다.
+description: "Google Antigravity 2.0 데스크톱·agy remote-control: 프로젝트 권한, VPN 없는 암호화 원격 제어, Linux systemd 오류 해결."
 cover: /img/antigravity/12-desktop-remote-cover.webp
 ---
 
-앞선 11편에서는 거의 모든 작업을 터미널에서 `agy` CLI로 처리했습니다. 이미 커맨드라인에 완전히 익숙해져서 터미널 없이는 답답하게 느껴지실 수도 있습니다. 하지만 막상 에이전트를 일상 개발 워크플로우에 본격적으로 투입해 보면, 순수 터미널만으로는 감당하기 어려운 두 가지 상황이 금세 나타납니다.
+**Antigravity 2.0 데스크톱 앱**은 `agy` CLI와 `~/.gemini/config/` 설정을 공유하는 멀티 프로젝트 GUI 워크벤치이며, **Remote Control**은 Google의 암호화된 아웃바운드 터널을 통해 VPN이나 포트 포워딩 설정 없이도 스마트폰이나 외부 브라우저에서 로컬에서 실행 중인 에이전트 세션을 직접 이어받아 승인·제어할 수 있는 기능입니다.
+
+이미 터미널에서 `agy` CLI 사용에 익숙해졌더라도, 본격적으로 멀티 저장소 일상 개발에 에이전트를 투입해 보면 순수 터미널만으로는 감당하기 어려운 두 가지 상황에 금세 부딪히게 됩니다.
 
 - **서너 개 저장소의 장기 작업을 동시에 지켜봐야 할 때**: 프로젝트 A에서는 단위 테스트 수정을 돌리고, 프로젝트 B에서는 리팩터링 조사를 진행하면서, 프로젝트 C의 정기 점검 리포트까지 기다려야 합니다. 수많은 tmux 창을 띄워 놓고 오가며 diff를 확인하고 승인 버튼을 누르는 일은 생각보다 훨씬 피로합니다.
 - **잠시 자리를 비웠는데 로컬에서 작업이 계속 돌고 있을 때**: 아래층에 커피를 사러 내려가거나, 출퇴근 지하철을 탔거나, 퇴근 후 집에 돌아와서야 낮에 회사 PC에서 돌려 둔 마이그레이션 스크립트가 승인 대기 단계에서 멈춰 있다는 사실이 떠오를 때가 있습니다. 고작 "실행 허용" 한 번 누르기 위해 VPN에 접속하고 원격 데스크톱까지 띄울 수는 없는 노릇입니다.
 
-Antigravity 2.0 데스크톱 앱과 Remote Control 원격 제어는 바로 이 두 가지 공백을 메우기 위해 설계되었습니다. 이 글에서는 공식 Antigravity 2.0 매뉴얼과 로컬 Linux 환경의 `agy v1.5.19` 실측 기록을 바탕으로 데스크톱 앱의 인터페이스 구조, 전역 및 프로젝트별 권한 오버라이드, 그리고 로컬 원격 데몬 기동과 `systemd` 트러블슈팅까지 한 번에 정리합니다.
+이 글에서는 공식 Antigravity 2.0 매뉴얼과 로컬 Linux 환경의 `agy v1.5.19` 실측 기록을 바탕으로 데스크톱 앱의 인터페이스 구조, 5가지 프로젝트 단위 권한 오버라이드, `agy remote-control start/status/stop` 사용법과 `systemd` D-Bus 오류 트러블슈팅까지 한 번에 정리합니다(설치, `/fork`, 브라우저 확장 등 기타 주요 오류는 [Antigravity 설치 및 트러블슈팅 FAQ](/ko/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)를 참고하시기 바랍니다).
 
 <!-- more -->
 
@@ -74,7 +76,7 @@ Antigravity 2.0은 IDE와 독립적으로 동작하는 데스크톱 Electron 애
 
 - `/` **슬래시 명령어 메뉴**: `/`를 입력하면 내장 워크플로우와 커스텀 명령어 목록이 열립니다. 각 명령어 옆에 짧은 설명이 함께 표시되므로 `/plan`, `/grill-me`, `/boost`, `/schedule` 같은 명령어의 철자를 일일이 외우지 않아도 선택만으로 해당 워크플로우나 전용 서브에이전트를 즉시 실행할 수 있습니다.
 - `@` **컨텍스트 참조**: `@`를 입력해 참조 메뉴를 띄우면 다섯 종류의 컨텍스트를 정확하게 첨부할 수 있습니다. 로컬 파일 및 디렉터리, 이전 대화 기록, 현재 터미널 세션 출력, 특정 Rule 파일(특히 `trigger: manual` 수동 규칙), 그리고 특정 MCP Server나 도구입니다.
-- **미디어 드래그 앤 드롭 및 붙여넣기**(Media Uploads): 에러 스크린샷, 디자인 시안, 로그 텍스트, PDF를 입력창에 그대로 끌어다 놓거나 캡처 직후 `Ctrl+V`로 붙여넣으면 업로드된 미디어가 현재 턴의 멀티모달 컨텍스트로 자동 첨부됩니다.
+- **미디어 드래그 앤 드롭 및 붙여넣기**(Media Uploads): 오류 스크린샷, 디자인 시안, 로그 텍스트, PDF를 입력창에 그대로 끌어다 놓거나 캡처 직후 `Ctrl+V`로 붙여넣으면 업로드된 미디어가 현재 턴의 멀티모달 컨텍스트로 자동 첨부됩니다.
 
 ### 3. 보조 패널(Side Pane / Aux Pane)
 
@@ -141,7 +143,7 @@ Antigravity 2.0은 IDE와 독립적으로 동작하는 데스크톱 Electron 애
 
 {% mermaid %}
 flowchart LR
-    M["모바일 / 브라우저<br/>antigravity.google.com"] <-->|"OAuth + 암호화 터널"| R["Google 암호화 릴레이<br/>VPN·포트포워딩 불필요"]
+    M["모바일 / 브라우저<br/>antigravity.google.com"] <-->|"OAuth + 암호화 터널"| R["Google 암호화 릴레이<br/>VPN·포트 포워딩 불필요"]
     R <-->|"아웃바운드 지속 연결"| H["호스트 런타임<br/>2.0 App / cli-daemon"]
     H --> F["로컬 코드 및 Git 브랜치"]
     H --> E["로컬 .env 및 의존성 캐시"]

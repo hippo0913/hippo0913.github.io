@@ -1,5 +1,5 @@
 ---
-title: "Application de bureau Antigravity 2.0 et Remote Control"
+title: "Google Antigravity 2.0 Desktop et agy Remote Control"
 date: 2026-11-28 19:30:00
 updated: 2026-11-28 19:30:00
 tags:
@@ -10,16 +10,18 @@ categories:
   - Guide Pratique Antigravity
 series: antigravity
 series_index: 12
-description: "Décryptage de l'architecture de l'interface Antigravity 2.0 sur bureau, des paramètres globaux et surcharges par projet, ainsi que des frontières de collaboration avec la CLI agy — complété par un retour terrain sous Linux avec systemd pour configurer et dépanner le démon Remote Control."
+description: "Google Antigravity 2.0 Desktop et agy remote-control : permissions par projet, contrôle distant chiffré sans VPN et dépannage systemd sous Linux."
 cover: /img/antigravity/12-desktop-remote-cover.webp
 ---
 
-Dans les onze articles précédents, nous avons presque tout fait en tapant `agy` dans le terminal, au point que la ligne de commande vous est sans doute devenue indispensable. Mais dès qu'un Agent s'intègre vraiment à votre quotidien de développement, deux scénarios finissent vite par mettre un terminal pur en difficulté :
+L'**application de bureau Antigravity 2.0** est un poste de travail graphique multi-projets qui partage la configuration `~/.gemini/config/` avec la CLI `agy`. **Remote Control** vous permet, quant à lui, de reprendre la main et d'approuver vos sessions Agent locales depuis un téléphone ou un navigateur distant via un tunnel sortant chiffré Google, sans VPN ni redirection de port.
 
-- **Suivre trois ou quatre dépôts en parallèle sur des tâches longues** : pendant que le projet A corrige des tests unitaires, le projet B mène une analyse de refactorisation et le projet C attend le rapport de son audit planifié. Jongler entre une dizaine de volets tmux pour lire les diffs et cliquer sur les approbations devient vite pénible ;
-- **Quitter momentanément son poste alors que des tâches tournent encore en local** : vous descendez prendre un café, vous prenez le métro, ou vous rentrez chez vous le soir en réalisant que le script de migration lancé au bureau attend une validation — allez-vous vraiment monter un VPN puis ouvrir un bureau à distance juste pour cliquer sur « Autoriser l'exécution » ?
+Si vous avez déjà pris l'habitude de lancer `agy` dans le terminal, deux scénarios finissent vite par mettre un terminal pur en difficulté dès que l'Agent s'intègre au développement multi-dépôts quotidien :
 
-L'application de bureau Antigravity 2.0 et **Remote Control** comblent précisément ces deux manques. En croisant la documentation officielle d'Antigravity 2.0 avec nos tests réels sur `agy v1.5.19` sous Linux, cet article détaille l'organisation de l'interface bureau, les surcharges de permissions globales et par projet, ainsi que le démarrage et le dépannage systemd du démon local de contrôle à distance.
+- **Suivre trois ou quatre dépôts en parallèle sur des tâches longues** : pendant que le projet A corrige des tests unitaires, le projet B mène une analyse de refactorisation et le projet C attend le rapport de son audit planifié. Jongler entre une pile de volets tmux pour lire les diffs et cliquer sur les approbations devient vite pénible ;
+- **Quitter momentanément son poste alors que des tâches tournent encore en local** : vous descendez prendre un café, vous prenez le métro, ou vous rentrez chez vous le soir en réalisant que le script de migration lancé au bureau attend une validation. Allez-vous vraiment monter un VPN puis ouvrir un bureau à distance juste pour cliquer sur « Autoriser l'exécution » ?
+
+En croisant la documentation officielle d'Antigravity 2.0 avec nos tests réels sous Linux sur `agy v1.5.19`, cet article couvre l'agencement de l'interface de bureau, les 5 surcharges de permissions par projet, les commandes `agy remote-control start/status/stop` ainsi que le dépannage de l'erreur D-Bus `systemd` (pour les autres problèmes courants d'installation, de `/fork` ou d'extensions navigateur, consultez la [FAQ installation et dépannage Antigravity](/fr/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)).
 
 <!-- more -->
 
@@ -31,10 +33,10 @@ L'application de bureau Antigravity 2.0 et **Remote Control** comblent précisé
 
 Antigravity 2.0 est une application de bureau Electron indépendante de tout IDE. Elle n'a pas été conçue comme un simple habillage graphique de la CLI, mais comme un poste de pilotage réunissant **l'orchestration de sessions multi-projets, l'approbation visuelle des permissions, la planification des tâches, la gestion des extensions personnalisées, le panneau latéral MCP Apps et les entrées multimodales**.
 
-Il ne s'agit pas de choisir entre la CLI `agy` et l'application bureau : ce sont deux interfaces différentes adossées au même socle de configuration :
+Il ne s'agit pas de choisir entre la CLI `agy` et l'application de bureau : ce sont deux interfaces différentes adossées au même socle de configuration :
 
-- **Configuration personnalisée intégralement partagée** : les deux lisent le même répertoire `~/.gemini/config/` (`AGENTS.md`, Rules, Skills, Plugins, serveurs MCP et Sidecars). Tout ce que vous configurez pour la CLI prend immédiatement effet dans l'application bureau ;
-- **Répertoires d'artefacts et de traces de session séparés** : chacun écrit dans son propre espace d'exécution — `~/.gemini/antigravity-cli/` pour la CLI `agy` et `~/.gemini/antigravity/` pour l'application bureau — sans jamais se marcher sur les pieds.
+- **Configuration personnalisée intégralement partagée** : les deux lisent le même répertoire `~/.gemini/config/` (`AGENTS.md`, Rules, Skills, Plugins, serveurs MCP et Sidecars). Tout ce que vous configurez pour la CLI prend immédiatement effet dans l'application de bureau ;
+- **Répertoires d'artefacts et de traces de session séparés** : chacun écrit dans son propre espace d'exécution — `~/.gemini/antigravity-cli/` pour la CLI `agy` et `~/.gemini/antigravity/` pour l'application de bureau — sans jamais se marcher sur les pieds.
 
 À l'usage, voici la répartition des tâches la plus confortable :
 
@@ -72,15 +74,15 @@ Par rapport à la CLI pure, le panneau **Skills & Customizations** rend le diagn
 
 La zone centrale affiche la conversation, la validation des plans et le suivi d'exécution, avec trois raccourcis de saisie au quotidien :
 
-- **Menu de commandes slash `/`** : taper `/` ouvre la liste des workflows intégrés et des commandes personnalisées accompagnées d'une courte description. Plus besoin de mémoriser l'orthographe exacte de `/plan`, `/grill-me`, `/boost` ou `/schedule` : il suffit de sélectionner la commande pour lancer le workflow ou le sous-agent dédié ;
+- **Menu de commandes slash `/`** : taper `/` ouvre la liste des workflows intégrés et des commandes personnalisées accompagnées d'une courte description. Plus besoin de mémoriser l'orthographe exacte de `/plan`, `/grill-me`, `/boost` ou `/schedule` : il suffit de sélectionner la commande pour lancer le workflow ou le Subagent dédié ;
 - **Références de contexte `@`** : taper `@` ouvre le sélecteur de contexte pour attacher précisément cinq types de ressources — fichiers et répertoires locaux, conversations passées, sortie de la session terminal courante, fichier Rule spécifique (notamment les règles manuelles `trigger: manual`), et serveur ou outil MCP ciblé ;
 - **Glisser-déposer et collage de médias (Media Uploads)** : faites glisser une capture d'erreur, une maquette, un fichier log ou un PDF dans le champ de saisie, ou collez directement une capture avec `Ctrl+V` pour l'injecter comme contexte multimodal du tour courant.
 
 ### 3. Le panneau auxiliaire (Side Pane / Aux Pane)
 
-Le panneau auxiliaire à droite est l'autre grand facteur de confort par rapport au terminal. Comme nous l'avons vu à l'article `#08` avec `aux_pane` pour MCP Apps, les formulaires interactifs rendus par les outils MCP, les aperçus d'architecture, les graphiques, les artefacts générés et les aperçus de fichiers de code s'ancrent directement sur la droite.
+Le panneau auxiliaire à droite est l'autre grand facteur de confort par rapport au terminal. Comme nous l'avons vu à l'article 8 avec `aux_pane` pour MCP Apps, les formulaires interactifs rendus par les outils MCP, les aperçus d'architecture, les graphiques, les artefacts générés et les aperçus de fichiers de code s'ancrent directement sur la droite.
 
-Votre workflow devient alors parfaitement fluide : « envoyer des instructions et suivre les étapes à gauche, tout en inspectant les rendus ou les diffs de code à droite », sans faire d'allers-retours incessants entre le terminal et le navigateur.
+Votre workflow devient alors parfaitement fluide : « envoyer des instructions et suivre les étapes à gauche, tout en inspectant les rendus ou les diffs de code à droite ». Vous n'avez plus besoin de faire des allers-retours incessants entre le terminal et des onglets de navigateur externes.
 
 ---
 
@@ -127,7 +129,7 @@ Voici un exemple concret de stratégie à deux niveaux. En supposant une configu
 | Expérimentation personnelle / dépôt de blog | Sandbox active, `proceed-in-sandbox` | Hors espace `ask` / Réseau `allow` | Autoriser les commandes usuelles comme `npm run build`, `pytest` |
 | Dépôt critique de production | Sandbox forcée, `strict` | Hors espace `deny` / Réseau `deny` | Refuser explicitement la lecture de `.env*`, `~/.ssh` et des scripts de déploiement |
 
-Une fois ces garde-fous verrouillés au niveau projet, l'approbation à distance via Remote Control devient réellement sereine : même en validant une étape depuis l'écran d'un smartphone, vous avez la certitude que l'Agent ne pourra ni lire de fichiers sensibles hors du dépôt, ni émettre de requête réseau non autorisée.
+Une fois ces garde-fous verrouillés au niveau projet, l'approbation à distance via Remote Control devient réellement sereine. Même en validant une étape depuis l'écran d'un smartphone, vous avez la certitude que l'Agent ne pourra ni lire de fichiers sensibles hors du dépôt, ni émettre de requête réseau non autorisée.
 
 ---
 
@@ -135,7 +137,7 @@ Une fois ces garde-fous verrouillés au niveau projet, l'approbation à distance
 
 Lorsqu'ils entendent parler de piloter un Coding Agent à distance, beaucoup de développeurs pensent d'abord à une sandbox cloud (pousser le dépôt vers un conteneur distant, réinstaller les dépendances, reconfigurer les variables d'environnement). **Le principe de Remote Control est radicalement différent.**
 
-Il ne déplace jamais votre code dans le cloud pour reconstruire un environnement : il passe par un **tunnel relais chiffré authentifié par votre compte Google**, vous permettant d'ouvrir `antigravity.google.com` depuis le navigateur de votre téléphone ou d'un autre ordinateur pour vous connecter directement à **la véritable session Antigravity qui tourne sur votre poste de travail ou votre serveur de développement**, la consulter, lui envoyer des instructions et approuver ses actions.
+Il ne déplace jamais votre code dans le cloud pour reconstruire un environnement : il établit la connexion via un **tunnel relais chiffré authentifié par votre compte Google**. Il vous suffit d'ouvrir `antigravity.google.com` depuis le navigateur de votre téléphone ou d'un autre ordinateur pour consulter, piloter et approuver directement **la véritable session Antigravity qui tourne sur votre poste de travail ou votre serveur de développement**.
 
 La chaîne de connexion complète se présente ainsi :
 
@@ -155,17 +157,17 @@ Comme l'exécution reste intégralement sur votre machine hôte, cette approche 
 - **Zéro configuration réseau complexe** : l'hôte ouvre lui-même un tunnel sortant chiffré — inutile de demander un accès VPN d'entreprise ou de configurer une redirection de port routeur, Tailscale ou Frp ;
 - **Continuité totale du débogage local** : si l'Agent lance un serveur de test sur `127.0.0.1` pour vérifier son correctif, vous retrouvez exactement le même contexte et la même conversation en revenant devant votre poste.
 
-Il existe deux voies pour activer Remote Control : l'interrupteur graphique de l'application bureau, ou le démon CLI `agy` très pratique sur Linux et serveurs distants.
+Il existe deux voies pour activer Remote Control : l'interrupteur graphique de l'application de bureau, ou le démon CLI `agy` très pratique sur Linux et serveurs distants.
 
 ### Voie A : activation en un clic dans l'application de bureau Antigravity 2.0
 
 Si vous utilisez Antigravity 2.0 sur macOS, Windows ou Linux avec environnement graphique :
 
-1. Ouvrez **Settings → Application** (`App Settings`) dans la barre gauche, puis activez **Remote Control** ;
-2. Sur la même page, cochez impérativement **Prevent Sleep** (`Keep computer awake`, empêcher la mise en veille) et **Run in background** (exécution en arrière-plan), afin que la machine ne s'endorme pas une fois l'écran verrouillé ou le capot fermé ;
+1. Ouvrez **Settings → Application** (App Settings) dans la barre gauche, puis activez **Remote Control** ;
+2. Sur la même page, cochez impérativement **Prevent Sleep** (Keep computer awake, empêcher la mise en veille) et **Run in background** (exécution en arrière-plan), afin que la machine ne s'endorme pas une fois l'écran verrouillé ou le capot fermé ;
 3. Activez **Notifications** pour être prévenu immédiatement dès qu'une tâche longue se termine ou s'arrête sur une approbation de commande.
 
-Une fois ces options cochées, connectez-vous avec le même compte Google sur `antigravity.google.com` depuis votre téléphone ou un autre PC : votre machine apparaît dans la liste des instances, prête à recevoir des messages, afficher le flux en temps réel ou accepter vos clics **Approve / Deny**.
+Une fois ces options cochées, connectez-vous avec le même compte Google sur `antigravity.google.com` depuis votre téléphone ou un autre PC : votre machine apparaît dans la liste des instances. Cliquez dessus pour continuer à envoyer des messages, suivre le flux en temps réel ou cliquer sur Approve / Deny.
 
 ### Voie B : tests réels du démon CLI `agy v1.5.19` sous Linux
 
@@ -183,16 +185,16 @@ agy remote-control --help
 #   status   Show the daemon's status
 #   stop     Stop the daemon and unregister it
 
-# Enregistrer et démarrer le daemon (il est recommandé de toujours passer --name pour distinguer facilement plusieurs machines)
+# Enregistrer et démarrer le démon (il est recommandé de toujours passer --name pour distinguer facilement plusieurs machines)
 agy remote-control start --name office-linux-box
 
 # Actif uniquement pour la session de connexion courante, s'arrête à la déconnexion (utile pour une machine prêtée ou un test court)
 agy remote-control start --name temp-dev-box --session
 
-# Consulter le statut du daemon et le nom de l'instance
+# Consulter le statut du démon et le nom de l'instance
 agy remote-control status
 
-# Arrêter et désenregistrer le daemon
+# Arrêter et désenregistrer le démon
 agy remote-control stop
 ```
 
@@ -221,10 +223,10 @@ Pour faire tourner ce démon de manière fiable sur un serveur Linux, suivez ces
 export XDG_RUNTIME_DIR="/run/user/$(id -u)"
 export DBUS_SESSION_BUS_ADDRESS="unix:path=${XDG_RUNTIME_DIR}/bus"
 
-# 2. Activer systemd linger pour éviter que le daemon utilisateur ne soit arrêté automatiquement à la fermeture du SSH
+# 2. Activer systemd linger pour éviter que le démon utilisateur ne soit arrêté automatiquement à la fermeture du SSH
 loginctl enable-linger "$USER"
 
-# 3. Démarrer le daemon et vérifier les journaux systemd
+# 3. Démarrer le démon et vérifier les journaux systemd
 agy remote-control start --name office-linux-box
 agy remote-control status
 journalctl --user -u antigravity-cli-daemon.service -n 50
@@ -242,7 +244,7 @@ Dans un conteneur Docker minimal ou un ancien environnement WSL1 sans `systemd` 
 
 ## 5. Nettoyage du disque local après des sessions longues et à distance
 
-Une fois l'application bureau et Remote Control bien pris en main, le nombre de sessions ouvertes augmente rapidement : audits planifiés quotidiens, diagnostics rapides lancés à distance… Au bout de quelques semaines, les traces d'historique et les journaux d'outils finissent par occuper un espace non négligeable sur le disque local.
+Une fois l'application de bureau et Remote Control bien pris en main, le nombre de sessions ouvertes augmente rapidement. Entre les audits planifiés quotidiens et les diagnostics rapides lancés à distance, les traces d'historique et les journaux d'outils finissent au bout de quelques semaines par occuper un espace non négligeable sur le disque local.
 
 `agy` embarque la sous-commande `conversations` dédiée à ce ménage ; un petit nettoyage toutes les une à deux semaines suffit :
 
