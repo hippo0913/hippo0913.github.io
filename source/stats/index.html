@@ -2041,6 +2041,9 @@
         </div>`;
     };
 
+    const actionBtnLabel = diagActiveBucket === 'imp' ? '复制本文优化指令' : '复制扩量/续写指令';
+    const actionVerb = diagActiveBucket === 'imp' ? '优化' : '扩量或续写';
+
     inspEl.innerHTML = `
       <div>
         <div class="insp-head">
@@ -2075,13 +2078,8 @@
         <a class="btn-link primary" href="${esc(it.url)}" target="_blank" rel="noopener">打开主站原文 ↗</a>
         ${a?.zhihu?.url ? `<a class="btn-link" href="${esc(a.zhihu.url)}" target="_blank" rel="noopener">知乎 ↗</a>` : ''}
         ${a?.juejin?.url ? `<a class="btn-link" href="${esc(a.juejin.url)}" target="_blank" rel="noopener">掘金 ↗</a>` : ''}
-        <button type="button" class="btn-link" id="diag-copy-one">复制本文优化指令</button>
+        <button type="button" class="btn-link" id="diag-copy-one">${actionBtnLabel}</button>
       </div>`;
-
-      const actionBtnLabel = diagActiveBucket === 'convert' ? '复制本文优化指令' : '复制扩量/续写指令';
-      const actionVerb = diagActiveBucket === 'convert' ? '优化' : '扩量或续写';
-      const copyBtnHtml = `<button type="button" class="btn-link" id="diag-copy-one">${actionBtnLabel}</button>`;
-      el.innerHTML = el.innerHTML.replace('<button type="button" class="btn-link" id="diag-copy-one">复制本文优化指令</button>', copyBtnHtml);
 
     const copyOneBtn = document.getElementById('diag-copy-one');
     if (copyOneBtn) {
