@@ -1,5 +1,5 @@
 ---
-title: "Core Workflow Commands: /plan, /learn, /goal, /grill-me & /boost"
+title: "Google Antigravity Workflow Commands: /plan, /goal, /learn"
 date: 2026-11-28 18:10:00
 updated: 2026-11-28 18:10:00
 tags:
@@ -10,15 +10,15 @@ categories:
   - Antigravity
 series: antigravity
 series_index: 4
-description: "Aligned with the official Antigravity commands and /learn docs: trigger boundaries, practical combinations, and pitfalls for /plan, /grill-me, /boost, /goal, /learn, /compact, and /schedule."
+description: "Google Antigravity (agy) workflow slash commands: trigger boundaries, combinations, and automation pitfalls for /grill-me, /plan, /goal, /boost & /learn."
 cover: /img/antigravity/04-workflow-commands-cover.webp
 ---
 
-Many developers treat slash commands as glorified keyboard shortcuts: `/compact` when context fills up, `/clear` or `/rewind` when a thread goes off the rails, `/diff` to inspect edits. Those are useful, but they only handle session hygiene—they do not change how the Agent actually works.
+**Google Antigravity (`agy`) core workflow slash commands** (`/grill-me`, `/plan`, `/goal`, `/boost`, `/learn`) directly rewrite the Agent's reasoning and stopping protocols—unlike standard session shortcuts (`/compact`, `/clear`, `/rewind`), which only handle session hygiene.
 
-What creates a real gap in daily engineering velocity is a different group of **workflow commands that rewrite the Agent's reasoning and execution protocol**—forcing it to interview you and align on design before a large change (`/grill-me` + `/plan`), spinning up multi-perspective deep reasoning for stubborn bugs (`/boost`), dispatching well-scoped tasks to run and self-verify while you step into a meeting or go to sleep (`/goal`), and turning a half-hour debugging detour into a permanent rule for future sessions (`/learn`).
+In real engineering workflows, the real velocity gap comes from chaining these protocols by stage: pair `/grill-me` + `/plan` before large changes to force clarifying questions and design alignment; invoke `/boost` for multi-perspective deep reasoning on stubborn bugs; dispatch tasks with concrete acceptance criteria via `/goal` to run unattended during meetings or overnight; and run `/learn` after a half-hour debugging detour to persist the lesson as a permanent Rule or Skill.
 
-Following the natural order of real development work, and aligned with `antigravity.google/docs/commands` and the `/learn` reference, this guide maps out the trigger boundaries, combinations, and pitfalls of these core workflow commands.
+Aligned with the official `antigravity.google/docs/commands` and `/learn` references, this guide breaks down each command's trigger boundaries, practical combinations, and automation pitfalls (for installation, auth, and `/fork` troubleshooting, see the [Antigravity Field Guide FAQ](/en/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)).
 
 <!-- more -->
 
@@ -63,18 +63,18 @@ Once `/grill-me` nails down the key decisions, follow up with `/plan` in the sam
 
 {% mermaid %}
 flowchart TD
-    S["Incoming feature or refactor task"] --> Q1{"Touches only 1-2 files<br/>with zero ambiguity?"}
-    Q1 -- "Yes" --> D["Execute directly (default / auto mode)"]
-    Q1 -- "No" --> Q2{"Core boundaries, data flow, or trade-offs<br/>still undecided?"}
-    Q2 -- "Yes" --> G["Run /grill-me first<br/>Surface hidden decisions via Q&A"]
-    G --> P["Switch to /plan<br/>Read-only scan and reviewable plan"]
+    S["Feature or refactor task"] --> Q1{"1-2 files only,<br/>zero ambiguity?"}
+    Q1 -- "Yes" --> D["Run directly (auto mode)"]
+    Q1 -- "No" --> Q2{"Boundaries or trade-offs<br/>still undecided?"}
+    Q2 -- "Yes" --> G["Run /grill-me first<br/>Surface decisions via Q&A"]
+    G --> P["Switch to /plan<br/>Read-only scan & plan"]
     Q2 -- "No" --> P
     P --> R{"Human review<br/>approved?"}
-    R -- "Needs changes" --> F["Add constraints or inline comments to revise"]
+    R -- "Needs changes" --> F["Add comments to revise"]
     F --> P
-    R -- "Proceed" --> E{"Single-thread loop<br/>or multi-hour migration?"}
-    E -- "Scoped loop" --> GO["Execute directly, or hand off to /goal"]
-    E -- "Repo-wide overhaul" --> TW["Escalate to /teamwork if available"]
+    R -- "Proceed" --> E{"Single-thread loop or<br/>multi-hour migration?"}
+    E -- "Scoped loop" --> GO["Execute or hand to /goal"]
+    E -- "Repo-wide overhaul" --> TW["Escalate to /teamwork"]
 {% endmermaid %}
 
 One practical detail: if `/grill-me` took a dozen back-and-forth turns to settle the design, your thread is now cluttered with rejected alternatives. Before entering `/plan`, run:
@@ -119,10 +119,10 @@ In normal chat, the Agent has a natural bias toward stopping early: after editin
 
 Also, `/goal` has no hard cap on iteration turns. If your objective is vague (such as `/goal optimize the entire backend`), the Agent will either spin in loops burning quota or rewrite modules it had no business touching. To make a `/goal` prompt rock-solid, include four elements:
 
-1. **Clear definition of done**: Which exact files, functions, or behaviors must be delivered to count as complete;
-2. **Execution cadence**: Instruct it to migrate one small slice and verify before touching the next, rather than stacking fifty edits into one giant breakage;
-3. **Hard boundaries**: Which directories, public APIs, database schemas, or dependency versions are **strictly off-limits**;
-4. **Machine-verifiable criteria**: Pin exact commands that must exit with code `0` (tests, typecheck, lint, build)—no subjective sign-off.
+1. Clear definition of done—specify the exact files, functions, or behaviors required to count as complete;
+2. Execution cadence—instruct it to migrate one small slice and verify before touching the next, rather than stacking fifty edits into one giant breakage;
+3. Hard boundaries—state which directories, public APIs, database schemas, or dependency versions are **strictly off-limits**;
+4. Machine-verifiable criteria—pin exact commands that must exit with code `0` (tests, typecheck, lint, build), with no subjective sign-off.
 
 Here is the template I copy directly for unattended runs:
 
@@ -139,8 +139,8 @@ Reviewing a `/plan` first and then handing these four elements to `/goal` improv
 ### 3. Three Other Specialized Commands at a Glance
 
 - **`/teamwork`** (Paid plans): When a task outgrows a single `/goal` thread—such as a repo-wide framework upgrade or migrating dozens of modules in parallel—use it to spin up a multi-agent team. The lead Agent interviews you to lock boundaries, creates isolated workspaces, splits work across parallel builders and critics, and pulls you in at milestones.
-- **`/schedule`**: Use when you need *"check the CI pipeline result in 10 minutes"* or *"inspect background logs every 30 minutes."* Backed by one-shot timers or recurring cron triggers, so you never have to block a terminal with shell `sleep` loops.
-- **`/browser`**: Hand frontend changes or UI bug investigations directly to the browser subagent so it can open pages, drive interactions, and inspect console and network logs—no more pasting screenshots back and forth by hand.
+- `/schedule`: Use when you need *"check the CI pipeline result in 10 minutes"* or *"inspect background logs every 30 minutes."* Backed by one-shot timers or recurring cron triggers, so you never have to block a terminal with shell `sleep` loops.
+- `/browser`: Hand frontend changes or UI bug investigations directly to the browser subagent so it can open pages, drive interactions, and inspect console and network logs—no more pasting screenshots back and forth by hand.
 
 ---
 
@@ -154,15 +154,15 @@ Many people try to solve this by hand-maintaining a massive `AGENTS.md`, which q
 
 Per `antigravity.google/docs/commands/learn`, `/learn` does not blindly paste your last complaint into a config file. It follows a strict four-step pipeline:
 
-1. **Two invocation modes**:
+1. Two invocation modes:
    - Run bare **`/learn`** right after untangling an environment quirk or correcting the Agent mid-thread;
-   - Or pass an explicit instruction: **`/learn Always pass --pool=forks when running vitest in this repo, otherwise CI runners OOM`**.
-2. **Traces the conversation for turning points**: When run without arguments, it scans recent turns for correction signals (such as *"no"*, *"use this instead"*, or *"still failing"*), diffs failed attempts against the final working fix, and distills the actual root cause and remedy instead of dumping a blow-by-blow transcript.
-3. **Auto-classifies and prefers updating existing files**:
+   - Or pass an explicit rule: **`/learn Always pass --pool=forks when running vitest in this repo, otherwise CI runners OOM`**.
+2. Trace the conversation for turning points. When run without arguments, it scans recent turns for correction signals (such as *"no"*, *"use this instead"*, or *"still failing"*), compares failed attempts against the final working fix, and distills the real root cause and remedy instead of dumping a blow-by-blow log.
+3. Auto-classify and prefer updating existing files:
    - A standing guardrail, naming convention, environment constraint, or pitfall ban → saved as a **Rule**;
    - A reusable multi-step procedure with specific command flags → saved as a **Skill** (backed by `SKILL.md`).
    - Better yet, it **explicitly prefers updating an existing Rule/Skill file** (such as appending a missing edge case or fixing a stale flag) instead of spawning duplicate files every time.
-4. **Drafts a Proposal first; writes only after your approval**: This is the safeguard that makes `/learn` genuinely trustworthy—it **never silently rewrites your config behind your back**. It presents a readable Proposal showing which file it plans to edit, the exact lines to add or modify, and why it is worth persisting, then waits for your confirmation. If the conversation contains no reusable takeaway, it simply says there is nothing worth recording and exits.
+4. Draft a Proposal first; write only after approval. This is the safeguard that makes `/learn` genuinely trustworthy—it **never silently rewrites your config behind your back**. It presents a readable Proposal showing which file it plans to edit, the exact lines to add or modify, and why it is worth persisting, then waits for your confirmation. If the conversation contains no reusable takeaway, it simply says there is nothing worth recording and exits.
 
 {% note info %}
 **A high-leverage habit**: Whenever you spend more than 10 minutes helping the Agent work through an environment quirk, build flag, or unwritten team convention, **do not rush to `/clear`**—run `/learn` first. Spending 20 seconds to approve the Proposal saves every future session in that repository from repeating the same mistake for months.
@@ -183,10 +183,10 @@ Mapped back to a real workday, these commands boil down to four repeatable route
 
 Finally, four pitfalls I have either hit myself or seen teams trip over—avoiding them saves both time and quota:
 
-1. **Do not treat `/boost` as an always-on turbo button**: It is not a free intelligence upgrade. Turning `/boost` on for small edits buys slower turnaround and higher quota burn with little upside. Start with standard mode and a sensible `--effort` level; escalate to `/boost` only when genuinely stuck.
-2. **Leaving hard boundaries and exit-code checks out of `/goal` invites drift**: Without stating what is off-limits and which commands must exit `0`, an unattended loop can take shortcuts—deleting failing tests, downgrading dependencies, or endlessly refactoring unrelated code.
-3. **Custom Skills also register as `/<skill-name>`—watch for name collisions**: Every Skill in your project or global directory is exposed directly as a slash command (run `/skills` to list everything loaded). Avoid naming Skills `plan`, `goal`, `learn`, `compact`, `config`, or `resume` so they do not shadow or conflict with built-in commands.
-4. **Disable slash expansion in headless `-p` scripts**: When automation pipes user input, PR descriptions, error logs, or `git diff` into `agy -p`, any line that happens to start with `/plan`, `/learn`, or a custom `/<skill-name>` could be expanded unintentionally. Pass `--disable-slash-commands` (or set `"disableSlashCommands": true` in a dedicated settings file) to lock piped input strictly to plain text.
+1. Do not treat `/boost` as an always-on turbo button. It is not a free intelligence upgrade—turning `/boost` on for small edits buys slower turnaround and higher quota burn with little upside. Start with standard mode and a sensible `--effort` level; escalate to `/boost` only when genuinely stuck.
+2. Leaving hard boundaries and exit-code checks out of `/goal` invites drift. Without stating what is off-limits and which commands must exit `0`, an unattended loop can take shortcuts—deleting failing tests, downgrading dependencies, or endlessly refactoring unrelated code.
+3. Custom Skills also register as `/<skill-name>`, so avoid naming collisions. Every Skill in your project or global directory is exposed directly as a slash command (run `/skills` to list everything loaded). Avoid naming Skills `plan`, `goal`, `learn`, `compact`, `config`, or `resume` so they do not shadow or conflict with built-in commands.
+4. Disable slash expansion in headless `-p` scripts. When automation pipes user input, PR descriptions, error logs, or `git diff` into `agy -p`, any line that happens to start with `/plan`, `/learn`, or a custom `/<skill-name>` could be expanded unintentionally. Pass `--disable-slash-commands` (or set `"disableSlashCommands": true` in a dedicated settings file) to lock piped input strictly to plain text.
 
 ---
 

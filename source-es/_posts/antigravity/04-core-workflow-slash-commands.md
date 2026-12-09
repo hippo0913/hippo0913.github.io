@@ -1,5 +1,5 @@
 ---
-title: "Comandos clave de flujo de trabajo: /plan, /learn, /goal, /grill-me y /boost"
+title: "Google Antigravity: /plan, /grill-me, /goal y /learn"
 date: 2026-11-28 18:10:00
 updated: 2026-11-28 18:10:00
 tags:
@@ -10,15 +10,15 @@ categories:
   - Guía Práctica de Antigravity
 series: antigravity
 series_index: 4
-description: "Alineado con los manuales oficiales commands y /learn de Antigravity: desglose de los límites de activación, combinaciones prácticas y problemas reales con comandos slash clave de flujo de trabajo como /plan, /grill-me, /boost, /goal, /learn, /compact y /schedule."
+description: "Google Antigravity (agy): comandos slash /grill-me, /plan, /goal, /boost y /learn. Límites de activación, flujos combinados y problemas reales."
 cover: /img/antigravity/04-workflow-commands-cover.webp
 ---
 
-Mucha gente usa los comandos slash como simples sustitutos de atajos de teclado: cuando el contexto se llena ejecuta `/compact`, si la conversación se desvía lanza `/clear` o `/rewind`, y para revisar cambios usa `/diff`. Estas acciones son muy útiles, pero solo se ocupan de la «higiene de la sesión»; no cambian la forma en que trabaja el agente.
+Los **comandos slash clave de flujo de trabajo de Google Antigravity (`agy`)** (`/grill-me`, `/plan`, `/goal`, `/boost`, `/learn`) modifican directamente el protocolo de razonamiento y parada del agente, a diferencia de los atajos de sesión habituales (`/compact`, `/clear` y `/rewind` solo se ocupan de la higiene de la sesión).
 
-Lo que de verdad marca la diferencia en la productividad diaria de ingeniería es otro grupo de **comandos de flujo de trabajo que modifican el protocolo de razonamiento y ejecución del agente**: obligarlo a hacerte preguntas antes de abordar un requisito grande para alinear el diseño (`/grill-me` + `/plan`), activar razonamiento profundo multiperspectiva cuando te enfrentas a un bug difícil (`/boost`), dejar corriendo de forma autónoma una tarea bien definida antes de ir a dormir o entrar en una reunión hasta superar la verificación (`/goal`), y convertir en una regla permanente cualquier lección aprendida tras pasar media hora resolviendo un problema real (`/learn`).
+En un flujo de ingeniería real, lo que marca la diferencia de productividad es combinar estos protocolos por fases: antes de un requisito grande, usa `/grill-me` + `/plan` para forzar preguntas de aclaración y alinear el diseño; ante un bug complejo, activa `/boost` para lanzar razonamiento profundo multiperspectiva; antes de dormir o entrar en una reunión, deja en marcha `/goal` con criterios de aceptación verificables; y tras pasar media hora resolviendo un problema real, usa `/learn` para consolidarlo como una Rule o Skill permanente.
 
-A continuación, siguiendo el orden real en que escribimos código y tomando como referencia `antigravity.google/docs/commands` y el manual de `/learn`, repasamos con claridad los límites de activación, las combinaciones más efectivas y los problemas reales encontrados con este conjunto de comandos.
+A continuación, tomando como referencia los manuales oficiales `antigravity.google/docs/commands` y `/learn`, desglosamos los límites de activación, las combinaciones prácticas y los problemas reales de estos comandos (para instalación, autenticación, `/fork` y otras incidencias frecuentes, consulta la [FAQ práctica de Antigravity](/es/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)).
 
 <!-- more -->
 
@@ -63,24 +63,24 @@ Cuando `/grill-me` haya fijado todas las decisiones críticas, basta con escribi
 
 {% mermaid %}
 flowchart TD
-    S["Recibes una tarea de desarrollo o refactorización"] --> Q1{"¿Solo afecta a 1-2 archivos<br/>y el enfoque no tiene ambigüedad?"}
-    Q1 -- "Sí" --> D["Ejecutar directamente (modo default / auto)"]
-    Q1 -- "No" --> Q2{"¿Aún no has cerrado límites clave,<br/>flujo de datos o concesiones?"}
-    Q2 -- "Sí" --> G["Ejecuta primero /grill-me<br/>Extrae decisiones implícitas con preguntas interactivas"]
-    G --> P["Pasa a /plan<br/>Explora en solo lectura y genera un plan revisable"]
+    S["Tarea de código o refactor"] --> Q1{"¿Solo 1-2 archivos<br/>y enfoque claro?"}
+    Q1 -- "Sí" --> D["Ejecución directa (auto)"]
+    Q1 -- "No" --> Q2{"¿Límites o concesiones<br/>aún sin definir?"}
+    Q2 -- "Sí" --> G["Ejecuta /grill-me<br/>Aclara decisiones"]
+    G --> P["Pasa a /plan<br/>Plan en solo lectura"]
     Q2 -- "No" --> P
-    P --> R{"¿La revisión manual del plan<br/>queda aprobada?"}
-    R -- "Con desvíos" --> F["Añade restricciones o notas en línea y ajusta el plan"]
+    P --> R{"¿Plan aprobado<br/>tras revisión?"}
+    R -- "Con desvíos" --> F["Ajusta plan con notas"]
     F --> P
-    R -- "Confirmar Proceed" --> E{"¿Se resuelve en un solo hilo<br/>o es una migración de varias horas?"}
-    E -- "Bucle acotado" --> GO["Pasa a ejecución o delega la verificación a /goal"]
-    E -- "Gran reforma del repo" --> TW["Escala a /teamwork según tu plan"]
+    R -- "Proceed" --> E{"¿Un solo hilo o<br/>gran migración?"}
+    E -- "Acotado" --> GO["Ejecutar o delegar a /goal"]
+    E -- "Gran reforma" --> TW["Escalar a /teamwork"]
 {% endmermaid %}
 
 Un detalle práctico muy útil: si necesitaste una docena de turnos con `/grill-me` para cerrar el diseño, el historial habrá acumulado un montón de alternativas descartadas. Antes de pasar a `/plan`, ejecuta una compactación enfocada:
 
 ```text
-/compact Conserva únicamente las 5 conclusiones de diseño acordadas y los contratos de interfaz; descarta las alternativas descartadas anteriormente
+/compact Conserva únicamente las 5 conclusiones de diseño acordadas y los contratos de interfaz; descarta las alternativas debatidas anteriormente
 ```
 
 Así conservas intactos los acuerdos finales sin que las opciones rechazadas contaminen la fase de programación.
@@ -119,10 +119,10 @@ Lo que modifica `/goal <objetivo>` es justamente esa **regla de parada**:
 
 Además, `/goal` no tiene un límite rígido de iteraciones. Si el objetivo está formulado de forma vaga (por ejemplo, `/goal optimiza todo el código del backend`), el agente acabará dando vueltas consumiendo mucha cuota o reescribiendo módulos que no debía tocar. Para redactar un `/goal` sólido, basta con incluir cuatro elementos:
 
-1. **Punto final claro**: qué archivos, funciones o comportamientos concretos deben entregarse para considerar la tarea terminada;
-2. **Ritmo de ejecución**: pedirle que migre un bloque pequeño y valide de inmediato, en lugar de acumular cincuenta cambios que exploten juntos al final;
-3. **Líneas rojas**: qué directorios, interfaces públicas, esquemas de base de datos o versiones de dependencias **no se pueden tocar bajo ningún concepto**;
-4. **Criterios verificables por máquina**: fijar comandos exactos que deban devolver código de salida `0` (pruebas, comprobación de tipos, lint, compilación), rechazando evaluaciones subjetivas.
+1. Define un punto final claro: qué archivos, funciones o comportamientos concretos deben entregarse para dar la tarea por terminada;
+2. Fija el ritmo de ejecución: pide que migre un bloque pequeño y valide de inmediato, en lugar de acumular cincuenta cambios que fallen todos juntos al final;
+3. Traza líneas rojas: indica qué directorios, interfaces públicas, esquemas de base de datos o versiones de dependencias **no se pueden tocar bajo ningún concepto**;
+4. Exige criterios verificables por máquina: fija los comandos exactos que deben salir con código `0` (pruebas, comprobación de tipos, lint, compilación), sin evaluaciones subjetivas.
 
 Esta es la plantilla que reutilizo habitualmente para tareas largas desatendidas:
 
@@ -139,8 +139,8 @@ Revisar primero manualmente el documento de `/plan` y pasar después estos cuatr
 ### 3. De paso, tres comandos especializados adicionales
 
 - **`/teamwork`** (planes Paid): cuando la tarea es demasiado grande para caber en un único hilo de `/goal` —por ejemplo, una actualización de framework en todo el repositorio o migrar decenas de módulos en paralelo—, úsalo para levantar un equipo multiagente. El agente principal te entrevista primero para fijar límites, crea espacios de trabajo independientes, reparte tareas entre ejecutores y revisores en paralelo y te llama en cada hito para validar.
-- **`/schedule`**: útil cuando necesitas «revisar el resultado del pipeline dentro de 10 minutos» o «inspeccionar los registros en segundo plano cada 30 minutos»; se apoya en temporizadores únicos o disparadores cron periódicos, sin tener que bloquear la terminal con bucles `sleep` en Shell.
-- **`/browser`**: delega directamente al subagente de navegador los cambios de frontend o la depuración de errores en página para que abra pestañas, ejecute interacciones y lea consola y peticiones de red, ahorrándote tener que pegar capturas de pantalla una y otra vez.
+- `/schedule`: útil cuando necesitas «revisar el resultado del pipeline dentro de 10 minutos» o «inspeccionar los registros en segundo plano cada 30 minutos»; se apoya en temporizadores únicos o disparadores cron periódicos, sin tener que bloquear la terminal con bucles `sleep` en Shell.
+- `/browser`: delega directamente al subagente de navegador los cambios de frontend o la depuración de errores en página para que abra pestañas, ejecute interacciones y lea consola y peticiones de red, ahorrándote tener que pegar capturas de pantalla una y otra vez.
 
 ---
 
@@ -154,15 +154,15 @@ Mucha gente intenta resolverlo redactando a mano un `AGENTS.md` enorme que, con 
 
 Según el mecanismo descrito en `antigravity.google/docs/commands/learn`, no se limita a pegar tu última queja dentro de un archivo de configuración, sino que sigue estrictamente cuatro pasos:
 
-1. **Admite dos formas de activación**:
+1. Admite dos formas de activación:
    - si acabas de resolver un problema de entorno o de corregir al agente en la conversación, ejecuta **`/learn`** sin argumentos;
    - si quieres enseñarle explícitamente una norma concreta, pásala como argumento: **`/learn en este repositorio vitest debe ejecutarse siempre con --pool=forks, de lo contrario el nodo de CI sufre OOM`**.
-2. **Recorre el historial buscando «puntos de inflexión»**: al ejecutarse sin argumentos, escanea los mensajes recientes en busca de señales de corrección (como «no es así», «cambia a esto», «sigue fallando»), compara los intentos fallidos previos con el cambio que finalmente funcionó y extrae la causa raíz y la solución esencial, en lugar de volcar una transcripción literal del proceso.
-3. **Clasificación automática + prioridad a actualizar archivos existentes**:
+2. Recorre el historial buscando «puntos de inflexión». Al ejecutarse sin argumentos, escanea los mensajes recientes en busca de señales de corrección (como «no es así», «cambia a esto», «sigue fallando»), compara los intentos fallidos previos con el cambio que finalmente funcionó y extrae la causa raíz y la solución esencial, en lugar de volcar una transcripción literal del proceso.
+3. Clasifica automáticamente y prioriza actualizar archivos existentes:
    - si se trata de una línea roja permanente, convención de nombres, restricción de entorno o prohibición para evitar fallos → lo clasifica como **Rule**;
    - si es un procedimiento reutilizable de varios pasos con combinaciones concretas de parámetros → lo clasifica como **Skill** (correspondiente a `SKILL.md`).
    - Además, el mecanismo oficial **prioriza actualizar un archivo de Rule o Skill ya existente** (por ejemplo, añadir un caso borde que faltaba o corregir un comando obsoleto), evitando generar archivos duplicados a cada paso.
-4. **Genera primero un Proposal y solo escribe en disco tras tu aprobación**: es el detalle de diseño que más tranquilidad da: `/learn` **nunca modifica tu configuración en silencio**. Primero presenta un Proposal legible explicando «qué archivo piensa editar, qué líneas exactas va a añadir o cambiar y por qué vale la pena guardarlo» y espera tu confirmación antes de escribirlo; si en esa conversación no hay ninguna lección reutilizable, te avisa con claridad de que no hace falta registrar nada y termina.
+4. Genera primero un Proposal y solo escribe en disco tras tu aprobación. Es el detalle de diseño que más tranquilidad da: `/learn` **nunca modifica tu configuración en silencio**. Primero presenta un Proposal legible explicando «qué archivo piensa editar, qué líneas exactas va a añadir o cambiar y por qué vale la pena guardarlo» y espera tu confirmación antes de escribirlo; si en esa conversación no hay ninguna lección reutilizable, te avisa con claridad de que no hace falta registrar nada y termina.
 
 {% note info %}
 **Un hábito que vale oro**: cada vez que dediques más de 10 minutos a ayudar al agente a sortear una peculiaridad del entorno, un parámetro de compilación o una convención implícita del equipo, **no ejecutes `/clear` enseguida**; lanza primero un `/learn`. Dedicar 20 segundos a revisar el Proposal y aprobarlo hará que todas las sesiones futuras en ese repositorio eviten automáticamente el mismo tropiezo durante los próximos meses.
@@ -183,10 +183,10 @@ Si llevamos todos estos comandos de vuelta a una jornada real de desarrollo, en 
 
 Para cerrar, cuatro problemas reales con los que me he topado o que he visto repetir con frecuencia; evitarlos ahorra bastante tiempo y cuota:
 
-1. **No uses `/boost` como botón de turbo permanente**: no es un interruptor gratuito para «hacer más listo» al agente; activarlo en cambios pequeños solo añade tiempo de espera y consume más cuota sin aportar beneficios reales. Para el desarrollo habitual usa el modo estándar con un `--effort` adecuado, y recurre a `/boost` únicamente cuando te quedes atascado.
-2. **Lanzar `/goal` sin líneas rojas ni comandos de verificación exactos facilita que se desvíe**: sin especificar «qué no se puede tocar» y «qué comando debe salir con código `0` para darlo por válido», en un bucle desatendido el agente puede llegar a borrar casos de prueba, bajar versiones de dependencias o refactorizar código ajeno solo para sortear un error.
-3. **Los Skills personalizados también se registran como `/<skill-name>`; cuidado con colisiones de nombres**: cada Skill que creas en el directorio del proyecto o a nivel global se expone directamente como comando slash (puedes ver la lista completa cargada con `/skills`). Al nombrarlos, evita nombres de comandos integrados como `plan`, `goal`, `learn`, `compact`, `config` o `resume` para prevenir ambigüedades o sobrescrituras.
-4. **Desactiva la expansión de comandos slash en scripts headless con `-p`**: si tus scripts de automatización inyectan entradas de usuario, descripciones de PR, logs de error o un `git diff` dentro de `agy -p`, cualquier línea que empiece por casualidad con `/plan`, `/learn` o algún `/<skill-name>` personalizado podría expandirse de forma accidental. Añade `--disable-slash-commands` en el script (o `"disableSlashCommands": true` en un archivo de configuración dedicado) para asegurar que la entrada se trate estrictamente como texto plano.
+1. No uses `/boost` como botón de turbo permanente. No es un interruptor gratuito para «hacer más listo» al agente; activarlo en cambios pequeños solo añade tiempo de espera y consume más cuota sin aportar beneficios reales. Para el desarrollo habitual usa el modo estándar con un `--effort` adecuado, y recurre a `/boost` únicamente cuando te quedes atascado.
+2. Lanzar `/goal` sin líneas rojas ni comandos de verificación exactos facilita que se desvíe. Sin especificar «qué no se puede tocar» y «qué comando debe salir con código `0` para darlo por válido», en un bucle desatendido el agente puede llegar a borrar casos de prueba, bajar versiones de dependencias o refactorizar código ajeno solo para sortear un error.
+3. Los Skills personalizados también se registran como `/<skill-name>`, así que evita colisiones de nombres. Cada Skill que creas en el directorio del proyecto o a nivel global se expone directamente como comando slash (puedes ver la lista completa cargada con `/skills`). Al nombrarlos, evita nombres de comandos integrados como `plan`, `goal`, `learn`, `compact`, `config` o `resume` para prevenir ambigüedades o sobrescrituras.
+4. Desactiva la expansión de comandos slash en scripts headless con `-p`. Si tus scripts de automatización inyectan entradas de usuario, descripciones de PR, registros de error o un `git diff` dentro de `agy -p`, cualquier línea que empiece por casualidad con `/plan`, `/learn` o algún `/<skill-name>` personalizado podría expandirse de forma accidental. Añade `--disable-slash-commands` en el script (o `"disableSlashCommands": true` en un archivo de configuración dedicado) para asegurar que la entrada se trate estrictamente como texto plano.
 
 ---
 
