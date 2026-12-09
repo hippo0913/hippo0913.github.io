@@ -335,7 +335,11 @@ async function main() {
     zennLive = snapshot.zenn || [];
   }
 
-  // Build article index keyed by slug
+function normalizeJuejinUrl(url) {
+  return String(url || '').replace(/^(https?:\/\/juejin\.cn)\/spost\//i, '$1/post/');
+}
+
+// Build article index keyed by slug
   const articleMap = new Map();
   for (const item of queueItems) {
     const pillarId = pillarIdForSeries(item.series, item.source);
@@ -348,7 +352,7 @@ async function main() {
       status: item.status,
       publishedAt: item.published_at || '',
       zhihu: { views: 0, likes: 0, collects: 0, comments: 0, url: item.zhihu_url || '' },
-      juejin: { impressions: 0, views: 0, likes: 0, collects: 0, comments: 0, url: item.juejin_url || '' },
+      juejin: { impressions: 0, views: 0, likes: 0, collects: 0, comments: 0, url: normalizeJuejinUrl(item.juejin_url) },
       ga4: { views: 0, users: 0, avgDuration: '' },
       gsc: { impressions: 0, clicks: 0, bestPosition: null, locales: [] },
     });
@@ -377,7 +381,7 @@ async function main() {
       likes: Number(j.likes || 0),
       collects: Number(j.collects || 0),
       comments: Number(j.comments || 0),
-      url: j.url || rec.juejin.url,
+      url: normalizeJuejinUrl(j.url || rec.juejin.url),
     };
   }
 
@@ -656,7 +660,7 @@ async function main() {
       collectRate: juejinViews > 0 ? Number(((juejinCollects / juejinViews) * 100).toFixed(1)) : 0,
       schedule: '每日 5 篇（与知乎同批发布）',
       latestTitle: (snapshot.juejin || [])[0]?.title || '',
-      latestUrl: (snapshot.juejin || [])[0]?.url || '',
+      latestUrl: normalizeJuejinUrl((snapshot.juejin || [])[0]?.url),
       highlight: `推荐曝光最高（${(juejinImpressions / 10000).toFixed(2)} 万次），已开始向主站回流`,
     },
     {
