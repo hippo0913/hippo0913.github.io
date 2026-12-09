@@ -1,5 +1,5 @@
 ---
-title: "Google Antigravity (AGY) 実践 FAQ：導入・/fork・ブラウザ拡張の早見表"
+title: "Antigravity FAQ：導入・/fork・拡張"
 date: 2026-12-07 19:30:00
 updated: 2026-12-07 19:30:00
 tags:
@@ -8,11 +8,11 @@ tags:
   - ワークフローと入門
 categories:
   - Antigravity 実践
-description: "Google Antigravity (AGY) で頻出する 6 つの実践課題を 1 記事で早引き：AGY の概要とインストール・ログイン確認、/fork セッション分岐と /rewind の違い、Antigravity IDE のブラウザ拡張と /browser 自動化の使い分け、エディタ拡張連携、Python SDK の境界、さらに Claude Code との選定比較をまとめました。"
+description: "Google Antigravity(AGY)の頻出6課題：導入・認証、/forkと/rewindの違い、ブラウザ/IDE拡張、Python SDK境界、Claude Code対照。"
 cover: /img/antigravity/faq-troubleshooting-cover.webp
 ---
 
-**Google Antigravity（略称 AGY）** を「ちょっと試してみる」段階から「毎日の主力コーディング環境」として使い込むまでに、自分自身や周囲のエンジニアがもっともつまずきやすく、検索エンジンで繰り返し調べる疑問は、実は次の 6 つに集中しています。
+**Google Antigravity（略称 AGY）** を「ちょっと試してみる」段階から「毎日の主力コーディング環境」として使い込むまで、つまずきやすいポイントは実はかなり集中しています。自分自身や周囲のエンジニアが頻繁に詰まり、検索で調べ直している疑問は、主に次の 6 つです。
 
 1. **そもそも AGY とは何か？** CLI、2.0 デスクトップ版、IDE、Python SDK の 4 つのうち、最初にどれを入れるべきか？
 2. **インストールと初回ログインの後**、CLI 環境が正しく構成されているか、履歴セッションや権限設定がどこに保存されるのかをどう確認するか？
@@ -40,7 +40,7 @@ cover: /img/antigravity/faq-troubleshooting-cover.webp
 | **Antigravity IDE** | VS Code ベースの独立した AI-first エディタ | Tab 複数行補完、`Cmd+I` / `Ctrl+I` インライン編集とサイドバー Agent を連動させたい | [Antigravity IDE とブラウザ自動化](/ja/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/) |
 | **Python SDK** | `google-antigravity` 非同期プログラミングインターフェース | Agent をバックエンドサービス、自動評価パイプライン、独自オーケストレータへ組み込みたい | [Python SDK と移行ガイド](/ja/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/) |
 
-全体のディレクトリ構造やサンドボックスの仕組みを先に把握したい場合は、[Google Antigravity (AGY) 入門：4つのエントリポイント、ディレクトリ構造とコアメカニズム](/ja/2026/11/28/antigravity/01-antigravity-overview-and-architecture/) を参照してください。
+全体のディレクトリ構造やサンドボックスの仕組みを先に把握したい場合は、[Google Antigravity (AGY) とは？4 つのエントリポイント・アーキテクチャと導入の落とし穴](/ja/2026/11/28/antigravity/01-antigravity-overview-and-architecture/) を参照してください。
 
 ---
 
@@ -94,7 +94,7 @@ agy -r <conversation-id>
 
 **一言での結論**：現在のコンテキストを丸ごと残したまま安全に「案 B」を試したいときは **`/fork`**、直近の方向がズレて数ターン前からやり直したいときは **`/rewind`**、方向は合っているがコンテキスト上限が近いときは **`/compact`** を使います。
 
-`antigravity fork chat` を調べる人の多くは、まったく同じ悩みに直面しています。Agent と 20 ターンほどやり取りしてアーキテクチャの前提やエラーログ、制約条件をようやく共有し終えたところで、互いに排他的な 2 つの技術案が出てきた――このまま進めると整ったコンテキストが汚れてしまうし、新規セッションを開き直すと 20 ターン分の背景を貼り直す羽目になる、という状況です。
+`antigravity fork chat` を調べる人の多くは、まったく同じ悩みに直面しています。Agent と 20 ターンほどやり取りしてアーキテクチャの前提やエラーログ、制約条件をようやく共有し終えたところで、互いに排他的な 2 つの技術案が出てきます。そのまま試すと整ったコンテキストが汚れてしまいますし、新規セッションを開き直すと 20 ターン分の背景を貼り直す羽目になります。
 
 そのために用意されているのが `/fork`（エイリアス `/branch`）であり、Antigravity では **2 つのレイヤー** で活用できます。
 
@@ -190,7 +190,7 @@ Python SDK へ切り替える判断基準は、以下のいずれかに当ては
 | **マルチ Agent オーケストレーション** | Subagents / Agent Teams | Subagents + `/swarm` + `run_workflow`（Python 制御） | 大規模な並列ファンアウト処理は `run_workflow` のコード制御が安定 |
 | **定期実行とリモート制御** | Scheduled Tasks / Remote Control | 2.0 Scheduled Tasks + `agy remote-control` | Linux 環境では `systemd` ユーザーサービスとして常駐運用可能 |
 
-両ツールの選定基準やクォータ分担、単一リポジトリでの `AGENTS.md` + `CLAUDE.md` 競合ゼロ共存を詳しく知りたい場合は、[Google Antigravity (AGY) vs Claude Code 実践選定とデュアルツール併用ガイド](/ja/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) と [単一規約で両ツールを駆動：AGENTS.md・Skills・MCP 共通化アーキテクチャ](/ja/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/) をあわせてご覧ください。Claude Code 側の頻出エラーを素早く確認したい場合は対になる [Claude Code 頻出トラブル FAQ](/ja/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/) を、体系的に学びたい場合は当ブログの [Claude Code 完全ガイドシリーズ（全 32 本）](/ja/2026/03/12/ai-tools/claude-code-series-index/) と [Google Antigravity 実践シリーズ（全 15 本）](/ja/2026/11/28/antigravity/antigravity-series-index/) も参照できます。
+両ツールの選定基準やクォータ分担、同リポジトリ内での `AGENTS.md` + `CLAUDE.md` の共存を詳しく知りたい場合は、次の 2 本の特集記事が役立ちます。[Google Antigravity (AGY) vs Claude Code 実践選定とデュアルツール併用ガイド](/ja/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) と [単一規約で両ツールを駆動：AGENTS.md・Skills・MCP 共通化アーキテクチャ](/ja/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/) で全体構成を解説しています。Claude Code 側の頻出エラーを素早く確認したい場合は [Claude Code 頻出トラブル FAQ](/ja/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/) を、体系的に学びたい場合は当ブログの [Claude Code 完全ガイドシリーズ（全 32 本）](/ja/2026/03/12/ai-tools/claude-code-series-index/) と [Google Antigravity 実践シリーズ（全 15 本）](/ja/2026/11/28/antigravity/antigravity-series-index/) も参照できます。
 
 ---
 
@@ -203,4 +203,4 @@ Agent が急にルールに従わなくなった、MCP に接続できない、�
 3. **プラグインと MCP の健全性を確認する**：ターミナルで `agy mcp list` と `agy plugin list` を実行し、対象サーバーが無効化されていたり起動エラーを起こしたりしていないかを確認します。
 4. **バージョンと変更履歴を確認する**：新しいコマンドや挙動の変化に遭遇したら、まず `agy changelog` で直近の変更点を確認し、必要に応じて `agy update` で最新の安定版へ更新します。
 
-この FAQ は `agy` のバージョンアップに合わせて継続的に更新していきます。これから Antigravity を本格導入する場合は、[Google Antigravity (AGY) 入門からエンジニアリング実践まで 全 15 本インデックス](/ja/2026/11/28/antigravity/antigravity-series-index/) から必要なトピックを順に辿るのがおすすめです。
+この FAQ は `agy` のバージョンアップに合わせて継続的に更新していきます。CLI、2.0 デスクトップ版、IDE、Python SDK の 4 つのエントリポイントの選び方がまだ整理できていない場合は、先に [Google Antigravity (AGY) とは？4 つのエントリポイント選定とディレクトリ構造](/ja/2026/11/28/antigravity/01-antigravity-overview-and-architecture/) を確認し、続けて [Google Antigravity (AGY) 入門からエンジニアリング実践まで 全 15 本インデックス](/ja/2026/11/28/antigravity/antigravity-series-index/) から必要なトピックを順に辿るのがおすすめです。

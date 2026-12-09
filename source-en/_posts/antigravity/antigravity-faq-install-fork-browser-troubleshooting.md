@@ -1,5 +1,5 @@
 ---
-title: "Google Antigravity (AGY) FAQ: agy install, /fork Chat, Browser Extensions & Troubleshooting"
+title: "Google Antigravity (AGY) FAQ: Install, /fork & Extensions"
 date: 2026-12-07 19:30:00
 updated: 2026-12-07 19:30:00
 tags:
@@ -8,7 +8,7 @@ tags:
   - Workflow
 categories:
   - Antigravity
-description: "Google Antigravity (AGY) FAQ covering the 6 most common practical questions: agy install and login checks, /fork chat vs /rewind, Antigravity browser extension and /browser automation, how to use extensions in Antigravity, Python SDK vs agy -p, and Antigravity vs Claude Code."
+description: "Google Antigravity (AGY) FAQ: agy install & login, /fork vs /rewind, IDE & browser extensions, Python SDK vs agy -p, and Claude Code comparison."
 cover: /img/antigravity/faq-troubleshooting-cover.webp
 ---
 
@@ -19,7 +19,7 @@ Taking **Google Antigravity (AGY)** from a quick weekend trial to a daily coding
 3. **How does `/fork` (Fork Chat) work?** Where are the boundaries between `/fork`, `/rewind`, `/compact`, and `fork` inside `/swarm`?
 4. **How do you use extensions and browser automation in Antigravity?** When should you use Antigravity IDE's built-in features, `agy acp` editor plugins, `/browser`, or Chrome DevTools MCP?
 5. **When is it worth moving to the Python SDK** instead of scripting around `agy -p` in shell?
-6. **If you already use Claude Code**, how does Antigravity compare, and can you bring your existing config over smoothly?
+6. **If you already use Claude Code**, how does Antigravity compare, and can you migrate your existing config cleanly?
 
 Rather than writing another long-form walkthrough, this FAQ follows a **"Question → One-Line Answer → Copy-Paste Command / Trade-off Table"** format. Every section links directly to the deep-dive guide in this series so you can grab what you need fast and drill down only when it matters.
 
@@ -105,13 +105,13 @@ Here is the decision boundary across the core session-control commands:
 
 {% mermaid %}
 flowchart TD
-    A["Long session hits a fork in the road"] --> B{"Is the current direction right?"}
-    B -- "Right direction, but context is nearly full" --> C["/compact with key constraints<br/>Compress history to free context budget"]
-    B -- "Recent turns went off track, undo and retry" --> D["/rewind (/undo)<br/>Roll back to an earlier checkpoint"]
-    B -- "Keep the main thread and test Plan B safely" --> E["/fork (/branch)<br/>Clone an isolated branch to experiment"]
-    E --> F{"How did Plan B perform?"}
-    F -- "Better" --> G["Keep iterating on the branch and merge"]
-    F -- "Worse" --> H["/resume back to the main thread, zero pollution"]
+    A["Long session hits a fork"] --> B{"Direction still right?"}
+    B -- "Yes, context nearly full" --> C["/compact<br/>Free token budget"]
+    B -- "Off track, retry" --> D["/rewind (/undo)<br/>Roll back"]
+    B -- "Keep main, test Plan B" --> E["/fork (/branch)<br/>Clone branch"]
+    E --> F{"Plan B better?"}
+    F -- "Yes" --> G["Continue & merge branch"]
+    F -- "No" --> H["/resume main thread"]
 {% endmermaid %}
 
 | Command | Alias | Mutates Original Session? | When to Use It |
@@ -129,7 +129,7 @@ For a deeper look at `/swarm`, Subagents, and multi-session orchestration, see [
 
 ---
 
-## 4. How to Use Extensions in Antigravity & Choose Browser Automation (Browser Extension / `/browser` / Chrome DevTools MCP)
+## 4. Choosing IDE Extensions & Browser Automation (Browser Extension / `/browser` / Chrome DevTools MCP)
 
 **One-line answer**: Extensions in the Antigravity ecosystem fall into two buckets—on the **editor side**, use Antigravity IDE or connect VS Code / JetBrains / Zed via `agy acp`; on the **browser side**, use built-in `/browser` + Browser Allowlist for quick lookups, and **Chrome DevTools MCP** for repeatable DOM assertions, screenshots, and Lighthouse checks.
 
@@ -158,7 +158,7 @@ If you run multiple `agy` sessions driving Chrome in parallel—or have run into
 
 **One-line answer**: Default to **`agy -p --output-format json`** for CI pipelines, single-step code reviews, and Git hook quality gates (zero extra dependencies, live in five minutes). Reach for the `google-antigravity` Python SDK only when a Python backend needs **long-lived managed sessions, real-time streaming event handling, or in-process custom tools**.
 
-Here is a battle-tested `agy -p` template for CI or cron jobs—combining `--output-format json` with `--print-timeout` ensures scripts never hang indefinitely:
+Here is a reliable `agy -p` template for CI or cron jobs—combining `--output-format json` with `--print-timeout` ensures scripts never hang indefinitely:
 
 ```bash
 # Headless single-turn run: enforce JSON output, 120s timeout, and no slash-command expansion
@@ -203,4 +203,4 @@ When an agent stops following your rules, an MCP server refuses to connect, or p
 3. **Check plugin and MCP server health**: Run `agy mcp list` and `agy plugin list` in your terminal to confirm the target server is neither disabled nor failing on startup.
 4. **Check your CLI version and changelog**: When a flag or command behaves differently from memory, run `agy changelog` to review recent changes and `agy update` to upgrade to the latest stable release if needed.
 
-This FAQ will be updated as `agy` evolves. If you are just getting started with Antigravity, browse the [Google Antigravity (AGY) 15-Part Series Index](/en/2026/11/28/antigravity/antigravity-series-index/) to fill in any gaps on demand.
+This FAQ will be updated as `agy` evolves. If you are still deciding between the CLI, 2.0 desktop app, IDE, and Python SDK, start with [What Is Google Antigravity (AGY)? Four Entry Points & Directory Architecture](/en/2026/11/28/antigravity/01-antigravity-overview-and-architecture/), then use the [Google Antigravity (AGY) 15-Part Series Index](/en/2026/11/28/antigravity/antigravity-series-index/) to fill in any gaps on demand.

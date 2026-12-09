@@ -388,9 +388,9 @@
       "synced_at": "2026-12-08T06:54:48Z"
     },
     "antigravity/antigravity-faq-install-fork-browser-troubleshooting.md": {
-      "source_sha256": "d01d303d143a0a1d767bc9864bdadb910f74eb095e2f68d560e927952149ab2c",
-      "target_sha256": "4a6c7375c53da02c85efb5d99f5f6ebf93082aadb81ef3290facdeef925872c3",
-      "synced_at": "2026-12-08T06:54:48Z"
+      "source_sha256": "0ba2db40316729c303e11be53bc6037451872a2541e3449803acaa29c1f05062",
+      "target_sha256": "e031cf54946b6eac278369a04b9ec3f27474699a188cc68a7a144506abbee011",
+      "synced_at": "2026-12-09T07:05:38Z"
     },
     "antigravity/antigravity-vs-claude-code-selection-and-coexistence.md": {
       "source_sha256": "875551cbf787061348991109aaab3d3e5af2f7a6f91bfe2f0d739d1577f63f74",

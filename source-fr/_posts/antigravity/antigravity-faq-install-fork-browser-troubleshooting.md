@@ -1,5 +1,5 @@
 ---
-title: "FAQ pratique Google Antigravity (AGY) : installation, /fork, Browser Extension et dépannage multi-sessions"
+title: "Google Antigravity (AGY) FAQ : setup, /fork et extensions"
 date: 2026-12-07 19:30:00
 updated: 2026-12-07 19:30:00
 tags:
@@ -8,14 +8,14 @@ tags:
   - Workflow et prise en main
 categories:
   - Guide Pratique Antigravity
-description: "Guide de référence rapide pour les 6 questions pratiques les plus fréquentes sur Google Antigravity (AGY) : installation et connexion, différence entre /fork et /rewind, choix entre l'extension navigateur Antigravity IDE et /browser, intégration éditeur, limites du Python SDK et comparaison avec Claude Code."
+description: "FAQ Google Antigravity (AGY) : installation, connexion, /fork vs /rewind, extensions navigateur et IDE, limites Python SDK et comparatif Claude Code."
 cover: /img/antigravity/faq-troubleshooting-cover.webp
 ---
 
-En passant de « j'installe **Google Antigravity (AGY)** pour tester » à « je l'utilise tous les jours comme outil principal pour coder », j'ai constaté que les points de blocage et les recherches les plus fréquentes — chez moi comme chez les ingénieurs autour de moi — se concentrent en réalité sur six sujets :
+Lorsqu'on passe de « j'installe **Google Antigravity (AGY)** pour essayer » à « je code avec tous les jours », les pièges se concentrent vite au même endroit. En passant en revue les blocages et les recherches les plus fréquentes autour de moi, tout revient à six sujets :
 
 1. **Qu'est-ce qu'AGY exactement ?** Entre le CLI, l'application de bureau 2.0, l'IDE et le Python SDK, lequel installer en premier ?
-2. **Après l'installation et la première connexion**, comment vérifier que l'environnement CLI est bien configuré et où sont stockés les sessions historiques et les permissions ?
+2. **Après l'installation et la première connexion**, comment vérifier que l'environnement CLI est bien configuré et où sont stockées les sessions historiques et les permissions ?
 3. **Comment utiliser `/fork` (Fork Chat) concrètement ?** Quelle différence avec `/rewind`, `/compact` et le paramètre `fork` dans `/swarm` ?
 4. **Comment choisir entre les extensions IDE et l'automatisation navigateur ?** À quoi servent respectivement Antigravity IDE, le plugin éditeur `agy acp`, `/browser` et Chrome DevTools MCP ?
 5. **À quel moment passer au Python SDK** au lieu de continuer à assembler des scripts Shell avec `agy -p` ?
@@ -40,7 +40,7 @@ Si vous ne savez pas par où commencer le premier jour, choisissez simplement l'
 | **Antigravity IDE** | Éditeur autonome AI-first basé sur VS Code | Besoin de complétion multi-lignes par Tab, d'édition inline `Cmd+I`/`Ctrl+I` et d'un Agent en panneau latéral | [Antigravity IDE et automatisation navigateur](/fr/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/) |
 | **Python SDK** | Interface asynchrone `google-antigravity` | Intégrer l'Agent dans un service backend, un pipeline d'évaluation automatisé ou un orchestrateur maison | [Guide du Python SDK et migration](/fr/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/) |
 
-Si vous souhaitez d'abord découvrir la structure complète des répertoires et le fonctionnement de la sandbox, consultez [Prendre en main Google Antigravity (AGY) : quatre points d'entrée, structure des répertoires et mécanismes clés](/fr/2026/11/28/antigravity/01-antigravity-overview-and-architecture/).
+Si vous souhaitez d'abord découvrir la structure complète des répertoires et le fonctionnement de la sandbox, consultez [Google Antigravity (AGY) : 4 outils, architecture et guide](/fr/2026/11/28/antigravity/01-antigravity-overview-and-architecture/).
 
 ---
 
@@ -105,13 +105,13 @@ Voici la frontière claire entre les commandes de gestion de session les plus ut
 
 {% mermaid %}
 flowchart TD
-    A["Bifurcation dans une longue session"] --> B{"La direction actuelle est-elle la bonne ?"}
-    B -- "Bonne direction, mais contexte presque plein" --> C["/compact avec contraintes clés<br/>Compresse l'historique pour libérer des tokens"]
-    B -- "Dérive sur les derniers tours, annuler" --> D["/rewind (/undo)<br/>Revient à un point de contrôle antérieur"]
-    B -- "Garder la branche principale et tester l'option B" --> E["/fork (/branch)<br/>Clone une branche indépendante pour tester en parallèle"]
-    E --> F{"Résultat de l'option B ?"}
-    F -- "Meilleur" --> G["Poursuivre sur la branche et fusionner le code"]
-    F -- "Moins bon" --> H["/resume vers la session initiale, sans pollution"]
+    A["Bifurcation de session"] --> B{"Bonne direction ?"}
+    B -- "Oui, contexte plein" --> C["/compact (contraintes)<br/>Libérer des tokens"]
+    B -- "Dérive récente" --> D["/rewind (/undo)<br/>Revenir au checkpoint"]
+    B -- "Tester une option B" --> E["/fork (/branch)<br/>Cloner une branche"]
+    E --> F{"Option B concluante ?"}
+    F -- "Meilleure" --> G["Continuer et fusionner"]
+    F -- "Moins bonne" --> H["/resume sans pollution"]
 {% endmermaid %}
 
 | Commande | Alias | Modifie la session d'origine ? | Cas d'usage typique |
@@ -190,7 +190,7 @@ Retrouvez le code complet du cycle de vie asynchrone et les pièges courants dan
 | **Orchestration multi-agents** | Subagents / Agent Teams | Subagents + `/swarm` + `run_workflow` (orchestration Python) | Pour les tâches complexes en éventail par lots, l'orchestration par code avec `run_workflow` est plus fiable |
 | **Planification et contrôle à distance** | Scheduled Tasks / Remote Control | 2.0 Scheduled Tasks + `agy remote-control` | Sous Linux, peut tourner en service utilisateur `systemd` permanent |
 
-Si vous évaluez en profondeur le choix entre les deux outils, la répartition des quotas ou une coexistence sans conflit `AGENTS.md` + `CLAUDE.md` dans un même dépôt, consultez nos deux guides dédiés : [Google Antigravity (AGY) vs Claude Code : guide pratique de choix et de cohabitation](/fr/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) et [Une seule source de vérité pour deux outils : architecture de réutilisation AGENTS.md, Skills et MCP](/fr/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/). Pour un dépannage rapide côté Claude Code, consultez l'article miroir [FAQ dépannage Claude Code](/fr/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/), ou parcourez en parallèle notre [Guide Complet Claude Code (32 articles)](/fr/2026/03/12/ai-tools/claude-code-series-index/) et notre [Série pratique Google Antigravity (15 articles)](/fr/2026/11/28/antigravity/antigravity-series-index/).
+Si vous évaluez en profondeur le choix entre les deux outils, la répartition des quotas ou une coexistence sans conflit `AGENTS.md` + `CLAUDE.md` dans un même dépôt, consultez nos deux guides dédiés : [Google Antigravity (AGY) vs Claude Code : guide pratique de choix et de cohabitation](/fr/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/) et [Une seule source de vérité pour deux outils : architecture de réutilisation AGENTS.md, Skills et MCP](/fr/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/). Pour un dépannage rapide côté Claude Code, consultez la [FAQ dépannage Claude Code](/fr/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/), ou parcourez notre [Guide complet Claude Code (32 articles)](/fr/2026/03/12/ai-tools/claude-code-series-index/) et notre [Série pratique Google Antigravity (15 articles)](/fr/2026/11/28/antigravity/antigravity-series-index/).
 
 ---
 
@@ -203,4 +203,4 @@ Si l'Agent ignore soudainement vos règles, qu'un serveur MCP refuse de se conne
 3. **Contrôler l'état des plugins et serveurs MCP** : exécutez `agy mcp list` et `agy plugin list` dans le terminal pour repérer un service désactivé ou en erreur au démarrage.
 4. **Consulter la version et le journal des changements** : face à une nouvelle commande ou un changement de comportement, lancez `agy changelog` pour lire les dernières évolutions, puis `agy update` si nécessaire pour passer à la dernière version stable.
 
-Cette FAQ sera tenue à jour au fil des versions d'`agy`. Si vous débutez sur Antigravity, le plus efficace reste de suivre l'[Index complet Google Antigravity (AGY) : 15 articles de la prise en main à l'ingénierie](/fr/2026/11/28/antigravity/antigravity-series-index/) selon vos besoins.
+Cette FAQ sera tenue à jour au fil des versions d'`agy`. Si vous hésitez encore entre le CLI, l'application de bureau 2.0, l'IDE et le Python SDK, commencez par [Google Antigravity (AGY) : 4 outils, architecture et guide](/fr/2026/11/28/antigravity/01-antigravity-overview-and-architecture/), puis piochez selon vos besoins dans l'[Index complet Google Antigravity (AGY) : 15 articles de la prise en main à l'ingénierie](/fr/2026/11/28/antigravity/antigravity-series-index/).

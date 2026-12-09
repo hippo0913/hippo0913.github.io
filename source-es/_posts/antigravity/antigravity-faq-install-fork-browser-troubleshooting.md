@@ -1,5 +1,5 @@
 ---
-title: "FAQ práctica de Google Antigravity (AGY): instalación y acceso, /fork de sesiones, extensión de navegador y guía rápida contra errores comunes"
+title: "Google Antigravity (AGY) FAQ: instalar, /fork y navegador"
 date: 2026-12-07 19:30:00
 updated: 2026-12-07 19:30:00
 tags:
@@ -8,11 +8,11 @@ tags:
   - Flujo de Trabajo e Introducción
 categories:
   - Guía Práctica de Antigravity
-description: "Guía rápida de referencia con los 6 problemas prácticos más frecuentes en Google Antigravity (AGY): qué es AGY e instalación inicial, diferencia entre /fork y /rewind, cómo elegir entre la extensión de navegador de Antigravity IDE y /browser, integración con editores, cuándo pasar al Python SDK y equivalencias con Claude Code."
+description: "FAQ de Google Antigravity (AGY): instalación, /fork vs /rewind, extensiones de IDE y navegador, límites del Python SDK y equivalencias con Claude Code."
 cover: /img/antigravity/faq-troubleshooting-cover.webp
 ---
 
-Al pasar de «probar por curiosidad» **Google Antigravity (AGY)** a usarlo como herramienta principal para programar a diario, al repasar en qué nos atascamos con más frecuencia tanto yo como los ingenieros de mi entorno —y qué es lo que más acaba buscándose en Internet—, casi todo se concentra en seis puntos:
+Al pasar de «probar por curiosidad» **Google Antigravity (AGY)** a usarlo a diario como herramienta principal, los tropiezos suelen concentrarse en los mismos puntos. Al repasar dónde nos atascamos con más frecuencia tanto yo como otros ingenieros —y qué se busca más en Internet—, casi todo se reduce a seis temas:
 
 1. **¿Qué es exactamente AGY?** Entre CLI, aplicación de escritorio 2.0, IDE y Python SDK, ¿cuál conviene instalar primero?
 2. **Tras instalar e iniciar sesión por primera vez**, ¿cómo confirmar que el entorno de la CLI está bien configurado y dónde se guardan el historial de sesiones y los permisos?
@@ -40,7 +40,7 @@ Si el primer día no sabes por dónde empezar, elige un único punto de entrada 
 | **Antigravity IDE** | Editor AI-first independiente basado en VS Code | Autocompletado multilínea con Tab, edición en línea con `Cmd+I`/`Ctrl+I` y agente integrado en barra lateral | [Antigravity IDE y automatización de navegador](/es/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/) |
 | **Python SDK** | Interfaz de programación asíncrona `google-antigravity` | Incrustar agentes en servicios backend, pipelines de evaluación automática u orquestadores propios | [Python SDK y guía de migración desde Claude Code](/es/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/) |
 
-Si quieres revisar primero la estructura completa de directorios y el mecanismo de sandbox, empieza por [Primeros pasos con Google Antigravity (AGY): cuatro puntos de entrada, estructura de directorios y mecanismos clave](/es/2026/11/28/antigravity/01-antigravity-overview-and-architecture/).
+Si quieres revisar primero la estructura completa de directorios y el mecanismo de sandbox, empieza por [¿Qué es Google Antigravity (AGY)? Arquitectura inicial, cuatro puntos de entrada y errores de instalación](/es/2026/11/28/antigravity/01-antigravity-overview-and-architecture/).
 
 ---
 
@@ -105,13 +105,13 @@ Este diagrama resume de un vistazo la frontera entre los tres comandos de contro
 
 {% mermaid %}
 flowchart TD
-    A["Bifurcación en una sesión larga"] --> B{"¿La dirección actual es correcta?"}
-    B -- "Sí, solo se está llenando el contexto" --> C["/compact conservando restricciones clave<br/>Comprime el historial y libera presupuesto de tokens"]
-    B -- "Los últimos turnos se desviaron y quiero deshacer" --> D["/rewind (/undo)<br/>Retrocede a un punto de control anterior"]
-    B -- "Quiero mantener la línea principal y probar un plan B" --> E["/fork (/branch)<br/>Clona una rama independiente para experimentar"]
-    E --> F{"¿Qué tal funcionó el plan B?"}
-    F -- "Es mejor" --> G["Continuar en la rama e integrar el código"]
-    F -- "No convence" --> H["/resume para volver a la línea principal sin contaminación"]
+    A["Bifurcación en sesión"] --> B{"¿Dirección correcta?"}
+    B -- "Sí, casi sin tokens" --> C["/compact<br/>Libera tokens"]
+    B -- "Desviado, deshacer" --> D["/rewind (/undo)<br/>Deshacer"]
+    B -- "Probar plan B aparte" --> E["/fork (/branch)<br/>Plan B"]
+    E --> F{"¿Sirvió el plan B?"}
+    F -- "Mejor" --> G["Seguir e integrar código"]
+    F -- "No sirve" --> H["/resume a línea principal"]
 {% endmermaid %}
 
 | Comando | Alias | ¿Modifica la sesión original? | Cuándo conviene usarlo |
@@ -203,4 +203,4 @@ Cuando el agente deje de seguir las reglas, un servidor MCP no conecte o aparezc
 3. **Inspecciona la salud de plugins y MCP**: ejecuta `agy mcp list` y `agy plugin list` en la terminal para comprobar que el servicio objetivo no esté deshabilitado ni fallando al arrancar.
 4. **Consulta primero la versión y el registro de cambios**: ante comandos nuevos o cambios de comportamiento, ejecuta `agy changelog` para revisar las novedades recientes y, si procede, actualiza a la última versión estable con `agy update`.
 
-Esta FAQ se mantendrá actualizada conforme evolucione `agy`. Si estás empezando con Antigravity, te recomiendo recorrer el [Índice completo de 15 artículos de Google Antigravity (AGY), de la introducción a la ingeniería en producción](/es/2026/11/28/antigravity/antigravity-series-index/) según los temas que necesites reforzar.
+Esta FAQ se mantendrá actualizada conforme evolucione `agy`. Si aún no tienes claro cómo elegir entre los cuatro puntos de entrada (CLI, escritorio 2.0, IDE y Python SDK), empieza por [¿Qué es Google Antigravity (AGY)? Cuatro puntos de entrada y arquitectura de directorios](/es/2026/11/28/antigravity/01-antigravity-overview-and-architecture/) y recorre después el [Índice completo de 15 artículos de Google Antigravity (AGY), de la introducción a la ingeniería en producción](/es/2026/11/28/antigravity/antigravity-series-index/) según los temas que necesites reforzar.

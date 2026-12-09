@@ -1,5 +1,5 @@
 ---
-title: "Google Antigravity (AGY) 핵심 실전 FAQ: 설치·로그인, /fork 분기 세션, Browser Extension 및 멀티 세션 시행착오 빠른 참조"
+title: "Antigravity FAQ: 설치·/fork·확장"
 date: 2026-12-07 19:30:00
 updated: 2026-12-07 19:30:00
 tags:
@@ -8,11 +8,11 @@ tags:
   - 워크플로우 및 입문
 categories:
   - Antigravity 실전
-description: "Google Antigravity (AGY) 실무에서 가장 자주 부딪히는 6가지 핵심 문제를 한 번에 정리합니다. AGY 개요 및 설치·로그인, /fork 분기 세션과 /rewind의 차이, Antigravity IDE 브라우저 확장과 /browser 자동화 선택 기준, 에디터 확장 연동, Python SDK 사용 경계, 그리고 Claude Code와의 비교까지 빠르게 찾아볼 수 있습니다."
+description: "Google Antigravity(AGY) FAQ: 설치·로그인, /fork·/rewind 차이, 브라우저·에디터 확장, Python SDK·Claude Code 비교."
 cover: /img/antigravity/faq-troubleshooting-cover.webp
 ---
 
-**Google Antigravity (약칭 AGY)**를 "한번 써볼까" 수준에서 "매일 메인 개발 도구로 코드 작성" 단계까지 끌어올리면서, 저와 주변 엔지니어들이 가장 자주 막히고 검색창에 반복해서 찾아본 질문들을 돌아보니 크게 여섯 가지 주제로 압축되었습니다.
+**Google Antigravity(약칭 AGY)**를 "한번 써볼까" 수준에서 "매일 메인 도구로 코딩" 단계까지 끌어올리면, 부딪히는 시행착오는 꽤 특정 영역에 집중됩니다. 저와 주변 엔지니어들이 가장 자주 막히고 검색창에서 반복해 찾던 질문을 정리해 보니 크게 여섯 가지로 좁혀졌습니다.
 
 1. **AGY는 정확히 무엇인가요?** CLI, 2.0 데스크톱 앱, IDE, Python SDK 네 가지 중 무엇부터 설치해야 하나요?
 2. **설치와 첫 로그인을 마친 뒤**, CLI 환경이 제대로 잡혔는지 어떻게 확인하고 과거 세션과 권한 설정은 어디에 저장되나요?
@@ -40,7 +40,7 @@ cover: /img/antigravity/faq-troubleshooting-cover.webp
 | **Antigravity IDE** | VS Code 기반 독립 AI-first 에디터 | Tab 멀티라인 자동완성, `Cmd+I`/`Ctrl+I` 인라인 코드 수정 + 사이드바 Agent 연동이 필요할 때 | [Antigravity IDE와 브라우저 자동화](/ko/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/) |
 | **Python SDK** | `google-antigravity` 비동기 프로그래밍 인터페이스 | 백엔드 서비스, 자동 평가 파이프라인, 자체 오케스트레이터 안에 Agent를 직접 내장할 때 | [Python SDK와 Claude Code 마이그레이션 가이드](/ko/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/) |
 
-전체 디렉터리 구조와 터미널 샌드박스 메커니즘부터 차근차근 살펴보고 싶다면 [Google Antigravity (AGY) 입문: 4가지 진입점, 디렉터리 구조 및 핵심 메커니즘](/ko/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)을 먼저 읽어보시는 것을 권장합니다.
+전체 디렉터리 구조와 샌드박스 메커니즘부터 먼저 체험해 보고 싶다면 [Google Antigravity(AGY)란? 입문 아키텍처, 4가지 진입점과 설치 주의사항](/ko/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)을 먼저 읽어보시는 것을 권장합니다.
 
 ---
 
@@ -133,7 +133,7 @@ flowchart TD
 
 **한 줄 결론**: Antigravity 생태계에서 "확장"은 두 갈래로 나뉩니다. **에디터 측**은 Antigravity IDE를 직접 쓰거나 `agy acp`로 VS Code / JetBrains / Zed에 연동하며, **브라우저 측**은 가벼운 문서·페이지 확인이면 내장 `/browser` + Browser Allowlist, 자동화 단언·스크린샷·Lighthouse 검증이면 **Chrome DevTools MCP**를 선택합니다.
 
-영문·한국어·중국어 검색에서 `antigravity ide browser`, `antigravity browser extension`, `how to use extensions in antigravity` 같은 키워드가 가장 많이 뒤섞이는 영역입니다. 두 축을 명확히 나눠 보면 바로 정리됩니다.
+영문·중문 검색에서 `antigravity ide browser`, `antigravity browser extension`, `how to use extensions in antigravity` 같은 키워드가 가장 많이 뒤섞이는 영역입니다. 두 축을 명확히 나눠 보면 바로 정리됩니다.
 
 ### 1. 에디터 확장은 어떻게 연동하나요? (VS Code / JetBrains / Zed를 계속 쓰고 싶을 때)
 
@@ -148,7 +148,7 @@ flowchart TD
 | **Chrome DevTools MCP** | 반복 가능한 프런트엔드 검증: DOM 단언(`evaluate_script`), 콘솔 에러, 네트워크 4xx/5xx, Lighthouse / Performance Trace | 로그인 세션이 없는 깨끗한 환경이 필요할 때 `new_page`에 `isolatedContext` 파라미터 전달 |
 | **세션 탭 그룹 확장 (`browser-tab-group`)** | Agent가 연 디버깅 탭이 평소 쓰는 Chrome 탭과 뒤섞이는 문제 방지 | 로컬 경량 확장이 세션 제목 기준으로 독립된 Tab Group에 자동 분류하고 검증 후 일괄 정리 |
 
-여러 `agy` 세션을 동시에 띄워 브라우저를 제어하거나, 지연 로딩(lazy-load) 이미지 오탐·탭 충돌 문제를 겪어 보셨다면 아래 두 편의 실전 분석 글을 참고해 보세요.
+여러 `agy` 세션을 동시에 띄워 브라우저를 제어하거나, 지연 로딩(lazy-load) 이미지 오탐·탭 충돌 문제를 겪어 보셨다면 아래 두 편의 실전 분석 글을 참고하시기 바랍니다.
 - [Antigravity IDE, 브라우저 확장 및 주요 에디터 플러그인 가이드](/ko/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/)
 - [멀티 세션 병렬 Chrome 제어 충돌 방지: 탭 소유권 격리와 데스크톱 입력 상호 배제](/ko/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/)
 
@@ -156,7 +156,7 @@ flowchart TD
 
 ## 5. 헤드리스 스크립트 `agy -p` vs Python SDK: 재작업 없이 선택하기
 
-**한 줄 결론**: CI 파이프라인, 단발성 코드 리뷰, Git Hook 게이트에는 **`agy -p --output-format json`**을 우선 사용하세요(별도 의존성 없이 5분 만에 적용 가능). Python 백엔드 서비스 안에서 **장기 수명 세션 호스팅, 단계별 스트리밍 이벤트 소비, 메모리 내 커스텀 도구 동적 등록**이 필요할 때만 `google-antigravity` Python SDK로 넘어가는 것이 합리적입니다.
+**한 줄 결론**: CI 파이프라인, 단발성 코드 리뷰, Git Hook 게이트에는 **`agy -p --output-format json`**을 우선 사용하는 편이 좋습니다(별도 의존성 없이 5분 만에 적용 가능). Python 백엔드 서비스 안에서 **장기 수명 세션 호스팅, 단계별 스트리밍 이벤트 소비, 메모리 내 커스텀 도구 동적 등록**이 필요할 때만 `google-antigravity` Python SDK로 넘어가는 것이 합리적입니다.
 
 CI나 예약 스크립트에서 가장 안정적으로 동작하는 `agy -p` 템플릿은 다음과 같습니다(`--output-format json`과 `--print-timeout`을 함께 걸어 스크립트가 무한 대기에 빠지는 상황을 막습니다).
 
@@ -190,7 +190,7 @@ agy -p "git diff에서 잠재적인 널 포인터 위험을 점검하고 위험 
 | **멀티 Agent 오케스트레이션** | Subagents / Agent Teams | Subagents + `/swarm` + `run_workflow` (Python 오케스트레이션) | 복잡한 대량 팬아웃 작업은 `run_workflow` 코드 오케스트레이션이 더 안정적 |
 | **예약 실행 및 원격 제어** | Scheduled Tasks / Remote Control | 2.0 Scheduled Tasks + `agy remote-control` | Linux 환경에서는 `systemd` 사용자 서비스로 상주 운영 가능 |
 
-두 도구의 심층 선택 기준, 할당량 분배 및 단일 저장소 `AGENTS.md` + `CLAUDE.md` 무충돌 공존 구성을 자세히 보려면 [Google Antigravity (AGY) vs Claude Code 실전 선택 기준과 듀얼 도구 협업 가이드](/ko/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/)와 [하나의 규칙으로 듀얼 도구 구동: AGENTS.md, Skills, MCP 크로스 도구 재사용 아키텍처](/ko/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)를 바로 확인하세요. Claude Code 측의 주요 에러를 빠르게 찾아보고 싶다면 대칭 편인 [Claude Code 핵심 트러블슈팅 FAQ](/ko/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)를 참고하거나, 이 블로그의 [Claude Code 완전 가이드 시리즈 (32편)](/ko/2026/03/12/ai-tools/claude-code-series-index/)와 [Google Antigravity 실전 시리즈 (15편)](/ko/2026/11/28/antigravity/antigravity-series-index/)를 함께 살펴보실 수 있습니다.
+두 도구의 심층 선택 기준, 할당량 분배 및 단일 저장소 `AGENTS.md` + `CLAUDE.md` 공존 구성을 검토 중이라면 두 편의 연계 가이드를 참고하시기 바랍니다. [Google Antigravity(AGY) vs Claude Code 실전 선택 기준과 듀얼 도구 협업 가이드](/ko/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/)와 [하나의 규칙으로 듀얼 도구 구동: AGENTS.md, Skills, MCP 크로스 도구 재사용 아키텍처](/ko/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)에 전체 방안을 정리해 두었습니다. Claude Code 측 주요 에러를 빠르게 찾고 싶다면 [Claude Code 핵심 트러블슈팅 FAQ](/ko/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)를 확인하거나, 이 블로그의 [Claude Code 완전 가이드 시리즈 (32편)](/ko/2026/03/12/ai-tools/claude-code-series-index/)와 [Google Antigravity 실전 시리즈 (15편)](/ko/2026/11/28/antigravity/antigravity-series-index/)을 함께 살펴보실 수 있습니다.
 
 ---
 
@@ -199,8 +199,8 @@ agy -p "git diff에서 잠재적인 널 포인터 위험을 점검하고 위험 
 Agent가 갑자기 규칙을 따르지 않거나 MCP 연결이 끊기고 권한 승인 창이 비정상적으로 뜰 때는 아래 4단계를 순서대로 확인하면 90% 이상 원인을 잡을 수 있습니다.
 
 1. **컨텍스트와 로딩 상태 확인**: TUI에서 `/context`를 입력해 규칙 파일이 실제로 로드되었는지, 토큰 사용량이 상한에 가까워지지 않았는지 확인합니다(가득 찼다면 핵심 제약을 지정해 `/compact`하거나 `/fork`로 분기).
-2. **권한 및 샌드박스 차단 확인**: 터미널 샌드박스가 외부 네트워크 요청이나 작업 디렉터리 밖 쓰기 작업을 막고 있는지 점검합니다. 정말 허용해야 할 단일 명령어만 선별 승인하고, 처음부터 `--dangerously-skip-permissions`를 켜는 습관은 피하세요.
+2. **권한 및 샌드박스 차단 확인**: 터미널 샌드박스가 외부 네트워크 요청이나 작업 디렉터리 밖 쓰기 작업을 막고 있는지 점검합니다. 정말 허용해야 할 단일 명령어만 선별 승인하고, 처음부터 `--dangerously-skip-permissions`를 켜는 습관은 피하는 것이 좋습니다.
 3. **플러그인 및 MCP 상태 점검**: 터미널에서 `agy mcp list`와 `agy plugin list`를 실행해 대상 서버가 비활성화되었거나 기동 에러를 냈는지 확인합니다.
 4. **버전 및 변경 이력 먼저 확인**: 새 명령어나 동작 변화가 느껴질 때는 `agy changelog`로 최신 변경 사항을 확인하고, 필요 시 `agy update`로 최신 안정 버전으로 업데이트합니다.
 
-이 FAQ는 `agy` 버전 업데이트에 맞춰 계속 보완할 예정입니다. Antigravity를 막 시작하셨다면 [Google Antigravity (AGY) 입문부터 엔지니어링까지 15편 전체 목차](/ko/2026/11/28/antigravity/antigravity-series-index/)를 따라 필요한 주제부터 차근차근 살펴보시는 것을 추천합니다.
+이 FAQ는 `agy` 버전 업데이트에 맞춰 계속 보완할 예정입니다. 아직 CLI, 2.0 데스크톱 앱, IDE, Python SDK 네 가지 진입점 중 무엇을 고를지 정리되지 않았다면 [Google Antigravity(AGY)란? 4가지 진입점 선택과 디렉터리 아키텍처](/ko/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)를 먼저 읽고, 이어서 [Google Antigravity(AGY) 입문부터 엔지니어링까지 15편 전체 목차](/ko/2026/11/28/antigravity/antigravity-series-index/)에서 필요한 주제를 골라 보완해 보시기 바랍니다.
