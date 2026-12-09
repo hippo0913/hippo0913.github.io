@@ -1,5 +1,5 @@
 ---
-title: "agy CLI Install, Daily Workflow & Slash Commands (/fork, /compact, Headless -p)"
+title: "Google Antigravity agy CLI: Commands, /fork & Headless -p"
 date: 2026-11-28 17:10:00
 updated: 2026-11-28 17:10:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity
 series: antigravity
 series_index: 2
-description: "Hands-on Google Antigravity (agy CLI) daily workflow: installation and login, settings.json tuning, /fork chat branching, /compact, @ and ! shortcuts, --mode/--effort presets, and headless -p scripting pitfalls."
+description: "Run Google Antigravity agy CLI as a daily terminal agent: verified settings.json, @ and ! context, /fork and /compact, and headless -p JSON mode."
 cover: /img/antigravity/02-cli-workflow-cover.webp
 ---
 
@@ -185,7 +185,7 @@ Type `/` to open the full command menu, or run `/help` (shortcut `?`) to inspect
 | `/config` | `/settings` | Open the interactive config panel to edit `settings.json` |
 | `/clear` | `/new` | Clear current context and start a fresh conversation in place |
 
-Two habits make long sessions dramatically cleaner:
+Two practical habits keep long sessions clean:
 1. **Give `/compact` a focus**: Avoid running a bare `/compact`. Tell it what must survive—for example, `/compact Keep the API schema contract and the two failing unit tests`—so critical constraints do not get summarized away.
 2. **Run `/fork` before major pivots**: When you are halfway through a refactor and unsure between two designs, `/fork` a branch to test Plan B. If it does not pan out, switch right back to the original session with an untouched context.
 

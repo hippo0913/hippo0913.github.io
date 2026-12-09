@@ -58,9 +58,9 @@
       "synced_at": "2026-12-09T04:04:07Z"
     },
     "antigravity/02-agy-cli-daily-workflow.md": {
-      "source_sha256": "d18425839b4154cf5a6eb4ac52ab45ada2c5d44a9d5b12db95824e6aa32cc6a4",
-      "target_sha256": "bc58a695287cd5e28f1e1b8e004591ed0f48f94b16fa0ffaa9874d2840486a46",
-      "synced_at": "2026-12-08T06:54:48Z"
+      "source_sha256": "c9fbce46c8083ba63495565767c5eb37f86c9fb33b3d938ceaf781a401398fba",
+      "target_sha256": "fb6c83e2e32e711d65c2257b0f7cbf2c0a8b609494de1603d772eab03a9583ff",
+      "synced_at": "2026-12-09T05:04:49Z"
     },
     "antigravity/03-models-thinking-and-context-budget.md": {
       "source_sha256": "39400425598a463cde933ce06f80d2c6bceb6f0d67d31363c83e4338d5cdeccd",

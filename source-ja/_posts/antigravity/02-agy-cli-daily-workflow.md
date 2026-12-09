@@ -1,5 +1,5 @@
 ---
-title: agy CLI の日常ワークフローとよく使うコマンド
+title: "agy CLI実践：コマンド、/fork、-pヘッドレス"
 date: 2026-11-28 17:10:00
 updated: 2026-11-28 17:10:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity 実践
 series: antigravity
 series_index: 2
-description: agy CLI を毎日の主力ツールとして使いこなすための実践メモ。ログイン認証と settings.json の設定、@ と ! によるショートカット入力、頻出スラッシュコマンドとキーバインド、--mode と --effort の組み合わせ、さらに -p ヘッドレスモードによるスクリプト連携と落とし穴までを整理します。
+description: "Google Antigravity(agy CLI)実践。settings.json設定、@と!の文脈指定、/fork・/compact活用、-p JSONヘッドレスを実測解説。"
 cover: /img/antigravity/02-cli-workflow-cover.webp
 ---
 

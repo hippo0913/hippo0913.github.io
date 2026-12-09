@@ -1,5 +1,5 @@
 ---
-title: agy CLI 日常工作流與高頻指令
+title: agy CLI 實戰：高頻指令、/fork 與無頭模式
 date: 2026-11-28 17:10:00
 updated: 2026-11-28 17:10:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity 實戰
 series: antigravity
 series_index: 2
-description: 把 agy CLI 用成日常主力的實戰筆記：登入驗證與 settings.json 設定、@ 和 ! 快速輸入、高頻斜線指令與快捷鍵、--mode 與 --effort 組合，以及 -p 無頭模式串接腳本與踩坑紀錄。
+description: 把 agy CLI 用成主力終端機 Agent：實測 settings.json 設定、@ 與 ! 上下文、/fork 與 /compact 防失憶及 -p JSON 無頭模式。
 cover: /img/antigravity/02-cli-workflow-cover.webp
 ---
 
@@ -90,11 +90,11 @@ CLI 的持久化組態檔位於 `~/.gemini/antigravity-cli/settings.json`。可�
 
 挑幾個容易忽略但很順手的欄位說明一下：
 
-- **`statusLine` 與 `title`**：這兩個欄位都支援串接本機腳本。`agy` 會以節流頻率將目前工作階段的即時狀態 JSON（包含 `agent_state`、`tool_confirmation_pending`、`workspace`、`vcs.branch`、`conversation_title`、`subagents` 等）透過 `stdin` 傳給腳本。
+- `statusLine` 與 `title`：這兩個欄位都支援串接本機腳本。`agy` 會以節流頻率將目前工作階段的即時狀態 JSON（包含 `agent_state`、`tool_confirmation_pending`、`workspace`、`vcs.branch`、`conversation_title`、`subagents` 等）透過 `stdin` 傳給腳本。
   - `statusLine` 加上 `"stack_with_default": true` 可以保留官方預設那一行（顯示目前模式、模型、effort 檔位），同時在下方疊加一層自訂資訊。
   - `title` 用來動態修改終端機視窗標題。我設定了一個 `title.sh`，根據 `agent_state` 與 `tool_confirmation_pending` 在標題最前面亮不同顏色的圓點（🟢 閒置 / 🟣 執行任務 / 🟡 等待確認 / 🔴 發生錯誤），同時開四五個終端機視窗時一眼就能看出哪個卡在等待確認上。
-- **`trustedWorkspaces`**：你首次在某個目錄確認信任後，CLI 會自動把路徑附加進這個陣列，不用每次重複跳出確認視窗。
-- **`--settings` 單次暫時覆寫**：如果只想某一次啟動換個設定、又不想改動磁碟上的 `settings.json`，直接傳入 `--settings`：
+- `trustedWorkspaces`：你首次在某個目錄確認信任後，CLI 會自動把路徑附加進這個陣列，不用每次重複跳出確認視窗。
+- `--settings` 單次暫時覆寫：如果只想某一次啟動換個設定、又不想改動磁碟上的 `settings.json`，直接傳入 `--settings`：
 
 ```bash
 # 暫時切換到唯讀規劃模式，離開後不儲存
@@ -133,8 +133,8 @@ agy --settings ./ci-agy-settings.json -p "檢查目前分支變動"
 
 先釐清這兩個維度各自控管什麼：
 
-- **`--mode`（控管權限與節奏）**：控制修改檔案與執行指令時要不要停下來詢問你。進到 TUI 裡之後，隨時按 **`Shift + Tab`** 就能循環切換，不需要重啟。
-- **`--effort`（控管思考深度）**：控制模型每輪推理投入多少思考預算，共有 `low`、`medium`、`high`、`xhigh`、`max` 五個檔位（不同模型支援的檔位不同，輸入 `agy models` 可以看到帳號下所有可用模型與檔位）。在工作階段裡隨時輸入 `/effort medium` 或 `/effort high` 就能切換。
+- `--mode`（控管權限與節奏）：控制修改檔案與執行指令時要不要停下來詢問你。進到 TUI 裡之後，隨時按 **`Shift + Tab`** 就能循環切換，不需要重啟。
+- `--effort`（控管思考深度）：控制模型每輪推理投入多少思考預算，共有 `low`、`medium`、`high`、`xhigh`、`max` 五個檔位（不同模型支援的檔位不同，輸入 `agy models` 可以看到帳號下所有可用模型與檔位）。在工作階段裡隨時輸入 `/effort medium` 或 `/effort high` 就能切換。
 
 依以下路徑挑選組合，基本上不會踩空：
 
@@ -163,9 +163,9 @@ flowchart LR
 
 ### 1. `@` 和 `!`：比多打兩百字管用
 
-- **`@`（精準掛載上下文）**：輸入 `@` 會跳出自動補齊清單，支援檔案路徑、目錄、歷史工作階段、規則以及已連線的 MCP 資源。
+- `@`（精準掛載上下文）：輸入 `@` 會跳出自動補齊清單，支援檔案路徑、目錄、歷史工作階段、規則以及已連線的 MCP 資源。
   - 別說「幫我看看部落格表格樣式為什麼會斷行」，直接寫 `@source/css/table-polish.css 表格裡第一欄為什麼被拆行了`。直接定位檔案能省掉好幾輪搜尋檔案的呼叫，回應快、省 Token，也更不容易找錯位置。
-- **`!`（不切視窗跑本機指令）**：行首加上 `!` 直接在本機終端機執行 Shell 指令，例如 `!git status`、`!git diff --stat`、`!yarn build`。結果會直接印在目前輸出串流中，不用為了看一眼分支狀態特地切 tmux pane。
+- `!`（不切視窗跑本機指令）：行首加上 `!` 直接在本機終端機執行 Shell 指令，例如 `!git status`、`!git diff --stat`、`!yarn build`。結果會直接印在目前輸出串流中，不用為了看一眼分支狀態特地切 tmux pane。
 
 ### 2. 每天真正會輸入的高頻斜線指令
 
@@ -176,7 +176,7 @@ flowchart LR
 | `/plan [任務]` | — | 先探索程式碼、對齊限制條件、產生可審閱的方案書，再動手改程式碼 |
 | `/diff` | — | 開啟互動式 diff 檢視，依輪次或依未提交改動審查它改了什麼 |
 | `/compact [說明]` | — | 把前面長對話壓成一個摘要檢查點，騰出上下文視窗空間 |
-| `/rewind` | `/undo` | 對話走偏了直接回退到之前某一輪，不用從頭解釋背景 |
+| `/rewind` | `/undo` | 對話走偏了直接退回到之前某一輪，不用從頭解釋背景 |
 | `/fork` | `/branch` | 從目前節點複製出一條新工作階段，用來安全試探第二種實作方案 |
 | `/resume` | `/switch` | 開啟歷史工作階段選擇器，在目前儲存庫的歷史對話裡快速切換 |
 | `/context` | — | 查看目前上下文視窗的 Token 消耗組成，判斷是否該壓縮了 |
@@ -200,7 +200,7 @@ flowchart LR
 | `Esc` × 2 | 輸入框非串流狀態下快速清空已輸入文字 |
 | `Ctrl + G` | 呼叫外部 `$EDITOR`（Vim / VS Code）編輯多行長 Prompt |
 | `Ctrl + L` | 清空畫面並重新整理終端機顯示 |
-| `Ctrl + D` × 2 | 退出 `agy`（輸入框為空時，等同 `/exit`） |
+| `Ctrl + D` × 2 | 離開 `agy`（輸入框為空時，等同 `/exit`） |
 
 如果需要改鍵位，新增 `~/.gemini/antigravity-cli/keybindings.json`（想恢復預設直接刪掉這個檔案就行）：
 
@@ -239,14 +239,14 @@ flowchart LR
 ![agy CLI 無頭模式與 JSON Schema 實測輸出](/img/antigravity/02-agy-print-json-demo.webp)
 
 看回傳內容裡兩個特別實用的欄位：
-1. **`structured_output`**：只要傳了 `--json-schema`，驗證通過後的純物件會直接掛在 `.structured_output` 下，下游直接 `jq -r '.structured_output.xxx'` 取值，完全不用對 `.response` 做正規表達式清洗。
-2. **`conversation_id`**：無頭模式跑完同樣會把工作階段紀錄寫入磁碟。如果 CI 裡的審查腳本回報了一個奇怪的結論，直接把日誌裡的 `conversation_id` 複製下來，在本機輸入 `agy -r <conversation_id>` 就能無縫接上那次上下文繼續追問。
+1. `structured_output`：只要傳了 `--json-schema`，驗證通過後的純物件會直接掛在 `.structured_output` 下，下游直接 `jq -r '.structured_output.xxx'` 取值，完全不用對 `.response` 做正規表示式清洗。
+2. `conversation_id`：無頭模式跑完同樣會把工作階段紀錄寫入磁碟。如果 CI 裡的審查腳本回報了一個奇怪的結論，直接把日誌裡的 `conversation_id` 複製下來，在本機輸入 `agy -r <conversation_id>` 就能無縫接上那次上下文繼續追問。
 
 ### 3. 放進 CI 時必加的三個保險參數
 
 ```bash
 # 範例：在 CI 中自動檢查目前分支變動並輸出結構化風險報告
-git diff origin/main...HEAD | agy -p "審查 stdin 中的程式碼變動，列出潛在 Bug 與回歸風險" \
+git diff origin/main...HEAD | agy -p "審查 stdin 中的程式碼變動，列出潛在 Bug 與迴歸風險" \
   --model gemini-3.8-flash-medium \
   --output-format json \
   --json-schema ./scripts/review-schema.json \
@@ -256,9 +256,9 @@ git diff origin/main...HEAD | agy -p "審查 stdin 中的程式碼變動，列�
 ```
 
 這三個參數建議直接寫進腳本範本裡：
-- **`--print-timeout 90s`**：預設是 `0s`（無限等待），CI 裡不設逾時一旦網路波動或模型陷入無窮迴圈，就會白白耗光 runner 時長。
-- **`--disable-slash-commands`**：防止傳進去的 diff、日誌或 PR 描述裡恰好出現 `/xxx` 開頭的內容，被誤當成斜線指令或 Skill 展開。
-- **`--model` 明確指定輕量模型**：批次處理與 CI 例行檢查使用 Flash 或低 effort 檔位，速度與成本都更可控。
+- `--print-timeout 90s`：預設是 `0s`（無限等待），CI 裡不設逾時一旦網路波動或模型陷入無窮迴圈，就會白白耗光 runner 時長。
+- `--disable-slash-commands`：防止傳進去的 diff、日誌或 PR 描述裡恰好出現 `/xxx` 開頭的內容，被誤當成斜線指令或 Skill 展開。
+- `--model` 明確指定輕量模型：批次處理與 CI 例行檢查使用 Flash 或低 effort 檔位，速度與成本都更可控。
 
 ---
 

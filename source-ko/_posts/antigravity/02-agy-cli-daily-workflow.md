@@ -1,5 +1,5 @@
 ---
-title: agy CLI 일상 워크플로우와 핵심 명령어
+title: "agy CLI: 핵심 명령·/fork·-p 헤드리스"
 date: 2026-11-28 17:10:00
 updated: 2026-11-28 17:10:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity 실전
 series: antigravity
 series_index: 2
-description: "agy CLI를 일상 주력 도구로 활용하기 위한 실전 노트: 로그인 인증과 settings.json 설정, @와 ! 단축 입력, 자주 쓰는 슬래시 명령어와 단축키, --mode와 --effort 조합, 그리고 -p 헤드리스 모드 스크립트 연동과 시행착오 기록을 정리합니다."
+description: "Google Antigravity agy CLI 실전: settings.json 설정, @·! 컨텍스트, /fork·/compact, -p JSON 헤드리스 모드."
 cover: /img/antigravity/02-cli-workflow-cover.webp
 ---
 
@@ -90,11 +90,11 @@ CLI의 영구 설정 파일은 `~/.gemini/antigravity-cli/settings.json`에 위�
 
 놓치기 쉽지만 실무에서 아주 유용한 필드 몇 가지를 짚어 보겠습니다.
 
-- **`statusLine`과 `title`**: 두 필드 모두 로컬 스크립트 연동을 지원합니다. `agy`는 현재 세션의 실시간 상태 JSON(`agent_state`, `tool_confirmation_pending`, `workspace`, `vcs.branch`, `conversation_title`, `subagents` 등 포함)을 스로틀링 주기로 스크립트의 `stdin`에 전달합니다.
+- `statusLine`과 `title`: 두 필드 모두 로컬 스크립트 연동을 지원합니다. `agy`는 현재 세션의 실시간 상태 JSON(`agent_state`, `tool_confirmation_pending`, `workspace`, `vcs.branch`, `conversation_title`, `subagents` 등 포함)을 스로틀링 주기로 스크립트의 `stdin`에 전달합니다.
   - `statusLine`에 `"stack_with_default": true`를 추가하면 공식 기본 상태 줄(현재 모드, 모델, effort 단계 표시)을 유지하면서 그 아래에 커스텀 정보 줄을 하나 더 겹쳐 표시할 수 있습니다.
   - `title`은 터미널 창 제목을 동적으로 갱신하는 데 사용합니다. 저는 `title.sh`를 작성해 `agent_state`와 `tool_confirmation_pending` 값에 따라 창 제목 맨 앞에 상태별 색상 점(🟢 유휴 / 🟣 작업 중 / 🟡 승인 대기 / 🔴 오류)을 표시하도록 구성했습니다. 터미널 창을 서너 개 동시에 띄워 두고 작업할 때도 어느 창이 승인 대기 중인지 한눈에 파악할 수 있습니다.
-- **`trustedWorkspaces`**: 특정 디렉터리에서 처음 신뢰를 승인하면 CLI가 해당 경로를 이 배열에 자동으로 추가하므로, 이후 매번 확인 창을 다시 띄우지 않습니다.
-- **`--settings` 일회성 덮어쓰기**: 디스크의 `settings.json`은 그대로 두고 특정 실행에서만 임시로 설정을 바꾸고 싶다면 `--settings` 옵션을 전달하면 됩니다.
+- `trustedWorkspaces`: 특정 디렉터리에서 처음 신뢰를 승인하면 CLI가 해당 경로를 이 배열에 자동으로 추가하므로, 이후 매번 확인 창을 다시 띄우지 않습니다.
+- `--settings` 일회성 덮어쓰기: 디스크의 `settings.json`은 그대로 두고 특정 실행에서만 임시로 설정을 바꾸고 싶다면 `--settings` 옵션을 전달하면 됩니다.
 
 ```bash
 # 읽기 전용 계획 모드로 임시 전환, 종료 후 저장하지 않음
@@ -133,14 +133,14 @@ agy --settings ./ci-agy-settings.json -p "현재 브랜치 변경 사항 점검"
 
 먼저 두 축이 각각 무엇을 제어하는지 명확히 구분해야 합니다.
 
-- **`--mode` (권한과 실행 템포 제어)**: 파일을 수정하거나 명령을 실행할 때 사용자에게 멈춰서 확인을 받을지 결정합니다. TUI에 진입한 뒤에도 재시작 없이 **`Shift + Tab`**으로 언제든 순환 전환할 수 있습니다.
-- **`--effort` (사고 깊이 제어)**: 모델이 매 턴 추론에 투입하는 사고 예산을 `low`, `medium`, `high`, `xhigh`, `max`의 5단계로 조절합니다(모델마다 지원하는 단계가 다르며, `agy models`로 계정의 사용 가능한 모델과 단계를 확인할 수 있습니다). 세션 도중에도 `/effort medium`이나 `/effort high`로 즉시 변경할 수 있습니다.
+- `--mode`(권한과 실행 템포 제어): 파일을 수정하거나 명령을 실행할 때 사용자에게 멈춰서 확인을 받을지 결정합니다. TUI에 진입한 뒤에도 재시작 없이 **`Shift + Tab`**으로 언제든 순환 전환할 수 있습니다.
+- `--effort`(사고 깊이 제어): 모델이 매 턴 추론에 투입하는 사고 예산을 `low`, `medium`, `high`, `xhigh`, `max`의 5단계로 조절합니다(모델마다 지원하는 단계가 다르며, `agy models`로 계정의 사용 가능한 모델과 단계를 확인할 수 있습니다). 세션 도중에도 `/effort medium`이나 `/effort high`로 즉시 변경할 수 있습니다.
 
 아래 의사결정 흐름을 따라 조합을 고르면 대부분의 상황에서 무리 없이 최적의 속도와 안정성을 얻을 수 있습니다.
 
 {% mermaid %}
 flowchart LR
-    T["작업 유형"] --> P["다중 파일 / 요구 미정렬<br/>--mode plan --effort high"]
+    T["작업 유형"] --> P["다중 파일 / 방향 미확정<br/>--mode plan --effort high"]
     T --> D["복잡한 버그 진단<br/>--mode auto --effort high"]
     T --> E["파일 수정 자동, 명령 건별 승인<br/>--mode accept-edits"]
     T --> F["소규모 수정 및 즉시 테스트<br/>--mode auto --effort low"]
@@ -163,9 +163,9 @@ flowchart LR
 
 ### 1. `@`와 `!`: 설명 200자보다 훨씬 효과적인 입력
 
-- **`@` (정확한 컨텍스트 지정)**: `@`를 입력하면 자동 완성 목록이 뜨며, 파일 경로, 디렉터리, 이전 세션, Rules, 연결된 MCP 리소스를 바로 첨부할 수 있습니다.
+- `@`(정확한 컨텍스트 지정): `@`를 입력하면 자동 완성 목록이 뜨며, 파일 경로, 디렉터리, 이전 세션, Rules, 연결된 MCP 리소스를 바로 첨부할 수 있습니다.
   - "블로그 표 스타일에서 왜 줄바꿈이 생기는지 봐 줘"라고 막연히 적기보다, `@source/css/table-polish.css 표의 첫 번째 열이 왜 줄바꿈되는지 확인해 줘`처럼 파일을 직접 지정하는 편이 훨씬 낫습니다. 여러 턴에 걸친 파일 탐색 호출을 생략할 수 있어 응답이 빨라지고 토큰도 절약되며, 엉뚱한 파일을 건드릴 가능성도 줄어듭니다.
-- **`!` (창 전환 없이 로컬 명령 실행)**: 줄 맨 앞에 `!`를 붙이면 로컬 터미널에서 셸 명령을 즉시 실행할 수 있습니다(예: `!git status`, `!git diff --stat`, `!yarn build`). 결과가 현재 대화 흐름에 바로 출력되므로 브랜치 상태를 잠깐 확인하자고 tmux 분할 창(pane)을 오갈 필요가 없습니다.
+- `!`(창 전환 없이 로컬 명령 실행): 줄 맨 앞에 `!`를 붙이면 로컬 터미널에서 셸 명령을 즉시 실행할 수 있습니다(예: `!git status`, `!git diff --stat`, `!yarn build`). 결과가 현재 대화 흐름에 바로 출력되므로 브랜치 상태를 잠깐 확인하자고 tmux 분할 창(pane)을 오갈 필요가 없습니다.
 
 ### 2. 매일 실제로 자주 쓰는 슬래시 명령어
 
@@ -239,8 +239,8 @@ flowchart LR
 ![agy CLI 헤드리스 모드와 JSON Schema 실측 출력](/img/antigravity/02-agy-print-json-demo.webp)
 
 응답 본문에서 특히 유용한 두 가지 필드를 눈여겨볼 만합니다.
-1. **`structured_output`**: `--json-schema`를 전달하면 스키마 검증을 통과한 순수 객체가 `.structured_output` 아래에 바로 담깁니다. 후속 단계에서 `jq -r '.structured_output.xxx'`로 값을 꺼내면 되므로 `.response`를 정규표현식으로 정제할 필요가 전혀 없습니다.
-2. **`conversation_id`**: 헤드리스 모드로 실행한 작업도 동일하게 세션 기록이 디스크에 저장됩니다. CI 리뷰 스크립트가 의아한 결론을 냈다면 로그에서 `conversation_id`를 복사해 로컬에서 `agy -r <conversation_id>`를 실행함으로써 당시 컨텍스트를 그대로 이어받아 추가 질문을 던질 수 있습니다.
+1. `structured_output`: `--json-schema`를 전달하면 스키마 검증을 통과한 순수 객체가 `.structured_output` 아래에 바로 담깁니다. 후속 단계에서 `jq -r '.structured_output.xxx'`로 값을 꺼내면 되므로 `.response`를 정규표현식으로 정제할 필요가 전혀 없습니다.
+2. `conversation_id`: 헤드리스 모드로 실행한 작업도 동일하게 세션 기록이 디스크에 저장됩니다. CI 리뷰 스크립트가 의아한 결론을 냈다면 로그에서 `conversation_id`를 복사해 로컬에서 `agy -r <conversation_id>`를 실행함으로써 당시 컨텍스트를 그대로 이어받아 추가 질문을 던질 수 있습니다.
 
 ### 3. CI에 넣을 때 반드시 추가해야 할 세 가지 안전장치 옵션
 
@@ -256,9 +256,9 @@ git diff origin/main...HEAD | agy -p "stdin의 코드 변경 사항을 리뷰하
 ```
 
 위 세 가지 옵션은 스크립트 템플릿에 기본으로 넣어 두는 것을 권장합니다.
-- **`--print-timeout 90s`**: 기본값이 `0s`(무제한 대기)이므로, CI에서 타임아웃을 지정하지 않으면 네트워크 불안정이나 모델 루프가 발생했을 때 러너(runner) 실행 시간을 그대로 소진하게 됩니다.
-- **`--disable-slash-commands`**: 입력으로 전달된 diff, 로그, PR 설명에 우연히 `/xxx`로 시작하는 문자열이 포함되어 있더라도 슬래시 명령어나 Skill로 잘못 해석되어 확장되는 일을 방지합니다.
-- **`--model`로 경량 모델 명시**: 배치 처리나 CI 정기 점검에서는 Flash 계열이나 낮은 effort 단계를 명시해 두어야 속도와 비용을 안정적으로 통제할 수 있습니다.
+- `--print-timeout 90s`: 기본값이 `0s`(무제한 대기)이므로, CI에서 타임아웃을 지정하지 않으면 네트워크 불안정이나 모델 루프가 발생했을 때 러너(runner) 실행 시간을 그대로 소진하게 됩니다.
+- `--disable-slash-commands`: 입력으로 전달된 diff, 로그, PR 설명에 우연히 `/xxx`로 시작하는 문자열이 포함되어 있더라도 슬래시 명령어나 Skill로 잘못 해석되어 확장되는 일을 방지합니다.
+- `--model`로 경량 모델 명시: 배치 처리나 CI 정기 점검에서는 Flash 계열이나 낮은 effort 단계를 명시해 두어야 속도와 비용을 안정적으로 통제할 수 있습니다.
 
 ---
 

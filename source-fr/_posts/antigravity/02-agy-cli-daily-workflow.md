@@ -1,5 +1,5 @@
 ---
-title: "Workflow quotidien avec la CLI agy et commandes les plus fréquentes"
+title: "Google Antigravity agy CLI : commandes, /fork et mode -p"
 date: 2026-11-28 17:10:00
 updated: 2026-11-28 17:10:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Guide Pratique Antigravity
 series: antigravity
 series_index: 2
-description: "Notes pratiques pour faire de la CLI agy votre outil principal au quotidien : authentification et configuration settings.json, raccourcis @ et !, commandes slash et raccourcis clavier fréquents, combinaisons --mode et --effort, ainsi que le mode headless -p en script et les pièges rencontrés."
+description: "Faites de la CLI agy votre agent terminal principal : settings.json testé, contexte @ et !, /fork et /compact contre la dérive, et mode headless -p JSON."
 cover: /img/antigravity/02-cli-workflow-cover.webp
 ---
 

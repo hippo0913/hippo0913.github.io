@@ -1,5 +1,5 @@
 ---
-title: "Flujo diario con agy CLI y comandos de alta frecuencia"
+title: "Antigravity agy CLI: comandos, /fork y modo headless -p"
 date: 2026-11-28 17:10:00
 updated: 2026-11-28 17:10:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Guía Práctica de Antigravity
 series: antigravity
 series_index: 2
-description: "Guía práctica para usar agy CLI como herramienta principal en el día a día: autenticación y configuración de settings.json, accesos rápidos con @ y !, comandos slash y atajos de teclado frecuentes, combinaciones de --mode y --effort, además del modo headless -p para scripts y problemas reales encontrados."
+description: "Usa agy CLI como agente principal en terminal: settings.json, contexto con @ y !, /fork y /compact en sesiones largas y modo headless -p con JSON."
 cover: /img/antigravity/02-cli-workflow-cover.webp
 ---
 
@@ -90,11 +90,11 @@ A continuación se muestra mi configuración real anonimizada:
 
 Conviene destacar algunos campos fáciles de pasar por alto pero muy prácticos:
 
-- **`statusLine` y `title`**: ambos aceptan scripts locales. `agy` envía al script por `stdin`, con frecuencia regulada, un JSON con el estado en tiempo real de la sesión (incluyendo `agent_state`, `tool_confirmation_pending`, `workspace`, `vcs.branch`, `conversation_title`, `subagents`, etc.).
+- `statusLine` y `title`: ambos aceptan scripts locales. `agy` envía al script por `stdin`, con frecuencia regulada, un JSON con el estado en tiempo real de la sesión (incluyendo `agent_state`, `tool_confirmation_pending`, `workspace`, `vcs.branch`, `conversation_title`, `subagents`, etc.).
   - En `statusLine`, activar `"stack_with_default": true` mantiene la línea oficial por defecto (que muestra el modo actual, el modelo y el nivel de `effort`) y apila debajo tu propia información personalizada.
   - `title` actualiza dinámicamente el título de la ventana de terminal. Yo uso un `title.sh` que muestra un punto de color al principio del título según `agent_state` y `tool_confirmation_pending` (🟢 inactivo / 🟣 ejecutando tarea / 🟡 esperando aprobación / 🔴 error); así, cuando tengo cuatro o cinco terminales abiertas en paralelo, veo de un vistazo cuál está detenida esperando confirmación.
-- **`trustedWorkspaces`**: la primera vez que confirmas confianza en un directorio, el CLI añade automáticamente la ruta a esta lista para no volver a mostrar el aviso.
-- **Sobrescritura puntual con `--settings`**: si solo quieres cambiar la configuración para una ejecución concreta sin tocar el `settings.json` en disco, pasa `--settings`:
+- `trustedWorkspaces`: la primera vez que confirmas confianza en un directorio, el CLI añade automáticamente la ruta a esta lista para no volver a mostrar el aviso.
+- Sobrescritura puntual con `--settings`: si solo quieres cambiar la configuración para una ejecución concreta sin tocar el `settings.json` en disco, pasa `--settings`:
 
 ```bash
 # Cambiar temporalmente al modo de planificación de solo lectura sin guardar al salir
@@ -133,8 +133,8 @@ Mucha gente instala `agy` y nunca toca ni el modo ni el nivel de razonamiento: e
 
 Primero conviene tener claro qué controla cada dimensión:
 
-- **`--mode` (permisos y ritmo)**: define si el agente debe detenerse a pedirte confirmación al editar archivos o ejecutar comandos. Una vez dentro de la TUI, puedes pulsar **`Shift + Tab`** en cualquier momento para rotar de modo sin reiniciar.
-- **`--effort` (profundidad de razonamiento)**: controla el presupuesto de pensamiento por turno del modelo, con cinco niveles: `low`, `medium`, `high`, `xhigh` y `max` (los niveles disponibles varían según el modelo; ejecuta `agy models` para ver los modelos y niveles habilitados en tu cuenta). Dentro de una sesión puedes cambiarlo sobre la marcha con `/effort medium` o `/effort high`.
+- `--mode` (permisos y ritmo): define si el agente debe detenerse a pedirte confirmación al editar archivos o ejecutar comandos. Una vez dentro de la TUI, puedes pulsar **`Shift + Tab`** en cualquier momento para rotar de modo sin reiniciar.
+- `--effort` (profundidad de razonamiento): controla el presupuesto de pensamiento por turno del modelo, con cinco niveles: `low`, `medium`, `high`, `xhigh` y `max` (los niveles disponibles varían según el modelo; ejecuta `agy models` para ver los modelos y niveles habilitados en tu cuenta). Dentro de una sesión puedes cambiarlo sobre la marcha con `/effort medium` o `/effort high`.
 
 Seguir este árbol de decisión evita casi cualquier paso en falso:
 
@@ -163,9 +163,9 @@ En el uso real, el ritmo más cómodo consiste en dejar `"agentMode": "auto"` po
 
 ### 1. `@` y `!`: más eficaces que escribir doscientas palabras extra
 
-- **`@` (adjuntar contexto con precisión)**: al escribir `@` se abre un menú de autocompletado compatible con rutas de archivos, directorios, sesiones anteriores, reglas y recursos MCP conectados.
+- `@` (adjuntar contexto con precisión): al escribir `@` se abre un menú de autocompletado compatible con rutas de archivos, directorios, sesiones anteriores, reglas y recursos MCP conectados.
   - En lugar de pedir «mira por qué se parten las líneas en el estilo de las tablas del blog», escribe directamente `@source/css/table-polish.css ¿por qué se divide la línea en la primera columna de la tabla?`. Apuntar al archivo concreto ahorra varias rondas de búsqueda, acelera la respuesta, reduce el consumo de tokens y evita editar el archivo incorrecto.
-- **`!` (ejecutar comandos locales sin cambiar de ventana)**: anteponer `!` al inicio de la línea ejecuta el comando directamente en tu terminal local, como `!git status`, `!git diff --stat` o `!yarn build`. La salida aparece en el mismo flujo de conversación sin necesidad de cambiar de panel en `tmux` solo para comprobar el estado de la rama.
+- `!` (ejecutar comandos locales sin cambiar de ventana): anteponer `!` al inicio de la línea ejecuta el comando directamente en tu terminal local, como `!git status`, `!git diff --stat` o `!yarn build`. La salida aparece en el mismo flujo de conversación sin necesidad de cambiar de panel en `tmux` solo para comprobar el estado de la rama.
 
 ### 2. Comandos slash de alta frecuencia que usarás cada día
 
@@ -220,7 +220,7 @@ Ten en cuenta que tres atajos protegidos no se pueden desactivar ni reasignar: `
 
 Además de la TUI interactiva, `agy` puede ejecutarse con `-p` (`--print` / `--prompt`) como un comando Unix estándar dentro de tuberías, Git Hooks o pipelines de CI.
 
-Incluye una separación de salidas muy bien diseñada: **la respuesta final va a `stdout`, mientras que el progreso, las advertencias y los registros (logs) de diagnóstico van a `stderr`**. Así puedes canalizar `stdout` directamente a `jq` o redirigirlo a un archivo sin miedo a que se mezclen barras de progreso o mensajes auxiliares.
+Cuenta con una separación de salidas muy práctica: **la respuesta final va a `stdout`, mientras que el progreso, las advertencias y los registros (logs) de diagnóstico van a `stderr`**. Así puedes canalizar `stdout` directamente a `jq` o redirigirlo a un archivo sin miedo a que se mezclen barras de progreso o mensajes auxiliares.
 
 > El modo headless reutiliza las credenciales locales ya autenticadas; antes de ejecutar scripts en una máquina nueva o en un contenedor, debes completar una autenticación interactiva inicial o configurar `GEMINI_API_KEY`.
 
@@ -239,8 +239,8 @@ El mayor dolor de cabeza al escribir scripts automatizados es cuando el modelo �
 ![Salida real del modo headless y JSON Schema en agy CLI](/img/antigravity/02-agy-print-json-demo.webp)
 
 Fíjate en dos campos especialmente útiles de la respuesta:
-1. **`structured_output`**: en cuanto pasas `--json-schema`, el objeto validado queda directamente bajo `.structured_output`, de modo que el script posterior puede leer `jq -r '.structured_output.xxx'` sin necesidad de limpiar `.response` con expresiones regulares.
-2. **`conversation_id`**: incluso en modo headless, la sesión queda guardada en disco. Si un script de revisión en CI reporta una conclusión extraña, basta con copiar el `conversation_id` de los registros y ejecutar `agy -r <conversation_id>` localmente para retomar exactamente ese contexto y profundizar.
+1. `structured_output`: en cuanto pasas `--json-schema`, el objeto validado queda directamente bajo `.structured_output`, de modo que el script posterior puede leer `jq -r '.structured_output.xxx'` sin necesidad de limpiar `.response` con expresiones regulares.
+2. `conversation_id`: incluso en modo headless, la sesión queda guardada en disco. Si un script de revisión en CI reporta una conclusión extraña, basta con copiar el `conversation_id` de los registros y ejecutar `agy -r <conversation_id>` localmente para retomar exactamente ese contexto y profundizar.
 
 ### 3. Tres parámetros de seguridad imprescindibles en CI
 
@@ -256,9 +256,9 @@ git diff origin/main...HEAD | agy -p "Revisa los cambios de código en stdin y e
 ```
 
 Conviene incluir estos tres parámetros por defecto en cualquier plantilla de script:
-- **`--print-timeout 90s`**: el valor por defecto es `0s` (espera indefinida); si en CI no fijas un límite de tiempo, una inestabilidad de red o un bucle del modelo puede agotar todo el tiempo del runner.
-- **`--disable-slash-commands`**: evita que líneas que empiecen por `/xxx` dentro de un diff, un log o la descripción de un PR se interpreten por error como comandos slash o expansión de un Skill.
-- **Especificar un modelo ligero con `--model`**: para tareas por lotes e inspecciones en CI, elegir un modelo Flash o un nivel de `effort` bajo mantiene controlados tanto la latencia como el coste.
+- `--print-timeout 90s`: el valor por defecto es `0s` (espera indefinida); si en CI no fijas un límite de tiempo, una inestabilidad de red o un bucle del modelo puede agotar todo el tiempo del runner.
+- `--disable-slash-commands`: evita que líneas que empiecen por `/xxx` dentro de un diff, un log o la descripción de un PR se interpreten por error como comandos slash o expansión de un Skill.
+- `--model` con un modelo ligero explícito: para tareas por lotes e inspecciones en CI, elegir un modelo Flash o un nivel de `effort` bajo mantiene controlados tanto la latencia como el costo.
 
 ---
 
