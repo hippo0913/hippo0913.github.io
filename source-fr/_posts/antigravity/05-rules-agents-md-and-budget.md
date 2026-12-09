@@ -1,5 +1,5 @@
 ---
-title: "Rules : découverte hiérarchique d'AGENTS.md / GEMINI.md et budget de contexte"
+title: "Rules : AGENTS.md / GEMINI.md, découverte et budget"
 date: 2026-11-28 18:20:00
 updated: 2026-11-28 18:20:00
 tags:
@@ -10,11 +10,11 @@ categories:
   - Guide Pratique Antigravity
 series: antigravity
 series_index: 5
-description: "Aligné sur la documentation officielle rules d'Antigravity et des mesures en local : découverte ascendante d'AGENTS.md / GEMINI.md / .agents/rules/, modes de déclenchement, plafond de 24 Ko par fichier, mécanisme de dégradation du budget de 20 000 tokens et cohabitation dans un dépôt multi-outils."
+description: "Rules Antigravity : priorité AGENTS.md et .agents/rules/, déclencheurs, troncature 24 Ko, dégradation 20 000 tokens et cohabitation multi-outils."
 cover: /img/antigravity/05-rules-budget-cover.webp
 ---
 
-Lorsque l'on commence à rédiger des règles d'agent pour un projet, le premier réflexe consiste souvent à déposer un fichier `AGENTS.md` à la racine du dépôt, puis à le laisser grossir au fil du temps : conventions de style, règles Git, standards front-end, scripts de migration back-end et check-lists de mise en production finissent tous empilés dans un fichier de 500 lignes.
+Lorsque l'on commence à rédiger des règles d'agent pour un projet, le premier réflexe consiste souvent à déposer un fichier `AGENTS.md` à la racine du dépôt, puis à le laisser grossir. Conventions de style, règles Git, standards front-end, scripts de migration back-end et check-lists de mise en production finissent tous empilés dans un fichier de 500 lignes.
 
 À l'usage, deux problèmes très discrets apparaissent rapidement :
 
@@ -41,25 +41,25 @@ Antigravity ne parcourt pas l'ensemble de votre disque : il découvre les règle
 
 Quelques subtilités d'arborescence méritent une attention particulière :
 
-1. **Compatibilité des noms de répertoires** : pour la configuration au niveau du dépôt, il est recommandé d'unifier sur `.agents/`, mais le système reste rétrocompatible avec `.agent/`, `_agents/` et `_agent/` (d'anciennes documentations mentionnent encore `~/.gemini/GEMINI.md` ou `~/.gemini/AGENTS.md`, mais les versions récentes recommandent de tout regrouper sous `~/.gemini/config/`).
-2. **Remontée jusqu'à la racine du dépôt** : supposons que votre racine Git se trouve dans `repo/` et que vous lanciez `agy` depuis `repo/services/billing/`. Le système remonte depuis le répertoire de travail courant (CWD) jusqu'à la racine contenant `.git`, en collectant au passage les fichiers `AGENTS.md`, `GEMINI.md` et `.agents/rules/` présents à chaque niveau.
-3. **Empilement entre niveaux, priorité au plus proche** : les règles d'un sous-répertoire n'effacent pas celles des répertoires parents ni les règles globales ; elles s'additionnent. En cas de conflit direct entre deux règles, l'arbitrage suit cet ordre de priorité décroissant :
+1. Compatibilité des noms de répertoires — pour la configuration au niveau du dépôt, mieux vaut unifier sur `.agents/`, même si le système reste rétrocompatible avec `.agent/`, `_agents/` et `_agent/` (d'anciennes documentations mentionnent encore `~/.gemini/GEMINI.md` ou `~/.gemini/AGENTS.md`, mais les versions récentes recommandent de tout regrouper sous `~/.gemini/config/`).
+2. Remontée jusqu'à la racine du dépôt — supposons que votre racine Git se trouve dans `repo/` et que vous lanciez `agy` depuis `repo/services/billing/`. Le système remonte depuis le répertoire de travail courant (CWD) jusqu'à la racine contenant `.git`. Tous les `AGENTS.md`, `GEMINI.md` et `.agents/rules/` rencontrés à chaque niveau sont collectés au passage.
+3. Empilement entre niveaux et priorité au plus proche — les règles d'un sous-répertoire n'effacent pas celles des répertoires parents ni les règles globales ; elles s'additionnent. En cas de conflit direct entre deux règles, l'arbitrage suit cet ordre de priorité décroissant :
    1. **Hiérarchie des répertoires de l'espace de travail** (plus un répertoire est proche du CWD, plus sa priorité est élevée, en remontant jusqu'à la racine du dépôt) ;
    2. **Configuration explicite de l'espace de travail** (fichiers manifestes tels que `.agents/rules.json`, `skills.json`, `plugins.json`) ;
    3. **Découverte automatique globale** (`~/.gemini/config/`) ;
    4. **Personnalisations intégrées** (règles de plugins intégrés livrées avec le client et montées par nom) ;
    5. **Configuration explicite globale** (chemins enregistrés manuellement dans les manifestes JSON globaux).
-4. **Déduplication par chemin réel** : si un même fichier de règles est repéré par plusieurs chemins (par exemple via un lien symbolique ou en correspondant simultanément à plusieurs déclencheurs), Antigravity déduplique d'après le chemin réel résolu (`realpath`), garantissant qu'il ne sera **jamais injecté deux fois** dans un même tour de conversation.
+4. Déduplication par chemin réel. Si un même fichier de règles est repéré par plusieurs chemins (via un lien symbolique ou en correspondant simultanément à plusieurs déclencheurs), Antigravity déduplique d'après le chemin réel (`realpath`), garantissant qu'il ne sera **jamais injecté deux fois** dans un même tour de conversation.
 
 L'ensemble de la chaîne de découverte et d'injection se résume dans le diagramme suivant :
 
 {% mermaid %}
 flowchart TD
-    S["Session (CWD)"] --> W["Scan jusqu'à .git<br/>Fusion global + plugins"]
+    S["Session (CWD)"] --> W["Scan jusqu'à .git<br/>Fusion global, plugins et dédup"]
     W --> T{"Mode de déclenchement"}
     T -- "always_on" --> E["Développer @ref<br/>Tronquer > 24 Ko"]
     T -- "model_decision" --> M["Description seule"]
-    T -- "glob" --> GL["Chargé si chemin match"]
+    T -- "glob" --> GL["Chargé si glob vérifié"]
     T -- "manual" --> MN["Chargé sur mention @"]
     E --> B{"Budget 20K tokens"}
     B -- "OK" --> IN["Inclus en System Prompt"]
@@ -138,7 +138,7 @@ Les définitions des codes d'erreur API et les formats de réponse suivent stric
 
 Au chargement, le système **développe et inclut directement** le contenu du fichier cible dans la règle courante.
 
-Par ailleurs, si vos règles partagées ne vivent pas dans le répertoire par défaut `.agents/rules/` (par exemple dans `tools/agent-rules/` à la racine d'un monorepo), vous pouvez les déclarer explicitement dans `.agents/rules.json` avec la même structure de manifeste que `skills.json`, en combinant `entries`, `inherits`, `include_only` et `exclude` pour gérer l'héritage et le filtrage. Une fois que l'équipe fait `git pull`, la configuration s'applique immédiatement sans script de copie manuel.
+Par ailleurs, si vos règles partagées ne vivent pas dans le répertoire par défaut `.agents/rules/` (par exemple dans `tools/agent-rules/` à la racine d'un monorepo), vous pouvez les déclarer explicitement dans `.agents/rules.json` avec la même structure de manifeste que `skills.json`. En combinant `entries`, `inherits`, `include_only` et `exclude` pour gérer le filtrage et l'héritage, la configuration s'applique directement dès que l'équipe fait `git pull`, sans script de copie manuel.
 
 ---
 
@@ -148,9 +148,9 @@ C'est cette section qui explique vraiment pourquoi « tout entasser dans un seul
 
 ### 1. Plafond par fichier : 24 Ko (24 000 octets)
 
-- **Méthode de calcul** : la limite ne porte pas uniquement sur la taille brute du fichier `.md`, mais sur **le nombre total d'octets après développement de toutes les références `@[label](path)`**.
-- **Comportement en cas de dépassement** : au-delà de `24 000` octets, le système tronque silencieusement **à la frontière d'une ligne** ; tout ce qui suit n'entre jamais dans le contexte.
-- **Attention à l'encodage UTF-8** : les caractères multi-octets (comme les caractères CJK qui occupent 3 octets chacun en UTF-8, ou les caractères accentués sur 2 octets) consomment vite ce quota. En chinois par exemple, un fichier d'environ 7 500 à 8 000 caractères approche déjà la barre des 24 Ko ; si vous incluez en plus via `@[label](path)` un document de conception de 15 Ko, la fin de votre règle principale a toutes les chances d'être coupée.
+- La limite ne porte pas uniquement sur la taille brute du fichier `.md`, mais sur **le nombre total d'octets après développement de toutes les références `@[label](path)`**.
+- Au-delà de `24 000` octets, le système tronque silencieusement **à la frontière d'une ligne** ; tout ce qui suit n'entre jamais dans le contexte.
+- En UTF-8, les caractères multi-octets (3 octets pour un caractère CJK, 2 octets pour une lettre accentuée) consomment vite ce quota. Un fichier de 7 500 à 8 000 caractères chinois approche déjà les 24 Ko ; si vous incluez en plus via `@[label](path)` un document de conception de 15 Ko, la fin de votre règle principale a toutes les chances d'être coupée.
 
 Avant une release ou un gros commit de règles, un rapide passage à `wc -c` suffit à écarter tout risque de troncature :
 
@@ -164,9 +164,9 @@ Toutes les règles permanentes cumulées (règles globales + fichiers `AGENTS.md
 
 Trois choix d'architecture sont ici essentiels :
 
-1. **Isolation complète vis-à-vis des budgets Skills et MCP** : ces 20 000 tokens sont dédiés exclusivement aux Rules et n'entrent pas en concurrence avec les métadonnées des Skills, Workflows, Subagents ou outils MCP.
-2. **Dégradation en pointeur plutôt que suppression brutale** : lorsque le volume cumulé des règles permanentes dépasse 20 000 tokens, les règles excédentaires ne sont pas purement abandonnées ; au lieu d'être incluses intégralement en texte dans le prompt, elles sont **dégradées en simples pointeurs de chemin de fichier**. Le modèle sait que le fichier existe et peut appeler `read_file` lui-même s'il en a besoin.
-3. **Exemption des règles de plugins intégrés** : les règles livrées avec les plugins natifs du client (par exemple les règles de collaboration fournies par le plugin intégré `swarm`) ne sont pas décomptées de ces 20 000 tokens et restent toujours incluses en entier.
+1. Isolation complète vis-à-vis des budgets Skills et MCP — ces 20 000 tokens sont dédiés exclusivement aux Rules et n'entrent pas en concurrence avec les métadonnées des Skills, Workflows, Subagents ou outils MCP.
+2. Dégradation en pointeur plutôt que suppression brutale. Lorsque le volume cumulé des règles permanentes dépasse 20 000 tokens, les règles excédentaires ne sont pas supprimées : au lieu d'être incluses en texte intégral dans le prompt, elles sont **dégradées en simples pointeurs de chemin de fichier**. Le modèle sait que le fichier existe et peut appeler `read_file` lui-même s'il en a besoin.
+3. Exemption des règles de plugins intégrés — les règles livrées avec les plugins natifs du client (par exemple les règles de collaboration fournies par le plugin intégré `swarm`) ne sont pas décomptées de ces 20 000 tokens et restent toujours incluses en entier.
 
 {% note info %}
 **Même si le dépassement déclenche une dégradation plutôt qu'une perte sèche, ne comptez pas sur ce filet de sécurité.** Dès qu'une règle très fréquente est reléguée au rang de pointeur, le modèle doit décider à chaque tour s'il convient d'appeler `read_file`, ce qui ajoute un appel d'outil supplémentaire et augmente nettement le risque qu'il passe à côté sous pression. En pratique, mieux vaut maintenir **l'ensemble des règles permanentes sous les 3 000 à 5 000 tokens**, et déplacer tout le reste vers `glob`, `model_decision` ou un Skill dédié.
@@ -226,8 +226,8 @@ Voici un comparatif des trois approches les plus répandues :
 | Séparation complète | Garder `CLAUDE.md` pour Claude Code et découper les règles AGY dans `.agents/rules/*.md` | Permet d'exploiter pleinement les déclencheurs `glob` et `model_decision` par type de fichier | Si les informations générales du dépôt sont dupliquées des deux côtés, les commandes finissent par diverger |
 
 Ma pratique varie légèrement entre projets personnels et dépôts d'équipe :
-- **Projets personnels 100 % Linux/macOS** : lorsque les règles du dépôt restent simples (moins de 100 lignes), je prends `AGENTS.md` comme unique source de vérité et j'ajoute si besoin un lien symbolique vers `CLAUDE.md` ;
-- **Projets collaboratifs ou complexes** : je regroupe les conventions d'architecture ainsi que les commandes de build et de test dans `docs/agent-common.md`, je réduis `AGENTS.md` et `CLAUDE.md` à des points d'entrée de moins de 10 lignes à la racine, et je découpe toutes les règles spécialisées (front-end, back-end, migrations SQL) dans `.agents/rules/*.md` avec des déclencheurs `glob`.
+- Sur un projet personnel 100 % Linux/macOS dont les règles restent simples (moins de 100 lignes), le plus simple est de garder `AGENTS.md` comme unique source de vérité et d'ajouter si besoin un lien symbolique vers `CLAUDE.md` ;
+- Sur un projet collaboratif ou complexe, mieux vaut regrouper les conventions d'architecture ainsi que les commandes de build et de test dans `docs/agent-common.md`, et réduire `AGENTS.md` et `CLAUDE.md` à des points d'entrée de moins de 10 lignes à la racine. Toutes les règles spécialisées (front-end, back-end, migrations SQL) sont ensuite découpées dans `.agents/rules/*.md` avec des déclencheurs `glob`.
 
 ---
 
@@ -244,12 +244,13 @@ Après plusieurs mois à écrire et ajuster des règles avec `agy`, les erreurs 
 4. **Coder en dur des commandes spécifiques à un projet dans `~/.gemini/config/AGENTS.md`**
    Si vous inscrivez « lancer `yarn build` avant chaque commit » ou « exécuter tous les tests avec `pytest -n auto` » dans vos règles globales, le modèle se mettra à chercher `yarn` ou `pytest` le jour où vous travaillerez sur un service Go ou un dépôt de documentation. Les règles globales doivent se cantonner aux **habitudes de travail indépendantes du langage, du framework et du dépôt** ; les commandes concrètes appartiennent à la racine de chaque projet.
 5. **Confier uniquement à une Rule des interdictions critiques qui doivent bloquer à 100 %**
-   Par nature, une Rule reste une **contrainte souple** au niveau du prompt : lorsque le contexte s'allonge ou que la tâche se complique, il subsiste toujours un faible risque d'inattention ou d'erreur de jugement. Pour les garde-fous absolus — interdire `rm -rf`, bloquer la lecture de `~/.ssh` ou `.env`, empêcher un `git push --force` direct —, ne vous contentez pas d'ajouter dix points d'exclamation dans `AGENTS.md` : appliquez-les au niveau de l'exécution via `permissions.deny` dans `settings.json`, la sandbox terminal ou un hook `PreToolUse` dans `.agents/hooks.json`.
+   Par nature, une Rule reste une **contrainte souple** au niveau du prompt : lorsque le contexte s'allonge ou que la tâche se complique, il subsiste toujours un faible risque d'inattention ou d'erreur de jugement. Pour les garde-fous absolus — interdire `rm -rf`, bloquer la lecture de `~/.ssh` ou `.env`, empêcher un `git push --force` direct —, inutile de compter sur la discipline du modèle ou d'ajouter dix points d'exclamation dans `AGENTS.md`. Il faut les configurer au niveau de l'exécution via `permissions.deny` dans `settings.json`, la sandbox terminal ou un hook `PreToolUse` dans `.agents/hooks.json`.
 
 ---
 
 ## Navigation dans la série
 
 - Sommaire : [Google Antigravity (AGY) · Guide pratique — Sommaire](/fr/2026/11/28/antigravity/antigravity-series-index/)
+- Vue d'ensemble : [Google Antigravity (AGY) : 4 outils, architecture et guide](/fr/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
 - Article précédent : [Commandes slash de workflow : `/plan`, `/learn`, `/goal`, `/grill-me` et `/boost`](/fr/2026/11/28/antigravity/04-core-workflow-slash-commands/)
 - Article suivant : [Skills : chargement progressif via `SKILL.md` et packs de procédures personnalisés](/fr/2026/11/28/antigravity/06-skills-progressive-disclosure-and-runbooks/)

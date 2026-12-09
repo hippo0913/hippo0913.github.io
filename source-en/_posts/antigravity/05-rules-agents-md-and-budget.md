@@ -1,5 +1,5 @@
 ---
-title: "Rules: AGENTS.md / GEMINI.md Hierarchical Discovery & Context Budgets"
+title: "Antigravity Rules: AGENTS.md, GEMINI.md & Context Budget"
 date: 2026-11-28 18:20:00
 updated: 2026-11-28 18:20:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity
 series: antigravity
 series_index: 5
-description: "Aligned with the official Antigravity rules docs and local verification: AGENTS.md / GEMINI.md / .agents/rules/ upward traversal, trigger modes, the 24 KB per-file cap and 20,000-token budget fallback, plus multi-tool coexistence with CLAUDE.md."
+description: "Antigravity Rules guide: AGENTS.md and .agents/rules/ precedence, trigger modes, 24 KB truncation, 20,000-token fallback, and CLAUDE.md coexistence."
 cover: /img/antigravity/05-rules-budget-cover.webp
 ---
 
@@ -41,23 +41,23 @@ Antigravity does not scan your entire disk. It discovers rules from a fixed thre
 
 Four directory details are easy to miss:
 
-1. **Directory-name compatibility**: Use `.agents/` for repository-level configuration. The runtime also remains backward-compatible with `.agent/`, `_agents/`, and `_agent/` (older docs may still mention `~/.gemini/GEMINI.md` or `~/.gemini/AGENTS.md`, whereas newer releases consolidate global rules under `~/.gemini/config/`).
-2. **Upward traversal to the repository root**: Suppose your Git root is `repo/` and you launch `agy` inside `repo/services/billing/`. Antigravity walks upward from the current working directory (CWD) to the directory containing `.git`, collecting `AGENTS.md`, `GEMINI.md`, and `.agents/rules/` at every level along the way.
-3. **Additive layering, closer wins**: Subdirectory rules do not clear parent or global rules—they stack. Only when two rules directly conflict does the runtime break the tie using this precedence order (highest to lowest):
+1. Directory-name compatibility — use `.agents/` for repository-level configuration. The runtime also remains backward-compatible with `.agent/`, `_agents/`, and `_agent/` (older docs may still mention `~/.gemini/GEMINI.md` or `~/.gemini/AGENTS.md`, whereas newer releases consolidate global rules under `~/.gemini/config/`).
+2. Upward traversal to the repository root — suppose your Git root is `repo/` and you launch `agy` inside `repo/services/billing/`. Antigravity walks upward from the current working directory (CWD) to the directory containing `.git`, collecting `AGENTS.md`, `GEMINI.md`, and `.agents/rules/` at every level along the way.
+3. Additive layering, closer wins — subdirectory rules do not clear parent or global rules; they stack. Only when two rules directly conflict does the runtime break the tie using this precedence order (highest to lowest):
    1. **Workspace directory hierarchy** (directories closer to CWD take priority, walking upward to the repo root);
    2. **Explicit workspace manifests** (such as `.agents/rules.json`, `skills.json`, `plugins.json`);
    3. **Global auto-discovery** (`~/.gemini/config/`);
    4. **Built-in customizations** (built-in Plugin rules bundled with the client and mounted by name);
    5. **Explicit global manifests** (paths manually registered in global JSON manifests).
-4. **Deduplication by `realpath`**: If the same rule file is discovered through multiple paths (for example, via a symlink or overlapping triggers), Antigravity deduplicates by resolved real file path (`realpath`) and **never injects the same file twice** in a single turn.
+4. Deduplication by `realpath`. If the same rule file is discovered through multiple paths (for example, via a symlink or overlapping triggers), Antigravity deduplicates by resolved real file path (`realpath`) and **never injects the same file twice** in a single turn.
 
 The full discovery and injection pipeline looks like this:
 
 {% mermaid %}
 flowchart TD
-    S["Start session (CWD)"] --> W["Walk up to .git root<br/>Merge global/plugin rules"]
+    S["Start session (CWD)"] --> W["Walk up to .git root<br/>Merge global/plugin & dedupe"]
     W --> T{"Trigger mode"}
-    T -- "always_on" --> E["Expand @refs<br/>Cap 24KB at line end"]
+    T -- "always_on" --> E["Expand @refs<br/>Truncate >24KB by line"]
     T -- "model_decision" --> M["Inject description only"]
     T -- "glob" --> GL["Load on path match"]
     T -- "manual" --> MN["Load on @-mention"]
@@ -148,9 +148,9 @@ Understanding this section explains why dumping every convention into one giant 
 
 ### 1. Per-File Cap: 24 KB (24,000 bytes)
 
-- **How it is measured**: Not just the `.md` file on disk, but the **final byte count after expanding every `@[label](path)` reference**.
-- **Overflow behavior**: Past `24,000` bytes, the runtime **silently truncates at a line boundary**; everything below the cut never enters the prompt.
-- **UTF-8 / CJK note**: Each CJK character takes 3 bytes in UTF-8, so a Chinese-language rule file hits the 24 KB ceiling at roughly **7,500–8,000 characters**. Even in English, referencing a 15 KB design doc via `@[label](path)` can quietly push the bottom of your main rule file past the cutoff.
+- Measured **after expanding every `@[label](path)` reference**, not just by the raw `.md` file size on disk.
+- Past `24,000` bytes, the runtime silently truncates at a **line boundary**; everything below the cut never enters the prompt.
+- In UTF-8, each CJK character takes 3 bytes, so a pure Chinese rule file hits the 24 KB limit around **7,500–8,000 characters**. Even in English, pulling in a 15 KB design doc via `@[label](path)` can quietly clip the bottom of your main rule file.
 
 Before a release or large rule edit, a quick `wc -c` check prevents silent truncation:
 
@@ -164,9 +164,9 @@ All always-on rules combined—global rules, directory-level `AGENTS.md` / `GEMI
 
 Three architectural details matter here:
 
-1. **Fully isolated from Skills and MCP budgets**: This 20,000-token quota belongs exclusively to Rules and does not compete with metadata for Skills, Workflows, Subagents, or MCP tools.
-2. **Overflow degrades to path pointers rather than hard drops**: When always-on rules exceed 20,000 tokens, the overflow is not discarded outright. Instead, those files **degrade from full inline text into file-path pointers** in the prompt. The model sees that the rule file exists and can call `read_file` when needed.
-3. **Built-in Plugin rules are exempt**: Rules bundled with first-party client plugins (such as the collaboration rules shipped with the built-in `swarm` plugin) do not count against the 20,000-token budget and are always inlined in full.
+1. Fully isolated from Skills and MCP budgets — this 20,000-token quota belongs exclusively to Rules and does not compete with metadata for Skills, Workflows, Subagents, or MCP tools.
+2. Overflow degrades to path pointers rather than hard drops. When always-on rules exceed 20,000 tokens, the overflow is not discarded outright; instead, those files **degrade from full inline text into file-path pointers** in the prompt so the model can call `read_file` when needed.
+3. Built-in Plugin rules are exempt — rules bundled with first-party client plugins (such as the collaboration rules shipped with the built-in `swarm` plugin) do not count against the 20,000-token budget and are always inlined in full.
 
 {% note info %}
 **Graceful degradation is not a safety net you should lean on.** Once a high-frequency rule gets downgraded to a pointer, the model has to decide on every turn whether to invoke `read_file`—costing an extra tool round-trip and making it easy to miss constraints under tight execution loops. Keep **all always-on rules combined within 3,000–5,000 tokens** in practice, and move everything else into `glob`, `model_decision`, or dedicated Skills.
@@ -226,8 +226,8 @@ Here is how the three common coexistence patterns compare:
 | Full separation | Keep `CLAUDE.md` for Claude Code; split AGY rules into `.agents/rules/*.md` | Takes full advantage of `glob` and `model_decision` triggers for fine-grained loading | Shared basics like build commands drift easily if duplicated across both setups |
 
 My own rule of thumb depends on the repo:
-- **Linux/macOS personal repos**: When core repo rules stay small (under 100 lines), keep `AGENTS.md` as the single source of truth and symlink `CLAUDE.md` when needed.
-- **Team or complex repos**: Consolidate shared architecture conventions and build/test commands into `docs/agent-common.md`, keep root `AGENTS.md` and `CLAUDE.md` as thin entrypoints under 10 lines, and move fine-grained frontend, backend, and SQL migration rules into `glob`-triggered `.agents/rules/*.md` files.
+- For Linux/macOS personal repos with compact rules (under 100 lines), keep `AGENTS.md` as the single source of truth and symlink `CLAUDE.md` when needed.
+- For team or complex repos, consolidate shared architecture conventions and build/test commands into `docs/agent-common.md`, keeping root `AGENTS.md` and `CLAUDE.md` as thin entrypoints under 10 lines. Split fine-grained frontend, backend, and SQL migration rules into `glob`-triggered `.agents/rules/*.md` files.
 
 ---
 
@@ -244,12 +244,13 @@ After months of writing rules for `agy`, the mistakes that waste the most time a
 4. **Hardcoding project-specific commands in global `~/.gemini/config/AGENTS.md`**
    Putting *"always run `yarn build` before committing"* or *"run all tests with `pytest -n auto`"* in your global rules means switching to a Go service or documentation repo sends the model searching for nonexistent `yarn` or `pytest` binaries. Keep global rules strictly **language-, framework-, and repo-agnostic**, and push concrete commands down to each repository root.
 5. **Relying on Rules alone for 100%-enforced hard boundaries**
-   Rules remain prompt-layer **soft constraints**—in long contexts or complex tasks, the model can still drift or misjudge. Hard redlines like *"never run `rm -rf`,"* *"never read `~/.ssh` or `.env`,"* or *"never run `git push --force`"* cannot rely on ten exclamation marks in `AGENTS.md`. Enforce them at the execution layer using `permissions.deny` in `settings.json`, the terminal sandbox, or a `PreToolUse` hook in `.agents/hooks.json`.
+   Rules remain prompt-layer **soft constraints**—in long contexts or complex tasks, the model can still drift or misjudge. Hard redlines like *"never run `rm -rf`,"* *"never read `~/.ssh` or `.env`,"* or *"never run `git push --force`"* cannot rely on model discipline or ten exclamation marks in `AGENTS.md`. Enforce them at the execution layer using `permissions.deny` in `settings.json`, the terminal sandbox, or a `PreToolUse` hook in `.agents/hooks.json`.
 
 ---
 
 ## Series Navigation
 
 - Index: [Google Antigravity (AGY) Field Guide · Series Index](/en/2026/11/28/antigravity/antigravity-series-index/)
+- Overview: [Google Antigravity (AGY): What It Is, 4 Surfaces & Setup](/en/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
 - Previous: [Core Workflow Commands: `/plan`, `/learn`, `/goal`, `/grill-me` & `/boost`](/en/2026/11/28/antigravity/04-core-workflow-slash-commands/)
 - Next: [Skills: `SKILL.md` Progressive Disclosure & Custom Runbooks](/en/2026/11/28/antigravity/06-skills-progressive-disclosure-and-runbooks/)
