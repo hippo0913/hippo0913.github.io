@@ -251,5 +251,6 @@ wc -l -c ~/.gemini/config/AGENTS.md ./AGENTS.md ./.agents/rules/*.md 2>/dev/null
 ## 系列导航
 
 - 目录：[Google Antigravity（AGY）实战笔记 · 目录](/2026/11/28/antigravity/antigravity-series-index/)
+- 入门总览：[Google Antigravity（AGY）是什么？四入口选型、目录架构与上手指南](/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)
 - 上一篇：[核心工作流命令：`/plan`、`/learn`、`/goal`、`/grill-me` 与 `/boost`](/2026/11/28/antigravity/04-core-workflow-slash-commands/)
 - 下一篇：[Skills：`SKILL.md` 渐进加载与自定义流程包](/2026/11/28/antigravity/06-skills-progressive-disclosure-and-runbooks/)

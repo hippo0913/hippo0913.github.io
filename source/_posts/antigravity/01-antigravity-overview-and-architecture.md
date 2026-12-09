@@ -1,5 +1,5 @@
 ---
-title: Google Antigravity（AGY）是什么？上手架构、四个入口与安装避坑
+title: Google Antigravity（AGY）是什么？四入口选型、目录架构与上手指南
 date: 2026-11-28 16:10:00
 updated: 2026-11-28 16:15:00
 tags:
@@ -10,11 +10,13 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 1
-description: Google Antigravity（AGY）上手实战：理清 CLI、2.0 桌面端、IDE、Python SDK 四入口选型、.agents 目录结构与沙盒权限，附 Claude Code 对照。
+description: Google Antigravity（AGY）是 Google AI 编程 Agent：拆解 CLI、桌面端、IDE 与 SDK 四入口选型、.agents 目录及 Claude Code 对照。
 cover: /img/antigravity/01-overview-cover.webp
 ---
 
-刚开始用 **Google Antigravity（简称 AGY）**，最容易让人发懵的通常不是“怎么对话”，而是这四件事：
+**Google Antigravity（简称 AGY）**是 Google 推出的多形态 AI 编程 Agent 套件，提供 `agy` CLI、Antigravity 2.0 桌面端、Antigravity IDE 与 Python SDK 四个入口，底层共用同一套工具调用、沙盒权限和 `.agents/` 扩展体系。
+
+刚开始上手 AGY，最容易让人发懵的通常不是“怎么对话”，而是这四件事：
 
 1. 官方一口气给了四个东西（CLI、2.0 桌面端、IDE、Python SDK），日常到底该开哪个？
 2. 配置文件为什么分在 `.agents/`、`~/.gemini/config/`、`~/.gemini/antigravity-cli/` 好几个地方？
@@ -233,6 +235,12 @@ agy agents          # 看自定义 Agent 列表
 有两个刚切过来最容易踩的坑先提一句：
 1. AGY 的 Hook 输入输出 JSON 键名全是 **camelCase**（比如 `conversationId`、`transcriptPath`、`toolCall`），别按 snake_case 去取字段；
 2. 原生 Antigravity 插件的 `hooks.json` 必须直接放在插件根目录（`<plugin>/hooks.json`），放 `hooks/` 子目录里运行时不会扫到。
+
+### 新手最常问的 3 个问题
+
+- **Google Antigravity（AGY）到底是什么？** 它是 Google 的官方 AI 编程 Agent 套件，把终端 CLI、2.0 桌面端、AI-First IDE 和 Python SDK 统一在 `.agents/` 与 `~/.gemini/config/` 同一套规则和扩展机制下，支持沙盒执行、MCP、Hooks 与多 Agent 编排。
+- **四个入口第一天该装哪一个？** 日常写代码、连 SSH 或跑脚本直接装 `agy` CLI 即可；需要同时管理多个仓库和后台任务时再开 Antigravity 2.0 桌面端，两边配置完全互通，不用重复折腾。
+- **从 Claude Code 切过来要重写所有配置吗？** 不用。Rules、Skills 与 Hooks 概念一一对应，且 `agy plugin import` 支持直接导入现成的 Claude Code 插件与扩展。
 
 ---
 

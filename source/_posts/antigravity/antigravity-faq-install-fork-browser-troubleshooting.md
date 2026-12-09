@@ -203,4 +203,4 @@ agy -p "检查 git diff 中的潜在空指针风险，返回风险列表" \
 3. **查插件与 MCP 健康度**：在终端跑 `agy mcp list` 和 `agy plugin list`，确认目标服务没有被禁用或启动报错。
 4. **先看版本与变更日志**：遇到新命令或行为变化，直接跑 `agy changelog` 查看最新变动，必要时执行 `agy update` 升级到最新稳定版。
 
-这篇 FAQ 会随着 `agy` 版本演进持续维护。如果你刚上手 Antigravity，建议直接顺着 [Google Antigravity（AGY）入门到工程化 15 篇完整目录](/2026/11/28/antigravity/antigravity-series-index/) 按需查漏补缺。
+这篇 FAQ 会随着 `agy` 版本演进持续维护。如果还没理清 CLI、2.0 桌面端、IDE 和 Python SDK 四入口怎么选，可以先看 [Google Antigravity（AGY）是什么？四入口选型与目录架构](/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)，再顺着 [Google Antigravity（AGY）入门到工程化 15 篇完整目录](/2026/11/28/antigravity/antigravity-series-index/) 按需查漏补缺。

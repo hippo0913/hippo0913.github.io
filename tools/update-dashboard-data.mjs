@@ -816,6 +816,22 @@ async function main() {
       : null,
   ].filter(Boolean);
 
+  const expPath = path.join(REPO_ROOT, 'tools/optimization-experiments.json');
+  let opsLedger = {
+    updatedAt: nowCst,
+    schedule: { cron: '每周日 23:10', cooldownDays: 21, maxExistingPerWeek: 3, maxNewPostsPerWeek: 1 },
+    weeklyRuns: [],
+    experiments: [],
+    autoPosts: [],
+  };
+  if (fs.existsSync(expPath)) {
+    try {
+      opsLedger = JSON.parse(fs.readFileSync(expPath, 'utf8'));
+    } catch {
+      // Keep default empty ledger if malformed
+    }
+  }
+
   const output = {
     updatedAt: nowCst,
     capturedAt: snapshot.capturedAt || nowCst,
@@ -879,6 +895,7 @@ async function main() {
     },
     platforms,
     articles: rankedArticles,
+    ops: opsLedger,
   };
 
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });

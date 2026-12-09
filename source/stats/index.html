@@ -656,6 +656,32 @@
   .opp-title:hover { color: var(--sky); }
   .opp-advice { font-size: 12px; color: var(--muted); line-height: 1.5; }
   .empty-state { text-align: center; padding: 36px 20px; color: var(--dim); font-size: 13px; }
+  /* ===== Ops Ledger ===== */
+  .ops-banner {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    padding: 12px 14px; border-radius: 10px; margin-bottom: 14px;
+    background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.18);
+    font-size: 12.5px; color: var(--text-2); line-height: 1.55;
+  }
+  .ops-banner strong { color: #fff; }
+  .ops-list { display: flex; flex-direction: column; gap: 10px; }
+  .ops-row {
+    padding: 12px 14px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ops-row-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .ops-row-title { font-size: 13.5px; font-weight: 600; color: #fff; }
+  .ops-row-title:hover { color: var(--sky); }
+  .ops-row-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ops-diff {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    padding: 9px 11px; border-radius: 8px; background: rgba(0, 0, 0, 0.24);
+    font-size: 12px; color: var(--muted); line-height: 1.55;
+  }
+  .ops-diff b { color: var(--text); font-weight: 600; }
+  .ops-metrics { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  @media (max-width: 720px) { .ops-diff { grid-template-columns: minmax(0, 1fr); } }
   .panel { display: none; }
   .panel.active { display: block; }
   .footer {
@@ -811,7 +837,7 @@
         <div class="grid-4" style="margin-bottom:0" id="overview-series"></div>
       </div>
 
-      <div class="card">
+      <div class="card" style="margin-bottom:16px">
         <div class="card-head">
           <div>
             <div class="card-title">数据结论与优先动作</div>
@@ -819,6 +845,22 @@
           </div>
         </div>
         <div class="insights-grid" id="overview-insights"></div>
+      </div>
+
+      <!-- 后台运营与实验台账 -->
+      <div class="card" id="ops-ledger-card">
+        <div class="card-head" style="margin-bottom:12px">
+          <div>
+            <div class="card-title">后台运营与实验台账</div>
+            <div class="card-sub" id="ops-ledger-sub">每周日 23:10 自动复盘与优化 · 单页 21 天观察期 · 变差自动回滚</div>
+          </div>
+          <div class="seg-group" id="ops-tab-switch">
+            <button type="button" class="seg-btn active" data-opstab="experiments">存量优化实验 <span class="num" id="ops-exp-cnt">0</span></button>
+            <button type="button" class="seg-btn" data-opstab="autoposts">自动实测新文 <span class="num" id="ops-post-cnt">0</span></button>
+          </div>
+        </div>
+        <div class="ops-banner" id="ops-latest-banner"></div>
+        <div class="ops-list" id="ops-ledger-list"></div>
       </div>
     </section>
 
@@ -2036,15 +2078,20 @@
         <button type="button" class="btn-link" id="diag-copy-one">复制本文优化指令</button>
       </div>`;
 
+      const actionBtnLabel = diagActiveBucket === 'convert' ? '复制本文优化指令' : '复制扩量/续写指令';
+      const actionVerb = diagActiveBucket === 'convert' ? '优化' : '扩量或续写';
+      const copyBtnHtml = `<button type="button" class="btn-link" id="diag-copy-one">${actionBtnLabel}</button>`;
+      el.innerHTML = el.innerHTML.replace('<button type="button" class="btn-link" id="diag-copy-one">复制本文优化指令</button>', copyBtnHtml);
+
     const copyOneBtn = document.getElementById('diag-copy-one');
     if (copyOneBtn) {
       copyOneBtn.addEventListener('click', async () => {
-        const prompt = `请帮我优化这篇文章：\n- 标题：${it.title}\n- 链接：${it.url}\n- 当前表现：${it.sub}｜${it.badge}\n- 诊断建议：${it.advice}`;
+        const prompt = `请帮我${actionVerb}这篇文章：\n- 标题：${it.title}\n- 链接：${it.url}\n- 当前表现：${it.sub}｜${it.badge}\n- 诊断建议：${it.advice}`;
         const ok = await copyTextSafe(prompt);
-        copyOneBtn.textContent = ok ? '✓ 已复制优化指令' : '复制失败';
+        copyOneBtn.textContent = ok ? '✓ 已复制指令' : '复制失败';
         copyOneBtn.classList.toggle('ok', ok);
         setTimeout(() => {
-          copyOneBtn.textContent = '复制本文优化指令';
+          copyOneBtn.textContent = actionBtnLabel;
           copyOneBtn.classList.remove('ok');
         }, 1800);
       });
@@ -2526,6 +2573,100 @@
     }).join('');
   }
 
+  /* ===== Ops Ledger ===== */
+  let opsTabMode = 'experiments';
+  function renderOpsLedger() {
+    const ops = DATA.ops || { weeklyRuns: [], experiments: [], autoPosts: [] };
+    const runs = ops.weeklyRuns || [];
+    const exps = ops.experiments || [];
+    const posts = ops.autoPosts || [];
+    const expCntEl = document.getElementById('ops-exp-cnt');
+    const postCntEl = document.getElementById('ops-post-cnt');
+    const bannerEl = document.getElementById('ops-latest-banner');
+    const listEl = document.getElementById('ops-ledger-list');
+    if (!bannerEl || !listEl) return;
+
+    expCntEl.textContent = exps.length;
+    postCntEl.textContent = posts.length;
+
+    const latest = runs[0];
+    if (latest) {
+      const statusBadge = latest.gatesPassed === false
+        ? '<span class="tag amber">门禁拦截</span>'
+        : '<span class="tag green">检查全过已上线</span>';
+      bannerEl.innerHTML = `
+        <div><strong>最近一次运营（${esc(latest.label || latest.date)}）：</strong>优化 ${fmt((latest.optimizedIds || []).length)} 篇旧文 · 新发 ${fmt((latest.newPostIds || []).length)} 篇实测 · 复盘 ${fmt((latest.reviewedIds || []).length)} 篇</div>
+        <div class="ops-row-badges">${statusBadge}<span class="tag neutral">下次计划：每周日 23:10</span></div>`;
+    } else {
+      bannerEl.innerHTML = `
+        <div><strong>自动化运营已就绪：</strong>每周日 23:10 自动复盘 21 天到期实验、精调高曝光低点击旧文并择优实测发新文。</div>
+        <div class="ops-row-badges"><span class="tag neutral">等待首期执行</span></div>`;
+    }
+
+    const locMap = { 'zh-CN': '中文', en: '英文', es: '西语', ja: '日语', ko: '韩语', 'zh-tw': '繁中', fr: '法语' };
+    const stMap = {
+      observing: { text: '21 天观察中', cls: '' },
+      won: { text: '已验证生效', cls: 'green' },
+      neutral: { text: '效果持平', cls: 'neutral' },
+      reverted: { text: '变差已回滚', cls: 'amber' },
+    };
+
+    if (opsTabMode === 'experiments') {
+      listEl.innerHTML = exps.length
+        ? exps.map(e => {
+            const st = stMap[e.status] || { text: e.status, cls: 'neutral' };
+            const b = e.baseline || {};
+            const a = e.after || null;
+            const bf = e.before || {};
+            const af = e.afterEdit || {};
+            return `
+              <div class="ops-row">
+                <div class="ops-row-head">
+                  <a class="ops-row-title" href="${esc(e.url || '#')}" target="_blank" rel="noopener">${esc(e.title || e.slug)} ↗</a>
+                  <div class="ops-row-badges num">
+                    <span class="tag neutral">${esc(locMap[e.locale] || e.locale)}</span>
+                    <span class="tag ${st.cls}">${st.text}</span>
+                    <span class="tag neutral">${e.status === 'observing' ? `交卷：${esc(e.cooldownUntil)}` : `复盘：${esc(e.reviewedAt || e.cooldownUntil)}`}</span>
+                  </div>
+                </div>
+                <div style="font-size:12.5px;color:var(--text-2);line-height:1.6">${esc(e.humanReason || e.hypothesis || '')}${e.humanAction ? ` → ${esc(e.humanAction)}` : ''}</div>
+                ${(bf.title || af.title || bf.description || af.description) ? `
+                  <div class="ops-diff">
+                    <div><b>改前：</b>${esc(bf.title || bf.description || '—')}</div>
+                    <div><b>改后：</b>${esc(af.title || af.description || '—')}</div>
+                  </div>` : ''}
+                <div class="ops-metrics num">
+                  <span>改前基线：排名 <strong>#${esc(b.position ?? '-')}</strong> · 曝光 <strong>${fmt(b.impressions || 0)}</strong> · 点击 <strong>${fmt(b.clicks || 0)}</strong></span>
+                  ${a ? `<span>21 天后：排名 <strong>#${esc(a.position ?? '-')}</strong> · 曝光 <strong>${fmt(a.impressions || 0)}</strong> · 点击 <strong>${fmt(a.clicks || 0)}</strong></span>` : '<span>21 天后自动对比真实 Google 搜索点击与排名</span>'}
+                </div>
+              </div>`;
+          }).join('')
+        : '<div class="empty-state">暂无存量优化实验记录</div>';
+    } else {
+      listEl.innerHTML = posts.length
+        ? posts.map(p => `
+            <div class="ops-row">
+              <div class="ops-row-head">
+                <a class="ops-row-title" href="${esc(p.url || '#')}" target="_blank" rel="noopener">${esc(p.title)} ↗</a>
+                <div class="ops-row-badges num">
+                  <span class="tag green">独立审稿 ${esc(p.reviewScore ?? '-')} / 100</span>
+                  <span class="tag neutral">${esc(p.publishedAt || '')}</span>
+                </div>
+              </div>
+              <div style="font-size:12.5px;color:var(--text-2);line-height:1.6">${esc(p.humanSummary || p.topic || '')}</div>
+            </div>`).join('')
+        : '<div class="empty-state">本周聚焦首期 4 篇存量旧文优化，首篇 AI 工程实测新文将在周日 23:10 定时自动产出发车</div>';
+    }
+  }
+
+  document.querySelectorAll('#ops-tab-switch .seg-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      opsTabMode = btn.dataset.opstab;
+      document.querySelectorAll('#ops-tab-switch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderOpsLedger();
+    });
+  });
+
   /* ===== Boot ===== */
   fetch(`./data.json?t=${Date.now()}`)
     .then(r => {
@@ -2541,6 +2682,7 @@
       document.getElementById('footer-meta').textContent = `数据采集截止：${data.capturedAt || data.updatedAt}`;
 
       renderOverview();
+      renderOpsLedger();
       renderSeriesSection();
       renderArticlesTable();
       renderTraffic();

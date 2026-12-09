@@ -1,5 +1,5 @@
 ---
-title: "Guía completa de RAG: el principio técnico para darle una «memoria externa» a la IA"
+title: "Qué es RAG en IA: arquitectura, código mínimo y límites"
 date: 2026-04-07 14:05:00
 updated: 2026-11-30 21:35:00
 tags:
@@ -9,7 +9,7 @@ categories:
   - Herramientas de IA
 series: claude-code-advanced
 series_index: 11
-description: "RAG (generación aumentada por recuperación) permite que un modelo de lenguaje consulte material de referencia antes de responder. Basado en el Cookbook oficial de Anthropic, este artículo explica el funcionamiento de RAG, una implementación mínima, la optimización con Contextual Retrieval y por qué Claude Code se inclina por grep/glob más ingeniería de contexto."
+description: "Qué es RAG (generación aumentada por recuperación), cómo funciona paso a paso, código mínimo basado en el Cookbook de Anthropic y cuándo evitarlo."
 cover: /img/covers/claude-workflow.webp
 source_url: https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide
 ---

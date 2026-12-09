@@ -60,11 +60,11 @@
   - Summary: A 15-part flat field guide to Google Antigravity (AGY), aligned with the official docs and centered on agy CLI: models and context budgets, core slash commands, Rules/Skills/Hooks/MCP/Plugins customization, multi-agent workflows and Sidecars, desktop/IDE/browser integration, security sandboxes, and the Python SDK.
 - **What Is Google Antigravity (AGY)? Architecture, Four Entry Points & Setup Guide** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/01-antigravity-overview-and-architecture/
-  - ZH: https://hippo0913.com/2026/11/28/antigravity/01-antigravity-overview-and-architecture/ — Google Antigravity（AGY）是什么？上手架构、四个入口与安装避坑
+  - ZH: https://hippo0913.com/2026/11/28/antigravity/01-antigravity-overview-and-architecture/ — Google Antigravity（AGY）是什么？四入口选型、目录架构与上手指南
   - Summary: What is Google Antigravity (AGY) and how do you get started? Compare the CLI, 2.0 desktop app, IDE, and Python SDK, understand /plan, .agents and ~/.gemini directory layout, sandbox permissions, and Claude Code differences.
 - **agy CLI Install, Daily Workflow & Slash Commands (/fork, /compact, Headless -p)** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/02-agy-cli-daily-workflow/
-  - ZH: https://hippo0913.com/2026/11/28/antigravity/02-agy-cli-daily-workflow/ — agy CLI 安装、日常工作流与高频命令（含 /fork、/compact 与 -p 无头模式）
+  - ZH: https://hippo0913.com/2026/11/28/antigravity/02-agy-cli-daily-workflow/ — Google Antigravity agy CLI 实战：高频命令、/fork 与 -p 无头模式
   - Summary: Hands-on Google Antigravity (agy CLI) daily workflow: installation and login, settings.json tuning, /fork chat branching, /compact, @ and ! shortcuts, --mode/--effort presets, and headless -p scripting pitfalls.
 - **Model Selection, Thinking Levels & Context Token Management** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/03-models-thinking-and-context-budget/
@@ -106,10 +106,10 @@
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/ — Antigravity 2.0 桌面端与 Remote Control 远程控制
   - Summary: Break down the Antigravity 2.0 desktop app layout, global vs. project-level permission overrides, and how it complements agy CLI—plus hands-on Linux systemd daemon setup and troubleshooting for taking over local sessions via Remote Control.
-- **Antigravity IDE, Browser Extension & Editor Extensions Guide (agy acp & /browser)** (2026-11-28)
+- **Antigravity IDE & Browser Extension: /browser & agy acp** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/ — Antigravity IDE、浏览器扩展与主流编辑器插件指南（agy acp 与 /browser）
-  - Summary: How to use extensions and browser automation in Google Antigravity: Antigravity IDE Tab/Inline/Agent workflow, VS Code/JetBrains/Zed integration via agy acp, plus Antigravity browser extension, /browser, and Chrome DevTools MCP setup.
+  - Summary: Set up Antigravity IDE, its browser extension (/browser & Chrome DevTools MCP), and VS Code/JetBrains/Zed via agy acp with verified Linux workflows.
 - **Permissions Engine, OS Terminal Sandbox & Enterprise Policy Governance** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/ — 权限引擎、OS 终端沙盒与企业策略治理

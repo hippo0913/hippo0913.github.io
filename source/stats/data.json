@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08 22:53 CST",
+  "updatedAt": "2026-12-09 11:03 CST",
   "capturedAt": "2026-12-08T22:50:00+08:00",
   "periodLabel": "2026-11-30 ~ 2026-12-08",
   "overview": {
@@ -30,7 +30,7 @@
     "gscAvgPosition": 22.3,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 62,
+    "totalPublishedAcrossPlatforms": 65,
     "activeUsers": 5,
     "sessions": 6,
     "externalSessions": 0,
@@ -41,9 +41,87 @@
     "referralShare": 0
   },
   "deltas": {
-    "daily": null,
-    "weekly": null,
-    "historyDays": 1
+    "daily": {
+      "baseDate": "2026-12-08",
+      "label": "较 2026-12-08",
+      "totalViews": {
+        "diff": 0,
+        "pct": 0
+      },
+      "blogViews": {
+        "diff": 0,
+        "pct": 0
+      },
+      "activeUsers": {
+        "diff": 0,
+        "pct": 0
+      },
+      "gscIndexed": {
+        "diff": 0,
+        "pct": 0
+      },
+      "gscImpressions": {
+        "diff": 0,
+        "pct": 0
+      },
+      "gscClicks": {
+        "diff": 0,
+        "pct": 0
+      },
+      "totalImpressions": {
+        "diff": 0,
+        "pct": 0
+      },
+      "totalInteractions": {
+        "diff": 0,
+        "pct": 0
+      },
+      "totalPublished": {
+        "diff": 3,
+        "pct": 4.8
+      }
+    },
+    "weekly": {
+      "baseDate": "2026-12-08",
+      "label": "较 2026-12-08",
+      "totalViews": {
+        "diff": 0,
+        "pct": 0
+      },
+      "blogViews": {
+        "diff": 0,
+        "pct": 0
+      },
+      "activeUsers": {
+        "diff": 0,
+        "pct": 0
+      },
+      "gscIndexed": {
+        "diff": 0,
+        "pct": 0
+      },
+      "gscImpressions": {
+        "diff": 0,
+        "pct": 0
+      },
+      "gscClicks": {
+        "diff": 0,
+        "pct": 0
+      },
+      "totalImpressions": {
+        "diff": 0,
+        "pct": 0
+      },
+      "totalInteractions": {
+        "diff": 0,
+        "pct": 0
+      },
+      "totalPublished": {
+        "diff": 3,
+        "pct": 4.8
+      }
+    },
+    "historyDays": 2
   },
   "history": [
     {
@@ -69,6 +147,30 @@
       "comments": 3,
       "codeCopies": 0,
       "totalPublished": 62
+    },
+    {
+      "date": "2026-12-09",
+      "capturedAt": "2026-12-08T22:50:00+08:00",
+      "totalViews": 3389,
+      "blogViews": 18,
+      "zhihuViews": 2006,
+      "juejinViews": 1365,
+      "cnblogsViews": 0,
+      "activeUsers": 5,
+      "sessions": 6,
+      "referralSessions": 0,
+      "gscIndexed": 559,
+      "gscImpressions": 377,
+      "gscClicks": 4,
+      "gscAvgPosition": 22.3,
+      "totalImpressions": 27890,
+      "juejinImpressions": 27513,
+      "totalInteractions": 81,
+      "collects": 52,
+      "likes": 26,
+      "comments": 3,
+      "codeCopies": 0,
+      "totalPublished": 65
     }
   ],
   "insights": [
@@ -143,7 +245,7 @@
       "name": "Claude Code 与 AI 工具",
       "desc": "入门实践、进阶避坑与官方精读",
       "postCount": 47,
-      "publishedCount": 3,
+      "publishedCount": 4,
       "totalViews": 94,
       "zhihuViews": 34,
       "juejinViews": 60,
@@ -155,7 +257,7 @@
       "likes": 2,
       "topArticleTitle": "Claude Code 实战进阶 · 目录",
       "topArticleViews": 47,
-      "avgViewsPerPublished": 31,
+      "avgViewsPerPublished": 24,
       "collectRate": 0
     }
   ],
@@ -928,7 +1030,7 @@
       "id": "zhihu",
       "name": "知乎专栏",
       "lang": "中文",
-      "published": 26,
+      "published": 27,
       "total": 81,
       "views": 2006,
       "impressions": null,
@@ -945,7 +1047,7 @@
       "id": "juejin",
       "name": "掘金社区",
       "lang": "中文",
-      "published": 26,
+      "published": 27,
       "total": 81,
       "views": 1365,
       "impressions": 27513,
@@ -979,7 +1081,7 @@
       "id": "qiita",
       "name": "Qiita",
       "lang": "日本語",
-      "published": 3,
+      "published": 4,
       "total": 81,
       "views": 0,
       "impressions": null,
@@ -988,8 +1090,8 @@
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步",
-      "latestTitle": "Google Antigravity (AGY) vs Claude Code 実践選定とデュアルツール併用ガイド",
-      "latestUrl": "https://qiita.com/ohe009528/items/2867a559a09256eaa0fc",
+      "latestTitle": "モデル選択、Thinking Levels とコンテキストトークン管理",
+      "latestUrl": "https://qiita.com/ohe009528/items/d01a56e2b949b61bb68a",
       "highlight": "日文技术圈稳定同步中，持续积累日文外链"
     },
     {
@@ -3647,5 +3749,161 @@
       "totalImpressions": 1,
       "collectRate": 0
     }
-  ]
+  ],
+  "ops": {
+    "version": 1,
+    "updatedAt": "2026-12-09T11:05:00+08:00",
+    "schedule": {
+      "cron": "每周日 23:10",
+      "cooldownDays": 21,
+      "maxExistingPerWeek": 3,
+      "maxNewPostsPerWeek": 1
+    },
+    "weeklyRuns": [
+      {
+        "id": "run-2026-12-09",
+        "date": "2026-12-09",
+        "label": "12 月第 2 周（首期启用）",
+        "status": "ok",
+        "gatesPassed": true,
+        "optimizedIds": [
+          "exp-20261209-01",
+          "exp-20261209-02",
+          "exp-20261209-03",
+          "exp-20261209-04"
+        ],
+        "reviewedIds": [],
+        "newPostIds": [],
+        "newPostNote": "首期上线聚焦这 4 篇最高潜力的旧文转化与双轨引擎搭建；首篇全自动 AI 工程实测新文将在本周日 23:10 定时自动产出发车。",
+        "issues": []
+      }
+    ],
+    "experiments": [
+      {
+        "id": "exp-20261209-01",
+        "slug": "02-agy-cli-daily-workflow",
+        "locale": "zh-CN",
+        "filePath": "source/_posts/antigravity/02-agy-cli-daily-workflow.md",
+        "url": "https://hippo0913.com/2026/11/28/antigravity/02-agy-cli-daily-workflow/",
+        "title": "Google Antigravity agy CLI 实战：高频命令、/fork 与 -p 无头模式",
+        "startedAt": "2026-12-09",
+        "cooldownUntil": "2026-12-30",
+        "status": "observing",
+        "commitSha": "pending",
+        "before": {
+          "title": "agy CLI 安装、日常工作流与高频命令（含 /fork、/compact 与 -p 无头模式）",
+          "description": "agy CLI 主力工作流实战：涵盖 settings.json、@ 和 ! 快捷输入、/fork 与 /compact、--mode/--effort 组合及 -p 无头模式避坑。"
+        },
+        "afterEdit": {
+          "title": "Google Antigravity agy CLI 实战：高频命令、/fork 与 -p 无头模式",
+          "description": "把 agy CLI 用成主力终端 Agent：实测 settings.json 配置、@ 与 ! 上下文、/fork 与 /compact 防失忆及 -p JSON 无头模式。"
+        },
+        "baseline": {
+          "impressions": 22,
+          "clicks": 0,
+          "ctr": 0,
+          "position": 8
+        },
+        "after": null,
+        "reviewedAt": null,
+        "reviewNote": "",
+        "humanReason": "已经在 Google 第 8 名了但没人点，原因是原标题 37 字太长，核心命令后半截在搜索结果里被截断，而且少了 Google Antigravity 品牌锚点。",
+        "humanAction": "把标题精简到 27 字保住 /fork 和 -p 关键词，同时把简介改成具体实测产出。"
+      },
+      {
+        "id": "exp-20261209-02",
+        "slug": "01-antigravity-overview-and-architecture",
+        "locale": "zh-CN",
+        "filePath": "source/_posts/antigravity/01-antigravity-overview-and-architecture.md",
+        "url": "https://hippo0913.com/2026/11/28/antigravity/01-antigravity-overview-and-architecture/",
+        "title": "Google Antigravity（AGY）是什么？四入口选型、目录架构与上手指南",
+        "startedAt": "2026-12-09",
+        "cooldownUntil": "2026-12-30",
+        "status": "observing",
+        "commitSha": "pending",
+        "before": {
+          "title": "Google Antigravity（AGY）是什么？上手架构、四个入口与安装避坑",
+          "description": "Google Antigravity（AGY）上手实战：理清 CLI、2.0 桌面端、IDE、Python SDK 四入口选型、.agents 目录结构与沙盒权限，附 Claude Code 对照。"
+        },
+        "afterEdit": {
+          "title": "Google Antigravity（AGY）是什么？四入口选型、目录架构与上手指南",
+          "description": "Google Antigravity（AGY）是 Google AI 编程 Agent：拆解 CLI、桌面端、IDE 与 SDK 四入口选型、.agents 目录及 Claude Code 对照。"
+        },
+        "baseline": {
+          "impressions": 37,
+          "clicks": 0,
+          "ctr": 0,
+          "position": 12.7
+        },
+        "after": null,
+        "reviewedAt": null,
+        "reviewNote": "",
+        "humanReason": "全站 Google 曝光第一（37 次），搜索词「agy 是什么」已到第 6 名，但整页卡在第 12.7 名（第二页门槛），且开头全是反问句没给直白定义。",
+        "humanAction": "在开头补了 70 字直答定义和 3 条新手高频问答，并从两篇高权文章加了站内跳转链接帮它冲进首页。"
+      },
+      {
+        "id": "exp-20261209-03",
+        "slug": "13-ide-editor-extensions-and-browser-automation",
+        "locale": "en",
+        "filePath": "source-en/_posts/antigravity/13-ide-editor-extensions-and-browser-automation.md",
+        "url": "https://hippo0913.com/en/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/",
+        "title": "Antigravity IDE & Browser Extension: /browser & agy acp",
+        "startedAt": "2026-12-09",
+        "cooldownUntil": "2026-12-30",
+        "status": "observing",
+        "commitSha": "pending",
+        "before": {
+          "title": "Antigravity IDE, Browser Extension & Editor Extensions Guide (agy acp & /browser)",
+          "description": "How to use extensions and browser automation in Google Antigravity: Antigravity IDE Tab/Inline/Agent workflow, VS Code/JetBrains/Zed integration via agy acp, plus Antigravity browser extension, /browser, and Chrome DevTools MCP setup."
+        },
+        "afterEdit": {
+          "title": "Antigravity IDE & Browser Extension: /browser & agy acp",
+          "description": "Set up Antigravity IDE, its browser extension (/browser & Chrome DevTools MCP), and VS Code/JetBrains/Zed via agy acp with verified Linux workflows."
+        },
+        "baseline": {
+          "impressions": 27,
+          "clicks": 0,
+          "ctr": 0,
+          "position": 40.6
+        },
+        "after": null,
+        "reviewedAt": null,
+        "reviewNote": "",
+        "humanReason": "英文页靠「antigravity ide browser」已排到第 9.8 名，但原标题 82 字符、简介 232 字符，在英文搜索结果里后半截关键命令全被截掉了。",
+        "humanAction": "把英文标题压到 55 字符、简介压到 148 字符，让 Browser Extension、/browser 和 agy acp 完整露出。"
+      },
+      {
+        "id": "exp-20261209-04",
+        "slug": "what-is-rag",
+        "locale": "es",
+        "filePath": "source-es/_posts/ai-tools/what-is-rag.md",
+        "url": "https://hippo0913.com/es/2026/04/07/ai-tools/what-is-rag/",
+        "title": "Qué es RAG en IA: arquitectura, código mínimo y límites",
+        "startedAt": "2026-12-09",
+        "cooldownUntil": "2026-12-30",
+        "status": "observing",
+        "commitSha": "pending",
+        "before": {
+          "title": "Guía completa de RAG: el principio técnico para darle una «memoria externa» a la IA",
+          "description": "RAG (generación aumentada por recuperación) permite que un modelo de lenguaje consulte material de referencia antes de responder. Basado en el Cookbook oficial de Anthropic, este artículo explica el funcionamiento de RAG, una implementación mínima, la optimización con Contextual Retrieval y por qué Claude Code se inclina por grep/glob más ingeniería de contexto."
+        },
+        "afterEdit": {
+          "title": "Qué es RAG en IA: arquitectura, código mínimo y límites",
+          "description": "Qué es RAG (generación aumentada por recuperación), cómo funciona paso a paso, código mínimo basado en el Cookbook de Anthropic y cuándo evitarlo."
+        },
+        "baseline": {
+          "impressions": 9,
+          "clicks": 0,
+          "ctr": 0,
+          "position": 4.6
+        },
+        "after": null,
+        "reviewedAt": null,
+        "reviewNote": "",
+        "humanReason": "西语页在 Google 已经排到第 4.6 名，但简介写了 320 字符，搜索结果里只显示一半，核心卖点根本露不出来。",
+        "humanAction": "把西语标题压到 55 字符、简介精简到 147 字符，直白点出原理、最小代码和适用边界。"
+      }
+    ],
+    "autoPosts": []
+  }
 }

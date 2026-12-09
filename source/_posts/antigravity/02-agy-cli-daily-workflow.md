@@ -1,5 +1,5 @@
 ---
-title: agy CLI 安装、日常工作流与高频命令（含 /fork、/compact 与 -p 无头模式）
+title: Google Antigravity agy CLI 实战：高频命令、/fork 与 -p 无头模式
 date: 2026-11-28 17:10:00
 updated: 2026-11-28 17:10:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 2
-description: agy CLI 主力工作流实战：涵盖 settings.json、@ 和 ! 快捷输入、/fork 与 /compact、--mode/--effort 组合及 -p 无头模式避坑。
+description: 把 agy CLI 用成主力终端 Agent：实测 settings.json 配置、@ 与 ! 上下文、/fork 与 /compact 防失忆及 -p JSON 无头模式。
 cover: /img/antigravity/02-cli-workflow-cover.webp
 ---
 
