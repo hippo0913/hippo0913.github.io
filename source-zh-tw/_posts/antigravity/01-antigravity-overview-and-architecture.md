@@ -1,5 +1,5 @@
 ---
-title: 上手 Google Antigravity（AGY）：四個入口、目錄結構與核心機制
+title: Google Antigravity（AGY）是什麼？
 date: 2026-11-28 16:10:00
 updated: 2026-11-28 16:15:00
 tags:
@@ -10,16 +10,18 @@ categories:
   - Antigravity 實戰
 series: antigravity
 series_index: 1
-description: 上手 Google Antigravity（AGY）前先釐清的四件事：CLI/2.0/IDE/SDK 四個入口怎麼選、/plan 工作流、.agents 與 ~/.gemini 目錄結構、沙盒權限判定，附 agy 實測截圖與 Claude Code 對照表。
+description: Google Antigravity（AGY）是 AI 程式開發 Agent：解析 CLI、桌面端、IDE 與 SDK 四入口選型、.agents 目錄與 Claude Code 對照。
 cover: /img/antigravity/01-overview-cover.webp
 ---
 
-剛開始用 **Google Antigravity（簡稱 AGY）**，最容易讓人摸不著頭緒的通常不是「怎麼對話」，而是這四件事：
+**Google Antigravity（簡稱 AGY）**是 Google 推出的多形態 AI 程式開發 Agent 套件，提供 `agy` CLI、Antigravity 2.0 桌面端、Antigravity IDE 與 Python SDK 四個入口，底層共用同一套工具呼叫、沙箱權限與 `.agents/` 擴充體系。
+
+剛開始上手 AGY，最容易讓人摸不著頭緒的通常不是「怎麼對話」，而是這四件事：
 
 1. 官方一口氣給了四個產品形態（CLI、2.0 桌面端、IDE、Python SDK），日常到底該開哪個？
 2. 設定檔為什麼分散在 `.agents/`、`~/.gemini/config/`、`~/.gemini/antigravity-cli/` 好幾個地方？
 3. Rules、Skills、Hooks、MCP、Plugins 一大堆概念，第一天到底要先設定哪幾個？
-4. 執行指令時動不動提到 Sandbox（沙盒）與核准規則，它到底會攔什麼、放行什麼？
+4. 執行指令時動不動提到 Sandbox（沙箱）與核准規則，它到底會攔什麼、放行什麼？
 
 這篇把這四個問題一次釐清。不堆砌概念，只講真正用得上的結構、取捨與實測指令。
 
@@ -29,7 +31,7 @@ cover: /img/antigravity/01-overview-cover.webp
 
 ## 一、四個入口，共用同一套底層
 
-Antigravity 比較省心的一點在於，它的四個形態底下是同一套 Agent 執行核心（負責呼叫工具、管理上下文、執行沙盒、載入擴充），設定也是互通的。先看整體分層：
+Antigravity 比較省心的一點在於，它的四個形態底下是同一套 Agent 執行核心（負責呼叫工具、管理上下文、執行沙箱、載入擴充），設定也是互通的。先看整體分層：
 
 ![Google Antigravity（AGY）四層結構總覽](/img/antigravity/01-ecosystem-architecture.webp)
 
@@ -58,16 +60,16 @@ flowchart TD
     E --> P["3. /plan 規劃：輸出 Implementation Plan 文件"]
     P --> R{"4. 人工審閱方案"}
     R -- "方向不對 / 補約束" --> P
-    R -- "確認沒問題" --> X["5. 執行：改程式碼 + 沙盒裡跑指令"]
+    R -- "確認沒問題" --> X["5. 執行：改程式碼 + 沙箱裡跑指令"]
     X --> V{"6. 本機驗證：跑單元測試 / 建置 / 看頁面"}
-    V -- "有報錯，繼續修" --> X
+    V -- "有錯誤，繼續修" --> X
     V -- "驗證通過" --> W["7. 輸出 Walkthrough 總結"]
 {% endmermaid %}
 
 實際用下來，有兩個習慣比寫長 Prompt 管用得多：
 
 1. **改動超過 3 個檔案，先輸入 `/plan`**：讓它把打算動哪些檔案、怎麼改、怎麼驗證先寫出來。方案裡改一句話，比還原一大堆程式碼省事十倍。
-2. **明確告訴它「跑什麼指令算過」**：例如「改完跑 `pytest tests/api/`」或「跑 `yarn build` 確認沒報錯」。只要有本機可執行的驗證指令，Agent 自己就能把大部分常見語法錯誤與回歸問題自行修到好。
+2. **明確告訴它「跑什麼指令算過」**：例如「改完跑 `pytest tests/api/`」或「跑 `yarn build` 確認沒出錯」。只要有本機可執行的驗證指令，Agent 自己就能把大部分常見語法錯誤與回歸問題自行修到好。
 
 ---
 
@@ -79,14 +81,14 @@ flowchart TD
 - **本機全域（所有專案共用）**：`~/.gemini/config/`（放全域 Rules、Skills、Hooks、MCP、Plugins）。
 - **CLI 自身設定**：`~/.gemini/antigravity-cli/settings.json`（模型、權限、終端機行為等）。
 
-同名組態發生衝突時，優先順序是：**目前專案目錄 > 專案 `skills.json`/`plugins.json` 明確宣告 > 本機全域 `~/.gemini/config/` > 內建預設**。
+同名設定發生衝突時，優先順序是：**目前專案目錄 > 專案 `skills.json`/`plugins.json` 明確宣告 > 本機全域 `~/.gemini/config/` > 內建預設**。
 
 ### 六種擴充機制，不用一開始全設定
 
 | 機制 | 放哪 / 檔名 | 什麼時候載入 | 實際用途 |
 | :--- | :--- | :--- | :--- |
-| **Rules** | `AGENTS.md` / `GEMINI.md` | 自動探索；單檔上限 `24 KB`，共享 `20,000 tokens` 預算（超限自動降級成路徑指標按需讀取） | 寫專案目錄說明、程式碼風格、溝通語言、禁止踩的紅線 |
-| **Skills** | `.agents/skills/<name>/SKILL.md` | **按需載入**（平時只放名稱與一句簡介，命中場景才讀全文與 `scripts/`） | 封裝固定 SOP，例如發版檢查、寫單元測試、提 PR |
+| **Rules** | `AGENTS.md` / `GEMINI.md` | 自動探索；單檔上限 `24 KB`，共享 `20,000 tokens` 預算（超限自動降級成路徑指標依需求讀取） | 寫專案目錄說明、程式碼風格、溝通語言、禁止踩的紅線 |
+| **Skills** | `.agents/skills/<name>/SKILL.md` | **依需求載入**（平時只放名稱與一句簡介，命中場景才讀全文與 `scripts/`） | 封裝固定 SOP，例如發版檢查、寫單元測試、提 PR |
 | **Hooks** | `.agents/hooks.json` | 在 6 個生命週期節點由程式碼強制執行（`SessionStart` / `PreToolUse` / `PostToolUse` / `PreInvocation` / `PostInvocation` / `Stop`） | 攔截危險指令、改完程式碼自動跑 lint、改寫工具參數（`overwrite`） |
 | **MCP** | `mcp_config.json` | 工作階段啟動時連線服務，支援本機 **Stdio** 與遠端 **Streamable HTTP** | 串接資料庫、Jira、Chrome DevTools、內部 API |
 | **Plugins** | `.agents/plugins/<name>/plugin.json` | 啟用外掛時整包載入 | 把上面四樣打成一個套件，跨專案 / 跨團隊分發 |
@@ -116,13 +118,13 @@ flowchart LR
 
 ---
 
-## 四、沙盒與權限：怎麼防止它亂搞，又不至於天天點確認
+## 四、沙箱與權限：怎麼防止它亂搞，又不至於天天點確認
 
 讓 Agent 自己跑 Shell 指令，最容易讓人兩難的是兩件事：
-- 全放開，怕它順手 `rm -rf` 或改了專案外的設定；
-- 每次都跳視窗確認，它每跑一句 `ls`、`git status` 都要你按 Enter，煩到不想用。
+- 全部放行，怕它順手 `rm -rf` 或改了專案外的設定；
+- 每次都跳出視窗確認，它每跑一句 `ls`、`git status` 都要你按 Enter，煩到不想用。
 
-Antigravity 的解法分三層：先過 `PreToolUse` Hook（如果有設定），再過權限規則引擎（優先順序嚴格為 **`Deny > Ask > Allow`**），最後把指令丟進作業系統原生的 **Terminal Sandbox**（Linux 用 Kernel Namespaces，macOS 用 Seatbelt `sandbox-exec`）——沙盒裡只能動目前工作區和暫存快取，預設斷網，所以安全指令可以直接自動跑完，不打擾你；只有需要出沙盒（例如連網安裝套件、SSH 推送、改工作區外檔案）時才跳出視窗問你。
+Antigravity 的解法分三層：先過 `PreToolUse` Hook（如果有設定），再過權限規則引擎（優先順序嚴格為 **`Deny > Ask > Allow`**），最後把指令丟進作業系統原生的 **Terminal Sandbox**（Linux 用 Kernel Namespaces，macOS 用 Seatbelt `sandbox-exec`）——沙箱裡只能動目前工作區和暫存快取，預設斷網，所以安全指令可以直接自動跑完，不打擾你；只有需要出沙箱（例如連網安裝套件、SSH 推送、改工作區外檔案）時才跳出視窗問你。
 
 一次指令從模型發起到執行，走的執行流程如下：
 
@@ -141,10 +143,10 @@ sequenceDiagram
         H->>P: 驗證指令、路徑與網路策略
         alt 命中 Deny
             P-->>M: 拒絕執行
-        else 命中 Allow 或沙盒內自動放行
-            P->>S: 在隔離沙盒裡執行指令
+        else 命中 Allow 或沙箱內自動放行
+            P->>S: 在隔離沙箱裡執行指令
             S-->>M: 回傳輸出與結束代碼
-        else 命中 Ask 或需要沙盒外權限
+        else 命中 Ask 或需要沙箱外權限
             P->>U: 跳出核准提示（可依指令前綴 Always Allow）
             U-->>P: 核准 / 拒絕
             P-->>M: 執行或回傳拒絕
@@ -152,7 +154,7 @@ sequenceDiagram
     end
 {% endmermaid %}
 
-預設模式有四檔：**Default**（預設推薦：沙盒內自動跑，出沙盒詢問）、**Auto**（常見可逆指令沙盒外也自動放行）、**Request Review**（關沙盒、逐條確認）、**Turbo**（全放行）。全域設成 Default，再針對個別信任儲存庫單獨覆寫，用起來最順手。
+預設模式有四種：**Default**（預設推薦：沙箱內自動跑，出沙箱詢問）、**Auto**（常見可逆指令沙箱外也自動放行）、**Request Review**（關沙箱、逐條確認）、**Turbo**（全放行）。全域設成 Default，再針對個別信任儲存庫單獨覆寫，用起來最順手。
 
 ---
 
@@ -173,10 +175,10 @@ agy
 # 繼續上一次對話（--continue 的縮寫）
 agy -c
 
-# 按工作階段 ID 恢復歷史對話
+# 依工作階段 ID 恢復歷史對話
 agy -r <conversation-id>
 
-# 啟動直接進規劃模式，把推理層級調高
+# 啟動直接進入規劃模式，把推理層級調高
 agy --mode plan --effort high
 
 # 順手把關聯儲存庫也掛進上下文（可以寫多個）
@@ -186,29 +188,29 @@ agy --add-dir ../shared-proto
 ### 2. 寫腳本或接進 CI（非互動模式）
 
 ```bash
-# 單次跑完直接輸出結果，不進互動介面
+# 單次跑完直接輸出結果，不進入互動介面
 agy -p "檢查目前分支相對於 main 的改動，列出可能的回歸風險"
 
-# 強制按 JSON Schema 回傳，方便後面用 jq 或腳本解析
-agy -p "檢查 package.json 相依風險" \
+# 強制依 JSON Schema 回傳，方便後面用 jq 或腳本解析
+agy -p "檢查 package.json 相依套件風險" \
   --output-format json \
   --json-schema ./audit-schema.json
 ```
 
 ### 3. 進到 TUI 裡最順手的幾個按鍵 / 斜線指令
 
-- **`@`**：補全檔案路徑、目錄、歷史工作階段、規則或 MCP 工具。直接 `@src/router.ts` 比複製貼上省 Token 也準確得多。
-- **`!`**：開頭加 `!` 直接跑本機指令（例如 `!git status`），不用切視窗。
-- **`/plan`**：先出方案文件，你看完點核准再動手改程式碼。
-- **`/diff`**：在終端機裡直接看改動對比。
-- **`/compact`**：工作階段聊長了主動壓縮一下上下文。
-- **`/rewind` / `/fork`**：走偏了直接回退，或從目前節點分叉出新工作階段試另一種方案。
+- `@`：補全檔案路徑、目錄、歷史工作階段、規則或 MCP 工具。直接 `@src/router.ts` 比複製貼上省 Token 也準確得多。
+- `!`：開頭加 `!` 直接跑本機指令（例如 `!git status`），不用切換視窗。
+- `/plan`：先出方案文件，你看完點選核准再動手改程式碼。
+- `/diff`：在終端機裡直接看改動差異。
+- `/compact`：工作階段聊長了主動壓縮一下上下文。
+- `/rewind` / `/fork`：走偏了直接回退，或從目前節點分叉出新工作階段試另一種方案。
 
 ### 4. 管理擴充的子指令
 
 ```bash
-agy mcp list        # 看目前連了哪些 MCP 服務
-agy plugin list     # 看已裝外掛與啟停狀態
+agy mcp list        # 查看目前連線了哪些 MCP 服務
+agy plugin list     # 查看已安裝外掛與啟停狀態
 agy models          # 查看可用模型
 agy agents          # 查看自訂 Agent 清單
 ```
@@ -223,8 +225,8 @@ agy agents          # 查看自訂 Agent 清單
 | :--- | :--- | :--- | :--- |
 | 專案規則 | `CLAUDE.md` | `AGENTS.md` / `GEMINI.md` | AGY 從目前目錄一路向上合併，且規則有獨立 20k Token 預算 |
 | 專案客製化目錄 | `.claude/` | `.agents/`（相容 `.agent/`） | Rules / Skills / Hooks / Plugins 全放裡面 |
-| 全域組態 | `~/.claude/` | `~/.gemini/config/`（擴充）<br/>`~/.gemini/antigravity-cli/`（CLI） | 擴充目錄在 CLI / 2.0 / IDE 之間共用 |
-| Skills | `.claude/skills/*/SKILL.md` | `.agents/skills/*/SKILL.md` | 寫法幾乎一致，都是漸進式按需載入 |
+| 全域設定 | `~/.claude/` | `~/.gemini/config/`（擴充）<br/>`~/.gemini/antigravity-cli/`（CLI） | 擴充目錄在 CLI / 2.0 / IDE 之間共用 |
+| Skills | `.claude/skills/*/SKILL.md` | `.agents/skills/*/SKILL.md` | 寫法幾乎一致，都是漸進式依需求載入 |
 | Hooks | 在 `.claude/settings.json` 裡設定 | `.agents/hooks.json` | AGY 多了 `PreInvocation` / `PostInvocation` 與參數 `overwrite` |
 | MCP 設定 | `.mcp.json` / `settings.json` | `~/.gemini/config/mcp_config.json` 或放外掛裡 | 支援 Stdio 與 Streamable HTTP（不支援舊版獨立 SSE） |
 | 外掛相容 | `.claude-plugin/plugin.json` | `plugins/<name>/plugin.json` | **`agy plugin import`（本機遷移）與 `install`（市集 / 儲存庫安裝）支援匯入 Claude Code 擴充** |
@@ -233,6 +235,12 @@ agy agents          # 查看自訂 Agent 清單
 有兩個剛切過來最容易踩的坑先提一下：
 1. AGY 的 Hook 輸入輸出 JSON 鍵名全是 **camelCase**（例如 `conversationId`、`transcriptPath`、`toolCall`），別依 snake_case 去取欄位；
 2. 原生 Antigravity 外掛的 `hooks.json` 必須直接放在外掛根目錄（`<plugin>/hooks.json`），放 `hooks/` 子目錄裡執行期不會掃描到。
+
+### 新手最常問的 3 個問題
+
+- **Google Antigravity（AGY）到底是什麼？** 它是 Google 官方推出的 AI 程式開發 Agent 套件，將終端機 CLI、2.0 桌面端、AI-First IDE 與 Python SDK 統一在 `.agents/` 與 `~/.gemini/config/` 同一套規則與擴充機制下，支援沙箱執行、MCP、Hooks 與多 Agent 編排。
+- **四個入口第一天該裝哪一個？** 日常寫程式碼、連 SSH 或跑腳本直接裝 `agy` CLI 即可；需要同時管理多個儲存庫與背景任務時再開 Antigravity 2.0 桌面端，兩邊設定完全互通，不用重複折騰。
+- **從 Claude Code 切過來要重寫所有設定嗎？** 不用。Rules、Skills 與 Hooks 概念一一對應，且 `agy plugin import` 支援直接匯入現成的 Claude Code 外掛與擴充。
 
 ---
 

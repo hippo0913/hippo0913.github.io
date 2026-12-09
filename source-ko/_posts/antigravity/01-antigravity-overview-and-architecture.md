@@ -1,5 +1,5 @@
 ---
-title: "Google Antigravity (AGY) 입문: 4가지 진입점, 디렉터리 구조 및 핵심 메커니즘"
+title: "Google Antigravity란? AGY 가이드"
 date: 2026-11-28 16:10:00
 updated: 2026-11-28 16:15:00
 tags:
@@ -10,16 +10,18 @@ categories:
   - Antigravity 실전
 series: antigravity
 series_index: 1
-description: "Google Antigravity (AGY) 입문 전 반드시 정리해야 할 네 가지: CLI·2.0·IDE·SDK 4가지 진입점 선택 기준, /plan 워크플로우, .agents와 ~/.gemini 디렉터리 구조, 샌드박스 권한 판별을 정리하고 agy 실측 캡처와 Claude Code 비교표를 함께 수록했습니다."
+description: "Google Antigravity(AGY)는 Google AI 코딩 Agent입니다. CLI·데스크톱·IDE·SDK 선택, .agents 구조·Claude Code 비교."
 cover: /img/antigravity/01-overview-cover.webp
 ---
 
-**Google Antigravity(약칭 AGY)**를 처음 쓰기 시작할 때 가장 혼란스러운 부분은 보통 "어떻게 대화할 것인가"가 아니라 다음 네 가지입니다.
+**Google Antigravity(약칭 AGY)**는 Google이 출시한 멀티 폼팩터 AI 코딩 Agent 제품군으로, `agy` CLI, Antigravity 2.0 데스크톱 앱, Antigravity IDE, Python SDK 네 가지 진입점을 제공하며 모두 동일한 도구 호출, 샌드박스 권한 및 `.agents/` 확장 체계를 공유합니다.
 
-1. 공식에서 CLI, 2.0 데스크톱 앱, IDE, Python SDK 네 가지를 한꺼번에 제공하는데, 일상 작업에서는 무엇을 선택해야 하는지
-2. 설정 파일이 왜 `.agents/`, `~/.gemini/config/`, `~/.gemini/antigravity-cli/` 여러 경로에 나뉘어 있는지
-3. Rules, Skills, Hooks, MCP, Plugins처럼 개념이 많은데, 첫날에는 어떤 것부터 설정해야 하는지
-4. 명령어를 실행할 때마다 등장하는 Sandbox(샌드박스)와 승인 규칙이 정확히 무엇을 차단하고 무엇을 허용하는지
+AGY를 처음 쓰기 시작할 때 가장 혼란스러운 부분은 보통 "어떻게 대화할 것인가"가 아니라 다음 네 가지입니다.
+
+1. 공식에서 CLI, 2.0 데스크톱 앱, IDE, Python SDK 네 가지를 한꺼번에 제공하는데, 일상 작업에서는 어떤 것을 써야 할까요?
+2. 설정 파일은 왜 `.agents/`, `~/.gemini/config/`, `~/.gemini/antigravity-cli/` 여러 경로에 나뉘어 있을까요?
+3. Rules, Skills, Hooks, MCP, Plugins처럼 개념이 많은데, 첫날에는 무엇부터 설정해야 할까요?
+4. 명령어를 실행할 때마다 등장하는 Sandbox(샌드박스)와 승인 규칙은 정확히 무엇을 차단하고 무엇을 허용할까요?
 
 이 글에서는 이 네 가지 문제를 한 번에 정리합니다. 불필요한 개념 나열을 줄이고, 실무에서 바로 쓰이는 구조와 선택 기준, 그리고 실제 검증한 명령어 중심으로 설명합니다.
 
@@ -197,12 +199,12 @@ agy -p "package.json 의존성 리스크 점검" \
 
 ### 3. TUI에서 가장 유용한 단축 입력 및 슬래시 명령어
 
-- **`@`**: 파일 경로, 디렉터리, 이전 세션, 규칙 또는 MCP 도구를 자동 완성합니다. 코드를 복사·붙여넣기하는 대신 `@src/router.ts`로 직접 참조하면 토큰도 절약되고 정확도도 훨씬 높습니다.
-- **`!`**: 맨 앞에 `!`를 붙여 로컬 명령어(예: `!git status`)를 바로 실행합니다. 별도 창으로 전환할 필요가 없습니다.
-- **`/plan`**: 설계 문서를 먼저 출력하고, 사용자가 검토 후 승인해야 코드 수정에 착수합니다.
-- **`/diff`**: 터미널 안에서 변경된 코드 diff를 바로 확인합니다.
-- **`/compact`**: 대화가 길어졌을 때 컨텍스트를 능동적으로 압축합니다.
-- **`/rewind` / `/fork`**: 방향이 어긋났을 때 이전 지점으로 되돌리거나, 현재 시점에서 새 세션으로 분기해 다른 접근법을 시험해 볼 수 있습니다.
+- `@`: 파일 경로, 디렉터리, 이전 세션, 규칙 또는 MCP 도구를 자동 완성합니다. 코드를 복사·붙여넣기하는 대신 `@src/router.ts`로 직접 참조하면 토큰도 절약되고 정확도도 훨씬 높습니다.
+- `!`: 맨 앞에 `!`를 붙여 로컬 명령어(예: `!git status`)를 바로 실행합니다. 별도 창으로 전환할 필요가 없습니다.
+- `/plan`: 설계 문서를 먼저 출력하고, 사용자가 검토 후 승인해야 코드 수정에 착수합니다.
+- `/diff`: 터미널 안에서 변경된 코드 diff를 바로 확인합니다.
+- `/compact`: 대화가 길어졌을 때 컨텍스트를 능동적으로 압축합니다.
+- `/rewind` / `/fork`: 방향이 어긋났을 때 이전 지점으로 되돌리거나, 현재 시점에서 새 세션으로 분기해 다른 접근법을 시험해 볼 수 있습니다.
 
 ### 4. 확장 관리 서브커맨드
 
@@ -230,9 +232,15 @@ agy agents          # 커스텀 Agent 목록 확인
 | 플러그인 호환성 | `.claude-plugin/plugin.json` | `plugins/<name>/plugin.json` | **`agy plugin import`(로컬 마이그레이션) 및 `install`(마켓플레이스/저장소 설치)로 Claude Code 확장 가져오기를 지원합니다** |
 | 멀티 Agent | Subagents / Teams | Subagents + `/swarm` + `run_workflow` | `inherit`/`branch`/`share` 워크스페이스 모드와 Python 오케스트레이션 스크립트를 네이티브로 지원합니다 |
 
-전환 초기에 가장 자주 겪는 두 가지 함정(시행착오)을 미리 짚어 둡니다.
+전환 초기에 가장 자주 겪는 두 가지 시행착오를 미리 짚어 둡니다.
 1. AGY Hook의 입출력 JSON 키 이름은 모두 **camelCase**(예: `conversationId`, `transcriptPath`, `toolCall`)이므로 snake_case로 필드를 파싱하지 않도록 주의해야 합니다.
 2. 네이티브 Antigravity 플러그인의 `hooks.json`은 반드시 플러그인 루트 디렉터리(`<plugin>/hooks.json`)에 직접 배치해야 합니다. `hooks/` 하위 디렉터리에 두면 런타임에서 인식하지 못합니다.
+
+### 입문자가 가장 자주 묻는 질문 3가지
+
+- **Google Antigravity(AGY)는 정확히 무엇인가요?** Google의 공식 AI 코딩 Agent 제품군입니다. 터미널 CLI, 2.0 데스크톱 앱, AI-First IDE, Python SDK를 `.agents/`와 `~/.gemini/config/` 기반의 동일한 규칙·확장 체계로 통합했으며, 샌드박스 실행, MCP, Hooks, 멀티 Agent 오케스트레이션을 지원합니다.
+- **네 가지 진입점 중 첫날에는 무엇을 설치해야 하나요?** 일상 코딩, SSH 원격 작업, 스크립트 실행에는 `agy` CLI만 설치하면 충분합니다. 여러 저장소와 백그라운드 작업을 동시에 관리할 필요가 생겼을 때 Antigravity 2.0 데스크톱 앱을 추가하면 되며, 두 환경의 설정은 완전히 호환되므로 중복 구성할 필요가 없습니다.
+- **Claude Code에서 넘어올 때 설정을 전부 새로 작성해야 하나요?** 아닙니다. Rules, Skills, Hooks 개념이 1:1로 대응되며, `agy plugin import`로 기존 Claude Code 플러그인과 확장을 바로 가져올 수 있습니다.
 
 ---
 

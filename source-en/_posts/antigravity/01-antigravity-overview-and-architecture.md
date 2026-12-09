@@ -1,5 +1,5 @@
 ---
-title: "What Is Google Antigravity (AGY)? Architecture, Four Entry Points & Setup Guide"
+title: "Google Antigravity (AGY): What It Is, 4 Surfaces & Setup"
 date: 2026-11-28 16:10:00
 updated: 2026-11-28 16:15:00
 tags:
@@ -10,11 +10,13 @@ categories:
   - Antigravity
 series: antigravity
 series_index: 1
-description: "What is Google Antigravity (AGY) and how do you get started? Compare the CLI, 2.0 desktop app, IDE, and Python SDK, understand /plan, .agents and ~/.gemini directory layout, sandbox permissions, and Claude Code differences."
+description: "Google Antigravity (AGY) is Google's AI coding agent: choose between CLI, desktop, IDE, and SDK, learn the .agents layout, and compare Claude Code."
 cover: /img/antigravity/01-overview-cover.webp
 ---
 
-When you start using **Google Antigravity (AGY)**, the hardest part is rarely figuring out how to chat with it. It is usually these four questions:
+**Google Antigravity (AGY)** is Google's multi-surface AI coding agent suite. It ships four entry points—the `agy` CLI, Antigravity 2.0 desktop app, Antigravity IDE, and Python SDK—all backed by the same tool-calling runtime, sandbox permissions, and `.agents/` extension system.
+
+When you first pick up AGY, the confusing part is rarely how to prompt it. It is usually these four questions:
 
 1. Google ships four surfaces at once (CLI, 2.0 desktop app, IDE, and Python SDK)—which one should you actually open every day?
 2. Why are config files split across `.agents/`, `~/.gemini/config/`, and `~/.gemini/antigravity-cli/`?
@@ -29,7 +31,7 @@ This guide answers all four up front—skipping abstract theory in favor of the 
 
 ## 1. Four Entry Points, One Shared Core
 
-One of Antigravity's best design choices is that all four surfaces run on the same Agent execution core (handling tool calls, context budgets, sandboxing, and extension loading) and share the same configuration. Here is the high-level architecture:
+One of Antigravity's best design choices is that all four surfaces run on the same Agent execution core (handling tool calls, context management, sandboxing, and extension loading) and share the same configuration. Here is the high-level architecture:
 
 ![Google Antigravity (AGY) four-layer architecture overview](/img/antigravity/01-ecosystem-architecture.webp)
 
@@ -54,14 +56,14 @@ Antigravity breaks complex tasks into four phases—**Explore → Plan → Execu
 
 {% mermaid %}
 flowchart TD
-    U["1. Submit Request"] --> E["2. Explore: Read code and config before editing"]
-    E --> P["3. /plan: Produce Implementation Plan artifact"]
-    P --> R{"4. Human Review"}
-    R -- "Wrong direction / add constraints" --> P
-    R -- "Approved" --> X["5. Execute: Edit code + run sandboxed commands"]
-    X --> V{"6. Local Verify: Run tests / build / inspect UI"}
-    V -- "Errors found, fix" --> X
-    V -- "Passed" --> W["7. Output Walkthrough Summary"]
+    U["1. Submit request"] --> E["2. Explore code & config"]
+    E --> P["3. /plan: write plan doc"]
+    P --> R{"4. Review plan"}
+    R -- "Revise / add constraints" --> P
+    R -- "Approved" --> X["5. Edit & run in sandbox"]
+    X --> V{"6. Run tests & build"}
+    V -- "Fix errors" --> X
+    V -- "Passed" --> W["7. Write walkthrough"]
 {% endmermaid %}
 
 In practice, two habits pay off far more than writing longer prompts:
@@ -195,14 +197,14 @@ agy -p "Audit dependency risks in package.json" \
   --json-schema ./audit-schema.json
 ```
 
-### 3. High-Leverage TUI Shortcuts & Slash Commands
+### 3. Everyday TUI Shortcuts & Slash Commands
 
-- **`@`**: Autocomplete file paths, directories, past conversations, rules, or MCP tools. Writing `@src/router.ts` uses fewer tokens and is far more reliable than copy-pasting code.
-- **`!`**: Prefix a line with `!` to run a local shell command inline (such as `!git status`) without leaving the TUI.
-- **`/plan`**: Generate an implementation plan artifact first and wait for your approval before editing files.
-- **`/diff`**: Inspect the current diff directly in the terminal.
-- **`/compact`**: Manually compress conversation history once a session grows long.
-- **`/rewind` / `/fork`**: Roll back a misguided turn, or branch a new session from the current point to test an alternative approach.
+- `@`: Autocomplete file paths, directories, past conversations, rules, or MCP tools. Writing `@src/router.ts` uses fewer tokens and is far more reliable than copy-pasting code.
+- `!`: Prefix a line with `!` to run a local shell command inline (such as `!git status`) without leaving the TUI.
+- `/plan`: Generate an implementation plan artifact first and wait for your approval before editing files.
+- `/diff`: Inspect the current diff directly in the terminal.
+- `/compact`: Manually compress conversation history once a session grows long.
+- `/rewind` / `/fork`: Roll back a misguided turn, or branch a new session from the current point to test an alternative approach.
 
 ### 4. Extension Management Subcommands
 
@@ -233,6 +235,12 @@ If you have used Claude Code before, almost every concept maps cleanly onto Anti
 Two quick pitfalls to watch out for when migrating:
 1. All AGY Hook input and output JSON keys use **camelCase** (e.g., `conversationId`, `transcriptPath`, `toolCall`)—do not read them as `snake_case`.
 2. In native Antigravity plugins, `hooks.json` must live directly at the plugin root (`<plugin>/hooks.json`); placing it under a `hooks/` subdirectory means the runtime will not discover it.
+
+### 3 Common Questions for Beginners
+
+- **What exactly is Google Antigravity (AGY)?** It is Google's official AI coding agent suite. It unifies the terminal CLI, 2.0 desktop app, AI-first IDE, and Python SDK under one rules and extensions system (`.agents/` and `~/.gemini/config/`), with sandboxed execution, MCP, Hooks, and multi-agent orchestration.
+- **Which of the four surfaces should I install on day one?** Start with the `agy` CLI for daily coding, SSH work, and scripts. Add the Antigravity 2.0 desktop app later if you manage multiple repos and background tasks at once—both share the exact same configuration with zero duplicate setup.
+- **Do I need to rewrite all my configs when migrating from Claude Code?** No. Rules, Skills, and Hooks map one-to-one, and `agy plugin import` can import existing Claude Code plugins and extensions directly.
 
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Google Antigravity (AGY) 入門：4つのエントリポイント、ディレクトリ構造とコアメカニズム"
+title: "Google Antigravity(AGY)とは？入門"
 date: 2026-11-28 16:10:00
 updated: 2026-11-28 16:15:00
 tags:
@@ -10,11 +10,13 @@ categories:
   - Antigravity 実践
 series: antigravity
 series_index: 1
-description: "Google Antigravity (AGY) を使い始める前に整理しておきたい4つのポイント：CLI / 2.0 / IDE / SDK の4つのエントリポイントの選び方、/plan ワークフロー、.agents と ~/.gemini のディレクトリ構造、サンドボックスと権限判定を解説し、agy の実測スクリーンショットと Claude Code との対照表を収録します。"
+description: "Google Antigravity(AGY)はGoogleのAIコーディングAgent。CLI/2.0/IDE/SDKの選び方、.agents構成、Claude Code対照を解説。"
 cover: /img/antigravity/01-overview-cover.webp
 ---
 
-**Google Antigravity（略称 AGY）** を使い始めたばかりの頃、もっとも戸惑いやすいのは「どう会話するか」ではなく、たいてい次の 4 点です。
+**Google Antigravity（略称 AGY）** は、Google が提供するマルチフォームの AI コーディング Agent スイートです。`agy` CLI、Antigravity 2.0 デスクトップ版、Antigravity IDE、Python SDK の 4 つのエントリポイントを備え、基盤層では共通のツール呼び出し、サンドボックス権限、`.agents/` 拡張システムを共有しています。
+
+AGY を使い始めたばかりの頃、もっとも戸惑いやすいのは「どう会話するか」ではなく、たいてい次の 4 点です。
 
 1. 公式から一気に 4 つのプロダクト（CLI、2.0 デスクトップ版、IDE、Python SDK）が提供されているが、普段はどれを開けばよいのか？
 2. 設定ファイルが `.agents/`、`~/.gemini/config/`、`~/.gemini/antigravity-cli/` のあちこちに分かれているのはなぜか？
@@ -198,12 +200,12 @@ agy -p "package.json の依存リスクを確認してください" \
 
 ### 3. TUI 内で重宝するキー操作・スラッシュコマンド
 
-- **`@`**：ファイルパス、ディレクトリ、過去セッション、ルール、MCP ツールを補完します。コピー＆ペーストするより `@src/router.ts` と直接指定するほうがトークンも節約でき正確です。
-- **`!`**：先頭に `!` を付けるとローカルコマンドを直接実行できます（例：`!git status`）。別ウィンドウへ切り替える必要がありません。
-- **`/plan`**：先に計画ドキュメントを作成し、人間がレビューして承認してからコード変更に入ります。
-- **`/diff`**：ターミナル上でそのまま変更差分を確認できます。
-- **`/compact`**：会話が長くなってきたタイミングで手動でコンテキストを圧縮します。
-- **`/rewind` / `/fork`**：方向を誤ったら即座に巻き戻し、あるいは現在の地点から別セッションを分岐して別案を試せます。
+- `@`：ファイルパス、ディレクトリ、過去セッション、ルール、MCP ツールを補完します。コピー＆ペーストするより `@src/router.ts` と直接指定するほうがトークンも節約でき正確です。
+- `!`：先頭に `!` を付けるとローカルコマンドを直接実行できます（例：`!git status`）。別ウィンドウへ切り替える必要がありません。
+- `/plan`：先に計画ドキュメントを作成し、内容を確認して承認してからコード変更に入ります。
+- `/diff`：ターミナル上でそのまま変更差分を確認できます。
+- `/compact`：会話が長くなってきたタイミングで手動でコンテキストを圧縮します。
+- `/rewind` / `/fork`：方向を誤ったら即座に巻き戻し、あるいは現在の地点から別セッションを分岐して別案を試せます。
 
 ### 4. 拡張機能を管理するサブコマンド
 
@@ -235,6 +237,12 @@ agy agents          # カスタム Agent 一覧を確認
 
 1. AGY の Hook 入出力 JSON のキー名はすべて **camelCase**（例：`conversationId`、`transcriptPath`、`toolCall`）です。snake_case でフィールドを取り出さないよう注意してください。
 2. ネイティブの Antigravity プラグインでは、`hooks.json` をプラグインのルートディレクトリ直下（`<plugin>/hooks.json`）に配置する必要があります。`hooks/` サブディレクトリに入れると実行時にスキャンされません。
+
+### 初めて使う際によくある 3 つの質問
+
+- **Google Antigravity（AGY）とは何ですか？** Google 公式の AI コーディング Agent スイートです。ターミナル CLI、2.0 デスクトップ版、AI-First IDE、Python SDK を `.agents/` と `~/.gemini/config/` の共通ルールおよび拡張メカニズムの下に統合しており、サンドボックス実行、MCP、Hooks、マルチ Agent オーケストレーションに対応しています。
+- **4 つのエントリポイントのうち、初日はどれを導入すべきですか？** 日常のコーディング、SSH 作業、スクリプト実行が中心なら `agy` CLI だけで十分です。複数リポジトリやバックグラウンドタスクを同時に管理したくなった段階で Antigravity 2.0 デスクトップ版を追加すればよく、両者の設定は完全に共有されるため再設定の手間はかかりません。
+- **Claude Code から移行する場合、設定をすべて書き直す必要がありますか？** いいえ、不要です。Rules、Skills、Hooks の概念は 1 対 1 で対応しており、`agy plugin import` を使えば既存の Claude Code プラグインや拡張機能をそのままインポートできます。
 
 ---
 

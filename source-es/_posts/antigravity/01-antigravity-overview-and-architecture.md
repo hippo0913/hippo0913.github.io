@@ -1,5 +1,5 @@
 ---
-title: "Primeros pasos con Google Antigravity (AGY): cuatro puntos de entrada, estructura de directorios y mecanismos clave"
+title: "¿Qué es Google Antigravity (AGY)? Arquitectura y guía"
 date: 2026-11-28 16:10:00
 updated: 2026-11-28 16:15:00
 tags:
@@ -10,13 +10,15 @@ categories:
   - Guía Práctica de Antigravity
 series: antigravity
 series_index: 1
-description: "Cuatro aspectos clave que conviene aclarar antes de empezar con Google Antigravity (AGY): cómo elegir entre sus cuatro puntos de entrada (CLI, 2.0, IDE y SDK), el flujo de trabajo con /plan, la estructura de directorios .agents y ~/.gemini, y la evaluación de permisos y sandbox, con capturas reales de agy y tabla comparativa con Claude Code."
+description: "Google Antigravity (AGY) es el agente de programación con IA de Google: compara CLI, escritorio 2.0, IDE y SDK, directorio .agents y Claude Code."
 cover: /img/antigravity/01-overview-cover.webp
 ---
 
-Al comenzar con **Google Antigravity (AGY)**, lo que suele generar más dudas al principio no es «cómo conversar con el agente», sino estas cuatro cuestiones prácticas:
+**Google Antigravity (AGY)** es la suite de agentes de programación con IA de Google. Reúne cuatro puntos de entrada (`agy` CLI, la aplicación de escritorio Antigravity 2.0, Antigravity IDE y Python SDK) sobre una misma base de invocación de herramientas, permisos en sandbox y extensiones `.agents/`.
 
-1. Google ofrece cuatro productos distintos de golpe (CLI, aplicación de escritorio 2.0, IDE y Python SDK): ¿cuál conviene usar en el día a día?
+Al empezar con AGY, lo que suele generar más dudas al principio no es «cómo conversar con el agente», sino estas cuatro cuestiones prácticas:
+
+1. Google ofrece cuatro productos distintos de golpe (CLI, aplicación de escritorio 2.0, IDE y Python SDK): ¿cuál conviene abrir en el día a día?
 2. ¿Por qué los archivos de configuración se reparten entre `.agents/`, `~/.gemini/config/` y `~/.gemini/antigravity-cli/`?
 3. Entre Rules, Skills, Hooks, MCP y Plugins hay muchos conceptos nuevos: ¿cuáles merece la pena configurar realmente el primer día?
 4. Al ejecutar comandos aparecen constantemente referencias al Sandbox y a reglas de aprobación: ¿qué bloquea exactamente y qué deja pasar?
@@ -29,7 +31,7 @@ En este artículo ponemos orden en estos cuatro puntos de una vez. Sin teoría d
 
 ## 1. Cuatro puntos de entrada sobre un mismo núcleo
 
-Una de las grandes ventajas de Antigravity es que sus cuatro formatos comparten el mismo núcleo de ejecución de agentes (encargado de invocar herramientas, gestionar el contexto, ejecutar el sandbox y cargar extensiones), y la configuración es totalmente compartida entre ellos. Veamos primero la arquitectura por capas:
+Una ventaja práctica de Antigravity es que sus cuatro formatos comparten el mismo núcleo de ejecución de agentes (encargado de invocar herramientas, gestionar el contexto, ejecutar el sandbox y cargar extensiones) y también la configuración. Veamos primero la arquitectura por capas:
 
 ![Vista general de la arquitectura de cuatro capas de Google Antigravity (AGY)](/img/antigravity/01-ecosystem-architecture.webp)
 
@@ -197,12 +199,12 @@ agy -p "Revisa los riesgos de dependencias en package.json" \
 
 ### 3. Atajos y comandos slash más útiles dentro de la TUI
 
-- **`@`**: autocompleta rutas de archivos, directorios, conversaciones anteriores, reglas o herramientas MCP. Escribir `@src/router.ts` ahorra tokens y es mucho más preciso que copiar y pegar.
-- **`!`**: anteponer `!` ejecuta un comando local directamente (por ejemplo, `!git status`) sin cambiar de ventana.
-- **`/plan`**: redacta primero el documento de plan y espera tu aprobación antes de modificar código.
-- **`/diff`**: muestra directamente en la terminal el diff de los cambios actuales.
-- **`/compact`**: comprime manualmente el contexto cuando una conversación se alarga demasiado.
-- **`/rewind` / `/fork`**: retrocede si el hilo se desvía, o bifurca una nueva sesión desde el punto actual para probar otra alternativa.
+- `@`: autocompleta rutas de archivos, directorios, conversaciones anteriores, reglas o herramientas MCP. Escribir `@src/router.ts` ahorra tokens y es mucho más preciso que copiar y pegar.
+- `!`: anteponer `!` ejecuta un comando local directamente (por ejemplo, `!git status`) sin cambiar de ventana.
+- `/plan`: redacta primero el documento de plan y espera tu aprobación antes de modificar código.
+- `/diff`: muestra directamente en la terminal el diff de los cambios actuales.
+- `/compact`: comprime manualmente el contexto cuando una conversación se alarga demasiado.
+- `/rewind` / `/fork`: retrocede si el hilo se desvía, o bifurca una nueva sesión desde el punto actual para probar otra alternativa.
 
 ### 4. Subcomandos para gestionar extensiones
 
@@ -233,6 +235,12 @@ Si vienes de Claude Code, prácticamente todos los conceptos tienen un equivalen
 Dos problemas muy frecuentes al migrar que conviene tener presentes desde el principio:
 1. Todos los nombres de clave JSON de entrada y salida de los Hooks de AGY usan **camelCase** (por ejemplo, `conversationId`, `transcriptPath`, `toolCall`), así que no intentes leerlos en `snake_case`.
 2. En los plugins nativos de Antigravity, `hooks.json` debe ubicarse directamente en la raíz del plugin (`<plugin>/hooks.json`); si lo colocas en un subdirectorio `hooks/`, el runtime no lo detectará.
+
+### Las 3 preguntas más frecuentes al empezar
+
+- **¿Qué es exactamente Google Antigravity (AGY)?** Es la suite oficial de agentes de programación con IA de Google. Unifica el CLI de terminal, la aplicación de escritorio 2.0, un IDE AI-First y el Python SDK bajo un mismo sistema de reglas y extensiones en `.agents/` y `~/.gemini/config/`, con ejecución en sandbox, MCP, Hooks y orquestación multi-agente.
+- **¿Cuál de los cuatro puntos de entrada conviene instalar el primer día?** Para programar a diario, conectarte por SSH o ejecutar scripts basta con instalar `agy` CLI; cuando necesites gestionar varios repositorios y tareas en segundo plano a la vez, abre Antigravity 2.0 de escritorio. Ambos comparten toda la configuración sin duplicar trabajo.
+- **Si migro desde Claude Code, ¿tengo que reescribir toda la configuración?** No. Los conceptos de Rules, Skills y Hooks tienen equivalencia directa, y `agy plugin import` permite importar directamente plugins y extensiones existentes de Claude Code.
 
 ---
 

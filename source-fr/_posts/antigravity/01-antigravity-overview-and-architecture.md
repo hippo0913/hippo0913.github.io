@@ -1,5 +1,5 @@
 ---
-title: "Prendre en main Google Antigravity (AGY) : quatre points d'entrée, structure des répertoires et mécanismes clés"
+title: "Google Antigravity (AGY) : 4 outils, architecture et guide"
 date: 2026-11-28 16:10:00
 updated: 2026-11-28 16:15:00
 tags:
@@ -10,13 +10,15 @@ categories:
   - Guide Pratique Antigravity
 series: antigravity
 series_index: 1
-description: "Les quatre points essentiels à clarifier avant de débuter avec Google Antigravity (AGY) : choisir entre les quatre points d'entrée (CLI, 2.0, IDE, SDK), adopter le workflow /plan, comprendre l'arborescence .agents et ~/.gemini et maîtriser les règles de permissions de la sandbox — avec captures réelles d'agy et tableau comparatif avec Claude Code."
+description: "Google Antigravity (AGY) est l'agent de code IA de Google : choix CLI, Desktop, IDE et SDK, répertoire .agents et comparaison avec Claude Code."
 cover: /img/antigravity/01-overview-cover.webp
 ---
 
-Lorsque l'on commence à utiliser **Google Antigravity (AGY)**, ce qui déroute le plus au premier abord n'est généralement pas « comment dialoguer avec l'agent », mais plutôt ces quatre questions concrètes :
+**Google Antigravity (AGY)** est la suite d'agents de programmation IA multi-surfaces de Google. Elle propose quatre points d'entrée — la CLI `agy`, l'application de bureau Antigravity 2.0, Antigravity IDE et le Python SDK — partageant le même socle d'appels d'outils, de permissions en sandbox et d'extensions `.agents/`.
 
-1. La documentation propose d'emblée quatre outils (CLI, application de bureau 2.0, IDE et Python SDK) : lequel ouvrir au quotidien ?
+Lorsqu'on débute avec AGY, ce qui déroute le plus au premier abord n'est généralement pas « comment dialoguer avec l'agent », mais plutôt ces quatre questions concrètes :
+
+1. Google propose d'emblée quatre outils (CLI, application de bureau 2.0, IDE et Python SDK) : lequel ouvrir au quotidien ?
 2. Pourquoi les fichiers de configuration sont-ils répartis entre `.agents/`, `~/.gemini/config/` et `~/.gemini/antigravity-cli/` ?
 3. Entre Rules, Skills, Hooks, MCP et Plugins, quels mécanismes configurer dès le premier jour ?
 4. Lors de l'exécution de commandes, il est constamment question de Sandbox et de règles d'approbation : qu'est-ce qui est bloqué et qu'est-ce qui passe automatiquement ?
@@ -29,7 +31,7 @@ Cet article met ces quatre points au clair d'un seul coup. Pas de théorie super
 
 ## 1. Quatre points d'entrée, un seul socle commun
 
-L'un des grands atouts d'Antigravity est que ses quatre formats reposent sur le même noyau d'exécution d'agent (appels d'outils, gestion du contexte, exécution en sandbox, chargement des extensions) et partagent les mêmes configurations. Voici l'architecture d'ensemble en quatre couches :
+Ce qui rend Antigravity pratique au quotidien, c'est que ses quatre formats reposent sur le même noyau d'exécution d'agent (appels d'outils, gestion du contexte, exécution en sandbox, chargement des extensions) et partagent les mêmes configurations. Voici l'architecture d'ensemble en quatre couches :
 
 ![Vue d'ensemble de l'architecture en quatre couches de Google Antigravity (AGY)](/img/antigravity/01-ecosystem-architecture.webp)
 
@@ -42,7 +44,7 @@ Au quotidien, la répartition des rôles entre ces quatre points d'entrée est t
 | **Antigravity IDE** | Éditeur AI-First basé sur VS Code | Si vous privilégiez la **complétion par Tab** en écrivant (avec prédiction de diff multi-lignes) et l'**édition ciblée sur sélection via `Cmd+I`** |
 | **Python SDK** | `pip install google-antigravity`, pour lancer des agents asynchrones depuis votre code | Revues de code par lots, évaluations automatisées ou interception programmatique de `thoughts` et `tool_calls` |
 
-**Mon conseil** : ne cherchez pas à tout installer et tout apprendre le premier jour. Si vous travaillez déjà dans le terminal avec Vim ou VS Code, installez simplement `agy` CLI pour démarrer ; vous pourrez ouvrir Antigravity 2.0 plus tard lorsque vous aurez besoin de piloter plusieurs dépôts en parallèle — le répertoire `.agents/` du projet et le dossier global `~/.gemini/config/` sont automatiquement partagés entre les deux, sans aucune double configuration.
+**Mon conseil** : ne cherchez pas à tout installer et tout apprendre le premier jour. Si vous travaillez déjà dans le terminal avec Vim ou VS Code, installez simplement `agy` CLI pour démarrer ; vous pourrez ouvrir Antigravity 2.0 plus tard lorsque vous aurez besoin de piloter plusieurs dépôts en parallèle — le répertoire `.agents/` du projet et le répertoire global `~/.gemini/config/` sont automatiquement partagés entre les deux, sans aucune double configuration.
 
 ---
 
@@ -88,7 +90,7 @@ En cas de conflit entre deux configurations portant le même nom, l'ordre de pri
 | **Rules** | `AGENTS.md` / `GEMINI.md` | Découverte automatique ; plafond de `24 KB` par fichier, budget partagé de `20,000 tokens` (au-delà, bascule automatique en pointeurs de chemin lus à la demande) | Décrire l'arborescence du projet, les conventions de code, la langue d'échange et les lignes rouges à ne jamais franchir |
 | **Skills** | `.agents/skills/<name>/SKILL.md` | **Chargement à la demande** (seuls le nom et une courte description sont chargés en permanence ; le contenu complet et `scripts/` ne sont lus que lorsque le scénario correspond) | Encapsuler des procédures (SOP) récurrentes : check-list de release, écriture de tests unitaires, ouverture de PR |
 | **Hooks** | `.agents/hooks.json` | Exécution déterministe par code sur 6 points du cycle de vie (`SessionStart` / `PreToolUse` / `PostToolUse` / `PreInvocation` / `PostInvocation` / `Stop`) | Bloquer des commandes dangereuses, lancer un linter après modification de code, réécrire les paramètres d'un outil (`overwrite`) |
-| **MCP** | `mcp_config.json` | Connexion au démarrage de la session ; supporte **Stdio** en local et **Streamable HTTP** à distance | Connecter bases de données, Jira, Chrome DevTools ou API internes |
+| **MCP** | `mcp_config.json` | Connexion au démarrage de la session ; prend en charge **Stdio** en local et **Streamable HTTP** à distance | Connecter bases de données, Jira, Chrome DevTools ou API internes |
 | **Plugins** | `.agents/plugins/<name>/plugin.json` | Chargé en bloc dès que le plugin est activé | Regrouper les quatre mécanismes ci-dessus dans un paquet distribuable entre projets et équipes |
 | **Multi-agents** | Subagents / `/swarm` / `run_workflow` | Déclenchement manuel ou automatique pour les investigations ou les tâches décomposables | Isoler le contexte, modifier plusieurs modules en parallèle, avec les modes d'espace de travail `inherit`/`branch`/`share` |
 
@@ -197,12 +199,12 @@ agy -p "Vérifie les risques liés aux dépendances dans package.json" \
 
 ### 3. Les raccourcis et commandes slash les plus pratiques dans la TUI
 
-- **`@`** : auto-complète un chemin de fichier, un répertoire, une session passée, une règle ou un outil MCP. Taper `@src/router.ts` économise bien plus de tokens — et reste bien plus fiable — qu'un copier-coller.
-- **`!`** : préfixez par `!` pour lancer directement une commande locale (par exemple `!git status`) sans changer de fenêtre.
-- **`/plan`** : génère d'abord un document de planification ; l'agent n'édite le code qu'après votre validation.
-- **`/diff`** : affiche directement le diff des modifications dans le terminal.
-- **`/compact`** : compresse proactivement le contexte lorsque la conversation s'allonge.
-- **`/rewind` / `/fork`** : revient en arrière si la session dévie, ou crée une branche de conversation à partir du point courant pour tester une autre approche.
+- `@` : auto-complète un chemin de fichier, un répertoire, une session passée, une règle ou un outil MCP. Taper `@src/router.ts` économise bien plus de tokens — et reste bien plus fiable — qu'un copier-coller.
+- `!` : préfixez par `!` pour lancer directement une commande locale (par exemple `!git status`) sans changer de fenêtre.
+- `/plan` : génère d'abord un document de planification ; l'agent n'édite le code qu'après votre validation.
+- `/diff` : affiche directement le diff des modifications dans le terminal.
+- `/compact` : compresse activement le contexte lorsque la conversation s'allonge.
+- `/rewind` / `/fork` : revient en arrière si la session dévie, ou crée une branche de conversation à partir du point courant pour tester une autre approche.
 
 ### 4. Sous-commandes de gestion des extensions
 
@@ -233,6 +235,12 @@ Si vous avez déjà utilisé Claude Code, presque tous les concepts trouvent un 
 Deux pièges classiques à garder en tête lors de la transition :
 1. Les clés JSON en entrée et en sortie des Hooks AGY sont toutes en **camelCase** (par exemple `conversationId`, `transcriptPath`, `toolCall`) : évitez de lire les champs en `snake_case`.
 2. Pour un plugin Antigravity natif, le fichier `hooks.json` doit être placé directement à la racine du plugin (`<plugin>/hooks.json`) ; s'il se trouve dans un sous-répertoire `hooks/`, il ne sera pas détecté à l'exécution.
+
+### Les 3 questions les plus fréquentes pour débuter
+
+- **Qu'est-ce que Google Antigravity (AGY) exactement ?** C'est la suite officielle d'agents de programmation IA de Google : elle réunit la CLI dans le terminal, l'application de bureau 2.0, un IDE AI-First et un Python SDK autour d'un même socle de règles et d'extensions (`.agents/` et `~/.gemini/config/`), avec exécution en sandbox, MCP, Hooks et orchestration multi-agents.
+- **Lequel des quatre points d'entrée installer dès le premier jour ?** Pour coder au quotidien, travailler en SSH ou exécuter des scripts, la CLI `agy` suffit largement. Ouvrez l'application de bureau Antigravity 2.0 plus tard si vous devez piloter plusieurs dépôts et tâches en arrière-plan : les configurations sont entièrement partagées entre les deux, sans rien avoir à refaire.
+- **Faut-il réécrire toute sa configuration en venant de Claude Code ?** Non. Les concepts de Rules, Skills et Hooks correspondent terme à terme, et `agy plugin import` permet d'importer directement vos plugins et extensions Claude Code existants.
 
 ---
 
