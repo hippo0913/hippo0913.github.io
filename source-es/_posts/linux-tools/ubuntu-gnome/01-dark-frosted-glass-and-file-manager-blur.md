@@ -1,7 +1,7 @@
 ---
 title: "Ubuntu 22.04/24.04 GNOME: Cristal Esmerilado y Blur Fix"
 date: 2026-12-03 18:10:00
-updated: 2026-12-09 15:40:00
+updated: 2026-12-03 22:05:00
 tags:
   - Entorno Linux
 categories:

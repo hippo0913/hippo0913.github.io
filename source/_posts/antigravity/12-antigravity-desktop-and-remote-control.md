@@ -1,7 +1,7 @@
 ---
 title: Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战
 date: 2026-11-28 19:30:00
-updated: 2026-12-09 15:40:00
+updated: 2026-11-28 19:30:00
 tags:
   - Antigravity
   - Gemini
