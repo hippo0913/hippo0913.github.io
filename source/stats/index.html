@@ -414,185 +414,129 @@
   .bar-val { font-size: 13px; font-weight: 650; color: #fff; }
   .bar-sub { font-size: 11px; color: var(--dim); }
 
-  /* ===== Content Diagnosis 3-Bucket Cards ===== */
-  .diag-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .diag-grid.focused { grid-template-columns: minmax(0, 1fr); }
-  .diag-col {
+  /* ===== Content Diagnosis Master-Detail Workspace (Linear / Raycast Style) ===== */
+  .md-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+  }
+  .bucket-tabs {
+    display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+    border-radius: 10px; background: rgba(9, 9, 11, 0.72); border: 1px solid var(--border);
+  }
+  .btab {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 12.5px; font-weight: 500; padding: 6px 13px; border-radius: 7px;
+    cursor: pointer; transition: all 0.15s;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .btab:hover { color: #fff; }
+  .btab.active { background: rgba(255, 255, 255, 0.1); color: #fff; font-weight: 600; }
+  .btab-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .btab-cnt {
+    font-size: 11px; padding: 1px 6px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07); color: var(--muted);
+  }
+  .btab.active .btab-cnt { background: var(--sky-soft); color: var(--sky); }
+
+  .md-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    gap: 16px;
+    align-items: start;
+  }
+  .md-list {
+    display: flex; flex-direction: column; gap: 6px;
+    max-height: 492px; overflow-y: auto; padding-right: 4px;
+  }
+  .md-list::-webkit-scrollbar { width: 5px; }
+  .md-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 99px; }
+  .md-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 13px; border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
     background: rgba(255, 255, 255, 0.02);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    min-width: 0;
+    cursor: pointer; transition: all 0.14s;
   }
-  .diag-col.win { border-top: 2px solid var(--green); }
-  .diag-col.imp { border-top: 2px solid var(--amber); }
-  .diag-col.gem { border-top: 2px solid var(--sky); }
-  .diag-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 8px;
-    flex-wrap: wrap;
+  .md-row:hover { border-color: rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04); }
+  .md-row.active {
+    border-color: var(--sky-border);
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.13), rgba(56, 189, 248, 0.03));
+    box-shadow: inset 3px 0 0 var(--sky);
   }
-  .diag-title { font-size: 13.5px; font-weight: 650; color: #fff; }
-  .diag-desc { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
-  .diag-tools {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    flex-shrink: 0;
-  }
-  .diag-act-btn {
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.03);
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: 500;
-    padding: 3px 8px;
-    border-radius: 6px;
-    cursor: pointer;
-    transition: all 0.15s;
-    white-space: nowrap;
-  }
-  .diag-act-btn:hover { color: #fff; border-color: var(--border-strong); background: rgba(255, 255, 255, 0.07); }
-  .diag-act-btn.ok { color: var(--green); border-color: var(--green-border); background: var(--green-soft); }
-  .diag-act-btn.active { color: var(--sky); border-color: var(--sky-border); background: var(--sky-soft); }
-  .diag-list { display: flex; flex-direction: column; gap: 7px; }
-  .diag-list.wide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .diag-item {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-    padding: 9px 10px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.022);
-    border: 1px solid rgba(255, 255, 255, 0.055);
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
-  }
-  .diag-item:hover {
-    border-color: rgba(255, 255, 255, 0.17);
-    background: rgba(255, 255, 255, 0.04);
-  }
-  .diag-item.same-hl, .bar-row.same-hl {
+  .md-row.same-hl, .bar-row.same-hl {
     border-color: rgba(56, 189, 248, 0.58) !important;
     background: rgba(56, 189, 248, 0.1) !important;
     box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22);
   }
-  .diag-item.expanded {
-    border-color: rgba(56, 189, 248, 0.42);
-    background: rgba(56, 189, 248, 0.045);
+  .md-row-left { min-width: 0; flex: 1; }
+  .md-row-title {
+    font-size: 13px; font-weight: 550; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .diag-item-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 8px;
+  .md-row-sub {
+    font-size: 11.5px; color: var(--dim); margin-top: 2px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
   }
-  .diag-item-title {
-    font-size: 12.6px;
-    font-weight: 550;
-    color: var(--text);
-    line-height: 1.4;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    flex: 1;
+  .kbd-hint {
+    font-size: 11px; color: var(--dim); margin-top: 10px;
+    display: flex; align-items: center; gap: 6px;
   }
-  .diag-chevron {
-    color: var(--dim);
-    font-size: 13px;
-    line-height: 1.2;
-    flex-shrink: 0;
-    transition: transform 0.16s, color 0.16s;
+  kbd {
+    font-size: 10.5px; padding: 1px 5px; border-radius: 4px;
+    background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border); color: var(--text-2);
   }
-  .diag-item.expanded .diag-chevron {
-    transform: rotate(90deg);
-    color: var(--sky);
+
+  .md-inspector {
+    background: var(--surface-solid);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    min-height: 460px;
+    display: flex; flex-direction: column; justify-content: space-between;
   }
-  .diag-item-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
-    font-size: 11px;
-    color: var(--muted);
+  .insp-head {
+    display: flex; flex-direction: column; gap: 8px;
+    padding-bottom: 14px; border-bottom: 1px solid var(--border);
   }
-  .diag-dual {
-    font-size: 10px;
-    padding: 0 5px;
-    border-radius: 4px;
-    background: var(--violet-soft);
-    color: var(--violet);
-    border: 1px solid var(--violet-border);
-    margin-left: 5px;
+  .insp-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .insp-title { font-size: 15.5px; font-weight: 650; color: #fff; line-height: 1.45; }
+  .insp-kpis {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+    margin: 14px 0;
   }
-  .diag-drawer {
-    display: none;
-    margin-top: 6px;
-    padding-top: 9px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    flex-direction: column;
-    gap: 8px;
-    cursor: default;
+  .ik {
+    background: rgba(9, 9, 11, 0.65); border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 9px; padding: 8px 10px;
   }
-  .diag-item.expanded .diag-drawer { display: flex; }
-  .diag-ch-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+  .ik-k { font-size: 10.5px; color: var(--dim); }
+  .ik-v { font-size: 15.5px; font-weight: 700; color: #fff; margin-top: 2px; }
+  .ch-bars { display: flex; flex-direction: column; gap: 9px; margin: 14px 0; }
+  .ch-bar-row { display: flex; flex-direction: column; gap: 4px; }
+  .ch-bar-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); }
+  .ch-bar-track { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
+  .ch-bar-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
+  .advice-box {
+    padding: 11px 13px; border-radius: 10px;
+    background: rgba(56, 189, 248, 0.065);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    font-size: 12.5px; color: var(--text-2); line-height: 1.6;
+    margin: 14px 0;
   }
-  .diag-ch-cell {
-    background: rgba(9, 9, 11, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 6px;
-    padding: 5px 7px;
+  .advice-box strong { color: var(--sky); font-weight: 600; }
+  .insp-actions {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    padding-top: 12px; border-top: 1px solid var(--border);
   }
-  .diag-ch-k { font-size: 10px; color: var(--dim); }
-  .diag-ch-v { font-size: 11.5px; font-weight: 650; color: #fff; margin-top: 1px; }
-  .diag-advice-box {
-    font-size: 11.5px;
-    color: var(--text-2);
-    line-height: 1.5;
-    padding: 6px 8px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.03);
-    border-left: 2px solid var(--sky);
+  .btn-link {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 550; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.05); color: #fff;
+    cursor: pointer; transition: all 0.15s;
   }
-  .diag-links {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .diag-link-btn {
-    font-size: 11px;
-    font-weight: 500;
-    padding: 3px 8px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    color: var(--text);
-    transition: all 0.15s;
-  }
-  .diag-link-btn:hover { color: var(--sky); border-color: var(--sky-border); background: var(--sky-soft); }
-  .diag-more-btn {
-    width: 100%;
-    border: 1px dashed rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.015);
-    color: var(--muted);
-    font-size: 11.5px;
-    padding: 6px 10px;
-    border-radius: 7px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .diag-more-btn:hover { color: #fff; border-color: var(--sky-border); background: rgba(56, 189, 248, 0.06); }
+  .btn-link:hover { border-color: var(--sky-border); background: var(--sky-soft); color: var(--sky); }
+  .btn-link.primary { background: #fafafa; color: #09090b; border-color: #fafafa; font-weight: 650; }
+  .btn-link.primary:hover { background: #e4e4e7; color: #09090b; }
+  .btn-link.ok, .metric-chip.ok { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
 
   /* ===== Series ROI Cards ===== */
   .series-card {
@@ -722,13 +666,14 @@
 
   @media (max-width: 1024px) {
     .kpi-grid, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-3, .diag-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-2-wide, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2-wide, .grid-2, .md-layout { grid-template-columns: minmax(0, 1fr); }
+    .md-inspector { min-height: auto; }
   }
   @media (max-width: 640px) {
     .wrap { padding: 16px 14px 48px; }
-    .kpi-grid, .grid-4, .grid-3, .diag-grid, .diag-list.wide, .insights-grid { grid-template-columns: minmax(0, 1fr); }
-    .diag-ch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .kpi-grid, .grid-4, .grid-3, .insights-grid { grid-template-columns: minmax(0, 1fr); }
+    .insp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .donut-panel { grid-template-columns: minmax(0, 1fr); }
     .kpi-val { font-size: 26px; }
     .tabs { width: 100%; }
@@ -833,16 +778,26 @@
         </div>
       </div>
 
-      <!-- 内容诊断直读 3 分桶 -->
+      <!-- 内容诊断中心（Master–Detail 左右联动工作台） -->
       <div class="card" style="margin-bottom:16px">
         <div class="card-head" style="margin-bottom:12px">
           <div>
-            <div class="card-title">内容诊断直读分桶</div>
-            <div class="card-sub">点击条目展开四渠道拆解与诊断建议 · 悬停同文跨栏联动高亮 · 支持单栏聚焦与一键复制待办清单</div>
+            <div class="card-title">内容诊断中心</div>
+            <div class="card-sub">按爆款标杆、高曝光待转化与高收藏黑马分类浏览，左侧点选或键盘 ↑↓ 切换，右侧固定检查器实时联动</div>
           </div>
           <div class="series-toggles" style="margin-bottom:0" id="diag-legend"></div>
         </div>
-        <div class="diag-grid" id="diag-grid"></div>
+        <div class="md-toolbar">
+          <div class="bucket-tabs" id="diag-bucket-tabs"></div>
+          <button type="button" class="metric-chip" id="diag-copy-bucket">复制当前分类 Markdown 清单</button>
+        </div>
+        <div class="md-layout">
+          <div>
+            <div class="md-list" id="diag-list"></div>
+            <div class="kbd-hint">提示：点击左侧任意文章或按 <kbd>↑</kbd> <kbd>↓</kbd> 方向键即可切换右侧详情，版面高度始终平稳不跳动</div>
+          </div>
+          <div class="md-inspector" id="diag-inspector"></div>
+        </div>
       </div>
 
       <!-- 4 大专栏 ROI 卡片 -->
@@ -850,7 +805,7 @@
         <div class="card-head">
           <div>
             <div class="card-title">4 大内容专栏 ROI 对比</div>
-            <div class="card-sub">单击卡片可联动筛选上方榜单与气泡图，双击跳转文章明细表</div>
+            <div class="card-sub">单击卡片可联动筛选上方榜单与诊断中心，双击跳转文章明细表</div>
           </div>
         </div>
         <div class="grid-4" style="margin-bottom:0" id="overview-series"></div>
@@ -1015,9 +970,9 @@
   let sideMode = 'channels'; // 'channels' | 'sources' | 'locales'
   let overviewFilter = null; // { type: 'channel'|'series'|'locale', value, label }
   let diagSeriesFilter = 'all';
-  let diagFocusCol = null; // null | 'win' | 'imp' | 'gem'
-  let diagExpandedCols = { win: false, imp: false, gem: false };
-  let diagExpandedKeys = new Set();
+  let diagActiveBucket = 'imp'; // 'win' | 'imp' | 'gem'
+  let diagSelectedIdx = 0;
+  let diagCurrentItems = [];
   let gscDetailMode = 'queries';
   let articleSort = 'total';
   let seriesFilter = 'all';
@@ -1097,7 +1052,15 @@
   document.addEventListener('keydown', (e) => {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
     const map = { '1': 'overview', '2': 'articles', '3': 'traffic', '4': 'platforms' };
-    if (map[e.key]) switchTab(map[e.key]);
+    if (map[e.key]) { switchTab(map[e.key]); return; }
+    if (activeTab === 'overview' && diagCurrentItems.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      e.preventDefault();
+      diagSelectedIdx = e.key === 'ArrowDown'
+        ? Math.min(diagCurrentItems.length - 1, diagSelectedIdx + 1)
+        : Math.max(0, diagSelectedIdx - 1);
+      renderDiagnosisBuckets();
+      document.querySelector('#diag-list .md-row.active')?.scrollIntoView({ block: 'nearest' });
+    }
   });
   document.getElementById('go-all-articles').addEventListener('click', () => {
     if (overviewFilter && overviewFilter.type === 'series') {
@@ -1920,39 +1883,11 @@
     });
   });
 
-  /* ===== Content Diagnosis 3-Bucket Cards (Drawer + Cross-HL + Focus + Copy) ===== */
-  function renderDiagnosisBuckets() {
-    const legendEl = document.getElementById('diag-legend');
-    const gridEl = document.getElementById('diag-grid');
-    const seriesList = DATA.series || [];
+  /* ===== Content Diagnosis Center (Scheme A: Master-Detail Workspace) ===== */
+  function buildDiagBuckets() {
     const bySlug = new Map((DATA.articles || []).map(a => [a.slug, a]));
-
-    legendEl.innerHTML = `<button type="button" class="metric-chip ${diagSeriesFilter === 'all' ? 'active' : ''}" data-ds="all">全部专栏</button>` +
-      seriesList.map(s => {
-        const color = PILLAR_COLORS[s.id] || '#38bdf8';
-        return `<button type="button" class="metric-chip ${diagSeriesFilter === s.id ? 'active' : ''}" data-ds="${esc(s.id)}">
-          <span class="chip-dot" style="background:${color}"></span><span>${esc(s.name)}</span>
-        </button>`;
-      }).join('');
-
-    legendEl.querySelectorAll('.metric-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        diagSeriesFilter = btn.dataset.ds;
-        if (diagSeriesFilter === 'all') {
-          if (overviewFilter?.type === 'series') overviewFilter = null;
-        } else {
-          const s = seriesList.find(x => x.id === diagSeriesFilter);
-          overviewFilter = { type: 'series', value: diagSeriesFilter, label: `专栏：${s ? s.name : diagSeriesFilter}` };
-        }
-        renderDiagnosisBuckets();
-        renderOverviewTop5();
-        renderOverviewSeriesCards();
-      });
-    });
-
     const pool = (DATA.articles || []).filter(a => diagSeriesFilter === 'all' || a.pillarId === diagSeriesFilter);
 
-    // Bucket 1: 标杆爆款（高读高藏）
     const winners = pool
       .filter(a => a.totalViews >= 30 && a.totalCollects >= 1)
       .sort((a, b) => (b.totalCollects * 35 + b.totalViews) - (a.totalCollects * 35 + a.totalViews))
@@ -1960,14 +1895,14 @@
         slug: a.slug,
         title: a.title,
         url: a.blogUrl,
-        sub: `${a.series} · ${fmt(a.totalViews)} 读`,
+        series: a.series,
+        sub: `${a.series} · 全网 ${fmt(a.totalViews)} 读`,
         badge: `${fmt(a.totalCollects)} 藏 · ${a.collectRate}%`,
         badgeCls: 'green',
-        advice: `累计 ${fmt(a.totalViews)} 读 / ${fmt(a.totalCollects)} 藏（收藏率 ${a.collectRate}%），属于已验证爆款题材，适合在系列目录置顶引流并延展进阶续篇。`,
+        advice: `累计 ${fmt(a.totalViews)} 读 / ${fmt(a.totalCollects)} 藏（收藏率 ${a.collectRate}%），属于读者已投票验证的标杆爆款；建议在系列目录与首页置顶导流，并延展同方向进阶续篇。`,
         article: a,
       }));
 
-    // Bucket 2: 高曝光待转化
     const oppSeen = new Set();
     const highImpItems = [];
     const gscOpps = (DATA.gsc.opportunities || []).filter(op => {
@@ -1983,6 +1918,7 @@
         slug: op.slug,
         title: op.title,
         url: op.url,
+        series: art?.series || '多语种页面',
         sub: `Google ${op.localeShort || op.locale} · 均排 #${op.position}`,
         badge: `${fmt(op.impressions)} 曝 · 0 点击`,
         badgeCls: 'amber',
@@ -1998,15 +1934,15 @@
         slug: a.slug,
         title: a.title,
         url: a.blogUrl,
+        series: a.series,
         sub: `${a.series} · 掘金 ${fmt(a.juejin.views)} 读`,
         badge: `掘金 ${fmt(a.juejin.impressions)} 曝`,
         badgeCls: 'amber',
-        advice: `掘金已获 ${fmt(a.juejin.impressions)} 次推荐曝光与 ${fmt(a.juejin.views)} 次阅读，但收藏率仅 ${a.collectRate}%；建议在首屏补强“一键速查表/配置模板”并强化文末主站回流引导。`,
+        advice: `掘金推荐曝光已达 ${fmt(a.juejin.impressions)} 次、阅读 ${fmt(a.juejin.views)} 次，但收藏率仅 ${a.collectRate}%；建议补强首屏“一键速查表/配置模板”并强化文末主站回流引导。`,
         article: a,
       });
     }
 
-    // Bucket 3: 高收藏率黑马
     const gems = pool
       .filter(a => a.totalCollects >= 1 && a.totalViews > 0)
       .sort((a, b) => b.collectRate - a.collectRate || b.totalCollects - a.totalCollects)
@@ -2014,144 +1950,203 @@
         slug: a.slug,
         title: a.title,
         url: a.blogUrl,
+        series: a.series,
         sub: `${a.series} · ${fmt(a.totalCollects)} 藏 / ${fmt(a.totalViews)} 读`,
         badge: `收藏率 ${a.collectRate}%`,
         badgeCls: '',
-        advice: `收藏率高达 ${a.collectRate}%（${fmt(a.totalCollects)} 藏 / ${fmt(a.totalViews)} 读），干货密度突出；适合优先加权海外同步（Dev.to / Qiita / Zenn）并从同系列文章互相导流。`,
+        advice: `收藏率高达 ${a.collectRate}%（每 ${Math.max(1, Math.round(a.totalViews / Math.max(a.totalCollects, 1)))} 位读者就有 1 人收藏），干货密度突出；适合优先同步海外平台并从热门文章加内链引流。`,
         article: a,
       }));
 
     const buckets = [
-      { id: 'win', cls: 'win', title: '标杆爆款（高读高藏）', desc: '阅读与收藏双高，适合置顶或衍生续篇', tagCls: 'green', empty: '当前专栏暂无高读高藏样本', items: winners },
-      { id: 'imp', cls: 'imp', title: '高曝光待转化', desc: '已获推荐或搜索展示，优先改写标题与首段摘要', tagCls: 'amber', empty: '当前专栏暂无高曝光待优化文章', items: highImpItems },
-      { id: 'gem', cls: 'gem', title: '高收藏率黑马', desc: '干货密度极高，值得扩量同步与站内导流', tagCls: '', empty: '当前专栏暂无收藏率数据', items: gems },
+      { id: 'win', name: '标杆爆款', dot: '#4ade80', items: winners },
+      { id: 'imp', name: '高曝光待转化', dot: '#fbbf24', items: highImpItems },
+      { id: 'gem', name: '高收藏黑马', dot: '#38bdf8', items: gems },
     ];
-
-    const slugBucketCount = new Map();
+    const slugCounts = new Map();
     buckets.forEach(b => {
-      const seenInBucket = new Set();
-      b.items.slice(0, 5).forEach(it => {
-        if (it.slug && !seenInBucket.has(it.slug)) {
-          seenInBucket.add(it.slug);
-          slugBucketCount.set(it.slug, (slugBucketCount.get(it.slug) || 0) + 1);
+      const seen = new Set();
+      b.items.forEach(it => {
+        if (it.slug && !seen.has(it.slug)) {
+          seen.add(it.slug);
+          slugCounts.set(it.slug, (slugCounts.get(it.slug) || 0) + 1);
         }
       });
     });
+    buckets.forEach(b => b.items.forEach(it => { it.isDual = (slugCounts.get(it.slug) || 0) >= 2; }));
+    return buckets;
+  }
 
-    gridEl.classList.toggle('focused', Boolean(diagFocusCol));
-    const visibleBuckets = diagFocusCol ? buckets.filter(b => b.id === diagFocusCol) : buckets;
+  function renderDiagnosisInspector(it) {
+    const inspEl = document.getElementById('diag-inspector');
+    if (!it) {
+      inspEl.innerHTML = '<div class="empty-state">当前筛选条件下暂无文章</div>';
+      return;
+    }
+    const a = it.article;
+    const zhV = a?.zhihu?.views || 0;
+    const jjV = a?.juejin?.views || 0;
+    const bgV = a?.ga4?.views || 0;
+    const gscI = a?.gsc?.impressions || 0;
+    const maxV = Math.max(zhV, jjV, bgV, gscI, 1);
 
-    gridEl.innerHTML = visibleBuckets.map(b => {
-      const isFocused = diagFocusCol === b.id;
-      const showAll = isFocused || diagExpandedCols[b.id];
-      const shown = showAll ? b.items : b.items.slice(0, 5);
-      const listHtml = !shown.length
-        ? `<div class="empty-state" style="padding:20px 10px">${esc(b.empty)}</div>`
-        : shown.map((it, idx) => {
-            const key = `${b.id}:${it.slug || idx}:${idx}`;
-            const isOpen = diagExpandedKeys.has(key);
-            const a = it.article;
-            const isDual = (slugBucketCount.get(it.slug) || 0) >= 2;
-            const drawerHtml = `
-              <div class="diag-drawer">
-                ${a ? `
-                <div class="diag-ch-grid num">
-                  <div class="diag-ch-cell"><div class="diag-ch-k">知乎</div><div class="diag-ch-v">${fmt(a.zhihu.views)} 读 / ${fmt(a.zhihu.collects)} 藏</div></div>
-                  <div class="diag-ch-cell"><div class="diag-ch-k">掘金</div><div class="diag-ch-v">${fmt(a.juejin.views)} 读 / ${fmt(a.juejin.impressions)} 曝</div></div>
-                  <div class="diag-ch-cell"><div class="diag-ch-k">主站</div><div class="diag-ch-v">${fmt(a.ga4.views)} 览${a.ga4.avgDuration ? ` · ${esc(a.ga4.avgDuration)}` : ''}</div></div>
-                  <div class="diag-ch-cell"><div class="diag-ch-k">Google</div><div class="diag-ch-v">${fmt(a.gsc.impressions)} 曝${a.gsc.bestPosition ? ` · #${a.gsc.bestPosition}` : ''}</div></div>
-                </div>` : ''}
-                <div class="diag-advice-box">${esc(it.advice)}</div>
-                <div class="diag-links">
-                  <a class="diag-link-btn" href="${esc(it.url)}" target="_blank" rel="noopener">主站原文 ↗</a>
-                  ${a?.zhihu?.url ? `<a class="diag-link-btn" href="${esc(a.zhihu.url)}" target="_blank" rel="noopener">知乎专栏 ↗</a>` : ''}
-                  ${a?.juejin?.url ? `<a class="diag-link-btn" href="${esc(a.juejin.url)}" target="_blank" rel="noopener">掘金文章 ↗</a>` : ''}
-                </div>
-              </div>`;
-            return `
-              <div class="diag-item ${isOpen ? 'expanded' : ''}" data-slug="${esc(it.slug || '')}" data-dkey="${esc(key)}">
-                <div class="diag-item-head">
-                  <div class="diag-item-title" title="${esc(it.title)}">${esc(it.title)}</div>
-                  <span class="diag-chevron" aria-hidden="true">›</span>
-                </div>
-                <div class="diag-item-meta num">
-                  <span>${esc(it.sub)}${isDual ? '<span class="diag-dual">跨栏双料</span>' : ''}</span>
-                  <span class="tag ${it.badgeCls}" style="padding:0 7px;font-size:10.5px">${esc(it.badge)}</span>
-                </div>
-                ${drawerHtml}
-              </div>`;
-          }).join('');
-
-      const moreHtml = !isFocused && b.items.length > 5
-        ? `<button type="button" class="diag-more-btn num" data-more="${b.id}">${diagExpandedCols[b.id] ? '收起至前 5 篇 ▲' : `展开全部（共 ${b.items.length} 篇）▼`}</button>`
-        : '';
-
+    const chBar = (name, valTxt, num, color) => {
+      const pct = num > 0 ? Math.max(6, Math.round((num / maxV) * 100)) : 0;
       return `
-        <div class="diag-col ${b.cls}">
-          <div class="diag-head">
-            <div>
-              <div class="diag-title">${esc(b.title)} <span class="tag ${b.tagCls} num" style="margin-left:5px;padding:0 6px;font-size:10.5px">${b.items.length} 篇</span></div>
-              <div class="diag-desc">${esc(b.desc)}</div>
-            </div>
-            <div class="diag-tools">
-              <button type="button" class="diag-act-btn" data-copy-bucket="${b.id}" title="复制为 Markdown 清单">复制清单</button>
-              <button type="button" class="diag-act-btn ${isFocused ? 'active' : ''}" data-focus-bucket="${b.id}" title="${isFocused ? '恢复 3 栏视图' : '放大为全宽明细视图'}">${isFocused ? '还原 3 栏' : '聚焦'}</button>
-            </div>
-          </div>
-          <div class="diag-list ${isFocused ? 'wide' : ''}">${listHtml}</div>
-          ${moreHtml}
+        <div class="ch-bar-row">
+          <div class="ch-bar-top num"><span>${name}</span><span style="font-weight:600;color:#fff">${valTxt}</span></div>
+          <div class="ch-bar-track"><div class="ch-bar-fill" style="width:${pct}%;background:${color}"></div></div>
         </div>`;
-    }).join('');
+    };
 
-    gridEl.querySelectorAll('.diag-item').forEach(el => {
-      el.addEventListener('click', (e) => {
-        if (e.target.closest('a')) return;
-        const key = el.dataset.dkey;
-        if (diagExpandedKeys.has(key)) diagExpandedKeys.delete(key);
-        else diagExpandedKeys.add(key);
-        el.classList.toggle('expanded', diagExpandedKeys.has(key));
-      });
-    });
+    inspEl.innerHTML = `
+      <div>
+        <div class="insp-head">
+          <div class="insp-badges">
+            <span class="tag ${it.badgeCls}">${esc(it.badge)}</span>
+            <span class="tag neutral">${esc(it.series)}</span>
+            ${it.isDual ? '<span class="tag violet">跨栏双料赢家</span>' : ''}
+          </div>
+          <div class="insp-title">${esc(it.title)}</div>
+        </div>
 
-    bindSlugCrossHighlight(gridEl);
+        <div class="insp-kpis num">
+          <div class="ik"><div class="ik-k">全网总阅读</div><div class="ik-v">${fmt(a?.totalViews || 0)}</div></div>
+          <div class="ik"><div class="ik-k">收藏 / 收藏率</div><div class="ik-v">${fmt(a?.totalCollects || 0)} <span style="font-size:11px;color:var(--green)">${a ? a.collectRate + '%' : '—'}</span></div></div>
+          <div class="ik"><div class="ik-k">全网总曝光</div><div class="ik-v">${fmt(a?.totalImpressions || 0)}</div></div>
+          <div class="ik"><div class="ik-k">Google 最佳排</div><div class="ik-v">${a?.gsc?.bestPosition ? '#' + a.gsc.bestPosition : '—'}</div></div>
+        </div>
 
-    gridEl.querySelectorAll('[data-more]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const bid = btn.dataset.more;
-        diagExpandedCols[bid] = !diagExpandedCols[bid];
-        renderDiagnosisBuckets();
-      });
-    });
+        <div class="ch-bars">
+          ${chBar('知乎专栏', `${fmt(zhV)} 读 · ${fmt(a?.zhihu?.collects || 0)} 藏 · ${fmt(a?.zhihu?.likes || 0)} 赞`, zhV, '#38bdf8')}
+          ${chBar('掘金社区', `${fmt(jjV)} 读 · ${fmt(a?.juejin?.impressions || 0)} 曝`, jjV, '#818cf8')}
+          ${chBar('博客主站', `${fmt(bgV)} 浏览${a?.ga4?.avgDuration ? ' · 均停 ' + esc(a.ga4.avgDuration) : ''}`, bgV, '#4ade80')}
+          ${chBar('Google 搜索', `${fmt(gscI)} 曝光 · ${fmt(a?.gsc?.clicks || 0)} 点击`, gscI, '#fbbf24')}
+        </div>
 
-    gridEl.querySelectorAll('[data-focus-bucket]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const bid = btn.dataset.focusBucket;
-        diagFocusCol = diagFocusCol === bid ? null : bid;
-        renderDiagnosisBuckets();
-      });
-    });
+        <div class="advice-box">
+          <strong>下一步诊断建议：</strong>${esc(it.advice)}
+        </div>
+      </div>
 
-    gridEl.querySelectorAll('[data-copy-bucket]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const b = buckets.find(x => x.id === btn.dataset.copyBucket);
-        if (!b) return;
-        const lines = [
-          `## ${b.title}（${DATA.updatedAt} · 共 ${b.items.length} 篇）`,
-          '',
-          ...b.items.slice(0, 10).map((it, i) =>
-            `${i + 1}. **${it.title}**（${it.sub}｜${it.badge}）\n   - 链接：${it.url}\n   - 建议：${it.advice}`
-          ),
-        ];
-        const ok = await copyTextSafe(lines.join('\n'));
-        btn.textContent = ok ? '✓ 已复制' : '复制失败';
-        btn.classList.toggle('ok', ok);
+      <div class="insp-actions">
+        <a class="btn-link primary" href="${esc(it.url)}" target="_blank" rel="noopener">打开主站原文 ↗</a>
+        ${a?.zhihu?.url ? `<a class="btn-link" href="${esc(a.zhihu.url)}" target="_blank" rel="noopener">知乎 ↗</a>` : ''}
+        ${a?.juejin?.url ? `<a class="btn-link" href="${esc(a.juejin.url)}" target="_blank" rel="noopener">掘金 ↗</a>` : ''}
+        <button type="button" class="btn-link" id="diag-copy-one">复制本文优化指令</button>
+      </div>`;
+
+    const copyOneBtn = document.getElementById('diag-copy-one');
+    if (copyOneBtn) {
+      copyOneBtn.addEventListener('click', async () => {
+        const prompt = `请帮我优化这篇文章：\n- 标题：${it.title}\n- 链接：${it.url}\n- 当前表现：${it.sub}｜${it.badge}\n- 诊断建议：${it.advice}`;
+        const ok = await copyTextSafe(prompt);
+        copyOneBtn.textContent = ok ? '✓ 已复制优化指令' : '复制失败';
+        copyOneBtn.classList.toggle('ok', ok);
         setTimeout(() => {
-          btn.textContent = '复制清单';
-          btn.classList.remove('ok');
+          copyOneBtn.textContent = '复制本文优化指令';
+          copyOneBtn.classList.remove('ok');
         }, 1800);
       });
-    });
+    }
   }
+
+  function renderDiagnosisBuckets() {
+    const legendEl = document.getElementById('diag-legend');
+    const tabsEl = document.getElementById('diag-bucket-tabs');
+    const listEl = document.getElementById('diag-list');
+    const seriesList = DATA.series || [];
+
+    legendEl.innerHTML = `<button type="button" class="metric-chip ${diagSeriesFilter === 'all' ? 'active' : ''}" data-ds="all">全部专栏</button>` +
+      seriesList.map(s => {
+        const color = PILLAR_COLORS[s.id] || '#38bdf8';
+        return `<button type="button" class="metric-chip ${diagSeriesFilter === s.id ? 'active' : ''}" data-ds="${esc(s.id)}">
+          <span class="chip-dot" style="background:${color}"></span><span>${esc(s.name)}</span>
+        </button>`;
+      }).join('');
+
+    legendEl.querySelectorAll('.metric-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        diagSeriesFilter = btn.dataset.ds;
+        diagSelectedIdx = 0;
+        if (diagSeriesFilter === 'all') {
+          if (overviewFilter?.type === 'series') overviewFilter = null;
+        } else {
+          const s = seriesList.find(x => x.id === diagSeriesFilter);
+          overviewFilter = { type: 'series', value: diagSeriesFilter, label: `专栏：${s ? s.name : diagSeriesFilter}` };
+        }
+        renderDiagnosisBuckets();
+        renderOverviewTop5();
+        renderOverviewSeriesCards();
+      });
+    });
+
+    const buckets = buildDiagBuckets();
+    const curBucket = buckets.find(b => b.id === diagActiveBucket) || buckets[0];
+    const items = curBucket.items;
+    diagCurrentItems = items;
+    if (diagSelectedIdx >= items.length) diagSelectedIdx = Math.max(0, items.length - 1);
+
+    tabsEl.innerHTML = buckets.map(b => `
+      <button type="button" class="btab ${b.id === curBucket.id ? 'active' : ''}" data-bid="${b.id}">
+        <span class="btab-dot" style="background:${b.dot}"></span>
+        <span>${esc(b.name)}</span>
+        <span class="btab-cnt num">${b.items.length}</span>
+      </button>`).join('');
+
+    tabsEl.querySelectorAll('.btab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        diagActiveBucket = btn.dataset.bid;
+        diagSelectedIdx = 0;
+        renderDiagnosisBuckets();
+      });
+    });
+
+    listEl.innerHTML = items.length
+      ? items.map((it, idx) => `
+          <div class="md-row ${idx === diagSelectedIdx ? 'active' : ''}" data-idx="${idx}" data-slug="${esc(it.slug || '')}">
+            <div class="md-row-left">
+              <div class="md-row-title" title="${esc(it.title)}">${idx + 1}. ${esc(it.title)}</div>
+              <div class="md-row-sub num">
+                <span>${esc(it.sub)}</span>
+                ${it.isDual ? '<span class="tag violet" style="padding:0 5px;font-size:10px">双料</span>' : ''}
+              </div>
+            </div>
+            <span class="tag ${it.badgeCls} num">${esc(it.badge)}</span>
+          </div>`).join('')
+      : '<div class="empty-state">当前专栏在此分类下暂无文章</div>';
+
+    listEl.querySelectorAll('.md-row').forEach(row => {
+      row.addEventListener('click', () => {
+        diagSelectedIdx = Number(row.dataset.idx);
+        listEl.querySelectorAll('.md-row').forEach((r, i) => r.classList.toggle('active', i === diagSelectedIdx));
+        renderDiagnosisInspector(items[diagSelectedIdx]);
+      });
+    });
+
+    bindSlugCrossHighlight(listEl);
+    renderDiagnosisInspector(items[diagSelectedIdx]);
+  }
+
+  document.getElementById('diag-copy-bucket').addEventListener('click', async (e) => {
+    const buckets = buildDiagBuckets();
+    const b = buckets.find(x => x.id === diagActiveBucket) || buckets[0];
+    if (!b) return;
+    const lines = [
+      `## ${b.name}（${DATA.updatedAt} · 共 ${b.items.length} 篇）`,
+      '',
+      ...b.items.slice(0, 10).map((it, i) =>
+        `${i + 1}. **${it.title}**（${it.sub}｜${it.badge}）\n   - 链接：${it.url}\n   - 建议：${it.advice}`
+      ),
+    ];
+    const ok = await copyTextSafe(lines.join('\n'));
+    e.target.textContent = ok ? '✓ 已复制 Markdown 清单' : '复制失败';
+    e.target.classList.toggle('ok', ok);
+    setTimeout(() => {
+      e.target.textContent = '复制当前分类 Markdown 清单';
+      e.target.classList.remove('ok');
+    }, 1800);
+  });
 
   /* ===== Overview 4 Series Cards ===== */
   function renderOverviewSeriesCards() {
