@@ -25,6 +25,7 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const JA_POSTS_DIR = path.join(REPO_ROOT, 'source-ja', '_posts');
 const SITE_ORIGIN = 'https://hippo0913.com';
 const JA_BASE = `${SITE_ORIGIN}/ja`;
+const ZENN_USERNAME = 'hippo0913';
 const USER_AGENT = 'hippo-blog-zenn-sync/1.0 (+https://hippo0913.com/ja/)';
 
 const FLAGSHIP_PRIORITY_SLUGS = [
@@ -96,6 +97,7 @@ function parseArgs(argv) {
     validateAll: false,
     draft: false,
     checkUrls: true,
+    checkLive: true,
     limit: 1,
     slug: '',
     targetDir: '',
@@ -107,6 +109,7 @@ function parseArgs(argv) {
     else if (a === '--draft') opts.draft = true;
     else if (a === '--no-check-urls') opts.checkUrls = false;
     else if (a === '--check-urls') opts.checkUrls = true;
+    else if (a === '--no-live-check') opts.checkLive = false;
     else if (a === '--limit' && argv[i + 1]) opts.limit = Math.max(1, parseInt(argv[++i], 10) || 1);
     else if (a === '--slug' && argv[i + 1]) opts.slug = argv[++i].trim();
     else if (a === '--target-dir' && argv[i + 1]) opts.targetDir = path.resolve(argv[++i]);
@@ -433,6 +436,47 @@ async function verifyPostLiveUrls(post) {
   return failures;
 }
 
+async function fetchLiveZennSlugs() {
+  try {
+    const slugs = new Set();
+    let page = 1;
+    while (page <= 10) {
+      const url = `https://zenn.dev/api/articles?username=${ZENN_USERNAME}&count=100&page=${page}`;
+      const res = await fetch(url, {
+        headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.json();
+      const list = Array.isArray(data.articles) ? data.articles : [];
+      for (const item of list) {
+        if (item?.slug) slugs.add(String(item.slug));
+      }
+      if (!data.next_page || list.length === 0) break;
+      page = data.next_page;
+    }
+    return slugs;
+  } catch (err) {
+    console.warn(`[WARN] Failed to query live Zenn API (${err.message}); skipping backlog guard.`);
+    return null;
+  }
+}
+
+function touchBacklogTrigger(targetDir, backlogSlugs) {
+  const readmePath = path.join(targetDir, 'README.md');
+  const baseLines = fs.existsSync(readmePath)
+    ? fs.readFileSync(readmePath, 'utf8').replace(/\r\n/g, '\n').split('\n').filter((l) => !l.startsWith('Last backlog retry:'))
+    : [
+        '# Hippo Tech Blog — Zenn Deploy Branch',
+        '',
+        'Automated Japanese article deployment branch synced from `master:source-ja/_posts/` via `.github/workflows/sync-zenn.yml`.',
+        'Original multilingual blog: https://hippo0913.com/ja/',
+      ];
+  while (baseLines.length > 0 && baseLines[baseLines.length - 1] === '') baseLines.pop();
+  const stamp = new Date().toISOString();
+  baseLines.push('', `Last backlog retry: ${stamp} (pending Zenn rate-limit: ${backlogSlugs.length})`, '');
+  fs.writeFileSync(readmePath, baseLines.join('\n'), 'utf8');
+}
+
 function appendStepSummary(lines) {
   const summaryPath = process.env.GITHUB_STEP_SUMMARY;
   if (!summaryPath) return;
@@ -481,6 +525,30 @@ async function main() {
   });
 
   console.log(`Zenn articles in branch: ${existingFiles.size} | Matched in repo: ${syncedCount}/${posts.length} | Pending: ${pending.length}`);
+
+  if (opts.checkLive && !opts.draft) {
+    const liveSlugs = await fetchLiveZennSlugs();
+    if (liveSlugs) {
+      const backlog = [...existingFiles].filter((s) => !liveSlugs.has(s)).sort();
+      console.log(`Zenn live articles: ${liveSlugs.size} | Rate-limit backlog in branch: ${backlog.length}`);
+      if (backlog.length > 0) {
+        console.log(`Backlog slugs awaiting Zenn rate-limit cooldown: ${backlog.join(', ')}`);
+        if (!opts.dryRun) {
+          touchBacklogTrigger(opts.targetDir, backlog);
+          console.log('Skipped adding new articles to prevent backlog buildup; updated README.md to trigger Zenn webhook retry.');
+        } else {
+          console.log('[DRY-RUN] Would skip adding new articles and trigger backlog retry.');
+        }
+        appendStepSummary([
+          '### Zenn Sync Summary (Backlog Cooldown Guard)',
+          `- Live on Zenn: **${liveSlugs.size}** | In \`zenn\` branch: **${existingFiles.size}** | Backlog: **${backlog.length}**`,
+          `- Backlog slugs: ${backlog.map((s) => `\`${s}\``).join(', ')}`,
+          `- Action: ${opts.dryRun ? 'Dry-run (would trigger webhook retry without adding new files).' : 'Triggered Zenn webhook retry without adding new files so Zenn can drain 1 rate-limited post per 24h window.'}`,
+        ]);
+        return;
+      }
+    }
+  }
 
   if (pending.length === 0) {
     console.log('Nothing pending to publish.');

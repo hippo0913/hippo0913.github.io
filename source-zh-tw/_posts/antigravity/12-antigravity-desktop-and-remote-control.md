@@ -1,5 +1,5 @@
 ---
-title: Antigravity 2.0 桌面與 agy 遠端控制
+title: Google Antigravity 2.0 桌面端與 Remote Control 遠端控制實戰
 date: 2026-11-28 19:30:00
 updated: 2026-11-28 19:30:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity 實戰
 series: antigravity
 series_index: 12
-description: Google Antigravity 2.0 桌面端與 agy remote-control 實戰：拆解專案級權限覆寫、免 VPN 加密遠端接管與 Linux systemd 排錯。
+description: Google Antigravity 2.0 桌面端與 agy remote-control 實戰：專案級權限覆寫、免 VPN 手機遠端核准與 systemd 排錯。
 cover: /img/antigravity/12-desktop-remote-cover.webp
 ---
 

@@ -54,10 +54,10 @@
 
 ## Google Antigravity (AGY) Field Guide (16)
 
-- **Google Antigravity (AGY) Field Guide · Series Index** (2026-11-28)
+- **Google Antigravity (AGY) Guide: agy CLI, Rules & MCP** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/antigravity-series-index/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/antigravity-series-index/ — Google Antigravity（AGY）实战笔记 · 目录
-  - Summary: A 15-part flat field guide to Google Antigravity (AGY), aligned with the official docs and centered on agy CLI: models and context budgets, core slash commands, Rules/Skills/Hooks/MCP/Plugins customization, multi-agent workflows and Sidecars, desktop/IDE/browser integration, security sandboxes, and the Python SDK.
+  - Summary: 15-part hands-on Google Antigravity (AGY) guide: agy CLI workflows, /plan & /goal, AGENTS.md rules, Skills, Hooks, MCP Apps, sandboxing, and Python SDK.
 - **Google Antigravity (AGY): What It Is, 4 Surfaces & Setup** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/01-antigravity-overview-and-architecture/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/01-antigravity-overview-and-architecture/ — Google Antigravity（AGY）是什么？四入口选型、目录架构与上手指南
@@ -72,7 +72,7 @@
   - Summary: Aligned with the official Antigravity models and context-and-tokens docs: based on local agy v1.5.19 model listings, covering Gemini/Claude/Orchestrator selection, Thinking Levels, context window composition, MCP lazy loading, and practical /context and /compact habits.
 - **Core Workflow Commands: /plan, /learn, /goal, /grill-me & /boost** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/04-core-workflow-slash-commands/
-  - ZH: https://hippo0913.com/2026/11/28/antigravity/04-core-workflow-slash-commands/ — 核心工作流命令：/plan、/learn、/goal、/grill-me 与 /boost
+  - ZH: https://hippo0913.com/2026/11/28/antigravity/04-core-workflow-slash-commands/ — Google Antigravity 工作流命令：/plan、/grill-me、/goal 与 /learn
   - Summary: Aligned with the official Antigravity commands and /learn docs: trigger boundaries, practical combinations, and pitfalls for /plan, /grill-me, /boost, /goal, /learn, /compact, and /schedule.
 - **Antigravity Rules: AGENTS.md, GEMINI.md & Context Budget** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/05-rules-agents-md-and-budget/
@@ -88,7 +88,7 @@
   - Summary: Deep dive into Google Antigravity hooks.json: all 6 lifecycle events, the camelCase stdio protocol, PreToolUse blocking and shallow overwrite argument rewriting, Stop-hook infinite-loop prevention via continuationActive, and production-ready scripts.
 - **MCP & MCP Apps: External Tool Integration & ui:// Embedded Interfaces** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/
-  - ZH: https://hippo0913.com/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/ — MCP 与 MCP Apps：外部工具接入与 ui:// 内嵌界面
+  - ZH: https://hippo0913.com/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/ — Google Antigravity MCP 与 MCP Apps 实战：agy mcp、懒加载与 ui://
   - Summary: A deep dive into Google Antigravity's MCP integration (Stdio and Streamable HTTP), agy mcp CLI management, schema lazy loading for token savings, and SEP-1865 MCP Apps (isolated ui:// iframes, sidebar entrypoints, CSP, and hot-reload debugging).
 - **Plugins & Team Sharing: plugin.json, Marketplaces & Config Inheritance** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/09-plugins-marketplace-and-team-sharing/

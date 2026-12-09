@@ -1,5 +1,5 @@
 ---
-title: MCP 与 MCP Apps：外部工具接入与 ui:// 内嵌界面
+title: "Google Antigravity MCP 与 MCP Apps 实战：agy mcp、懒加载与 ui://"
 date: 2026-11-28 18:50:00
 updated: 2026-11-28 18:50:00
 tags:
@@ -10,19 +10,19 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 8
-description: 拆解 Antigravity 的 Stdio/HTTP MCP 接入、agy mcp 命令与懒加载省 Token 机制，以及 SEP-1865 MCP Apps 的 ui:// 内嵌界面调试。
+description: 实测 Antigravity MCP 配置：Stdio/Streamable HTTP（避开 /sse 坑）、agy mcp 命令、懒加载省 Token 与 ui:// 内嵌界面调试。
 cover: /img/antigravity/08-mcp-apps-cover.webp
 ---
 
-前面几篇聊的 Rules、Skills、Hooks，解决的都是“Agent 在本地怎么思考、按什么流程干活、执行前怎么拦截”。但真把 Antigravity 放进日常研发流里，很快就会碰到另一类刚需。比如查内部 Jira 工单、读第三方库最新文档、操纵本机浏览器排查页面，或者把排查结果直接渲染成一个可点可改的看板。
+**Google Antigravity MCP（`mcp_config.json`）**负责把 Jira、数据库、文档检索与本机浏览器调试等外部工具按 Stdio 或 Streamable HTTP 接入 Agent，**MCP Apps（`ui://`）**则允许服务端直接在隔离 iframe 中渲染可点击交互的看板与表单界面。
 
-这些能力都靠 **MCP（Model Context Protocol）** 接进来。不过把 MCP 真正用顺，通常会卡在三个地方：
+把 MCP 真正用进日常研发流，通常会卡在三个地方：
 
-1. **远程服务连不上**：拿了一个老文档里的 `/sse` 地址填进配置，死活握手失败；
+1. **远程服务连不上**：拿了老文档里的 `/sse` 地址填进配置，握手直接失败；
 2. **上下文突然变贵**：刚挂上 `chrome-devtools`、`memory`、`context7` 等三四个服务，还没开始写代码，上下文就先吃掉一两万 Token；
-3. **纯文本输出交互太差**：工单列表、任务看板、数据库表结构预览全打印成几百行 Markdown，改个状态还得再打字让模型重跑一遍。
+3. **纯文本输出交互太差**：工单列表、任务看板、数据库表结构全打印成几百行 Markdown，改个状态还得再打字让模型重跑一遍。
 
-这篇就按本机 `agy v1.5.19` 实测、官方 `mcp_servers.md` 与 `mcp-app-development` 规范，把 Antigravity 的 MCP 传输配置、命令行管理、Lazy Loading 省 Token 机制，以及很多人还没用起来的 **MCP Apps（`ui://` 内嵌交互界面）** 完整拆一遍。
+这篇基于本机 `agy v1.5.19` 实测与官方 `mcp_servers.md` / `mcp-app-development` 规范，完整拆解 `agy mcp` 命令参数红线、Lazy Loading 省 Token 机制与 `ui://` 内嵌界面排错（重型 MCP 代理封装见 [工程化实战 #2：MCP 懒加载代理](/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/)，安装与全局常见故障见 [Antigravity 实战 FAQ](/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)）。
 
 <!-- more -->
 

@@ -1,5 +1,5 @@
 ---
-title: "Google Antigravity (AGY) Field Guide · Series Index"
+title: "Google Antigravity (AGY) Guide: agy CLI, Rules & MCP"
 date: 2026-11-28 16:00:00
 updated: 2026-11-28 20:05:00
 tags:
@@ -11,13 +11,13 @@ categories:
 series: antigravity
 series_index: 0
 sticky: 30
-description: "A 15-part flat field guide to Google Antigravity (AGY), aligned with the official docs and centered on agy CLI: models and context budgets, core slash commands, Rules/Skills/Hooks/MCP/Plugins customization, multi-agent workflows and Sidecars, desktop/IDE/browser integration, security sandboxes, and the Python SDK."
+description: "15-part hands-on Google Antigravity (AGY) guide: agy CLI workflows, /plan & /goal, AGENTS.md rules, Skills, Hooks, MCP Apps, sandboxing, and Python SDK."
 cover: /img/antigravity/series-cover.webp
 ---
 
-This is a standalone **Google Antigravity (AGY)** series, completely separate from the Claude Code series on this blog.
+This 15-part **Google Antigravity (AGY)** guide maps directly to the official docs at `antigravity.google/docs/`—covering `agy` CLI daily workflows, `AGENTS.md` Rules, Skills, Hooks, MCP Apps (`ui://`), multi-agent orchestration, sandboxing, and the Python SDK (independent from the Claude Code series on this blog).
 
-My daily driver is `agy` CLI, paired with the Antigravity 2.0 desktop app, IDE, and Python SDK. The series uses a **flat 15-part structure** mapped directly to the five modules of the official docs at `antigravity.google/docs/`. Every article combines verified local outputs, working configuration snippets, and real-world pitfalls—complete with architecture diagrams, flowcharts, or terminal captures—so it serves as a practical reference you can jump straight into.
+Every part pairs verified local `agy` CLI outputs with working JSON/YAML snippets and real Linux pitfalls—complete with architecture diagrams or terminal captures—so you can jump straight to the exact module you need.
 
 <!-- more -->
 

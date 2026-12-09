@@ -1,5 +1,5 @@
 ---
-title: 核心工作流命令：/plan、/learn、/goal、/grill-me 与 /boost
+title: "Google Antigravity 工作流命令：/plan、/grill-me、/goal 与 /learn"
 date: 2026-11-28 18:10:00
 updated: 2026-11-28 18:10:00
 tags:
@@ -10,15 +10,15 @@ categories:
   - Antigravity 实战
 series: antigravity
 series_index: 4
-description: 拆解 Antigravity 工作流斜杠命令：/plan、/grill-me、/boost、/goal、/learn、/compact 与 /schedule 的边界、组合打法与踩坑提醒。
+description: Google Antigravity（agy）核心斜杠命令实战：/grill-me、/plan、/goal、/boost 与 /learn 的触发边界、组合流程及自动化避坑。
 cover: /img/antigravity/04-workflow-commands-cover.webp
 ---
 
-很多人把斜杠命令用成了快捷键替代品：上下文满了敲 `/compact`，聊歪了敲 `/clear` 或 `/rewind`，想看改动敲 `/diff`。这些动作很实用，但它们只管“会话卫生”，并不改变 Agent 干活的方式。
+**Google Antigravity（`agy`）核心工作流斜杠命令**（`/grill-me`、`/plan`、`/goal`、`/boost`、`/learn`）用来直接改写 Agent 的思考与停机协议，而非普通会话快捷操作（`/compact`、`/clear`、`/rewind` 只负责会话卫生）。
 
-真正拉开日常研发效率差距的，是另一批**改变 Agent 思考与执行协议的工作流命令**。改大需求前，可以用 `/grill-me` + `/plan` 逼它先反向追问并把设计对齐；啃硬 Bug 时，用 `/boost` 调起多视角深推理；睡前或开会前，用 `/goal` 把明确任务挂出去自动跑完验收；踩完折腾半小时的坑后，再顺手用 `/learn` 把教训变成以后永远生效的规则。
+在真实工程流里，真正拉开效率差距的是按阶段组合这组协议：改大需求前用 `/grill-me` + `/plan` 逼它先反向追问并把设计对齐；啃硬 Bug 时用 `/boost` 调起多视角深推理；睡前或开会前用 `/goal` 把带验收标准的任务挂出去自动跑通；踩完折腾半小时的坑后顺手用 `/learn` 沉淀成永久生效的 Rule/Skill。
 
-下面按实际写代码的先后顺序，对照 `antigravity.google/docs/commands` 与 `/learn` 手册，把这组命令的触发边界、组合打法和踩过的坑理清楚。
+下面对照 `antigravity.google/docs/commands` 与 `/learn` 官方手册，拆清这批命令的触发边界、组合打法和踩坑提醒（安装认证与 `/fork` 等高频故障排查见 [Antigravity 实战 FAQ](/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/)）。
 
 <!-- more -->
 
