@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09 17:29 CST",
+  "updatedAt": "2026-12-09 22:51 CST",
   "capturedAt": "2026-12-08T22:50:00+08:00",
   "periodLabel": "2026-11-30 ~ 2026-12-08",
   "overview": {
@@ -17,10 +17,10 @@
       "gsc": 377,
       "juejin": 27513
     },
-    "totalInteractions": 81,
+    "totalInteractions": 83,
     "breakdownInteractions": {
-      "likes": 26,
-      "collects": 52,
+      "likes": 27,
+      "collects": 53,
       "comments": 3,
       "codeCopies": 0
     },
@@ -30,7 +30,7 @@
     "gscAvgPosition": 22.3,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 85,
+    "totalPublishedAcrossPlatforms": 88,
     "activeUsers": 5,
     "sessions": 6,
     "externalSessions": 0,
@@ -73,12 +73,12 @@
         "pct": 0
       },
       "totalInteractions": {
-        "diff": 0,
-        "pct": 0
+        "diff": 2,
+        "pct": 2.5
       },
       "totalPublished": {
-        "diff": 23,
-        "pct": 37.1
+        "diff": 26,
+        "pct": 41.9
       }
     },
     "weekly": {
@@ -113,12 +113,12 @@
         "pct": 0
       },
       "totalInteractions": {
-        "diff": 0,
-        "pct": 0
+        "diff": 2,
+        "pct": 2.5
       },
       "totalPublished": {
-        "diff": 23,
-        "pct": 37.1
+        "diff": 26,
+        "pct": 41.9
       }
     },
     "historyDays": 2
@@ -165,12 +165,12 @@
       "gscAvgPosition": 22.3,
       "totalImpressions": 27890,
       "juejinImpressions": 27513,
-      "totalInteractions": 81,
-      "collects": 52,
-      "likes": 26,
+      "totalInteractions": 83,
+      "collects": 53,
+      "likes": 27,
       "comments": 3,
       "codeCopies": 0,
-      "totalPublished": 85
+      "totalPublished": 88
     }
   ],
   "insights": [
@@ -185,7 +185,7 @@
       "name": "Ubuntu 开发工作站",
       "desc": "暗色毛玻璃美化与全栈工具对齐",
       "postCount": 10,
-      "publishedCount": 5,
+      "publishedCount": 6,
       "totalViews": 1448,
       "zhihuViews": 1294,
       "juejinViews": 154,
@@ -197,7 +197,7 @@
       "likes": 6,
       "topArticleTitle": "不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器",
       "topArticleViews": 886,
-      "avgViewsPerPublished": 290,
+      "avgViewsPerPublished": 241,
       "collectRate": 2.1
     },
     {
@@ -235,7 +235,7 @@
       "gscClicks": 1,
       "collects": 15,
       "likes": 9,
-      "topArticleTitle": "核心工作流命令：/plan、/learn、/goal、/grill-me 与 /boost",
+      "topArticleTitle": "Google Antigravity 工作流命令：/plan、/grill-me、/goal 与 /learn",
       "topArticleViews": 144,
       "avgViewsPerPublished": 62,
       "collectRate": 1.8
@@ -995,7 +995,7 @@
       },
       {
         "slug": "04-core-workflow-slash-commands",
-        "title": "核心工作流命令：/plan、/learn、/goal、/grill-me 与 /boost",
+        "title": "Google Antigravity 工作流命令：/plan、/grill-me、/goal 与 /learn",
         "locale": "zh-CN",
         "localeShort": "中文",
         "url": "https://hippo0913.com/2026/11/28/antigravity/04-core-workflow-slash-commands/",
@@ -1015,7 +1015,7 @@
       },
       {
         "slug": "08-mcp-servers-and-mcp-apps-ui",
-        "title": "MCP 与 MCP Apps：外部工具接入与 ui:// 内嵌界面",
+        "title": "Google Antigravity MCP 与 MCP Apps 实战：agy mcp、懒加载与 ui://",
         "locale": "zh-CN",
         "localeShort": "中文",
         "url": "https://hippo0913.com/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/",
@@ -1030,7 +1030,7 @@
       "id": "zhihu",
       "name": "知乎专栏",
       "lang": "中文",
-      "published": 29,
+      "published": 30,
       "total": 82,
       "views": 2006,
       "impressions": null,
@@ -1047,7 +1047,7 @@
       "id": "juejin",
       "name": "掘金社区",
       "lang": "中文",
-      "published": 30,
+      "published": 31,
       "total": 82,
       "views": 1365,
       "impressions": 27513,
@@ -1081,17 +1081,17 @@
       "id": "qiita",
       "name": "Qiita",
       "lang": "日本語",
-      "published": 7,
+      "published": 8,
       "total": 82,
       "views": 0,
       "impressions": null,
-      "likes": 0,
-      "collects": 0,
+      "likes": 1,
+      "collects": 1,
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步",
-      "latestTitle": "Vim 9 + vimplus 頻出トラブル解決早見表",
-      "latestUrl": "https://qiita.com/ohe009528/items/2dd2153654a317afebf3",
+      "latestTitle": "Rules：AGENTS.md の階層探索とトークン予算",
+      "latestUrl": "https://qiita.com/ohe009528/items/1e8fad76e0f20977a6bc",
       "highlight": "日文技术圈稳定同步中，持续积累日文外链"
     },
     {
@@ -1491,7 +1491,7 @@
     },
     {
       "slug": "04-core-workflow-slash-commands",
-      "title": "核心工作流命令：/plan、/learn、/goal、/grill-me 与 /boost",
+      "title": "Google Antigravity 工作流命令：/plan、/grill-me、/goal 与 /learn",
       "series": "Antigravity 实战",
       "pillarId": "antigravity",
       "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/04-core-workflow-slash-commands/",
@@ -2130,7 +2130,7 @@
     },
     {
       "slug": "08-mcp-servers-and-mcp-apps-ui",
-      "title": "MCP 与 MCP Apps：外部工具接入与 ui:// 内嵌界面",
+      "title": "Google Antigravity MCP 与 MCP Apps 实战：agy mcp、懒加载与 ui://",
       "series": "Antigravity 实战",
       "pillarId": "antigravity",
       "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/",
@@ -2587,14 +2587,14 @@
       "series": "Ubuntu 工作站",
       "pillarId": "ubuntu-gnome",
       "blogUrl": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/",
-      "status": "pending",
-      "publishedAt": "",
+      "status": "done",
+      "publishedAt": "2026-12-09",
       "zhihu": {
         "views": 0,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://zhuanlan.zhihu.com/p/2114066199491495385"
       },
       "juejin": {
         "impressions": 0,
@@ -2602,7 +2602,7 @@
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://juejin.cn/post/7717159951819440143"
       },
       "ga4": {
         "views": 0,
