@@ -38,6 +38,30 @@ const ANNOUNCEMENT_SERIES_ORDER = [
   'claude-code'
 ]
 
+const START_HERE_SERIES_SLUGS = [
+  'ubuntu-gnome',
+  'antigravity-advanced',
+  'claude-code-advanced'
+]
+
+const QUICK_GUIDE_ROUTES = [
+  {
+    key: 'vs',
+    route: '/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/',
+    icon: 'fas fa-scale-balanced'
+  },
+  {
+    key: 'agyFaq',
+    route: '/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/',
+    icon: 'fas fa-circle-question'
+  },
+  {
+    key: 'ccFaq',
+    route: '/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/',
+    icon: 'fas fa-screwdriver-wrench'
+  }
+]
+
 const LOCALES = [
   {
     code: 'zh-CN',
@@ -93,6 +117,31 @@ const LOCALES = [
       title: '404 - 页面未找到 | 小河马的博客',
       subtitle: '页面走丢了，回首页看看技术笔记吧',
       backHome: '返回首页'
+    },
+    startHere: {
+      eyebrow: '从这里开始',
+      heading: '可复现的 AI Agent 工程实战与 Linux 工作站改造笔记',
+      aboutLink: '关于作者与代表作',
+      seriesBlurbs: {
+        'ubuntu-gnome': '暗色毛玻璃、Vim 9 零侵入改造与全栈工具视觉统一',
+        'antigravity-advanced': '多会话隔离、Chrome 防冲突护栏与 MCP 懒加载实战',
+        'claude-code-advanced': '翻车复盘、上下文治理、Hooks 护栏与真实项目 SOP'
+      },
+      quickLabel: '高频速查',
+      quickTitles: {
+        vs: 'AGY vs Claude Code 选型对比',
+        agyFaq: 'Antigravity 安装与避坑 FAQ',
+        ccFaq: 'Claude Code 高频报错速查'
+      }
+    },
+    postCta: {
+      title: '继续深入或追踪更新',
+      nextLabel: '下一篇',
+      seriesIndexLabel: '本专栏完整目录',
+      allSeriesLabel: '浏览代表作与全部专栏',
+      githubLabel: 'GitHub',
+      rssLabel: 'RSS 订阅',
+      aboutLabel: '关于作者'
     }
   },
   {
@@ -148,6 +197,31 @@ const LOCALES = [
       title: "404 - Page Not Found | Hippo's Tech Blog",
       subtitle: 'This page could not be found. Return to the homepage to explore engineering notes.',
       backHome: 'Back to Home'
+    },
+    startHere: {
+      eyebrow: 'Start Here',
+      heading: 'Reproducible AI Agent engineering workflows & Linux workstation builds',
+      aboutLink: 'About & Must-Reads',
+      seriesBlurbs: {
+        'ubuntu-gnome': 'Dark frosted GNOME desktop, Vim 9 upgrades & unified dev tools',
+        'antigravity-advanced': 'Multi-session isolation, Chrome guardrails & lazy MCP proxies',
+        'claude-code-advanced': 'Real pitfalls, context hygiene, Hook guardrails & project SOPs'
+      },
+      quickLabel: 'Quick Guides',
+      quickTitles: {
+        vs: 'AGY vs Claude Code',
+        agyFaq: 'Antigravity FAQ',
+        ccFaq: 'Claude Code Troubleshooting'
+      }
+    },
+    postCta: {
+      title: 'Keep reading or follow updates',
+      nextLabel: 'Next in series',
+      seriesIndexLabel: 'Full series index',
+      allSeriesLabel: 'Browse must-reads & all series',
+      githubLabel: 'GitHub',
+      rssLabel: 'RSS Feed',
+      aboutLabel: 'About'
     }
   },
   {
@@ -203,6 +277,31 @@ const LOCALES = [
       title: '404 - ページが見つかりません | Hippoの技術ブログ',
       subtitle: 'お探しのページは見つかりませんでした。ホームから技術記事をご覧ください。',
       backHome: 'ホームに戻る'
+    },
+    startHere: {
+      eyebrow: 'はじめての方へ',
+      heading: '再現できる AI Agent エンジニアリング実践 & Linux 開発環境構築ノート',
+      aboutLink: 'プロフィール・代表記事',
+      seriesBlurbs: {
+        'ubuntu-gnome': 'すりガラス調 GNOME、Vim 9 改善、開発ツールの見た目統一',
+        'antigravity-advanced': 'マルチセッション分離、Chrome 衝突防止、MCP 遅延起動',
+        'claude-code-advanced': '失敗事例、コンテキスト管理、Hooks ガードと実践 SOP'
+      },
+      quickLabel: '定番リファレンス',
+      quickTitles: {
+        vs: 'AGY vs Claude Code 比較',
+        agyFaq: 'Antigravity FAQ',
+        ccFaq: 'Claude Code トラブル対処'
+      }
+    },
+    postCta: {
+      title: '続けて読む・更新を受け取る',
+      nextLabel: '次の記事',
+      seriesIndexLabel: 'シリーズ目次を見る',
+      allSeriesLabel: '代表記事と全シリーズを見る',
+      githubLabel: 'GitHub',
+      rssLabel: 'RSS 購読',
+      aboutLabel: 'プロフィール'
     }
   },
   {
@@ -258,6 +357,31 @@ const LOCALES = [
       title: '404 - 페이지를 찾을 수 없습니다 | Hippo의 기술 블로그',
       subtitle: '요청하신 페이지를 찾을 수 없습니다. 홈으로 돌아가 기술 글을 확인해 보세요.',
       backHome: '홈으로 돌아가기'
+    },
+    startHere: {
+      eyebrow: '여기서 시작하기',
+      heading: '재현 가능한 AI Agent 엔지니어링 실전 & Linux 개발 환경 구축 노트',
+      aboutLink: '소개 및 대표 글',
+      seriesBlurbs: {
+        'ubuntu-gnome': '다크 반투명 GNOME, Vim 9 개선, 개발 도구 테마 통일',
+        'antigravity-advanced': '멀티 세션 격리, Chrome 충돌 가드레일, 지연 로딩 MCP',
+        'claude-code-advanced': '실전 함정 복기, 컨텍스트 관리, Hooks 가드와 운영 SOP'
+      },
+      quickLabel: '핵심 치트시트',
+      quickTitles: {
+        vs: 'AGY vs Claude Code 비교',
+        agyFaq: 'Antigravity FAQ',
+        ccFaq: 'Claude Code 오류 해결'
+      }
+    },
+    postCta: {
+      title: '이어 읽기 및 업데이트 구독',
+      nextLabel: '다음 글',
+      seriesIndexLabel: '시리즈 전체 목차',
+      allSeriesLabel: '대표 글 및 전체 시리즈 보기',
+      githubLabel: 'GitHub',
+      rssLabel: 'RSS 구독',
+      aboutLabel: '소개'
     }
   },
   {
@@ -313,6 +437,31 @@ const LOCALES = [
       title: '404 - 找不到頁面 | 小河馬的部落格',
       subtitle: '頁面走丟了，回首頁看看技術筆記吧',
       backHome: '返回首頁'
+    },
+    startHere: {
+      eyebrow: '從這裡開始',
+      heading: '可復現的 AI Agent 工程實戰與 Linux 工作站改造筆記',
+      aboutLink: '關於作者與代表作',
+      seriesBlurbs: {
+        'ubuntu-gnome': '暗色毛玻璃、Vim 9 零侵入改造與全棧工具視覺統一',
+        'antigravity-advanced': '多會話隔離、Chrome 防衝突護欄與 MCP 懶加載實戰',
+        'claude-code-advanced': '踩坑復盤、上下文治理、Hooks 護欄與真實專案 SOP'
+      },
+      quickLabel: '高頻速查',
+      quickTitles: {
+        vs: 'AGY vs Claude Code 選型對比',
+        agyFaq: 'Antigravity 安裝與避坑 FAQ',
+        ccFaq: 'Claude Code 高頻報錯速查'
+      }
+    },
+    postCta: {
+      title: '繼續深入或追蹤更新',
+      nextLabel: '下一篇',
+      seriesIndexLabel: '本專欄完整目錄',
+      allSeriesLabel: '瀏覽代表作與全部專欄',
+      githubLabel: 'GitHub',
+      rssLabel: 'RSS 訂閱',
+      aboutLabel: '關於作者'
     }
   },
   {
@@ -369,6 +518,31 @@ const LOCALES = [
       title: '404 - Página no encontrada | Blog Técnico de Hippo',
       subtitle: 'No se pudo encontrar esta página. Vuelve al inicio para explorar las notas técnicas.',
       backHome: 'Volver al inicio'
+    },
+    startHere: {
+      eyebrow: 'Empieza aquí',
+      heading: 'Flujos reproducibles de ingeniería con AI Agents y estaciones Linux',
+      aboutLink: 'Acerca de y destacados',
+      seriesBlurbs: {
+        'ubuntu-gnome': 'GNOME oscuro translúcido, Vim 9 y herramientas unificadas',
+        'antigravity-advanced': 'Aislamiento multisesión, protección de Chrome y proxy MCP',
+        'claude-code-advanced': 'Errores reales, control de contexto, Hooks y SOPs en producción'
+      },
+      quickLabel: 'Guías rápidas',
+      quickTitles: {
+        vs: 'AGY vs Claude Code',
+        agyFaq: 'FAQ de Antigravity',
+        ccFaq: 'Solución de fallos Claude Code'
+      }
+    },
+    postCta: {
+      title: 'Sigue leyendo o recibe novedades',
+      nextLabel: 'Siguiente entrega',
+      seriesIndexLabel: 'Índice completo de la serie',
+      allSeriesLabel: 'Ver destacados y todas las series',
+      githubLabel: 'GitHub',
+      rssLabel: 'RSS',
+      aboutLabel: 'Acerca de'
     }
   },
   {
@@ -425,6 +599,31 @@ const LOCALES = [
       title: "404 - Page introuvable | Blog Technique d'Hippo",
       subtitle: "Cette page est introuvable. Retournez à l'accueil pour parcourir les articles techniques.",
       backHome: "Retour à l'accueil"
+    },
+    startHere: {
+      eyebrow: 'Commencer ici',
+      heading: "Notes d'ingénierie reproductibles sur les agents IA et postes Linux",
+      aboutLink: 'À propos et sélections',
+      seriesBlurbs: {
+        'ubuntu-gnome': 'GNOME sombre dépoli, Vim 9 et outils unifiés',
+        'antigravity-advanced': 'Isolation multi-session, garde-fous Chrome et proxy MCP',
+        'claude-code-advanced': 'Pièges réels, gestion du contexte, Hooks et SOP de projet'
+      },
+      quickLabel: 'Guides rapides',
+      quickTitles: {
+        vs: 'AGY vs Claude Code',
+        agyFaq: 'FAQ Antigravity',
+        ccFaq: 'Dépannage Claude Code'
+      }
+    },
+    postCta: {
+      title: 'Poursuivre la lecture ou suivre les mises à jour',
+      nextLabel: 'Article suivant',
+      seriesIndexLabel: 'Sommaire complet de la série',
+      allSeriesLabel: 'Voir les sélections et séries',
+      githubLabel: 'GitHub',
+      rssLabel: 'Flux RSS',
+      aboutLabel: 'À propos'
     }
   }
 ]
@@ -448,6 +647,8 @@ module.exports = {
   SITE_ORIGIN,
   SERIES_ROUTES,
   ANNOUNCEMENT_SERIES_ORDER,
+  START_HERE_SERIES_SLUGS,
+  QUICK_GUIDE_ROUTES,
   LOCALES,
   LOCALE_BY_CODE,
   LOCALE_BY_SLUG,

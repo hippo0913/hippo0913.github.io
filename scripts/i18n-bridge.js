@@ -7,6 +7,8 @@ const {
   SITE_ORIGIN,
   SERIES_ROUTES,
   ANNOUNCEMENT_SERIES_ORDER,
+  START_HERE_SERIES_SLUGS,
+  QUICK_GUIDE_ROUTES,
   LOCALES,
   LOCALE_BY_CODE,
   getLocaleByLanguage,
@@ -57,15 +59,27 @@ function collectLocaleIndex() {
   const routeSets = {}
   const seriesCounts = {}
   const seriesIndexes = {}
+  const routeMetas = {}
+  const seriesPosts = {}
   for (const loc of LOCALES) {
     const set = new Set(BASE_STATIC_ROUTES)
     const counts = {}
     const indexes = {}
+    const metas = {}
+    const postsBySeries = {}
     const postsDir = path.join(REPO_ROOT, loc.sourceDir, '_posts')
     for (const f of walkMarkdown(postsDir, postsDir)) {
       const meta = parsePostMeta(f.full, f.rel)
       if (!meta) continue
-      if (meta.route) set.add(meta.route)
+      if (meta.route) {
+        set.add(meta.route)
+        metas[meta.route] = {
+          title: meta.title,
+          series: meta.series,
+          seriesIndex: meta.seriesIndex,
+          dateStr: meta.dateStr
+        }
+      }
       if (meta.series) {
         if (meta.seriesIndex === 0 && meta.route) {
           indexes[meta.series] = {
@@ -77,14 +91,33 @@ function collectLocaleIndex() {
           }
         } else {
           counts[meta.series] = (counts[meta.series] || 0) + 1
+          if (meta.route) {
+            if (!postsBySeries[meta.series]) postsBySeries[meta.series] = []
+            postsBySeries[meta.series].push({
+              route: meta.route,
+              title: meta.title,
+              seriesIndex: meta.seriesIndex,
+              dateStr: meta.dateStr
+            })
+          }
         }
       }
+    }
+    for (const slug of Object.keys(postsBySeries)) {
+      postsBySeries[slug].sort((a, b) => {
+        const ai = a.seriesIndex != null ? a.seriesIndex : 999999
+        const bi = b.seriesIndex != null ? b.seriesIndex : 999999
+        if (ai !== bi) return ai - bi
+        return (a.dateStr || '').localeCompare(b.dateStr || '')
+      })
     }
     routeSets[loc.code] = set
     seriesCounts[loc.code] = counts
     seriesIndexes[loc.code] = indexes
+    routeMetas[loc.code] = metas
+    seriesPosts[loc.code] = postsBySeries
   }
-  return { routeSets, seriesCounts, seriesIndexes }
+  return { routeSets, seriesCounts, seriesIndexes, routeMetas, seriesPosts }
 }
 
 function escapeHtml(str) {
@@ -137,6 +170,149 @@ function normalizePagePath(rawPath) {
 
 function escapeRegExp(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+function renderStartHereBlock(curLoc, localeIndex) {
+  const cfg = curLoc.startHere
+  if (!cfg) return ''
+  const curRoutes = localeIndex.routeSets[curLoc.code] || new Set(BASE_STATIC_ROUTES)
+  const curCounts = localeIndex.seriesCounts[curLoc.code] || {}
+  const knownBySlug = Object.fromEntries(SERIES_ROUTES.map(s => [s.slug, s]))
+  const curIndexes = localeIndex.seriesIndexes[curLoc.code] || {}
+
+  const cards = []
+  for (const slug of START_HERE_SERIES_SLUGS) {
+    const known = knownBySlug[slug]
+    const idxMeta = curIndexes[slug]
+    const route = (idxMeta && idxMeta.route) || (known && known.route)
+    if (!route || !curRoutes.has(route)) continue
+    const title = (curLoc.seriesTitles && curLoc.seriesTitles[slug]) || (idxMeta && idxMeta.title) || slug
+    const blurb = (cfg.seriesBlurbs && cfg.seriesBlurbs[slug]) || ''
+    const count = curCounts[slug] || 0
+    const countLabel = count > 0 && curLoc.aboutSeriesCountFormat
+      ? curLoc.aboutSeriesCountFormat.replace('{n}', count)
+      : ''
+    const href = buildLocalizedHref(curLoc, route)
+    const icon = (known && known.icon) || 'fas fa-book'
+    cards.push(
+      `<a class="hippo-sh-card" href="${href}">` +
+        `<div class="hippo-sh-card-top">` +
+          `<span class="hippo-sh-icon"><i class="${escapeHtml(icon)} fa-fw" aria-hidden="true"></i></span>` +
+          (countLabel ? `<span class="hippo-sh-count">${escapeHtml(countLabel)}</span>` : '') +
+        `</div>` +
+        `<div class="hippo-sh-card-title">${escapeHtml(title)}</div>` +
+        (blurb ? `<div class="hippo-sh-card-desc">${escapeHtml(blurb)}</div>` : '') +
+      `</a>`
+    )
+  }
+  if (!cards.length) return ''
+
+  const quickLinks = []
+  for (const qg of QUICK_GUIDE_ROUTES) {
+    if (!curRoutes.has(qg.route)) continue
+    const label = cfg.quickTitles && cfg.quickTitles[qg.key]
+    if (!label) continue
+    const href = buildLocalizedHref(curLoc, qg.route)
+    quickLinks.push(
+      `<a class="hippo-sh-pill" href="${href}"><i class="${escapeHtml(qg.icon)} fa-fw" aria-hidden="true"></i><span>${escapeHtml(label)}</span></a>`
+    )
+  }
+
+  const aboutHref = buildLocalizedHref(curLoc, '/about/')
+  const quickHtml = quickLinks.length
+    ? `<div class="hippo-sh-quick"><span class="hippo-sh-quick-label">${escapeHtml(cfg.quickLabel)}</span><div class="hippo-sh-pills">${quickLinks.join('')}</div></div>`
+    : ''
+
+  return (
+    `<section class="hippo-start-here" aria-label="${escapeHtml(cfg.eyebrow)}">` +
+      `<div class="hippo-sh-head">` +
+        `<div class="hippo-sh-head-main">` +
+          `<span class="hippo-sh-eyebrow">${escapeHtml(cfg.eyebrow)}</span>` +
+          `<div class="hippo-sh-heading">${escapeHtml(cfg.heading)}</div>` +
+        `</div>` +
+        `<a class="hippo-sh-about" href="${aboutHref}">${escapeHtml(cfg.aboutLink)} <i class="fas fa-arrow-right fa-fw" aria-hidden="true"></i></a>` +
+      `</div>` +
+      `<div class="hippo-sh-grid">${cards.join('')}</div>` +
+      quickHtml +
+    `</section>`
+  )
+}
+
+function renderPostCtaBlock(curLoc, localeIndex, relRoute) {
+  const cfg = curLoc.postCta
+  if (!cfg) return ''
+  const curRoutes = localeIndex.routeSets[curLoc.code] || new Set(BASE_STATIC_ROUTES)
+  const curMetas = localeIndex.routeMetas[curLoc.code] || {}
+  const curIndexes = localeIndex.seriesIndexes[curLoc.code] || {}
+  const curSeriesPosts = localeIndex.seriesPosts[curLoc.code] || {}
+  const curCounts = localeIndex.seriesCounts[curLoc.code] || {}
+  const knownBySlug = Object.fromEntries(SERIES_ROUTES.map(s => [s.slug, s]))
+  const meta = curMetas[relRoute]
+
+  const navLinks = []
+  if (meta && meta.series) {
+    const list = curSeriesPosts[meta.series] || []
+    let nextPost = null
+    if (meta.seriesIndex === 0) {
+      nextPost = list[0] || null
+    } else {
+      const idx = list.findIndex(p => p.route === relRoute)
+      if (idx >= 0 && idx + 1 < list.length) {
+        nextPost = list[idx + 1]
+      }
+    }
+    if (nextPost && curRoutes.has(nextPost.route)) {
+      navLinks.push(
+        `<a class="hippo-cta-primary" href="${buildLocalizedHref(curLoc, nextPost.route)}">` +
+          `<span class="hippo-cta-kicker">${escapeHtml(cfg.nextLabel)}</span>` +
+          `<span class="hippo-cta-text">${escapeHtml(nextPost.title)}</span>` +
+          `<i class="fas fa-arrow-right fa-fw" aria-hidden="true"></i>` +
+        `</a>`
+      )
+    }
+    const idxMeta = curIndexes[meta.series]
+    const known = knownBySlug[meta.series]
+    const seriesRoute = (idxMeta && idxMeta.route) || (known && known.route)
+    if (seriesRoute && seriesRoute !== relRoute && curRoutes.has(seriesRoute)) {
+      const seriesTitle = (curLoc.seriesTitles && curLoc.seriesTitles[meta.series]) || (idxMeta && idxMeta.title) || meta.series
+      const count = curCounts[meta.series] || 0
+      const countSuffix = count > 0 && curLoc.seriesCountFormat
+        ? ` ${curLoc.seriesCountFormat.replace('{n}', count)}`
+        : ''
+      navLinks.push(
+        `<a class="hippo-cta-secondary" href="${buildLocalizedHref(curLoc, seriesRoute)}">` +
+          `<i class="fas fa-book-open fa-fw" aria-hidden="true"></i>` +
+          `<span>${escapeHtml(cfg.seriesIndexLabel)} · ${escapeHtml(seriesTitle)}${escapeHtml(countSuffix)}</span>` +
+        `</a>`
+      )
+    }
+  }
+
+  if (!navLinks.length) {
+    navLinks.push(
+      `<a class="hippo-cta-secondary" href="${buildLocalizedHref(curLoc, '/about/')}">` +
+        `<i class="fas fa-compass fa-fw" aria-hidden="true"></i>` +
+        `<span>${escapeHtml(cfg.allSeriesLabel)}</span>` +
+      `</a>`
+    )
+  }
+
+  const rssHref = buildLocalizedHref(curLoc, '/atom.xml')
+  const aboutHref = buildLocalizedHref(curLoc, '/about/')
+
+  return (
+    `<aside class="hippo-post-cta" aria-label="${escapeHtml(cfg.title)}">` +
+      `<div class="hippo-cta-main">` +
+        `<div class="hippo-cta-title">${escapeHtml(cfg.title)}</div>` +
+        `<div class="hippo-cta-nav">${navLinks.join('')}</div>` +
+      `</div>` +
+      `<div class="hippo-cta-actions">` +
+        `<a class="hippo-cta-btn" href="https://github.com/hippo0913" target="_blank" rel="noopener"><i class="fab fa-github fa-fw" aria-hidden="true"></i><span>${escapeHtml(cfg.githubLabel)}</span></a>` +
+        `<a class="hippo-cta-btn" href="${rssHref}"><i class="fas fa-rss fa-fw" aria-hidden="true"></i><span>${escapeHtml(cfg.rssLabel)}</span></a>` +
+        `<a class="hippo-cta-btn" href="${aboutHref}"><i class="fas fa-user fa-fw" aria-hidden="true"></i><span>${escapeHtml(cfg.aboutLabel)}</span></a>` +
+      `</div>` +
+    `</aside>`
+  )
 }
 
 let cachedLocaleIndex = null
@@ -389,6 +565,24 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
       'gi'
     )
     html = html.replace(tocItemRe, '<li class="toc-item$1 toc-series-nav-hidden">$2')
+  }
+
+  // 1c. 首页第 1 页注入紧凑“从这里开始”专栏精选入口；文章页文末注入“继续深入/订阅追踪”收口卡（7 语种自动适配、零硬编码）
+  const localeIndex = getLocaleIndex()
+  if (relRoute === '/' && !html.includes('class="hippo-start-here"') && html.includes('<div class="recent-post-items">')) {
+    const startHereHtml = renderStartHereBlock(curLoc, localeIndex)
+    if (startHereHtml) {
+      html = html.replace('<div class="recent-post-items">', `${startHereHtml}<div class="recent-post-items">`)
+    }
+  } else if (
+    /^\/\d{4}\/\d{2}\/\d{2}\//.test(relRoute) &&
+    !html.includes('class="hippo-post-cta"') &&
+    html.includes('</article><div class="post-copyright">')
+  ) {
+    const postCtaHtml = renderPostCtaBlock(curLoc, localeIndex, relRoute)
+    if (postCtaHtml) {
+      html = html.replace('</article><div class="post-copyright">', `</article>${postCtaHtml}<div class="post-copyright">`)
+    }
   }
 
   // 2. 替换下拉语言菜单里的 /#lang-<code> 占位锚点（同时覆盖桌面顶栏和移动端侧栏）

@@ -32,6 +32,9 @@ const FLAGSHIP_PRIORITY_SLUGS = [
   'antigravity-faq-install-fork-browser-troubleshooting',
   'claude-code-faq-troubleshooting-cheatsheet',
   'dual-agent-ssot-agents-md-skills-mcp-architecture',
+  '05-vim9-vimplus-frosted-glass-and-performance',
+  'claude-code-harness-engineering',
+  'what-is-rag',
 ];
 
 const SERIES_META = {
@@ -318,7 +321,7 @@ function convertBodyForDevto(rawBody, canonicalUrl) {
 
   // 5. Collapse excessive blank lines and append attribution footer
   text = text.replace(/\n{3,}/g, '\n\n').trim();
-  const footer = `\n\n---\n\n*Originally published at [Hippo's Tech Blog](${trackedUrl}). Browse the full multilingual archive (EN / ZH / JA / KO / ES / FR) at [hippo0913.com/en/](${trackedHomeUrl}).*\n`;
+  const footer = `\n\n---\n\n> **Full guide & companion assets**: Read the continuously updated original post on [Hippo's Tech Blog](${trackedUrl}) — includes full series navigation, troubleshooting cheatsheets, and 7-language editions (EN / ZH / JA / KO / ES / FR) at [hippo0913.com/en/](${trackedHomeUrl}).\n`;
   return text + footer;
 }
 

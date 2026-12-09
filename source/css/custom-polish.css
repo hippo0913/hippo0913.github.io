@@ -1468,6 +1468,395 @@ body.read-mode #article-container figure.highlight {
   background-color: transparent !important;
 }
 
+/* ==========================================================================
+   产品化门面：首页「从这里开始」精选专栏区 & 文末「继续深入/订阅」收口卡
+   ========================================================================== */
+.hippo-start-here {
+  margin-bottom: 20px;
+  padding: 20px 22px 18px;
+  border-radius: 12px;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="dark"] .hippo-start-here {
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+}
+
+.hippo-sh-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.hippo-sh-head-main {
+  min-width: 0;
+}
+
+.hippo-sh-eyebrow {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #2563eb;
+  margin-bottom: 4px;
+}
+
+[data-theme="dark"] .hippo-sh-eyebrow {
+  color: #60a5fa;
+}
+
+.hippo-sh-heading {
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--font-color, #1e293b);
+}
+
+.hippo-sh-about {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #2563eb;
+  white-space: nowrap;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.hippo-sh-about:hover {
+  background: rgba(37, 99, 235, 0.08);
+}
+
+[data-theme="dark"] .hippo-sh-about {
+  color: #60a5fa;
+}
+
+[data-theme="dark"] .hippo-sh-about:hover {
+  background: rgba(96, 165, 250, 0.12);
+}
+
+.hippo-sh-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hippo-sh-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 13px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  background: rgba(15, 23, 42, 0.025);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.hippo-sh-card:hover {
+  border-color: rgba(37, 99, 235, 0.42);
+  background: rgba(37, 99, 235, 0.04);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .hippo-sh-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+[data-theme="dark"] .hippo-sh-card:hover {
+  border-color: rgba(96, 165, 250, 0.48);
+  background: rgba(96, 165, 250, 0.07);
+}
+
+.hippo-sh-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hippo-sh-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.1);
+}
+
+[data-theme="dark"] .hippo-sh-icon {
+  color: #93c5fd;
+  background: rgba(96, 165, 250, 0.16);
+}
+
+.hippo-sh-count {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--tab-botton-color, #64748b);
+}
+
+[data-theme="dark"] .hippo-sh-count {
+  color: #94a3b8;
+}
+
+.hippo-sh-card-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--font-color, #0f172a);
+}
+
+.hippo-sh-card-desc {
+  font-size: 0.79rem;
+  line-height: 1.48;
+  color: #475569;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+[data-theme="dark"] .hippo-sh-card-desc {
+  color: #a8b3cf;
+}
+
+.hippo-sh-quick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(15, 23, 42, 0.09);
+  flex-wrap: wrap;
+}
+
+[data-theme="dark"] .hippo-sh-quick {
+  border-top-color: rgba(255, 255, 255, 0.09);
+}
+
+.hippo-sh-quick-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .hippo-sh-quick-label {
+  color: #94a3b8;
+}
+
+.hippo-sh-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hippo-sh-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.79rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--font-color, #1e293b);
+  background: rgba(15, 23, 42, 0.04);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.hippo-sh-pill:hover {
+  color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.36);
+  background: rgba(37, 99, 235, 0.06);
+}
+
+[data-theme="dark"] .hippo-sh-pill {
+  background: rgba(255, 255, 255, 0.045);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .hippo-sh-pill:hover {
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.42);
+  background: rgba(96, 165, 250, 0.1);
+}
+
+/* 文末继续深入与订阅收口卡 */
+.hippo-post-cta {
+  margin: 28px 0 18px;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: rgba(37, 99, 235, 0.035);
+  border: 1px solid rgba(37, 99, 235, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+[data-theme="dark"] .hippo-post-cta {
+  background: rgba(96, 165, 250, 0.06);
+  border-color: rgba(96, 165, 250, 0.2);
+}
+
+.hippo-cta-main {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.hippo-cta-title {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #2563eb;
+  margin-bottom: 8px;
+}
+
+[data-theme="dark"] .hippo-cta-title {
+  color: #60a5fa;
+}
+
+.hippo-cta-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hippo-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--font-color, #0f172a);
+  text-decoration: none;
+  line-height: 1.4;
+}
+
+.hippo-cta-primary:hover {
+  color: #2563eb;
+}
+
+[data-theme="dark"] .hippo-cta-primary:hover {
+  color: #93c5fd;
+}
+
+.hippo-cta-kicker {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+[data-theme="dark"] .hippo-cta-kicker {
+  background: rgba(96, 165, 250, 0.2);
+  color: #bfdbfe;
+}
+
+.hippo-cta-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hippo-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.83rem;
+  color: #475569;
+  text-decoration: none;
+}
+
+.hippo-cta-secondary:hover {
+  color: #2563eb;
+}
+
+[data-theme="dark"] .hippo-cta-secondary {
+  color: #a8b3cf;
+}
+
+[data-theme="dark"] .hippo-cta-secondary:hover {
+  color: #93c5fd;
+}
+
+.hippo-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hippo-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--font-color, #1e293b);
+  background: var(--card-bg, #ffffff);
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.hippo-cta-btn:hover {
+  color: #2563eb;
+  border-color: rgba(37, 99, 235, 0.42);
+}
+
+[data-theme="dark"] .hippo-cta-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+[data-theme="dark"] .hippo-cta-btn:hover {
+  color: #93c5fd;
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+body.read-mode .hippo-post-cta {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .hippo-start-here {
+    padding: 16px;
+  }
+
+  .hippo-sh-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .hippo-post-cta {
+    padding: 14px;
+    gap: 12px;
+  }
+}
+
 /* 遵循系统减少动效偏好 */
 @media (prefers-reduced-motion: reduce) {
   *,

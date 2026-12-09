@@ -34,6 +34,9 @@ const FLAGSHIP_PRIORITY_SLUGS = [
   'antigravity-faq-install-fork-browser-troubleshooting',
   'claude-code-faq-troubleshooting-cheatsheet',
   'dual-agent-ssot-agents-md-skills-mcp-architecture',
+  '05-vim9-vimplus-frosted-glass-and-performance',
+  'claude-code-harness-engineering',
+  'what-is-rag',
 ];
 
 const SERIES_META = {

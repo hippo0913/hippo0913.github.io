@@ -1,7 +1,7 @@
 ---
 title: 关于
 date: 2026-03-11 13:27:23
-updated: 2026-12-04 10:15:00
+updated: 2026-12-09 12:00:00
 ---
 
 ## 关于我
@@ -20,20 +20,22 @@ updated: 2026-12-04 10:15:00
 - **Claude Code 与 AI 编程工程化**：官方文档精读、Agent Harness 设计、Hooks 护栏与真实项目工作流
 - **Linux 开发环境与终端工具**：Vim、GNOME 桌面与终端日常效率配置
 
-## 首次来访必读：5 篇代表作
+## 首次来访必读：代表作精选
 
-如果第一次逛到这里，可以先挑这几篇最有代表性的文章看：
+如果第一次来到这里，按你的需求直接从这几篇实测长文入手：
 
-1. **[多会话并行控 Chrome 不打架：标签归属隔离、桌面输入互斥与第六色状态灯实战](/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/)**  
+1. **[不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器](/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/)**  
+   不重构配置、不破坏 `vimplus` 原有习惯，直接完成终端真彩、暗色磨砂透明与启动性能优化，是本站读者收藏率最高的一篇改造实录。
+2. **[多会话并行控 Chrome 不打架：标签归属隔离、桌面输入互斥与第六色状态灯实战](/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/)**  
    多个 `agy` 会话同时控浏览器和桌面时如何防止互关标签页、抢焦点？拆解基于 CDP `targetId` 的双向 MCP 护栏代理、物理输入租约锁与六色终端状态灯。
-2. **[项目级 `.agent/` 隔离、双协议 Hooks 与只读 DB/Redis 插件实战](/2026/11/28/antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp/)**  
+3. **[项目级 `.agent/` 隔离、双协议 Hooks 与只读 DB/Redis 插件实战](/2026/11/28/antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp/)**  
    面向多人、多 AI 工具共存的真实业务仓库：目录零污染隔离、防 `bash -c`/`python -c` 逃逸的双协议 Hooks，以及凭据不入库不进 `ps aux` 的 K3s 只读查库插件。
-3. **[Claude Code 的超能力引擎：深入理解 Agent Harness](/2026/03/31/ai-tools/claude-code-harness-engineering/)**  
+4. **[Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南](/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/)**  
+   纠结两个主力 AI 编程工具怎么选、怎么共存？从日常编码、长任务编排、权限沙盒到共享 `AGENTS.md` / Skills / MCP 给出可直接落地的分工方案。
+5. **[Claude Code 的超能力引擎：深入理解 Agent Harness](/2026/03/31/ai-tools/claude-code-harness-engineering/)**  
    跳出单次对话技巧，从架构视角拆解包裹在 LLM 之外的 Harness 脚手架——为什么它决定了 Agent 能否稳定跑完数小时的复杂任务。
-4. **[Claude Code 写博客的完整工作流：我就是这么管理 30+ 篇文章的](/2026/04/07/ai-tools/claude-code-real-project-blog-workflow/)**  
+6. **[Claude Code 写博客的完整工作流：我就是这么管理 30+ 篇文章的](/2026/04/07/ai-tools/claude-code-real-project-blog-workflow/)**  
    本博客自身的工程化生产流复盘：如何用 Skills、Hooks 护栏与 GitHub Actions 把写作、校验和上线串成一条自动化流水线。
-5. **[上手 Google Antigravity（AGY）：四个入口、目录结构与核心机制](/2026/11/28/antigravity/01-antigravity-overview-and-architecture/)**  
-   第一次接触 AGY 时的全景地图：理清 CLI / 2.0 / IDE / SDK 四个入口怎么选、配置目录层级与沙盒权限判定，附 Claude Code 对照表。
 
 ## 专栏与资源导航
 
@@ -43,7 +45,9 @@ updated: 2026-12-04 10:15:00
 
 - **[学习资源与 AI Agent 一手工程资料汇总](/claude-code-resources/)**：整理官方文档、Anthropic Engineering / Research / Cookbook 等高质量一手资料
 
-## 联系方式
+## 持续追踪与交流
 
-- GitHub：[@hippo0913](https://github.com/hippo0913)
+- **GitHub**：[@hippo0913](https://github.com/hippo0913)（关注最新工具链脚本与工程实践）
+- **RSS 订阅**：[Atom Feed](/atom.xml)（支持 7 语种独立订阅，无广告干扰）
+- **高频速查入口**：[Antigravity 安装与避坑 FAQ](/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/) · [Claude Code 故障排查速查](/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/)
 - 如果发现文章里的配置过时、命令报错或有更好的工程解法，欢迎直接在文末评论区或 GitHub 交流。

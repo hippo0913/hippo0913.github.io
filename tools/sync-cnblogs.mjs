@@ -35,6 +35,9 @@ const FLAGSHIP_PRIORITY_SLUGS = [
   'antigravity-faq-install-fork-browser-troubleshooting',
   'claude-code-faq-troubleshooting-cheatsheet',
   'dual-agent-ssot-agents-md-skills-mcp-architecture',
+  '05-vim9-vimplus-frosted-glass-and-performance',
+  'claude-code-harness-engineering',
+  'what-is-rag',
 ];
 
 const SERIES_META = {
@@ -321,8 +324,8 @@ function convertMarkdownForCnblogs(rawBody, { title, canonicalUrl, cover }) {
     '',
     '---',
     '',
-    `> **原文链接**：[${title}](${trackedUrl})`,
-    `> 更多 Google Antigravity（AGY）、Claude Code 与 Ubuntu 工程化实战笔记，欢迎访问 [小河马的博客](${trackedHomeUrl})。`,
+    `> **持续更新版原文与完整目录**：[${title}](${trackedUrl})`,
+    `> 主站持续维护本系列完整脚本配置、高频排坑速查与 7 语种对照，直达入口：[小河马的博客 · 专题导航](${trackedHomeUrl})。`,
     '',
   ].join('\n');
 
