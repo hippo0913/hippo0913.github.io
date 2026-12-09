@@ -1,7 +1,7 @@
 ---
 title: About
 date: 2026-03-11 13:27:23
-updated: 2026-12-09 12:00:00
+updated: 2026-12-09 13:30:00
 ---
 
 ## About Me
@@ -36,6 +36,13 @@ If you are visiting for the first time, start with these hands-on engineering gu
    Moving beyond single-turn prompting to dissect the Harness scaffolding wrapped around the LLM—and why it determines whether an agent can reliably sustain hours-long engineering tasks.
 6. **[My Complete Blogging Workflow with Claude Code: How I Manage 30+ Posts](/en/2026/04/07/ai-tools/claude-code-real-project-blog-workflow/)**  
    A behind-the-scenes postmortem of this blog's own production pipeline: wiring Skills, Hook guardrails, and GitHub Actions into an automated drafting, validation, and publishing loop.
+
+## Open-Source Projects
+
+Hands-on scripts proven on daily dev machines, packaged into standalone MIT-licensed repositories:
+
+- **[`hippo0913/agy-multi-session-kit`](https://github.com/hippo0913/agy-multi-session-kit)** (MIT · Pure Python 3 stdlib + Zsh/Bash, zero external dependencies)  
+  A multi-session engineering toolkit for Google Antigravity (`agy` CLI): bundles the `agyr` launcher, repo-scoped session picker, lazy-loading Chrome MCP guardrail proxy, lexical desktop-input lease mutex, and 6-color terminal status alerts—complete with a dry-run installer and automated test suite. Read the architecture deep-dives in the [Antigravity Engineering Series](/en/2026/11/28/antigravity/antigravity-advanced-series-index/).
 
 ## Series & Guides
 

@@ -1,7 +1,7 @@
 ---
 title: "Google Antigravity (AGY) Ingeniería en Práctica · Índice de la Serie"
 date: 2026-11-28 17:20:00
-updated: 2026-12-01 10:45:00
+updated: 2026-12-09 13:30:00
 tags:
   - Antigravity
   - Gemini
@@ -26,6 +26,19 @@ La otra serie, [Guía Práctica de Google Antigravity (AGY)](/es/2026/11/28/anti
 Esta serie `antigravity-advanced` no es un manual de producto: documenta directamente los scripts, las configuraciones, los compromisos de diseño y los problemas reales que tuve que resolver tanto en mi equipo local como en proyectos de producción.
 
 <!-- more -->
+
+---
+
+## Kit open-source complementario
+
+Si prefieres instalar los scripts directamente en lugar de copiarlos entrega por entrega, las utilidades principales de las partes #1, #2 y #5 (lanzador `agyr`, selector de sesiones por repositorio, proxy MCP de carga diferida con protección de pestañas en Chrome, exclusión mutua del escritorio físico e indicador de terminal en seis colores) están empaquetadas en **[`hippo0913/agy-multi-session-kit`](https://github.com/hippo0913/agy-multi-session-kit)** (licencia MIT, biblioteca estándar de Python 3 + Zsh/Bash, sin dependencias externas, con instalador por enlaces simbólicos y pruebas automáticas):
+
+```bash
+git clone https://github.com/hippo0913/agy-multi-session-kit.git
+cd agy-multi-session-kit
+./install.sh --dry-run   # Previsualiza todos los enlaces antes de instalar; nunca sobrescribe configuraciones existentes
+./install.sh
+```
 
 ---
 
@@ -67,4 +80,4 @@ Si estás dando tus primeros pasos con `agy` CLI, conviene leer antes las dos pr
 
 ---
 
-*Historial de actualizaciones: 2026-12-01 se añadió la entrega #6 (puerta de calidad ultrarrápida a nivel de proyecto, arquitectura de tres plugins, activación bajo demanda entre máquinas y evaluación pragmática de componentes en segundo plano); 2026-11-30 se añadió la entrega #5 (aislamiento de propiedad de pestañas para control paralelo de Chrome, exclusión mutua de entrada de escritorio y sexto color de estado); 2026-11-28 se publicaron el índice y las primeras 4 entregas (#1 lanzador y notificaciones, #2 proxy MCP de carga diferida y grupos de pestañas, #3 defensas a nivel de proyecto y plugins de solo lectura, #4 respaldo local e inicialización multiplataforma).*
+*Historial de actualizaciones: 2026-12-09 se añadió el enlace al repositorio open-source complementario `hippo0913/agy-multi-session-kit`; 2026-12-01 se añadió la entrega #6 (puerta de calidad ultrarrápida a nivel de proyecto, arquitectura de tres plugins, activación bajo demanda entre máquinas y evaluación pragmática de componentes en segundo plano); 2026-11-30 se añadió la entrega #5 (aislamiento de propiedad de pestañas para control paralelo de Chrome, exclusión mutua de entrada de escritorio y sexto color de estado); 2026-11-28 se publicaron el índice y las primeras 4 entregas (#1 lanzador y notificaciones, #2 proxy MCP de carga diferida y grupos de pestañas, #3 defensas a nivel de proyecto y plugins de solo lectura, #4 respaldo local e inicialización multiplataforma).*

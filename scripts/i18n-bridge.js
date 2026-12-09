@@ -209,12 +209,19 @@ function renderStartHereBlock(curLoc, localeIndex) {
 
   const quickLinks = []
   for (const qg of QUICK_GUIDE_ROUTES) {
-    if (!curRoutes.has(qg.route)) continue
     const label = cfg.quickTitles && cfg.quickTitles[qg.key]
     if (!label) continue
-    const href = buildLocalizedHref(curLoc, qg.route)
+    let href = ''
+    let extraAttrs = ''
+    if (qg.href) {
+      href = qg.href
+      if (qg.external) extraAttrs = ' target="_blank" rel="noopener noreferrer"'
+    } else {
+      if (!curRoutes.has(qg.route)) continue
+      href = buildLocalizedHref(curLoc, qg.route)
+    }
     quickLinks.push(
-      `<a class="hippo-sh-pill" href="${href}"><i class="${escapeHtml(qg.icon)} fa-fw" aria-hidden="true"></i><span>${escapeHtml(label)}</span></a>`
+      `<a class="hippo-sh-pill" href="${escapeHtml(href)}"${extraAttrs}><i class="${escapeHtml(qg.icon)} fa-fw" aria-hidden="true"></i><span>${escapeHtml(label)}</span></a>`
     )
   }
 

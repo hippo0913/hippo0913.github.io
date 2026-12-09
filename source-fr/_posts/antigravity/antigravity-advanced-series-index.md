@@ -1,7 +1,7 @@
 ---
 title: "Google Antigravity (AGY) · Ingénierie en pratique — Sommaire"
 date: 2026-11-28 17:20:00
-updated: 2026-12-01 10:45:00
+updated: 2026-12-09 13:30:00
 tags:
   - Antigravity
   - Gemini
@@ -26,6 +26,19 @@ L'autre série, [Guide Pratique Google Antigravity (AGY)](/fr/2026/11/28/antigra
 Cette série `antigravity-advanced` ne réécrit pas le manuel officiel : elle documente les scripts, configurations, arbitrages d'architecture et pièges rencontrés sur ma propre machine et sur des projets réels pour résoudre chacun de ces problèmes.
 
 <!-- more -->
+
+---
+
+## Boîte à outils open source associée
+
+Si vous préférez installer les scripts directement plutôt que de les copier article par article, les composants clés des volets #1, #2 et #5 (lanceur `agyr`, sélecteur de session par dépôt, proxy MCP Chrome à chargement différé avec isolation des onglets, verrou d'exclusion mutuelle du bureau physique et barre d'état terminal 6 couleurs) sont regroupés dans **[`hippo0913/agy-multi-session-kit`](https://github.com/hippo0913/agy-multi-session-kit)** (licence MIT, bibliothèque standard Python 3 + Zsh/Bash, zéro dépendance externe, avec script d'installation par liens symboliques et tests automatisés) :
+
+```bash
+git clone https://github.com/hippo0913/agy-multi-session-kit.git
+cd agy-multi-session-kit
+./install.sh --dry-run   # Prévisualise les liens symboliques sans jamais écraser vos fichiers existants
+./install.sh
+```
 
 ---
 
@@ -68,4 +81,4 @@ Si vous découvrez tout juste la CLI `agy`, il est préférable de lire d'abord 
 
 ---
 
-*Historique des mises à jour : 2026-12-01 ajout du volet #6 (porte de contrôle qualité ultra-rapide par projet, découpage en 3 plugins, activation à la demande multi-hôtes et évaluation mesurée des composants d'arrière-plan) ; 2026-11-30 ajout du volet #5 (isolation des onglets Chrome multi-sessions, exclusion mutuelle des entrées bureau et 6e couleur d'état) ; 2026-11-28 publication du sommaire et des 4 premiers volets (#1 lanceur et notifications, #2 proxy MCP à chargement différé et groupes d'onglets, #3 garde-fous projet et plugins lecture seule, #4 sauvegarde locale et initialisation multiplateforme).*
+*Historique des mises à jour : 2026-12-09 ajout du lien vers le dépôt open source associé `hippo0913/agy-multi-session-kit` ; 2026-12-01 ajout du volet #6 (porte de contrôle qualité ultra-rapide par projet, découpage en 3 plugins, activation à la demande multi-hôtes et évaluation mesurée des composants d'arrière-plan) ; 2026-11-30 ajout du volet #5 (isolation des onglets Chrome multi-sessions, exclusion mutuelle des entrées bureau et 6e couleur d'état) ; 2026-11-28 publication du sommaire et des 4 premiers volets (#1 lanceur et notifications, #2 proxy MCP à chargement différé et groupes d'onglets, #3 garde-fous projet et plugins lecture seule, #4 sauvegarde locale et initialisation multiplateforme).*

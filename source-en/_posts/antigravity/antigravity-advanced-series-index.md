@@ -1,7 +1,7 @@
 ---
 title: "Google Antigravity (AGY) Engineering in Practice · Series Index"
 date: 2026-11-28 17:20:00
-updated: 2026-12-01 10:45:00
+updated: 2026-12-09 13:30:00
 tags:
   - Antigravity
   - Gemini
@@ -27,6 +27,19 @@ The sister series [Google Antigravity (AGY) Field Guide](/en/2026/11/28/antigrav
 This **`antigravity-advanced`** series skips the product manual and documents the exact scripts, architecture trade-offs, and debugging postmortems built to solve all six problems in production.
 
 <!-- more -->
+
+---
+
+## Companion Open-Source Toolkit
+
+If you prefer installing the scripts directly instead of copy-pasting from individual posts, the core utilities from Parts #1, #2, and #5 (`agyr` launcher, repo-scoped session picker, lazy-loading Chrome MCP guardrail proxy, desktop input lease mutex, and 6-color terminal status alerts) are packaged in **[`hippo0913/agy-multi-session-kit`](https://github.com/hippo0913/agy-multi-session-kit)** (MIT license, pure Python 3 stdlib + Zsh/Bash, zero external dependencies, with a dry-run symlink installer and automated tests):
+
+```bash
+git clone https://github.com/hippo0913/agy-multi-session-kit.git
+cd agy-multi-session-kit
+./install.sh --dry-run   # Preview all symlinks first; never overwrites existing configs
+./install.sh
+```
 
 ---
 
@@ -67,4 +80,4 @@ If you are brand new to `agy` CLI, start with the first two guides from the fund
 
 ---
 
-*Changelog: 2026-12-01 added Part #6 (sub-second Stop gate, 3-plugin split, cross-host disable); 2026-11-30 added Part #5 (multi-session Chrome isolation, desktop mutex & orange UI state); 2026-11-28 published series index and Parts #1–#4.*
+*Changelog: 2026-12-09 linked the companion open-source repository `hippo0913/agy-multi-session-kit`; 2026-12-01 added Part #6 (sub-second Stop gate, 3-plugin split, cross-host disable); 2026-11-30 added Part #5 (multi-session Chrome isolation, desktop mutex & orange UI state); 2026-11-28 published series index and Parts #1–#4.*

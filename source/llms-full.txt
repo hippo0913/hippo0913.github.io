@@ -58,14 +58,14 @@
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/antigravity-series-index/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/antigravity-series-index/ — Google Antigravity（AGY）实战笔记 · 目录
   - Summary: A 15-part flat field guide to Google Antigravity (AGY), aligned with the official docs and centered on agy CLI: models and context budgets, core slash commands, Rules/Skills/Hooks/MCP/Plugins customization, multi-agent workflows and Sidecars, desktop/IDE/browser integration, security sandboxes, and the Python SDK.
-- **What Is Google Antigravity (AGY)? Architecture, Four Entry Points & Setup Guide** (2026-11-28)
+- **Google Antigravity (AGY): What It Is, 4 Surfaces & Setup** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/01-antigravity-overview-and-architecture/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/01-antigravity-overview-and-architecture/ — Google Antigravity（AGY）是什么？四入口选型、目录架构与上手指南
-  - Summary: What is Google Antigravity (AGY) and how do you get started? Compare the CLI, 2.0 desktop app, IDE, and Python SDK, understand /plan, .agents and ~/.gemini directory layout, sandbox permissions, and Claude Code differences.
-- **agy CLI Install, Daily Workflow & Slash Commands (/fork, /compact, Headless -p)** (2026-11-28)
+  - Summary: Google Antigravity (AGY) is Google's AI coding agent: choose between CLI, desktop, IDE, and SDK, learn the .agents layout, and compare Claude Code.
+- **Google Antigravity agy CLI: Commands, /fork & Headless -p** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/02-agy-cli-daily-workflow/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/02-agy-cli-daily-workflow/ — Google Antigravity agy CLI 实战：高频命令、/fork 与 -p 无头模式
-  - Summary: Hands-on Google Antigravity (agy CLI) daily workflow: installation and login, settings.json tuning, /fork chat branching, /compact, @ and ! shortcuts, --mode/--effort presets, and headless -p scripting pitfalls.
+  - Summary: Run Google Antigravity agy CLI as a daily terminal agent: verified settings.json, @ and ! context, /fork and /compact, and headless -p JSON mode.
 - **Model Selection, Thinking Levels & Context Token Management** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/03-models-thinking-and-context-budget/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/03-models-thinking-and-context-budget/ — 模型选择、Thinking Levels 与上下文 Token 管理

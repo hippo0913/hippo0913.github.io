@@ -59,6 +59,12 @@ const QUICK_GUIDE_ROUTES = [
     key: 'ccFaq',
     route: '/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/',
     icon: 'fas fa-screwdriver-wrench'
+  },
+  {
+    key: 'agyKit',
+    href: 'https://github.com/hippo0913/agy-multi-session-kit',
+    icon: 'fab fa-github',
+    external: true
   }
 ]
 
@@ -131,7 +137,8 @@ const LOCALES = [
       quickTitles: {
         vs: 'AGY vs Claude Code 选型对比',
         agyFaq: 'Antigravity 安装与避坑 FAQ',
-        ccFaq: 'Claude Code 高频报错速查'
+        ccFaq: 'Claude Code 高频报错速查',
+        agyKit: '开源套件：agy-multi-session-kit'
       }
     },
     postCta: {
@@ -211,7 +218,8 @@ const LOCALES = [
       quickTitles: {
         vs: 'AGY vs Claude Code',
         agyFaq: 'Antigravity FAQ',
-        ccFaq: 'Claude Code Troubleshooting'
+        ccFaq: 'Claude Code Troubleshooting',
+        agyKit: 'Open Source: agy-multi-session-kit'
       }
     },
     postCta: {
@@ -291,7 +299,8 @@ const LOCALES = [
       quickTitles: {
         vs: 'AGY vs Claude Code 比較',
         agyFaq: 'Antigravity FAQ',
-        ccFaq: 'Claude Code トラブル対処'
+        ccFaq: 'Claude Code トラブル対処',
+        agyKit: 'OSS: agy-multi-session-kit'
       }
     },
     postCta: {
@@ -371,7 +380,8 @@ const LOCALES = [
       quickTitles: {
         vs: 'AGY vs Claude Code 비교',
         agyFaq: 'Antigravity FAQ',
-        ccFaq: 'Claude Code 오류 해결'
+        ccFaq: 'Claude Code 오류 해결',
+        agyKit: '오픈소스: agy-multi-session-kit'
       }
     },
     postCta: {
@@ -451,7 +461,8 @@ const LOCALES = [
       quickTitles: {
         vs: 'AGY vs Claude Code 選型對比',
         agyFaq: 'Antigravity 安裝與避坑 FAQ',
-        ccFaq: 'Claude Code 高頻報錯速查'
+        ccFaq: 'Claude Code 高頻報錯速查',
+        agyKit: '開源套件：agy-multi-session-kit'
       }
     },
     postCta: {
@@ -532,7 +543,8 @@ const LOCALES = [
       quickTitles: {
         vs: 'AGY vs Claude Code',
         agyFaq: 'FAQ de Antigravity',
-        ccFaq: 'Solución de fallos Claude Code'
+        ccFaq: 'Solución de fallos Claude Code',
+        agyKit: 'OSS: agy-multi-session-kit'
       }
     },
     postCta: {
@@ -613,7 +625,8 @@ const LOCALES = [
       quickTitles: {
         vs: 'AGY vs Claude Code',
         agyFaq: 'FAQ Antigravity',
-        ccFaq: 'Dépannage Claude Code'
+        ccFaq: 'Dépannage Claude Code',
+        agyKit: 'OSS : agy-multi-session-kit'
       }
     },
     postCta: {

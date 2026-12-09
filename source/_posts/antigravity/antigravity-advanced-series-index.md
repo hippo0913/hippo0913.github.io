@@ -1,7 +1,7 @@
 ---
 title: Google Antigravity（AGY）工程化实战 · 目录
 date: 2026-11-28 17:20:00
-updated: 2026-12-01 10:45:00
+updated: 2026-12-09 13:30:00
 tags:
   - Antigravity
   - Gemini
@@ -26,6 +26,19 @@ cover: /img/antigravity/adv-series-cover.webp
 这个 `antigravity-advanced` 系列不讲说明书，专门记录我本机和真实项目里为了解决这些问题写下来的脚本、配置、取舍和踩过的坑。
 
 <!-- more -->
+
+---
+
+## 配套开源套件
+
+如果你不想从各篇文章里逐段复制脚本，本系列 #1、#2、#5 中的核心工具（`agyr` 启动器、目录级会话选择器、Chrome MCP 懒加载与双向护栏代理、物理桌面输入互斥锁、六色终端状态灯）已经打包成零第三方依赖的开源仓库 **[`hippo0913/agy-multi-session-kit`](https://github.com/hippo0913/agy-multi-session-kit)**（MIT 协议，纯 Python 3 标准库 + Zsh/Bash，含一键软链安装与自测脚本）：
+
+```bash
+git clone https://github.com/hippo0913/agy-multi-session-kit.git
+cd agy-multi-session-kit
+./install.sh --dry-run   # 先预览所有软链路径，绝不覆盖已有配置
+./install.sh
+```
 
 ---
 
@@ -67,4 +80,4 @@ flowchart LR
 
 ---
 
-*更新记录：2026-12-01 补充工程化实战 #6（项目级极速质量门禁、三插件架构拆分、跨机按需启停与后台组件克制评估）；2026-11-30 补充工程化实战 #5（多会话并行控 Chrome 标签归属隔离、物理桌面输入互斥与第六色状态灯）；2026-11-28 完成目录与前 4 篇连载（#1 启动器与通知、#2 MCP 懒加载与标签组、#3 项目级防线与只读插件、#4 本机备份与跨平台初始化）。*
+*更新记录：2026-12-09 补充配套开源仓库 `hippo0913/agy-multi-session-kit` 一键安装入口；2026-12-01 补充工程化实战 #6（项目级极速质量门禁、三插件架构拆分、跨机按需启停与后台组件克制评估）；2026-11-30 补充工程化实战 #5（多会话并行控 Chrome 标签归属隔离、物理桌面输入互斥与第六色状态灯）；2026-11-28 完成目录与前 4 篇连载（#1 启动器与通知、#2 MCP 懒加载与标签组、#3 项目级防线与只读插件、#4 本机备份与跨平台初始化）。*

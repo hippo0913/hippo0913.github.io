@@ -37,7 +37,7 @@
       "startedAt": "2026-12-09",
       "cooldownUntil": "2026-12-30",
       "status": "observing",
-      "commitSha": "pending",
+      "commitSha": "f5b4241",
       "before": {
         "title": "agy CLI 安装、日常工作流与高频命令（含 /fork、/compact 与 -p 无头模式）",
         "description": "agy CLI 主力工作流实战：涵盖 settings.json、@ 和 ! 快捷输入、/fork 与 /compact、--mode/--effort 组合及 -p 无头模式避坑。"
@@ -68,7 +68,7 @@
       "startedAt": "2026-12-09",
       "cooldownUntil": "2026-12-30",
       "status": "observing",
-      "commitSha": "pending",
+      "commitSha": "f5b4241",
       "before": {
         "title": "Google Antigravity（AGY）是什么？上手架构、四个入口与安装避坑",
         "description": "Google Antigravity（AGY）上手实战：理清 CLI、2.0 桌面端、IDE、Python SDK 四入口选型、.agents 目录结构与沙盒权限，附 Claude Code 对照。"
@@ -99,7 +99,7 @@
       "startedAt": "2026-12-09",
       "cooldownUntil": "2026-12-30",
       "status": "observing",
-      "commitSha": "pending",
+      "commitSha": "f5b4241",
       "before": {
         "title": "Antigravity IDE, Browser Extension & Editor Extensions Guide (agy acp & /browser)",
         "description": "How to use extensions and browser automation in Google Antigravity: Antigravity IDE Tab/Inline/Agent workflow, VS Code/JetBrains/Zed integration via agy acp, plus Antigravity browser extension, /browser, and Chrome DevTools MCP setup."
@@ -130,7 +130,7 @@
       "startedAt": "2026-12-09",
       "cooldownUntil": "2026-12-30",
       "status": "observing",
-      "commitSha": "pending",
+      "commitSha": "f5b4241",
       "before": {
         "title": "Guía completa de RAG: el principio técnico para darle una «memoria externa» a la IA",
         "description": "RAG (generación aumentada por recuperación) permite que un modelo de lenguaje consulte material de referencia antes de responder. Basado en el Cookbook oficial de Anthropic, este artículo explica el funcionamiento de RAG, una implementación mínima, la optimización con Contextual Retrieval y por qué Claude Code se inclina por grep/glob más ingeniería de contexto."

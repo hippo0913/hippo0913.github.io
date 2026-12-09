@@ -1,7 +1,7 @@
 ---
 title: Google Antigravity（AGY）工程化實戰 · 目錄
 date: 2026-11-28 17:20:00
-updated: 2026-12-01 10:45:00
+updated: 2026-12-09 13:30:00
 tags:
   - Antigravity
   - Gemini
@@ -26,6 +26,19 @@ cover: /img/antigravity/adv-series-cover.webp
 這個 `antigravity-advanced` 系列不寫說明書，專門記錄我在本機與真實專案裡，為了解決這些問題所寫下的腳本、組態、取捨與踩過的坑。
 
 <!-- more -->
+
+---
+
+## 配套開源套件
+
+如果你不想從各篇文章逐段複製腳本，本系列 #1、#2、#5 中的核心工具（`agyr` 啟動器、目錄級工作階段選擇器、Chrome MCP 延遲載入與雙向護欄代理、實體桌面輸入互斥鎖、六色終端機狀態燈）已經打包成零第三方相依的開源儲存庫 **[`hippo0913/agy-multi-session-kit`](https://github.com/hippo0913/agy-multi-session-kit)**（MIT 授權，純 Python 3 標準函式庫 + Zsh/Bash，含一鍵符號連結安裝與自測腳本）：
+
+```bash
+git clone https://github.com/hippo0913/agy-multi-session-kit.git
+cd agy-multi-session-kit
+./install.sh --dry-run   # 先預覽所有符號連結路徑，絕不覆蓋既有組態
+./install.sh
+```
 
 ---
 
@@ -67,4 +80,4 @@ flowchart LR
 
 ---
 
-*更新紀錄：2026-12-01 補充工程化實戰 #6（專案級極速品質門禁、三外掛架構拆分、跨機按需啟停與背景元件克制評估）；2026-11-30 補充工程化實戰 #5（多工作階段並行操控 Chrome 分頁歸屬隔離、實體桌面輸入互斥與第六色狀態燈）；2026-11-28 完成目錄與前 4 篇連載（#1 啟動器與通知、#2 MCP 延遲載入與分頁群組、#3 專案級防線與唯讀外掛、#4 本機備份與跨平台初始化）。*
+*更新紀錄：2026-12-09 補充配套開源儲存庫 `hippo0913/agy-multi-session-kit` 一鍵安裝入口；2026-12-01 補充工程化實戰 #6（專案級極速品質門禁、三外掛架構拆分、跨機按需啟停與背景元件克制評估）；2026-11-30 補充工程化實戰 #5（多工作階段並行操控 Chrome 分頁歸屬隔離、實體桌面輸入互斥與第六色狀態燈）；2026-11-28 完成目錄與前 4 篇連載（#1 啟動器與通知、#2 MCP 延遲載入與分頁群組、#3 專案級防線與唯讀外掛、#4 本機備份與跨平台初始化）。*

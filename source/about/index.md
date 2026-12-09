@@ -1,7 +1,7 @@
 ---
 title: 关于
 date: 2026-03-11 13:27:23
-updated: 2026-12-09 12:00:00
+updated: 2026-12-09 13:30:00
 ---
 
 ## 关于我
@@ -36,6 +36,13 @@ updated: 2026-12-09 12:00:00
    跳出单次对话技巧，从架构视角拆解包裹在 LLM 之外的 Harness 脚手架——为什么它决定了 Agent 能否稳定跑完数小时的复杂任务。
 6. **[Claude Code 写博客的完整工作流：我就是这么管理 30+ 篇文章的](/2026/04/07/ai-tools/claude-code-real-project-blog-workflow/)**  
    本博客自身的工程化生产流复盘：如何用 Skills、Hooks 护栏与 GitHub Actions 把写作、校验和上线串成一条自动化流水线。
+
+## 开源项目
+
+把博客里经真实开发机长期验证的工程脚本整理成了独立开源套件，欢迎直接使用或提 Issue：
+
+- **[`hippo0913/agy-multi-session-kit`](https://github.com/hippo0913/agy-multi-session-kit)**（MIT · 纯 Python 3 标准库 + Zsh/Bash，零第三方依赖）  
+  面向 Google Antigravity（`agy` CLI）的多会话工程化套件：打包了 `agyr` 启动器、目录级会话选择器、Chrome MCP 双向护栏与懒加载代理、物理桌面输入互斥锁，以及六色终端状态灯与失焦提醒，附带一键软链安装脚本与自动化测试。对应原理拆解见 [Antigravity 工程化实战目录](/2026/11/28/antigravity/antigravity-advanced-series-index/)。
 
 ## 专栏与资源导航
 
