@@ -102,10 +102,10 @@
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/11-sidecars-schedule-and-automations/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/11-sidecars-schedule-and-automations/ — Sidecars 与定时任务：/schedule、/automation 与 sidecar.json
   - Summary: Break down Google Antigravity's in-session scheduling (/schedule), persistent background automations (/automation and sidecar.json), CRON_TZ timezone rules, and least-privilege agent_permissions—avoiding unattended auto-deny pitfalls.
-- **Antigravity 2.0 Desktop App & Remote Control** (2026-11-28)
+- **Google Antigravity 2.0 Desktop App & agy Remote Control** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/ — Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战
-  - Summary: Break down the Antigravity 2.0 desktop app layout, global vs. project-level permission overrides, and how it complements agy CLI—plus hands-on Linux systemd daemon setup and troubleshooting for taking over local sessions via Remote Control.
+  - Summary: Google Antigravity 2.0 desktop app and agy remote-control guide: project-level overrides, VPN-free encrypted remote takeover, and Linux systemd fixes.
 - **Antigravity IDE & Browser Extension: /browser & agy acp** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/ — Antigravity IDE、浏览器扩展与主流编辑器插件指南（agy acp 与 /browser）

@@ -17,6 +17,7 @@
  */
 
 import fs from 'fs';
+import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -180,12 +181,12 @@ function classifyGa4Source(sourceStr) {
   return { channel: raw || '其他来源', category: 'other', platform: 'other' };
 }
 
-async function fetchJsonSafe(url) {
+async function fetchJsonSafe(url, extraHeaders = {}) {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(url, {
-      headers: { 'User-Agent': 'hippo0913-dashboard/2.0' },
+      headers: { 'User-Agent': 'hippo0913-dashboard/2.0', ...extraHeaders },
       signal: controller.signal,
     });
     clearTimeout(timer);
@@ -194,6 +195,18 @@ async function fetchJsonSafe(url) {
   } catch (_) {
     return null;
   }
+}
+
+function readSecretFromEnvOrFile(name) {
+  if (process.env[name]) return process.env[name].trim();
+  const secretsPath = path.join(os.homedir(), '.env.secrets');
+  if (!fs.existsSync(secretsPath)) return '';
+  for (const rawLine of fs.readFileSync(secretsPath, 'utf8').split(/\r?\n/)) {
+    const line = rawLine.trim().replace(/^export\s+/, '');
+    if (!line || line.startsWith('#') || !line.startsWith(`${name}=`)) continue;
+    return line.slice(name.length + 1).trim().replace(/^(['"])(.*)\1$/, '$2');
+  }
+  return '';
 }
 
 function readLatestIndexingLog() {
@@ -291,8 +304,15 @@ async function main() {
   let qiitaLive = [];
   let zennLive = [];
   if (!offline) {
+    const devtoKey = readSecretFromEnvOrFile('DEVTO_API_KEY');
+    const devtoReq = devtoKey
+      ? fetchJsonSafe('https://dev.to/api/articles/me/published?per_page=100', {
+          'api-key': devtoKey,
+          Accept: 'application/vnd.forem.api-v1+json',
+        })
+      : fetchJsonSafe(`https://dev.to/api/articles?username=hippo0913&per_page=100&_=${Date.now()}`);
     const [d, q, z] = await Promise.all([
-      fetchJsonSafe('https://dev.to/api/articles?username=hippo0913&per_page=100'),
+      devtoReq,
       fetchJsonSafe('https://qiita.com/api/v2/users/ohe009528/items?per_page=100'),
       fetchJsonSafe('https://zenn.dev/api/articles?username=hippo0913&order=latest&count=100'),
     ]);
@@ -303,7 +323,7 @@ async function main() {
         publishedAt: (a.published_at || '').slice(0, 10),
         likes: Number(a.public_reactions_count || 0),
         comments: Number(a.comments_count || 0),
-        views: 0,
+        views: Number(a.page_views_count || 0),
       }));
     }
     if (Array.isArray(q)) {

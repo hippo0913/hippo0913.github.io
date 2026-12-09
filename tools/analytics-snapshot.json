@@ -2453,6 +2453,38 @@
   ],
   "cnblogs": [
     {
+      "slug": "07-vim9-vimplus-troubleshooting-cheatsheet",
+      "title": "Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解",
+      "url": "https://www.cnblogs.com/hippo0913/p/23919758.html",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "what-is-rag",
+      "title": "一文搞懂 RAG：让 AI 拥有\"记忆外挂\"的技术原理",
+      "url": "https://www.cnblogs.com/hippo0913/p/23919756.html",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "claude-code-harness-engineering",
+      "title": "Claude Code 的超能力引擎：深入理解 Agent Harness",
+      "url": "https://www.cnblogs.com/hippo0913/p/23919754.html",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "03-models-thinking-and-context",
+      "title": "模型选择、Thinking Levels 与上下文 Token 管理",
+      "url": "https://www.cnblogs.com/hippo0913/p/23912470.html",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
       "slug": "antigravity-vs-claude-code-selection-and-coexistence",
       "title": "Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南",
       "url": "https://www.cnblogs.com/hippo0913/p/23910381",

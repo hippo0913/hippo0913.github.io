@@ -9,23 +9,6 @@
   },
   "weeklyRuns": [
     {
-      "id": "run-2026-12-09",
-      "date": "2026-12-09",
-      "label": "12 月第 2 周（首期启用）",
-      "status": "ok",
-      "gatesPassed": true,
-      "optimizedIds": [
-        "exp-20261209-01",
-        "exp-20261209-02",
-        "exp-20261209-03",
-        "exp-20261209-04"
-      ],
-      "reviewedIds": [],
-      "newPostIds": [],
-      "newPostNote": "首期上线聚焦这 4 篇最高潜力的旧文转化与双轨引擎搭建；首篇全自动 AI 工程实测新文将在本周日 23:10 定时自动产出发车。",
-      "issues": []
-    },
-    {
       "id": "run-2026-12-09-w2",
       "date": "2026-12-09",
       "label": "12 月第 2 周（第 2 波冲首页 + 新文）",
@@ -41,6 +24,23 @@
         "post-20261209-vim9-faq"
       ],
       "newPostNote": "围绕已验证爆款集群（vimplus GSC #8 / 单篇 886 阅读）补齐 7 语种实测排坑速查表，并联动新开源仓库 ubuntu-dev-workstation-kit。",
+      "issues": []
+    },
+    {
+      "id": "run-2026-12-09",
+      "date": "2026-12-09",
+      "label": "12 月第 2 周（首期启用）",
+      "status": "ok",
+      "gatesPassed": true,
+      "optimizedIds": [
+        "exp-20261209-01",
+        "exp-20261209-02",
+        "exp-20261209-03",
+        "exp-20261209-04"
+      ],
+      "reviewedIds": [],
+      "newPostIds": [],
+      "newPostNote": "首期上线聚焦这 4 篇最高潜力的旧文转化与双轨引擎搭建；首篇全自动 AI 工程实测新文将在本周日 23:10 定时自动产出发车。",
       "issues": []
     }
   ],
@@ -271,6 +271,8 @@
       "title": "Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解",
       "url": "https://hippo0913.com/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/",
       "localesSynced": 7,
+      "reviewScore": 92,
+      "humanSummary": "围绕 886 阅读爆款题材（vimplus 已排 Google #8）整理 Ubuntu 22.04/24.04 双机实测排坑速查表，覆盖 tmux 真彩、毛玻璃透明、coc.nvim 浮窗与大文件全局污染，并联动 ubuntu-dev-workstation-kit",
       "humanReason": "围绕全站最高收藏率与 886 阅读爆款题材（vimplus 已排 Google #8）补强故障排坑速查页，并双向承接新开源仓库 ubuntu-dev-workstation-kit。"
     }
   ]

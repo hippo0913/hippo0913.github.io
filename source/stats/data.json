@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-09 13:16 CST",
+  "updatedAt": "2026-12-09 16:38 CST",
   "capturedAt": "2026-12-08T22:50:00+08:00",
   "periodLabel": "2026-11-30 ~ 2026-12-08",
   "overview": {
-    "basePosts": 81,
-    "localizedPages": 567,
+    "basePosts": 82,
+    "localizedPages": 574,
     "totalViews": 3389,
     "breakdownViews": {
       "blog": 18,
@@ -30,7 +30,7 @@
     "gscAvgPosition": 22.3,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 67,
+    "totalPublishedAcrossPlatforms": 85,
     "activeUsers": 5,
     "sessions": 6,
     "externalSessions": 0,
@@ -77,8 +77,8 @@
         "pct": 0
       },
       "totalPublished": {
-        "diff": 5,
-        "pct": 8.1
+        "diff": 23,
+        "pct": 37.1
       }
     },
     "weekly": {
@@ -117,8 +117,8 @@
         "pct": 0
       },
       "totalPublished": {
-        "diff": 5,
-        "pct": 8.1
+        "diff": 23,
+        "pct": 37.1
       }
     },
     "historyDays": 2
@@ -170,7 +170,7 @@
       "likes": 26,
       "comments": 3,
       "codeCopies": 0,
-      "totalPublished": 67
+      "totalPublished": 85
     }
   ],
   "insights": [
@@ -184,8 +184,8 @@
       "id": "ubuntu-gnome",
       "name": "Ubuntu 开发工作站",
       "desc": "暗色毛玻璃美化与全栈工具对齐",
-      "postCount": 9,
-      "publishedCount": 4,
+      "postCount": 10,
+      "publishedCount": 5,
       "totalViews": 1448,
       "zhihuViews": 1294,
       "juejinViews": 154,
@@ -197,7 +197,7 @@
       "likes": 6,
       "topArticleTitle": "不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器",
       "topArticleViews": 886,
-      "avgViewsPerPublished": 362,
+      "avgViewsPerPublished": 290,
       "collectRate": 2.1
     },
     {
@@ -394,7 +394,7 @@
       },
       {
         "path": "/ko/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
-        "title": "Antigravity 2.0 桌面端与 Remote Control 远程控制",
+        "title": "Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战",
         "locale": "ko",
         "localeShort": "KO",
         "url": "https://hippo0913.com/ko/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
@@ -905,7 +905,7 @@
       },
       {
         "slug": "12-antigravity-desktop-and-remote-control",
-        "title": "Antigravity 2.0 桌面端与 Remote Control 远程控制",
+        "title": "Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战",
         "locale": "zh-CN",
         "localeShort": "中文",
         "url": "https://hippo0913.com/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
@@ -1005,7 +1005,7 @@
       },
       {
         "slug": "12-antigravity-desktop-and-remote-control",
-        "title": "Antigravity 2.0 桌面端与 Remote Control 远程控制",
+        "title": "Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战",
         "locale": "zh-TW",
         "localeShort": "繁中",
         "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
@@ -1030,8 +1030,8 @@
       "id": "zhihu",
       "name": "知乎专栏",
       "lang": "中文",
-      "published": 28,
-      "total": 81,
+      "published": 29,
+      "total": 82,
       "views": 2006,
       "impressions": null,
       "likes": 25,
@@ -1047,8 +1047,8 @@
       "id": "juejin",
       "name": "掘金社区",
       "lang": "中文",
-      "published": 28,
-      "total": 81,
+      "published": 30,
+      "total": 82,
       "views": 1365,
       "impressions": 27513,
       "likes": 1,
@@ -1064,25 +1064,25 @@
       "id": "devto",
       "name": "Dev.to",
       "lang": "English",
-      "published": 2,
-      "total": 81,
+      "published": 9,
+      "total": 82,
       "views": 0,
       "impressions": null,
       "likes": 0,
       "collects": 0,
-      "comments": 0,
+      "comments": 1,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步（11:20 / 16:30 / 22:30）",
-      "latestTitle": "Ubuntu Workstation Setup · Series Index",
-      "latestUrl": "https://dev.to/hippo0913/ubuntu-workstation-setup-series-index-3h0d",
+      "latestTitle": "Modular Dark Frosted-Glass Workstation & Classic Vim 9 (Catppuccin Mocha) Toolkit for Ubuntu 22.04 / 24.04",
+      "latestUrl": "https://dev.to/hippo0913/modular-dark-frosted-glass-workstation-classic-vim-9-catppuccin-mocha-toolkit-for-ubuntu-2204-1fbn",
       "highlight": "英文旗舰系列持续同步，带 UTM 引流与 canonical 指向主站"
     },
     {
       "id": "qiita",
       "name": "Qiita",
       "lang": "日本語",
-      "published": 4,
-      "total": 81,
+      "published": 7,
+      "total": 82,
       "views": 0,
       "impressions": null,
       "likes": 0,
@@ -1090,16 +1090,16 @@
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步",
-      "latestTitle": "モデル選択、Thinking Levels とコンテキストトークン管理",
-      "latestUrl": "https://qiita.com/ohe009528/items/d01a56e2b949b61bb68a",
+      "latestTitle": "Vim 9 + vimplus 頻出トラブル解決早見表",
+      "latestUrl": "https://qiita.com/ohe009528/items/2dd2153654a317afebf3",
       "highlight": "日文技术圈稳定同步中，持续积累日文外链"
     },
     {
       "id": "zenn",
       "name": "Zenn",
       "lang": "日本語",
-      "published": 2,
-      "total": 81,
+      "published": 3,
+      "total": 82,
       "views": 0,
       "impressions": null,
       "likes": 0,
@@ -1107,16 +1107,16 @@
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步（Git 分支联动）",
-      "latestTitle": "Ubuntu GNOME ダークすりガラス調デスクトップ骨格と 2 つのファイルマネージャー透明度統一の落とし穴（22.04 / 24.0…",
-      "latestUrl": "https://zenn.dev/hippo0913/articles/01-dark-frosted-glass-and-file-manager-blur",
+      "latestTitle": "Neovim へ移行せずに実現：定番 Vim 9 + vimplus を非侵襲でモダンなダークすりガラス調エディタに改造する",
+      "latestUrl": "https://zenn.dev/hippo0913/articles/05-vim9-vimplus-frosted-glass-and-performance",
       "highlight": "日文深度阅读阵地，与主站日文版双向联动"
     },
     {
       "id": "cnblogs",
       "name": "博客园",
       "lang": "中文",
-      "published": 3,
-      "total": 81,
+      "published": 7,
+      "total": 82,
       "views": 0,
       "impressions": null,
       "likes": 0,
@@ -1124,8 +1124,8 @@
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步",
-      "latestTitle": "Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南",
-      "latestUrl": "https://www.cnblogs.com/hippo0913/p/23910381",
+      "latestTitle": "Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解",
+      "latestUrl": "https://www.cnblogs.com/hippo0913/p/23919758.html",
       "highlight": "中文百度/必应高权重入口，稳步收录中"
     }
   ],
@@ -2353,7 +2353,7 @@
     },
     {
       "slug": "12-antigravity-desktop-and-remote-control",
-      "title": "Antigravity 2.0 桌面端与 Remote Control 远程控制",
+      "title": "Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战",
       "series": "Antigravity 实战",
       "pillarId": "antigravity",
       "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
@@ -2724,7 +2724,7 @@
       "series": "Ubuntu 工作站",
       "pillarId": "ubuntu-gnome",
       "blogUrl": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/",
-      "status": "pending",
+      "status": "partial",
       "publishedAt": "",
       "zhihu": {
         "views": 0,
@@ -2739,7 +2739,7 @@
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://juejin.cn/post/7717112526924054563"
       },
       "ga4": {
         "views": 0,
@@ -3761,23 +3761,6 @@
     },
     "weeklyRuns": [
       {
-        "id": "run-2026-12-09",
-        "date": "2026-12-09",
-        "label": "12 月第 2 周（首期启用）",
-        "status": "ok",
-        "gatesPassed": true,
-        "optimizedIds": [
-          "exp-20261209-01",
-          "exp-20261209-02",
-          "exp-20261209-03",
-          "exp-20261209-04"
-        ],
-        "reviewedIds": [],
-        "newPostIds": [],
-        "newPostNote": "首期上线聚焦这 4 篇最高潜力的旧文转化与双轨引擎搭建；首篇全自动 AI 工程实测新文将在本周日 23:10 定时自动产出发车。",
-        "issues": []
-      },
-      {
         "id": "run-2026-12-09-w2",
         "date": "2026-12-09",
         "label": "12 月第 2 周（第 2 波冲首页 + 新文）",
@@ -3793,6 +3776,23 @@
           "post-20261209-vim9-faq"
         ],
         "newPostNote": "围绕已验证爆款集群（vimplus GSC #8 / 单篇 886 阅读）补齐 7 语种实测排坑速查表，并联动新开源仓库 ubuntu-dev-workstation-kit。",
+        "issues": []
+      },
+      {
+        "id": "run-2026-12-09",
+        "date": "2026-12-09",
+        "label": "12 月第 2 周（首期启用）",
+        "status": "ok",
+        "gatesPassed": true,
+        "optimizedIds": [
+          "exp-20261209-01",
+          "exp-20261209-02",
+          "exp-20261209-03",
+          "exp-20261209-04"
+        ],
+        "reviewedIds": [],
+        "newPostIds": [],
+        "newPostNote": "首期上线聚焦这 4 篇最高潜力的旧文转化与双轨引擎搭建；首篇全自动 AI 工程实测新文将在本周日 23:10 定时自动产出发车。",
         "issues": []
       }
     ],
@@ -4023,6 +4023,8 @@
         "title": "Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解",
         "url": "https://hippo0913.com/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/",
         "localesSynced": 7,
+        "reviewScore": 92,
+        "humanSummary": "围绕 886 阅读爆款题材（vimplus 已排 Google #8）整理 Ubuntu 22.04/24.04 双机实测排坑速查表，覆盖 tmux 真彩、毛玻璃透明、coc.nvim 浮窗与大文件全局污染，并联动 ubuntu-dev-workstation-kit",
         "humanReason": "围绕全站最高收藏率与 886 阅读爆款题材（vimplus 已排 Google #8）补强故障排坑速查页，并双向承接新开源仓库 ubuntu-dev-workstation-kit。"
       }
     ]
