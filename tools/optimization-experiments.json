@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T11:05:00+08:00",
+  "updatedAt": "2026-12-09T15:45:00+08:00",
   "schedule": {
     "cron": "每周日 23:10",
     "cooldownDays": 21,
@@ -23,6 +23,24 @@
       "reviewedIds": [],
       "newPostIds": [],
       "newPostNote": "首期上线聚焦这 4 篇最高潜力的旧文转化与双轨引擎搭建；首篇全自动 AI 工程实测新文将在本周日 23:10 定时自动产出发车。",
+      "issues": []
+    },
+    {
+      "id": "run-2026-12-09-w2",
+      "date": "2026-12-09",
+      "label": "12 月第 2 周（第 2 波冲首页 + 新文）",
+      "status": "ok",
+      "gatesPassed": true,
+      "optimizedIds": [
+        "exp-20261209-05",
+        "exp-20261209-06",
+        "exp-20261209-07"
+      ],
+      "reviewedIds": [],
+      "newPostIds": [
+        "post-20261209-vim9-faq"
+      ],
+      "newPostNote": "围绕已验证爆款集群（vimplus GSC #8 / 单篇 886 阅读）补齐 7 语种实测排坑速查表，并联动新开源仓库 ubuntu-dev-workstation-kit。",
       "issues": []
     }
   ],
@@ -150,7 +168,110 @@
       "reviewNote": "",
       "humanReason": "西语页在 Google 已经排到第 4.6 名，但简介写了 320 字符，搜索结果里只显示一半，核心卖点根本露不出来。",
       "humanAction": "把西语标题压到 55 字符、简介精简到 147 字符，直白点出原理、最小代码和适用边界。"
+    },
+    {
+      "id": "exp-20261209-05",
+      "slug": "12-antigravity-desktop-and-remote-control",
+      "locale": "zh-CN",
+      "filePath": "source/_posts/antigravity/12-antigravity-desktop-and-remote-control.md",
+      "url": "https://hippo0913.com/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
+      "title": "Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战",
+      "startedAt": "2026-12-09",
+      "cooldownUntil": "2026-12-30",
+      "status": "observing",
+      "commitSha": "a15efe6",
+      "before": {
+        "title": "Antigravity 2.0 桌面端与 Remote Control 远程控制",
+        "description": "拆解 Antigravity 2.0 桌面端布局、全局与项目权限覆盖及 CLI 协作边界，结合 Linux systemd 实测讲透 Remote Control 远程接管配置与排错。"
+      },
+      "afterEdit": {
+        "title": "Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战",
+        "description": "Google Antigravity 2.0 桌面端与 agy remote-control 实战：拆解项目级权限覆盖、免 VPN 加密远程接管与 Linux systemd 排错。"
+      },
+      "baseline": {
+        "impressions": 12,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 10.9
+      },
+      "after": null,
+      "reviewedAt": null,
+      "reviewNote": "",
+      "humanReason": "中文页已经排在第 10.9 名（离 Google 首页只差不到 1 位），但原标题缺少 Google 和 agy 命令锚点，开头前 3 行没直接给出一句话定义。",
+      "humanAction": "补齐 Google Antigravity 与 agy remote-control 标题锚点，首屏改为直答式定义，并打通到安装避坑 FAQ 的双向站内跳转。"
+    },
+    {
+      "id": "exp-20261209-06",
+      "slug": "01-dark-frosted-glass-and-file-manager-blur",
+      "locale": "en",
+      "filePath": "source-en/_posts/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur.md",
+      "url": "https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/",
+      "title": "Ubuntu 22.04/24.04 GNOME Frosted Glass & Blur my Shell Fix",
+      "startedAt": "2026-12-09",
+      "cooldownUntil": "2026-12-30",
+      "status": "observing",
+      "commitSha": "a15efe6",
+      "before": {
+        "title": "Ubuntu GNOME Dark Frosted-Glass Desktop Framework and Dual File Manager Blur Opacity Fix (22.04 / 24.04)",
+        "description": "Tested on Ubuntu 22.04 and 24.04: build a dark frosted-glass GNOME desktop with Fluent-round-Dark, Colloid-Dark, native XML day/night wallpaper, and Blur my Shell, then diagnose and quantitatively fix the opacity mismatch between Nautilus and Nemo."
+      },
+      "afterEdit": {
+        "title": "Ubuntu 22.04/24.04 GNOME Frosted Glass & Blur my Shell Fix",
+        "description": "Build a dark frosted-glass GNOME desktop on Ubuntu 22.04/24.04 with Fluent-round-Dark, Blur my Shell allowlists, and an opaque CSS fix for Nautilus/Nemo."
+      },
+      "baseline": {
+        "impressions": 7,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 23.0
+      },
+      "after": null,
+      "reviewedAt": null,
+      "reviewNote": "",
+      "humanReason": "英文页已经有自然曝光（7 次），但原标题 103 字符、简介 251 字符，在英文搜索结果里版本号 22.04/24.04 和 Blur my Shell 关键卖点全被裁掉了。",
+      "humanAction": "把英文标题压缩到 57 字符、简介压缩到 151 字符，把 Ubuntu 22.04/24.04 GNOME Frosted Glass 与 Blur my Shell 前置露出。"
+    },
+    {
+      "id": "exp-20261209-07",
+      "slug": "01-dark-frosted-glass-and-file-manager-blur",
+      "locale": "es",
+      "filePath": "source-es/_posts/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur.md",
+      "url": "https://hippo0913.com/es/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/",
+      "title": "Ubuntu 22.04/24.04 GNOME: Cristal Esmerilado y Blur Fix",
+      "startedAt": "2026-12-09",
+      "cooldownUntil": "2026-12-30",
+      "status": "observing",
+      "commitSha": "a15efe6",
+      "before": {
+        "title": "Ubuntu GNOME: cristal esmerilado oscuro y unificación de transparencia en gestores de archivos duales (22.04 / 24.04)",
+        "description": "Pruebas reales en Ubuntu 22.04 y 24.04: configuración de Fluent-round-Dark + Colloid-Dark + fondo dinámico día/noche en XML nativo + estructura esmerilada con Blur my Shell, junto con el diagnóstico a fondo y la corrección cuantitativa de la desigualdad de transparencia entre Nautilus (panel único) y Nemo (doble panel)."
+      },
+      "afterEdit": {
+        "title": "Ubuntu 22.04/24.04 GNOME: Cristal Esmerilado y Blur Fix",
+        "description": "Configura un escritorio GNOME oscuro con Blur my Shell en Ubuntu 22.04/24.04, fondo XML día/noche y solución CSS para igualar la opacidad Nautilus/Nemo."
+      },
+      "baseline": {
+        "impressions": 8,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 14.9
+      },
+      "after": null,
+      "reviewedAt": null,
+      "reviewNote": "",
+      "humanReason": "西语页已排在第 14.9 名（第二页中上），但原标题 115 字符、简介 325 字符，核心关键词 Blur my Shell 和 Nautilus/Nemo 在搜索结果里根本露不出来。",
+      "humanAction": "把西语标题压到 55 字符、简介精简到 152 字符，直给 Ubuntu 22.04/24.04、Blur my Shell 与 Nautilus/Nemo 透明修复。"
     }
   ],
-  "autoPosts": []
+  "autoPosts": [
+    {
+      "id": "post-20261209-vim9-faq",
+      "date": "2026-12-09",
+      "slug": "07-vim9-vimplus-troubleshooting-cheatsheet",
+      "title": "Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解",
+      "url": "https://hippo0913.com/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/",
+      "localesSynced": 7,
+      "humanReason": "围绕全站最高收藏率与 886 阅读爆款题材（vimplus 已排 Google #8）补强故障排坑速查页，并双向承接新开源仓库 ubuntu-dev-workstation-kit。"
+    }
+  ]
 }
