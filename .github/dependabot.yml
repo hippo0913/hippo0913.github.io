@@ -1,7 +1,25 @@
 version: 2
 updates:
-- package-ecosystem: npm
-  directory: "/"
-  schedule:
-    interval: weekly
-  open-pull-requests-limit: 10
+  - package-ecosystem: npm
+    directory: "/"
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+    ignore:
+      - dependency-name: "hexo"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "hexo-*"
+        update-types:
+          - "version-update:semver-major"
+      - dependency-name: "hexo-theme-butterfly"
+        update-types:
+          - "version-update:semver-major"
+          - "version-update:semver-minor"

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 16:37 CST",
+  "updatedAt": "2026-12-10 18:08 CST",
   "capturedAt": "2026-12-10T15:35:00+08:00",
   "periodLabel": "2026-11-30 ~ 2026-12-10",
   "overview": {
@@ -1236,7 +1236,7 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-10 16:37 CST",
+    "updatedAt": "2026-12-10 18:08 CST",
     "totals": {
       "repos": 3,
       "stars": 0,
@@ -1257,7 +1257,7 @@
         "trafficUrl": "https://github.com/hippo0913/hippo0913.github.io/graphs/traffic",
         "stars": 0,
         "forks": 0,
-        "openIssues": 7,
+        "openIssues": 0,
         "views14d": 14,
         "uniqueVisitors14d": 5,
         "clones14d": 903,
@@ -1298,7 +1298,7 @@
         "uniqueVisitors14d": 0,
         "clones14d": 0,
         "uniqueCloners14d": 0,
-        "pushedAt": "2026-12-09",
+        "pushedAt": "2026-12-10",
         "trafficAvailable": true
       }
     ]
