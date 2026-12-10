@@ -444,20 +444,24 @@ function normalizeJuejinUrl(url) {
   let organicSessions = 0;
   let referralSessions = 0;
   const ga4Sources = rawSources.map(s => {
-    const cls = classifyGa4Source(s.source);
+    const sourceLabel = s.source || s.sourceMedium || '';
+    const cls = classifyGa4Source(sourceLabel);
     const sessions = Number(s.sessions || 0);
     totalSessionsFromSources += sessions;
     if (cls.category === 'direct') directSessions += sessions;
     else if (cls.category === 'organic') organicSessions += sessions;
     else if (cls.category === 'referral') referralSessions += sessions;
+    const engagementRate = typeof s.engagementRate === 'number'
+      ? `${s.engagementRate}%`
+      : (s.engagementRate || '0%');
     return {
-      source: s.source,
+      source: sourceLabel,
       channel: cls.channel,
       category: cls.category,
       platform: cls.platform,
       sessions,
       engagedSessions: Number(s.engagedSessions || 0),
-      engagementRate: s.engagementRate || '0%',
+      engagementRate,
       avgDuration: s.avgDuration || '0秒',
       events: Number(s.events || 0),
     };

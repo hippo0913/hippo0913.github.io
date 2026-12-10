@@ -1,6 +1,6 @@
 {
-  "capturedAt": "2026-12-08T22:50:00+08:00",
-  "periodLabel": "2026-11-30 ~ 2026-12-08",
+  "capturedAt": "2026-12-10T15:35:00+08:00",
+  "periodLabel": "2026-11-30 ~ 2026-12-10",
   "gsc": {
     "period": "2026-11-30 ~ 2026-12-06",
     "indexedPages": 559,
@@ -1818,110 +1818,174 @@
       "https://hippo0913.com/sitemap.xml",
       "https://hippo0913.com/sitemap_index.xml"
     ],
-    "indexNowUrls": 694
+    "sitemapsDiscoveredUrls": 783,
+    "indexNowUrls": 701,
+    "urlSubmissionCount": 16
   },
   "ga4": {
-    "period": "过去 28 天（截止 2026-12-07）",
-    "activeUsers": 5,
-    "pageViews": 18,
-    "events": 41,
-    "sessions": 6,
+    "period": "过去 28 天（截止 2026-12-09）",
+    "activeUsers": 54,
+    "pageViews": 98,
+    "events": 303,
+    "sessions": 61,
     "sources": [
       {
-        "channel": "直接访问",
+        "channel": "直接访问 / 书签",
         "sourceMedium": "(direct) / (none)",
-        "sessions": 4,
-        "engagedSessions": 2,
-        "engagementRate": 50,
-        "avgDuration": "11分37秒",
-        "events": 34
+        "sessions": 23,
+        "engagedSessions": 9,
+        "engagementRate": 39.13,
+        "avgDuration": "2分04秒",
+        "events": 118
+      },
+      {
+        "channel": "百度搜索",
+        "sourceMedium": "baidu / organic",
+        "sessions": 19,
+        "engagedSessions": 1,
+        "engagementRate": 5.26,
+        "avgDuration": "5秒",
+        "events": 73
+      },
+      {
+        "channel": "知乎引流",
+        "sourceMedium": "link.zhihu.com / referral",
+        "sessions": 6,
+        "engagedSessions": 5,
+        "engagementRate": 83.33,
+        "avgDuration": "36秒",
+        "events": 36
+      },
+      {
+        "channel": "掘金引流",
+        "sourceMedium": "link.juejin.cn / referral",
+        "sessions": 5,
+        "engagedSessions": 3,
+        "engagementRate": 60,
+        "avgDuration": "4分07秒",
+        "events": 44
       },
       {
         "channel": "Google 自然搜索",
         "sourceMedium": "google / organic",
+        "sessions": 3,
+        "engagedSessions": 1,
+        "engagementRate": 33.33,
+        "avgDuration": "22秒",
+        "events": 9
+      },
+      {
+        "channel": "博客园引流",
+        "sourceMedium": "cnblogs / syndication",
+        "sessions": 2,
+        "engagedSessions": 1,
+        "engagementRate": 50,
+        "avgDuration": "16秒",
+        "events": 9
+      },
+      {
+        "channel": "Qiita 引流",
+        "sourceMedium": "qiita / syndication",
+        "sessions": 1,
+        "engagedSessions": 0,
+        "engagementRate": 0,
+        "avgDuration": "6秒",
+        "events": 6
+      },
+      {
+        "channel": "Qiita 引流",
+        "sourceMedium": "qiita.com / referral",
+        "sessions": 1,
+        "engagedSessions": 1,
+        "engagementRate": 100,
+        "avgDuration": "1分45秒",
+        "events": 7
+      },
+      {
+        "channel": "其他来源",
+        "sourceMedium": "(not set)",
         "sessions": 1,
         "engagedSessions": 0,
         "engagementRate": 0,
         "avgDuration": "0秒",
-        "events": 3
-      },
-      {
-        "channel": "掘金外链引流",
-        "sourceMedium": "link.juejin.cn / referral",
-        "sessions": 1,
-        "engagedSessions": 1,
-        "engagementRate": 100,
-        "avgDuration": "9秒",
-        "events": 4
+        "events": 1
       }
     ],
     "pages": [
       {
-        "path": "/2026/11/28/antigravity/01-antigravity-overview-and-architecture/",
-        "views": 6,
-        "users": 2,
-        "avgDuration": "6分42秒",
-        "events": 11
-      },
-      {
         "path": "/",
-        "views": 3,
-        "users": 1,
-        "avgDuration": "31秒",
-        "events": 7
+        "views": 15,
+        "users": 11,
+        "avgDuration": "6秒",
+        "events": 47
       },
       {
-        "path": "/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/",
-        "views": 2,
-        "users": 1,
-        "avgDuration": "28分54秒",
-        "events": 4
+        "path": "/2026/11/28/antigravity/01-antigravity-overview-and-architecture/",
+        "views": 10,
+        "users": 4,
+        "avgDuration": "7分23秒",
+        "events": 24
+      },
+      {
+        "path": "/2026/11/28/antigravity/antigravity-series-index/",
+        "views": 10,
+        "users": 5,
+        "avgDuration": "26秒",
+        "events": 34
       },
       {
         "path": "/en/",
+        "views": 10,
+        "users": 10,
+        "avgDuration": "0秒",
+        "events": 22
+      },
+      {
+        "path": "/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/",
+        "views": 5,
+        "users": 4,
+        "avgDuration": "7分39秒",
+        "events": 15
+      },
+      {
+        "path": "/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/",
+        "views": 4,
+        "users": 3,
+        "avgDuration": "19秒",
+        "events": 13
+      },
+      {
+        "path": "/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/",
+        "views": 4,
+        "users": 2,
+        "avgDuration": "18秒",
+        "events": 11
+      },
+      {
+        "path": "/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/",
+        "views": 3,
+        "users": 2,
+        "avgDuration": "11秒",
+        "events": 10
+      },
+      {
+        "path": "/2026/03/12/ai-tools/claude-code-series-index/",
+        "views": 2,
+        "users": 2,
+        "avgDuration": "17秒",
+        "events": 6
+      },
+      {
+        "path": "/2026/11/28/antigravity/04-core-workflow-slash-commands/",
         "views": 2,
         "users": 2,
         "avgDuration": "0秒",
         "events": 6
-      },
-      {
-        "path": "/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "0秒",
-        "events": 3
-      },
-      {
-        "path": "/2026/11/28/antigravity/antigravity-series-index/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "0秒",
-        "events": 3
-      },
-      {
-        "path": "/en/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "3分05秒",
-        "events": 2
-      },
-      {
-        "path": "/en/2026/11/28/antigravity/antigravity-advanced-series-index/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "43秒",
-        "events": 2
-      },
-      {
-        "path": "/ko/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "0秒",
-        "events": 3
       }
     ],
     "customEvents": {
       "code_copy": 0,
+      "read_depth": 20,
       "read_depth_50": 0,
       "read_depth_90": 0,
       "site_search": 0

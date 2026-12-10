@@ -49,15 +49,15 @@
   },
   {
     "date": "2026-12-10",
-    "capturedAt": "2026-12-08T22:50:00+08:00",
-    "totalViews": 3389,
-    "blogViews": 18,
+    "capturedAt": "2026-12-10T15:35:00+08:00",
+    "totalViews": 3469,
+    "blogViews": 98,
     "zhihuViews": 2006,
     "juejinViews": 1365,
     "cnblogsViews": 0,
-    "activeUsers": 5,
-    "sessions": 6,
-    "referralSessions": 0,
+    "activeUsers": 54,
+    "sessions": 61,
+    "referralSessions": 15,
     "gscIndexed": 559,
     "gscImpressions": 377,
     "gscClicks": 4,
@@ -69,6 +69,6 @@
     "likes": 29,
     "comments": 3,
     "codeCopies": 0,
-    "totalPublished": 94
+    "totalPublished": 98
   }
 ]
