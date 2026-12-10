@@ -1,9 +1,29 @@
 # Hippo's Tech Blog — Full Article Index (hippo0913.com)
 
-> Complete catalog of all 82 engineering articles (574 localized pages across 7 languages: zh-CN, en, ja, ko, zh-TW, es, fr). Every article exists at `/<lang>/YYYY/MM/DD/<slug>/` (omit `/<lang>` for Simplified Chinese).
+> Complete catalog of all 87 engineering articles (609 localized pages across 7 languages: zh-CN, en, ja, ko, zh-TW, es, fr). Every article exists at `/<lang>/YYYY/MM/DD/<slug>/` (omit `/<lang>` for Simplified Chinese).
 
-## Flagship Guides, FAQs & Cross-Tool Architecture (4)
+## Flagship Guides, FAQs & Cross-Tool Architecture (9)
 
+- **Agent Harness Engineering Notes: Series Index** (2026-12-10)
+  - EN: https://hippo0913.com/en/2026/12/10/ai-tools/harness-engineering/harness-engineering-series-index/
+  - ZH: https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/harness-engineering-series-index/ — Agent Harness 工程化笔记 · 目录
+  - Summary: Agent Harness series index: repo rules & Hooks setup, cross-session & Worktree workflows, context & eval tuning, plus field pitfalls.
+- **Agent Harness Setup: Rules, Sandboxes, and Hooks** (2026-12-10)
+  - EN: https://hippo0913.com/en/2026/12/10/ai-tools/harness-engineering/01-harness-architecture-and-setup-handbook/
+  - ZH: https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/01-harness-architecture-and-setup-handbook/ — Agent Harness 搭建手册：规则目录、沙箱与 Hooks 最小闭环
+  - Summary: Build minimal Agent Harness guardrails in any Git repo: lean AGENTS.md, JSON task lists, OS sandboxes, least-privilege MCP, and working Hooks.
+- **Agent Harness Workflows: Handoffs to Multi-Agent** (2026-12-10)
+  - EN: https://hippo0913.com/en/2026/12/10/ai-tools/harness-engineering/02-harness-daily-workflow-and-usage-tutorial/
+  - ZH: https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/02-harness-daily-workflow-and-usage-tutorial/ — Agent Harness 使用教程：从单会话交接到多 Agent 实战
+  - Summary: Hands-on Agent Harness guide: 6-step session handoffs, 3-role Sprint loops, Git Worktree parallelism, CLI/SDK cheat sheets, and failure runbooks.
+- **Agent Harness Tuning: Context, Evals & Anti-Cheating** (2026-12-10)
+  - EN: https://hippo0913.com/en/2026/12/10/ai-tools/harness-engineering/03-harness-optimization-and-evals-guide/
+  - ZH: https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/03-harness-optimization-and-evals-guide/ — Agent Harness 优化指南：上下文预算、Evals 与反作弊
+  - Summary: Quantitative Agent Harness tuning: context rot & MCP diet, LangChain middleware & reasoning sandwiches, pass^k evals, and anti-tampering scripts.
+- **Agent Harness Pitfalls: Field Lessons & Trade-Offs** (2026-12-10)
+  - EN: https://hippo0913.com/en/2026/12/10/ai-tools/harness-engineering/04-harness-field-notes-pitfalls-and-lessons/
+  - ZH: https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/04-harness-field-notes-pitfalls-and-lessons/ — Agent Harness 避坑笔记：大厂复盘里最值钱的几条经验
+  - Summary: Field lessons from Ghostty, OpenAI, Anthropic, Stripe, Vercel & ETH Zurich: 4 common pitfalls, cost math, when to skip harnesses, and rollout order.
 - **Claude Code Troubleshooting FAQ: Auth, MCP, Hooks & Context Cheatsheet** (2026-12-08)
   - EN: https://hippo0913.com/en/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/
   - ZH: https://hippo0913.com/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/ — Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查
@@ -70,10 +90,10 @@
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/03-models-thinking-and-context-budget/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/03-models-thinking-and-context-budget/ — 模型选择、Thinking Levels 与上下文 Token 管理
   - Summary: Aligned with the official Antigravity models and context-and-tokens docs: based on local agy v1.5.19 model listings, covering Gemini/Claude/Orchestrator selection, Thinking Levels, context window composition, MCP lazy loading, and practical /context and /compact habits.
-- **Core Workflow Commands: /plan, /learn, /goal, /grill-me & /boost** (2026-11-28)
+- **Google Antigravity Workflow Commands: /plan, /goal, /learn** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/04-core-workflow-slash-commands/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/04-core-workflow-slash-commands/ — Google Antigravity 工作流命令：/plan、/grill-me、/goal 与 /learn
-  - Summary: Aligned with the official Antigravity commands and /learn docs: trigger boundaries, practical combinations, and pitfalls for /plan, /grill-me, /boost, /goal, /learn, /compact, and /schedule.
+  - Summary: Google Antigravity (agy) workflow slash commands: trigger boundaries, combinations, and automation pitfalls for /grill-me, /plan, /goal, /boost & /learn.
 - **Antigravity Rules: AGENTS.md, GEMINI.md & Context Budget** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/05-rules-agents-md-and-budget/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/05-rules-agents-md-and-budget/ — Rules：AGENTS.md / GEMINI.md 分层发现与上下文预算
@@ -86,10 +106,10 @@
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/ — Hooks：用 hooks.json 做生命周期拦截与参数改写
   - Summary: Deep dive into Google Antigravity hooks.json: all 6 lifecycle events, the camelCase stdio protocol, PreToolUse blocking and shallow overwrite argument rewriting, Stop-hook infinite-loop prevention via continuationActive, and production-ready scripts.
-- **MCP & MCP Apps: External Tool Integration & ui:// Embedded Interfaces** (2026-11-28)
+- **Google Antigravity MCP & MCP Apps: agy mcp & ui://** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/ — Google Antigravity MCP 与 MCP Apps 实战：agy mcp、懒加载与 ui://
-  - Summary: A deep dive into Google Antigravity's MCP integration (Stdio and Streamable HTTP), agy mcp CLI management, schema lazy loading for token savings, and SEP-1865 MCP Apps (isolated ui:// iframes, sidebar entrypoints, CSP, and hot-reload debugging).
+  - Summary: Configure Google Antigravity MCP: Stdio & Streamable HTTP (avoiding /sse), agy mcp CLI, schema lazy loading to save tokens, and ui:// MCP Apps debugging.
 - **Plugins & Team Sharing: plugin.json, Marketplaces & Config Inheritance** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/09-plugins-marketplace-and-team-sharing/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/09-plugins-marketplace-and-team-sharing/ — Plugins 与团队共享：plugin.json、Marketplace 与配置继承

@@ -27,10 +27,16 @@ const SERIES_ROUTES = [
     slug: 'ubuntu-gnome',
     route: '/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/',
     icon: 'fas fa-desktop'
+  },
+  {
+    slug: 'harness-engineering',
+    route: '/2026/12/10/ai-tools/harness-engineering/harness-engineering-series-index/',
+    icon: 'fas fa-shield-halved'
   }
 ]
 
 const ANNOUNCEMENT_SERIES_ORDER = [
+  'harness-engineering',
   'ubuntu-gnome',
   'antigravity-advanced',
   'antigravity',
@@ -101,7 +107,8 @@ const LOCALES = [
       'antigravity-advanced': 'Antigravity 工程化',
       'claude-code': 'Claude Code 入门',
       'claude-code-advanced': 'Claude Code 进阶',
-      'ubuntu-gnome': 'Ubuntu 工作站搭建'
+      'ubuntu-gnome': 'Ubuntu 工作站搭建',
+      'harness-engineering': 'Agent Harness 工程'
     },
     seriesCountFormat: '({n}篇)',
     aboutSeriesCountFormat: '共 {n} 篇',
@@ -114,7 +121,8 @@ const LOCALES = [
       'antigravity-advanced': 'Antigravity 工程化实战',
       'claude-code': 'Claude Code 入门到上手',
       'claude-code-advanced': 'Claude Code 实战进阶',
-      'ubuntu-gnome': 'Ubuntu 开发工作站搭建'
+      'ubuntu-gnome': 'Ubuntu 开发工作站搭建',
+      'harness-engineering': 'Agent Harness 工程化笔记'
     },
     a11y: {
       home: '首页',
@@ -183,7 +191,8 @@ const LOCALES = [
       'antigravity-advanced': 'Antigravity Engineering',
       'claude-code': 'Claude Code Guide',
       'claude-code-advanced': 'Claude Code in Practice',
-      'ubuntu-gnome': 'Ubuntu Workstation Setup'
+      'ubuntu-gnome': 'Ubuntu Workstation Setup',
+      'harness-engineering': 'Agent Harness Engineering'
     },
     seriesCountFormat: '({n})',
     aboutSeriesCountFormat: '{n} posts',
@@ -196,7 +205,8 @@ const LOCALES = [
       'antigravity-advanced': 'Antigravity Engineering',
       'claude-code': 'Claude Code Complete Guide',
       'claude-code-advanced': 'Claude Code in Practice',
-      'ubuntu-gnome': 'Ubuntu Workstation Setup'
+      'ubuntu-gnome': 'Ubuntu Workstation Setup',
+      'harness-engineering': 'Agent Harness Engineering Notes'
     },
     a11y: {
       home: 'Home',
@@ -265,7 +275,8 @@ const LOCALES = [
       'antigravity-advanced': 'Antigravity エンジニアリング',
       'claude-code': 'Claude Code 入門ガイド',
       'claude-code-advanced': 'Claude Code 実践応用',
-      'ubuntu-gnome': 'Ubuntu 開発環境構築'
+      'ubuntu-gnome': 'Ubuntu 開発環境構築',
+      'harness-engineering': 'Agent Harness 設計'
     },
     seriesCountFormat: '({n})',
     aboutSeriesCountFormat: '全 {n} 回',
@@ -278,7 +289,8 @@ const LOCALES = [
       'antigravity-advanced': 'Antigravity エンジニアリング実践',
       'claude-code': 'Claude Code 入門ガイド',
       'claude-code-advanced': 'Claude Code 実践応用',
-      'ubuntu-gnome': 'Ubuntu 開発ワークステーション構築'
+      'ubuntu-gnome': 'Ubuntu 開発ワークステーション構築',
+      'harness-engineering': 'Agent Harness エンジニアリングノート'
     },
     a11y: {
       home: 'ホーム',
@@ -347,7 +359,8 @@ const LOCALES = [
       'antigravity-advanced': 'Antigravity 엔지니어링',
       'claude-code': 'Claude Code 입문 가이드',
       'claude-code-advanced': 'Claude Code 실전 심화',
-      'ubuntu-gnome': 'Ubuntu 개발 환경 구축'
+      'ubuntu-gnome': 'Ubuntu 개발 환경 구축',
+      'harness-engineering': 'Agent Harness 엔지니어링'
     },
     seriesCountFormat: '({n})',
     aboutSeriesCountFormat: '총 {n}편',
@@ -360,7 +373,8 @@ const LOCALES = [
       'antigravity-advanced': 'Antigravity 엔지니어링 실전',
       'claude-code': 'Claude Code 입문 가이드',
       'claude-code-advanced': 'Claude Code 실전 심화',
-      'ubuntu-gnome': 'Ubuntu 개발 워크스테이션 구축'
+      'ubuntu-gnome': 'Ubuntu 개발 워크스테이션 구축',
+      'harness-engineering': 'Agent Harness 엔지니어링 노트'
     },
     a11y: {
       home: '홈',
@@ -429,7 +443,8 @@ const LOCALES = [
       'antigravity-advanced': 'Antigravity 工程化',
       'claude-code': 'Claude Code 入門',
       'claude-code-advanced': 'Claude Code 進階',
-      'ubuntu-gnome': 'Ubuntu 工作站建置'
+      'ubuntu-gnome': 'Ubuntu 工作站建置',
+      'harness-engineering': 'Agent Harness 工程'
     },
     seriesCountFormat: '({n}篇)',
     aboutSeriesCountFormat: '共 {n} 篇',
@@ -442,7 +457,8 @@ const LOCALES = [
       'antigravity-advanced': 'Antigravity 工程化實戰',
       'claude-code': 'Claude Code 從入門到上手',
       'claude-code-advanced': 'Claude Code 實戰進階',
-      'ubuntu-gnome': 'Ubuntu 開發工作站建置'
+      'ubuntu-gnome': 'Ubuntu 開發工作站建置',
+      'harness-engineering': 'Agent Harness 工程化筆記'
     },
     a11y: {
       home: '首頁',
@@ -512,7 +528,8 @@ const LOCALES = [
       'antigravity-advanced': 'Ingeniería Antigravity',
       'claude-code': 'Guía de Claude Code',
       'claude-code-advanced': 'Claude Code Avanzado',
-      'ubuntu-gnome': 'Estación Ubuntu'
+      'ubuntu-gnome': 'Estación Ubuntu',
+      'harness-engineering': 'Ingeniería Agent Harness'
     },
     seriesCountFormat: '({n})',
     aboutSeriesCountFormat: '{n} entregas',
@@ -525,7 +542,8 @@ const LOCALES = [
       'antigravity-advanced': 'Ingeniería con Antigravity',
       'claude-code': 'Guía Completa de Claude Code',
       'claude-code-advanced': 'Claude Code en Producción',
-      'ubuntu-gnome': 'Configuración de Estación Ubuntu'
+      'ubuntu-gnome': 'Configuración de Estación Ubuntu',
+      'harness-engineering': 'Notas de Ingeniería Agent Harness'
     },
     a11y: {
       home: 'Inicio',
@@ -595,7 +613,8 @@ const LOCALES = [
       'antigravity-advanced': 'Ingénierie Antigravity',
       'claude-code': 'Guide Claude Code',
       'claude-code-advanced': 'Claude Code Avancé',
-      'ubuntu-gnome': 'Poste Ubuntu'
+      'ubuntu-gnome': 'Poste Ubuntu',
+      'harness-engineering': 'Ingénierie Agent Harness'
     },
     seriesCountFormat: '({n})',
     aboutSeriesCountFormat: '{n} articles',
@@ -608,7 +627,8 @@ const LOCALES = [
       'antigravity-advanced': 'Ingénierie Antigravity',
       'claude-code': 'Guide Complet Claude Code',
       'claude-code-advanced': 'Claude Code en Production',
-      'ubuntu-gnome': 'Configuration Poste Ubuntu'
+      'ubuntu-gnome': 'Configuration Poste Ubuntu',
+      'harness-engineering': "Notes d'Ingénierie Agent Harness"
     },
     a11y: {
       home: 'Accueil',

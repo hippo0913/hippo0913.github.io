@@ -411,6 +411,31 @@
       "source_sha256": "e7f54a7f329efb7a43a73eb08ef0ae0dbf8fb0fe97bfe5488779abd8b0151772",
       "target_sha256": "66a0f27a42c03b5c6fb9090be4d8863e5e8a1f790ecc879cb28b67aad541e2fd",
       "synced_at": "2026-12-09T07:37:47Z"
+    },
+    "ai-tools/harness-engineering/01-harness-architecture-and-setup-handbook.md": {
+      "source_sha256": "0a9a3ee37490b55b1d020da3eec0797c5d4120203ddc2d094b384ce5c6fdc998",
+      "target_sha256": "6ab4894c5967dab73546deae424726dade7f8ff5528caddbc6f92673ce52e84e",
+      "synced_at": "2026-12-10T11:36:17Z"
+    },
+    "ai-tools/harness-engineering/02-harness-daily-workflow-and-usage-tutorial.md": {
+      "source_sha256": "15fc7f4a8f50403cf3394947fa48e3238f8729827c8edf1f602d9bca65771c77",
+      "target_sha256": "aa40aee6c7444121a7fae34ba4c57377ea4b0365b5187612d99b592cf70cedc0",
+      "synced_at": "2026-12-10T11:36:17Z"
+    },
+    "ai-tools/harness-engineering/03-harness-optimization-and-evals-guide.md": {
+      "source_sha256": "002828a578ec426a8a1ed974a09700fe9c2426ecaff4ecda02d1b5c7e9318f30",
+      "target_sha256": "1c48d943e307433cd4fc2c342f98eb08ba0eb96e576a236082140747eb564f74",
+      "synced_at": "2026-12-10T11:36:17Z"
+    },
+    "ai-tools/harness-engineering/04-harness-field-notes-pitfalls-and-lessons.md": {
+      "source_sha256": "d1d2a709973641efae522c5536908452ee2794314a0062af43f8e702c3699563",
+      "target_sha256": "2d9872b35a173c401f6e05a5985a8dc56f77c618dd9b11454926434c490e7684",
+      "synced_at": "2026-12-10T11:36:17Z"
+    },
+    "ai-tools/harness-engineering/harness-engineering-series-index.md": {
+      "source_sha256": "bd2d0d7abe40dc0f5e9032cb865783b21b25cde514c3e1bf7615d1b830844717",
+      "target_sha256": "d320fec3f3b8780cbbafeb3de54b77aec88a8a401af27c7621612406a9203cdf",
+      "synced_at": "2026-12-10T11:36:17Z"
     }
   }
 }
