@@ -353,9 +353,9 @@
       "synced_at": "2026-12-08T06:54:48Z"
     },
     "linux-tools/ubuntu-gnome/ubuntu-gnome-series-index.md": {
-      "source_sha256": "3383564b3f08cad1c74d283b4a461ec6499bd59c40f7d90b387b41c0a5ad0db0",
-      "target_sha256": "18519b41badcdf3e3a77b98c21c43acded5237c945ae3e296e3e10fc32d513a9",
-      "synced_at": "2026-12-09T07:37:44Z"
+      "source_sha256": "87a9acea57d097638306c8bd36b9daebe3530d1981eb8087f34bd13b60aea712",
+      "target_sha256": "06a40978c124b0c75fe739b6cee8da494427eddd9a4dab9bcbb48d5cadbaaf12",
+      "synced_at": "2026-12-10T12:20:47Z"
     },
     "linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur.md": {
       "source_sha256": "26ed66660fff8ea6fda81d2e93113d5592e46e7fe868d5b3889ca95abaf859e9",
@@ -413,9 +413,9 @@
       "synced_at": "2026-12-09T07:37:44Z"
     },
     "ai-tools/harness-engineering/harness-engineering-series-index.md": {
-      "source_sha256": "bd2d0d7abe40dc0f5e9032cb865783b21b25cde514c3e1bf7615d1b830844717",
-      "target_sha256": "1f8f5389d460676ab94f657707a8f235ba2d9914fb592df2979bd3e7f730e453",
-      "synced_at": "2026-12-10T11:36:31Z"
+      "source_sha256": "14f9305cef0f94ee887bec6ce552a9e5f159289a6315dd4e781ad7025ce6d1ff",
+      "target_sha256": "55620d7cc433fa9a01922a3fe7b2e12566a2030c48b7e8218480ecc7b82fef21",
+      "synced_at": "2026-12-10T12:20:47Z"
     },
     "ai-tools/harness-engineering/01-harness-architecture-and-setup-handbook.md": {
       "source_sha256": "0a9a3ee37490b55b1d020da3eec0797c5d4120203ddc2d094b384ce5c6fdc998",
@@ -436,6 +436,11 @@
       "source_sha256": "d1d2a709973641efae522c5536908452ee2794314a0062af43f8e702c3699563",
       "target_sha256": "5e1b45c126bd537c5a0fab15c6cf16317a47bbf2a15d188a733ff88ac080f1ec",
       "synced_at": "2026-12-10T11:36:31Z"
+    },
+    "linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet.md": {
+      "source_sha256": "897a8af2332075fb123a8c20ba73c9618c016d21c637e437b460cdb0a6ee1857",
+      "target_sha256": "c17d4ad9cec2e07a38fb6b8b274cc5f383ec18d585108bc3efd3425483de560e",
+      "synced_at": "2026-12-10T12:20:47Z"
     }
   }
 }

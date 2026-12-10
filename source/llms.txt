@@ -1,6 +1,6 @@
 # Hippo's Tech Blog (hippo0913.com)
 
-> Practical engineering notes on Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, multi-agent orchestration, and Ubuntu/Linux developer workstations. Published in 7 languages (zh-CN, en, ja, ko, zh-TW, es, fr) with 87 full technical articles per locale (609 localized article pages total).
+> Practical engineering notes on Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, multi-agent orchestration, and Ubuntu/Linux developer workstations. Published in 7 languages (zh-CN, en, ja, ko, zh-TW, es, fr) with 88 full technical articles per locale (616 localized article pages total).
 
 ## Languages
 - Simplified Chinese (default): https://hippo0913.com/
@@ -16,7 +16,7 @@
 - [Google Antigravity (AGY) Field Guide (17 Parts)](https://hippo0913.com/en/2026/11/28/antigravity/antigravity-series-index/): Complete hands-on coverage of `agy` CLI, Antigravity 2.0 desktop, Rules, Skills, Hooks, MCP & MCP Apps, Plugins, Subagents/Swarm/Workflows, OS sandboxing, and Python SDK.
 - [Claude Code in Practice (11 Parts)](https://hippo0913.com/en/2026/04/07/ai-tools/claude-code-advanced-series-index/): Real-world blog/Go backend workflows, `CLAUDE.md` anti-patterns, context management, custom statusline, Hooks guard workflows, and RAG vs grep/glob architecture.
 - [Claude Code Complete Guide (32 Parts)](https://hippo0913.com/en/2026/03/12/ai-tools/claude-code-series-index/): Deep walkthroughs of official documentation plus hands-on guides for CLI, Hooks, Subagents, Skills, MCP, and Agent Harness engineering.
-- [Ubuntu Developer Workstation Setup (9 Parts)](https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/): Dual-verified (Ubuntu 22.04 / 24.04) dark frosted-glass GNOME framework, Inter + HarmonyOS Sans SC + Sarasa font stack, GRUB/Plymouth/GDM boot loop, Vim 9 + `vimplus` optimization, and VS Code / Cursor / tmux / git-delta / fzf / Typora unification.
+- [Ubuntu Developer Workstation Setup (10 Parts)](https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/): Dual-verified (Ubuntu 22.04 / 24.04) dark frosted-glass GNOME framework, Inter + HarmonyOS Sans SC + Sarasa font stack, GRUB/Plymouth/GDM boot loop, Vim 9 + `vimplus` optimization, and VS Code / Cursor / tmux / git-delta / fzf / Typora unification.
 
 ## Flagship Engineering Articles
 - [Google Antigravity (AGY) vs Claude Code: Practical Selection & Dual-Tool Coexistence Guide](https://hippo0913.com/en/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/): A hands-on engineering comparison of Google Antigravity (AGY) and Claude Code across 8 core dimensions—surfaces, Rules/Skills budgets, Hooks interception and parameter rewriting, multi-agent orchestration, and OS sandboxes—with a selection decision tree and a zero-conflict single-repo coexistence architecture.

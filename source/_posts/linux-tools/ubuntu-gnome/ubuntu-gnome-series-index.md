@@ -142,6 +142,7 @@ flowchart TD
 | 07 | [不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器](/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **终端编辑器视觉与性能层**：仅改 3 个用户自定义文件，落地 `Catppuccin Mocha` 分层透底、圆角深色实底 `coc.nvim` 浮窗、圆角胶囊 Airline、Vim 9 原生 `leadmultispace` 缩进线、~130ms 冷启动与双机实测 >2MB Buffer 级大文件 33.7ms 秒开保护 | ✅ 已发布 |
 | 08 | [Ubuntu 常用开发软件全链路美化与效率对齐：VS Code / Cursor / tmux / Git Delta / fzf / Typora 一站式实战](/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **全栈开发工具效率收口层**：VS Code & Cursor 细节精修与双端 `clangd` 对齐、零插件原生 `tmux` 胶囊状态栏与真彩色/波浪线/双通道剪贴板、`delta`/`fzf`/`fd`/`zoxide`/`bat` 终端效率链，以及 Typora / Guake / gedit 视觉收口 | ✅ 已发布 |
 | 09 | [Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解](/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/) | **Vim 9 故障排坑速查层**：编译特性体检、`tmux` 24-bit 真彩与弯波浪线透传、毛玻璃透明失效与实底浮窗、Airline 乱码、`coc.nvim` + `clangd` 报错与大文件全局污染排坑 | ✅ 已发布 |
+| 10 | [Ubuntu Fcitx5 中文输入法排坑速查：Chrome、VS Code、Qt5 打不出中文全解](/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/) | **输入法故障排坑速查层**：30 秒 `fcitx5-diagnose` / `im-config` 体检、IBus 抢占、GTK/Qt 前端包与自带 Qt5 库软链、Chrome/VS Code X11 与 Wayland 适配、Preedit 吞键与 Rime 重新部署 | ✅ 已发布 |
 
 ---
 

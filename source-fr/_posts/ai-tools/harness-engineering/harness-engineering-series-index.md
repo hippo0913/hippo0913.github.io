@@ -22,6 +22,8 @@ Retoucher quelques phrases de prompt ou empiler des centaines de lignes dans un 
 
 Deux articles préalables existent déjà sur ce blog : [Le moteur de super-pouvoirs de Claude Code : comprendre l'Agent Harness en profondeur](/fr/2026/03/31/ai-tools/claude-code-harness-engineering/) et [Une seule source de vérité pour deux outils : architecture de réutilisation AGENTS.md, Skills et MCP](/fr/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/). Cette série de 4 articles s'appuie sur les données publiques publiées en 2025–2026 par plusieurs équipes d'ingénierie et sur nos tests locaux d'outils pour rassembler un référentiel pratique : mise en place, usage quotidien, optimisation et pièges à éviter.
 
+Les modèles de structure de dépôt, les Hooks `PreToolUse` / `Stop`, la configuration de sandbox OS et le script anti-triche SHA-256 pour le répertoire de tests présentés dans cette série sont regroupés dans un dépôt modèle open source sous licence MIT sans dépendance tierce, **[`hippo0913/agent-harness-starter`](https://github.com/hippo0913/agent-harness-starter)**, avec simulation `./bootstrap.sh --target <repo> --dry-run` et retour arrière en une commande via `--restore`.
+
 <!-- more -->
 
 ---

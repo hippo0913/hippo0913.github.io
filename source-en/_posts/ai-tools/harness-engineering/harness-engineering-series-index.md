@@ -22,6 +22,8 @@ Tweaking a few prompt lines or stuffing hundreds of rules into a root doc hits a
 
 Two earlier posts on this site set the stage: [Inside Claude Code's Engine: Understanding the Agent Harness](/en/2026/03/31/ai-tools/claude-code-harness-engineering/) and [One Spec Driving Two Agents: Cross-Tool SSOT Architecture for AGENTS.md, Skills & MCP](/en/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/). This 4-part series combines public engineering data from 2025–2026 with hands-on local tool testing to form a practical reference covering setup, daily workflows, optimization, and pitfalls.
 
+The directory templates, `PreToolUse` / `Stop` Hooks, OS sandbox configs, and SHA-256 test-directory anti-cheating script from this series are packaged in a zero-dependency MIT template repository, **[`hippo0913/agent-harness-starter`](https://github.com/hippo0913/agent-harness-starter)**, supporting `./bootstrap.sh --target <repo> --dry-run` previews and one-command `--restore` rollback.
+
 <!-- more -->
 
 ---

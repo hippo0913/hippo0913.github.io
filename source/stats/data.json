@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-10 19:38 CST",
+  "updatedAt": "2026-12-10 20:29 CST",
   "capturedAt": "2026-12-10T15:35:00+08:00",
   "periodLabel": "2026-11-30 ~ 2026-12-10",
   "overview": {
-    "basePosts": 82,
-    "localizedPages": 574,
+    "basePosts": 88,
+    "localizedPages": 616,
     "totalViews": 3469,
     "breakdownViews": {
       "blog": 98,
@@ -30,7 +30,7 @@
     "gscAvgPosition": 22.3,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 100,
+    "totalPublishedAcrossPlatforms": 108,
     "activeUsers": 54,
     "sessions": 61,
     "externalSessions": 37,
@@ -77,8 +77,8 @@
         "pct": 2.4
       },
       "totalPublished": {
-        "diff": 12,
-        "pct": 13.6
+        "diff": 20,
+        "pct": 22.7
       }
     },
     "weekly": {
@@ -117,8 +117,8 @@
         "pct": 4.9
       },
       "totalPublished": {
-        "diff": 38,
-        "pct": 61.3
+        "diff": 46,
+        "pct": 74.2
       }
     },
     "historyDays": 3
@@ -194,7 +194,7 @@
       "likes": 29,
       "comments": 3,
       "codeCopies": 0,
-      "totalPublished": 100,
+      "totalPublished": 108,
       "githubStars": 0
     }
   ],
@@ -209,7 +209,7 @@
       "id": "ubuntu-gnome",
       "name": "Ubuntu 开发工作站",
       "desc": "暗色毛玻璃美化与全栈工具对齐",
-      "postCount": 10,
+      "postCount": 11,
       "publishedCount": 10,
       "totalViews": 1452,
       "zhihuViews": 1294,
@@ -283,6 +283,26 @@
       "topArticleTitle": "Claude Code 实战进阶 · 目录",
       "topArticleViews": 47,
       "avgViewsPerPublished": 20,
+      "collectRate": 0
+    },
+    {
+      "id": "harness-engineering",
+      "name": "Agent Harness 工程化",
+      "desc": "5 篇搭建、工作流、Evals 与避坑笔记",
+      "postCount": 5,
+      "publishedCount": 2,
+      "totalViews": 0,
+      "zhihuViews": 0,
+      "juejinViews": 0,
+      "blogViews": 0,
+      "juejinImpressions": 0,
+      "gscImpressions": 0,
+      "gscClicks": 0,
+      "collects": 0,
+      "likes": 0,
+      "topArticleTitle": "",
+      "topArticleViews": 0,
+      "avgViewsPerPublished": 0,
       "collectRate": 0
     }
   ],
@@ -1136,8 +1156,8 @@
       "id": "zhihu",
       "name": "知乎专栏",
       "lang": "中文",
-      "published": 35,
-      "total": 82,
+      "published": 37,
+      "total": 88,
       "views": 2006,
       "impressions": null,
       "likes": 25,
@@ -1153,8 +1173,8 @@
       "id": "juejin",
       "name": "掘金社区",
       "lang": "中文",
-      "published": 35,
-      "total": 82,
+      "published": 37,
+      "total": 88,
       "views": 1365,
       "impressions": 27513,
       "likes": 1,
@@ -1170,8 +1190,8 @@
       "id": "devto",
       "name": "Dev.to",
       "lang": "English",
-      "published": 11,
-      "total": 82,
+      "published": 13,
+      "total": 88,
       "views": 0,
       "impressions": null,
       "likes": 0,
@@ -1179,16 +1199,16 @@
       "comments": 2,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步（11:20 / 16:30 / 22:30）",
-      "latestTitle": "Understanding RAG: How Retrieval-Augmented Generation Gives AI External Memory",
-      "latestUrl": "https://dev.to/hippo0913/understanding-rag-how-retrieval-augmented-generation-gives-ai-external-memory-6kb",
+      "latestTitle": "Ubuntu Font Rendering, Strict fontconfig Binding, fcitx5 Theming, and Shortcut Pitfalls",
+      "latestUrl": "https://dev.to/hippo0913/ubuntu-font-rendering-strict-fontconfig-binding-fcitx5-theming-and-shortcut-pitfalls-1d61",
       "highlight": "英文旗舰系列持续同步，带 UTM 引流与 canonical 指向主站"
     },
     {
       "id": "qiita",
       "name": "Qiita",
       "lang": "日本語",
-      "published": 9,
-      "total": 82,
+      "published": 11,
+      "total": 88,
       "views": 0,
       "impressions": null,
       "likes": 3,
@@ -1196,8 +1216,8 @@
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步",
-      "latestTitle": "Hooks：hooks.json によるライフサイクルインターセプトとパラメータ書き換え",
-      "latestUrl": "https://qiita.com/ohe009528/items/ae52155832da98fa4e65",
+      "latestTitle": "マルチ Agent オーケストレーション：Subagents、/swarm と Python Workflows",
+      "latestUrl": "https://qiita.com/ohe009528/items/6e98e8f48a222f03b2c0",
       "highlight": "日文技术圈稳定同步中，持续积累日文外链"
     },
     {
@@ -1205,7 +1225,7 @@
       "name": "Zenn",
       "lang": "日本語",
       "published": 3,
-      "total": 82,
+      "total": 88,
       "views": 0,
       "impressions": null,
       "likes": 0,
@@ -1222,7 +1242,7 @@
       "name": "博客园",
       "lang": "中文",
       "published": 7,
-      "total": 82,
+      "total": 88,
       "views": 0,
       "impressions": null,
       "likes": 0,
@@ -1236,9 +1256,9 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-10 19:38 CST",
+    "updatedAt": "2026-12-10 20:29 CST",
     "totals": {
-      "repos": 3,
+      "repos": 4,
       "stars": 0,
       "forks": 0,
       "views14d": 14,
@@ -1291,6 +1311,24 @@
         "url": "https://github.com/hippo0913/ubuntu-dev-workstation-kit",
         "stargazersUrl": "https://github.com/hippo0913/ubuntu-dev-workstation-kit/stargazers",
         "trafficUrl": "https://github.com/hippo0913/ubuntu-dev-workstation-kit/graphs/traffic",
+        "stars": 0,
+        "forks": 0,
+        "openIssues": 0,
+        "views14d": 0,
+        "uniqueVisitors14d": 0,
+        "clones14d": 0,
+        "uniqueCloners14d": 0,
+        "pushedAt": "2026-12-10",
+        "trafficAvailable": true
+      },
+      {
+        "fullName": "hippo0913/agent-harness-starter",
+        "name": "agent-harness-starter",
+        "label": "Agent Harness 模板",
+        "role": "规则索引、OS 沙箱、Hooks 与防作弊最小脚手架",
+        "url": "https://github.com/hippo0913/agent-harness-starter",
+        "stargazersUrl": "https://github.com/hippo0913/agent-harness-starter/stargazers",
+        "trafficUrl": "https://github.com/hippo0913/agent-harness-starter/graphs/traffic",
         "stars": 0,
         "forks": 0,
         "openIssues": 0,

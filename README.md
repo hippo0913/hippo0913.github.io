@@ -1,6 +1,6 @@
 # 小河马的博客 · Technical Blog
 
-> 线上地址：**[https://hippo0913.com/](https://hippo0913.com/)**（7 语种 · 82 篇原创 / 574 页） · **[RSS 订阅](https://hippo0913.com/atom.xml)** · **[Sitemap](https://hippo0913.com/sitemap.xml)**
+> 线上地址：**[https://hippo0913.com/](https://hippo0913.com/)**（7 语种 · 88 篇原创 / 616 页） · **[RSS 订阅](https://hippo0913.com/atom.xml)** · **[Sitemap](https://hippo0913.com/sitemap.xml)**
 
 记录在 Linux 终端环境下折腾 AI 编程工具链与开发机的实操笔记，主要围绕 **Google Antigravity（`agy` CLI）**、**Claude Code**、**MCP / Hooks / Skills** 与 **Ubuntu + Vim 9 开发工作站**。所有配置、命令与脚本均在本机实测后整理，并尽量保留复现步骤和回滚入口。
 
@@ -8,12 +8,13 @@
 
 ## 配套开源工具箱
 
-博客里的实测配置已经拆成两个零第三方依赖的 MIT 开源仓库，可以直接按需试用：
+博客里的实测配置已经拆成三个零第三方依赖的 MIT 开源仓库，可以直接按需试用：
 
 | 仓库 | 解决什么问题 | 配套专栏 |
 | :--- | :--- | :--- |
 | **[`hippo0913/ubuntu-dev-workstation-kit`](https://github.com/hippo0913/ubuntu-dev-workstation-kit)** | Ubuntu 22.04 / 24.04 暗色毛玻璃工作站模块化套件（GNOME、fontconfig / Fcitx5、经典 Vim 9 + `vimplus`、`tmux` / Qt5 / Chrome），支持 `--dry-run`、`--only` 与 `--restore` 回滚 | [Ubuntu 工作站目录 →](https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/) |
 | **[`hippo0913/agy-multi-session-kit`](https://github.com/hippo0913/agy-multi-session-kit)** | 多开 Google Antigravity（`agy` CLI）会话时的目录隔离启动器 `agyr`、Chrome MCP 标签归属护栏、物理键鼠租约锁与 6 色终端状态灯 | [AGY 工程化目录 →](https://hippo0913.com/2026/11/28/antigravity/antigravity-advanced-series-index/) |
+| **[`hippo0913/agent-harness-starter`](https://github.com/hippo0913/agent-harness-starter)** | 面向现有 Git 仓库的 Agent Harness 最小护栏模板：精简 `AGENTS.md`、`feature_list.json`、OS 沙箱、`PreToolUse` / `Stop` Hooks 与 SHA-256 防作弊脚本，附 `bootstrap.sh` 一键接入与回滚 | [Agent Harness 目录 →](https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/harness-engineering-series-index/) |
 
 ---
 
@@ -21,7 +22,8 @@
 
 | 专栏 | 内容聚焦 | 规模 | 入口 |
 | :--- | :--- | :---: | :--- |
-| **Ubuntu 开发工作站搭建实战** | Ubuntu 22.04/24.04 GNOME 暗色毛玻璃、字体输入法、GRUB/GDM 锁屏、经典 Vim 9 + `vimplus` 改造与排坑速查、VS Code / `tmux` / `delta` 视觉统一 | 9 篇 | [查看目录 →](https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/) |
+| **Ubuntu 开发工作站搭建实战** | Ubuntu 22.04/24.04 GNOME 暗色毛玻璃、字体与 Fcitx5 排坑、GRUB/GDM 锁屏、经典 Vim 9 + `vimplus` 改造与排坑、VS Code / `tmux` / `delta` 视觉统一 | 10 篇 | [查看目录 →](https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/) |
+| **Agent Harness 工程化笔记** | 精简 `AGENTS.md`、JSON 任务清单、OS 沙箱与 Hooks 最小闭环、Worktree 多 Agent 并行、`pass^k` Evals 调优、防奖励作弊与大厂避坑 | 5 篇 | [查看目录 →](https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/harness-engineering-series-index/) |
 | **Google Antigravity（AGY）工程化实战** | `agyr` 启动隔离、懒加载 MCP 代理、多会话 Chrome 护栏、双协议 Hooks、项目级质量门禁与跨机同步 | 6 篇 | [查看目录 →](https://hippo0913.com/2026/11/28/antigravity/antigravity-advanced-series-index/) |
 | **Google Antigravity（AGY）实战笔记** | CLI / 2.0 / IDE / SDK 结构拆解、沙盒权限、Rules/Skills/Hooks、MCP、Sidecars 与多 Agent 编排 | 15 篇 | [查看目录 →](https://hippo0913.com/2026/11/28/antigravity/antigravity-series-index/) |
 | **Claude Code 实战进阶** | 真实项目工作流、常见陷阱复盘、安全边界与上下文管理 | 10 篇 | [查看目录 →](https://hippo0913.com/2026/04/07/ai-tools/claude-code-advanced-series-index/) |

@@ -22,6 +22,8 @@ Ajustar un par de frases del prompt o apilar cientos de líneas en un archivo de
 
 En el blog ya publicamos dos artículos previos: [El motor detrás de las capacidades de Claude Code: entendiendo Agent Harness a fondo](/es/2026/03/31/ai-tools/claude-code-harness-engineering/) y [Una sola norma para dos herramientas: arquitectura SSOT de reutilización para AGENTS.md, Skills y MCP](/es/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/). Esta serie de 4 entregas combina datos públicos de varios equipos de ingeniería (2025–2026) con pruebas locales de herramientas para reunir en una guía de consulta todo el ciclo: montaje, uso diario, optimización y errores frecuentes.
 
+Las plantillas de directorio, los Hooks `PreToolUse` / `Stop`, la configuración del sandbox del SO y el script SHA-256 anti-trampas para el directorio de pruebas se han reunido en el repositorio plantilla open-source bajo licencia MIT y sin dependencias de terceros **[`hippo0913/agent-harness-starter`](https://github.com/hippo0913/agent-harness-starter)**, con soporte para simulación previa (`./bootstrap.sh --target <repo> --dry-run`) y reversión en un paso con `--restore`.
+
 <!-- more -->
 
 ---

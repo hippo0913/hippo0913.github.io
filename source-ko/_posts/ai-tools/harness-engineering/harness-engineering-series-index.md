@@ -22,6 +22,8 @@ cover: /img/harness-engineering/series-cover.webp
 
 블로그에는 이미 두 편의 선행 글이 있습니다. [Claude Code의 초능력 엔진: Agent Harness 깊이 이해하기](/ko/2026/03/31/ai-tools/claude-code-harness-engineering/)와 [하나의 규칙으로 듀얼 도구 구동: AGENTS.md, Skills, MCP 크로스 도구 재사용 아키텍처](/ko/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)입니다. 총 4편으로 구성된 이번 시리즈는 2025–2026년 여러 엔지니어링 팀의 공개 데이터와 로컬 도구 실측 결과를 바탕으로, 구축부터 일상 활용, 튜닝과 함정 회피까지 언제든 찾아볼 수 있는 참고 노트로 정리했습니다.
 
+본문에서 다룬 디렉터리 템플릿, `PreToolUse` / `Stop` Hooks, OS 샌드박스 설정 및 테스트 디렉터리 SHA-256 치팅 방지 스크립트는 서드파티 의존성 없는 MIT 오픈소스 템플릿 저장소 **[`hippo0913/agent-harness-starter`](https://github.com/hippo0913/agent-harness-starter)**로 정리해 두었습니다. `./bootstrap.sh --target <repo> --dry-run` 사전 점검과 `--restore` 원클릭 롤백을 지원합니다.
+
 <!-- more -->
 
 ---

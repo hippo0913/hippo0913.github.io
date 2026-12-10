@@ -22,6 +22,8 @@ cover: /img/harness-engineering/series-cover.webp
 
 站内此前有两篇前置文章：[Claude Code 的超能力引擎：深入理解 Agent Harness](/2026/03/31/ai-tools/claude-code-harness-engineering/) 和 [一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构](/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/)。这个系列共 4 篇，结合 2025–2026 年多家工程团队的公开数据与本地工具实测，把从搭建、日常使用到调优避坑的细节整理成一套可查的笔记。
 
+文中的目录模板、`PreToolUse` / `Stop` Hooks、OS 沙箱配置与测试目录 SHA-256 防作弊脚本已整理成零第三方依赖的 MIT 开源模板仓 **[`hippo0913/agent-harness-starter`](https://github.com/hippo0913/agent-harness-starter)**，支持 `./bootstrap.sh --target <repo> --dry-run` 演练与 `--restore` 一键回滚。
+
 <!-- more -->
 
 ---

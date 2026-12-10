@@ -22,6 +22,8 @@ cover: /img/harness-engineering/series-cover.webp
 
 本サイトには先行記事が 2 本あります。[Claude Code の超能力エンジン：Agent Harness を深く理解する](/ja/2026/03/31/ai-tools/claude-code-harness-engineering/) と [単一規約で両ツールを駆動：AGENTS.md・Skills・MCP 共通化アーキテクチャ](/ja/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/) です。本連載は全 4 回構成で、2025〜2026 年にかけて各エンジニアリングチームが公開した実測データとローカル環境での検証をもとに、構築・日常運用から最適化と落とし穴回避までをリファレンス形式でまとめています。
 
+記事内で扱うディレクトリテンプレート、`PreToolUse` / `Stop` Hooks、OS サンドボックス設定、テストディレクトリの SHA-256 改ざん検知スクリプトは、サードパーティ依存ゼロの MIT ライセンス・テンプレートリポジトリ **[`hippo0913/agent-harness-starter`](https://github.com/hippo0913/agent-harness-starter)** としてまとめています。`./bootstrap.sh --target <repo> --dry-run` による事前検証と `--restore` によるワンコマンド・ロールバックに対応しています。
+
 <!-- more -->
 
 ---

@@ -37,6 +37,7 @@ const SERIES_LABELS = {
   'claude-code-advanced': 'Claude Code 进阶',
   'claude-code-official': 'Claude 官方精读',
   'ubuntu-gnome': 'Ubuntu 工作站',
+  'harness-engineering': 'Agent Harness 工程化',
   'linux-tools': 'Linux 工具',
   'ai-tools': 'AI 工具与架构',
 };
@@ -44,6 +45,7 @@ const SERIES_LABELS = {
 const SERIES_PILLARS = [
   { id: 'antigravity', name: 'Antigravity 基础实战', desc: '15 篇手册 + FAQ + 对比目录' },
   { id: 'antigravity-advanced', name: 'AGY 进阶工程', desc: '6 篇硬核改造与多会话隔离' },
+  { id: 'harness-engineering', name: 'Agent Harness 工程化', desc: '5 篇搭建、工作流、Evals 与避坑笔记' },
   { id: 'claude-code', name: 'Claude Code 与 AI 工具', desc: '入门实践、进阶避坑与官方精读' },
   { id: 'ubuntu-gnome', name: 'Ubuntu 开发工作站', desc: '暗色毛玻璃美化与全栈工具对齐' },
 ];
@@ -76,6 +78,12 @@ const GITHUB_TRACKED_REPOS = [
     repo: 'ubuntu-dev-workstation-kit',
     label: 'Ubuntu 工作站',
     role: 'GNOME 毛玻璃、字体输入法与 Vim 9 模块化配置',
+  },
+  {
+    owner: 'hippo0913',
+    repo: 'agent-harness-starter',
+    label: 'Agent Harness 模板',
+    role: '规则索引、OS 沙箱、Hooks 与防作弊最小脚手架',
   },
 ];
 
@@ -121,6 +129,7 @@ function extractSlugFromUrl(urlOrPath) {
 
 function seriesLabel(seriesKey, sourcePath) {
   if (seriesKey && SERIES_LABELS[seriesKey]) return SERIES_LABELS[seriesKey];
+  if (String(sourcePath || '').includes('harness-engineering/')) return 'Agent Harness 工程化';
   if (String(sourcePath || '').includes('official-docs/')) return 'Claude 官方精读';
   if (String(sourcePath || '').includes('ubuntu-gnome/')) return 'Ubuntu 工作站';
   if (String(sourcePath || '').includes('antigravity/')) return 'Antigravity 实战';
@@ -131,6 +140,9 @@ function seriesLabel(seriesKey, sourcePath) {
 function pillarIdForSeries(seriesKey, sourcePath) {
   if (seriesKey === 'antigravity-advanced') return 'antigravity-advanced';
   if (seriesKey === 'antigravity') return 'antigravity';
+  if (seriesKey === 'harness-engineering' || String(sourcePath || '').includes('harness-engineering/')) {
+    return 'harness-engineering';
+  }
   if (seriesKey === 'ubuntu-gnome' || seriesKey === 'linux-tools' || String(sourcePath || '').includes('ubuntu-gnome/')) {
     return 'ubuntu-gnome';
   }
