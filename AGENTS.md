@@ -2,15 +2,15 @@
 
 项目级约定（`hippo0913.github.io` 博客仓库）：
 
-## 内容质量铁律（v2.0）
+## 写作与质量规范（v3.0）
 
-完整写作与审稿 SOP 见 `.agents/skills/blog-publish/SKILL.md`（融合 Diátaxis 四象限、Google E-E-A-T/GEO、阮一峰中文技术文档规范、Wikipedia 反 AI 味指纹与图表去 AI 味准则）：
+完整说明见 `.agents/skills/blog-publish/SKILL.md`，核心要求如下：
 
-- **先定文体，绝不编造**：每篇新文先归入 Diátaxis 四类之一（`Tutorial` / `How-to` / `Reference` / `Explanation`）；所有命令、参数、配置键、报错与性能数据必须有实测或官方文档依据，禁止凭记忆编造。
-- **去 AI 味与图表克制**：首屏前 3 行直入痛点或结论；禁用空泛营销膨胀词、套路转折与整篇“加粗词+冒号”刷屏列表；**能用表格/目录树说清的绝不强画 Mermaid 流程图**，必须画图时按语义选 `sequenceDiagram` / `stateDiagram-v2` / `flowchart`，单节点精简为真实工程实体（`≤ 16` 字）。
-- **两道发布前硬门禁**：
-  1. 机械门禁：`npm run lint:content`（`ERROR` 必须清零，`WARN` 需核对清理）+ `verify_translation.py --all-langs` + 4 平台 `--validate-all`；
-  2. 独立审稿关：新中文原稿定稿翻译前，须经独立审稿视角完成事实核查、去水去 AI 味与边界/踩坑复核。
+- **实话实说，绝不编造**：所有命令、参数、配置键、报错与数据必须来自本机实测、仓库代码或官方文档，禁止凭记忆瞎写；写实操文带真实环境与输出，纯资料整理就老实按笔记写，不装一线复盘。
+- **说人话，去 AI 腔**：开头直入问题；避开营销膨胀词、生造黑话（如“止血配方”“爆炸半径”“概率服从度”）、高频“不是 A 而是 B”排比和机械串场词；表格讲清的内容不在正文按 `1.1~1.6` 重复扩写；长短句自然混用；能用表格或目录树说清就不画 Mermaid。
+- **发布前两道检查**：
+  1. 脚本检查：`npm run lint:content`（`ERROR` 清零，`WARN` 核对清理）+ `verify_translation.py --all-langs` + 4 平台 `--validate-all`；
+  2. 翻译前独立审稿：中文原稿定稿前，按事实准确性、人话手感、视角边界和图表必要性复核一遍，改顺再翻 6 语种。
 
 ## 发布与预览偏好
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * Blog Content Quality Gate v2.0 (zero external dependencies).
+ * Blog Content Quality Gate v3.0 (zero external dependencies).
  *
- * Implements automated checks derived from:
- *  - Diataxis structure & Google Developer Style / E-E-A-T / GEO
- *  - ruanyf/document-style-guide (heading hierarchy, sentence length, readability)
- *  - Wikipedia: Signs of AI writing (cliches, openings, bold-bullet walls, verbose Mermaid)
- *  - Site-specific 7-locale & 6-platform constraints (Juejin/Zenn limits, taxonomy, WebP, leak guard)
+ * Automated checks for hippo0913.github.io:
+ *  - Front matter, taxonomy, 7-locale & 6-platform limits (Juejin/Zenn/WebP/leak guard)
+ *  - Anti-AI voice checks (marketing inflation, modern AI buzzwords, mechanical bridges,
+ *    overused "not A, but B" templates, bold-bullet walls, verbose Mermaid)
+ *  - Readability & structure (heading hierarchy, untagged code fences, overly long sentences)
  *
  * Usage:
  *   node tools/lint-content.mjs                    # Audit all ZH posts (+ EN AI-ism & JA title length check)
@@ -58,7 +58,37 @@ const AI_OPENING_RES = [
 ];
 
 const AI_HARD_CLICHES = ['赋能', '重塑', '颠覆性', '划时代', '终极指南', '无缝集成', '不可或缺的基石'];
-const AI_SOFT_CLICHES = ['革命性', '总而言之', '综上所述', '值得注意的是', '需要指出的是', '深度剖析', '一文彻底搞懂'];
+const AI_SOFT_CLICHES = [
+  '革命性',
+  '总而言之',
+  '综上所述',
+  '值得注意的是',
+  '需要指出的是',
+  '深度剖析',
+  '一文彻底搞懂',
+  '一文读懂',
+  '降维打击',
+  '核心抓手',
+  '止血配方',
+  '核心止血',
+  '概率服从',
+  '工程复利',
+  '鲁布·戈德堡',
+  '浇了一盆冷水',
+  '毫不夸张地说',
+  '不可否认的是',
+  '换句话说',
+  '爆炸半径',
+];
+const AI_BRIDGE_RES = [
+  /作为本系列的/,
+  /前文在.{0,24}搭好了/,
+  /本文聚焦.{0,12}个.{0,8}问题/,
+  /让我们一起来看/,
+  /话不多说/,
+  /接下来我们将/,
+];
+const AI_NOT_BUT_RE = /(?:不是|并非|不只是|不仅仅)[^。！？\n]{2,40}[，,]?(?:而是|更是)/g;
 const EN_AI_CLICHES = [
   /\bdelve\s+into\b/i,
   /\btestament\s+to\b/i,
@@ -329,7 +359,17 @@ function lintZhPost(absPath) {
     add('WARN', 'ai_voice.cliches', `AI inflation words found: ${hardHits.join(', ')}`);
   }
   if (softHits.length >= 2) {
-    add('WARN', 'ai_voice.cliches', `Multiple AI filler phrases found: ${softHits.join(', ')}`);
+    add('WARN', 'ai_voice.cliches', `Multiple AI filler/buzzword phrases found: ${softHits.join(', ')}`);
+  }
+
+  const bridgeHits = AI_BRIDGE_RES.filter((re) => re.test(proseOnlyText)).map((re) => re.source);
+  if (bridgeHits.length > 0) {
+    add('WARN', 'ai_voice.bridge_cliche', `Mechanical series bridge phrasing found: ${bridgeHits.join(', ')}`);
+  }
+
+  const notButMatches = proseOnlyText.match(AI_NOT_BUT_RE) || [];
+  if (notButMatches.length >= 5) {
+    add('WARN', 'ai_voice.not_but_overuse', `Heavy "不是/并非…而是…" pattern (${notButMatches.length} times; keep <= 2 in new posts)`);
   }
 
   // Bold-bullet wall detection: `- **xxx**：` or `1. **xxx**：`
