@@ -664,6 +664,24 @@
   }
   .ops-diff b { color: var(--text); font-weight: 600; }
   .ops-metrics { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .gh-repo-card {
+    background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 10px;
+    padding: 15px 16px; display: flex; flex-direction: column; gap: 11px; min-width: 0;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .gh-repo-card:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.032); }
+  .gh-repo-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .gh-repo-name {
+    font-size: 14px; font-weight: 650; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .gh-repo-name:hover { color: var(--sky); }
+  .gh-repo-role { font-size: 12px; color: var(--muted); line-height: 1.45; min-height: 34px; }
+  .gh-repo-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-size: 11.5px; color: var(--dim);
+  }
+  .gh-repo-links { display: flex; align-items: center; gap: 6px; }
   @media (max-width: 720px) { .ops-diff { grid-template-columns: minmax(0, 1fr); } }
   .panel { display: none; }
   .panel.active { display: block; }
@@ -814,6 +832,18 @@
           </div>
         </div>
         <div class="grid-4" style="margin-bottom:0" id="overview-series"></div>
+      </div>
+
+      <!-- GitHub 仓库 Star 与访问 -->
+      <div class="card" style="margin-bottom:16px" id="github-repos-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">GitHub 仓库 Star 与访问</div>
+            <div class="card-sub">追踪博客主仓与配套开源项目的 Star、Fork 及近 14 天访客热度</div>
+          </div>
+          <div class="ops-row-badges num" id="github-summary-badges"></div>
+        </div>
+        <div class="grid-3" style="margin-bottom:0" id="overview-github"></div>
       </div>
 
       <div class="card" style="margin-bottom:16px">
@@ -2187,6 +2217,56 @@
     });
   }
 
+  function renderGithubRepos() {
+    const gh = DATA.github || { totals: {}, repos: [] };
+    const totals = gh.totals || {};
+    const repos = gh.repos || [];
+    const badgesEl = document.getElementById('github-summary-badges');
+    const gridEl = document.getElementById('overview-github');
+    if (!badgesEl || !gridEl) return;
+
+    const totalStars = Number(totals.stars || 0);
+    const totalForks = Number(totals.forks || 0);
+    const totalViews = Number(totals.views14d || 0);
+    const totalVisitors = Number(totals.uniqueVisitors14d || 0);
+    badgesEl.innerHTML = `
+      <span class="tag ${totalStars > 0 ? 'amber' : 'neutral'}">★ 总 Star ${fmt(totalStars)}</span>
+      <span class="tag neutral">Fork ${fmt(totalForks)}</span>
+      <span class="tag ${totalViews > 0 ? '' : 'neutral'}">14 天 ${fmt(totalViews)} 浏览 / ${fmt(totalVisitors)} 访客</span>`;
+
+    gridEl.innerHTML = repos.length
+      ? repos.map(r => `
+          <div class="gh-repo-card">
+            <div class="gh-repo-head">
+              <a class="gh-repo-name" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)} ↗</a>
+              <span class="tag neutral">${esc(r.label || '公开仓库')}</span>
+            </div>
+            <div class="gh-repo-role">${esc(r.role || '')}</div>
+            <div class="plat-stats num" style="padding:9px 0">
+              <div>
+                <div class="plat-k">Star</div>
+                <div class="plat-v"><a href="${esc(r.stargazersUrl)}" target="_blank" rel="noopener" style="color:${r.stars > 0 ? 'var(--amber)' : '#fff'}">${fmt(r.stars || 0)}</a></div>
+              </div>
+              <div>
+                <div class="plat-k">14 天浏览</div>
+                <div class="plat-v"><a href="${esc(r.trafficUrl)}" target="_blank" rel="noopener">${fmt(r.views14d || 0)} <span style="font-size:11px;font-weight:500;color:var(--dim)">(${fmt(r.uniqueVisitors14d || 0)}人)</span></a></div>
+              </div>
+              <div>
+                <div class="plat-k">Fork / 克隆</div>
+                <div class="plat-v">${fmt(r.forks || 0)} <span style="font-size:11px;font-weight:500;color:var(--dim)">/ ${fmt(r.clones14d || 0)}</span></div>
+              </div>
+            </div>
+            <div class="gh-repo-foot">
+              <span class="num">${r.pushedAt ? `最近推送 ${esc(r.pushedAt)}` : ''}</span>
+              <div class="gh-repo-links">
+                <a class="mini-link" href="${esc(r.stargazersUrl)}" target="_blank" rel="noopener">Stargazers ↗</a>
+                <a class="mini-link" href="${esc(r.trafficUrl)}" target="_blank" rel="noopener">Traffic ↗</a>
+              </div>
+            </div>
+          </div>`).join('')
+      : '<div class="empty-state">暂无 GitHub 仓库数据</div>';
+  }
+
   function renderOverview() {
     renderKpis();
     renderMainChart();
@@ -2194,6 +2274,7 @@
     renderOverviewSide();
     renderDiagnosisBuckets();
     renderOverviewSeriesCards();
+    renderGithubRepos();
 
     document.getElementById('overview-insights').innerHTML = (DATA.insights || []).map((txt, i) => `
       <div class="insight-item">

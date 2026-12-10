@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10 15:41 CST",
+  "updatedAt": "2026-12-10 16:37 CST",
   "capturedAt": "2026-12-10T15:35:00+08:00",
   "periodLabel": "2026-11-30 ~ 2026-12-10",
   "overview": {
@@ -194,7 +194,8 @@
       "likes": 29,
       "comments": 3,
       "codeCopies": 0,
-      "totalPublished": 98
+      "totalPublished": 98,
+      "githubStars": 0
     }
   ],
   "insights": [
@@ -1234,6 +1235,74 @@
       "highlight": "中文百度/必应高权重入口，稳步收录中"
     }
   ],
+  "github": {
+    "updatedAt": "2026-12-10 16:37 CST",
+    "totals": {
+      "repos": 3,
+      "stars": 0,
+      "forks": 0,
+      "views14d": 14,
+      "uniqueVisitors14d": 5,
+      "clones14d": 903,
+      "uniqueCloners14d": 271
+    },
+    "repos": [
+      {
+        "fullName": "hippo0913/hippo0913.github.io",
+        "name": "hippo0913.github.io",
+        "label": "博客主站源码",
+        "role": "Hexo 7 语种博客与自动部署仓库",
+        "url": "https://github.com/hippo0913/hippo0913.github.io",
+        "stargazersUrl": "https://github.com/hippo0913/hippo0913.github.io/stargazers",
+        "trafficUrl": "https://github.com/hippo0913/hippo0913.github.io/graphs/traffic",
+        "stars": 0,
+        "forks": 0,
+        "openIssues": 7,
+        "views14d": 14,
+        "uniqueVisitors14d": 5,
+        "clones14d": 903,
+        "uniqueCloners14d": 271,
+        "pushedAt": "2026-12-10",
+        "trafficAvailable": true
+      },
+      {
+        "fullName": "hippo0913/agy-multi-session-kit",
+        "name": "agy-multi-session-kit",
+        "label": "AGY 多会话工具",
+        "role": "Antigravity 并行会话隔离与安全拦截脚本",
+        "url": "https://github.com/hippo0913/agy-multi-session-kit",
+        "stargazersUrl": "https://github.com/hippo0913/agy-multi-session-kit/stargazers",
+        "trafficUrl": "https://github.com/hippo0913/agy-multi-session-kit/graphs/traffic",
+        "stars": 0,
+        "forks": 0,
+        "openIssues": 0,
+        "views14d": 0,
+        "uniqueVisitors14d": 0,
+        "clones14d": 0,
+        "uniqueCloners14d": 0,
+        "pushedAt": "2026-12-10",
+        "trafficAvailable": true
+      },
+      {
+        "fullName": "hippo0913/ubuntu-dev-workstation-kit",
+        "name": "ubuntu-dev-workstation-kit",
+        "label": "Ubuntu 工作站",
+        "role": "GNOME 毛玻璃、字体输入法与 Vim 9 模块化配置",
+        "url": "https://github.com/hippo0913/ubuntu-dev-workstation-kit",
+        "stargazersUrl": "https://github.com/hippo0913/ubuntu-dev-workstation-kit/stargazers",
+        "trafficUrl": "https://github.com/hippo0913/ubuntu-dev-workstation-kit/graphs/traffic",
+        "stars": 0,
+        "forks": 0,
+        "openIssues": 0,
+        "views14d": 0,
+        "uniqueVisitors14d": 0,
+        "clones14d": 0,
+        "uniqueCloners14d": 0,
+        "pushedAt": "2026-12-09",
+        "trafficAvailable": true
+      }
+    ]
+  },
   "articles": [
     {
       "slug": "05-vim9-vimplus-frosted-glass-and-performance",

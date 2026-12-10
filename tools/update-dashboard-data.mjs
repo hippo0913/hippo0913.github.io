@@ -16,6 +16,7 @@
  *   node tools/update-dashboard-data.mjs --no-history
  */
 
+import { execFileSync } from 'child_process';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -55,6 +56,27 @@ const LOCALE_META = [
   { code: 'zh-TW', label: '繁體中文', short: '繁中', prefix: '/zh-tw/' },
   { code: 'es', label: 'Español', short: 'ES', prefix: '/es/' },
   { code: 'fr', label: 'Français', short: 'FR', prefix: '/fr/' },
+];
+
+const GITHUB_TRACKED_REPOS = [
+  {
+    owner: 'hippo0913',
+    repo: 'hippo0913.github.io',
+    label: '博客主站源码',
+    role: 'Hexo 7 语种博客与自动部署仓库',
+  },
+  {
+    owner: 'hippo0913',
+    repo: 'agy-multi-session-kit',
+    label: 'AGY 多会话工具',
+    role: 'Antigravity 并行会话隔离与安全拦截脚本',
+  },
+  {
+    owner: 'hippo0913',
+    repo: 'ubuntu-dev-workstation-kit',
+    label: 'Ubuntu 工作站',
+    role: 'GNOME 毛玻璃、字体输入法与 Vim 9 模块化配置',
+  },
 ];
 
 const STATIC_PAGE_TITLES = {
@@ -209,6 +231,108 @@ function readSecretFromEnvOrFile(name) {
   return '';
 }
 
+function resolveGithubToken() {
+  const fromEnv = readSecretFromEnvOrFile('GH_TOKEN') || readSecretFromEnvOrFile('GITHUB_TOKEN');
+  if (fromEnv) return fromEnv;
+  try {
+    return execFileSync('gh', ['auth', 'token'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 3000,
+    }).trim();
+  } catch (_) {
+    return '';
+  }
+}
+
+async function fetchGithubReposStats(offline, prevGithub) {
+  const prevByName = new Map(((prevGithub && prevGithub.repos) || []).map(r => [r.name, r]));
+  const token = offline ? '' : resolveGithubToken();
+  const baseHeaders = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+  if (token) baseHeaders.Authorization = `Bearer ${token}`;
+
+  const repos = [];
+  for (const cfg of GITHUB_TRACKED_REPOS) {
+    const fullName = `${cfg.owner}/${cfg.repo}`;
+    const prev = prevByName.get(cfg.repo) || null;
+    const baseUrl = `https://github.com/${fullName}`;
+    let meta = null;
+    let views = null;
+    let clones = null;
+
+    if (!offline) {
+      const reqs = [fetchJsonSafe(`https://api.github.com/repos/${fullName}`, baseHeaders)];
+      if (token) {
+        reqs.push(fetchJsonSafe(`https://api.github.com/repos/${fullName}/traffic/views`, baseHeaders));
+        reqs.push(fetchJsonSafe(`https://api.github.com/repos/${fullName}/traffic/clones`, baseHeaders));
+      }
+      const res = await Promise.all(reqs);
+      meta = res[0] || null;
+      views = res[1] || null;
+      clones = res[2] || null;
+    }
+
+    const stars = meta && typeof meta.stargazers_count === 'number'
+      ? meta.stargazers_count
+      : Number(prev?.stars || 0);
+    const forks = meta && typeof meta.forks_count === 'number'
+      ? meta.forks_count
+      : Number(prev?.forks || 0);
+    const openIssues = meta && typeof meta.open_issues_count === 'number'
+      ? meta.open_issues_count
+      : Number(prev?.openIssues || 0);
+    const pushedAt = meta?.pushed_at
+      ? String(meta.pushed_at).slice(0, 10)
+      : (prev?.pushedAt || '');
+    const views14d = views && typeof views.count === 'number'
+      ? views.count
+      : Number(prev?.views14d || 0);
+    const uniqueVisitors14d = views && typeof views.uniques === 'number'
+      ? views.uniques
+      : Number(prev?.uniqueVisitors14d || 0);
+    const clones14d = clones && typeof clones.count === 'number'
+      ? clones.count
+      : Number(prev?.clones14d || 0);
+    const uniqueCloners14d = clones && typeof clones.uniques === 'number'
+      ? clones.uniques
+      : Number(prev?.uniqueCloners14d || 0);
+
+    repos.push({
+      fullName,
+      name: cfg.repo,
+      label: cfg.label,
+      role: cfg.role,
+      url: meta?.html_url || baseUrl,
+      stargazersUrl: `${baseUrl}/stargazers`,
+      trafficUrl: `${baseUrl}/graphs/traffic`,
+      stars,
+      forks,
+      openIssues,
+      views14d,
+      uniqueVisitors14d,
+      clones14d,
+      uniqueCloners14d,
+      pushedAt,
+      trafficAvailable: Boolean(views) || Boolean(prev?.trafficAvailable),
+    });
+  }
+
+  const totals = {
+    repos: repos.length,
+    stars: repos.reduce((s, r) => s + r.stars, 0),
+    forks: repos.reduce((s, r) => s + r.forks, 0),
+    views14d: repos.reduce((s, r) => s + r.views14d, 0),
+    uniqueVisitors14d: repos.reduce((s, r) => s + r.uniqueVisitors14d, 0),
+    clones14d: repos.reduce((s, r) => s + r.clones14d, 0),
+    uniqueCloners14d: repos.reduce((s, r) => s + r.uniqueCloners14d, 0),
+  };
+
+  return { totals, repos };
+}
+
 function readLatestIndexingLog() {
   if (!fs.existsSync(LOGS_DIR)) return null;
   const files = fs.readdirSync(LOGS_DIR)
@@ -297,7 +421,11 @@ async function main() {
   const snapshot = fs.existsSync(SNAPSHOT_PATH)
     ? JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8'))
     : {};
+  const prevOutput = fs.existsSync(OUT_PATH)
+    ? (() => { try { return JSON.parse(fs.readFileSync(OUT_PATH, 'utf8')); } catch (_) { return {}; } })()
+    : {};
   const idxLog = readLatestIndexingLog();
+  const githubStats = await fetchGithubReposStats(offline, prevOutput.github);
 
   // Fetch live public stats from Dev.to / Qiita / Zenn when online
   let devtoLive = [];
@@ -804,6 +932,7 @@ function normalizeJuejinUrl(url) {
     comments: totalComments,
     codeCopies: customEvents.code_copy,
     totalPublished: totalPublishedAcrossPlatforms,
+    githubStars: githubStats.totals.stars,
   };
 
   const history = updateHistory(todayHistoryRec, noHistory);
@@ -922,13 +1051,17 @@ function normalizeJuejinUrl(url) {
       opportunities: opportunities.slice(0, 15),
     },
     platforms,
+    github: {
+      updatedAt: nowCst,
+      ...githubStats,
+    },
     articles: rankedArticles,
     ops: opsLedger,
   };
 
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   fs.writeFileSync(OUT_PATH, JSON.stringify(output, null, 2) + '\n', 'utf8');
-  console.log(`[stats] Generated ${path.relative(REPO_ROOT, OUT_PATH)} — views=${totalAllViews}, impressions=${totalAllImpressions}, interactions=${totalAllInteractions}, rankedArticles=${output.articles.length}, platformsSynced=${totalPublishedAcrossPlatforms}, historyDays=${history.length}`);
+  console.log(`[stats] Generated ${path.relative(REPO_ROOT, OUT_PATH)} — views=${totalAllViews}, impressions=${totalAllImpressions}, interactions=${totalAllInteractions}, rankedArticles=${output.articles.length}, platformsSynced=${totalPublishedAcrossPlatforms}, githubStars=${githubStats.totals.stars}, githubViews14d=${githubStats.totals.views14d}, historyDays=${history.length}`);
 }
 
 main().catch(err => {
