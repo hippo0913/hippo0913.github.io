@@ -1,27 +1,34 @@
 {
-  "capturedAt": "2026-12-10T15:35:00+08:00",
+  "capturedAt": "2026-12-10T22:53:29+08:00",
   "periodLabel": "2026-11-30 ~ 2026-12-10",
   "gsc": {
-    "period": "2026-11-30 ~ 2026-12-06",
-    "indexedPages": 559,
-    "totalClicks": 4,
-    "totalImpressions": 377,
-    "avgCtr": 1.1,
-    "avgPosition": 22.3,
+    "period": "2026-11-30 ~ 2026-12-08",
+    "indexedPages": 589,
+    "totalClicks": 7,
+    "totalImpressions": 669,
+    "avgCtr": 1,
+    "avgPosition": 21.1,
     "queries": [
+      {
+        "query": "se puede instzlar antigravity en android studio",
+        "clicks": 0,
+        "impressions": 26,
+        "ctr": 0,
+        "position": 2
+      },
       {
         "query": "rag paper",
         "clicks": 0,
-        "impressions": 6,
+        "impressions": 14,
         "ctr": 0,
-        "position": 4.8
+        "position": 5.4
       },
       {
         "query": "agy",
         "clicks": 0,
-        "impressions": 6,
+        "impressions": 10,
         "ctr": 0,
-        "position": 57
+        "position": 57.4
       },
       {
         "query": "antigravity ide browser",
@@ -31,6 +38,13 @@
         "position": 9.8
       },
       {
+        "query": "linux ubuntu gnome",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 40.8
+      },
+      {
         "query": "vimplus",
         "clicks": 0,
         "impressions": 3,
@@ -38,11 +52,46 @@
         "position": 8
       },
       {
+        "query": "antigravity ide",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "antigravity browser extension",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 24
+      },
+      {
+        "query": "antigravity sdk",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 64
+      },
+      {
+        "query": "rag",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 2.5
+      },
+      {
         "query": "agent harness",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
         "position": 5
+      },
+      {
+        "query": "agy fork",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 5.5
       },
       {
         "query": "agy 是什么",
@@ -66,20 +115,6 @@
         "position": 7.5
       },
       {
-        "query": "antigravity browser extension",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 31.5
-      },
-      {
-        "query": "linux ubuntu gnome",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 40.5
-      },
-      {
         "query": "navegador claude",
         "clicks": 0,
         "impressions": 2,
@@ -94,11 +129,11 @@
         "position": 61
       },
       {
-        "query": "rag",
+        "query": "antigravity ide auto submit",
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 2,
         "ctr": 0,
-        "position": 2
+        "position": 89
       },
       {
         "query": "rag ia san sebastian",
@@ -136,7 +171,49 @@
         "position": 6
       },
       {
+        "query": "agy continue",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "query": "agy model list",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "query": "agy learn",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "query": "claude 擴充功能",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      {
         "query": "agy 是 什么",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "antigravity computer control",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "query": "extensions antigravity",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -157,6 +234,13 @@
         "position": 17
       },
       {
+        "query": "gnome ubuntu",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 24
+      },
+      {
         "query": "claude プロンプト 書き方",
         "clicks": 0,
         "impressions": 1,
@@ -171,11 +255,25 @@
         "position": 28
       },
       {
+        "query": "antigravity integrated browser",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 33
+      },
+      {
         "query": "qt5ct",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 35
+      },
+      {
+        "query": "antigravity python sdk",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 38
       },
       {
         "query": "antigravity (agy)",
@@ -192,6 +290,13 @@
         "position": 49
       },
       {
+        "query": "agy cli",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 54
+      },
+      {
         "query": "claude in chrome",
         "clicks": 0,
         "impressions": 1,
@@ -199,11 +304,11 @@
         "position": 54
       },
       {
-        "query": "antigravity sdk",
+        "query": "ubuntu gnome",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 61
+        "position": 59
       },
       {
         "query": "neovim配置",
@@ -211,6 +316,27 @@
         "impressions": 1,
         "ctr": 0,
         "position": 64
+      },
+      {
+        "query": "antigravity claude code",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 65
+      },
+      {
+        "query": "antigravity hooks",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 67
+      },
+      {
+        "query": "antigravity yolo mode",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 67
       },
       {
         "query": "claude subagent",
@@ -241,6 +367,20 @@
         "position": 73
       },
       {
+        "query": "anti gravity ide",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 78
+      },
+      {
+        "query": "agy anti gravity",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 79
+      },
+      {
         "query": "claude code 中文",
         "clicks": 0,
         "impressions": 1,
@@ -262,6 +402,13 @@
         "position": 82
       },
       {
+        "query": "zed antigravity extension",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 83
+      },
+      {
         "query": "claude code hooks reference",
         "clicks": 0,
         "impressions": 1,
@@ -274,22 +421,50 @@
         "impressions": 1,
         "ctr": 0,
         "position": 86
+      },
+      {
+        "query": "antigravity for ides",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 100
       }
     ],
     "pages": [
       {
+        "url": "https://hippo0913.com/2026/11/28/antigravity/01-antigravity-overview-and-architecture/",
+        "clicks": 1,
+        "impressions": 53,
+        "ctr": 1.9,
+        "position": 10.4
+      },
+      {
         "url": "https://hippo0913.com/en/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
         "clicks": 1,
-        "impressions": 5,
-        "ctr": 20,
-        "position": 6.2
+        "impressions": 18,
+        "ctr": 5.6,
+        "position": 7.2
       },
       {
         "url": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/",
         "clicks": 1,
-        "impressions": 2,
-        "ctr": 50,
-        "position": 34
+        "impressions": 5,
+        "ctr": 20,
+        "position": 18
+      },
+      {
+        "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/09-plugins-marketplace-and-team-sharing/",
+        "clicks": 1,
+        "impressions": 4,
+        "ctr": 25,
+        "position": 4.8
+      },
+      {
+        "url": "https://hippo0913.com/ko/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
+        "clicks": 1,
+        "impressions": 4,
+        "ctr": 25,
+        "position": 17
       },
       {
         "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/",
@@ -306,46 +481,88 @@
         "position": 21
       },
       {
-        "url": "https://hippo0913.com/2026/11/28/antigravity/01-antigravity-overview-and-architecture/",
-        "clicks": 0,
-        "impressions": 37,
-        "ctr": 0,
-        "position": 12.7
-      },
-      {
         "url": "https://hippo0913.com/en/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/",
         "clicks": 0,
-        "impressions": 27,
+        "impressions": 61,
         "ctr": 0,
-        "position": 40.6
+        "position": 46.1
+      },
+      {
+        "url": "https://hippo0913.com/es/2026/11/28/antigravity/01-antigravity-overview-and-architecture/",
+        "clicks": 0,
+        "impressions": 33,
+        "ctr": 0,
+        "position": 5.2
       },
       {
         "url": "https://hippo0913.com/2026/11/28/antigravity/02-agy-cli-daily-workflow/",
         "clicks": 0,
-        "impressions": 22,
+        "impressions": 29,
         "ctr": 0,
-        "position": 8
-      },
-      {
-        "url": "https://hippo0913.com/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
-        "clicks": 0,
-        "impressions": 12,
-        "ctr": 0,
-        "position": 10.9
-      },
-      {
-        "url": "https://hippo0913.com/en/2026/03/27/ai-tools/official-docs/scheduled-tasks/",
-        "clicks": 0,
-        "impressions": 10,
-        "ctr": 0,
-        "position": 34.9
+        "position": 7.8
       },
       {
         "url": "https://hippo0913.com/es/2026/04/07/ai-tools/what-is-rag/",
         "clicks": 0,
+        "impressions": 21,
+        "ctr": 0,
+        "position": 5.5
+      },
+      {
+        "url": "https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/",
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 14.8
+      },
+      {
+        "url": "https://hippo0913.com/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
+        "clicks": 0,
+        "impressions": 14,
+        "ctr": 0,
+        "position": 10.4
+      },
+      {
+        "url": "https://hippo0913.com/en/2026/03/27/ai-tools/official-docs/scheduled-tasks/",
+        "clicks": 0,
+        "impressions": 13,
+        "ctr": 0,
+        "position": 30.5
+      },
+      {
+        "url": "https://hippo0913.com/fr/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/",
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 27
+      },
+      {
+        "url": "https://hippo0913.com/2026/11/28/antigravity/04-core-workflow-slash-commands/",
+        "clicks": 0,
+        "impressions": 11,
+        "ctr": 0,
+        "position": 11.7
+      },
+      {
+        "url": "https://hippo0913.com/en/2026/11/28/antigravity/antigravity-series-index/",
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0,
+        "position": 5.6
+      },
+      {
+        "url": "https://hippo0913.com/es/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/",
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0,
+        "position": 12.8
+      },
+      {
+        "url": "https://hippo0913.com/fr/2026/11/28/antigravity/antigravity-series-index/",
+        "clicks": 0,
         "impressions": 9,
         "ctr": 0,
-        "position": 4.6
+        "position": 35.6
       },
       {
         "url": "https://hippo0913.com/en/2026/11/28/antigravity/01-antigravity-overview-and-architecture/",
@@ -355,11 +572,25 @@
         "position": 55.6
       },
       {
-        "url": "https://hippo0913.com/es/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/",
+        "url": "https://hippo0913.com/es/2026/11/28/antigravity/antigravity-series-index/",
         "clicks": 0,
         "impressions": 8,
         "ctr": 0,
-        "position": 14.9
+        "position": 22
+      },
+      {
+        "url": "https://hippo0913.com/en/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 32.3
+      },
+      {
+        "url": "https://hippo0913.com/en/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 32.5
       },
       {
         "url": "https://hippo0913.com/en/2026/03/04/ai-tools/official-docs/cli-reference/",
@@ -369,46 +600,95 @@
         "position": 64.4
       },
       {
-        "url": "https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/",
+        "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 14.9
+      },
+      {
+        "url": "https://hippo0913.com/en/2026/11/28/antigravity/antigravity-advanced-series-index/",
         "clicks": 0,
         "impressions": 7,
         "ctr": 0,
         "position": 23
       },
       {
-        "url": "https://hippo0913.com/en/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/",
+        "url": "https://hippo0913.com/ko/2026/11/28/antigravity/01-antigravity-overview-and-architecture/",
         "clicks": 0,
         "impressions": 7,
         "ctr": 0,
-        "position": 35.4
-      },
-      {
-        "url": "https://hippo0913.com/en/2026/11/28/antigravity/antigravity-series-index/",
-        "clicks": 0,
-        "impressions": 6,
-        "ctr": 0,
-        "position": 4.2
-      },
-      {
-        "url": "https://hippo0913.com/2026/11/28/antigravity/04-core-workflow-slash-commands/",
-        "clicks": 0,
-        "impressions": 6,
-        "ctr": 0,
-        "position": 15.8
-      },
-      {
-        "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
-        "clicks": 0,
-        "impressions": 5,
-        "ctr": 0,
-        "position": 4
+        "position": 35.1
       },
       {
         "url": "https://hippo0913.com/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/",
         "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 5.7
+      },
+      {
+        "url": "https://hippo0913.com/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 6.7
+      },
+      {
+        "url": "https://hippo0913.com/en/",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 20.2
+      },
+      {
+        "url": "https://hippo0913.com/fr/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 41
+      },
+      {
+        "url": "https://hippo0913.com/en/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 5.2
+      },
+      {
+        "url": "https://hippo0913.com/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/",
+        "clicks": 0,
         "impressions": 5,
         "ctr": 0,
         "position": 5.8
+      },
+      {
+        "url": "https://hippo0913.com/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 7.2
+      },
+      {
+        "url": "https://hippo0913.com/2026/11/28/antigravity/03-models-thinking-and-context-budget/",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 11.8
+      },
+      {
+        "url": "https://hippo0913.com/ko/2026/11/28/antigravity/antigravity-series-index/",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 13.6
+      },
+      {
+        "url": "https://hippo0913.com/2026/11/28/antigravity/11-sidecars-schedule-and-automations/",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 20
       },
       {
         "url": "https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/",
@@ -418,67 +698,81 @@
         "position": 49.2
       },
       {
-        "url": "https://hippo0913.com/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/",
+        "url": "https://hippo0913.com/2026/11/28/antigravity/05-rules-agents-md-and-budget/",
         "clicks": 0,
         "impressions": 4,
         "ctr": 0,
-        "position": 4.8
+        "position": 4.5
       },
       {
-        "url": "https://hippo0913.com/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/",
+        "url": "https://hippo0913.com/ko/2026/11/28/antigravity/04-core-workflow-slash-commands/",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 5.8
+      },
+      {
+        "url": "https://hippo0913.com/en/about/",
         "clicks": 0,
         "impressions": 4,
         "ctr": 0,
         "position": 6.5
       },
       {
-        "url": "https://hippo0913.com/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/",
+        "url": "https://hippo0913.com/2026/11/28/antigravity/antigravity-series-index/",
         "clicks": 0,
         "impressions": 4,
         "ctr": 0,
-        "position": 6.5
+        "position": 7
       },
       {
-        "url": "https://hippo0913.com/2026/11/28/antigravity/03-models-thinking-and-context-budget/",
+        "url": "https://hippo0913.com/ja/2026/11/28/antigravity/antigravity-series-index/",
         "clicks": 0,
         "impressions": 4,
         "ctr": 0,
-        "position": 10.5
+        "position": 8.3
       },
       {
-        "url": "https://hippo0913.com/en/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/",
+        "url": "https://hippo0913.com/en/2026/11/28/antigravity/11-sidecars-schedule-and-automations/",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 18
+      },
+      {
+        "url": "https://hippo0913.com/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 20.3
+      },
+      {
+        "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/antigravity-series-index/",
         "clicks": 0,
         "impressions": 4,
         "ctr": 0,
         "position": 21
       },
       {
-        "url": "https://hippo0913.com/fr/2026/11/28/antigravity/antigravity-series-index/",
+        "url": "https://hippo0913.com/es/2026/11/28/antigravity/09-plugins-marketplace-and-team-sharing/",
         "clicks": 0,
         "impressions": 4,
         "ctr": 0,
-        "position": 22.3
+        "position": 39
       },
       {
-        "url": "https://hippo0913.com/fr/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/",
+        "url": "https://hippo0913.com/es/2026/03/25/ai-tools/official-docs/browser-control/",
         "clicks": 0,
         "impressions": 4,
         "ctr": 0,
-        "position": 22.5
+        "position": 48.8
       },
       {
-        "url": "https://hippo0913.com/ko/2026/11/28/antigravity/01-antigravity-overview-and-architecture/",
+        "url": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/",
         "clicks": 0,
         "impressions": 3,
         "ctr": 0,
-        "position": 5
-      },
-      {
-        "url": "https://hippo0913.com/2026/11/28/antigravity/05-rules-agents-md-and-budget/",
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 5.3
+        "position": 5.7
       },
       {
         "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/",
@@ -495,6 +789,20 @@
         "position": 6.3
       },
       {
+        "url": "https://hippo0913.com/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 6.3
+      },
+      {
+        "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/01-antigravity-overview-and-architecture/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 6.7
+      },
+      {
         "url": "https://hippo0913.com/2026/11/28/antigravity/antigravity-advanced-series-index/",
         "clicks": 0,
         "impressions": 3,
@@ -509,7 +817,21 @@
         "position": 7.3
       },
       {
+        "url": "https://hippo0913.com/es/2026/11/28/antigravity/03-models-thinking-and-context-budget/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 8
+      },
+      {
         "url": "https://hippo0913.com/en/2026/04/01/linux-tools/vimplus-setup/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "url": "https://hippo0913.com/es/2026/11/28/antigravity/antigravity-advanced-series-index/",
         "clicks": 0,
         "impressions": 3,
         "ctr": 0,
@@ -523,20 +845,6 @@
         "position": 9
       },
       {
-        "url": "https://hippo0913.com/en/2026/11/28/antigravity/11-sidecars-schedule-and-automations/",
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 21
-      },
-      {
-        "url": "https://hippo0913.com/es/2026/11/28/antigravity/antigravity-series-index/",
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 22.3
-      },
-      {
         "url": "https://hippo0913.com/ja/2026/03/19/ai-tools/official-docs/sub-agents/",
         "clicks": 0,
         "impressions": 3,
@@ -544,11 +852,25 @@
         "position": 27
       },
       {
-        "url": "https://hippo0913.com/2026/11/28/antigravity/11-sidecars-schedule-and-automations/",
+        "url": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/",
         "clicks": 0,
         "impressions": 3,
         "ctr": 0,
-        "position": 28.3
+        "position": 27.7
+      },
+      {
+        "url": "https://hippo0913.com/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 29
+      },
+      {
+        "url": "https://hippo0913.com/fr/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 30.3
       },
       {
         "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/antigravity-advanced-series-index/",
@@ -558,18 +880,18 @@
         "position": 31.3
       },
       {
-        "url": "https://hippo0913.com/en/",
-        "clicks": 0,
-        "impressions": 3,
-        "ctr": 0,
-        "position": 34.7
-      },
-      {
         "url": "https://hippo0913.com/en/2026/03/12/ai-tools/official-docs/jetbrains/",
         "clicks": 0,
         "impressions": 3,
         "ctr": 0,
         "position": 37.7
+      },
+      {
+        "url": "https://hippo0913.com/en/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 41.3
       },
       {
         "url": "https://hippo0913.com/2026/03/25/ai-tools/claude-code-hooks-practice/",
@@ -593,6 +915,20 @@
         "position": 61.7
       },
       {
+        "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 61.7
+      },
+      {
+        "url": "https://hippo0913.com/fr/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 62.7
+      },
+      {
         "url": "https://hippo0913.com/ja/2026/03/27/ai-tools/official-docs/claude-setup/",
         "clicks": 0,
         "impressions": 3,
@@ -607,11 +943,18 @@
         "position": 1.5
       },
       {
-        "url": "https://hippo0913.com/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/",
+        "url": "https://hippo0913.com/en/2026/11/28/antigravity/03-models-thinking-and-context-budget/",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
-        "position": 4.5
+        "position": 5
+      },
+      {
+        "url": "https://hippo0913.com/es/2026/04/02/linux-tools/gnome-setup/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 5
       },
       {
         "url": "https://hippo0913.com/ko/2026/03/31/ai-tools/claude-code-harness-engineering/",
@@ -628,7 +971,7 @@
         "position": 6
       },
       {
-        "url": "https://hippo0913.com/en/about/",
+        "url": "https://hippo0913.com/ko/2026/04/02/linux-tools/gnome-setup/",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
@@ -649,6 +992,13 @@
         "position": 6.5
       },
       {
+        "url": "https://hippo0913.com/2026/03/27/ai-tools/official-docs/claude-setup/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 7
+      },
+      {
         "url": "https://hippo0913.com/ja/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/",
         "clicks": 0,
         "impressions": 2,
@@ -656,14 +1006,21 @@
         "position": 7
       },
       {
-        "url": "https://hippo0913.com/2026/11/28/antigravity/antigravity-series-index/",
+        "url": "https://hippo0913.com/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "url": "https://hippo0913.com/en/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
         "position": 7.5
       },
       {
-        "url": "https://hippo0913.com/es/2026/11/28/antigravity/01-antigravity-overview-and-architecture/",
+        "url": "https://hippo0913.com/en/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
@@ -677,6 +1034,13 @@
         "position": 7.5
       },
       {
+        "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 7.5
+      },
+      {
         "url": "https://hippo0913.com/fr/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/",
         "clicks": 0,
         "impressions": 2,
@@ -684,11 +1048,11 @@
         "position": 8
       },
       {
-        "url": "https://hippo0913.com/en/2026/11/28/antigravity/antigravity-advanced-series-index/",
+        "url": "https://hippo0913.com/fr/2026/11/28/antigravity/antigravity-advanced-series-index/",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
-        "position": 8.5
+        "position": 9
       },
       {
         "url": "https://hippo0913.com/ja/2026/11/28/antigravity/antigravity-advanced-series-index/",
@@ -712,32 +1076,46 @@
         "position": 16
       },
       {
-        "url": "https://hippo0913.com/es/2026/11/28/antigravity/09-plugins-marketplace-and-team-sharing/",
+        "url": "https://hippo0913.com/zh-tw/",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
-        "position": 27.5
+        "position": 18.5
       },
       {
-        "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/antigravity-series-index/",
+        "url": "https://hippo0913.com/2026/03/10/ai-tools/official-docs/remote-control/",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
-        "position": 33.5
+        "position": 23
       },
       {
-        "url": "https://hippo0913.com/ko/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/",
+        "url": "https://hippo0913.com/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
-        "position": 39.5
+        "position": 31
       },
       {
-        "url": "https://hippo0913.com/fr/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/",
+        "url": "https://hippo0913.com/zh-tw/2026/03/25/ai-tools/official-docs/browser-control/",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
-        "position": 40.5
+        "position": 31.5
+      },
+      {
+        "url": "https://hippo0913.com/fr/2026/12/01/antigravity/adv-06-stop-hook-quality-gate-and-three-plugin-architecture/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 35
+      },
+      {
+        "url": "https://hippo0913.com/en/tags/Hooks/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 38.5
       },
       {
         "url": "https://hippo0913.com/en/2026/03/08/ai-tools/official-docs/gitlab-ci-cd/",
@@ -747,39 +1125,11 @@
         "position": 41
       },
       {
-        "url": "https://hippo0913.com/fr/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 42
-      },
-      {
         "url": "https://hippo0913.com/en/2026/04/07/ai-tools/claude-code-pitfalls-context-management/",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
         "position": 46
-      },
-      {
-        "url": "https://hippo0913.com/es/2026/03/25/ai-tools/official-docs/browser-control/",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 48.5
-      },
-      {
-        "url": "https://hippo0913.com/fr/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 52
-      },
-      {
-        "url": "https://hippo0913.com/en/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/",
-        "clicks": 0,
-        "impressions": 2,
-        "ctr": 0,
-        "position": 57.5
       },
       {
         "url": "https://hippo0913.com/es/2026/03/31/ai-tools/claude-code-harness-engineering/",
@@ -789,11 +1139,39 @@
         "position": 83.5
       },
       {
+        "url": "https://hippo0913.com/ko/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 98.5
+      },
+      {
         "url": "https://hippo0913.com/en/2026/04/02/linux-tools/gnome-setup/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 1
+      },
+      {
+        "url": "https://hippo0913.com/es/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "url": "https://hippo0913.com/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 2
+      },
+      {
+        "url": "https://hippo0913.com/ja/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 2
       },
       {
         "url": "https://hippo0913.com/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/",
@@ -824,6 +1202,20 @@
         "position": 3
       },
       {
+        "url": "https://hippo0913.com/fr/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "url": "https://hippo0913.com/fr/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
+      },
+      {
         "url": "https://hippo0913.com/2026/03/27/ai-tools/official-docs/hooks/",
         "clicks": 0,
         "impressions": 1,
@@ -831,14 +1223,14 @@
         "position": 4
       },
       {
-        "url": "https://hippo0913.com/en/2026/11/28/antigravity/03-models-thinking-and-context-budget/",
+        "url": "https://hippo0913.com/en/tags/Engineering/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 4
       },
       {
-        "url": "https://hippo0913.com/en/tags/Engineering/",
+        "url": "https://hippo0913.com/es/2026/04/07/ai-tools/claude-code-pitfalls-claude-md-antipatterns/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -873,6 +1265,13 @@
         "position": 4
       },
       {
+        "url": "https://hippo0913.com/ko/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 4
+      },
+      {
         "url": "https://hippo0913.com/ko/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/",
         "clicks": 0,
         "impressions": 1,
@@ -880,7 +1279,21 @@
         "position": 4
       },
       {
+        "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 4
+      },
+      {
         "url": "https://hippo0913.com/2026/03/27/ai-tools/official-docs/scheduled-tasks/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "url": "https://hippo0913.com/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -901,13 +1314,6 @@
         "position": 5
       },
       {
-        "url": "https://hippo0913.com/fr/2026/12/01/antigravity/adv-06-stop-hook-quality-gate-and-three-plugin-architecture/",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 5
-      },
-      {
         "url": "https://hippo0913.com/ko/",
         "clicks": 0,
         "impressions": 1,
@@ -922,7 +1328,14 @@
         "position": 5
       },
       {
-        "url": "https://hippo0913.com/ko/2026/11/28/antigravity/antigravity-series-index/",
+        "url": "https://hippo0913.com/ko/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 5
+      },
+      {
+        "url": "https://hippo0913.com/zh-tw/2026/03/06/ai-tools/official-docs/third-party-integrations/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -943,7 +1356,7 @@
         "position": 6
       },
       {
-        "url": "https://hippo0913.com/en/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/",
+        "url": "https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -964,18 +1377,18 @@
         "position": 6
       },
       {
-        "url": "https://hippo0913.com/zh-tw/",
+        "url": "https://hippo0913.com/fr/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 6
       },
       {
-        "url": "https://hippo0913.com/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/",
+        "url": "https://hippo0913.com/ko/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 7
+        "position": 6
       },
       {
         "url": "https://hippo0913.com/archives/",
@@ -992,7 +1405,35 @@
         "position": 7
       },
       {
-        "url": "https://hippo0913.com/es/2026/11/28/antigravity/antigravity-advanced-series-index/",
+        "url": "https://hippo0913.com/es/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "url": "https://hippo0913.com/ja/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "url": "https://hippo0913.com/ja/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "url": "https://hippo0913.com/ja/tags/Claude-Code/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "url": "https://hippo0913.com/ko/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -1006,7 +1447,7 @@
         "position": 7
       },
       {
-        "url": "https://hippo0913.com/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/",
+        "url": "https://hippo0913.com/zh-tw/2026/03/27/ai-tools/official-docs/claude-setup/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -1021,13 +1462,6 @@
       },
       {
         "url": "https://hippo0913.com/en/tags/Antigravity/",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 8
-      },
-      {
-        "url": "https://hippo0913.com/es/2026/11/28/antigravity/03-models-thinking-and-context-budget/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -1069,6 +1503,20 @@
         "position": 8
       },
       {
+        "url": "https://hippo0913.com/ko/2026/03/27/ai-tools/official-docs/claude-setup/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
+        "url": "https://hippo0913.com/ko/2026/11/28/antigravity/03-models-thinking-and-context-budget/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      },
+      {
         "url": "https://hippo0913.com/2026/04/02/linux-tools/gnome-setup/",
         "clicks": 0,
         "impressions": 1,
@@ -1076,14 +1524,14 @@
         "position": 9
       },
       {
-        "url": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/",
+        "url": "https://hippo0913.com/2026/11/28/antigravity/09-plugins-marketplace-and-team-sharing/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 9
       },
       {
-        "url": "https://hippo0913.com/en/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/",
+        "url": "https://hippo0913.com/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -1097,7 +1545,7 @@
         "position": 9
       },
       {
-        "url": "https://hippo0913.com/es/2026/04/02/linux-tools/gnome-setup/",
+        "url": "https://hippo0913.com/fr/2026/03/12/ai-tools/claude-code-series-index/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -1111,25 +1559,11 @@
         "position": 9
       },
       {
-        "url": "https://hippo0913.com/fr/2026/11/28/antigravity/antigravity-advanced-series-index/",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 9
-      },
-      {
         "url": "https://hippo0913.com/fr/about/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
         "position": 9
-      },
-      {
-        "url": "https://hippo0913.com/2026/03/27/ai-tools/official-docs/claude-setup/",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 10
       },
       {
         "url": "https://hippo0913.com/2026/03/28/ai-tools/official-docs/claude-quickstart/",
@@ -1146,7 +1580,7 @@
         "position": 10
       },
       {
-        "url": "https://hippo0913.com/en/tags/Hooks/",
+        "url": "https://hippo0913.com/es/2026/04/07/ai-tools/claude-code-pitfalls-context-management/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -1161,6 +1595,27 @@
       },
       {
         "url": "https://hippo0913.com/es/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "url": "https://hippo0913.com/es/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "url": "https://hippo0913.com/ja/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 10
+      },
+      {
+        "url": "https://hippo0913.com/ja/2026/03/06/ai-tools/official-docs/third-party-integrations/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -1188,7 +1643,35 @@
         "position": 10
       },
       {
+        "url": "https://hippo0913.com/en/2026/11/28/antigravity/04-core-workflow-slash-commands/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "url": "https://hippo0913.com/es/2026/04/07/ai-tools/claude-code-mindset-trust/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
         "url": "https://hippo0913.com/es/2026/11/28/antigravity/04-core-workflow-slash-commands/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "url": "https://hippo0913.com/es/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "url": "https://hippo0913.com/fr/2026/03/25/ai-tools/official-docs/common-workflows/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -1230,6 +1713,13 @@
         "position": 17
       },
       {
+        "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 22
+      },
+      {
         "url": "https://hippo0913.com/en/2026/04/07/ai-tools/claude-code-pitfalls-claude-md-antipatterns/",
         "clicks": 0,
         "impressions": 1,
@@ -1265,25 +1755,25 @@
         "position": 40
       },
       {
-        "url": "https://hippo0913.com/2026/03/10/ai-tools/official-docs/remote-control/",
+        "url": "https://hippo0913.com/es/tags/Entorno-Linux/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 41
+        "position": 48
       },
       {
-        "url": "https://hippo0913.com/zh-tw/2026/03/25/ai-tools/official-docs/browser-control/",
+        "url": "https://hippo0913.com/zh-tw/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 54
+        "position": 50
       },
       {
-        "url": "https://hippo0913.com/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/",
+        "url": "https://hippo0913.com/es/2026/03/09/ai-tools/official-docs/github-actions/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 56
+        "position": 52
       },
       {
         "url": "https://hippo0913.com/ko/2026/03/08/ai-tools/official-docs/gitlab-ci-cd/",
@@ -1293,11 +1783,18 @@
         "position": 64
       },
       {
-        "url": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/",
+        "url": "https://hippo0913.com/fr/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 73
+        "position": 65
+      },
+      {
+        "url": "https://hippo0913.com/es/2026/03/19/ai-tools/official-docs/sub-agents/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 76
       },
       {
         "url": "https://hippo0913.com/zh-tw/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/",
@@ -1321,6 +1818,13 @@
         "position": 82
       },
       {
+        "url": "https://hippo0913.com/ko/2026/03/05/ai-tools/official-docs/troubleshooting/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 86
+      },
+      {
         "url": "https://hippo0913.com/2026/11/28/antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp/",
         "clicks": 0,
         "impressions": 1,
@@ -1328,27 +1832,41 @@
         "position": 90
       },
       {
-        "url": "https://hippo0913.com/ko/2026/11/28/antigravity/adv-04-backup-cross-platform-and-bootstrap/",
+        "url": "https://hippo0913.com/ko/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 98
+        "position": 99
       }
     ],
     "countries": [
       {
-        "country": "日本",
-        "clicks": 1,
-        "impressions": 30,
-        "ctr": 3.3,
-        "position": 19
+        "country": "台湾",
+        "clicks": 2,
+        "impressions": 45,
+        "ctr": 4.4,
+        "position": 14.3
       },
       {
-        "country": "台湾",
+        "country": "美国",
         "clicks": 1,
-        "impressions": 27,
-        "ctr": 3.7,
-        "position": 18.8
+        "impressions": 135,
+        "ctr": 0.7,
+        "position": 11.4
+      },
+      {
+        "country": "日本",
+        "clicks": 1,
+        "impressions": 48,
+        "ctr": 2.1,
+        "position": 14.1
+      },
+      {
+        "country": "韩国",
+        "clicks": 1,
+        "impressions": 35,
+        "ctr": 2.9,
+        "position": 14.3
       },
       {
         "country": "意大利",
@@ -1365,186 +1883,263 @@
         "position": 6
       },
       {
-        "country": "美国",
-        "clicks": 0,
-        "impressions": 88,
-        "ctr": 0,
-        "position": 12.1
-      },
-      {
-        "country": "巴西",
-        "clicks": 0,
-        "impressions": 18,
-        "ctr": 0,
-        "position": 63.8
-      },
-      {
         "country": "法国",
         "clicks": 0,
-        "impressions": 16,
+        "impressions": 34,
         "ctr": 0,
-        "position": 22.7
-      },
-      {
-        "country": "新加坡",
-        "clicks": 0,
-        "impressions": 14,
-        "ctr": 0,
-        "position": 11.5
-      },
-      {
-        "country": "西班牙",
-        "clicks": 0,
-        "impressions": 13,
-        "ctr": 0,
-        "position": 14.3
-      },
-      {
-        "country": "越南",
-        "clicks": 0,
-        "impressions": 13,
-        "ctr": 0,
-        "position": 37.5
-      },
-      {
-        "country": "韩国",
-        "clicks": 0,
-        "impressions": 12,
-        "ctr": 0,
-        "position": 5.8
-      },
-      {
-        "country": "中国",
-        "clicks": 0,
-        "impressions": 12,
-        "ctr": 0,
-        "position": 6.6
-      },
-      {
-        "country": "墨西哥",
-        "clicks": 0,
-        "impressions": 11,
-        "ctr": 0,
-        "position": 18
-      },
-      {
-        "country": "哥伦比亚",
-        "clicks": 0,
-        "impressions": 10,
-        "ctr": 0,
-        "position": 19.6
-      },
-      {
-        "country": "中国香港",
-        "clicks": 0,
-        "impressions": 9,
-        "ctr": 0,
-        "position": 12.1
-      },
-      {
-        "country": "阿根廷",
-        "clicks": 0,
-        "impressions": 8,
-        "ctr": 0,
-        "position": 40
-      },
-      {
-        "country": "印度",
-        "clicks": 0,
-        "impressions": 8,
-        "ctr": 0,
-        "position": 52.1
-      },
-      {
-        "country": "德国",
-        "clicks": 0,
-        "impressions": 7,
-        "ctr": 0,
-        "position": 7.9
-      },
-      {
-        "country": "巴基斯坦",
-        "clicks": 0,
-        "impressions": 7,
-        "ctr": 0,
-        "position": 42.4
-      },
-      {
-        "country": "秘鲁",
-        "clicks": 0,
-        "impressions": 6,
-        "ctr": 0,
-        "position": 31.8
-      },
-      {
-        "country": "摩洛哥",
-        "clicks": 0,
-        "impressions": 6,
-        "ctr": 0,
-        "position": 34.5
-      },
-      {
-        "country": "英国",
-        "clicks": 0,
-        "impressions": 5,
-        "ctr": 0,
-        "position": 17.6
-      },
-      {
-        "country": "厄瓜多尔",
-        "clicks": 0,
-        "impressions": 5,
-        "ctr": 0,
-        "position": 31.8
-      },
-      {
-        "country": "巴拉圭",
-        "clicks": 0,
-        "impressions": 4,
-        "ctr": 0,
-        "position": 4.3
-      },
-      {
-        "country": "南非",
-        "clicks": 0,
-        "impressions": 4,
-        "ctr": 0,
-        "position": 51.8
+        "position": 23.9
       },
       {
         "country": "智利",
         "clicks": 0,
-        "impressions": 4,
+        "impressions": 30,
         "ctr": 0,
-        "position": 59.8
+        "position": 9.7
       },
       {
-        "country": "波兰",
+        "country": "巴西",
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 26,
         "ctr": 0,
-        "position": 5.5
+        "position": 65
       },
       {
-        "country": "孟加拉",
+        "country": "中国",
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 22,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "country": "西班牙",
+        "clicks": 0,
+        "impressions": 21,
+        "ctr": 0,
+        "position": 14.4
+      },
+      {
+        "country": "新加坡",
+        "clicks": 0,
+        "impressions": 17,
+        "ctr": 0,
+        "position": 10.9
+      },
+      {
+        "country": "越南",
+        "clicks": 0,
+        "impressions": 17,
+        "ctr": 0,
+        "position": 33.3
+      },
+      {
+        "country": "阿根廷",
+        "clicks": 0,
+        "impressions": 17,
+        "ctr": 0,
+        "position": 37.2
+      },
+      {
+        "country": "中国香港",
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 9.5
+      },
+      {
+        "country": "墨西哥",
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 18.3
+      },
+      {
+        "country": "印度",
+        "clicks": 0,
+        "impressions": 15,
+        "ctr": 0,
+        "position": 41.1
+      },
+      {
+        "country": "哥伦比亚",
+        "clicks": 0,
+        "impressions": 14,
+        "ctr": 0,
+        "position": 23.9
+      },
+      {
+        "country": "德国",
+        "clicks": 0,
+        "impressions": 13,
         "ctr": 0,
         "position": 8
       },
       {
+        "country": "秘鲁",
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 30
+      },
+      {
+        "country": "厄瓜多尔",
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 30.5
+      },
+      {
+        "country": "巴基斯坦",
+        "clicks": 0,
+        "impressions": 12,
+        "ctr": 0,
+        "position": 48.2
+      },
+      {
+        "country": "摩洛哥",
+        "clicks": 0,
+        "impressions": 9,
+        "ctr": 0,
+        "position": 54
+      },
+      {
+        "country": "南非",
+        "clicks": 0,
+        "impressions": 8,
+        "ctr": 0,
+        "position": 61
+      },
+      {
+        "country": "委内瑞拉",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 6.4
+      },
+      {
+        "country": "英国",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 15.7
+      },
+      {
+        "country": "巴拉圭",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 4.6
+      },
+      {
+        "country": "加拿大",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 18
+      },
+      {
+        "country": "孟加拉",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 18
+      },
+      {
         "country": "突尼斯",
         "clicks": 0,
-        "impressions": 2,
+        "impressions": 4,
         "ctr": 0,
-        "position": 20.5
+        "position": 38.3
+      },
+      {
+        "country": "菲律宾",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "country": "波兰",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 7
       },
       {
         "country": "阿尔及利亚",
         "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 23.7
+      },
+      {
+        "country": "阿曼",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 56.3
+      },
+      {
+        "country": "阿拉伯联合酋长国",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 66
+      },
+      {
+        "country": "澳大利亚",
+        "clicks": 0,
         "impressions": 2,
         "ctr": 0,
-        "position": 32
+        "position": 5
+      },
+      {
+        "country": "保加利亚",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "country": "瑞士",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "country": "爱尔兰",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 7
+      },
+      {
+        "country": "新西兰",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 8.5
+      },
+      {
+        "country": "澳门",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 15.5
+      },
+      {
+        "country": "尼泊尔",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 34
+      },
+      {
+        "country": "乌拉圭",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 34.5
       },
       {
         "country": "埃及",
@@ -1554,7 +2149,7 @@
         "position": 46.5
       },
       {
-        "country": "阿曼",
+        "country": "以色列",
         "clicks": 0,
         "impressions": 2,
         "ctr": 0,
@@ -1575,6 +2170,13 @@
         "position": 3
       },
       {
+        "country": "萨尔瓦多",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 3
+      },
+      {
         "country": "克罗地亚",
         "clicks": 0,
         "impressions": 1,
@@ -1582,35 +2184,14 @@
         "position": 4
       },
       {
-        "country": "澳大利亚",
+        "country": "斯洛文尼亚",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 5
+        "position": 6
       },
       {
-        "country": "瑞士",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 5
-      },
-      {
-        "country": "保加利亚",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 7
-      },
-      {
-        "country": "新西兰",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 7
-      },
-      {
-        "country": "委内瑞拉",
+        "country": "芬兰",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
@@ -1624,13 +2205,6 @@
         "position": 8
       },
       {
-        "country": "加拿大",
-        "clicks": 0,
-        "impressions": 1,
-        "ctr": 0,
-        "position": 8
-      },
-      {
         "country": "科特迪瓦",
         "clicks": 0,
         "impressions": 1,
@@ -1638,11 +2212,18 @@
         "position": 8
       },
       {
-        "country": "爱尔兰",
+        "country": "捷克",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 8
+        "position": 9
+      },
+      {
+        "country": "爱沙尼亚",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
       },
       {
         "country": "印度尼西亚",
@@ -1659,6 +2240,27 @@
         "position": 9
       },
       {
+        "country": "荷兰",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
+      },
+      {
+        "country": "加蓬",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
+        "country": "危地马拉",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 11
+      },
+      {
         "country": "玻利维亚",
         "clicks": 0,
         "impressions": 1,
@@ -1671,6 +2273,13 @@
         "impressions": 1,
         "ctr": 0,
         "position": 24
+      },
+      {
+        "country": "埃塞俄比亚",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 38
       },
       {
         "country": "俄罗斯",
@@ -1694,25 +2303,25 @@
         "position": 51
       },
       {
-        "country": "以色列",
+        "country": "乌干达",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 53
+        "position": 77
       },
       {
-        "country": "乌拉圭",
+        "country": "阿塞拜疆",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 58
+        "position": 79
       },
       {
-        "country": "尼泊尔",
+        "country": "博茨瓦纳",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 60
+        "position": 79
       },
       {
         "country": "纳米比亚",
@@ -1729,27 +2338,34 @@
         "position": 92
       },
       {
-        "country": "阿拉伯联合酋长国",
+        "country": "缅甸",
         "clicks": 0,
         "impressions": 1,
         "ctr": 0,
-        "position": 97
+        "position": 95
+      },
+      {
+        "country": "马来西亚",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 99
       }
     ],
     "devices": [
       {
         "device": "桌面",
-        "clicks": 3,
-        "impressions": 238,
-        "ctr": 1.3,
-        "position": 13.4
+        "clicks": 6,
+        "impressions": 428,
+        "ctr": 1.4,
+        "position": 12.3
       },
       {
         "device": "移动设备",
         "clicks": 1,
-        "impressions": 137,
-        "ctr": 0.7,
-        "position": 38.1
+        "impressions": 239,
+        "ctr": 0.4,
+        "position": 37
       },
       {
         "device": "平板电脑",
@@ -1808,6 +2424,20 @@
         "impressions": 109,
         "ctr": 2.8,
         "position": 19
+      },
+      {
+        "date": "2026-12-07",
+        "clicks": 2,
+        "impressions": 155,
+        "ctr": 1.3,
+        "position": 24.5
+      },
+      {
+        "date": "2026-12-08",
+        "clicks": 1,
+        "impressions": 137,
+        "ctr": 0.7,
+        "position": 13.7
       }
     ]
   },
@@ -1993,20 +2623,146 @@
   },
   "zhihu": [
     {
+      "slug": "what-is-rag",
+      "title": "RAG 检索失败率降 67%：Python + Claude 最小实现、Contextual Retrieval 与为何 Claude Code 不用向量库",
+      "url": "https://zhuanlan.zhihu.com/p/2114473187228623730",
+      "views": 1,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "slug": "01-harness-architecture-and-setup-handbook",
+      "title": "如何给 Git 仓库搭建 Agent Harness 最小护栏？AGENTS.md、bwrap 沙箱与 Hooks 实战手册",
+      "url": "https://zhuanlan.zhihu.com/p/2114455748423989074",
+      "views": 11,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "slug": "harness-engineering-series-index",
+      "title": "Agent Harness 工程化完全目录：Claude Code / Codex 搭建、Worktree 并行、Evals 与避坑指南",
+      "url": "https://zhuanlan.zhihu.com/p/2114455329551414739",
+      "views": 6,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "slug": "claude-code-harness-engineering",
+      "title": "Claude Code 跑通 6 小时编码任务：深入理解 Agent Harness 六大组件与避坑清单",
+      "url": "https://zhuanlan.zhihu.com/p/2114427788908303750",
+      "views": 4,
+      "likes": 1,
+      "collects": 1,
+      "comments": 0
+    },
+    {
+      "slug": "gnome-setup",
+      "title": "Ubuntu 22.04 GNOME 桌面环境配置指南：动画加速、14 款高频扩展、gsettings 与 dconf 一键备份还原",
+      "url": "https://zhuanlan.zhihu.com/p/2114382773695926513",
+      "views": 18,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "slug": "vimplus-setup",
+      "title": "Ubuntu 零侵入改造 vimplus：用 coc.nvim + clangd 替换 YCM，搭好 Vim 9 补全与 Markdown 双模式预览",
+      "url": "https://zhuanlan.zhihu.com/p/2114382345813876998",
+      "views": 16,
+      "likes": 1,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "slug": "02-fonts-fontconfig-fcitx5-and-shortcuts",
+      "title": "Ubuntu 字体渲染、fontconfig 强绑定、fcitx5 美化与快捷键排坑实录",
+      "url": "https://zhuanlan.zhihu.com/p/2114366858988089623",
+      "views": 28,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "slug": "04-grub-plymouth-gdm-and-lockscreen-loop",
+      "title": "从电源键到锁屏全链路闭环：Ubuntu GRUB、Plymouth、GDM 无损美化与一键回滚",
+      "url": "https://zhuanlan.zhihu.com/p/2114336588046114970",
+      "views": 11,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "slug": "03-terminal-qt5-editors-and-chrome-unification",
+      "title": "告别跨框架割裂：Ubuntu 终端 CLI 套件、Qt5、VS Code/Cursor 与 Chrome 暗色一体化",
+      "url": "https://zhuanlan.zhihu.com/p/2114066199491495385",
+      "views": 65,
+      "likes": 1,
+      "collects": 1,
+      "comments": 0
+    },
+    {
+      "slug": "07-vim9-vimplus-troubleshooting-cheatsheet",
+      "title": "Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、coc.nvim 与毛玻璃透明全解",
+      "url": "https://zhuanlan.zhihu.com/p/2114034308977578504",
+      "views": 80,
+      "likes": 1,
+      "collects": 2,
+      "comments": 0
+    },
+    {
+      "slug": "ubuntu-dev-workstation-kit-oss",
+      "title": "Ubuntu 22.04/24.04 暗色毛玻璃桌面与经典 Vim 9 (vimplus) 全链路美化：模块化开源套件与一键回滚",
+      "url": "https://zhuanlan.zhihu.com/p/2114033605081155140",
+      "views": 67,
+      "likes": 1,
+      "collects": 1,
+      "comments": 0
+    },
+    {
+      "slug": "agy-multi-session-kit-oss",
+      "title": "多终端并行用 Google Antigravity（agy CLI）怎么防串会话、抢 Chrome？开源一套纯 Python 标准库工程化套件",
+      "url": "https://zhuanlan.zhihu.com/p/2114016019094230996",
+      "views": 41,
+      "likes": 1,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "slug": "01-dark-frosted-glass-and-file-manager-blur",
+      "title": "Ubuntu GNOME 暗色磨砂玻璃桌面框架与双文件管理器透明度统一排坑（22.04 / 24.04）",
+      "url": "https://zhuanlan.zhihu.com/p/2113975125062186844",
+      "views": 68,
+      "likes": 1,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "slug": "dual-agent-ssot-agents-md-skills-mcp-architecture",
+      "title": "一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构",
+      "url": "https://zhuanlan.zhihu.com/p/2113929711722223020",
+      "views": 7,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0
+    },
+    {
       "slug": "claude-code-faq-troubleshooting-cheatsheet",
       "title": "Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查",
       "url": "https://zhuanlan.zhihu.com/p/2113748510856291619",
-      "views": 2,
-      "likes": 0,
-      "collects": 0,
+      "views": 13,
+      "likes": 1,
+      "collects": 1,
       "comments": 0
     },
     {
       "slug": "antigravity-faq-install-fork-browser-troubleshooting",
       "title": "Google Antigravity（AGY）实战 FAQ：安装、/fork 与浏览器扩展避坑速查",
       "url": "https://zhuanlan.zhihu.com/p/2113703266668240973",
-      "views": 10,
-      "likes": 0,
+      "views": 37,
+      "likes": 1,
       "collects": 1,
       "comments": 0
     },
@@ -2014,7 +2770,7 @@
       "slug": "antigravity-vs-claude-code-selection-and-coexistence",
       "title": "Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南",
       "url": "https://zhuanlan.zhihu.com/p/2113658126968819799",
-      "views": 21,
+      "views": 62,
       "likes": 0,
       "collects": 0,
       "comments": 0
@@ -2023,8 +2779,8 @@
       "slug": "10-multi-agent-subagents-swarm-and-workflows",
       "title": "Google Antigravity 多 Agent 编排实战：Subagents、/swarm 与 Python Workflows",
       "url": "https://zhuanlan.zhihu.com/p/2113612627058479705",
-      "views": 42,
-      "likes": 0,
+      "views": 61,
+      "likes": 1,
       "collects": 2,
       "comments": 0
     },
@@ -2032,7 +2788,7 @@
       "slug": "09-plugins-marketplace-and-team-sharing",
       "title": "Google Antigravity Plugins 与团队共享实战：plugin.json、Marketplace 与配置继承",
       "url": "https://zhuanlan.zhihu.com/p/2113566989226726000",
-      "views": 8,
+      "views": 9,
       "likes": 0,
       "collects": 0,
       "comments": 0
@@ -2041,7 +2797,7 @@
       "slug": "08-mcp-servers-and-mcp-apps-ui",
       "title": "Google Antigravity MCP 与 MCP Apps 实战：外部工具接入、懒加载与 ui:// 内嵌界面",
       "url": "https://zhuanlan.zhihu.com/p/2113386540122625355",
-      "views": 10,
+      "views": 11,
       "likes": 1,
       "collects": 0,
       "comments": 0
@@ -2050,7 +2806,7 @@
       "slug": "07-hooks-lifecycle-interception-and-overwrite",
       "title": "Google Antigravity Hooks 实战：用 hooks.json 做生命周期拦截与参数改写",
       "url": "https://zhuanlan.zhihu.com/p/2113341292994367875",
-      "views": 24,
+      "views": 28,
       "likes": 1,
       "collects": 1,
       "comments": 0
@@ -2059,7 +2815,7 @@
       "slug": "06-skills-progressive-disclosure-and-runbooks",
       "title": "Google Antigravity Skills：SKILL.md 渐进加载与自定义流程包",
       "url": "https://zhuanlan.zhihu.com/p/2113295318133559434",
-      "views": 38,
+      "views": 61,
       "likes": 2,
       "collects": 0,
       "comments": 0
@@ -2068,25 +2824,25 @@
       "slug": "05-rules-agents-md-and-budget",
       "title": "AGY Rules：AGENTS.md / GEMINI.md 分层发现与上下文预算",
       "url": "https://zhuanlan.zhihu.com/p/2113204974121399499",
-      "views": 97,
+      "views": 109,
       "likes": 2,
-      "collects": 7,
+      "collects": 9,
       "comments": 0
     },
     {
       "slug": "04-core-workflow-slash-commands",
       "title": "AGY 核心工作流命令：/plan、/learn、/goal、/grill-me 与 /boost",
       "url": "https://zhuanlan.zhihu.com/p/2113023596545193399",
-      "views": 130,
+      "views": 145,
       "likes": 1,
-      "collects": 1,
+      "collects": 3,
       "comments": 0
     },
     {
       "slug": "03-models-thinking-and-context-budget",
       "title": "Antigravity 模型选择、Thinking Levels 与上下文 Token 管理",
       "url": "https://zhuanlan.zhihu.com/p/2112978073574496143",
-      "views": 34,
+      "views": 58,
       "likes": 0,
       "collects": 0,
       "comments": 0
@@ -2095,7 +2851,7 @@
       "slug": "02-agy-cli-daily-workflow",
       "title": "agy CLI 日常工作流与高频命令",
       "url": "https://zhuanlan.zhihu.com/p/2112932990347232039",
-      "views": 23,
+      "views": 27,
       "likes": 0,
       "collects": 1,
       "comments": 0
@@ -2104,7 +2860,7 @@
       "slug": "01-antigravity-overview-and-architecture",
       "title": "上手 Google Antigravity（AGY）：四个入口、目录结构与核心机制",
       "url": "https://zhuanlan.zhihu.com/p/2112887692493169908",
-      "views": 43,
+      "views": 50,
       "likes": 0,
       "collects": 0,
       "comments": 0
@@ -2113,7 +2869,7 @@
       "slug": "adv-06-stop-hook-quality-gate-and-three-plugin-architecture",
       "title": "从单机配置到跨机工程化：项目级极速门禁、三插件拆分与按需启停实战",
       "url": "https://zhuanlan.zhihu.com/p/2112842366486836176",
-      "views": 6,
+      "views": 7,
       "likes": 1,
       "collects": 0,
       "comments": 0
@@ -2158,7 +2914,7 @@
       "slug": "adv-01-agyr-launcher-isolation-and-notifications",
       "title": "改造 agy 启动体验：agyr 启动器、目录级会话隔离与终端五色通知",
       "url": "https://zhuanlan.zhihu.com/p/2112299338105873109",
-      "views": 79,
+      "views": 96,
       "likes": 3,
       "collects": 3,
       "comments": 0
@@ -2167,25 +2923,25 @@
       "slug": "06-dev-tools-unification-vscode-tmux-delta-fzf-typora",
       "title": "Ubuntu 22.04/24.04 常用开发软件全链路美化与效率对齐实战：VS Code / Cursor / tmux / Git Delta / fzf / Typora",
       "url": "https://zhuanlan.zhihu.com/p/2112254182111690880",
-      "views": 218,
+      "views": 250,
       "likes": 2,
-      "collects": 5,
+      "collects": 6,
       "comments": 0
     },
     {
       "slug": "05-vim9-vimplus-frosted-glass-and-performance",
       "title": "不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器",
       "url": "https://zhuanlan.zhihu.com/p/2112208403359609009",
-      "views": 870,
-      "likes": 3,
-      "collects": 24,
-      "comments": 3
+      "views": 1293,
+      "likes": 4,
+      "collects": 31,
+      "comments": 4
     },
     {
       "slug": "ubuntu-gnome-series-index",
       "title": "Ubuntu 22.04/24.04 开发工作站搭建实战（8篇目录）：暗色毛玻璃全链路美化与全栈工具对齐",
       "url": "https://zhuanlan.zhihu.com/p/2112162997208604912",
-      "views": 206,
+      "views": 210,
       "likes": 0,
       "collects": 2,
       "comments": 0
@@ -2194,9 +2950,9 @@
       "slug": "claude-code-series-index",
       "title": "系统学完 Claude Code：我整理了 32 篇入门与官方文档精读目录（附实战进阶路线）",
       "url": "https://zhuanlan.zhihu.com/p/2112121950201962590",
-      "views": 10,
+      "views": 18,
       "likes": 1,
-      "collects": 0,
+      "collects": 1,
       "comments": 0
     },
     {
@@ -2212,7 +2968,7 @@
       "slug": "antigravity-series-index",
       "title": "系统梳理 Google Antigravity（AGY）：15 篇中文实战手册完整目录（附 Claude Code 迁移对照）",
       "url": "https://zhuanlan.zhihu.com/p/2111755509388924739",
-      "views": 59,
+      "views": 61,
       "likes": 2,
       "collects": 2,
       "comments": 0
@@ -2229,12 +2985,166 @@
   ],
   "juejin": [
     {
+      "slug": "what-is-rag",
+      "title": "RAG 检索失败率降 67%：Python+Claude 实现与 Claude Code 不用向量库解析",
+      "url": "https://juejin.cn/post/7717510365617864739",
+      "date": "2026-12-10 21:42",
+      "impressions": 1,
+      "views": 2,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "01-harness-architecture-and-setup-handbook",
+      "title": "Claude Code/Codex 最小护栏搭建：AGENTS.md、bwrap 沙箱与 Hooks 实战",
+      "url": "https://juejin.cn/post/7717557579811586082",
+      "date": "2026-12-10 20:23",
+      "impressions": 3,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "harness-engineering-series-index",
+      "title": "Claude Code/Codex 实战目录：Agent Harness 搭建、并行、Evals 与避坑全指南",
+      "url": "https://juejin.cn/post/7717510365617602595",
+      "date": "2026-12-10 20:22",
+      "impressions": 3,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "claude-code-harness-engineering",
+      "title": "Claude Code 跑通 6 小时编码任务：Agent Harness 六大组件与避坑清单",
+      "url": "https://juejin.cn/post/7717510365617192995",
+      "date": "2026-12-10 18:41",
+      "impressions": 1,
+      "views": 4,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "gnome-setup",
+      "title": "Ubuntu 22.04 GNOME 桌面环境实战配置：动画加速、14 款高频扩展、gsettings 与一键备份还原",
+      "url": "https://juejin.cn/post/7717300967260766243",
+      "date": "2026-12-10 15:40",
+      "impressions": 2,
+      "views": 1,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "vimplus-setup",
+      "title": "Ubuntu 改造 vimplus：coc.nvim + clangd 替换 YCM（Vim 9 实战）",
+      "url": "https://juejin.cn/post/7717300967260749859",
+      "date": "2026-12-10 15:38",
+      "impressions": 2,
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "04-grub-plymouth-gdm-and-lockscreen-loop",
+      "title": "Ubuntu GRUB 黑屏排坑与 GDM 无损美化：Plymouth/锁屏闭环与回滚",
+      "url": "https://juejin.cn/post/7717231439486648335",
+      "date": "2026-12-10 12:38",
+      "impressions": 6,
+      "views": 8,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "03-terminal-qt5-editors-and-chrome-unification",
+      "title": "Ubuntu 免 sudo 配置 eza/bat/btop、qt5ct 与 Chrome 暗色统一实战",
+      "url": "https://juejin.cn/post/7717159951819440143",
+      "date": "2026-12-09 18:42",
+      "impressions": 9,
+      "views": 7,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "07-vim9-vimplus-troubleshooting-cheatsheet",
+      "title": "Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明全解",
+      "url": "https://juejin.cn/post/7717137027950624768",
+      "date": "2026-12-09 16:27",
+      "impressions": 14,
+      "views": 5,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "ubuntu-dev-workstation-kit-oss",
+      "title": "Ubuntu 22.04/24.04 暗色毛玻璃工作站 + 经典 Vim 9 零侵入美化套件开源",
+      "url": "https://juejin.cn/post/7717137027950575616",
+      "date": "2026-12-09 16:25",
+      "impressions": 13,
+      "views": 6,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "02-fonts-fontconfig-fcitx5-and-shortcuts",
+      "title": "Ubuntu fontconfig 失效与 fcitx5 排坑：三字体与 Chrome Ctrl+C 修复",
+      "url": "https://juejin.cn/post/7717112526924054563",
+      "date": "2026-12-09 15:42",
+      "impressions": 7,
+      "views": 9,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "agy-multi-session-kit-oss",
+      "title": "多终端并行跑 Google Antigravity（agy CLI）总撞车？我把零依赖防冲突套件开源了",
+      "url": "https://juejin.cn/post/7717120431111176192",
+      "date": "2026-12-09 15:16",
+      "impressions": 16,
+      "views": 9,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "01-dark-frosted-glass-and-file-manager-blur",
+      "title": "Ubuntu Blur my Shell 排坑：修复 Nautilus/Nemo 毛玻璃透明度不一致",
+      "url": "https://juejin.cn/post/7716940570921353251",
+      "date": "2026-12-09 12:40",
+      "impressions": 6,
+      "views": 10,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "dual-agent-ssot-agents-md-skills-mcp-architecture",
+      "title": "一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构",
+      "url": "https://juejin.cn/post/7716813283810689024",
+      "date": "2026-12-09 09:42",
+      "impressions": 17,
+      "views": 14,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
       "slug": "claude-code-faq-troubleshooting-cheatsheet",
       "title": "Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查",
-      "url": "https://juejin.cn/spost/7716732354774056975",
+      "url": "https://juejin.cn/post/7716732354774056975",
       "date": "2026-12-08 21:41",
-      "impressions": 2,
-      "views": 2,
+      "impressions": 27,
+      "views": 21,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2242,10 +3152,10 @@
     {
       "slug": "antigravity-faq-install-fork-browser-troubleshooting",
       "title": "Google Antigravity（AGY）实战 FAQ：安装、/fork 与浏览器扩展避坑速查",
-      "url": "https://juejin.cn/spost/7716855622969016335",
+      "url": "https://juejin.cn/post/7716855622969016335",
       "date": "2026-12-08 18:40",
-      "impressions": 4,
-      "views": 4,
+      "impressions": 49,
+      "views": 18,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2253,10 +3163,10 @@
     {
       "slug": "antigravity-vs-claude-code-selection-and-coexistence",
       "title": "Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南",
-      "url": "https://juejin.cn/spost/7716736054165930018",
+      "url": "https://juejin.cn/post/7716736054165930018",
       "date": "2026-12-08 15:43",
-      "impressions": 2,
-      "views": 5,
+      "impressions": 24,
+      "views": 28,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2264,10 +3174,10 @@
     {
       "slug": "10-multi-agent-subagents-swarm-and-workflows",
       "title": "Antigravity 多 Agent 编排：Subagents、/swarm 与 Workflows",
-      "url": "https://juejin.cn/spost/7716488543509938216",
+      "url": "https://juejin.cn/post/7716488543509938216",
       "date": "2026-12-08 12:40",
-      "impressions": 6,
-      "views": 3,
+      "impressions": 21,
+      "views": 13,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2275,10 +3185,10 @@
     {
       "slug": "09-plugins-marketplace-and-team-sharing",
       "title": "Antigravity 插件实战：plugin.json、Marketplace 与团队共享",
-      "url": "https://juejin.cn/spost/7716511949892993059",
+      "url": "https://juejin.cn/post/7716511949892993059",
       "date": "2026-12-08 09:40",
-      "impressions": 11,
-      "views": 5,
+      "impressions": 27,
+      "views": 13,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2286,10 +3196,10 @@
     {
       "slug": "08-mcp-servers-and-mcp-apps-ui",
       "title": "Google Antigravity MCP 与 MCP Apps：工具接入、懒加载与 ui:// 界面",
-      "url": "https://juejin.cn/spost/7716496227806576675",
+      "url": "https://juejin.cn/post/7716496227806576675",
       "date": "2026-12-07 21:50",
-      "impressions": 21,
-      "views": 10,
+      "impressions": 33,
+      "views": 18,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2297,10 +3207,10 @@
     {
       "slug": "07-hooks-lifecycle-interception-and-overwrite",
       "title": "Google Antigravity Hooks 实战：用 hooks.json 做生命周期拦截与参数改写",
-      "url": "https://juejin.cn/spost/7716494925198098467",
+      "url": "https://juejin.cn/post/7716494925198098467",
       "date": "2026-12-07 18:45",
-      "impressions": 15,
-      "views": 6,
+      "impressions": 25,
+      "views": 11,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2308,10 +3218,10 @@
     {
       "slug": "06-skills-progressive-disclosure-and-runbooks",
       "title": "Google Antigravity Skills：SKILL.md 渐进加载与自定义流程包",
-      "url": "https://juejin.cn/spost/7716422467376480271",
+      "url": "https://juejin.cn/post/7716422467376480271",
       "date": "2026-12-07 15:43",
-      "impressions": 19,
-      "views": 13,
+      "impressions": 31,
+      "views": 23,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2319,10 +3229,10 @@
     {
       "slug": "05-rules-agents-md-and-budget",
       "title": "AGY Rules：AGENTS.md / GEMINI.md 分层发现与上下文预算",
-      "url": "https://juejin.cn/spost/7715745958068338722",
+      "url": "https://juejin.cn/post/7715745958068338722",
       "date": "2026-12-07 09:41",
-      "impressions": 27,
-      "views": 19,
+      "impressions": 43,
+      "views": 27,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2330,10 +3240,10 @@
     {
       "slug": "04-core-workflow-slash-commands",
       "title": "AGY 核心工作流命令：/plan、/learn、/goal、/grill-me 与 /boost",
-      "url": "https://juejin.cn/spost/7715764755037798400",
+      "url": "https://juejin.cn/post/7715764755037798400",
       "date": "2026-12-06 21:44",
-      "impressions": 15,
-      "views": 14,
+      "impressions": 19,
+      "views": 18,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2341,10 +3251,10 @@
     {
       "slug": "03-models-thinking-and-context-budget",
       "title": "Antigravity 模型选择、Thinking Levels 与上下文 Token 管理",
-      "url": "https://juejin.cn/spost/7715514055365525539",
+      "url": "https://juejin.cn/post/7715514055365525539",
       "date": "2026-12-06 18:43",
-      "impressions": 3440,
-      "views": 97,
+      "impressions": 3935,
+      "views": 115,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2352,10 +3262,10 @@
     {
       "slug": "02-agy-cli-daily-workflow",
       "title": "agy CLI 日常工作流与高频命令",
-      "url": "https://juejin.cn/spost/7715492239976529955",
+      "url": "https://juejin.cn/post/7715492239976529955",
       "date": "2026-12-06 15:42",
-      "impressions": 23,
-      "views": 45,
+      "impressions": 26,
+      "views": 59,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2363,10 +3273,10 @@
     {
       "slug": "01-antigravity-overview-and-architecture",
       "title": "上手 Google Antigravity（AGY）：四个入口、目录结构与核心机制",
-      "url": "https://juejin.cn/spost/7715617015919263779",
+      "url": "https://juejin.cn/post/7715617015919263779",
       "date": "2026-12-06 12:45",
-      "impressions": 31,
-      "views": 20,
+      "impressions": 48,
+      "views": 27,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2374,10 +3284,10 @@
     {
       "slug": "adv-06-stop-hook-quality-gate-and-three-plugin-architecture",
       "title": "从单机配置到跨机工程化：项目级极速门禁、三插件拆分与按需启停实战",
-      "url": "https://juejin.cn/spost/7715514055364149283",
+      "url": "https://juejin.cn/post/7715514055364149283",
       "date": "2026-12-06 09:42",
-      "impressions": 5364,
-      "views": 120,
+      "impressions": 5647,
+      "views": 168,
       "likes": 0,
       "comments": 0,
       "collects": 1
@@ -2385,10 +3295,10 @@
     {
       "slug": "adv-05-multi-session-chrome-guard-and-orange-ui-state",
       "title": "多会话并行控 Chrome 不打架：标签归属隔离、桌面输入互斥与第六色状态灯实战",
-      "url": "https://juejin.cn/spost/7715391159489839104",
+      "url": "https://juejin.cn/post/7715391159489839104",
       "date": "2026-12-05 21:40",
-      "impressions": 4720,
-      "views": 171,
+      "impressions": 4915,
+      "views": 221,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2396,10 +3306,10 @@
     {
       "slug": "adv-04-backup-cross-platform-and-bootstrap",
       "title": "本机 AGY 环境备份、跨平台改造与新机一键初始化实战",
-      "url": "https://juejin.cn/spost/7715391159489478656",
+      "url": "https://juejin.cn/post/7715391159489478656",
       "date": "2026-12-05 18:39",
-      "impressions": 4103,
-      "views": 145,
+      "impressions": 4244,
+      "views": 195,
       "likes": 0,
       "comments": 0,
       "collects": 1
@@ -2407,10 +3317,10 @@
     {
       "slug": "adv-03-project-agent-isolation-hooks-and-readonly-mcp",
       "title": "项目级 .agent/ 隔离、双协议 Hooks 与只读 DB/Redis 插件实战",
-      "url": "https://juejin.cn/spost/7715394391153885224",
+      "url": "https://juejin.cn/post/7715394391153885224",
       "date": "2026-12-05 15:40",
-      "impressions": 3902,
-      "views": 154,
+      "impressions": 4075,
+      "views": 197,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2418,10 +3328,10 @@
     {
       "slug": "adv-02-mcp-lazy-proxy-and-chrome-tab-group",
       "title": "MCP 懒加载代理与 Chrome 会话标签组：按需拉起浏览器、容器与标签归组实战",
-      "url": "https://juejin.cn/spost/7715390924097208335",
+      "url": "https://juejin.cn/post/7715390924097208335",
       "date": "2026-12-05 09:40",
-      "impressions": 3101,
-      "views": 145,
+      "impressions": 3227,
+      "views": 190,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2429,10 +3339,10 @@
     {
       "slug": "adv-01-agyr-launcher-isolation-and-notifications",
       "title": "改造 agy 启动体验：agyr 启动器、目录级会话隔离与终端五色通知",
-      "url": "https://juejin.cn/spost/7715391200488505344",
+      "url": "https://juejin.cn/post/7715391200488505344",
       "date": "2026-12-04 21:48",
-      "impressions": 1412,
-      "views": 132,
+      "impressions": 1505,
+      "views": 189,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2440,10 +3350,10 @@
     {
       "slug": "06-dev-tools-unification-vscode-tmux-delta-fzf-typora",
       "title": "Ubuntu 开发软件全链路美化：VS Code/Cursor/tmux/delta/fzf 实战",
-      "url": "https://juejin.cn/spost/7715390951086522403",
+      "url": "https://juejin.cn/post/7715390951086522403",
       "date": "2026-12-04 18:43",
-      "impressions": 1103,
-      "views": 123,
+      "impressions": 1323,
+      "views": 170,
       "likes": 1,
       "comments": 0,
       "collects": 0
@@ -2451,10 +3361,10 @@
     {
       "slug": "05-vim9-vimplus-frosted-glass-and-performance",
       "title": "不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器",
-      "url": "https://juejin.cn/spost/7715005714276794383",
+      "url": "https://juejin.cn/post/7715005714276794383",
       "date": "2026-12-04 15:45",
-      "impressions": 16,
-      "views": 16,
+      "impressions": 19,
+      "views": 26,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2462,10 +3372,10 @@
     {
       "slug": "ubuntu-gnome-series-index",
       "title": "Ubuntu 22.04/24.04 开发工作站搭建实战目录：暗色毛玻璃美化与全栈工具对齐（8篇）",
-      "url": "https://juejin.cn/spost/7715045210590117903",
+      "url": "https://juejin.cn/post/7715045210590117903",
       "date": "2026-12-04 12:42",
-      "impressions": 20,
-      "views": 15,
+      "impressions": 26,
+      "views": 25,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2473,10 +3383,10 @@
     {
       "slug": "claude-code-series-index",
       "title": "Claude Code 从入门到上手（32篇完结目录）：核心实践 + 4篇实战 + 27篇官方文档精读",
-      "url": "https://juejin.cn/spost/7714978879199232034",
+      "url": "https://juejin.cn/post/7714978879199232034",
       "date": "2026-12-04 09:56",
-      "impressions": 30,
-      "views": 33,
+      "impressions": 33,
+      "views": 49,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2484,10 +3394,10 @@
     {
       "slug": "claude-code-advanced-series-index",
       "title": "Claude Code 10 篇实战进阶目录：避坑、CLAUDE.md、状态栏与 Hooks",
-      "url": "https://juejin.cn/spost/7714711609306578978",
+      "url": "https://juejin.cn/post/7714711609306578978",
       "date": "2026-12-03 12:41",
-      "impressions": 37,
-      "views": 25,
+      "impressions": 40,
+      "views": 31,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2495,10 +3405,10 @@
     {
       "slug": "antigravity-series-index",
       "title": "Google Antigravity（AGY）15 篇实战目录：CLI/Hooks/MCP 与迁移",
-      "url": "https://juejin.cn/spost/7714602890698571810",
+      "url": "https://juejin.cn/post/7714602890698571810",
       "date": "2026-12-03 09:42",
-      "impressions": 43,
-      "views": 20,
+      "impressions": 50,
+      "views": 24,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2506,10 +3416,10 @@
     {
       "slug": "antigravity-advanced-series-index",
       "title": "Google Antigravity 工程化实战（6 篇）：MCP 懒加载、Chrome 隔离与极速门禁",
-      "url": "https://juejin.cn/spost/7714536746366304296",
+      "url": "https://juejin.cn/post/7714536746366304296",
       "date": "2026-12-02 21:55",
-      "impressions": 46,
-      "views": 23,
+      "impressions": 47,
+      "views": 31,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -2517,9 +3427,49 @@
   ],
   "cnblogs": [
     {
+      "slug": "12-antigravity-desktop-and-remote-control",
+      "title": "Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战",
+      "url": "https://www.cnblogs.com/hippo0913/p/23934754",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "11-sidecars-schedule-and-automations",
+      "title": "Sidecars 与定时任务：/schedule、/automation 与 sidecar.json",
+      "url": "https://www.cnblogs.com/hippo0913/p/23934753",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "09-plugins-marketplace-and-team-sharing",
+      "title": "Plugins 与团队共享：plugin.json、Marketplace 与配置继承",
+      "url": "https://www.cnblogs.com/hippo0913/p/23929656",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "07-hooks-lifecycle-interception-and-overwrite",
+      "title": "Hooks：用 hooks.json 做生命周期拦截与参数改写",
+      "url": "https://www.cnblogs.com/hippo0913/p/23929382",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "05-rules-agents-md-and-budget",
+      "title": "Rules：AGENTS.md / GEMINI.md 分层发现与上下文预算",
+      "url": "https://www.cnblogs.com/hippo0913/p/23923063",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
       "slug": "07-vim9-vimplus-troubleshooting-cheatsheet",
       "title": "Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解",
-      "url": "https://www.cnblogs.com/hippo0913/p/23919758.html",
+      "url": "https://www.cnblogs.com/hippo0913/p/23919758",
       "views": 0,
       "likes": 0,
       "comments": 0
@@ -2527,7 +3477,7 @@
     {
       "slug": "what-is-rag",
       "title": "一文搞懂 RAG：让 AI 拥有\"记忆外挂\"的技术原理",
-      "url": "https://www.cnblogs.com/hippo0913/p/23919756.html",
+      "url": "https://www.cnblogs.com/hippo0913/p/23919756",
       "views": 0,
       "likes": 0,
       "comments": 0
@@ -2535,7 +3485,7 @@
     {
       "slug": "claude-code-harness-engineering",
       "title": "Claude Code 的超能力引擎：深入理解 Agent Harness",
-      "url": "https://www.cnblogs.com/hippo0913/p/23919754.html",
+      "url": "https://www.cnblogs.com/hippo0913/p/23919754",
       "views": 0,
       "likes": 0,
       "comments": 0
@@ -2543,7 +3493,7 @@
     {
       "slug": "03-models-thinking-and-context",
       "title": "模型选择、Thinking Levels 与上下文 Token 管理",
-      "url": "https://www.cnblogs.com/hippo0913/p/23912470.html",
+      "url": "https://www.cnblogs.com/hippo0913/p/23912470",
       "views": 0,
       "likes": 0,
       "comments": 0
