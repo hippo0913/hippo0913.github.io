@@ -81,6 +81,17 @@ def sort_key(item: dict):
     return (2, 99, 0, item["date"] or slug)
 
 
+def allowed_target_langs(fm: dict) -> set[str]:
+    raw = fm.get("translate_locales", "").strip()
+    if not raw:
+        return set(TARGET_LANGS)
+    if raw.lower() in ("none", "[]", "false"):
+        return set()
+    cleaned = raw.strip("[]")
+    langs = {tok.strip().strip("\"'").lower() for tok in cleaned.split(",") if tok.strip()}
+    return langs & set(TARGET_LANGS)
+
+
 def scan_posts(lang: str) -> list[dict]:
     state = load_state(lang)
     entries = state.get("entries", {})
@@ -91,6 +102,8 @@ def scan_posts(lang: str) -> list[dict]:
         src_rel = f"source/_posts/{rel}"
         t_path = t_posts / rel
         fm = parse_fm(p)
+        if lang not in allowed_target_langs(fm):
+            continue
         si_raw = fm.get("series_index", "")
         try:
             si = int(si_raw) if si_raw != "" else None

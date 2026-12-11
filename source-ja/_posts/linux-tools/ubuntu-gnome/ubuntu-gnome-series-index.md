@@ -142,7 +142,6 @@ Linux デスクトップのカスタマイズで最も怖いのは、「いじ�
 | 07 | [Neovim へ移行せずに実現：定番 Vim 9 + vimplus を非侵襲でモダンなダークすりガラス調エディタに改造する](/ja/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **ターミナルエディタ外観・性能層**：3 つのユーザーカスタムファイルのみを編集し、`Catppuccin Mocha` の階層透過、角丸ダーク不透明な `coc.nvim` フローティングウィンドウ、角丸カプセル型 Airline、Vim 9 ネイティブ `leadmultispace` インデントガイド、約 130ms コールドスタート、2 台実測の 2MB 超 Buffer 単位大容量ファイル 33.7ms 即時オープン保護を実装 | ✅ 公開済み |
 | 08 | [Ubuntu 定番開発ソフトのエンドツーエンド外観統一と効率化実践：VS Code / Cursor / tmux / Git Delta / fzf / Typora オールインワン構築](/ja/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **フルスタック開発ツール効率化・仕上げ層**：VS Code & Cursor の細部チューニングと両端での `clangd` 統一、プラグイン不要のネイティブ `tmux` カプセル型ステータスバーと True Color／波線アンダーライン／デュアルチャネルクリップボード、`delta`/`fzf`/`fd`/`zoxide`/`bat` ターミナル効率化チェーン、さらに Typora / Guake / gedit のビジュアル仕上げ | ✅ 公開済み |
 | 09 | [Vim 9 + vimplus 頻出トラブル解決早見表](/ja/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/) | **Vim 9 トラブル解決早見表層**：ビルド機能チェック、`tmux` 24-bit True Color と波線アンダーラインの透過伝送、ダークすりガラス透過失効と不透明ポップアップ、Airline 文字化け、`coc.nvim` + `clangd` エラー、大容量ファイルによるグローバル汚染の対処 | ✅ 公開済み |
-| 10 | [Ubuntu Fcitx5 IME トラブル解決早見表](/ja/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/) | **IME 障害解決早見表層**：30 秒の `fcitx5-diagnose` / `im-config` 環境診断、IBus 競合、GTK/Qt フロントエンド導入と内蔵 Qt5 ライブラリへのシンボリックリンク、Chrome/VS Code の X11・Wayland 対応、Preedit キー奪取と Rime 再デプロイ | ✅ 公開済み |
 
 ---
 

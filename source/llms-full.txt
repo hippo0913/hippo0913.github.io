@@ -1,6 +1,6 @@
 # Hippo's Tech Blog — Full Article Index (hippo0913.com)
 
-> Complete catalog of all 88 engineering articles (616 localized pages across 7 languages: zh-CN, en, ja, ko, zh-TW, es, fr). Every article exists at `/<lang>/YYYY/MM/DD/<slug>/` (omit `/<lang>` for Simplified Chinese).
+> Complete catalog of all 88 original engineering articles (611 localized pages across 7 languages: zh-CN, en, ja, ko, zh-TW, es, fr). Most articles exist at `/<lang>/YYYY/MM/DD/<slug>/` (omit `/<lang>` for Simplified Chinese; Chinese-specific IME topics are kept on Chinese locales only).
 
 ## Flagship Guides, FAQs & Cross-Tool Architecture (9)
 
@@ -367,7 +367,7 @@
   - EN: https://hippo0913.com/en/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/
   - ZH: https://hippo0913.com/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/ — Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解
   - Summary: Ubuntu 22.04/24.04 Vim 9 + vimplus cheatsheet: fix tmux truecolor, frosted-glass blur, coc.nvim floats, large-file leaks, and slow cold starts.
-- **Ubuntu Fcitx5 Troubleshooting: Chrome, VS Code & Qt5** (2026-12-10)
-  - EN: https://hippo0913.com/en/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/
+- **Ubuntu Fcitx5 中文输入法排坑速查：Chrome、VS Code、Qt5 打不出中文全解** (2026-12-10)
+  - EN: https://hippo0913.com/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/
   - ZH: https://hippo0913.com/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/ — Ubuntu Fcitx5 中文输入法排坑速查：Chrome、VS Code、Qt5 打不出中文全解
-  - Summary: Ubuntu 22.04/24.04 Fcitx5 cheatsheet: fix im-config & IBus conflicts, missing GTK/Qt5 frontends, Chrome/VS Code Wayland IME, Preedit, and Rime.
+  - Summary: Ubuntu 22.04 实测、兼顾 24.04/Wayland 差异的 Fcitx5 排坑速查：覆盖环境变量、前端缺失、Chrome/VS Code/Qt5 失灵与 Rime 故障。

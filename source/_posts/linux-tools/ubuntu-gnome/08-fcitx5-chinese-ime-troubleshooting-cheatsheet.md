@@ -9,6 +9,7 @@ categories:
   - Linux 工具
 series: ubuntu-gnome
 series_index: 10
+translate_locales: zh-tw
 description: Ubuntu 22.04 实测、兼顾 24.04/Wayland 差异的 Fcitx5 排坑速查：覆盖环境变量、前端缺失、Chrome/VS Code/Qt5 失灵与 Rime 故障。
 cover: /img/ubuntu-gnome/08-fcitx5-troubleshooting-cover.webp
 ---

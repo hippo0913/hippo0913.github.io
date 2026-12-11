@@ -142,7 +142,6 @@ Linux 데스크톱 커스터마이징에서 가장 우려되는 상황은 "수�
 | 07 | [Neovim 전환 없이 비침습적으로 클래식 Vim 9 + vimplus를 모던 다크 반투명 유리 에디터로 개조하기](/ko/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/) | **터미널 에디터 비주얼 및 성능 계층**: 사용자 커스텀 파일 3개만 수정해 `Catppuccin Mocha` 계층형 투명 배경, 둥근 다크 단색 `coc.nvim` 팝업, 둥근 캡슐형 Airline, Vim 9 네이티브 `leadmultispace` 들여쓰기 가이드선, ~130ms 콜드 스타트 및 듀얼 머신 실측 >2MB 버퍼 단위 대용량 파일 33.7ms 즉시 열기 보호 적용 | ✅ 발행됨 |
 | 08 | [Ubuntu 핵심 개발 소프트웨어 풀체인 커스터마이징 및 생산성 정렬: VS Code / Cursor / tmux / Git Delta / fzf / Typora 올인원 실전](/ko/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/) | **풀스택 개발 도구 생산성 마무리 계층**: VS Code & Cursor 세부 다듬기 및 양쪽 `clangd` 정렬, 무플러그인 네이티브 `tmux` 캡슐형 상태 바 및 트루컬러/물결 밑줄/듀얼 채널 클립보드, `delta`/`fzf`/`fd`/`zoxide`/`bat` 터미널 생산성 체인, 그리고 Typora / Guake / gedit 비주얼 통일 | ✅ 발행됨 |
 | 09 | [Vim 9 + vimplus 트러블슈팅 빠른 참조](/ko/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/) | **Vim 9 트러블슈팅 빠른 참조 계층**: 컴파일 특성 점검, `tmux` 24-bit 트루컬러 및 물결 밑줄 패스스루, 반투명 유리 깨짐과 단색 팝업, Airline 깨짐, `coc.nvim` + `clangd` 오류 및 대용량 파일 전역 오염 해결 | ✅ 발행됨 |
-| 10 | [Ubuntu Fcitx5 중국어 입력기 트러블슈팅](/ko/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/) | **입력기 장애 트러블슈팅 빠른 참조 계층**: 30초 `fcitx5-diagnose` / `im-config` 진단, IBus 점유, GTK/Qt 프런트엔드 패키지와 내장 Qt5 라이브러리 심볼릭 링크, Chrome/VS Code X11·Wayland 대응, Preedit 키 씹힘 및 Rime 재배포 | ✅ 발행됨 |
 
 ---
 

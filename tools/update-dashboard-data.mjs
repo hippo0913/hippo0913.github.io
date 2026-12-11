@@ -1001,13 +1001,28 @@ function normalizeJuejinUrl(url) {
     }
   }
 
+function countLocalizedMarkdownPages() {
+  const dirs = ['source', 'source-en', 'source-ja', 'source-ko', 'source-zh-tw', 'source-es', 'source-fr'];
+  let total = 0;
+  function walk(dir) {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.isFile() && entry.name.endsWith('.md')) total += 1;
+    }
+  }
+  for (const d of dirs) walk(path.join(REPO_ROOT, d, '_posts'));
+  return total;
+}
+
   const output = {
     updatedAt: nowCst,
     capturedAt: snapshot.capturedAt || nowCst,
     periodLabel: snapshot.periodLabel || '近 28 天',
     overview: {
       basePosts: totalPosts,
-      localizedPages: totalPosts * 7,
+      localizedPages: countLocalizedMarkdownPages(),
       totalViews: totalAllViews,
       breakdownViews: {
         blog: ga4Views,

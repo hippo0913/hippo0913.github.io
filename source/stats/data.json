@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-10 22:54 CST",
+  "updatedAt": "2026-12-11 10:09 CST",
   "capturedAt": "2026-12-10T22:53:29+08:00",
   "periodLabel": "2026-11-30 ~ 2026-12-10",
   "overview": {
     "basePosts": 88,
-    "localizedPages": 616,
+    "localizedPages": 611,
     "totalViews": 5188,
     "breakdownViews": {
       "blog": 98,
@@ -30,7 +30,7 @@
     "gscAvgPosition": 21.1,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 120,
+    "totalPublishedAcrossPlatforms": 121,
     "activeUsers": 54,
     "sessions": 61,
     "externalSessions": 37,
@@ -42,43 +42,43 @@
   },
   "deltas": {
     "daily": {
-      "baseDate": "2026-12-09",
-      "label": "较 2026-12-09",
+      "baseDate": "2026-12-10",
+      "label": "较 2026-12-10",
       "totalViews": {
-        "diff": 1799,
-        "pct": 53.1
+        "diff": 0,
+        "pct": 0
       },
       "blogViews": {
-        "diff": 80,
-        "pct": 444.4
+        "diff": 0,
+        "pct": 0
       },
       "activeUsers": {
-        "diff": 49,
-        "pct": 980
+        "diff": 0,
+        "pct": 0
       },
       "gscIndexed": {
-        "diff": 30,
-        "pct": 5.4
+        "diff": 0,
+        "pct": 0
       },
       "gscImpressions": {
-        "diff": 292,
-        "pct": 77.5
+        "diff": 0,
+        "pct": 0
       },
       "gscClicks": {
-        "diff": 3,
-        "pct": 75
+        "diff": 0,
+        "pct": 0
       },
       "totalImpressions": {
-        "diff": 2338,
-        "pct": 8.4
+        "diff": 0,
+        "pct": 0
       },
       "totalInteractions": {
-        "diff": 33,
-        "pct": 39.8
+        "diff": 0,
+        "pct": 0
       },
       "totalPublished": {
-        "diff": 32,
-        "pct": 36.4
+        "diff": 1,
+        "pct": 0.8
       }
     },
     "weekly": {
@@ -117,11 +117,11 @@
         "pct": 43.2
       },
       "totalPublished": {
-        "diff": 58,
-        "pct": 93.5
+        "diff": 59,
+        "pct": 95.2
       }
     },
-    "historyDays": 3
+    "historyDays": 4
   },
   "history": [
     {
@@ -195,6 +195,31 @@
       "comments": 4,
       "codeCopies": 0,
       "totalPublished": 120,
+      "githubStars": 0
+    },
+    {
+      "date": "2026-12-11",
+      "capturedAt": "2026-12-10T22:53:29+08:00",
+      "totalViews": 5188,
+      "blogViews": 98,
+      "zhihuViews": 3105,
+      "juejinViews": 1985,
+      "cnblogsViews": 0,
+      "activeUsers": 54,
+      "sessions": 61,
+      "referralSessions": 15,
+      "gscIndexed": 589,
+      "gscImpressions": 669,
+      "gscClicks": 7,
+      "gscAvgPosition": 21.1,
+      "totalImpressions": 30228,
+      "juejinImpressions": 29559,
+      "totalInteractions": 116,
+      "collects": 72,
+      "likes": 40,
+      "comments": 4,
+      "codeCopies": 0,
+      "totalPublished": 121,
       "githubStars": 0
     }
   ],
@@ -270,7 +295,7 @@
       "name": "Claude Code 与 AI 工具",
       "desc": "入门实践、进阶避坑与官方精读",
       "postCount": 47,
-      "publishedCount": 6,
+      "publishedCount": 7,
       "totalViews": 192,
       "zhihuViews": 65,
       "juejinViews": 121,
@@ -282,7 +307,7 @@
       "likes": 4,
       "topArticleTitle": "Claude Code 从入门到上手 · 目录",
       "topArticleViews": 69,
-      "avgViewsPerPublished": 32,
+      "avgViewsPerPublished": 27,
       "collectRate": 1.6
     },
     {
@@ -1204,7 +1229,7 @@
       "id": "devto",
       "name": "Dev.to",
       "lang": "English",
-      "published": 13,
+      "published": 14,
       "total": 88,
       "views": 0,
       "impressions": null,
@@ -1213,8 +1238,8 @@
       "comments": 2,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步（11:20 / 16:30 / 22:30）",
-      "latestTitle": "Ubuntu Font Rendering, Strict fontconfig Binding, fcitx5 Theming, and Shortcut Pitfalls",
-      "latestUrl": "https://dev.to/hippo0913/ubuntu-font-rendering-strict-fontconfig-binding-fcitx5-theming-and-shortcut-pitfalls-1d61",
+      "latestTitle": "Ending Cross-Toolkit Visual Clashes: Terminal CLI Suite, Qt5, VS Code/Cursor, and Chrome Dark Unification",
+      "latestUrl": "https://dev.to/hippo0913/ending-cross-toolkit-visual-clashes-terminal-cli-suite-qt5-vs-codecursor-and-chrome-dark-4kn9",
       "highlight": "英文旗舰系列持续同步，带 UTM 引流与 canonical 指向主站"
     },
     {
@@ -1270,7 +1295,7 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-10 22:54 CST",
+    "updatedAt": "2026-12-11 10:09 CST",
     "totals": {
       "repos": 4,
       "stars": 0,

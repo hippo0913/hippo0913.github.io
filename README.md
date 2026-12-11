@@ -1,6 +1,6 @@
 # 小河马的博客 · Technical Blog
 
-> 线上地址：**[https://hippo0913.com/](https://hippo0913.com/)**（7 语种 · 88 篇原创 / 616 页） · **[RSS 订阅](https://hippo0913.com/atom.xml)** · **[Sitemap](https://hippo0913.com/sitemap.xml)**
+> 线上地址：**[https://hippo0913.com/](https://hippo0913.com/)**（7 语种 · 88 篇原创 / 611 页） · **[RSS 订阅](https://hippo0913.com/atom.xml)** · **[Sitemap](https://hippo0913.com/sitemap.xml)**
 
 记录在 Linux 终端环境下折腾 AI 编程工具链与开发机的实操笔记，主要围绕 **Google Antigravity（`agy` CLI）**、**Claude Code**、**MCP / Hooks / Skills** 与 **Ubuntu + Vim 9 开发工作站**。所有配置、命令与脚本均在本机实测后整理，并尽量保留复现步骤和回滚入口。
 

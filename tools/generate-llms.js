@@ -139,12 +139,21 @@ function loadPosts() {
   return posts
 }
 
+function countAllLocalizedPages() {
+  let total = 0
+  for (const loc of LOCALES) {
+    const dir = path.join(REPO_ROOT, loc.sourceDir, '_posts')
+    if (fs.existsSync(dir)) total += walkMd(dir).length
+  }
+  return total
+}
+
 function generateLlmsFiles() {
   const posts = loadPosts()
   const byRel = new Map(posts.map(p => [p.relNoExt, p]))
   const postCount = posts.length
   const localeCount = LOCALES.length
-  const totalPages = postCount * localeCount
+  const totalPages = countAllLocalizedPages()
 
   // Count non-index articles per series for accurate part counts
   const seriesCounts = new Map()
@@ -158,7 +167,7 @@ function generateLlmsFiles() {
   const llmsLines = [
     '# Hippo\'s Tech Blog (hippo0913.com)',
     '',
-    `> Practical engineering notes on Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, multi-agent orchestration, and Ubuntu/Linux developer workstations. Published in ${localeCount} languages (zh-CN, en, ja, ko, zh-TW, es, fr) with ${postCount} full technical articles per locale (${totalPages} localized article pages total).`,
+    `> Practical engineering notes on Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, multi-agent orchestration, and Ubuntu/Linux developer workstations. Published across ${localeCount} languages (zh-CN, en, ja, ko, zh-TW, es, fr) with ${postCount} original technical articles (${totalPages} localized article pages total).`,
     '',
     '## Languages',
     '- Simplified Chinese (default): https://hippo0913.com/',
@@ -201,7 +210,7 @@ function generateLlmsFiles() {
   const fullLines = [
     '# Hippo\'s Tech Blog — Full Article Index (hippo0913.com)',
     '',
-    `> Complete catalog of all ${postCount} engineering articles (${totalPages} localized pages across ${localeCount} languages: zh-CN, en, ja, ko, zh-TW, es, fr). Every article exists at \`/<lang>/YYYY/MM/DD/<slug>/\` (omit \`/<lang>\` for Simplified Chinese).`,
+    `> Complete catalog of all ${postCount} original engineering articles (${totalPages} localized pages across ${localeCount} languages: zh-CN, en, ja, ko, zh-TW, es, fr). Most articles exist at \`/<lang>/YYYY/MM/DD/<slug>/\` (omit \`/<lang>\` for Simplified Chinese; Chinese-specific IME topics are kept on Chinese locales only).`,
     ''
   ]
 

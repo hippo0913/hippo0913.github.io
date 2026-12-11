@@ -435,11 +435,6 @@
       "source_sha256": "d1d2a709973641efae522c5536908452ee2794314a0062af43f8e702c3699563",
       "target_sha256": "1e63e6216eb63aab462bb7e11fa4737abb4f60ec0f965b62843cc8caabd4f68a",
       "synced_at": "2026-12-10T11:35:48Z"
-    },
-    "linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet.md": {
-      "source_sha256": "897a8af2332075fb123a8c20ba73c9618c016d21c637e437b460cdb0a6ee1857",
-      "target_sha256": "488f9e10bfed3e37c9f63f11a5c93700ab144a6b2eaf517cbde3adb7abafa477",
-      "synced_at": "2026-12-10T12:21:02Z"
     }
   }
 }
