@@ -96,6 +96,21 @@ function buildCard(data, cloudSummary) {
   const bv = ov.breakdownViews || {};
   const bi = ov.breakdownInteractions || {};
   const top3 = Array.isArray(data?.articles) ? data.articles.slice(0, 3) : [];
+  const today = cstToday();
+  const experiments = Array.isArray(data?.ops?.experiments) ? data.ops.experiments : [];
+  const cooldownUrls = new Set(
+    experiments
+      .filter(e => e?.status === 'observing' && (!e.cooldownUntil || e.cooldownUntil >= today))
+      .map(e => String(e.url || '').replace(/\/+$/, ''))
+      .filter(Boolean)
+  );
+  const allOpportunities = Array.isArray(data?.gsc?.opportunities) ? data.gsc.opportunities : [];
+  const actionableOpportunities = allOpportunities
+    .filter(item => !cooldownUrls.has(String(item?.url || '').replace(/\/+$/, '')))
+    .slice(0, 3);
+  const bingQueries = (Array.isArray(bing.queries) ? [...bing.queries] : [])
+    .sort((a, b) => (b.clicks || 0) - (a.clicks || 0) || (b.impressions || 0) - (a.impressions || 0) || (a.avgPosition || 999) - (b.avgPosition || 999))
+    .slice(0, 5);
 
   const workflowFailed = process.env.WORKFLOW_FAILED === 'true';
   const failedSteps = (process.env.FAILED_STEPS || '')
@@ -212,6 +227,39 @@ function buildCard(data, cloudSummary) {
     elements.push({
       tag: 'markdown',
       content: topLines.join('\n'),
+    });
+  }
+
+  // Actionable high-impression / zero-click SEO opportunities (excluding active cooldown pages)
+  if (actionableOpportunities.length > 0) {
+    elements.push({ tag: 'hr' });
+    const cooldownNote = cooldownUrls.size > 0 ? `（已跳过 ${cooldownUrls.size} 篇观察冷静期页面）` : '';
+    const oppLines = [`**高曝光低点击待优化 Top 3**${cooldownNote}`];
+    actionableOpportunities.forEach((opp, idx) => {
+      const localeTag = opp.localeShort ? `[${escapeMd(opp.localeShort)}] ` : '';
+      const label = escapeMd(truncate(opp.title, 32));
+      const titlePart = opp.url ? `[${label}](${opp.url})` : `《${label}》`;
+      const posStr = typeof opp.position === 'number' ? `第 ${opp.position} 位` : '-';
+      oppLines.push(`${idx + 1}. ${localeTag}${titlePart} — 曝光 **${fmtNum(opp.impressions)}** · ${posStr} · 0 点击`);
+    });
+    elements.push({
+      tag: 'markdown',
+      content: oppLines.join('\n'),
+    });
+  }
+
+  // Bing top queries
+  if (bingQueries.length > 0) {
+    elements.push({ tag: 'hr' });
+    const bingLines = ['**Bing 热门搜索词（Top 5）**'];
+    bingQueries.forEach(q => {
+      const term = truncate(String(q.query || '').replace(/`/g, "'"), 44);
+      const posStr = typeof q.avgPosition === 'number' ? `第 ${q.avgPosition} 位` : '-';
+      bingLines.push(`• \`${term}\` — ${fmtNum(q.clicks)} 点击 / ${fmtNum(q.impressions)} 曝光 / ${posStr}`);
+    });
+    elements.push({
+      tag: 'markdown',
+      content: bingLines.join('\n'),
     });
   }
 
