@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-14T12:21:19+08:00",
+  "capturedAt": "2026-12-14T13:42:03+08:00",
   "periodLabel": "2026-11-16 ~ 2026-12-13",
   "gsc": {
     "period": "2026-11-15 ~ 2026-12-12",
@@ -3031,10 +3031,10 @@
     "avgPosition": 6.5,
     "queries": [
       {
-        "query": "antigravity 2.0",
+        "query": "what is rag anthropic research",
         "clicks": 0,
         "impressions": 3,
-        "avgPosition": 5
+        "avgPosition": 7
       },
       {
         "query": "antigravity 2.0 desktop app",
@@ -3043,16 +3043,16 @@
         "avgPosition": 5
       },
       {
-        "query": "what is rag anthropic research",
-        "clicks": 0,
-        "impressions": 3,
-        "avgPosition": 7
-      },
-      {
         "query": "agy antigravity",
         "clicks": 0,
         "impressions": 3,
         "avgPosition": 6
+      },
+      {
+        "query": "antigravity 2.0",
+        "clicks": 0,
+        "impressions": 3,
+        "avgPosition": 5
       },
       {
         "query": "antigravity remote desktop control ?",
@@ -3079,7 +3079,49 @@
         "avgPosition": 5
       },
       {
-        "query": "agy 浏览器",
+        "query": "mcpサーバー導入　ui",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 8
+      },
+      {
+        "query": "antigavity チケット mcp",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 5
+      },
+      {
+        "query": "antigravity fedora",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 9
+      },
+      {
+        "query": "ubuntu 22.04 vim visual  取消",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 7
+      },
+      {
+        "query": "anthropic jar rag",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 9
+      },
+      {
+        "query": "antigravity có remote control không",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 10
+      },
+      {
+        "query": "fork conversation en antigravity ¿que hace exactamente?",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 10
+      },
+      {
+        "query": "\"google-antigravity/antigravity-cli\" install or brew or npm",
         "clicks": 0,
         "impressions": 1,
         "avgPosition": 4
@@ -3091,31 +3133,61 @@
         "avgPosition": 7
       },
       {
+        "query": "antigravity agy",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 4
+      },
+      {
+        "query": "google antigravity terminal command permissions default policy",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 6
+      },
+      {
+        "query": "antigraivity remote control",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 10
+      },
+      {
+        "query": "\"antigravity.google\" install agy cli windows winget or powershell",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 5
+      },
+      {
+        "query": "antiy gravitiy mcp",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 10
+      },
+      {
+        "query": "agy 浏览器",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 4
+      },
+      {
+        "query": "antigravity ide fork",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 3
+      },
+      {
         "query": "agy work",
         "clicks": 0,
         "impressions": 1,
         "avgPosition": 10
       },
       {
-        "query": "ubuntu 22.04 vim visual  取消",
+        "query": "antigravity vs claude code orchestration subagents",
         "clicks": 0,
         "impressions": 1,
         "avgPosition": 7
       },
       {
-        "query": "antigavity チケット mcp",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 5
-      },
-      {
-        "query": "\"google-antigravity/antigravity-cli\" install or brew or npm",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 4
-      },
-      {
-        "query": "antiy gravitiy mcp",
+        "query": "install agy",
         "clicks": 0,
         "impressions": 1,
         "avgPosition": 10
@@ -3133,82 +3205,10 @@
         "avgPosition": 7
       },
       {
-        "query": "antigravity ide fork",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 3
-      },
-      {
         "query": "google antigravity claude equivalent",
         "clicks": 0,
         "impressions": 1,
         "avgPosition": 7
-      },
-      {
-        "query": "antigravity agy",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 4
-      },
-      {
-        "query": "antigraivity remote control",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 10
-      },
-      {
-        "query": "anthropic jar rag",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 9
-      },
-      {
-        "query": "mcpサーバー導入　ui",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 8
-      },
-      {
-        "query": "\"antigravity.google\" install agy cli windows winget or powershell",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 5
-      },
-      {
-        "query": "install agy",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 10
-      },
-      {
-        "query": "antigravity fedora",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 9
-      },
-      {
-        "query": "antigravity có remote control không",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 10
-      },
-      {
-        "query": "google antigravity terminal command permissions default policy",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 6
-      },
-      {
-        "query": "antigravity vs claude code orchestration subagents",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 7
-      },
-      {
-        "query": "fork conversation en antigravity ¿que hace exactamente?",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 10
       }
     ],
     "dates": [
@@ -5040,10 +5040,10 @@
     }
   ],
   "cloudSources": {
-    "cnblogs": "2026-12-14T12:21:19+08:00",
-    "bing": "2026-12-14T12:21:19+08:00",
-    "ga4": "2026-12-14T12:21:19+08:00",
-    "gsc": "2026-12-14T12:21:19+08:00"
+    "cnblogs": "2026-12-14T13:42:03+08:00",
+    "bing": "2026-12-14T13:42:03+08:00",
+    "ga4": "2026-12-14T13:42:03+08:00",
+    "gsc": "2026-12-14T13:42:03+08:00"
   },
   "naver": {
     "connected": true,
