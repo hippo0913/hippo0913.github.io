@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 20:08 CST",
+  "updatedAt": "2026-12-14 20:35 CST",
   "capturedAt": "2026-12-14T13:52:34+08:00",
   "periodLabel": "2026-11-16 ~ 2026-12-13",
   "overview": {
@@ -27,10 +27,10 @@
       "gsc": 1116,
       "juejin": 29559
     },
-    "totalInteractions": 128,
+    "totalInteractions": 132,
     "breakdownInteractions": {
-      "likes": 50,
-      "collects": 74,
+      "likes": 52,
+      "collects": 76,
       "comments": 4,
       "codeCopies": 0
     },
@@ -83,8 +83,8 @@
         "pct": 1.5
       },
       "totalInteractions": {
-        "diff": 8,
-        "pct": 6.7
+        "diff": 12,
+        "pct": 10
       },
       "totalPublished": {
         "diff": 39,
@@ -123,8 +123,8 @@
         "pct": 10
       },
       "totalInteractions": {
-        "diff": 47,
-        "pct": 58
+        "diff": 51,
+        "pct": 63
       },
       "totalPublished": {
         "diff": 110,
@@ -274,9 +274,9 @@
       "gscAvgPosition": 17.8,
       "totalImpressions": 30675,
       "juejinImpressions": 29559,
-      "totalInteractions": 128,
-      "collects": 74,
-      "likes": 50,
+      "totalInteractions": 132,
+      "collects": 76,
+      "likes": 52,
       "comments": 4,
       "codeCopies": 0,
       "totalPublished": 172,
@@ -2759,8 +2759,8 @@
       "views": null,
       "viewsSupported": false,
       "impressions": null,
-      "likes": 12,
-      "collects": 3,
+      "likes": 14,
+      "collects": 5,
       "comments": 1,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步",
@@ -2864,15 +2864,18 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-14 20:08 CST",
+    "updatedAt": "2026-12-14 20:35 CST",
     "totals": {
       "repos": 4,
+      "kitRepos": 3,
       "stars": 0,
       "forks": 0,
       "views14d": 34,
       "uniqueVisitors14d": 17,
       "clones14d": 1482,
-      "uniqueCloners14d": 444
+      "uniqueCloners14d": 444,
+      "kitClones14d": 101,
+      "kitUniqueCloners14d": 82
     },
     "repos": [
       {
@@ -2890,6 +2893,7 @@
         "uniqueVisitors14d": 5,
         "clones14d": 1381,
         "uniqueCloners14d": 362,
+        "isBlogSite": true,
         "pushedAt": "2026-12-14",
         "trafficAvailable": true
       },
@@ -2908,6 +2912,7 @@
         "uniqueVisitors14d": 4,
         "clones14d": 43,
         "uniqueCloners14d": 34,
+        "isBlogSite": false,
         "pushedAt": "2026-12-10",
         "trafficAvailable": true
       },
@@ -2926,6 +2931,7 @@
         "uniqueVisitors14d": 5,
         "clones14d": 21,
         "uniqueCloners14d": 18,
+        "isBlogSite": false,
         "pushedAt": "2026-12-10",
         "trafficAvailable": true
       },
@@ -2944,6 +2950,7 @@
         "uniqueVisitors14d": 3,
         "clones14d": 37,
         "uniqueCloners14d": 30,
+        "isBlogSite": false,
         "pushedAt": "2026-12-10",
         "trafficAvailable": true
       }

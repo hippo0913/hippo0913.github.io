@@ -67,6 +67,7 @@ const GITHUB_TRACKED_REPOS = [
     repo: 'hippo0913.github.io',
     label: '博客主站源码',
     role: 'Hexo 8 语种博客与自动部署仓库',
+    isBlogSite: true,
   },
   {
     owner: 'hippo0913',
@@ -403,19 +404,24 @@ async function fetchGithubReposStats(offline, prevGithub) {
       uniqueVisitors14d,
       clones14d,
       uniqueCloners14d,
+      isBlogSite: Boolean(cfg.isBlogSite),
       pushedAt,
       trafficAvailable: Boolean(views) || Boolean(prev?.trafficAvailable),
     });
   }
 
+  const kitRepos = repos.filter(r => !r.isBlogSite);
   const totals = {
     repos: repos.length,
+    kitRepos: kitRepos.length,
     stars: repos.reduce((s, r) => s + r.stars, 0),
     forks: repos.reduce((s, r) => s + r.forks, 0),
     views14d: repos.reduce((s, r) => s + r.views14d, 0),
     uniqueVisitors14d: repos.reduce((s, r) => s + r.uniqueVisitors14d, 0),
     clones14d: repos.reduce((s, r) => s + r.clones14d, 0),
     uniqueCloners14d: repos.reduce((s, r) => s + r.uniqueCloners14d, 0),
+    kitClones14d: kitRepos.reduce((s, r) => s + r.clones14d, 0),
+    kitUniqueCloners14d: kitRepos.reduce((s, r) => s + r.uniqueCloners14d, 0),
   };
 
   return { totals, repos };
