@@ -1193,11 +1193,13 @@ function countLocalizedMarkdownPages() {
       status: snapshot.naver?.connected ? 'connected' : 'indexnow',
       statusLabel: snapshot.naver?.connected ? '已接入站长' : 'IndexNow 已推',
       indexedPages: snapshot.naver?.indexedPages ?? null,
-      impressions: null,
-      clicks: null,
+      impressions: snapshot.naver?.impressions ?? null,
+      clicks: snapshot.naver?.clicks ?? null,
       ga4Sessions: ga4SessionsByPlatform('naver'),
-      note: '面向 /ko/ 韩语站 · 已通过 IndexNow 覆盖，接入站长可看收录诊断',
-      consoleUrl: 'https://searchadvisor.naver.com/',
+      note: snapshot.naver?.connected
+        ? '已完成所有权验证并提交 sitemap_index.xml · 等待首批韩语/全站抓取报告生成'
+        : '面向 /ko/ 韩语站 · 已通过 IndexNow 覆盖，接入站长可看收录诊断',
+      consoleUrl: 'https://searchadvisor.naver.com/console/site/summary?site=https%3A%2F%2Fhippo0913.com',
     },
     yandex: {
       id: 'yandex',
@@ -1208,8 +1210,10 @@ function countLocalizedMarkdownPages() {
       impressions: snapshot.yandex?.impressions ?? null,
       clicks: snapshot.yandex?.clicks ?? null,
       ga4Sessions: ga4SessionsByPlatform('yandex'),
-      note: '面向 /ru/ 俄语与英文站 · 已通过 IndexNow 覆盖，接入站长可看曝光与词表',
-      consoleUrl: 'https://webmaster.yandex.com/',
+      note: snapshot.yandex?.connected
+        ? '已完成所有权验证 · 已在 robots.txt 声明 8 语种 Sitemap（含 /ru/），等待首批索引出数'
+        : '面向 /ru/ 俄语与英文站 · 已通过 IndexNow 覆盖，接入站长可看曝光与词表',
+      consoleUrl: 'https://webmaster.yandex.com/site/https:hippo0913.com:443/dashboard/',
     },
   };
 

@@ -3581,5 +3581,21 @@
   ],
   "cloudSources": {
     "cnblogs": "2026-12-14T10:07:39+08:00"
+  },
+  "naver": {
+    "connected": true,
+    "verifiedAt": "2026-12-14",
+    "sitemapsSubmitted": [
+      "https://hippo0913.com/sitemap_index.xml"
+    ],
+    "indexedPages": null
+  },
+  "yandex": {
+    "connected": true,
+    "verifiedAt": "2026-12-14",
+    "sitemapsViaRobots": true,
+    "indexedPages": null,
+    "impressions": null,
+    "clicks": null
   }
 }
