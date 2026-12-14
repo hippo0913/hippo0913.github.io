@@ -767,6 +767,10 @@ site_verification:
     content: MDgrRJP2jKgcoZEk0WNdMpGEFhLyNXETEotLU6dNpAk
   - name: msvalidate.01
     content: E92180686CA4BCF0E474E8B0B4BBB2F5
+  - name: naver-site-verification
+    content: 78713f7bf690f17e755f10bee9f1a42005f23ec7
+  - name: yandex-verification
+    content: e16fd3d49c0c5a20
   # - name: baidu-site-verification
   #   content: xxxxxxx
 
