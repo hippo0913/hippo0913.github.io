@@ -5081,7 +5081,21 @@
   "ithome": {
     "uid": "20185431",
     "profileUrl": "https://ithelp.ithome.com.tw/users/20185431/articles",
-    "statusNote": "首两篇繁中草稿已就绪，完成 3 项新手任务即可发布",
-    "posts": []
+    "posts": [
+      {
+        "id": "10425860",
+        "title": "Agent Harness 教學：跨會話交接、三角色拆分與 Git Worktree 多任務並行",
+        "url": "https://ithelp.ithome.com.tw/articles/10425860",
+        "publishedAt": "2026-12-14",
+        "slug": "02-harness-daily-workflow-and-usage-tutorial"
+      },
+      {
+        "id": "10425855",
+        "title": "Agent Harness 建置手冊：30 分鐘為 Git 儲存庫配齊規則索引、OS 沙盒與 Hooks 護欄",
+        "url": "https://ithelp.ithome.com.tw/articles/10425855",
+        "publishedAt": "2026-12-14",
+        "slug": "01-harness-architecture-and-setup-handbook"
+      }
+    ]
   }
 }

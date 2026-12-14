@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 19:47 CST",
+  "updatedAt": "2026-12-14 20:08 CST",
   "capturedAt": "2026-12-14T13:52:34+08:00",
   "periodLabel": "2026-11-16 ~ 2026-12-13",
   "overview": {
@@ -40,7 +40,7 @@
     "gscAvgPosition": 17.8,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 170,
+    "totalPublishedAcrossPlatforms": 172,
     "activeUsers": 176,
     "sessions": 192,
     "externalSessions": 72,
@@ -87,8 +87,8 @@
         "pct": 6.7
       },
       "totalPublished": {
-        "diff": 37,
-        "pct": 27.8
+        "diff": 39,
+        "pct": 29.3
       }
     },
     "weekly": {
@@ -127,8 +127,8 @@
         "pct": 58
       },
       "totalPublished": {
-        "diff": 108,
-        "pct": 174.2
+        "diff": 110,
+        "pct": 177.4
       }
     },
     "historyDays": 6
@@ -279,7 +279,7 @@
       "likes": 50,
       "comments": 4,
       "codeCopies": 0,
-      "totalPublished": 170,
+      "totalPublished": 172,
       "githubStars": 0
     }
   ],
@@ -2846,7 +2846,7 @@
       "id": "ithome",
       "name": "iT邦幫忙",
       "lang": "繁體中文",
-      "published": 0,
+      "published": 2,
       "total": 88,
       "views": null,
       "viewsSupported": false,
@@ -2855,16 +2855,16 @@
       "collects": 0,
       "comments": 0,
       "collectRate": 0,
-      "schedule": "待完成 3 项新手任务解锁發文",
-      "statusNote": "首两篇繁中草稿已就绪，完成 3 项新手任务即可发布",
-      "latestTitle": "",
-      "latestUrl": "https://ithelp.ithome.com.tw/users/20185431/articles",
-      "latestLabel": "个人主页 ↗",
-      "highlight": "账号 hippo0913 已激活，待完成新手任务后一键发表"
+      "schedule": "旗舰系列精选同步",
+      "statusNote": "",
+      "latestTitle": "Agent Harness 教學：跨會話交接、三角色拆分與 Git Worktree 多任務並行",
+      "latestUrl": "https://ithelp.ithome.com.tw/articles/10425860",
+      "latestLabel": "最新文章 ↗",
+      "highlight": "台湾技术社区繁中外链入口"
     }
   ],
   "github": {
-    "updatedAt": "2026-12-14 19:47 CST",
+    "updatedAt": "2026-12-14 20:08 CST",
     "totals": {
       "repos": 4,
       "stars": 0,
