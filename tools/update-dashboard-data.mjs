@@ -1185,7 +1185,9 @@ function countLocalizedMarkdownPages() {
       clicks: snapshot.baidu?.clicks ?? null,
       ga4Sessions: ga4SessionsByPlatform('baidu'),
       note: snapshot.baidu?.connected
-        ? '已完成所有权验证（无备案海外站 Sitemap 配额为 0，已开启普通收录主动推送）'
+        ? (snapshot.baidu?.apiPushEnabled
+          ? `已接入站长 + API 自动推送（日配额 ${snapshot.baidu?.dailyQuota || 10} 条，发版即时推 + 每日轮推全站中文页）`
+          : '已完成所有权验证（无备案海外站 Sitemap 配额为 0，已开启普通收录主动推送）')
         : '已带来站内搜索访客 · 暂未接入百度站长曝光',
       consoleUrl: snapshot.baidu?.connected
         ? 'https://ziyuan.baidu.com/dashboard/index?site=https://hippo0913.com/'

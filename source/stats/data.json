@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 14:38 CST",
+  "updatedAt": "2026-12-14 15:10 CST",
   "capturedAt": "2026-12-14T13:52:34+08:00",
   "periodLabel": "2026-11-16 ~ 2026-12-13",
   "overview": {
@@ -27,10 +27,10 @@
       "gsc": 1116,
       "juejin": 29559
     },
-    "totalInteractions": 112,
+    "totalInteractions": 124,
     "breakdownInteractions": {
-      "likes": 37,
-      "collects": 71,
+      "likes": 47,
+      "collects": 73,
       "comments": 4,
       "codeCopies": 0
     },
@@ -40,7 +40,7 @@
     "gscAvgPosition": 17.8,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 104,
+    "totalPublishedAcrossPlatforms": 152,
     "activeUsers": 176,
     "sessions": 192,
     "externalSessions": 72,
@@ -83,12 +83,12 @@
         "pct": 1.5
       },
       "totalInteractions": {
-        "diff": -8,
-        "pct": -6.7
+        "diff": 4,
+        "pct": 3.3
       },
       "totalPublished": {
-        "diff": -29,
-        "pct": -21.8
+        "diff": 19,
+        "pct": 14.3
       }
     },
     "weekly": {
@@ -123,12 +123,12 @@
         "pct": 10
       },
       "totalInteractions": {
-        "diff": 31,
-        "pct": 38.3
+        "diff": 43,
+        "pct": 53.1
       },
       "totalPublished": {
-        "diff": 42,
-        "pct": 67.7
+        "diff": 90,
+        "pct": 145.2
       }
     },
     "historyDays": 6
@@ -274,12 +274,12 @@
       "gscAvgPosition": 17.8,
       "totalImpressions": 30675,
       "juejinImpressions": 29559,
-      "totalInteractions": 112,
-      "collects": 71,
-      "likes": 37,
+      "totalInteractions": 124,
+      "collects": 73,
+      "likes": 47,
       "comments": 4,
       "codeCopies": 0,
-      "totalPublished": 104,
+      "totalPublished": 152,
       "githubStars": 0
     }
   ],
@@ -2667,7 +2667,7 @@
       "impressions": null,
       "clicks": null,
       "ga4Sessions": 26,
-      "note": "已完成所有权验证（无备案海外站 Sitemap 配额为 0，已开启普通收录主动推送）",
+      "note": "已接入站长 + API 自动推送（日配额 10 条，发版即时推 + 每日轮推全站中文页）",
       "consoleUrl": "https://ziyuan.baidu.com/dashboard/index?site=https://hippo0913.com/"
     },
     "naver": {
@@ -2736,43 +2736,43 @@
       "id": "devto",
       "name": "Dev.to",
       "lang": "English",
-      "published": 0,
+      "published": 23,
       "total": 88,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
-      "likes": 0,
+      "likes": 1,
       "collects": 0,
-      "comments": 0,
+      "comments": 2,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步（11:20 / 16:30 / 22:30）",
-      "latestTitle": "",
-      "latestUrl": "https://dev.to/hippo0913",
+      "latestTitle": "Agent Harness Setup: Rules, Sandboxes, and Hooks",
+      "latestUrl": "https://dev.to/hippo0913/agent-harness-setup-rules-sandboxes-and-hooks-55db",
       "highlight": "英文旗舰系列持续同步，带 UTM 引流与 canonical 指向主站"
     },
     {
       "id": "qiita",
       "name": "Qiita",
       "lang": "日本語",
-      "published": 0,
+      "published": 22,
       "total": 88,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
-      "likes": 0,
-      "collects": 0,
-      "comments": 0,
+      "likes": 9,
+      "collects": 2,
+      "comments": 1,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步",
-      "latestTitle": "",
-      "latestUrl": "https://qiita.com/ohe009528",
+      "latestTitle": "Agent Harness 構築：規約・隔離・Hooks",
+      "latestUrl": "https://qiita.com/ohe009528/items/7cb5eda4f8b79569ebc9",
       "highlight": "日文技术圈稳定同步中，持续积累日文外链"
     },
     {
       "id": "zenn",
       "name": "Zenn",
       "lang": "日本語",
-      "published": 0,
+      "published": 3,
       "total": 88,
       "views": null,
       "viewsSupported": false,
@@ -2782,8 +2782,8 @@
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步（Git 分支联动）",
-      "latestTitle": "",
-      "latestUrl": "https://zenn.dev/hippo0913",
+      "latestTitle": "Neovim へ移行せずに実現：定番 Vim 9 + vimplus を非侵襲でモダンなダークすりガラス調エディタに改造する",
+      "latestUrl": "https://zenn.dev/hippo0913/articles/05-vim9-vimplus-frosted-glass-and-performance",
       "highlight": "日文深度阅读阵地，与主站日文版双向联动"
     },
     {
@@ -2806,7 +2806,7 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-14 14:38 CST",
+    "updatedAt": "2026-12-14 15:10 CST",
     "totals": {
       "repos": 4,
       "stars": 0,

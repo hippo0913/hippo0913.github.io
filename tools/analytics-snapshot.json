@@ -5065,6 +5065,8 @@
     "connected": true,
     "verifiedAt": "2026-12-14",
     "sitemapQuota": 0,
+    "apiPushEnabled": true,
+    "dailyQuota": 10,
     "indexedPages": null,
     "impressions": null,
     "clicks": null

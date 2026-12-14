@@ -105,6 +105,13 @@ jobs:
             gh workflow run pages.yml --ref master || echo "::warning::Configure GH_STATS_TOKEN PAT secret so stats pushes automatically trigger Pages deploy and read cross-repo GitHub traffic."
           fi
 
+      - name: Push rotating Chinese URLs to Baidu
+        if: ${{ inputs.dry_run != true }}
+        continue-on-error: true
+        env:
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+        run: node tools/submit-baidu.js --rotate
+
       - name: Notify Feishu stats digest
         if: ${{ always() && !cancelled() && inputs.skip_notify != true }}
         env:

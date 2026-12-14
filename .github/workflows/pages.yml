@@ -59,15 +59,22 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Checkout IndexNow script
+      - name: Checkout search submit scripts
         uses: actions/checkout@v4
         with:
-          sparse-checkout: tools/submit-indexnow.js
+          sparse-checkout: |
+            tools/submit-indexnow.js
+            tools/submit-baidu.js
           sparse-checkout-cone-mode: false
-      - name: Use Node.js 22 for IndexNow
+      - name: Use Node.js 22 for search push
         uses: actions/setup-node@v4
         with:
           node-version: "22"
       - name: Notify IndexNow
         continue-on-error: true
         run: node tools/submit-indexnow.js
+      - name: Notify Baidu Search
+        continue-on-error: true
+        env:
+          BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
+        run: node tools/submit-baidu.js
