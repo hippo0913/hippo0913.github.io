@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 15:10 CST",
+  "updatedAt": "2026-12-14 18:50 CST",
   "capturedAt": "2026-12-14T13:52:34+08:00",
   "periodLabel": "2026-11-16 ~ 2026-12-13",
   "overview": {
@@ -27,10 +27,10 @@
       "gsc": 1116,
       "juejin": 29559
     },
-    "totalInteractions": 124,
+    "totalInteractions": 128,
     "breakdownInteractions": {
-      "likes": 47,
-      "collects": 73,
+      "likes": 50,
+      "collects": 74,
       "comments": 4,
       "codeCopies": 0
     },
@@ -40,7 +40,7 @@
     "gscAvgPosition": 17.8,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 152,
+    "totalPublishedAcrossPlatforms": 162,
     "activeUsers": 176,
     "sessions": 192,
     "externalSessions": 72,
@@ -83,12 +83,12 @@
         "pct": 1.5
       },
       "totalInteractions": {
-        "diff": 4,
-        "pct": 3.3
+        "diff": 8,
+        "pct": 6.7
       },
       "totalPublished": {
-        "diff": 19,
-        "pct": 14.3
+        "diff": 29,
+        "pct": 21.8
       }
     },
     "weekly": {
@@ -123,12 +123,12 @@
         "pct": 10
       },
       "totalInteractions": {
-        "diff": 43,
-        "pct": 53.1
+        "diff": 47,
+        "pct": 58
       },
       "totalPublished": {
-        "diff": 90,
-        "pct": 145.2
+        "diff": 100,
+        "pct": 161.3
       }
     },
     "historyDays": 6
@@ -274,12 +274,12 @@
       "gscAvgPosition": 17.8,
       "totalImpressions": 30675,
       "juejinImpressions": 29559,
-      "totalInteractions": 124,
-      "collects": 73,
-      "likes": 47,
+      "totalInteractions": 128,
+      "collects": 74,
+      "likes": 50,
       "comments": 4,
       "codeCopies": 0,
-      "totalPublished": 152,
+      "totalPublished": 162,
       "githubStars": 0
     }
   ],
@@ -355,7 +355,7 @@
       "name": "Claude Code 与 AI 工具",
       "desc": "入门实践、进阶避坑与官方精读",
       "postCount": 47,
-      "publishedCount": 10,
+      "publishedCount": 12,
       "totalViews": 246,
       "zhihuViews": 65,
       "juejinViews": 121,
@@ -367,7 +367,7 @@
       "likes": 4,
       "topArticleTitle": "Claude Code 从入门到上手 · 目录",
       "topArticleViews": 75,
-      "avgViewsPerPublished": 25,
+      "avgViewsPerPublished": 21,
       "collectRate": 1.2
     },
     {
@@ -2700,7 +2700,7 @@
       "id": "zhihu",
       "name": "知乎专栏",
       "lang": "中文",
-      "published": 42,
+      "published": 44,
       "total": 88,
       "views": 3105,
       "viewsSupported": true,
@@ -2718,7 +2718,7 @@
       "id": "juejin",
       "name": "掘金社区",
       "lang": "中文",
-      "published": 42,
+      "published": 44,
       "total": 88,
       "views": 1985,
       "viewsSupported": true,
@@ -2735,8 +2735,8 @@
     {
       "id": "devto",
       "name": "Dev.to",
-      "lang": "English",
-      "published": 23,
+      "lang": "EN / ES / FR",
+      "published": 25,
       "total": 88,
       "views": null,
       "viewsSupported": false,
@@ -2745,10 +2745,10 @@
       "collects": 0,
       "comments": 2,
       "collectRate": 0,
-      "schedule": "每日 1 篇自动同步（11:20 / 16:30 / 22:30）",
-      "latestTitle": "Agent Harness Setup: Rules, Sandboxes, and Hooks",
-      "latestUrl": "https://dev.to/hippo0913/agent-harness-setup-rules-sandboxes-and-hooks-55db",
-      "highlight": "英文旗舰系列持续同步，带 UTM 引流与 canonical 指向主站"
+      "schedule": "每日自动同步（EN 23 · ES 1 · FR 1）",
+      "latestTitle": "Agent Harness : installer règles, sandbox et Hooks",
+      "latestUrl": "https://dev.to/hippo0913/agent-harness-installer-regles-sandbox-et-hooks-4noh",
+      "highlight": "英/西/法三语种自动同步（EN 23 / ES 1 / FR 1），带 UTM 与 canonical 回链主站"
     },
     {
       "id": "qiita",
@@ -2759,8 +2759,8 @@
       "views": null,
       "viewsSupported": false,
       "impressions": null,
-      "likes": 9,
-      "collects": 2,
+      "likes": 12,
+      "collects": 3,
       "comments": 1,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步",
@@ -2803,18 +2803,76 @@
       "latestTitle": "如何用好 Claude Code：我的最优实践总结",
       "latestUrl": "https://www.cnblogs.com/hippo0913/p/23966669",
       "highlight": "中文百度/必应高权重入口，稳步收录中"
+    },
+    {
+      "id": "velog",
+      "name": "Velog",
+      "lang": "한국어",
+      "published": 4,
+      "total": 88,
+      "views": null,
+      "viewsSupported": false,
+      "impressions": null,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0,
+      "collectRate": 0,
+      "schedule": "系列专栏同步（云端 GraphQL 实采）",
+      "latestTitle": "Agent Harness 시행착오: 빅테크 교훈",
+      "latestUrl": "https://velog.io/@hippo0913/Agent-Harness-%EC%8B%9C%ED%96%89%EC%B0%A9%EC%98%A4-%EB%B9%85%ED%85%8C%ED%81%AC-%EA%B5%90%ED%9B%88",
+      "highlight": "韩国主流开发者博客，已建立 Agent Harness 完整 4 篇韩语专栏"
+    },
+    {
+      "id": "habr",
+      "name": "Habr",
+      "lang": "Русский",
+      "published": 0,
+      "total": 88,
+      "views": null,
+      "viewsSupported": false,
+      "impressions": null,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0,
+      "collectRate": 0,
+      "schedule": "Sandbox 审核中（过审后开放常态发文）",
+      "statusNote": "原创首篇 Sandbox #320162 审核中（过审后自动切为 RSS 实采）",
+      "latestTitle": "Четырёхслойный защитный контур для Coding Agent в Git: AGENTS.md, OS-песочница и Hooks",
+      "latestUrl": "https://habr.com/ru/sandbox/320162/",
+      "latestLabel": "审核进度 ↗",
+      "highlight": "100% 原创俄语教程已提交 Habr Sandbox #320162 审核"
+    },
+    {
+      "id": "ithome",
+      "name": "iT邦幫忙",
+      "lang": "繁體中文",
+      "published": 0,
+      "total": 88,
+      "views": null,
+      "viewsSupported": false,
+      "impressions": null,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0,
+      "collectRate": 0,
+      "schedule": "待完成 3 项新手任务解锁發文",
+      "statusNote": "首两篇繁中草稿已就绪，完成 3 项新手任务即可发布",
+      "latestTitle": "",
+      "latestUrl": "https://ithelp.ithome.com.tw/users/20185431/articles",
+      "latestLabel": "个人主页 ↗",
+      "highlight": "账号 hippo0913 已激活，待完成新手任务后一键发表"
     }
   ],
   "github": {
-    "updatedAt": "2026-12-14 15:10 CST",
+    "updatedAt": "2026-12-14 18:50 CST",
     "totals": {
       "repos": 4,
       "stars": 0,
       "forks": 0,
-      "views14d": 27,
-      "uniqueVisitors14d": 11,
-      "clones14d": 1484,
-      "uniqueCloners14d": 432
+      "views14d": 34,
+      "uniqueVisitors14d": 17,
+      "clones14d": 1482,
+      "uniqueCloners14d": 444
     },
     "repos": [
       {
@@ -2828,10 +2886,10 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 1,
-        "views14d": 18,
+        "views14d": 17,
         "uniqueVisitors14d": 5,
-        "clones14d": 1398,
-        "uniqueCloners14d": 365,
+        "clones14d": 1381,
+        "uniqueCloners14d": 362,
         "pushedAt": "2026-12-14",
         "trafficAvailable": true
       },
@@ -2846,10 +2904,10 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 0,
-        "views14d": 2,
-        "uniqueVisitors14d": 2,
-        "clones14d": 39,
-        "uniqueCloners14d": 30,
+        "views14d": 4,
+        "uniqueVisitors14d": 4,
+        "clones14d": 43,
+        "uniqueCloners14d": 34,
         "pushedAt": "2026-12-10",
         "trafficAvailable": true
       },
@@ -2864,10 +2922,10 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 0,
-        "views14d": 6,
-        "uniqueVisitors14d": 3,
-        "clones14d": 19,
-        "uniqueCloners14d": 16,
+        "views14d": 8,
+        "uniqueVisitors14d": 5,
+        "clones14d": 21,
+        "uniqueCloners14d": 18,
         "pushedAt": "2026-12-10",
         "trafficAvailable": true
       },
@@ -2882,10 +2940,10 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 0,
-        "views14d": 1,
-        "uniqueVisitors14d": 1,
-        "clones14d": 28,
-        "uniqueCloners14d": 21,
+        "views14d": 5,
+        "uniqueVisitors14d": 3,
+        "clones14d": 37,
+        "uniqueCloners14d": 30,
         "pushedAt": "2026-12-10",
         "trafficAvailable": true
       }
@@ -5342,14 +5400,14 @@
       "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/17/ai-tools/claude-code-custom-statusline/",
-      "status": "pending",
-      "publishedAt": "",
+      "status": "done",
+      "publishedAt": "2026-12-14",
       "zhihu": {
         "views": 0,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://zhuanlan.zhihu.com/p/2115831824144398130"
       },
       "juejin": {
         "impressions": 0,
@@ -5357,7 +5415,7 @@
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://juejin.cn/post/7718798343502594048"
       },
       "ga4": {
         "views": 2,
@@ -5384,14 +5442,14 @@
       "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-real-project-blog-workflow/",
-      "status": "pending",
-      "publishedAt": "",
+      "status": "done",
+      "publishedAt": "2026-12-14",
       "zhihu": {
         "views": 0,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://zhuanlan.zhihu.com/p/2115877354019017272"
       },
       "juejin": {
         "impressions": 0,
@@ -5399,7 +5457,7 @@
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://juejin.cn/post/7718989191179108352"
       },
       "ga4": {
         "views": 2,

@@ -1,17 +1,17 @@
 #!/usr/bin/env node
 /**
- * Stateless, idempotent Dev.to publisher for Hippo's Tech Blog (source-en/_posts).
+ * Stateless, idempotent Dev.to publisher for Hippo's Tech Blog (source-{en,es,fr}/_posts).
  *
- * - Discovers all English posts under source-en/_posts/ in deterministic series priority order.
+ * - Discovers posts under source-{lang}/_posts/ in deterministic series priority order.
  * - Deduplicates against live Dev.to articles via GET /api/articles/me/all (canonical_url + title).
  * - Converts Hexo/Butterfly syntax ({% note %}, {% mermaid %}, root-relative links/images) to Dev.to Markdown.
  * - Verifies canonical_url, cover image, and inline images return HTTP 200 before publishing.
  * - Requires zero npm dependencies (Node.js 22 built-in fetch & fs).
  *
  * Usage:
- *   node tools/sync-devto.mjs --validate-all [--check-urls]
- *   node tools/sync-devto.mjs --dry-run [--limit 1] [--slug <substr>]
- *   DEVTO_API_KEY=... node tools/sync-devto.mjs [--limit 1] [--draft] [--slug <substr>]
+ *   node tools/sync-devto.mjs [--lang en|es|fr] --validate-all [--check-urls]
+ *   node tools/sync-devto.mjs [--lang en|es|fr] --dry-run [--limit 1] [--slug <substr>]
+ *   DEVTO_API_KEY=... node tools/sync-devto.mjs [--lang en|es|fr] [--limit 1] [--draft] [--slug <substr>]
  */
 
 import fs from 'node:fs';
@@ -21,13 +21,102 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
-const EN_POSTS_DIR = path.join(REPO_ROOT, 'source-en', '_posts');
 const SITE_ORIGIN = 'https://hippo0913.com';
-const EN_BASE = `${SITE_ORIGIN}/en`;
 const DEVTO_API = 'https://dev.to/api';
-const USER_AGENT = 'hippo-blog-devto-sync/1.0 (+https://hippo0913.com/en/)';
+const USER_AGENT = 'hippo-blog-devto-sync/1.1 (+https://hippo0913.com/)';
+
+const LOCALE_CONFIG = {
+  en: {
+    code: 'en',
+    label: 'English',
+    postsDir: path.join(REPO_ROOT, 'source-en', '_posts'),
+    baseUrl: `${SITE_ORIGIN}/en`,
+    langTag: null,
+    noteLabels: {
+      info: 'Note',
+      primary: 'Note',
+      default: 'Note',
+      success: 'Tip',
+      tip: 'Tip',
+      warning: 'Warning',
+      danger: 'Caution',
+    },
+    mermaidNotice: (url) =>
+      `> **Architecture / Flow Diagram** — View the interactive rendered diagram in the [original post on hippo0913.com](${url}).`,
+    footer: (postUrl, homeUrl) =>
+      `\n\n---\n\n> **Full guide & companion assets**: Read the continuously updated original post on [Hippo's Tech Blog](${postUrl}) — includes full series navigation, troubleshooting cheatsheets, and 8-language editions (EN / ZH / JA / KO / ES / FR / RU) at [hippo0913.com/en/](${homeUrl}).\n`,
+    seriesTitles: {
+      'harness-engineering': 'Agent Harness Engineering Handbook',
+      'ubuntu-gnome': 'Ubuntu Workstation Setup & Visual Unification',
+      'antigravity-advanced': 'Google Antigravity (AGY) Production Engineering',
+      antigravity: 'Google Antigravity (AGY) Deep Dive',
+      'claude-code-advanced': 'Claude Code Production Engineering',
+      'claude-code': 'Claude Code Complete Guide',
+      other: null,
+    },
+  },
+  es: {
+    code: 'es',
+    label: 'Spanish',
+    postsDir: path.join(REPO_ROOT, 'source-es', '_posts'),
+    baseUrl: `${SITE_ORIGIN}/es`,
+    langTag: 'spanish',
+    noteLabels: {
+      info: 'Nota',
+      primary: 'Nota',
+      default: 'Nota',
+      success: 'Consejo',
+      tip: 'Consejo',
+      warning: 'Advertencia',
+      danger: 'Precaución',
+    },
+    mermaidNotice: (url) =>
+      `> **Diagrama de arquitectura / flujo** — Consulta el diagrama interactivo renderizado en el [artículo original en hippo0913.com](${url}).`,
+    footer: (postUrl, homeUrl) =>
+      `\n\n---\n\n> **Guía completa y recursos**: Lee la versión original actualizada continuamente en [Hippo's Tech Blog (Español)](${postUrl}) — con navegación completa de la serie, guías de resolución de problemas y ediciones en 8 idiomas en [hippo0913.com/es/](${homeUrl}).\n`,
+    seriesTitles: {
+      'harness-engineering': 'Ingeniería de Agent Harness (Guía Práctica)',
+      'ubuntu-gnome': 'Configuración y Unificación Visual de Ubuntu',
+      'antigravity-advanced': 'Ingeniería en Producción con Google Antigravity (AGY)',
+      antigravity: 'Guía Completa de Google Antigravity (AGY)',
+      'claude-code-advanced': 'Ingeniería en Producción con Claude Code',
+      'claude-code': 'Guía Completa de Claude Code',
+      other: null,
+    },
+  },
+  fr: {
+    code: 'fr',
+    label: 'French',
+    postsDir: path.join(REPO_ROOT, 'source-fr', '_posts'),
+    baseUrl: `${SITE_ORIGIN}/fr`,
+    langTag: 'french',
+    noteLabels: {
+      info: 'Note',
+      primary: 'Note',
+      default: 'Note',
+      success: 'Astuce',
+      tip: 'Astuce',
+      warning: 'Avertissement',
+      danger: 'Attention',
+    },
+    mermaidNotice: (url) =>
+      `> **Schéma d'architecture / flux** — Consultez le diagramme interactif rendu dans [l'article original sur hippo0913.com](${url}).`,
+    footer: (postUrl, homeUrl) =>
+      `\n\n---\n\n> **Guide complet et ressources** : Retrouvez la version originale mise à jour en continu sur [Hippo's Tech Blog (Français)](${postUrl}) — avec navigation complète de la série, fiches de dépannage et éditions en 8 langues sur [hippo0913.com/fr/](${homeUrl}).\n`,
+    seriesTitles: {
+      'harness-engineering': "Ingénierie d'Agent Harness (Guide Pratique)",
+      'ubuntu-gnome': 'Configuration et Unification Visuelle Ubuntu',
+      'antigravity-advanced': 'Ingénierie en Production avec Google Antigravity (AGY)',
+      antigravity: 'Guide Complet de Google Antigravity (AGY)',
+      'claude-code-advanced': 'Ingénierie en Production avec Claude Code',
+      'claude-code': 'Guide Complet de Claude Code',
+      other: null,
+    },
+  },
+};
 
 const FLAGSHIP_PRIORITY_SLUGS = [
+  '01-harness-architecture-and-setup-handbook',
   'antigravity-vs-claude-code-selection-and-coexistence',
   'antigravity-faq-install-fork-browser-troubleshooting',
   'claude-code-faq-troubleshooting-cheatsheet',
@@ -38,34 +127,32 @@ const FLAGSHIP_PRIORITY_SLUGS = [
 ];
 
 const SERIES_META = {
-  'ubuntu-gnome': {
+  'harness-engineering': {
     priority: 0,
-    title: 'Ubuntu Workstation Setup & Visual Unification',
+    defaultTags: ['ai', 'devops', 'automation', 'productivity'],
+  },
+  'ubuntu-gnome': {
+    priority: 1,
     defaultTags: ['ubuntu', 'linux', 'productivity', 'dotfiles'],
   },
   'antigravity-advanced': {
-    priority: 1,
-    title: 'Google Antigravity (AGY) Production Engineering',
+    priority: 2,
     defaultTags: ['ai', 'gemini', 'devops', 'productivity'],
   },
   antigravity: {
-    priority: 2,
-    title: 'Google Antigravity (AGY) Deep Dive',
+    priority: 3,
     defaultTags: ['ai', 'gemini', 'productivity', 'devtools'],
   },
   'claude-code-advanced': {
-    priority: 3,
-    title: 'Claude Code Production Engineering',
+    priority: 4,
     defaultTags: ['ai', 'claudecode', 'devops', 'productivity'],
   },
   'claude-code': {
-    priority: 4,
-    title: 'Claude Code Complete Guide',
+    priority: 5,
     defaultTags: ['ai', 'claudecode', 'programming', 'productivity'],
   },
   other: {
-    priority: 5,
-    title: null,
+    priority: 6,
     defaultTags: ['programming', 'devtools', 'productivity'],
   },
 };
@@ -75,28 +162,35 @@ const TAG_MAP = {
   antigravity: 'antigravity',
   gemini: 'gemini',
   engineering: 'devops',
+  'ingeniería práctica': 'devops',
+  'ingénierie': 'devops',
   workflow: 'productivity',
+  'flujo de trabajo e introducción': 'productivity',
+  'workflow et prise en main': 'productivity',
   mcp: 'mcp',
+  'mcp e integración de herramientas': 'mcp',
+  "mcp et intégration d'outils": 'mcp',
   linux: 'linux',
+  'entorno linux': 'linux',
+  'environnement linux': 'linux',
   ubuntu: 'ubuntu',
   hooks: 'automation',
+  'hooks y automatización': 'automation',
+  'hooks et automatisation': 'automation',
   'context & rules': 'ai',
+  'contexto y reglas': 'ai',
+  'contexte et règles': 'ai',
   'skills & plugins': 'devtools',
+  'skills y plugins': 'devtools',
+  'skills et plugins': 'devtools',
   'multi-agent': 'ai',
-};
-
-const NOTE_LABELS = {
-  info: 'Note',
-  primary: 'Note',
-  default: 'Note',
-  success: 'Tip',
-  tip: 'Tip',
-  warning: 'Warning',
-  danger: 'Caution',
+  'orquestación multiagente': 'ai',
+  'orchestration multi-agents': 'ai',
 };
 
 function parseArgs(argv) {
   const opts = {
+    lang: 'en',
     dryRun: false,
     validateAll: false,
     draft: false,
@@ -106,7 +200,8 @@ function parseArgs(argv) {
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a === '--dry-run') opts.dryRun = true;
+    if (a === '--lang' && argv[i + 1]) opts.lang = argv[++i].trim().toLowerCase();
+    else if (a === '--dry-run') opts.dryRun = true;
     else if (a === '--validate-all') opts.validateAll = true;
     else if (a === '--draft') opts.draft = true;
     else if (a === '--no-check-urls') opts.checkUrls = false;
@@ -114,6 +209,9 @@ function parseArgs(argv) {
     else if (a === '--limit' && argv[i + 1]) opts.limit = Math.max(1, parseInt(argv[++i], 10) || 1);
     else if (a === '--slug' && argv[i + 1]) opts.slug = argv[++i].trim();
     else throw new Error(`Unknown argument: ${a}`);
+  }
+  if (!LOCALE_CONFIG[opts.lang]) {
+    throw new Error(`Unsupported --lang "${opts.lang}" (expected one of: ${Object.keys(LOCALE_CONFIG).join(', ')})`);
   }
   return opts;
 }
@@ -231,6 +329,12 @@ function classifyPost(relPath) {
     if (agyM) return { seriesKey: 'antigravity', order: parseInt(agyM[1], 10) };
     return { seriesKey: 'antigravity', order: 99 };
   }
+  if (norm.startsWith('ai-tools/harness-engineering/')) {
+    if (slug === 'harness-engineering-series-index') return { seriesKey: 'harness-engineering', order: 0 };
+    const hm = slug.match(/^(\d+)-/);
+    if (hm) return { seriesKey: 'harness-engineering', order: parseInt(hm[1], 10) };
+    return { seriesKey: 'harness-engineering', order: 50 };
+  }
   if (norm.startsWith('ai-tools/')) {
     const advOrder = {
       'claude-code-advanced-series-index': 0,
@@ -255,21 +359,44 @@ function classifyPost(relPath) {
   return { seriesKey: 'other', order: 99 };
 }
 
-function buildDevtoTags(fmTags, seriesKey) {
+function fitDevtoTitle(rawTitle, maxLen = 128) {
+  const clean = String(rawTitle || '').trim();
+  if (clean.length <= maxLen) return clean;
+  // Prefer keeping the main clause before colon if still descriptive
+  const colonIdx = clean.indexOf(':');
+  if (colonIdx > 28 && colonIdx <= maxLen) {
+    const prefix = clean.slice(0, colonIdx).trim();
+    if (prefix.length >= 28 && prefix.length <= maxLen) return prefix;
+  }
+  // Word-boundary trim with ellipsis
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const base = lastSpace > maxLen * 0.6 ? sliced.slice(0, lastSpace) : sliced;
+  return `${base.replace(/[\s,:;—–-]+$/, '')}…`;
+}
+
+function buildDevtoTags(fmTags, seriesKey, locale) {
   const tags = [];
   const add = (raw) => {
-    const mapped = TAG_MAP[raw.toLowerCase()] || raw.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const key = String(raw || '').trim().toLowerCase();
+    const mapped =
+      TAG_MAP[key] ||
+      key
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, '');
     if (!mapped || mapped.length > 30) return;
     if (!tags.includes(mapped) && tags.length < 4) tags.push(mapped);
   };
 
+  if (locale.langTag) add(locale.langTag);
   if (seriesKey === 'ubuntu-gnome') add('ubuntu');
   for (const t of fmTags || []) add(String(t));
   for (const fallback of SERIES_META[seriesKey].defaultTags) add(fallback);
   return tags.slice(0, 4);
 }
 
-function convertBodyForDevto(rawBody, canonicalUrl) {
+function convertBodyForDevto(rawBody, canonicalUrl, locale) {
   let text = rawBody.replace(/\r\n/g, '\n');
 
   // 1. Strip Hexo excerpt divider
@@ -278,7 +405,7 @@ function convertBodyForDevto(rawBody, canonicalUrl) {
   // 2. Convert {% note <type> %}...{% endnote %} to Markdown blockquotes
   text = text.replace(/\{%\s*note(?:\s+([^%]+))?\s*%\}([\s\S]*?)\{%\s*endnote\s*%\}/g, (_m, rawType, inner) => {
     const typeKey = (rawType || 'info').trim().split(/\s+/)[0].toLowerCase();
-    const label = NOTE_LABELS[typeKey] || 'Note';
+    const label = locale.noteLabels[typeKey] || locale.noteLabels.info;
     const cleaned = inner.trim();
     const lines = cleaned.split('\n');
     const quoted = lines.map((l, idx) => {
@@ -291,14 +418,14 @@ function convertBodyForDevto(rawBody, canonicalUrl) {
   });
 
   const trackedUrl = `${canonicalUrl}?utm_source=devto&utm_medium=syndication`;
-  const trackedHomeUrl = `${EN_BASE}/?utm_source=devto&utm_medium=syndication`;
+  const trackedHomeUrl = `${locale.baseUrl}/?utm_source=devto&utm_medium=syndication`;
 
   // 3. Convert {% mermaid %}...{% endmermaid %} to fenced mermaid + interactive link
   text = text.replace(/\{%\s*mermaid[^%]*%\}([\s\S]*?)\{%\s*endmermaid\s*%\}/g, (_m, inner) => {
     const code = inner.trim();
     return [
       '',
-      `> **Architecture / Flow Diagram** — View the interactive rendered diagram in the [original post on hippo0913.com](${trackedUrl}).`,
+      locale.mermaidNotice(trackedUrl),
       '',
       '```mermaid',
       code,
@@ -307,21 +434,21 @@ function convertBodyForDevto(rawBody, canonicalUrl) {
     ].join('\n');
   });
 
-  // 4. Rewrite root-relative /en/ and /img/ links outside fenced code blocks
+  // 4. Rewrite root-relative /<locale>/ and /img/ links outside fenced code blocks
   const parts = text.split(/(```[\s\S]*?```)/g);
+  const relLinkRe = new RegExp(`(\\]\\()\\/(${locale.code}|en|es|fr|ja|ko|ru|zh-tw|img)\\/`, 'g');
+  const htmlAttrRe = new RegExp(`((?:src|href)=["'])\\/(${locale.code}|en|es|fr|ja|ko|ru|zh-tw|img)\\/`, 'g');
   for (let i = 0; i < parts.length; i += 2) {
     let seg = parts[i];
-    // Markdown images & links: ![alt](/img/...) and [label](/en/...) (including nested brackets in alt text)
-    seg = seg.replace(/(\]\()\/(en|img)\//g, `$1${SITE_ORIGIN}/$2/`);
-    // HTML src/href attributes if any
-    seg = seg.replace(/((?:src|href)=["'])\/(en|img)\//g, `$1${SITE_ORIGIN}/$2/`);
+    seg = seg.replace(relLinkRe, `$1${SITE_ORIGIN}/$2/`);
+    seg = seg.replace(htmlAttrRe, `$1${SITE_ORIGIN}/$2/`);
     parts[i] = seg;
   }
   text = parts.join('');
 
   // 5. Collapse excessive blank lines and append attribution footer
   text = text.replace(/\n{3,}/g, '\n\n').trim();
-  const footer = `\n\n---\n\n> **Full guide & companion assets**: Read the continuously updated original post on [Hippo's Tech Blog](${trackedUrl}) — includes full series navigation, troubleshooting cheatsheets, and 7-language editions (EN / ZH / JA / KO / ES / FR) at [hippo0913.com/en/](${trackedHomeUrl}).\n`;
+  const footer = locale.footer(trackedUrl, trackedHomeUrl);
   return text + footer;
 }
 
@@ -336,11 +463,11 @@ function extractInlineImageUrls(markdown) {
   return [...urls];
 }
 
-function loadAllPosts() {
-  const files = walkMarkdown(EN_POSTS_DIR);
+function loadAllPosts(locale) {
+  const files = walkMarkdown(locale.postsDir);
   const posts = [];
   for (const filePath of files) {
-    const relPath = path.relative(EN_POSTS_DIR, filePath).replace(/\\/g, '/');
+    const relPath = path.relative(locale.postsDir, filePath).replace(/\\/g, '/');
     const relNoExt = relPath.slice(0, -3);
     const raw = fs.readFileSync(filePath, 'utf8');
     const { fm, body } = parseFrontMatter(raw, relPath);
@@ -349,7 +476,7 @@ function loadAllPosts() {
     const dm = dateStr.match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!dm) throw new Error(`Invalid or missing date in ${relPath}: ${dateStr}`);
 
-    const canonicalUrl = `${EN_BASE}/${dm[1]}/${dm[2]}/${dm[3]}/${relNoExt}/`;
+    const canonicalUrl = `${locale.baseUrl}/${dm[1]}/${dm[2]}/${dm[3]}/${relNoExt}/`;
     const coverPath = String(fm.cover || '').trim();
     const coverUrl = coverPath.startsWith('http')
       ? coverPath
@@ -358,11 +485,11 @@ function loadAllPosts() {
         : '';
 
     const { seriesKey, order } = classifyPost(relPath);
-    const seriesTitle = SERIES_META[seriesKey].title;
-    const title = String(fm.title || '').trim();
+    const seriesTitle = locale.seriesTitles[seriesKey] ?? null;
+    const title = fitDevtoTitle(fm.title, 128);
     const description = String(fm.description || '').trim().slice(0, 160);
-    const tags = buildDevtoTags(fm.tags, seriesKey);
-    const bodyMarkdown = convertBodyForDevto(body, canonicalUrl);
+    const tags = buildDevtoTags(fm.tags, seriesKey, locale);
+    const bodyMarkdown = convertBodyForDevto(body, canonicalUrl, locale);
     const inlineImages = extractInlineImageUrls(bodyMarkdown);
 
     const slug = path.basename(relNoExt);
@@ -394,13 +521,16 @@ function loadAllPosts() {
   return posts;
 }
 
-function validatePost(post) {
+function validatePost(post, locale) {
   const errors = [];
   if (!post.title) errors.push('missing title');
   if (post.title.length > 128) errors.push(`title too long (${post.title.length} > 128)`);
-  if (!post.canonicalUrl.startsWith(`${EN_BASE}/`)) errors.push(`invalid canonicalUrl: ${post.canonicalUrl}`);
+  if (!post.canonicalUrl.startsWith(`${locale.baseUrl}/`)) errors.push(`invalid canonicalUrl: ${post.canonicalUrl}`);
   if (!post.coverUrl.startsWith('https://')) errors.push(`missing/invalid coverUrl: ${post.coverUrl}`);
   if (post.tags.length < 1 || post.tags.length > 4) errors.push(`invalid tag count: ${post.tags.length}`);
+  if (locale.langTag && !post.tags.includes(locale.langTag)) {
+    errors.push(`missing required language tag: ${locale.langTag}`);
+  }
   for (const t of post.tags) {
     if (!/^[a-z0-9]{1,30}$/.test(t)) errors.push(`invalid Dev.to tag: ${t}`);
   }
@@ -411,7 +541,7 @@ function validatePost(post) {
     .replace(/`[^`]+`/g, '');
   if (/\{%/.test(prose)) errors.push('residual {% Hexo/Liquid tag in prose');
   if (/<!--\s*more\s*-->/.test(prose)) errors.push('residual <!-- more -->');
-  if (/\]\(\/(?:en|img)\//.test(prose)) errors.push('unrewritten root-relative /en/ or /img/ link');
+  if (/\]\(\/(?:en|es|fr|ja|ko|ru|zh-tw|img)\//.test(prose)) errors.push('unrewritten root-relative locale or /img/ link');
   if (/hippo0913\.github\.io/.test(prose)) errors.push('legacy hippo0913.github.io domain found');
   return errors;
 }
@@ -510,19 +640,20 @@ function appendStepSummary(lines) {
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
-  const posts = loadAllPosts();
-  console.log(`Loaded ${posts.length} English posts from source-en/_posts/`);
+  const locale = LOCALE_CONFIG[opts.lang];
+  const posts = loadAllPosts(locale);
+  console.log(`Loaded ${posts.length} ${locale.label} posts from source-${locale.code}/_posts/`);
 
   if (opts.validateAll) {
     let failed = 0;
     for (const post of posts) {
-      const errs = validatePost(post);
+      const errs = validatePost(post, locale);
       if (errs.length > 0) {
         failed += 1;
         console.error(`[FAIL] ${post.relPath}: ${errs.join('; ')}`);
       }
     }
-    console.log(`Static validation complete: ${posts.length - failed}/${posts.length} passed.`);
+    console.log(`Static validation (${locale.code}) complete: ${posts.length - failed}/${posts.length} passed.`);
     if (failed > 0) process.exit(1);
     return;
   }
@@ -544,21 +675,21 @@ async function main() {
   });
 
   const syncedCount = posts.length - posts.filter((p) => !existingCanonicals.has(normUrl(p.canonicalUrl)) && !existingTitles.has(p.title.toLowerCase())).length;
-  console.log(`Dev.to live articles: ${existing.length} | Matched in repo: ${syncedCount}/${posts.length} | Pending candidates: ${pending.length}`);
+  console.log(`Dev.to live articles (all locales): ${existing.length} | Matched in ${locale.code}: ${syncedCount}/${posts.length} | Pending candidates: ${pending.length}`);
 
   if (pending.length === 0) {
     console.log('Nothing pending to publish.');
     appendStepSummary([
-      '### Dev.to Sync Summary',
+      `### Dev.to Sync Summary (${locale.label})`,
       `- Synced: **${syncedCount} / ${posts.length}**`,
-      '- Action: No pending English posts to publish.',
+      `- Action: No pending ${locale.label} posts to publish.`,
     ]);
     return;
   }
 
   const selected = pending.slice(0, opts.limit);
   const summaryLines = [
-    '### Dev.to Sync Summary',
+    `### Dev.to Sync Summary (${locale.label})`,
     `- Mode: \`${opts.dryRun ? 'dry-run' : opts.draft ? 'draft' : 'publish'}\``,
     `- Progress before run: **${syncedCount} / ${posts.length}**`,
     '',
@@ -566,7 +697,7 @@ async function main() {
 
   let publishedNow = 0;
   for (const post of selected) {
-    const errs = validatePost(post);
+    const errs = validatePost(post, locale);
     if (errs.length > 0) {
       throw new Error(`Validation failed for ${post.relPath}: ${errs.join('; ')}`);
     }

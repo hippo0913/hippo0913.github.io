@@ -207,6 +207,9 @@ function classifyGa4Source(sourceStr) {
   if (s.includes('qiita')) return { channel: 'Qiita 引流', category: 'referral', platform: 'qiita' };
   if (s.includes('zenn')) return { channel: 'Zenn 引流', category: 'referral', platform: 'zenn' };
   if (s.includes('cnblogs')) return { channel: '博客园引流', category: 'referral', platform: 'cnblogs' };
+  if (s.includes('velog')) return { channel: 'Velog 引流', category: 'referral', platform: 'velog' };
+  if (s.includes('habr')) return { channel: 'Habr 引流', category: 'referral', platform: 'habr' };
+  if (s.includes('ithome') || s.includes('ithelp')) return { channel: 'iT邦幫忙引流', category: 'referral', platform: 'ithome' };
   if (s.includes('github')) return { channel: 'GitHub 引流', category: 'referral', platform: 'github' };
   if (s.includes('google') && s.includes('organic')) return { channel: 'Google 自然搜索', category: 'organic', platform: 'google' };
   if (s.includes('bing') && s.includes('organic')) return { channel: 'Bing 自然搜索', category: 'organic', platform: 'bing' };
@@ -222,6 +225,68 @@ function classifyGa4Source(sourceStr) {
   if (s.includes('syndication') || s.includes('referral')) return { channel: raw.replace(/\s*\/\s*referral/i, ' 外链引流'), category: 'referral', platform: 'other' };
   if (s.includes('(direct)')) return { channel: '直接访问 / 书签', category: 'direct', platform: 'direct' };
   return { channel: raw || '其他来源', category: 'other', platform: 'other' };
+}
+
+async function fetchVelogPostsSafe(username) {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const res = await fetch('https://v2.velog.io/graphql', {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        'User-Agent': 'hippo0913-dashboard/1.0',
+      },
+      body: JSON.stringify({
+        query: 'query($username:String!){ posts(username:$username, limit:100){ id title url_slug likes comments_count released_at } }',
+        variables: { username },
+      }),
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const json = await res.json();
+    const posts = json?.data?.posts;
+    if (!Array.isArray(posts)) return null;
+    return posts.map(a => ({
+      title: String(a.title || '').trim(),
+      url: `https://velog.io/@${username}/${encodeURIComponent(a.url_slug || '')}`,
+      publishedAt: String(a.released_at || '').slice(0, 10),
+      likes: Number(a.likes || 0),
+      comments: Number(a.comments_count || 0),
+    }));
+  } catch (_) {
+    return null;
+  }
+}
+
+async function fetchHabrRssSafe(username) {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const res = await fetch(`https://habr.com/ru/rss/users/${username}/publications/articles/?fl=ru`, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'hippo0913-dashboard/1.0' },
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const xml = await res.text();
+    const items = [];
+    for (const m of xml.matchAll(/<item>([\s\S]*?)<\/item>/gi)) {
+      const block = m[1];
+      const titleM = block.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i);
+      const linkM = block.match(/<link>([\s\S]*?)<\/link>/i);
+      const pubM = block.match(/<pubDate>([\s\S]*?)<\/pubDate>/i);
+      const title = (titleM?.[1] || '').trim();
+      const url = (linkM?.[1] || '').trim();
+      if (!title || !url) continue;
+      const publishedAt = pubM?.[1] ? new Date(pubM[1]).toISOString().slice(0, 10) : '';
+      items.push({ title, url, publishedAt, likes: 0, comments: 0 });
+    }
+    return items;
+  } catch (_) {
+    return null;
+  }
 }
 
 async function fetchJsonSafe(url, extraHeaders = {}) {
@@ -524,10 +589,12 @@ async function main() {
   const idxLog = readLatestIndexingLog();
   const githubStats = await fetchGithubReposStats(offline, prevOutput.github);
 
-  // Fetch live public stats from Dev.to / Qiita / Zenn when online
+  // Fetch live public stats from Dev.to / Qiita / Zenn / Velog / Habr when online
   let devtoLive = [];
   let qiitaLive = [];
   let zennLive = [];
+  let velogLive = [];
+  let habrLive = [];
   if (!offline) {
     const devtoKey = readSecretFromEnvOrFile('DEVTO_API_KEY');
     const devtoReq = devtoKey
@@ -536,15 +603,18 @@ async function main() {
           Accept: 'application/vnd.forem.api-v1+json',
         })
       : fetchJsonSafe(`https://dev.to/api/articles?username=hippo0913&per_page=100&_=${Date.now()}`);
-    const [d, q, z] = await Promise.all([
+    const [d, q, z, v, h] = await Promise.all([
       devtoReq,
       fetchJsonSafe('https://qiita.com/api/v2/users/ohe009528/items?per_page=100'),
       fetchJsonSafe('https://zenn.dev/api/articles?username=hippo0913&order=latest&count=100'),
+      fetchVelogPostsSafe('hippo0913'),
+      fetchHabrRssSafe('hippo0913'),
     ]);
     if (Array.isArray(d)) {
       devtoLive = d.map(a => ({
         title: a.title,
         url: a.url,
+        canonicalUrl: a.canonical_url || '',
         publishedAt: (a.published_at || '').slice(0, 10),
         likes: Number(a.public_reactions_count || 0),
         comments: Number(a.comments_count || 0),
@@ -573,11 +643,15 @@ async function main() {
         views: 0,
       }));
     }
+    velogLive = Array.isArray(v) ? v : (snapshot.velog || []);
+    habrLive = Array.isArray(h) ? h : (snapshot.habr?.posts || []);
   } else {
     // Fallback to snapshot cached counts if offline
     devtoLive = snapshot.devto || [];
     qiitaLive = snapshot.qiita || [];
     zennLive = snapshot.zenn || [];
+    velogLive = snapshot.velog || [];
+    habrLive = snapshot.habr?.posts || [];
   }
 
 function normalizeJuejinUrl(url) {
@@ -860,10 +934,22 @@ function normalizeJuejinUrl(url) {
   const cnblogsLikes = cnblogsList.reduce((s, x) => s + Number(x.likes || 0), 0);
 
   const devtoLikes = devtoLive.reduce((s, x) => s + Number(x.likes || 0), 0);
+  const devtoByLocale = { en: 0, es: 0, fr: 0 };
+  for (const a of devtoLive) {
+    const cu = String(a.canonicalUrl || '').toLowerCase();
+    if (cu.includes('/es/')) devtoByLocale.es += 1;
+    else if (cu.includes('/fr/')) devtoByLocale.fr += 1;
+    else devtoByLocale.en += 1;
+  }
   const qiitaLikes = qiitaLive.reduce((s, x) => s + Number(x.likes || 0), 0);
   const qiitaCollects = qiitaLive.reduce((s, x) => s + Number(x.collects || 0), 0);
   const zennLikes = zennLive.reduce((s, x) => s + Number(x.likes || 0), 0);
   const zennCollects = zennLive.reduce((s, x) => s + Number(x.collects || 0), 0);
+  const velogLikes = velogLive.reduce((s, x) => s + Number(x.likes || 0), 0);
+  const velogComments = velogLive.reduce((s, x) => s + Number(x.comments || 0), 0);
+  const ithomeList = Array.isArray(snapshot.ithome?.posts) ? snapshot.ithome.posts : [];
+  const ithomeViews = ithomeList.reduce((s, x) => s + Number(x.views || 0), 0);
+  const ithomeLikes = ithomeList.reduce((s, x) => s + Number(x.likes || 0), 0);
 
   const ga4Views = Number(snapshot.ga4?.pageViews || 0);
   const gscImpressions = Number(snapshot.gsc?.totalImpressions || 0);
@@ -919,7 +1005,7 @@ function normalizeJuejinUrl(url) {
     {
       id: 'devto',
       name: 'Dev.to',
-      lang: 'English',
+      lang: 'EN / ES / FR',
       published: devtoLive.length,
       total: totalPosts,
       views: null,
@@ -929,10 +1015,10 @@ function normalizeJuejinUrl(url) {
       collects: 0,
       comments: devtoLive.reduce((s, x) => s + Number(x.comments || 0), 0),
       collectRate: 0,
-      schedule: '每日 1 篇自动同步（11:20 / 16:30 / 22:30）',
+      schedule: `每日自动同步（EN ${devtoByLocale.en} · ES ${devtoByLocale.es} · FR ${devtoByLocale.fr}）`,
       latestTitle: devtoLive[0]?.title || '',
       latestUrl: devtoLive[0]?.url || 'https://dev.to/hippo0913',
-      highlight: '英文旗舰系列持续同步，带 UTM 引流与 canonical 指向主站',
+      highlight: `英/西/法三语种自动同步（EN ${devtoByLocale.en} / ES ${devtoByLocale.es} / FR ${devtoByLocale.fr}），带 UTM 与 canonical 回链主站`,
     },
     {
       id: 'qiita',
@@ -988,14 +1074,72 @@ function normalizeJuejinUrl(url) {
       latestUrl: cnblogsList[0]?.url || 'https://www.cnblogs.com/hippo0913/',
       highlight: '中文百度/必应高权重入口，稳步收录中',
     },
+    {
+      id: 'velog',
+      name: 'Velog',
+      lang: '한국어',
+      published: velogLive.length,
+      total: totalPosts,
+      views: null,
+      viewsSupported: false,
+      impressions: null,
+      likes: velogLikes,
+      collects: 0,
+      comments: velogComments,
+      collectRate: 0,
+      schedule: '系列专栏同步（云端 GraphQL 实采）',
+      latestTitle: velogLive[0]?.title || '',
+      latestUrl: velogLive[0]?.url || 'https://velog.io/@hippo0913/posts',
+      highlight: '韩国主流开发者博客，已建立 Agent Harness 完整 4 篇韩语专栏',
+    },
+    {
+      id: 'habr',
+      name: 'Habr',
+      lang: 'Русский',
+      published: habrLive.length,
+      total: totalPosts,
+      views: null,
+      viewsSupported: false,
+      impressions: null,
+      likes: 0,
+      collects: 0,
+      comments: 0,
+      collectRate: 0,
+      schedule: habrLive.length > 0 ? '原创/深度译文同步（RSS 实采）' : 'Sandbox 审核中（过审后开放常态发文）',
+      statusNote: habrLive.length === 0 ? (snapshot.habr?.statusNote || '原创首篇 Sandbox #320162 审核中') : '',
+      latestTitle: habrLive[0]?.title || snapshot.habr?.sandboxTitle || '',
+      latestUrl: habrLive[0]?.url || snapshot.habr?.sandboxUrl || 'https://habr.com/ru/sandbox/320162/',
+      latestLabel: habrLive.length > 0 ? '最新文章 ↗' : '审核进度 ↗',
+      highlight: habrLive.length > 0 ? '俄语核心技术社区已获正式作者权限' : '100% 原创俄语教程已提交 Habr Sandbox #320162 审核',
+    },
+    {
+      id: 'ithome',
+      name: 'iT邦幫忙',
+      lang: '繁體中文',
+      published: ithomeList.length,
+      total: totalPosts,
+      views: ithomeViews > 0 ? ithomeViews : null,
+      viewsSupported: ithomeViews > 0,
+      impressions: null,
+      likes: ithomeLikes,
+      collects: 0,
+      comments: 0,
+      collectRate: 0,
+      schedule: ithomeList.length > 0 ? '旗舰系列精选同步' : '待完成 3 项新手任务解锁發文',
+      statusNote: ithomeList.length === 0 ? (snapshot.ithome?.statusNote || '首两篇繁中草稿已就绪，完成新手任务即可发布') : '',
+      latestTitle: ithomeList[0]?.title || '',
+      latestUrl: ithomeList[0]?.url || 'https://ithelp.ithome.com.tw/users/20185431/articles',
+      latestLabel: ithomeList.length > 0 ? '最新文章 ↗' : '个人主页 ↗',
+      highlight: ithomeList.length > 0 ? '台湾技术社区繁中外链入口' : '账号 hippo0913 已激活，待完成新手任务后一键发表',
+    },
   ];
 
   const totalPublishedAcrossPlatforms = platforms.reduce((s, p) => s + p.published, 0);
-  const totalAllViews = ga4Views + zhihuViews + juejinViews + cnblogsViews;
+  const totalAllViews = ga4Views + zhihuViews + juejinViews + cnblogsViews + ithomeViews;
   const totalAllImpressions = gscImpressions + juejinImpressions;
-  const totalLikes = zhihuLikes + juejinLikes + devtoLikes + qiitaLikes + zennLikes + cnblogsLikes;
+  const totalLikes = zhihuLikes + juejinLikes + devtoLikes + qiitaLikes + zennLikes + cnblogsLikes + velogLikes + ithomeLikes;
   const totalCollects = zhihuCollects + juejinCollects + qiitaCollects + zennCollects;
-  const totalComments = zhihuComments + juejinComments;
+  const totalComments = zhihuComments + juejinComments + velogComments;
   const totalAllInteractions = totalLikes + totalCollects + totalComments + customEvents.code_copy;
 
   const now = new Date();

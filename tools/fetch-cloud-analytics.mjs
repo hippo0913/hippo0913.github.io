@@ -158,6 +158,9 @@ function classifyGa4Channel(sourceMedium) {
   if (s.includes('qiita')) return 'Qiita 引流';
   if (s.includes('zenn')) return 'Zenn 引流';
   if (s.includes('cnblogs')) return '博客园引流';
+  if (s.includes('velog')) return 'Velog 引流';
+  if (s.includes('habr')) return 'Habr 引流';
+  if (s.includes('ithome') || s.includes('ithelp')) return 'iT邦幫忙引流';
   if (s.includes('github')) return 'GitHub 引流';
   if (s.includes('google') && s.includes('organic')) return 'Google 自然搜索';
   if (s.includes('bing') && s.includes('organic')) return 'Bing 自然搜索';

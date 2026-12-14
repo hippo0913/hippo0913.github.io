@@ -5070,5 +5070,18 @@
     "indexedPages": null,
     "impressions": null,
     "clicks": null
+  },
+  "habr": {
+    "username": "hippo0913",
+    "sandboxUrl": "https://habr.com/ru/sandbox/320162/",
+    "sandboxTitle": "Четырёхслойный защитный контур для Coding Agent в Git: AGENTS.md, OS-песочница и Hooks",
+    "statusNote": "原创首篇 Sandbox #320162 审核中（过审后自动切为 RSS 实采）",
+    "posts": []
+  },
+  "ithome": {
+    "uid": "20185431",
+    "profileUrl": "https://ithelp.ithome.com.tw/users/20185431/articles",
+    "statusNote": "首两篇繁中草稿已就绪，完成 3 项新手任务即可发布",
+    "posts": []
   }
 }

@@ -194,7 +194,7 @@ function buildCard(data, cloudSummary) {
         is_short: true,
         text: {
           tag: 'lark_md',
-          content: `**内容与分发规模**\n**${fmtNum(ov.basePosts)}** 篇 / **${fmtNum(ov.localizedPages)}** 语种页\n6 平台已同步 ${fmtNum(ov.totalPublishedAcrossPlatforms)} 篇${pubDelta ? `（${pubDelta}）` : ''}`,
+          content: `**内容与分发规模**\n**${fmtNum(ov.basePosts)}** 篇 / **${fmtNum(ov.localizedPages)}** 语种页\n${(data?.platforms || []).length || 9} 平台已同步 ${fmtNum(ov.totalPublishedAcrossPlatforms)} 篇${pubDelta ? `（${pubDelta}）` : ''}`,
         },
       },
     ],
@@ -296,7 +296,7 @@ function buildCard(data, cloudSummary) {
     elements: [
       {
         tag: 'plain_text',
-        content: `${commitNote} · 云端实采 GSC/GA4/Bing/博客园/Dev.to/Qiita/GitHub，知乎/掘金沿用最近本地快照`,
+        content: `${commitNote} · 云端实采 GSC/GA4/Bing/博客园/Dev.to/Qiita/Zenn/Velog/Habr/GitHub，知乎/掘金沿用最近本地快照`,
       },
     ],
   });

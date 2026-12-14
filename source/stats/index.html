@@ -971,7 +971,9 @@
     document.getElementById('plat-grid').innerHTML = plats.map(p => {
       const pct = p.total > 0 ? ((p.published / p.total) * 100).toFixed(1) : '0';
       let metricsHtml = '';
-      if (p.viewsSupported !== false && p.views != null) {
+      if (p.statusNote && Number(p.published || 0) === 0) {
+        metricsHtml = `<span style="color:var(--muted)">${esc(p.statusNote)}</span>`;
+      } else if (p.viewsSupported !== false && p.views != null) {
         metricsHtml = `${p.impressions != null ? `推荐曝光 <strong>${fmt(p.impressions)}</strong> · ` : ''}阅读 <strong>${fmt(p.views)}</strong>${p.collects ? ` · 收藏 <strong>${fmt(p.collects)}</strong>` : ''}${p.likes ? ` · 赞同 <strong>${fmt(p.likes)}</strong>` : ''}`;
       } else {
         const parts = [];
@@ -988,7 +990,7 @@
           <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100, Number(pct))}%"></div></div>
         </div>
         <div class="se-plain num">${metricsHtml}</div>
-        <div class="se-foot"><span>${esc(p.schedule)}</span>${p.latestUrl ? `<a href="${esc(p.latestUrl)}" target="_blank" rel="noopener">最新文章 ↗</a>` : ''}</div>
+        <div class="se-foot"><span>${esc(p.schedule)}</span>${p.latestUrl ? `<a href="${esc(p.latestUrl)}" target="_blank" rel="noopener">${esc(p.latestLabel || '最新文章 ↗')}</a>` : ''}</div>
       </div>`;
     }).join('');
 
