@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 18:50 CST",
+  "updatedAt": "2026-12-14 19:47 CST",
   "capturedAt": "2026-12-14T13:52:34+08:00",
   "periodLabel": "2026-11-16 ~ 2026-12-13",
   "overview": {
@@ -40,7 +40,7 @@
     "gscAvgPosition": 17.8,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 162,
+    "totalPublishedAcrossPlatforms": 170,
     "activeUsers": 176,
     "sessions": 192,
     "externalSessions": 72,
@@ -87,8 +87,8 @@
         "pct": 6.7
       },
       "totalPublished": {
-        "diff": 29,
-        "pct": 21.8
+        "diff": 37,
+        "pct": 27.8
       }
     },
     "weekly": {
@@ -127,8 +127,8 @@
         "pct": 58
       },
       "totalPublished": {
-        "diff": 100,
-        "pct": 161.3
+        "diff": 108,
+        "pct": 174.2
       }
     },
     "historyDays": 6
@@ -279,7 +279,7 @@
       "likes": 50,
       "comments": 4,
       "codeCopies": 0,
-      "totalPublished": 162,
+      "totalPublished": 170,
       "githubStars": 0
     }
   ],
@@ -2736,7 +2736,7 @@
       "id": "devto",
       "name": "Dev.to",
       "lang": "EN / ES / FR",
-      "published": 25,
+      "published": 29,
       "total": 88,
       "views": null,
       "viewsSupported": false,
@@ -2745,10 +2745,10 @@
       "collects": 0,
       "comments": 2,
       "collectRate": 0,
-      "schedule": "每日自动同步（EN 23 · ES 1 · FR 1）",
-      "latestTitle": "Agent Harness : installer règles, sandbox et Hooks",
-      "latestUrl": "https://dev.to/hippo0913/agent-harness-installer-regles-sandbox-et-hooks-4noh",
-      "highlight": "英/西/法三语种自动同步（EN 23 / ES 1 / FR 1），带 UTM 与 canonical 回链主站"
+      "schedule": "每日自动同步（EN 25 · ES 3 · FR 1）",
+      "latestTitle": "Qué es RAG en IA: arquitectura, código mínimo y límites",
+      "latestUrl": "https://dev.to/hippo0913/que-es-rag-en-ia-arquitectura-codigo-minimo-y-limites-5hbb",
+      "highlight": "英/西/法三语种自动同步（EN 25 / ES 3 / FR 1），带 UTM 与 canonical 回链主站"
     },
     {
       "id": "qiita",
@@ -2808,7 +2808,7 @@
       "id": "velog",
       "name": "Velog",
       "lang": "한국어",
-      "published": 4,
+      "published": 8,
       "total": 88,
       "views": null,
       "viewsSupported": false,
@@ -2818,8 +2818,8 @@
       "comments": 0,
       "collectRate": 0,
       "schedule": "系列专栏同步（云端 GraphQL 实采）",
-      "latestTitle": "Agent Harness 시행착오: 빅테크 교훈",
-      "latestUrl": "https://velog.io/@hippo0913/Agent-Harness-%EC%8B%9C%ED%96%89%EC%B0%A9%EC%98%A4-%EB%B9%85%ED%85%8C%ED%81%AC-%EA%B5%90%ED%9B%88",
+      "latestTitle": "Google Antigravity (AGY) vs Claude Code 실전 선택 기준과 듀얼 도구 협업 가이드",
+      "latestUrl": "https://velog.io/@hippo0913/Google-Antigravity-AGY-vs-Claude-Code-%EC%8B%A4%EC%A0%84-%EC%84%A0%ED%83%9D-%EA%B8%B0%EC%A4%80%EA%B3%BC-%EB%93%80%EC%96%BC-%EB%8F%84%EA%B5%AC-%ED%98%91%EC%97%85-%EA%B0%80%EC%9D%B4%EB%93%9C",
       "highlight": "韩国主流开发者博客，已建立 Agent Harness 完整 4 篇韩语专栏"
     },
     {
@@ -2864,7 +2864,7 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-14 18:50 CST",
+    "updatedAt": "2026-12-14 19:47 CST",
     "totals": {
       "repos": 4,
       "stars": 0,

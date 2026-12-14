@@ -29,6 +29,10 @@ const ZENN_USERNAME = 'hippo0913';
 const USER_AGENT = 'hippo-blog-zenn-sync/1.0 (+https://hippo0913.com/ja/)';
 
 const FLAGSHIP_PRIORITY_SLUGS = [
+  '13-ide-editor-extensions-and-browser-automation',
+  '01-antigravity-overview-and-architecture',
+  '02-agy-cli-daily-workflow',
+  '01-harness-architecture-and-setup-handbook',
   'antigravity-vs-claude-code-selection-and-coexistence',
   'antigravity-faq-install-fork-browser-troubleshooting',
   'claude-code-faq-troubleshooting-cheatsheet',
