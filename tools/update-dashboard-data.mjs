@@ -1184,8 +1184,12 @@ function countLocalizedMarkdownPages() {
       impressions: snapshot.baidu?.impressions ?? null,
       clicks: snapshot.baidu?.clicks ?? null,
       ga4Sessions: ga4SessionsByPlatform('baidu'),
-      note: '已带来站内搜索访客 · 暂未接入百度站长曝光',
-      consoleUrl: 'https://ziyuan.baidu.com/',
+      note: snapshot.baidu?.connected
+        ? '已完成所有权验证（无备案海外站 Sitemap 配额为 0，已开启普通收录主动推送）'
+        : '已带来站内搜索访客 · 暂未接入百度站长曝光',
+      consoleUrl: snapshot.baidu?.connected
+        ? 'https://ziyuan.baidu.com/dashboard/index?site=https://hippo0913.com/'
+        : 'https://ziyuan.baidu.com/',
     },
     naver: {
       id: 'naver',

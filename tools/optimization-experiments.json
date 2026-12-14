@@ -431,7 +431,7 @@
       "startedAt": "2026-12-14",
       "cooldownUntil": "2027-01-04",
       "status": "observing",
-      "commitSha": "pending",
+      "commitSha": "ffffe5a",
       "before": {
         "title": "¿Qué es Google Antigravity (AGY)? Arquitectura y guía",
         "description": "Google Antigravity (AGY) es el agente de programación con IA de Google: compara CLI, escritorio 2.0, IDE y SDK, directorio .agents y Claude Code."
@@ -462,7 +462,7 @@
       "startedAt": "2026-12-14",
       "cooldownUntil": "2027-01-04",
       "status": "observing",
-      "commitSha": "pending",
+      "commitSha": "ffffe5a",
       "before": {
         "title": "Google Antigravity (AGY) vs Claude Code: guía práctica de selección y coexistencia en un mismo repositorio",
         "description": "Comparativa técnica a fondo tras un uso intensivo en producción de Google Antigravity (AGY) y Claude Code: análisis en 8 dimensiones —desde la forma del producto, el presupuesto de Rules/Skills y la interceptación con Hooks hasta la orquestación multi-agente y el sandbox de sistema operativo—, con árbol de decisión por escenario y arquitectura de coexistencia sin conflictos en un único repositorio."
@@ -493,7 +493,7 @@
       "startedAt": "2026-12-14",
       "cooldownUntil": "2027-01-04",
       "status": "observing",
-      "commitSha": "pending",
+      "commitSha": "ffffe5a",
       "before": {
         "title": "Antigravity IDE, extensions pour éditeurs majeurs et automatisation navigateur",
         "description": "Décryptage des trois modes d'interaction d'Antigravity IDE (Tab / Inline / Agent), de l'intégration dans VS Code, JetBrains, Zed ou Xcode via le protocole agy acp, et de la validation en boucle fermée dans un vrai navigateur avec /browser et Chrome DevTools MCP."
@@ -524,7 +524,7 @@
       "startedAt": "2026-12-14",
       "cooldownUntil": "2027-01-04",
       "status": "observing",
-      "commitSha": "pending",
+      "commitSha": "ffffe5a",
       "before": {
         "title": "Google Antigravity (AGY) · Guide pratique — Sommaire",
         "description": "Sommaire de la série pratique Google Antigravity (AGY) en 15 articles à plat : alignée sur les modules de la documentation officielle avec la CLI agy comme fil conducteur, couvrant modèles et budget de contexte, commandes slash essentielles, personnalisation via Rules/Skills/Hooks/MCP/Plugins, multi-agents et Sidecars, Desktop/IDE/navigateur, sandbox de sécurité et SDK Python."
@@ -555,7 +555,7 @@
       "startedAt": "2026-12-14",
       "cooldownUntil": "2027-01-04",
       "status": "observing",
-      "commitSha": "pending",
+      "commitSha": "ffffe5a",
       "before": {
         "title": "Google Antigravity Python SDK & Complete Claude Code Migration Guide",
         "description": "Build with the official google-antigravity Python SDK (async sessions, CapabilitiesConfig permissions, streaming tool calls) and migrate MCP servers, Skills, Subagents, and rules from Claude Code, Cursor, Codex, or Gemini CLI with reversible rollback."

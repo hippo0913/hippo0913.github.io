@@ -5060,5 +5060,13 @@
     "indexedPages": null,
     "impressions": null,
     "clicks": null
+  },
+  "baidu": {
+    "connected": true,
+    "verifiedAt": "2026-12-14",
+    "sitemapQuota": 0,
+    "indexedPages": null,
+    "impressions": null,
+    "clicks": null
   }
 }
