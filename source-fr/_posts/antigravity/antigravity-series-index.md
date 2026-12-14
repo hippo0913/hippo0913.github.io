@@ -1,5 +1,5 @@
 ---
-title: "Google Antigravity (AGY) · Guide pratique — Sommaire"
+title: "Guide Google Antigravity (AGY) : agy CLI, Rules, MCP & SDK"
 date: 2026-11-28 16:00:00
 updated: 2026-11-28 20:05:00
 tags:
@@ -11,13 +11,13 @@ categories:
 series: antigravity
 series_index: 0
 sticky: 30
-description: "Sommaire de la série pratique Google Antigravity (AGY) en 15 articles à plat : alignée sur les modules de la documentation officielle avec la CLI agy comme fil conducteur, couvrant modèles et budget de contexte, commandes slash essentielles, personnalisation via Rules/Skills/Hooks/MCP/Plugins, multi-agents et Sidecars, Desktop/IDE/navigateur, sandbox de sécurité et SDK Python."
+description: "Série pratique Google Antigravity (AGY) en 15 guides : agy CLI, /plan, AGENTS.md, Skills, Hooks, MCP Apps, multi-agents, sandbox sécurité et Python SDK."
 cover: /img/antigravity/series-cover.webp
 ---
 
-Voici une série dédiée à **Google Antigravity (AGY)**, entièrement distincte de la série Claude Code publiée précédemment sur ce blog.
+Ce **guide pratique Google Antigravity (AGY) en 15 articles** suit pas à pas les 5 modules officiels (`antigravity.google/docs/`) : workflow quotidien `agy` CLI, commandes `/plan` et `/goal`, règles `AGENTS.md`, Skills, Hooks, MCP Apps (`ui://`), orchestration multi-agents (`/swarm`), sandbox de sécurité et SDK Python (série indépendante de notre dossier Claude Code).
 
-Au quotidien, j'utilise principalement la CLI `agy`, complétée par l'application de bureau Antigravity 2.0, l'IDE et le SDK Python. La série adopte une **structure à plat en 15 articles**, alignée point par point sur les 5 grands modules de la documentation officielle (`antigravity.google/docs/`). Chaque article s'appuie sur des sorties réellement mesurées en local, des exemples de configuration et des pièges rencontrés sur le terrain, illustrés autant que possible par des schémas d'architecture, des diagrammes de flux ou de véritables captures de terminal, afin de servir de guide de référence facile à consulter au quotidien.
+Chaque guide associe des sorties `agy` CLI mesurées en local, des configurations JSON/YAML prêtes à l'emploi et des retours de terrain sous Linux — avec schémas d'architecture et captures de terminal — pour accéder directement au module dont vous avez besoin.
 
 <!-- more -->
 

@@ -1,5 +1,5 @@
 ---
-title: "¿Qué es Google Antigravity (AGY)? Arquitectura y guía"
+title: "¿Qué es Google Antigravity (AGY)? agy CLI, IDE y .agents"
 date: 2026-11-28 16:10:00
 updated: 2026-11-28 16:15:00
 tags:
@@ -10,20 +10,18 @@ categories:
   - Guía Práctica de Antigravity
 series: antigravity
 series_index: 1
-description: "Google Antigravity (AGY) es el agente de programación con IA de Google: compara CLI, escritorio 2.0, IDE y SDK, directorio .agents y Claude Code."
+description: "Guía real de Google Antigravity (AGY): elige entre agy CLI, App 2.0, IDE y SDK, configura .agents/ sin caos, domina el sandbox y compáralo con Claude Code."
 cover: /img/antigravity/01-overview-cover.webp
 ---
 
-**Google Antigravity (AGY)** es la suite de agentes de programación con IA de Google. Reúne cuatro puntos de entrada (`agy` CLI, la aplicación de escritorio Antigravity 2.0, Antigravity IDE y Python SDK) sobre una misma base de invocación de herramientas, permisos en sandbox y extensiones `.agents/`.
+**Google Antigravity (AGY)** es la suite oficial de agentes de programación con IA de Google. Unifica cuatro puntos de entrada —`agy` CLI en terminal, la app de escritorio Antigravity 2.0, Antigravity IDE y el SDK de Python (`google-antigravity`)— sobre un mismo núcleo de herramientas, sandbox de sistema operativo y extensiones `.agents/`.
 
-Al empezar con AGY, lo que suele generar más dudas al principio no es «cómo conversar con el agente», sino estas cuatro cuestiones prácticas:
+En esta guía verificada en entorno real resolvemos de una vez las cuatro dudas que frenan a cualquiera al empezar con AGY:
 
-1. Google ofrece cuatro productos distintos de golpe (CLI, aplicación de escritorio 2.0, IDE y Python SDK): ¿cuál conviene abrir en el día a día?
-2. ¿Por qué los archivos de configuración se reparten entre `.agents/`, `~/.gemini/config/` y `~/.gemini/antigravity-cli/`?
-3. Entre Rules, Skills, Hooks, MCP y Plugins hay muchos conceptos nuevos: ¿cuáles merece la pena configurar realmente el primer día?
-4. Al ejecutar comandos aparecen constantemente referencias al Sandbox y a reglas de aprobación: ¿qué bloquea exactamente y qué deja pasar?
-
-En este artículo ponemos orden en estos cuatro puntos de una vez. Sin teoría de relleno: solo la arquitectura útil, los criterios de decisión y los comandos comprobados en entorno real.
+1. **Qué entrada usar cada día**: cuándo abrir `agy` CLI, Antigravity 2.0, Antigravity IDE o Python SDK sin duplicar trabajo.
+2. **Dónde va cada archivo**: la jerarquía exacta entre `.agents/`, `~/.gemini/config/` y `~/.gemini/antigravity-cli/settings.json`.
+3. **Qué configurar el primer día**: prioridades claras entre Rules (`AGENTS.md`), Skills, Hooks, MCP y Plugins.
+4. **Sandbox y permisos**: qué comandos se ejecutan solos y cuáles requieren aprobación, más una comparativa directa frente a Claude Code.
 
 <!-- more -->
 

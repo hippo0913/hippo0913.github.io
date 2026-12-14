@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T17:30:00+08:00",
+  "updatedAt": "2026-12-14T14:15:00+08:00",
   "schedule": {
     "cron": "每周日 23:10",
     "cooldownDays": 21,
@@ -8,6 +8,24 @@
     "maxNewPostsPerWeek": 1
   },
   "weeklyRuns": [
+    {
+      "id": "run-2026-12-14-w4",
+      "date": "2026-12-14",
+      "label": "12 月第 3 周（第 2 批 5 篇外语高潜页提点优化）",
+      "status": "ok",
+      "gatesPassed": true,
+      "optimizedIds": [
+        "exp-20261214-01",
+        "exp-20261214-02",
+        "exp-20261214-03",
+        "exp-20261214-04",
+        "exp-20261214-05"
+      ],
+      "reviewedIds": [],
+      "newPostIds": [],
+      "newPostNote": "严格避开 11 篇冷静期页面（锁定至 2026-12-30），集中优化西/法/英 5 篇高曝光零点击页面（排名 #7.1 ~ #22.4）的 SERP 标题、摘要与首屏直答。",
+      "issues": []
+    },
     {
       "id": "run-2026-12-09-w3",
       "date": "2026-12-09",
@@ -402,6 +420,161 @@
       "reviewNote": "",
       "humanReason": "中文工作流命令页卡在第 15.8 名（第二页中部），原标题完全没出现 Google Antigravity 或 agy 工具名，搜索相关性被稀释。",
       "humanAction": "标题前置 Google Antigravity 品牌锚点，首屏改为一句话直答协议定位，并补充到 Antigravity 实战 FAQ 的双向跳转。"
+    },
+    {
+      "id": "exp-20261214-01",
+      "slug": "01-antigravity-overview-and-architecture",
+      "locale": "es",
+      "filePath": "source-es/_posts/antigravity/01-antigravity-overview-and-architecture.md",
+      "url": "https://hippo0913.com/es/2026/11/28/antigravity/01-antigravity-overview-and-architecture/",
+      "title": "¿Qué es Google Antigravity (AGY)? agy CLI, IDE y .agents",
+      "startedAt": "2026-12-14",
+      "cooldownUntil": "2027-01-04",
+      "status": "observing",
+      "commitSha": "pending",
+      "before": {
+        "title": "¿Qué es Google Antigravity (AGY)? Arquitectura y guía",
+        "description": "Google Antigravity (AGY) es el agente de programación con IA de Google: compara CLI, escritorio 2.0, IDE y SDK, directorio .agents y Claude Code."
+      },
+      "afterEdit": {
+        "title": "¿Qué es Google Antigravity (AGY)? agy CLI, IDE y .agents",
+        "description": "Guía real de Google Antigravity (AGY): elige entre agy CLI, App 2.0, IDE y SDK, configura .agents/ sin caos, domina el sandbox y compáralo con Claude Code."
+      },
+      "baseline": {
+        "impressions": 37,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 7.1
+      },
+      "after": null,
+      "reviewedAt": null,
+      "reviewNote": "",
+      "humanReason": "西语总览页已有 37 次曝光且稳居 Google 首页第 7.1 名，但原标题偏泛（Arquitectura y guía），缺少 agy CLI、IDE 与 .agents 等具体技术锚点。",
+      "humanAction": "保留西语疑问句式并补齐 agy CLI / IDE / .agents 核心词，摘要强化四入口选型、sandbox 与 Claude Code 对比卖点。"
+    },
+    {
+      "id": "exp-20261214-02",
+      "slug": "antigravity-vs-claude-code-selection-and-coexistence",
+      "locale": "es",
+      "filePath": "source-es/_posts/antigravity/antigravity-vs-claude-code-selection-and-coexistence.md",
+      "url": "https://hippo0913.com/es/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/",
+      "title": "Google Antigravity vs Claude Code: comparativa y uso dual",
+      "startedAt": "2026-12-14",
+      "cooldownUntil": "2027-01-04",
+      "status": "observing",
+      "commitSha": "pending",
+      "before": {
+        "title": "Google Antigravity (AGY) vs Claude Code: guía práctica de selección y coexistencia en un mismo repositorio",
+        "description": "Comparativa técnica a fondo tras un uso intensivo en producción de Google Antigravity (AGY) y Claude Code: análisis en 8 dimensiones —desde la forma del producto, el presupuesto de Rules/Skills y la interceptación con Hooks hasta la orquestación multi-agente y el sandbox de sistema operativo—, con árbol de decisión por escenario y arquitectura de coexistencia sin conflictos en un único repositorio."
+      },
+      "afterEdit": {
+        "title": "Google Antigravity vs Claude Code: comparativa y uso dual",
+        "description": "Comparativa real de Google Antigravity (AGY) vs Claude Code en 8 dimensiones (Rules, Hooks, MCP y sandbox) + arquitectura SSOT para usar ambos en un repo."
+      },
+      "baseline": {
+        "impressions": 23,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 17.3
+      },
+      "after": null,
+      "reviewedAt": null,
+      "reviewNote": "",
+      "humanReason": "西语对比页已有 23 次曝光（第 17.3 位），但原标题 106 字符、简介 378 字符在搜索结果中被严重截断，核心对比维度完全露不出来。",
+      "humanAction": "将标题压缩至 57 字符、简介压至 154 字符完整展示 8 维度对比与 SSOT 共存方案，首屏前置一句话选型结论。"
+    },
+    {
+      "id": "exp-20261214-03",
+      "slug": "13-ide-editor-extensions-and-browser-automation",
+      "locale": "fr",
+      "filePath": "source-fr/_posts/antigravity/13-ide-editor-extensions-and-browser-automation.md",
+      "url": "https://hippo0913.com/fr/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/",
+      "title": "Google Antigravity IDE, agy acp et /browser : guide complet",
+      "startedAt": "2026-12-14",
+      "cooldownUntil": "2027-01-04",
+      "status": "observing",
+      "commitSha": "pending",
+      "before": {
+        "title": "Antigravity IDE, extensions pour éditeurs majeurs et automatisation navigateur",
+        "description": "Décryptage des trois modes d'interaction d'Antigravity IDE (Tab / Inline / Agent), de l'intégration dans VS Code, JetBrains, Zed ou Xcode via le protocole agy acp, et de la validation en boucle fermée dans un vrai navigateur avec /browser et Chrome DevTools MCP."
+      },
+      "afterEdit": {
+        "title": "Google Antigravity IDE, agy acp et /browser : guide complet",
+        "description": "Guide Google Antigravity IDE (Tab, Ctrl+I, Agent), protocole agy acp (VS Code, JetBrains, Zed) et boucle navigateur via /browser et Chrome DevTools MCP."
+      },
+      "baseline": {
+        "impressions": 22,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 19.4
+      },
+      "after": null,
+      "reviewedAt": null,
+      "reviewNote": "",
+      "humanReason": "法语 IDE 与浏览器自动化页已有 22 次曝光（第 19.4 位），原标题缺少 Google、agy acp 和 /browser 关键词，且简介 266 字符被截断。",
+      "humanAction": "标题前置 Google Antigravity IDE 并补齐 agy acp 与 /browser，简介压缩到 152 字符，首屏去掉铺垫直接列出三大模块。"
+    },
+    {
+      "id": "exp-20261214-04",
+      "slug": "antigravity-series-index",
+      "locale": "fr",
+      "filePath": "source-fr/_posts/antigravity/antigravity-series-index.md",
+      "url": "https://hippo0913.com/fr/2026/11/28/antigravity/antigravity-series-index/",
+      "title": "Guide Google Antigravity (AGY) : agy CLI, Rules, MCP & SDK",
+      "startedAt": "2026-12-14",
+      "cooldownUntil": "2027-01-04",
+      "status": "observing",
+      "commitSha": "pending",
+      "before": {
+        "title": "Google Antigravity (AGY) · Guide pratique — Sommaire",
+        "description": "Sommaire de la série pratique Google Antigravity (AGY) en 15 articles à plat : alignée sur les modules de la documentation officielle avec la CLI agy comme fil conducteur, couvrant modèles et budget de contexte, commandes slash essentielles, personnalisation via Rules/Skills/Hooks/MCP/Plugins, multi-agents et Sidecars, Desktop/IDE/navigateur, sandbox de sécurité et SDK Python."
+      },
+      "afterEdit": {
+        "title": "Guide Google Antigravity (AGY) : agy CLI, Rules, MCP & SDK",
+        "description": "Série pratique Google Antigravity (AGY) en 15 guides : agy CLI, /plan, AGENTS.md, Skills, Hooks, MCP Apps, multi-agents, sandbox sécurité et Python SDK."
+      },
+      "baseline": {
+        "impressions": 20,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 19.9
+      },
+      "after": null,
+      "reviewedAt": null,
+      "reviewNote": "",
+      "humanReason": "法语系列目录页已有 20 次曝光（第 19.9 位），但原标题偏向内部目录口吻（Sommaire），且简介长达 374 字符在搜索结果中被拦腰截断。",
+      "humanAction": "参考英文目录页优化范式，将标题改为含 agy CLI / Rules / MCP / SDK 的 58 字符搜索导向标题，简介压至 152 字符。"
+    },
+    {
+      "id": "exp-20261214-05",
+      "slug": "15-python-sdk-and-claude-code-migration",
+      "locale": "en",
+      "filePath": "source-en/_posts/antigravity/15-python-sdk-and-claude-code-migration.md",
+      "url": "https://hippo0913.com/en/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/",
+      "title": "Google Antigravity Python SDK & Claude Code Migration Guide",
+      "startedAt": "2026-12-14",
+      "cooldownUntil": "2027-01-04",
+      "status": "observing",
+      "commitSha": "pending",
+      "before": {
+        "title": "Google Antigravity Python SDK & Complete Claude Code Migration Guide",
+        "description": "Build with the official google-antigravity Python SDK (async sessions, CapabilitiesConfig permissions, streaming tool calls) and migrate MCP servers, Skills, Subagents, and rules from Claude Code, Cursor, Codex, or Gemini CLI with reversible rollback."
+      },
+      "afterEdit": {
+        "title": "Google Antigravity Python SDK & Claude Code Migration Guide",
+        "description": "Use the google-antigravity Python SDK (async Agent, CapabilitiesConfig, typed tool_calls) and migrate MCP, Skills & rules from Claude Code with rollback."
+      },
+      "baseline": {
+        "impressions": 18,
+        "clicks": 0,
+        "ctr": 0,
+        "position": 22.4
+      },
+      "after": null,
+      "reviewedAt": null,
+      "reviewNote": "",
+      "humanReason": "英文 Python SDK 与迁移页已有 18 次曝光（第 22.4 位），原标题 68 字符尾部略超长、简介 242 字符在回滚卖点前被截断。",
+      "humanAction": "将标题精简到 59 字符、简介压至 153 字符保留 CapabilitiesConfig / typed tool_calls / rollback，首屏改为双场景直答清单。"
     }
   ],
   "autoPosts": [

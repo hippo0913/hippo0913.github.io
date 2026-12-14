@@ -1,5 +1,5 @@
 ---
-title: "Google Antigravity (AGY) vs Claude Code: guía práctica de selección y coexistencia en un mismo repositorio"
+title: "Google Antigravity vs Claude Code: comparativa y uso dual"
 date: 2026-12-08 12:15:00
 updated: 2026-12-08 12:15:00
 tags:
@@ -9,19 +9,17 @@ tags:
   - Flujo de Trabajo e Introducción
 categories:
   - Guía Práctica de Antigravity
-description: "Comparativa técnica a fondo tras un uso intensivo en producción de Google Antigravity (AGY) y Claude Code: análisis en 8 dimensiones —desde la forma del producto, el presupuesto de Rules/Skills y la interceptación con Hooks hasta la orquestación multi-agente y el sandbox de sistema operativo—, con árbol de decisión por escenario y arquitectura de coexistencia sin conflictos en un único repositorio."
+description: "Comparativa real de Google Antigravity (AGY) vs Claude Code en 8 dimensiones (Rules, Hooks, MCP y sandbox) + arquitectura SSOT para usar ambos en un repo."
 cover: /img/antigravity/agy-vs-claude-code-cover.webp
 ---
 
-En este sitio ya conviven dos series prácticas de gran recorrido: una de 43 entregas sobre **Claude Code** (lectura a fondo de fundamentos + problemas reales de ingeniería) y otra de 21 entregas sobre **Google Antigravity (abreviado AGY)** (desglose de módulos oficiales + ingeniería práctica local). Precisamente porque he utilizado ambas herramientas a diario durante meses como entorno principal en repositorios reales, la pregunta más repetida que recibo ha pasado de «cómo instalarlo» a otra mucho más concreta:
+**Respuesta rápida**: elige **Google Antigravity (AGY)** si priorizas automatización larga en sandbox de SO, orquestación multi-agente (`/swarm`, `run_workflow`) y SDK de Python; elige **Claude Code** si buscas refactorizaciones profundas en terminal minimalista y CI/CD con `claude-code-action`; o combina ambos en el mismo repositorio compartiendo una única fuente de verdad (SSOT).
 
-> **Entre Google Antigravity y Claude Code, ¿cuál conviene elegir? Si ya tengo todo configurado en uno, ¿merece la pena migrar, o es mejor usar los dos a la vez?**
+Tras usar a diario tanto **Claude Code** (43 entregas en este blog) como **Google Antigravity (AGY)** (21 entregas prácticas) en repositorios reales, esta guía evita el ruido promocional y baja a tres resultados accionables:
 
-Este artículo no repite folletos oficiales ni busca declarar un ganador absoluto por polémica. Parte de la experiencia real al **programar a diario, mantener proyectos y ejecutar automatizaciones de larga duración**, para aclarar tres cuestiones concretas:
-
-1. **Comparativa técnica verificada en 8 dimensiones clave de ingeniería** (sacando a la luz las diferencias de diseño interno que los mensajes promocionales suelen ocultar);
-2. **Árbol de decisión por escenario** (cuándo AGY fluye mejor, cuándo Claude Code resulta más sólido y en qué casos combinar ambos ofrece el mayor retorno);
-3. **Arquitectura de coexistencia sin conflictos en un único repositorio** (cómo consolidar `AGENTS.md` + `CLAUDE.md`, Skills, MCP y Hooks en una única fuente de verdad para evitar mantener dos configuraciones que acaban divergiendo).
+1. **Comparativa técnica verificada en 8 dimensiones de ingeniería**: producto, presupuesto de `AGENTS.md`/`CLAUDE.md`, Skills, Hooks (`overwrite`), multi-agente, tareas programadas, sandbox y SDK.
+2. **Árbol de decisión por escenario**: cuándo conviene AGY, cuándo rinde más Claude Code y en qué punto pasar a uso dual por cuota y revisión cruzada.
+3. **Arquitectura de coexistencia sin conflictos (SSOT)**: cómo unificar reglas, Skills, MCP y Hooks en un solo repo sin duplicar ni desincronizar configuraciones.
 
 <!-- more -->
 

@@ -134,10 +134,10 @@
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/ — 权限引擎、OS 终端沙盒与企业策略治理
   - Summary: Deep dive into Google Antigravity's Deny > Ask > Allow permission rule tree, four execution presets, real-world OS terminal sandbox pitfalls across Linux/macOS/Windows, and enterprise governance via Gemini Enterprise and MDM-deployed admin_settings.json.
-- **Google Antigravity Python SDK & Complete Claude Code Migration Guide** (2026-11-28)
+- **Google Antigravity Python SDK & Claude Code Migration Guide** (2026-11-28)
   - EN: https://hippo0913.com/en/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/
   - ZH: https://hippo0913.com/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/ — Python SDK 二次开发与 Claude Code 完整迁移对照
-  - Summary: Build with the official google-antigravity Python SDK (async sessions, CapabilitiesConfig permissions, streaming tool calls) and migrate MCP servers, Skills, Subagents, and rules from Claude Code, Cursor, Codex, or Gemini CLI with reversible rollback.
+  - Summary: Use the google-antigravity Python SDK (async Agent, CapabilitiesConfig, typed tool_calls) and migrate MCP, Skills & rules from Claude Code with rollback.
 
 ## Claude Code in Practice (12)
 

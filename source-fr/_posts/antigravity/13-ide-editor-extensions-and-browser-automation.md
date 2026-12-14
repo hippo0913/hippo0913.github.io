@@ -1,5 +1,5 @@
 ---
-title: "Antigravity IDE, extensions pour éditeurs majeurs et automatisation navigateur"
+title: "Google Antigravity IDE, agy acp et /browser : guide complet"
 date: 2026-11-28 19:40:00
 updated: 2026-11-28 19:40:00
 tags:
@@ -10,19 +10,17 @@ categories:
   - Guide Pratique Antigravity
 series: antigravity
 series_index: 13
-description: "Décryptage des trois modes d'interaction d'Antigravity IDE (Tab / Inline / Agent), de l'intégration dans VS Code, JetBrains, Zed ou Xcode via le protocole agy acp, et de la validation en boucle fermée dans un vrai navigateur avec /browser et Chrome DevTools MCP."
+description: "Guide Google Antigravity IDE (Tab, Ctrl+I, Agent), protocole agy acp (VS Code, JetBrains, Zed) et boucle navigateur via /browser et Chrome DevTools MCP."
 cover: /img/antigravity/13-ide-browser-cover.webp
 ---
 
-Pour coder au quotidien, une ligne de commande et une application de bureau autonome ne suffisent pas toujours. Lorsque vous modifiez du code métier, vous passez l'essentiel de votre temps les yeux rivés sur votre éditeur — à accepter une complétion en ligne, à inspecter un diff rouge/vert directement dans le fichier et à corriger au vol une erreur soulignée par le compilateur. Et dès que vous touchez à une page front-end ou à un article de blog, il faut encore ouvrir un vrai navigateur pour vérifier la mise en page, le chargement des images et l'absence d'erreurs dans la console.
+**Google Antigravity (AGY)** relie l'édition de code et la validation dans un vrai navigateur à travers trois briques indépendantes, toutes adossées au même socle `.agents/` et vérifiées en local sur `agy v1.5.19` :
 
-Antigravity découpe ces deux maillons — éditeur et navigateur — en trois briques librement combinables :
+- **Antigravity IDE** : un éditeur autonome basé sur VS Code offrant trois modes complémentaires — **Tab** (complétion multi-lignes), **Inline Command** (`Cmd+I` / `Ctrl+I`) et **Agent / Planning Mode** ;
+- **Extensions d'éditeurs + protocole `agy acp`** : branchez directement le moteur d'Agent (Rules, Skills, MCP et sandbox inclus) dans **VS Code, JetBrains, Zed ou Xcode** sans migrer d'éditeur ;
+- **Automatisation navigateur (`/browser` et Chrome DevTools MCP)** : fermez la boucle « éditer → builder → vérifier DOM, console et captures dans Chrome → corriger automatiquement ».
 
-- **Antigravity IDE** : un IDE autonome AI-first basé sur VS Code, qui réunit sur un même canevas d'édition la complétion passive, les instructions ciblées et l'agent collaboratif ;
-- **Extensions d'éditeurs majeurs + protocole `agy acp`** : si vous ne souhaitez pas quitter le VS Code, JetBrains ou Zed que vous utilisez depuis des années, le protocole ACP branche exactement les mêmes capacités d'Agent dans votre éditeur actuel ;
-- **Validation automatisée par navigateur** : grâce à la commande intégrée `/browser` ou à Chrome DevTools MCP, vous reliez « coder et builder → ouvrir un vrai navigateur pour contrôler DOM / console / captures d'écran → corriger automatiquement les anomalies » en une véritable boucle fermée.
-
-En croisant le manuel officiel `ide` et des essais réels réalisés en local avec `agy v1.5.19`, cet article explique comment choisir, connecter et fiabiliser ces trois volets sans tomber dans les pièges classiques.
+Ce guide détaille les options `agy acp` vérifiées en local, la configuration éditeur par éditeur et les garde-fous pour fiabiliser les tests navigateur.
 
 <!-- more -->
 

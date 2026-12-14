@@ -1,5 +1,5 @@
 ---
-title: "Google Antigravity Python SDK & Complete Claude Code Migration Guide"
+title: "Google Antigravity Python SDK & Claude Code Migration Guide"
 date: 2026-11-28 20:00:00
 updated: 2026-11-28 20:00:00
 tags:
@@ -10,13 +10,14 @@ categories:
   - Antigravity
 series: antigravity
 series_index: 15
-description: "Build with the official google-antigravity Python SDK (async sessions, CapabilitiesConfig permissions, streaming tool calls) and migrate MCP servers, Skills, Subagents, and rules from Claude Code, Cursor, Codex, or Gemini CLI with reversible rollback."
+description: "Use the google-antigravity Python SDK (async Agent, CapabilitiesConfig, typed tool_calls) and migrate MCP, Skills & rules from Claude Code with rollback."
 cover: /img/antigravity/15-sdk-migration-cover.webp
 ---
 
-The previous 14 parts covered Google Antigravity (AGY) as a daily CLI tool and a team customization platform. This closing installment tackles two practical engineering questions: first, how to use the official Python SDK when `agy -p` in shell scripts falls short and you need to embed an Agent directly inside a Python service or automated evaluation suite; second, how to migrate an existing setup of MCP servers, Skills, Subagents, and rules from Claude Code, Cursor, Codex, or Gemini CLI in one pass—with clean, zero-residue rollback at any time.
+Need to embed **Google Antigravity (AGY)** inside a Python service or migrate an existing **Claude Code / Cursor / Codex / Gemini CLI** setup without breaking your repo? This guide covers both workflows end-to-end:
 
-Every detail below has been verified directly against the official `sdk.md` reference and the built-in `migrate-agent-settings` Skill. Let's get straight into the working patterns and edge cases that actually bite in practice.
+1. **`google-antigravity` Python SDK**: installing the official PyPI wheel (`pip install google-antigravity`), enforcing read-only-by-default permissions with `CapabilitiesConfig`, and streaming typed `thoughts` and `tool_calls` for CI audits and eval harnesses.
+2. **Reversible 4-step migration**: mapping `CLAUDE.md`, MCP servers, Skills, Subagents, and Hooks into `.agents/` via `migrate-agent-settings`—with clean, zero-residue rollback verified against the official `sdk.md` reference.
 
 <!-- more -->
 

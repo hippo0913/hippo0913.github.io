@@ -771,8 +771,8 @@ site_verification:
     content: 78713f7bf690f17e755f10bee9f1a42005f23ec7
   - name: yandex-verification
     content: e16fd3d49c0c5a20
-  # - name: baidu-site-verification
-  #   content: xxxxxxx
+  - name: baidu-site-verification
+    content: codeva-blL8Ztyifg
 
 # --------------------------------------
 # Beautify / Effect
