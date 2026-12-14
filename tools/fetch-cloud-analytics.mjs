@@ -714,9 +714,10 @@ async function main() {
 
   // 1. Google Search Console + GA4
   if (googleSaRaw) {
+    let sa = null;
     let token = '';
     try {
-      const sa = parseServiceAccount(googleSaRaw);
+      sa = parseServiceAccount(googleSaRaw);
       token = await getGoogleAccessToken(sa, [
         'https://www.googleapis.com/auth/webmasters.readonly',
         'https://www.googleapis.com/auth/analytics.readonly',
@@ -728,7 +729,22 @@ async function main() {
 
     if (token) {
       try {
-        const gsc = await collectGsc(token, gscSiteUrl, snapshot.gsc);
+        let gsc;
+        try {
+          gsc = await collectGsc(token, gscSiteUrl, snapshot.gsc);
+        } catch (firstErr) {
+          if (sa && /HTTP 403\b/.test(firstErr.message)) {
+            const writeToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/webmasters']);
+            await fetchJson(
+              `https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(gscSiteUrl)}`,
+              { method: 'PUT', headers: { Authorization: `Bearer ${writeToken}` } }
+            );
+            console.log(`[cloud-stats] Registered verified GSC property for service account: ${gscSiteUrl}`);
+            gsc = await collectGsc(token, gscSiteUrl, snapshot.gsc);
+          } else {
+            throw firstErr;
+          }
+        }
         snapshot.gsc = gsc;
         cloudSources.gsc = stamp;
         summary.updated.push(`gsc(imp=${gsc.totalImpressions},clk=${gsc.totalClicks},idx=${gsc.indexedPages})`);
