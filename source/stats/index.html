@@ -4,47 +4,46 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>hippo0913.com · 博客数据统计看板</title>
+<title>hippo0913.com · 博客增长与运营看板</title>
 <style>
   :root {
     --bg: #09090b;
-    --surface: rgba(24, 24, 27, 0.8);
-    --surface-solid: #111114;
+    --surface: #111114;
+    --surface-2: rgba(24, 24, 27, 0.85);
     --border: rgba(255, 255, 255, 0.085);
-    --border-strong: rgba(255, 255, 255, 0.17);
+    --border-strong: rgba(255, 255, 255, 0.16);
     --text: #fafafa;
     --text-2: #d4d4d8;
     --muted: #a1a1aa;
     --dim: #71717a;
     --sky: #38bdf8;
-    --sky-soft: rgba(56, 189, 248, 0.14);
+    --sky-soft: rgba(56, 189, 248, 0.12);
     --sky-border: rgba(56, 189, 248, 0.3);
-    --indigo: #818cf8;
     --green: #4ade80;
-    --green-soft: rgba(34, 197, 94, 0.13);
+    --green-soft: rgba(34, 197, 94, 0.12);
     --green-border: rgba(34, 197, 94, 0.28);
     --amber: #fbbf24;
-    --amber-soft: rgba(245, 158, 11, 0.13);
-    --amber-border: rgba(245, 158, 11, 0.28);
+    --amber-soft: rgba(245, 158, 11, 0.12);
+    --amber-border: rgba(245, 158, 11, 0.3);
     --violet: #a78bfa;
-    --violet-soft: rgba(167, 139, 250, 0.14);
+    --violet-soft: rgba(167, 139, 250, 0.12);
     --violet-border: rgba(167, 139, 250, 0.3);
-    --rose: #fb7185;
-    --radius: 12px;
+    --teal: #2dd4bf;
+    --teal-soft: rgba(45, 212, 191, 0.12);
+    --teal-border: rgba(45, 212, 191, 0.28);
+    --radius: 14px;
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { color-scheme: dark; }
   body {
     background: var(--bg);
-    background-image:
-      radial-gradient(ellipse 80% 42% at 50% -12%, rgba(56, 189, 248, 0.13), transparent 70%),
-      radial-gradient(ellipse 45% 30% at 88% 0%, rgba(167, 139, 250, 0.075), transparent 65%);
+    background-image: radial-gradient(ellipse 75% 38% at 50% -10%, rgba(56, 189, 248, 0.11), transparent 70%);
     background-attachment: fixed;
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     font-size: 14px;
-    line-height: 1.55;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     min-height: 100vh;
   }
@@ -52,661 +51,261 @@
   button, input, select { font-family: inherit; }
   .num { font-variant-numeric: tabular-nums; }
 
-  .wrap {
-    max-width: 1220px;
-    margin: 0 auto;
-    padding: 24px 20px 64px;
-  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 20px 72px; }
 
-  /* ===== Top Header ===== */
+  /* Header */
   .topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 14px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+    padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .pulse {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: #22c55e; box-shadow: 0 0 10px #22c55e; flex-shrink: 0;
-  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .pulse { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 10px #22c55e; }
   .brand h1 { font-size: 18px; font-weight: 650; letter-spacing: -0.02em; }
-  .brand-sep { color: var(--dim); font-weight: 400; }
-  .brand-sub { font-size: 14px; color: var(--muted); font-weight: 450; }
+  .brand-sep { color: var(--dim); font-weight: 400; margin: 0 4px; }
+  .brand-sub { font-size: 13.5px; color: var(--muted); font-weight: 450; }
   .top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .meta-pill {
+  .pill {
     font-size: 12px; color: var(--muted);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border);
     border-radius: 999px; padding: 5px 12px;
   }
-  .home-link {
-    font-size: 12px; color: var(--muted); padding: 5px 11px;
-    border-radius: 999px; border: 1px solid var(--border);
-    transition: all 0.15s;
-  }
-  .home-link:hover { color: var(--text); border-color: var(--border-strong); }
+  .pill.warn { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-border); }
+  .pill-link:hover { color: #fff; border-color: var(--border-strong); }
 
-  /* ===== Top 4 Tabs ===== */
+  /* 5-Tab Nav */
   .nav-bar {
     display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 12px; margin-bottom: 18px;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 22px;
   }
   .tabs {
     display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
-    border-radius: 10px; background: rgba(24, 24, 27, 0.88);
-    border: 1px solid var(--border);
+    border-radius: 11px; background: var(--surface); border: 1px solid var(--border);
   }
   .tab-btn {
     border: none; background: transparent; color: var(--muted);
-    font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: 7px;
-    cursor: pointer; transition: all 0.15s;
-    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13.5px; font-weight: 500; padding: 8px 15px; border-radius: 8px;
+    cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 7px;
   }
-  .tab-btn:hover { color: var(--text); }
-  .tab-btn.active {
-    background: rgba(255, 255, 255, 0.1); color: #fff; font-weight: 600;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  }
-  .tab-count {
-    font-size: 11px; padding: 1px 6px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07); color: var(--muted);
-  }
-  .tab-btn.active .tab-count { background: var(--sky-soft); color: var(--sky); }
-  .period-note { font-size: 12px; color: var(--dim); }
+  .tab-btn:hover { color: #fff; }
+  .tab-btn.active { background: rgba(255, 255, 255, 0.11); color: #fff; font-weight: 650; }
+  .tab-badge { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: var(--muted); }
+  .tab-btn.active .tab-badge { background: var(--sky-soft); color: var(--sky); }
+  .nav-hint { font-size: 12px; color: var(--dim); }
 
-  /* ===== Cards & Grids ===== */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px 20px;
-    min-width: 0;
-    transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
-  }
-  .card:hover { border-color: rgba(255, 255, 255, 0.13); }
-  .card-head {
-    display: flex; align-items: flex-start; justify-content: space-between;
-    gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
-  }
-  .card-title { font-size: 14px; font-weight: 600; color: #e4e4e7; letter-spacing: -0.01em; }
-  .card-sub { font-size: 12px; color: var(--dim); margin-top: 2px; }
-  .link-more {
-    font-size: 12px; color: var(--sky); cursor: pointer;
-    background: none; border: none; padding: 2px 4px;
-  }
-  .link-more:hover { text-decoration: underline; }
-
+  /* Badges */
   .tag {
-    display: inline-flex; align-items: center; gap: 4px;
-    font-size: 11px; font-weight: 600; padding: 2px 8px;
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 600; padding: 3px 9px;
     border-radius: 999px; border: 1px solid var(--sky-border);
     background: var(--sky-soft); color: var(--sky); white-space: nowrap;
   }
   .tag.green { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
   .tag.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
   .tag.violet { background: var(--violet-soft); color: var(--violet); border-color: var(--violet-border); }
+  .tag.teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
   .tag.neutral { background: rgba(255, 255, 255, 0.05); color: var(--muted); border-color: var(--border); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
 
-  /* ===== Interactive KPI Cards (Linked to Main Chart) ===== */
-  .kpi-grid {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px; margin-bottom: 16px;
+  /* Card Base */
+  .card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 22px; min-width: 0;
   }
-  .kpi-card {
-    position: relative;
-    text-align: left;
-    cursor: pointer;
-    overflow: hidden;
+  .section-gap { margin-bottom: 18px; }
+  .card-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
   }
-  .kpi-card::after {
-    content: "";
-    position: absolute;
-    left: 14px; right: 14px; bottom: 0; height: 2px;
-    border-radius: 2px;
-    background: transparent;
-    transition: background 0.18s, box-shadow 0.18s;
-  }
-  .kpi-card.active {
-    border-color: var(--sky-border);
-    background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), rgba(24, 24, 27, 0.88));
-    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.14), 0 10px 28px rgba(0, 0, 0, 0.35);
-  }
-  .kpi-card.active::after {
-    background: var(--sky);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
-  }
-  .kpi-top {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 8px; font-size: 12px; color: var(--muted);
-  }
-  .kpi-card.active .kpi-top > span:first-child { color: #e4e4e7; font-weight: 600; }
-  .kpi-val {
-    font-size: 29px; font-weight: 700; letter-spacing: -0.03em;
-    color: #fff; margin: 7px 0 4px; line-height: 1.15;
-  }
-  .kpi-sub { font-size: 12px; color: var(--dim); line-height: 1.45; }
-  .kpi-foot {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-top: 9px; font-size: 11px; color: var(--dim);
-  }
-  .kpi-card.active .kpi-foot { color: var(--sky); }
-  .kpi-split {
-    display: flex; height: 4px; border-radius: 99px; overflow: hidden;
-    background: rgba(255, 255, 255, 0.07); margin-top: 9px; gap: 2px;
-  }
-  .kpi-split span { display: block; height: 100%; border-radius: 99px; }
+  .card-title { font-size: 15.5px; font-weight: 650; color: #fff; letter-spacing: -0.01em; }
+  .card-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
 
-  /* ===== Grids ===== */
-  .grid-2-wide {
-    display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
-    gap: 14px; margin-bottom: 16px;
+  /* Hero Executive Summary Banner */
+  .hero-checkup {
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(24, 24, 27, 0.92) 55%, rgba(167, 139, 250, 0.08));
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px; padding: 22px 24px; margin-bottom: 18px;
+    display: grid; grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr); gap: 22px; align-items: center;
   }
-  .grid-2 {
-    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px; margin-bottom: 16px;
+  .hero-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .hero-headline { font-size: 18.5px; font-weight: 700; color: #fff; line-height: 1.4; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .hero-summary { font-size: 13.5px; color: var(--text-2); line-height: 1.7; }
+  .hero-summary strong { color: #fff; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .hs-box {
+    background: rgba(9, 9, 11, 0.65); border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px; padding: 14px 13px; text-align: left;
   }
-  .grid-4 {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px; margin-bottom: 16px;
-  }
-  .grid-3 {
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px; margin-bottom: 16px;
-  }
+  .hs-k { font-size: 11.5px; color: var(--muted); }
+  .hs-v { font-size: 24px; font-weight: 750; color: #fff; margin: 4px 0 2px; line-height: 1.15; }
+  .hs-s { font-size: 11px; color: var(--dim); line-height: 1.4; }
 
-  /* ===== Controls & Series Chips ===== */
-  .controls-row {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  /* 4-Stage Growth Funnel */
+  .funnel-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .funnel-step {
+    background: rgba(255, 255, 255, 0.022); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px; cursor: pointer;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    transition: all 0.16s; text-align: left;
   }
+  .funnel-step:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.04); transform: translateY(-1px); }
+  .funnel-step.bottleneck {
+    border-color: var(--amber-border);
+    background: linear-gradient(180deg, rgba(251, 191, 36, 0.075), rgba(24, 24, 27, 0.72));
+  }
+  .fs-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .fs-num { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+  .fs-val { font-size: 21px; font-weight: 750; color: #fff; line-height: 1.25; }
+  .fs-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .fs-human {
+    font-size: 12px; color: var(--text-2); line-height: 1.55;
+    padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .fs-foot { font-size: 11.5px; color: var(--sky); font-weight: 550; }
+
+  /* Priority Actions */
+  .actions-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .act-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 17px 18px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .act-card.priority { border-color: rgba(251, 191, 36, 0.34); background: linear-gradient(180deg, rgba(251, 191, 36, 0.05), var(--surface)); }
+  .act-title { font-size: 14.5px; font-weight: 650; color: #fff; line-height: 1.45; margin-top: 8px; }
+  .act-why { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-top: 6px; }
+  .act-why strong { color: var(--text-2); }
+  .act-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.06); flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.06);
+    color: #fff; cursor: pointer; transition: all 0.15s;
+  }
+  .btn:hover { border-color: var(--sky-border); background: var(--sky-soft); color: var(--sky); }
+  .btn.primary { background: #fafafa; color: #09090b; border-color: #fafafa; }
+  .btn.primary:hover { background: #e4e4e7; color: #09090b; }
+  .btn.ok { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+
+  /* Segmented Control */
   .seg-group {
     display: inline-flex; gap: 3px; padding: 3px;
-    border-radius: 8px; background: rgba(255, 255, 255, 0.04);
-    border: 1px solid var(--border);
+    border-radius: 9px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
   }
   .seg-btn {
     border: none; background: transparent; color: var(--muted);
-    font-size: 11.5px; font-weight: 500; padding: 4px 10px;
-    border-radius: 6px; cursor: pointer; transition: all 0.15s;
+    font-size: 12px; font-weight: 500; padding: 5px 11px; border-radius: 6px;
+    cursor: pointer; transition: all 0.15s;
   }
-  .seg-btn:hover { color: var(--text); }
-  .seg-btn.active {
-    background: rgba(56, 189, 248, 0.17); color: var(--sky); font-weight: 600;
-  }
-  .series-toggles {
-    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
-    margin-bottom: 10px;
-  }
-  .metric-chip {
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 10px; border-radius: 999px;
-    font-size: 11.5px; font-weight: 500;
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.025);
-    color: var(--dim); cursor: pointer;
-    transition: all 0.15s;
-  }
-  .metric-chip:hover { border-color: var(--border-strong); color: var(--text-2); }
-  .metric-chip.active {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(255, 255, 255, 0.22);
-  }
-  .chip-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .chip-dash { width: 12px; height: 0; border-top: 2px dashed currentColor; flex-shrink: 0; }
+  .seg-btn:hover { color: #fff; }
+  .seg-btn.active { background: rgba(56, 189, 248, 0.18); color: var(--sky); font-weight: 650; }
 
-  /* ===== Interactive Chart Box & Floating Tooltip ===== */
+  /* Trend Chart */
   .chart-box { position: relative; width: 100%; }
-  .chart-box svg { width: 100%; height: auto; display: block; user-select: none; }
+  .chart-box svg { width: 100%; height: auto; display: block; }
   .chart-tip {
     position: absolute; pointer-events: none; display: none;
-    background: rgba(9, 9, 11, 0.96);
-    border: 1px solid var(--border-strong);
-    border-radius: 10px; padding: 10px 12px;
-    font-size: 12px; color: var(--text);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62);
-    z-index: 30; min-width: 175px; max-width: 280px;
-    backdrop-filter: blur(8px);
+    background: rgba(9, 9, 11, 0.96); border: 1px solid var(--border-strong);
+    border-radius: 10px; padding: 10px 12px; font-size: 12px; color: #fff;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); z-index: 20; min-width: 175px;
   }
-  .tip-head {
-    font-weight: 650; color: #fff; margin-bottom: 6px;
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 5px;
+  .chart-takeaway {
+    margin-top: 10px; padding: 10px 14px; border-radius: 9px;
+    background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 12.5px; color: var(--text-2);
   }
-  .tip-row {
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 12px; margin-top: 3px; color: var(--text-2);
-  }
-  .tip-k { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); }
-  .tip-v { font-weight: 650; color: #fff; }
-  .pinned-strip {
-    margin-top: 10px;
-    padding: 9px 13px;
-    border-radius: 9px;
-    background: rgba(56, 189, 248, 0.07);
-    border: 1px solid var(--sky-border);
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-size: 12px;
-  }
-  .pinned-strip.show { display: flex; }
-  .pinned-clear {
-    background: none; border: 1px solid var(--border); color: var(--muted);
-    border-radius: 6px; padding: 2px 8px; font-size: 11px; cursor: pointer;
-  }
-  .pinned-clear:hover { color: #fff; border-color: var(--border-strong); }
 
-  /* ===== Donut + List Layout ===== */
-  .donut-panel {
-    display: grid;
-    grid-template-columns: 164px minmax(0, 1fr);
-    gap: 14px;
-    align-items: center;
-  }
-  .donut-wrap {
-    position: relative;
-    width: 164px;
-    height: 164px;
-    margin: 0 auto;
-  }
-  .donut-wrap svg { width: 100%; height: 100%; display: block; }
-  .donut-slice {
-    cursor: pointer;
-    transition: opacity 0.16s, stroke-width 0.16s, filter 0.16s;
-  }
-  .donut-center {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    pointer-events: none;
-    text-align: center;
-    padding: 16px;
-  }
-  .dc-val { font-size: 20px; font-weight: 750; color: #fff; line-height: 1.15; }
-  .dc-lbl {
-    font-size: 11px; color: var(--muted); margin-top: 3px;
-    max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-  }
-  .dc-pct { font-size: 11px; color: var(--sky); font-weight: 600; margin-top: 1px; }
+  /* Grids & Boxes */
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .grid-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 
-  /* ===== Filter Chip Bar ===== */
-  .active-filter-bar {
-    display: none;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 10px;
-    padding: 6px 10px;
-    border-radius: 8px;
-    background: var(--sky-soft);
-    border: 1px solid var(--sky-border);
-    font-size: 12px;
-    color: var(--sky);
+  .se-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 17px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
   }
-  .active-filter-bar.show { display: inline-flex; }
-  .active-filter-bar button {
-    background: none; border: none; color: #fff; cursor: pointer;
-    font-size: 12px; padding: 0 4px; opacity: 0.8;
-  }
-  .active-filter-bar button:hover { opacity: 1; }
+  .se-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .se-name { font-size: 15px; font-weight: 650; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .se-big { font-size: 20px; font-weight: 750; color: #fff; line-height: 1.25; }
+  .se-sub { font-size: 12px; color: var(--muted); }
+  .se-plain { font-size: 12px; color: var(--text-2); line-height: 1.55; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+  .se-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--dim); }
+  .se-foot a { color: var(--sky); }
+  .se-foot a:hover { text-decoration: underline; }
 
-  /* ===== Inline Bar Rows ===== */
-  .bar-list { display: flex; flex-direction: column; gap: 7px; }
+  /* Bar Lists */
+  .bar-list { display: flex; flex-direction: column; gap: 8px; }
   .bar-row {
-    position: relative;
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 12px; padding: 8px 11px; border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.055);
-    background: rgba(255, 255, 255, 0.018);
+    position: relative; display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 10px 13px; border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.06); background: rgba(255, 255, 255, 0.02);
     overflow: hidden; min-width: 0;
-    transition: border-color 0.15s, background 0.15s;
   }
-  .bar-row.interactive { cursor: pointer; }
-  .bar-row:hover, .bar-row.hl {
-    border-color: rgba(56, 189, 248, 0.38);
-    background: rgba(56, 189, 248, 0.06);
-  }
-  .bar-fill {
-    position: absolute; left: 0; top: 0; bottom: 0;
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(56, 189, 248, 0.03));
-    z-index: 0; pointer-events: none;
-  }
-  .bar-fill.green { background: linear-gradient(90deg, rgba(74, 222, 128, 0.17), rgba(74, 222, 128, 0.03)); }
-  .bar-fill.violet { background: linear-gradient(90deg, rgba(167, 139, 250, 0.18), rgba(167, 139, 250, 0.03)); }
-  .bar-fill.amber { background: linear-gradient(90deg, rgba(251, 191, 36, 0.16), rgba(251, 191, 36, 0.03)); }
+  .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(56, 189, 248, 0.02)); pointer-events: none; }
+  .bar-fill.green { background: linear-gradient(90deg, rgba(74, 222, 128, 0.16), rgba(74, 222, 128, 0.02)); }
+  .bar-fill.violet { background: linear-gradient(90deg, rgba(167, 139, 250, 0.16), rgba(167, 139, 250, 0.02)); }
   .bar-left { position: relative; z-index: 1; min-width: 0; flex: 1; }
-  .bar-title {
-    font-size: 12.8px; font-weight: 500; color: var(--text);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block;
-  }
+  .bar-title { font-size: 13.5px; font-weight: 550; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
   .bar-title:hover { color: var(--sky); }
-  .bar-meta {
-    font-size: 11px; color: var(--dim); margin-top: 2px;
-    display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
-  }
+  .bar-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .bar-right { position: relative; z-index: 1; text-align: right; flex-shrink: 0; }
-  .bar-val { font-size: 13px; font-weight: 650; color: #fff; }
-  .bar-sub { font-size: 11px; color: var(--dim); }
+  .bar-val { font-size: 13.5px; font-weight: 700; color: #fff; }
+  .bar-sub { font-size: 11.5px; color: var(--muted); }
 
-  /* ===== Content Diagnosis Master-Detail Workspace (Linear / Raycast Style) ===== */
-  .md-toolbar {
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
-  }
-  .bucket-tabs {
-    display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
-    border-radius: 10px; background: rgba(9, 9, 11, 0.72); border: 1px solid var(--border);
-  }
-  .btab {
-    border: none; background: transparent; color: var(--muted);
-    font-size: 12.5px; font-weight: 500; padding: 6px 13px; border-radius: 7px;
-    cursor: pointer; transition: all 0.15s;
-    display: inline-flex; align-items: center; gap: 7px;
-  }
-  .btab:hover { color: #fff; }
-  .btab.active { background: rgba(255, 255, 255, 0.1); color: #fff; font-weight: 600; }
-  .btab-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-  .btab-cnt {
-    font-size: 11px; padding: 1px 6px; border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07); color: var(--muted);
-  }
-  .btab.active .btab-cnt { background: var(--sky-soft); color: var(--sky); }
-
-  .md-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-    gap: 16px;
-    align-items: start;
-  }
-  .md-list {
-    display: flex; flex-direction: column; gap: 6px;
-    max-height: 492px; overflow-y: auto; padding-right: 4px;
-  }
-  .md-list::-webkit-scrollbar { width: 5px; }
-  .md-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 99px; }
-  .md-row {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    padding: 10px 13px; border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(255, 255, 255, 0.02);
-    cursor: pointer; transition: all 0.14s;
-  }
-  .md-row:hover { border-color: rgba(255, 255, 255, 0.16); background: rgba(255, 255, 255, 0.04); }
-  .md-row.active {
-    border-color: var(--sky-border);
-    background: linear-gradient(90deg, rgba(56, 189, 248, 0.13), rgba(56, 189, 248, 0.03));
-    box-shadow: inset 3px 0 0 var(--sky);
-  }
-  .md-row.same-hl, .bar-row.same-hl {
-    border-color: rgba(56, 189, 248, 0.58) !important;
-    background: rgba(56, 189, 248, 0.1) !important;
-    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.22);
-  }
-  .md-row-left { min-width: 0; flex: 1; }
-  .md-row-title {
-    font-size: 13px; font-weight: 550; color: #fff;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .md-row-sub {
-    font-size: 11.5px; color: var(--dim); margin-top: 2px;
-    display: flex; align-items: center; flex-wrap: wrap; gap: 7px;
-  }
-  .kbd-hint {
-    font-size: 11px; color: var(--dim); margin-top: 10px;
-    display: flex; align-items: center; gap: 6px;
-  }
-  kbd {
-    font-size: 10.5px; padding: 1px 5px; border-radius: 4px;
-    background: rgba(255, 255, 255, 0.07); border: 1px solid var(--border); color: var(--text-2);
-  }
-
-  .md-inspector {
-    background: var(--surface-solid);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    min-height: 460px;
-    display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .insp-head {
-    display: flex; flex-direction: column; gap: 8px;
-    padding-bottom: 14px; border-bottom: 1px solid var(--border);
-  }
-  .insp-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .insp-title { font-size: 15.5px; font-weight: 650; color: #fff; line-height: 1.45; }
-  .insp-kpis {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
-    margin: 14px 0;
-  }
-  .ik {
-    background: rgba(9, 9, 11, 0.65); border: 1px solid rgba(255, 255, 255, 0.07);
-    border-radius: 9px; padding: 8px 10px;
-  }
-  .ik-k { font-size: 10.5px; color: var(--dim); }
-  .ik-v { font-size: 15.5px; font-weight: 700; color: #fff; margin-top: 2px; }
-  .ch-bars { display: flex; flex-direction: column; gap: 9px; margin: 14px 0; }
-  .ch-bar-row { display: flex; flex-direction: column; gap: 4px; }
-  .ch-bar-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-2); }
-  .ch-bar-track { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); overflow: hidden; }
-  .ch-bar-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease; }
-  .advice-box {
-    padding: 11px 13px; border-radius: 10px;
-    background: rgba(56, 189, 248, 0.065);
-    border: 1px solid rgba(56, 189, 248, 0.22);
-    font-size: 12.5px; color: var(--text-2); line-height: 1.6;
-    margin: 14px 0;
-  }
-  .advice-box strong { color: var(--sky); font-weight: 600; }
-  .insp-actions {
-    display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-    padding-top: 12px; border-top: 1px solid var(--border);
-  }
-  .btn-link {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 12px; font-weight: 550; padding: 6px 12px; border-radius: 8px;
-    border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.05); color: #fff;
-    cursor: pointer; transition: all 0.15s;
-  }
-  .btn-link:hover { border-color: var(--sky-border); background: var(--sky-soft); color: var(--sky); }
-  .btn-link.primary { background: #fafafa; color: #09090b; border-color: #fafafa; font-weight: 650; }
-  .btn-link.primary:hover { background: #e4e4e7; color: #09090b; }
-  .btn-link.ok, .metric-chip.ok { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
-
-  /* ===== Series ROI Cards ===== */
-  .series-card {
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid var(--border); border-radius: 10px;
-    padding: 14px 15px; cursor: pointer; transition: all 0.15s;
-    display: flex; flex-direction: column; gap: 8px; min-width: 0;
-  }
-  .series-card:hover, .series-card.selected {
-    border-color: var(--sky-border); background: rgba(56, 189, 248, 0.06);
-  }
-  .series-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .series-name { font-size: 13.5px; font-weight: 650; color: #fff; display: flex; align-items: center; gap: 7px; }
-  .series-desc { font-size: 11.5px; color: var(--dim); }
-  .series-metrics {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-    padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06);
-  }
-  .sm-label { font-size: 11px; color: var(--dim); }
-  .sm-val { font-size: 15px; font-weight: 700; color: #fff; }
-  .series-top {
-    font-size: 11.5px; color: var(--muted);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-
-  /* ===== Insights ===== */
-  .insights-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .insight-item {
-    display: flex; gap: 10px; align-items: flex-start;
-    padding: 11px 13px; border-radius: 9px;
-    background: rgba(255, 255, 255, 0.02);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    font-size: 12.5px; color: var(--text-2); line-height: 1.55;
-  }
-  .insight-idx {
-    width: 20px; height: 20px; border-radius: 6px;
-    background: var(--sky-soft); color: var(--sky);
-    font-size: 11px; font-weight: 700; display: grid; place-items: center;
-    flex-shrink: 0; margin-top: 1px;
-  }
-
-  /* ===== Filter Bar & Tables ===== */
-  .filter-bar {
-    display: flex; align-items: center; justify-content: space-between;
-    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
-  }
-  .filter-inputs { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-  .input-dark, .select-dark {
-    background: #111114; border: 1px solid var(--border); border-radius: 8px;
-    color: var(--text); font-size: 12.5px; padding: 6px 11px; outline: none;
-  }
-  .input-dark:focus, .select-dark:focus { border-color: var(--sky-border); }
-  .input-dark { width: 220px; }
-  .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table.dt { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 720px; }
-  table.dt th {
-    text-align: left; font-size: 11.5px; font-weight: 600; color: var(--muted);
-    padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap;
-  }
-  table.dt th.r, table.dt td.r { text-align: right; }
-  table.dt td {
-    padding: 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    vertical-align: middle; color: var(--text-2);
-  }
-  table.dt tr:hover td { background: rgba(255, 255, 255, 0.025); }
-  .rank-badge {
-    display: inline-grid; place-items: center; width: 22px; height: 22px;
-    border-radius: 6px; font-size: 11px; font-weight: 700;
-    background: rgba(255, 255, 255, 0.06); color: var(--muted);
-  }
-  .rank-badge.top { background: var(--sky-soft); color: var(--sky); }
-  .art-title {
-    font-weight: 550; color: var(--text); display: block;
-    max-width: 380px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .art-title:hover { color: var(--sky); }
-  .art-links { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 11px; color: var(--dim); }
-  .mini-link {
-    padding: 1px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.045);
-    color: var(--muted); border: 1px solid rgba(255, 255, 255, 0.07);
-  }
-  .mini-link:hover { color: var(--sky); border-color: var(--sky-border); }
-
-  /* ===== Platforms / Events / Opps ===== */
-  .plat-card {
-    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0;
-  }
-  .plat-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .plat-name { font-size: 15px; font-weight: 650; color: #fff; }
   .prog-track { width: 100%; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
   .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #38bdf8, #818cf8); }
-  .plat-stats {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-    padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.06);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+  .series-pill {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 13px; cursor: pointer; transition: all 0.15s; text-align: left;
   }
-  .plat-k { font-size: 11px; color: var(--dim); }
-  .plat-v { font-size: 16px; font-weight: 700; color: #fff; }
-  .plat-latest { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .plat-latest a:hover { color: var(--sky); text-decoration: underline; }
-  .event-card {
-    background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border);
-    border-radius: 10px; padding: 13px 15px;
+  .series-pill:hover, .series-pill.active { border-color: var(--sky-border); background: rgba(56, 189, 248, 0.08); }
+  .sp-name { font-size: 12.5px; font-weight: 650; color: #fff; display: flex; align-items: center; gap: 6px; }
+  .sp-val { font-size: 17px; font-weight: 750; color: #fff; margin-top: 5px; }
+  .sp-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .input-dark {
+    background: #111114; border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); font-size: 12.5px; padding: 6px 11px; outline: none; width: 220px;
   }
-  .event-name { font-size: 12px; color: var(--muted); }
-  .event-val { font-size: 24px; font-weight: 700; color: #fff; margin: 4px 0 2px; }
-  .event-hint { font-size: 11.5px; color: var(--dim); }
-  .opp-item {
-    padding: 11px 12px; border-radius: 9px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(255, 255, 255, 0.018);
-    display: flex; flex-direction: column; gap: 5px;
+  .input-dark:focus { border-color: var(--sky-border); }
+  .table-wrap { width: 100%; overflow-x: auto; }
+  table.dt { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 680px; }
+  table.dt th { text-align: left; font-size: 11.5px; font-weight: 600; color: var(--muted); padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  table.dt th.r, table.dt td.r { text-align: right; }
+  table.dt td { padding: 11px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: var(--text-2); vertical-align: middle; }
+  table.dt tr:hover td { background: rgba(255, 255, 255, 0.025); }
+
+  .exp-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 15px 17px; display: flex; flex-direction: column; gap: 10px;
   }
-  .opp-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .opp-title { font-size: 13px; font-weight: 550; color: #fff; }
-  .opp-title:hover { color: var(--sky); }
-  .opp-advice { font-size: 12px; color: var(--muted); line-height: 1.5; }
-  .empty-state { text-align: center; padding: 36px 20px; color: var(--dim); font-size: 13px; }
-  /* ===== Ops Ledger ===== */
-  .ops-banner {
-    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
-    padding: 12px 14px; border-radius: 10px; margin-bottom: 14px;
-    background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.18);
-    font-size: 12.5px; color: var(--text-2); line-height: 1.55;
-  }
-  .ops-banner strong { color: #fff; }
-  .ops-list { display: flex; flex-direction: column; gap: 10px; }
-  .ops-row {
-    padding: 12px 14px; border-radius: 10px;
-    background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06);
-    display: flex; flex-direction: column; gap: 8px;
-  }
-  .ops-row-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .ops-row-title { font-size: 13.5px; font-weight: 600; color: #fff; }
-  .ops-row-title:hover { color: var(--sky); }
-  .ops-row-badges { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .ops-diff {
+  .exp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .exp-title { font-size: 14px; font-weight: 650; color: #fff; }
+  .exp-title:hover { color: var(--sky); }
+  .exp-diff {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
-    padding: 9px 11px; border-radius: 8px; background: rgba(0, 0, 0, 0.24);
-    font-size: 12px; color: var(--muted); line-height: 1.55;
+    padding: 10px 12px; border-radius: 9px; background: rgba(0, 0, 0, 0.28); font-size: 12px; color: var(--muted);
   }
-  .ops-diff b { color: var(--text); font-weight: 600; }
-  .ops-metrics { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-  .gh-repo-card {
-    background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); border-radius: 10px;
-    padding: 15px 16px; display: flex; flex-direction: column; gap: 11px; min-width: 0;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .gh-repo-card:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.032); }
-  .gh-repo-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .gh-repo-name {
-    font-size: 14px; font-weight: 650; color: #fff;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .gh-repo-name:hover { color: var(--sky); }
-  .gh-repo-role { font-size: 12px; color: var(--muted); line-height: 1.45; min-height: 34px; }
-  .gh-repo-foot {
-    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
-    font-size: 11.5px; color: var(--dim);
-  }
-  .gh-repo-links { display: flex; align-items: center; gap: 6px; }
-  @media (max-width: 720px) { .ops-diff { grid-template-columns: minmax(0, 1fr); } }
+  .exp-diff b { color: #fff; }
+
   .panel { display: none; }
   .panel.active { display: block; }
   .footer {
-    margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--border);
-    display: flex; justify-content: space-between; flex-wrap: wrap;
-    gap: 10px; font-size: 12px; color: var(--dim);
+    margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--dim);
   }
 
-  @media (max-width: 1024px) {
-    .kpi-grid, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid-2-wide, .grid-2, .md-layout { grid-template-columns: minmax(0, 1fr); }
-    .md-inspector { min-height: auto; }
+  @media (max-width: 980px) {
+    .hero-checkup, .grid-2 { grid-template-columns: minmax(0, 1fr); }
+    .funnel-grid, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .actions-grid, .grid-3, .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 640px) {
-    .wrap { padding: 16px 14px 48px; }
-    .kpi-grid, .grid-4, .grid-3, .insights-grid { grid-template-columns: minmax(0, 1fr); }
-    .insp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .donut-panel { grid-template-columns: minmax(0, 1fr); }
-    .kpi-val { font-size: 26px; }
+    .hero-stats, .funnel-grid, .actions-grid, .grid-3, .grid-4, .grid-5, .exp-diff { grid-template-columns: minmax(0, 1fr); }
     .tabs { width: 100%; }
-    .tab-btn { flex: 1; justify-content: center; padding: 7px 8px; font-size: 12px; }
-    .input-dark { width: 100%; }
-    .brand h1 { font-size: 16px; }
+    .tab-btn { flex: 1; justify-content: center; padding: 7px 6px; font-size: 12px; }
   }
 </style>
 </head>
@@ -715,287 +314,209 @@
   <header class="topbar">
     <div class="brand">
       <span class="pulse" aria-hidden="true"></span>
-      <h1>hippo0913.com <span class="brand-sep">/</span> <span class="brand-sub">博客数据统计看板</span></h1>
+      <h1>hippo0913.com <span class="brand-sep">/</span> <span class="brand-sub">增长与运营看板</span></h1>
     </div>
     <div class="top-actions">
-      <span class="meta-pill num" id="updated-pill">数据加载中...</span>
-      <a class="home-link" href="/" target="_blank" rel="noopener">打开博客主站 ↗</a>
+      <span class="pill warn num" id="freshness-pill" style="display:none"></span>
+      <span class="pill num" id="updated-pill">加载中...</span>
+      <a class="pill pill-link" href="/" target="_blank" rel="noopener">博客主站 ↗</a>
     </div>
   </header>
 
-  <nav class="nav-bar" aria-label="看板导航">
+  <nav class="nav-bar" aria-label="主导航">
     <div class="tabs" role="tablist">
-      <button type="button" class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">总览</button>
-      <button type="button" class="tab-btn" data-tab="articles" role="tab" aria-selected="false">文章与专栏 <span class="tab-count num" id="tab-count-articles">0</span></button>
-      <button type="button" class="tab-btn" data-tab="traffic" role="tab" aria-selected="false">引流与搜索</button>
-      <button type="button" class="tab-btn" data-tab="platforms" role="tab" aria-selected="false">6 平台分发 <span class="tab-count num" id="tab-count-platforms">6</span></button>
+      <button type="button" class="tab-btn active" data-tab="today">运营总览</button>
+      <button type="button" class="tab-btn" data-tab="search">搜索引擎 <span class="tab-badge num">6</span></button>
+      <button type="button" class="tab-btn" data-tab="channels">分发渠道 <span class="tab-badge num" id="cnt-channels">6</span></button>
+      <button type="button" class="tab-btn" data-tab="posts">内容与专栏 <span class="tab-badge num" id="cnt-posts">0</span></button>
+      <button type="button" class="tab-btn" data-tab="ops">运营台账 <span class="tab-badge num" id="cnt-ops">0</span></button>
     </div>
-    <div class="period-note num" id="period-note"></div>
+    <div class="nav-hint num" id="nav-meta"></div>
   </nav>
 
   <main id="app">
-    <!-- TAB 1: 总览 -->
-    <section class="panel active" id="panel-overview">
-      <div class="kpi-grid" id="kpi-grid"></div>
+    <!-- TAB 1: 运营总览 -->
+    <section class="panel active" id="panel-today">
+      <div class="hero-checkup" id="hero-checkup"></div>
 
-      <!-- 主交互趋势图（与顶部 4 张 KPI 卡片联动） -->
-      <div class="card" style="margin-bottom:16px">
-        <div class="card-head" style="margin-bottom:10px">
-          <div>
-            <div class="card-title" id="main-chart-title">Google 搜索每日曝光、点击与排名趋势</div>
-            <div class="card-sub" id="main-chart-sub">在画布上左右滑动查看任意日期明细，点击节点可固定对比</div>
-          </div>
-          <div class="controls-row">
-            <div class="seg-group" id="range-switch" aria-label="时间范围">
-              <button type="button" class="seg-btn active" data-range="7">7D</button>
-              <button type="button" class="seg-btn" data-range="14">14D</button>
-              <button type="button" class="seg-btn" data-range="30">30D</button>
-            </div>
-            <div class="seg-group" id="chart-type-switch" aria-label="图表形态">
-              <button type="button" class="seg-btn active" data-ctype="line">折线</button>
-              <button type="button" class="seg-btn" data-ctype="bar">柱状</button>
-            </div>
-          </div>
-        </div>
-        <div class="series-toggles" id="chart-series-toggles"></div>
-        <div class="chart-box" id="main-chart"></div>
-        <div class="pinned-strip num" id="pinned-strip">
-          <span id="pinned-text"></span>
-          <button type="button" class="pinned-clear" id="pinned-clear">取消固定 ✕</button>
-        </div>
-      </div>
-
-      <!-- 2 列：左侧可联动筛选的热门文章 + 右侧交互式环形图 & 渠道构成 -->
-      <div class="grid-2-wide">
-        <div class="card">
-          <div class="card-head" style="margin-bottom:10px">
-            <div>
-              <div class="card-title" id="top5-title">全网阅读 Top 5 文章</div>
-              <div class="card-sub">点击右侧环图或下方专栏卡片可即时联动筛选</div>
-            </div>
-            <button type="button" class="link-more" id="go-all-articles">查看全部文章 →</button>
-          </div>
-          <div class="active-filter-bar" id="overview-filter-bar">
-            <span id="overview-filter-label"></span>
-            <button type="button" id="overview-filter-clear" aria-label="清除筛选">✕ 清除</button>
-          </div>
-          <div class="bar-list" id="overview-top5"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <div class="card-title" id="donut-card-title">渠道贡献环形分布</div>
-              <div class="card-sub">悬停弧段高亮明细，点击弧段联动筛选左侧榜单</div>
-            </div>
-            <div class="seg-group" id="side-switch">
-              <button type="button" class="seg-btn active" data-side="channels">全网渠道</button>
-              <button type="button" class="seg-btn" data-side="sources">主站来源</button>
-              <button type="button" class="seg-btn" data-side="locales">7 语种</button>
-            </div>
-          </div>
-          <div class="donut-panel">
-            <div class="donut-wrap" id="donut-wrap"></div>
-            <div class="bar-list" id="overview-side"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 内容诊断中心（Master–Detail 左右联动工作台） -->
-      <div class="card" style="margin-bottom:16px">
-        <div class="card-head" style="margin-bottom:12px">
-          <div>
-            <div class="card-title">内容诊断中心</div>
-            <div class="card-sub">按爆款标杆、高曝光待转化与高收藏黑马分类浏览，左侧点选或键盘 ↑↓ 切换，右侧固定检查器实时联动</div>
-          </div>
-          <div class="series-toggles" style="margin-bottom:0" id="diag-legend"></div>
-        </div>
-        <div class="md-toolbar">
-          <div class="bucket-tabs" id="diag-bucket-tabs"></div>
-          <button type="button" class="metric-chip" id="diag-copy-bucket">复制当前分类 Markdown 清单</button>
-        </div>
-        <div class="md-layout">
-          <div>
-            <div class="md-list" id="diag-list"></div>
-            <div class="kbd-hint">提示：点击左侧任意文章或按 <kbd>↑</kbd> <kbd>↓</kbd> 方向键即可切换右侧详情，版面高度始终平稳不跳动</div>
-          </div>
-          <div class="md-inspector" id="diag-inspector"></div>
-        </div>
-      </div>
-
-      <!-- 4 大专栏 ROI 卡片 -->
-      <div class="card" style="margin-bottom:16px">
+      <div class="card section-gap">
         <div class="card-head">
           <div>
-            <div class="card-title">4 大内容专栏 ROI 对比</div>
-            <div class="card-sub">单击卡片可联动筛选上方榜单与诊断中心，双击跳转文章明细表</div>
+            <div class="card-title">内容增长漏斗</div>
+            <div class="card-sub">从内容供给、渠道分发、搜索转化到读者留存，点击任一环节可直达对应页面</div>
           </div>
         </div>
-        <div class="grid-4" style="margin-bottom:0" id="overview-series"></div>
+        <div class="funnel-grid" id="funnel-grid"></div>
       </div>
 
-      <!-- GitHub 仓库 Star 与访问 -->
-      <div class="card" style="margin-bottom:16px" id="github-repos-card">
+      <div class="card section-gap">
         <div class="card-head">
           <div>
-            <div class="card-title">GitHub 仓库 Star 与访问</div>
-            <div class="card-sub">追踪博客主仓与配套开源项目的 Star、Fork 及近 14 天访客热度</div>
-          </div>
-          <div class="ops-row-badges num" id="github-summary-badges"></div>
-        </div>
-        <div class="grid-3" style="margin-bottom:0" id="overview-github"></div>
-      </div>
-
-      <div class="card" style="margin-bottom:16px">
-        <div class="card-head">
-          <div>
-            <div class="card-title">数据结论与优先动作</div>
-            <div class="card-sub">基于全渠道最新指标自动提炼</div>
+            <div class="card-title">优先优化建议</div>
+            <div class="card-sub">基于最新全渠道指标筛选的高优先级行动项，支持一键复制任务上下文</div>
           </div>
         </div>
-        <div class="insights-grid" id="overview-insights"></div>
-      </div>
-
-      <!-- 后台运营与实验台账 -->
-      <div class="card" id="ops-ledger-card">
-        <div class="card-head" style="margin-bottom:12px">
-          <div>
-            <div class="card-title">后台运营与实验台账</div>
-            <div class="card-sub" id="ops-ledger-sub">每周日 23:10 自动复盘与优化 · 单页 21 天观察期 · 变差自动回滚</div>
-          </div>
-          <div class="seg-group" id="ops-tab-switch">
-            <button type="button" class="seg-btn active" data-opstab="experiments">存量优化实验 <span class="num" id="ops-exp-cnt">0</span></button>
-            <button type="button" class="seg-btn" data-opstab="autoposts">自动实测新文 <span class="num" id="ops-post-cnt">0</span></button>
-          </div>
-        </div>
-        <div class="ops-banner" id="ops-latest-banner"></div>
-        <div class="ops-list" id="ops-ledger-list"></div>
-      </div>
-    </section>
-
-    <!-- TAB 2: 文章与专栏 -->
-    <section class="panel" id="panel-articles">
-      <div class="card" style="margin-bottom:16px">
-        <div class="card-head">
-          <div>
-            <div class="card-title">专栏汇总表现</div>
-            <div class="card-sub">点击任一专栏行即可筛选下方文章排行榜</div>
-          </div>
-        </div>
-        <div class="table-wrap"><table class="dt" id="series-table"></table></div>
+        <div class="actions-grid" id="top-actions-grid"></div>
       </div>
 
       <div class="card">
         <div class="card-head">
           <div>
-            <div class="card-title">文章跨平台排行榜</div>
-            <div class="card-sub" id="articles-count-note">支持按渠道排序、按专栏筛选与关键词检索</div>
+            <div class="card-title" id="trend-title">核心增长趋势</div>
+            <div class="card-sub" id="trend-sub">悬停柱体查看单日明细指标</div>
+          </div>
+          <div class="seg-group" id="trend-switch">
+            <button type="button" class="seg-btn active" data-trend="gsc">Google 每日曝光</button>
+            <button type="button" class="seg-btn" data-trend="views">全网累计阅读</button>
           </div>
         </div>
-        <div class="filter-bar">
-          <div class="seg-group" id="article-sort-bar">
-            <button type="button" class="seg-btn active" data-sort="total">全网阅读</button>
-            <button type="button" class="seg-btn" data-sort="blog">主站阅读</button>
-            <button type="button" class="seg-btn" data-sort="zhihu">知乎阅读</button>
-            <button type="button" class="seg-btn" data-sort="juejin">掘金阅读</button>
-            <button type="button" class="seg-btn" data-sort="gsc">Google 曝光</button>
-            <button type="button" class="seg-btn" data-sort="collectRate">收藏率</button>
-          </div>
-          <div class="filter-inputs">
-            <select class="select-dark" id="series-filter" aria-label="按专栏筛选">
-              <option value="all">全部专栏</option>
-            </select>
-            <input type="search" class="input-dark" id="article-search" placeholder="搜索文章标题或关键词..." aria-label="搜索文章">
-          </div>
-        </div>
-        <div class="table-wrap"><table class="dt" id="articles-table"></table></div>
+        <div class="chart-box" id="simple-chart"></div>
+        <div class="chart-takeaway" id="trend-takeaway"></div>
       </div>
     </section>
 
-    <!-- TAB 3: 引流与搜索 -->
-    <section class="panel" id="panel-traffic">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <div class="card-title">主站访客来源与外链引流</div>
-              <div class="card-sub" id="ga4-period-sub">按会话数与互动率统计主站真实来源</div>
-            </div>
-            <span class="tag green num" id="external-share-tag">外部来源 0%</span>
-          </div>
-          <div class="bar-list" id="traffic-sources"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <div class="card-title">主站热门落地页</div>
-              <div class="card-sub">已自动映射文章标题与语种标识</div>
-            </div>
-          </div>
-          <div class="bar-list" id="traffic-pages"></div>
-        </div>
-      </div>
-
-      <div class="card" style="margin-bottom:16px">
+    <!-- TAB 2: 搜索引擎（纯被动搜索视角：6 大搜索入口 + 热门词 + 8 语种/国家分布） -->
+    <section class="panel" id="panel-search">
+      <div class="card section-gap">
         <div class="card-head">
           <div>
-            <div class="card-title">站内深度阅读与技术互动</div>
-            <div class="card-sub">衡量读者是否真正复制代码、深度读完文章或使用站内搜索</div>
+            <div class="card-title">搜索引擎覆盖与表现</div>
+            <div class="card-sub">统一追踪 Google、Bing、百度、Naver、Yandex 与 AI 搜索的索引进度及流量表现</div>
           </div>
-          <span class="tag neutral" id="events-status-tag">实时采集已启用</span>
+          <span class="tag teal">6 大搜索入口</span>
         </div>
-        <div class="grid-4" style="margin-bottom:0" id="traffic-events"></div>
+        <div class="grid-3" id="se-cards-grid"></div>
       </div>
 
       <div class="grid-2">
         <div class="card">
           <div class="card-head">
             <div>
-              <div class="card-title">高曝光零点击优化清单</div>
-              <div class="card-sub">已有 Google 展示但尚无点击的高潜力页面</div>
+              <div class="card-title">Google 热门搜索词</div>
+              <div class="card-sub">按曝光量排序，同步标注平均排名与对应搜索页位</div>
             </div>
           </div>
-          <div class="bar-list" id="traffic-opps"></div>
+          <div class="bar-list" id="gsc-queries-human"></div>
         </div>
 
         <div class="card">
           <div class="card-head">
             <div>
-              <div class="card-title">Google 搜索词与地区分布</div>
-              <div class="card-sub">观察真实搜索意图与多语种受众覆盖</div>
+              <div class="card-title">多语种与地区曝光分布</div>
+              <div class="card-sub">观察各语言子站与海外受众的搜索可见度</div>
             </div>
-            <div class="seg-group" id="gsc-detail-switch">
-              <button type="button" class="seg-btn active" data-gsc="queries">热门搜索词</button>
-              <button type="button" class="seg-btn" data-gsc="locales">7 语种汇总</button>
-              <button type="button" class="seg-btn" data-gsc="countries">国家 / 地区</button>
+            <div class="seg-group" id="geo-switch">
+              <button type="button" class="seg-btn active" data-geo="locales">8 语种</button>
+              <button type="button" class="seg-btn" data-geo="countries">国家 / 地区</button>
             </div>
           </div>
-          <div class="bar-list" id="traffic-gsc-detail"></div>
+          <div class="bar-list" id="gsc-geo-list"></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: 6 平台分发 -->
-    <section class="panel" id="panel-platforms">
-      <div class="card" style="margin-bottom:16px">
-        <div class="card-head" style="margin-bottom:10px">
+    <!-- TAB 3: 分发渠道（纯主动分发与开源阵地：6 平台同步 + GitHub 4 仓库 + GA4 主站访客来源与落地页） -->
+    <section class="panel" id="panel-channels">
+      <div class="card section-gap">
+        <div class="card-head">
           <div>
-            <div class="card-title">6 平台全自动分发总进度</div>
-            <div class="card-sub" id="plat-summary-sub">覆盖中文与日英技术社区，统一回流至主站</div>
+            <div class="card-title">外部技术社区分发进度</div>
+            <div class="card-sub" id="plat-sub">覆盖中文与日英技术社区，统一通过 canonical 与文末入口回流主站</div>
           </div>
-          <span class="tag num" id="plat-total-badge">0 篇次</span>
+          <span class="tag num" id="plat-badge">0 篇次</span>
         </div>
-        <div class="prog-track" style="height:8px">
-          <div class="prog-fill" id="plat-total-bar" style="width:0%"></div>
+        <div class="prog-track" style="height:7px;margin-bottom:16px"><div class="prog-fill" id="plat-bar" style="width:0%"></div></div>
+        <div class="grid-3" id="plat-grid"></div>
+      </div>
+
+      <div class="card section-gap">
+        <div class="card-head">
+          <div>
+            <div class="card-title">GitHub 开源仓库热度</div>
+            <div class="card-sub">追踪博客主仓与 3 个配套 MIT 开源仓库的 Star、Fork 与近 14 天访客</div>
+          </div>
+          <div id="gh-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+        </div>
+        <div class="grid-2" id="gh-grid"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">主站访客来源（GA4）</div>
+              <div class="card-sub" id="sources-sub">近 28 天站内真实会话来源与互动率</div>
+            </div>
+            <span class="tag green num" id="ext-share-badge">外部来源 0%</span>
+          </div>
+          <div class="bar-list" id="sources-human"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="card-title">主站热门落地页（GA4）</div>
+              <div class="card-sub">按浏览量排序，观察外部引流与搜索的主要承接页</div>
+            </div>
+          </div>
+          <div class="bar-list" id="landing-pages-list"></div>
         </div>
       </div>
-      <div class="grid-3" id="platforms-grid"></div>
+    </section>
+
+    <!-- TAB 4: 内容与专栏 -->
+    <section class="panel" id="panel-posts">
+      <div class="card section-gap">
+        <div class="card-head">
+          <div>
+            <div class="card-title">5 大内容专栏表现</div>
+            <div class="card-sub">按累计阅读与收藏率评估专栏产出，点击卡片可筛选下方文章列表</div>
+          </div>
+          <button type="button" class="btn" id="reset-series" style="display:none">显示全部专栏</button>
+        </div>
+        <div class="grid-5" id="series-strip"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title" id="posts-view-title">高表现标杆文章</div>
+            <div class="card-sub" id="posts-view-sub">按全网阅读量与收藏率排序</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <div class="seg-group" id="posts-mode-switch">
+              <button type="button" class="seg-btn active" data-pmode="winners">高表现标杆</button>
+              <button type="button" class="seg-btn" data-pmode="opps">高曝光零点击</button>
+              <button type="button" class="seg-btn" data-pmode="all">全部文章明细</button>
+            </div>
+            <input type="search" class="input-dark" id="post-search" placeholder="检索标题或专栏..." style="display:none">
+          </div>
+        </div>
+        <div id="posts-view-body"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 运营台账 -->
+    <section class="panel" id="panel-ops">
+      <div class="card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">SEO 优化实验与运营台账</div>
+            <div class="card-sub" id="ops-sub">每周日 23:10 自动复盘 21 天观察期实验，若效果不及基线自动回滚</div>
+          </div>
+          <div class="seg-group" id="ops-switch">
+            <button type="button" class="seg-btn active" data-omode="exp">存量优化实验 <span class="num" id="ops-exp-n">0</span></button>
+            <button type="button" class="seg-btn" data-omode="new">自动实测新文 <span class="num" id="ops-new-n">0</span></button>
+            <button type="button" class="seg-btn" data-omode="runs">周度复盘记录 <span class="num" id="ops-runs-n">0</span></button>
+          </div>
+        </div>
+        <div class="bar-list" id="ops-body"></div>
+      </div>
     </section>
   </main>
 
   <footer class="footer">
-    <span>hippo0913.com · 站长专属数据视图（仅通过书签直达，不对搜索引擎开放）</span>
+    <span>hippo0913.com · 站长专属数据视图（不对搜索引擎开放）</span>
     <span class="num" id="footer-meta"></span>
   </footer>
 </div>
@@ -1003,1727 +524,733 @@
 <script>
 (() => {
   const OWNER_KEY = 'hippo_owner_ignore';
+  try { if (localStorage.getItem(OWNER_KEY) === null) localStorage.setItem(OWNER_KEY, '1'); } catch (_) {}
   const PILLAR_COLORS = {
     'ubuntu-gnome': '#38bdf8',
     'antigravity-advanced': '#a78bfa',
     'antigravity': '#818cf8',
     'claude-code': '#fbbf24',
+    'harness-engineering': '#2dd4bf',
   };
-  const DONUT_PALETTE = ['#38bdf8', '#818cf8', '#4ade80', '#fbbf24', '#a78bfa', '#fb7185', '#2dd4bf'];
+  const AI_PATTERNS = ['chatgpt', 'openai', 'perplexity', 'claude.ai', 'anthropic', 'kimi', 'moonshot', 'metaso', 'doubao', 'deepseek'];
 
   let DATA = null;
-  let activeTab = 'overview';
-  let activeKpi = 'gsc'; // 'views' | 'traffic' | 'gsc' | 'engagement'
-  let chartType = 'line'; // 'line' | 'bar'
-  let rangeDays = 7;
-  let pinnedIdx = null;
-  let gscOverlays = { impressions: true, clicks: true, position: true };
-  let sideMode = 'channels'; // 'channels' | 'sources' | 'locales'
-  let overviewFilter = null; // { type: 'channel'|'series'|'locale', value, label }
-  let diagSeriesFilter = 'all';
-  let diagActiveBucket = 'imp'; // 'win' | 'imp' | 'gem'
-  let diagSelectedIdx = 0;
-  let diagCurrentItems = [];
-  let gscDetailMode = 'queries';
-  let articleSort = 'total';
-  let seriesFilter = 'all';
-  let searchQuery = '';
+  let activeTab = 'today';
+  let trendMode = 'gsc';
+  let geoMode = 'locales';
+  let postMode = 'winners';
+  let selectedSeries = 'all';
+  let postQuery = '';
+  let opsMode = 'exp';
 
-  const esc = s => String(s ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-
+  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const fmt = n => Number(n || 0).toLocaleString('zh-CN');
-
-  function shortDate(raw) {
-    const s = String(raw || '');
-    const mIso = s.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-    if (mIso) return `${mIso[2].padStart(2, '0')}-${mIso[3].padStart(2, '0')}`;
-    const mCn = s.match(/(\d{1,2})月(\d{1,2})日/);
-    if (mCn) return `${mCn[1].padStart(2, '0')}-${mCn[2].padStart(2, '0')}`;
-    return s.slice(-5);
+  const shortDate = raw => { const m = String(raw || '').match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/); return m ? `${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}` : String(raw || '').slice(-5); };
+  const rankPage = pos => {
+    const p = Number(pos || 0);
+    if (!p) return '暂无排名';
+    return `#${p}（第 ${Math.ceil(p / 10)} 页）`;
+  };
+  const normUrl = u => String(u || '').trim().replace(/^https?:\/\/[^/]+/i, '').replace(/\/+$/, '') || '/';
+  function getObservingMap() {
+    const map = new Map();
+    for (const e of (DATA?.ops?.experiments || [])) {
+      if (e.status === 'observing' && e.url) map.set(normUrl(e.url), e);
+    }
+    return map;
+  }
+  async function copyText(text) {
+    try { if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; } } catch (_) {}
+    try { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); return true; } catch (_) { return false; }
   }
 
-  function formatDeltaBadge(deltaObj, fallbackText) {
-    if (!deltaObj) return `<span class="tag neutral">${esc(fallbackText || '基准首日')}</span>`;
-    const d = deltaObj.diff;
-    if (d === 0) return `<span class="tag neutral num">持平 0</span>`;
-    const sign = d > 0 ? '+' : '';
-    const pct = deltaObj.pct !== null && deltaObj.pct !== undefined ? ` (${sign}${deltaObj.pct}%)` : '';
-    const cls = d > 0 ? 'green' : 'amber';
-    return `<span class="tag ${cls} num">${sign}${fmt(d)}${pct}</span>`;
+  function switchTab(id) {
+    activeTab = id;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${id}`));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-
-  /* ===== Owner Self-Visit Exclusion: silently enabled by default ===== */
-  try {
-    if (localStorage.getItem(OWNER_KEY) === null) localStorage.setItem(OWNER_KEY, '1');
-  } catch (_) {}
-
-  /* ===== Tab Navigation ===== */
-  function switchTab(tabId) {
-    activeTab = tabId;
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      const on = btn.dataset.tab === tabId;
-      btn.classList.toggle('active', on);
-      btn.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    document.querySelectorAll('.panel').forEach(p => {
-      p.classList.toggle('active', p.id === `panel-${tabId}`);
-    });
-  }
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-  });
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
   document.addEventListener('keydown', (e) => {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
-    const map = { '1': 'overview', '2': 'articles', '3': 'traffic', '4': 'platforms' };
-    if (map[e.key]) { switchTab(map[e.key]); return; }
-    if (activeTab === 'overview' && diagCurrentItems.length && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
-      e.preventDefault();
-      diagSelectedIdx = e.key === 'ArrowDown'
-        ? Math.min(diagCurrentItems.length - 1, diagSelectedIdx + 1)
-        : Math.max(0, diagSelectedIdx - 1);
-      renderDiagnosisBuckets();
-      document.querySelector('#diag-list .md-row.active')?.scrollIntoView({ block: 'nearest' });
-    }
-  });
-  document.getElementById('go-all-articles').addEventListener('click', () => {
-    if (overviewFilter && overviewFilter.type === 'series') {
-      seriesFilter = overviewFilter.value;
-      document.getElementById('series-filter').value = seriesFilter;
-      renderArticlesTable();
-    } else if (overviewFilter && overviewFilter.type === 'channel') {
-      articleSort = overviewFilter.value;
-      document.querySelectorAll('#article-sort-bar .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.sort === articleSort));
-      renderArticlesTable();
-    }
-    switchTab('articles');
+    const map = { '1': 'today', '2': 'search', '3': 'channels', '4': 'posts', '5': 'ops' };
+    if (map[e.key]) switchTab(map[e.key]);
   });
 
-  /* ===== KPI Row (Clickable, Linked to Main Chart) ===== */
-  function renderKpis() {
+  /* ===== TAB 1: 运营总览 ===== */
+  function renderToday() {
     const o = DATA.overview;
-    const dDaily = DATA.deltas?.daily;
-    const totalViewsSafe = Math.max(o.totalViews, 1);
-    const zhPct = ((o.breakdownViews.zhihu / totalViewsSafe) * 100).toFixed(1);
-    const jjPct = ((o.breakdownViews.juejin / totalViewsSafe) * 100).toFixed(1);
-    const bgPct = Math.max(2, ((o.breakdownViews.blog / totalViewsSafe) * 100)).toFixed(1);
+    const se = DATA.searchEngines || {};
+    const gh = DATA.github?.totals || {};
+    const daily = DATA.deltas?.daily;
+    const weekly = DATA.deltas?.weekly;
+    const dViews = daily?.totalViews?.diff;
+    const wViews = weekly?.totalViews?.diff;
+    const wViewsPct = weekly?.totalViews?.pct;
+    let viewsDeltaTxt = '持续追踪中';
+    if (dViews > 0) {
+      viewsDeltaTxt = `较前日 +${fmt(dViews)}${wViews > 0 ? ` · 近 7 日 +${fmt(wViews)}` : ''}`;
+    } else if (wViews > 0) {
+      viewsDeltaTxt = `近 7 日 +${fmt(wViews)}${wViewsPct != null ? `（+${wViewsPct}%）` : ''}`;
+    } else if (dViews === 0) {
+      viewsDeltaTxt = '较前日持平';
+    }
+    const wImp = weekly?.gscImpressions?.diff;
+    const gscImpDelta = wImp > 0 ? `（7 日 +${fmt(wImp)}）` : '';
 
-    const cards = [
+    const observingMap = getObservingMap();
+    const allOpps = DATA.gsc?.opportunities || [];
+    const topOpp = allOpps.find(op => !observingMap.has(normUrl(op.url))) || null;
+    const lockedOppCount = allOpps.filter(op => observingMap.has(normUrl(op.url))).length;
+    const bingIndexedTxt = se.bing?.indexedPages > 0
+      ? `Bing 已收录 ${fmt(se.bing.indexedPages)} 页`
+      : (se.bing?.homepageIndexed ? 'Bing 首页已收录' : 'Bing 索引建立中');
+    const koCount = o.localePostCounts?.ko ?? Math.max(0, o.basePosts - 1);
+    const ruCount = o.localePostCounts?.ru ?? Math.max(0, o.basePosts - 1);
+
+    document.getElementById('hero-checkup').innerHTML = `
+      <div>
+        <div class="hero-eyebrow">
+          <span class="tag green"><span class="dot" style="background:var(--green)"></span>外部社区稳定增长</span>
+          <span class="tag amber"><span class="dot" style="background:var(--amber)"></span>搜索引擎索引爬坡期</span>
+        </div>
+        <div class="hero-headline">社区分发已形成稳定阅读与收藏，当前核心抓手为提升搜索点击转化</div>
+        <div class="hero-summary">
+          全网累计 <strong>${fmt(o.totalViews)} 阅读</strong>（知乎 <strong>${fmt(o.breakdownViews.zhihu)}</strong> · 掘金 <strong>${fmt(o.breakdownViews.juejin)}</strong> · 主站 <strong>${fmt(o.breakdownViews.blog)}</strong>），近 28 天主站 <strong>${fmt(o.activeUsers)} 位访客</strong>（百度自然搜索 <strong>${fmt(se.baidu?.ga4Sessions || 0)} 次会话</strong>）。<br>
+          Google 已收录 <strong>${fmt(o.gscIndexed)} 页</strong>并产生 <strong>${fmt(o.breakdownImpressions.gsc)} 次曝光</strong>，平均排名 <strong>${rankPage(o.gscAvgPosition)}</strong>；${bingIndexedTxt}（Sitemap 发现 ${fmt(se.bing?.sitemapsDiscoveredUrls || 0)} 页）。${topOpp ? `建议优先优化非冷静期高潜页《${esc(topOpp.title)}》（${esc(topOpp.localeShort)}）。` : (lockedOppCount ? `当前 ${lockedOppCount} 篇高潜页均处于 21 天观察冷静期，耐心等待复盘窗口。` : '')}
+        </div>
+      </div>
+      <div class="hero-stats num">
+        <div class="hs-box">
+          <div class="hs-k">全网累计阅读</div>
+          <div class="hs-v">${fmt(o.totalViews)}</div>
+          <div class="hs-s">${esc(viewsDeltaTxt)}</div>
+        </div>
+        <div class="hs-box">
+          <div class="hs-k">Google 索引与曝光</div>
+          <div class="hs-v">${fmt(o.gscIndexed)}<span style="font-size:13px;color:var(--muted);font-weight:500"> 页</span></div>
+          <div class="hs-s">${fmt(o.breakdownImpressions.gsc)} 曝${gscImpDelta} · ${fmt(o.gscClicks)} 点击 · CTR ${o.gscAvgCtr}%</div>
+        </div>
+        <div class="hs-box">
+          <div class="hs-k">GitHub 开源热度</div>
+          <div class="hs-v">★ ${fmt(gh.stars || 0)}</div>
+          <div class="hs-s">14 天 ${fmt(gh.views14d || 0)} 浏览 · ${fmt(gh.uniqueVisitors14d || 0)} 访客</div>
+        </div>
+      </div>`;
+
+    const funnel = [
       {
-        id: 'views',
-        title: '全网总阅读',
-        badge: formatDeltaBadge(dDaily?.totalViews, `基准 ${DATA.deltas?.historyDays || 1} 天`),
-        val: fmt(o.totalViews),
-        sub: `知乎 ${fmt(o.breakdownViews.zhihu)} · 掘金 ${fmt(o.breakdownViews.juejin)} · 主站 ${fmt(o.breakdownViews.blog)}`,
-        extra: `<div class="kpi-split"><span style="width:${zhPct}%;background:#38bdf8"></span><span style="width:${jjPct}%;background:#818cf8"></span><span style="width:${bgPct}%;background:#4ade80"></span></div>`,
-        hint: '点击查看各平台阅读对比',
+        step: '01 · 内容供给', status: '健康', tagCls: 'green', bottleneck: false,
+        val: `${o.basePosts} 篇原创`, sub: `8 语种共 ${fmt(o.localizedPages)} 页`,
+        human: '多语种内容覆盖完整，当前阶段应以存量分发与搜索排名优化为主，而非单纯堆叠新文。',
+        foot: '查看内容与专栏 →', jump: 'posts',
       },
       {
-        id: 'traffic',
-        title: '主站真实访客与引流',
-        badge: `<span class="tag green num">外部来源 ${o.externalShare}%</span>`,
-        val: `${fmt(o.activeUsers)} <span style="font-size:14px;font-weight:500;color:var(--muted)">访客</span>`,
-        sub: `${fmt(o.sessions)} 会话 · ${fmt(o.breakdownViews.blog)} 浏览 · 外链引流 ${fmt(o.referralSessions)} 次`,
-        extra: '',
-        hint: '点击查看主站热门页表现',
+        step: '02 · 渠道分发', status: '推进中', tagCls: 'teal', bottleneck: false,
+        val: `${fmt(o.totalPublishedAcrossPlatforms)} 篇已分发`, sub: '6 大社区 + 4 个 GitHub 仓库',
+        human: '中文与日英技术社区持续自动同步，知乎与掘金已成为当前主要阅读和外链回流来源。',
+        foot: '查看分发渠道 →', jump: 'channels',
       },
       {
-        id: 'gsc',
-        title: 'Google 搜索表现',
-        badge: formatDeltaBadge(dDaily?.gscImpressions, `已收录 ${fmt(o.gscIndexed)} 页`),
-        val: `${fmt(o.breakdownImpressions.gsc)} <span style="font-size:14px;font-weight:500;color:var(--muted)">曝光</span>`,
-        sub: `${fmt(o.gscClicks)} 点击 · 均排 #${o.gscAvgPosition} · 覆盖 ${(DATA.gsc.countries || []).length} 地区`,
-        extra: '',
-        hint: '点击查看曝光/点击/排名组合图',
+        step: '03 · 搜索曝光与点击', status: '核心瓶颈', tagCls: 'amber', bottleneck: true,
+        val: `${fmt(o.breakdownImpressions.gsc)} 曝光`, sub: `Google ${fmt(o.gscIndexed)} 页 · ${bingIndexedTxt}`,
+        human: `Google 平均排名 ${rankPage(o.gscAvgPosition)}，突破前 10 位将显著拉动自然搜索点击；${(se.naver?.status !== 'connected' || se.yandex?.status !== 'connected') ? 'Naver / Yandex 待验站。' : '多引擎站长均已接入。'}`,
+        foot: '查看搜索引擎 →', jump: 'search',
       },
       {
-        id: 'engagement',
-        title: '高价值互动',
-        badge: formatDeltaBadge(dDaily?.totalInteractions, '收藏 + 赞 + 复制'),
-        val: fmt(o.totalInteractions),
-        sub: `收藏 ${fmt(o.breakdownInteractions.collects)} · 赞同 ${fmt(o.breakdownInteractions.likes)} · 评论 ${fmt(o.breakdownInteractions.comments)} · 复制 ${fmt(o.breakdownInteractions.codeCopies)}`,
-        extra: '',
-        hint: '点击查看各专栏收藏率对比',
+        step: '04 · 留存与互动', status: '良好', tagCls: 'green', bottleneck: false,
+        val: `${fmt(o.totalInteractions)} 次互动`, sub: `${fmt(o.breakdownInteractions.collects)} 收藏 · ${fmt(o.breakdownInteractions.likes)} 赞同`,
+        human: '高收藏率验证了内容的工程实用度，随着搜索端流量放大，具备持续沉淀长期读者的基础。',
+        foot: '查看运营台账 →', jump: 'ops',
       },
     ];
-
-    document.getElementById('kpi-grid').innerHTML = cards.map(c => `
-      <button type="button" class="card kpi-card ${activeKpi === c.id ? 'active' : ''}" data-kpi="${c.id}">
-        <div class="kpi-top">
-          <span>${esc(c.title)}</span>
-          ${c.badge}
+    document.getElementById('funnel-grid').innerHTML = funnel.map(f => `
+      <button type="button" class="funnel-step ${f.bottleneck ? 'bottleneck' : ''}" data-fjump="${f.jump}">
+        <div>
+          <div class="fs-top"><span class="fs-num">${esc(f.step)}</span><span class="tag ${f.tagCls}" style="font-size:10.5px;padding:1px 7px">${esc(f.status)}</span></div>
+          <div class="fs-val num" style="margin-top:8px">${esc(f.val)}</div>
+          <div class="fs-sub num">${esc(f.sub)}</div>
         </div>
-        <div class="kpi-val num">${c.val}</div>
-        <div class="kpi-sub num">${esc(c.sub)}</div>
-        ${c.extra}
-        <div class="kpi-foot">
-          <span>${activeKpi === c.id ? '当前联动主图' : esc(c.hint)}</span>
-          <span>${activeKpi === c.id ? '●' : '→'}</span>
-        </div>
+        <div class="fs-human">${esc(f.human)}</div>
+        <div class="fs-foot">${esc(f.foot)}</div>
       </button>`).join('');
 
-    document.querySelectorAll('.kpi-card').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeKpi = btn.dataset.kpi;
-        pinnedIdx = null;
-        document.getElementById('pinned-strip').classList.remove('show');
-        renderKpis();
-        renderMainChart();
+    document.querySelectorAll('.funnel-step').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.fjump)));
+
+    const topArt = (DATA.articles || [])[0];
+    const pendingSearchVerify = [
+      se.naver?.status !== 'connected' ? 'Naver' : null,
+      se.yandex?.status !== 'connected' ? 'Yandex' : null,
+    ].filter(Boolean);
+    const actions = [
+      {
+        priority: true,
+        badge: topOpp ? '高优先级 · CTR 转化' : '冷静期 · 等待复盘', badgeCls: topOpp ? 'amber' : 'teal',
+        title: topOpp
+          ? `优化可操作高潜页：《${topOpp.title}》（${topOpp.localeShort}）`
+          : `当前 ${lockedOppCount} 篇高潜页均在 21 天观察冷静期`,
+        why: topOpp
+          ? `已自动跳过 ${lockedOppCount} 篇冷静期实验页。本页 Google 已获 <strong>${fmt(topOpp.impressions)} 次曝光</strong>，平均排名 <strong>${rankPage(topOpp.position)}</strong>，点击为 0，适合优先将核心词前置至标题与首屏摘要。`
+          : '近期已完成的 SEO 标题与摘要实验仍在观察窗口内，暂勿重复修改，等待周度自动复盘结果。',
+        prompt: topOpp ? `请优化以下非冷静期高曝光零点击页面的标题与摘要以提升搜索 CTR：\n- 标题：${topOpp.title}\n- 链接：${topOpp.url}\n- 基线：Google ${topOpp.impressions} 曝光 / 0 点击 / 平均排名 #${topOpp.position}` : '请核对当前处于 21 天观察期的实验台账进度与基线对比。',
+        btnText: topOpp ? '复制优化提示' : '复制复盘提示',
+        linkUrl: topOpp?.url || '',
+      },
+      {
+        priority: false,
+        badge: '搜索引擎 · 站长接入', badgeCls: 'teal',
+        title: pendingSearchVerify.length ? `完成 ${pendingSearchVerify.join(' 与 ')} 站长域名验证` : '复核多搜索引擎索引与搜索词增量',
+        why: pendingSearchVerify.length
+          ? `站内已覆盖 <strong>${koCount} 篇韩语</strong> 与 <strong>${ruCount} 篇俄语</strong> 译文并完成 IndexNow 推送；完成域名验证并提交 Sitemap 后，即可同步追踪收录与曝光。`
+          : 'Google、Bing、Naver 与 Yandex 站长均已连通，建议按周核查各语种收录率与高潜搜索词变化。',
+        prompt: pendingSearchVerify.length
+          ? `请提供 ${pendingSearchVerify.join(' 与 ')} 站长平台的域名验证步骤，验证标签获取后请协助写入站点配置。`
+          : '请汇总当前 Google、Bing、Naver、Yandex 四大搜索引擎的收录与曝光增量。',
+        btnText: pendingSearchVerify.length ? '复制接入清单' : '复制巡检提示',
+        linkUrl: pendingSearchVerify.includes('Yandex') ? 'https://webmaster.yandex.com/' : 'https://searchadvisor.naver.com/',
+      },
+      {
+        priority: false,
+        badge: '内容复利 · 爆款延展', badgeCls: 'green',
+        title: topArt ? `延展高收藏标杆主题：《${topArt.title.slice(0, 24)}…》` : '围绕高收藏标杆主题延展续篇',
+        why: topArt
+          ? `全网累计 <strong>${fmt(topArt.totalViews)} 阅读</strong>、<strong>${fmt(topArt.totalCollects)} 收藏</strong>（收藏率 <strong>${topArt.collectRate}%</strong>），属于已验证高需求方向。建议强化双向内链、排坑速查及配套开源入口。`
+          : '针对收藏率领先的主题扩展进阶实操与配套工具。',
+        prompt: topArt ? `请围绕高表现文章《${topArt.title}》（${topArt.totalViews} 阅读 / ${topArt.totalCollects} 收藏 / 收藏率 ${topArt.collectRate}%）规划关联选题与内链导流方案。` : '请基于高收藏率文章规划下一篇高搜索意图选题。',
+        btnText: '复制延展建议',
+        linkUrl: topArt?.blogUrl || '',
+      },
+    ];
+    document.getElementById('top-actions-grid').innerHTML = actions.map((a, idx) => `
+      <div class="act-card ${a.priority ? 'priority' : ''}">
+        <div>
+          <span class="tag ${a.badgeCls}">${esc(a.badge)}</span>
+          <div class="act-title">${esc(a.title)}</div>
+          <div class="act-why">${a.why}</div>
+        </div>
+        <div class="act-foot">
+          <button type="button" class="btn ${a.priority ? 'primary' : ''}" data-act-copy="${idx}">${esc(a.btnText)}</button>
+          ${a.linkUrl ? `<a class="btn" href="${esc(a.linkUrl)}" target="_blank" rel="noopener">查看 ↗</a>` : ''}
+        </div>
+      </div>`).join('');
+
+    document.querySelectorAll('[data-act-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const idx = Number(btn.dataset.actCopy);
+        const ok = await copyText(actions[idx].prompt);
+        const old = btn.textContent;
+        btn.textContent = ok ? '✓ 已复制' : '复制失败';
+        btn.classList.add('ok');
+        setTimeout(() => { btn.textContent = old; btn.classList.remove('ok'); }, 1800);
       });
     });
+
+    renderSimpleTrend();
   }
 
-  /* ===== Helper: Smooth Catmull/Cubic Path ===== */
-  function smoothPath(pts) {
-    if (!pts.length) return '';
-    if (pts.length === 1) return `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
-    let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = pts[i];
-      const p1 = pts[i + 1];
-      const cx = ((p0.x + p1.x) / 2).toFixed(1);
-      d += ` C ${cx} ${p0.y.toFixed(1)}, ${cx} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
-    }
-    return d;
-  }
+  function renderSimpleTrend() {
+    const box = document.getElementById('simple-chart');
+    const titleEl = document.getElementById('trend-title');
+    const subEl = document.getElementById('trend-sub');
+    const takeEl = document.getElementById('trend-takeaway');
 
-  /* ===== Main Interactive Chart (Crosshair Scrubbing + Dual Axis + Avg/Peak) ===== */
-  function renderMainChart() {
-    const box = document.getElementById('main-chart');
-    const titleEl = document.getElementById('main-chart-title');
-    const subEl = document.getElementById('main-chart-sub');
-    const togglesEl = document.getElementById('chart-series-toggles');
-    const rangeWrap = document.getElementById('range-switch');
-    const typeWrap = document.getElementById('chart-type-switch');
-
-    if (activeKpi === 'gsc') {
-      rangeWrap.style.display = 'inline-flex';
-      typeWrap.style.display = 'inline-flex';
-      titleEl.textContent = 'Google 搜索每日曝光、点击与平均排名趋势';
-      subEl.textContent = `统计周期：${DATA.gsc.period || '近 7 天'} · 在画布任意位置左右滑动查看明细，点击固定对比`;
-
-      togglesEl.innerHTML = [
-        { key: 'impressions', label: '每日曝光（左轴）', color: '#38bdf8', dash: false },
-        { key: 'clicks', label: '每日点击（绿柱）', color: '#4ade80', dash: false },
-        { key: 'position', label: '平均排名（右轴·越靠上越前）', color: '#fbbf24', dash: true },
-      ].map(m => `
-        <button type="button" class="metric-chip ${gscOverlays[m.key] ? 'active' : ''}" data-gsc-overlay="${m.key}">
-          ${m.dash ? `<span class="chip-dash" style="color:${m.color}"></span>` : `<span class="chip-dot" style="background:${m.color}"></span>`}
-          <span>${esc(m.label)}</span>
-        </button>`).join('');
-
-      togglesEl.querySelectorAll('.metric-chip').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const k = btn.dataset.gscOverlay;
-          const activeCount = Object.values(gscOverlays).filter(Boolean).length;
-          if (gscOverlays[k] && activeCount === 1) return; // keep at least 1 active
-          gscOverlays[k] = !gscOverlays[k];
-          renderMainChart();
-        });
-      });
-
-      const allDates = (DATA.gsc.dates || []);
-      const slice = allDates.slice(-rangeDays);
-      if (!slice.length) {
-        box.innerHTML = '<div class="empty-state">暂无每日搜索数据</div>';
-        return;
-      }
-
-      const W = 980, H = 264;
-      const padL = 48, padR = 54, padT = 30, padB = 38;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
-      const maxImp = Math.max(...slice.map(d => Number(d.impressions || 0)), 1);
-      const yImpMax = Math.ceil(maxImp * 1.2);
-      const maxClicks = Math.max(...slice.map(d => Number(d.clicks || 0)), 1);
-      const posVals = slice.map(d => Number(d.position || 0)).filter(v => v > 0);
-      const maxPos = Math.max(Math.ceil((Math.max(...posVals, 30)) / 10) * 10, 30);
-
-      const avgImp = slice.reduce((s, d) => s + Number(d.impressions || 0), 0) / slice.length;
-      const peakIdx = slice.reduce((bi, d, i) => Number(d.impressions || 0) > Number(slice[bi].impressions || 0) ? i : bi, 0);
-
-      const pts = slice.map((d, i) => {
-        const x = slice.length === 1 ? padL + plotW / 2 : padL + (plotW * i) / (slice.length - 1);
-        const imp = Number(d.impressions || 0);
-        const clicks = Number(d.clicks || 0);
-        const pos = Number(d.position || 0);
-        const ctr = imp > 0 ? Number(((clicks / imp) * 100).toFixed(1)) : 0;
-        const yImp = padT + plotH - (imp / yImpMax) * plotH;
-        const yClickH = clicks > 0 ? Math.max(10, (clicks / (maxClicks * 1.45)) * (plotH * 0.48)) : 0;
-        // Position inverted: rank #1 near top, maxPos at bottom
-        const yPos = pos > 0 ? padT + ((Math.min(pos, maxPos) - 1) / Math.max(maxPos - 1, 1)) * plotH : null;
+    let items = [], unit = '', color = '#38bdf8';
+    if (trendMode === 'gsc') {
+      const dates = (DATA.gsc?.dates || []).slice(-14);
+      titleEl.textContent = 'Google 搜索每日曝光与点击趋势（近 14 天）';
+      subEl.textContent = '悬停柱体查看单日曝光、点击与平均排名，绿色圆点标注产生点击的日期';
+      items = dates.map(d => ({
+        label: shortDate(d.date), full: d.date, value: Number(d.impressions || 0),
+        extra: Number(d.clicks || 0),
+        detail: `曝光 ${fmt(d.impressions)} · 点击 ${fmt(d.clicks)} · 平均排名 ${rankPage(d.position)}`,
+      }));
+      unit = '次曝光';
+      const peak = items.reduce((b, x) => x.value > b.value ? x : b, { value: 0, full: '-' });
+      const sumImp = items.reduce((s, x) => s + x.value, 0);
+      const sumClk = items.reduce((s, x) => s + x.extra, 0);
+      takeEl.innerHTML = `<strong>周期摘要：</strong>近 ${items.length} 天累计曝光 <strong>${fmt(sumImp)}</strong> 次，单日峰值 <strong>${fmt(peak.value)}</strong> 次（${peak.full}），累计点击 <strong>${fmt(sumClk)}</strong> 次，平均排名 <strong>${rankPage(DATA.overview.gscAvgPosition)}</strong>。`;
+    } else {
+      const hist = (DATA.history || []).slice(-14);
+      titleEl.textContent = '全网累计阅读增长曲线';
+      subEl.textContent = `每晚 22:45 自动归档全渠道快照（已连续记录 ${hist.length} 天），悬停柱体可看当日净增`;
+      color = '#a78bfa';
+      items = hist.map((h, i) => {
+        const cur = Number(h.totalViews || 0);
+        const prev = i > 0 ? Number(hist[i - 1].totalViews || 0) : null;
+        const delta = prev != null ? cur - prev : null;
+        const deltaTxt = delta == null ? '基线日' : (delta > 0 ? `当日净增 +${fmt(delta)}` : (delta === 0 ? '当日持平' : `当日 ${fmt(delta)}`));
         return {
-          idx: i,
-          short: shortDate(d.date),
-          full: d.date,
-          imp, clicks, ctr, pos,
-          x, yImp, yClickH, yPos,
+          label: shortDate(h.date), full: h.date, value: cur, extra: 0,
+          detail: `${deltaTxt} · 知乎 ${fmt(h.zhihuViews)} · 掘金 ${fmt(h.juejinViews)} · 主站 ${fmt(h.blogViews)}`,
         };
       });
-
-      // Grid lines (Left Axis: Impressions, Right Axis: Avg Rank)
-      let gridSvg = '';
-      for (let g = 0; g <= 4; g++) {
-        const y = padT + plotH - (plotH * g) / 4;
-        const val = Math.round((yImpMax * g) / 4);
-        gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>`;
-        if (gscOverlays.impressions) {
-          gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="#71717a" font-size="11" text-anchor="end">${fmt(val)}</text>`;
-        }
-        if (gscOverlays.position) {
-          const rankTick = Math.round(1 + ((4 - g) / 4) * (maxPos - 1));
-          gridSvg += `<text x="${W - padR + 8}" y="${(y + 4).toFixed(1)}" fill="#a16207" font-size="10.5" text-anchor="start">#${rankTick}</text>`;
-        }
-      }
-
-      // Avg reference line for impressions
-      let refSvg = '';
-      if (gscOverlays.impressions && avgImp > 0) {
-        const yAvg = padT + plotH - (avgImp / yImpMax) * plotH;
-        refSvg = `
-          <line x1="${padL}" y1="${yAvg.toFixed(1)}" x2="${W - padR}" y2="${yAvg.toFixed(1)}" stroke="rgba(56,189,248,0.34)" stroke-dasharray="5 5" stroke-width="1"/>
-          <rect x="${padL + 6}" y="${(yAvg - 17).toFixed(1)}" width="74" height="16" rx="4" fill="rgba(9,9,11,0.88)" stroke="rgba(56,189,248,0.3)"/>
-          <text x="${padL + 43}" y="${(yAvg - 5.5).toFixed(1)}" fill="#7dd3fc" font-size="10" text-anchor="middle">均值 ${avgImp.toFixed(1)}</text>`;
-      }
-
-      // Impressions layer (Area Line OR Bars)
-      let impSvg = '';
-      const barW = Math.min(38, Math.max(14, (plotW / Math.max(pts.length, 1)) * 0.42));
-      if (gscOverlays.impressions) {
-        if (chartType === 'bar') {
-          impSvg = pts.map(p => {
-            const h = Math.max(2, padT + plotH - p.yImp);
-            return `<rect x="${(p.x - barW / 2).toFixed(1)}" y="${p.yImp.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="url(#gscBarGrad)" stroke="rgba(56,189,248,0.5)" stroke-width="1"/>`;
-          }).join('');
-        } else {
-          const lineD = smoothPath(pts.map(p => ({ x: p.x, y: p.yImp })));
-          const areaD = pts.length > 1
-            ? `${lineD} L ${pts[pts.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${pts[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
-            : '';
-          impSvg = `
-            ${areaD ? `<path d="${areaD}" fill="url(#gscAreaGrad)"/>` : ''}
-            <path d="${lineD}" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" style="filter:drop-shadow(0 0 6px rgba(56,189,248,0.55))"/>`;
-        }
-      }
-
-      // Clicks layer (Emerald bars at bottom)
-      let clicksSvg = '';
-      if (gscOverlays.clicks) {
-        const cW = Math.min(18, Math.max(8, barW * 0.45));
-        clicksSvg = pts.filter(p => p.clicks > 0).map(p => {
-          const y = padT + plotH - p.yClickH;
-          return `
-            <rect x="${(p.x - cW / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${cW.toFixed(1)}" height="${p.yClickH.toFixed(1)}" rx="3" fill="rgba(74,222,128,0.75)" stroke="#4ade80" stroke-width="1"/>
-            <text x="${p.x.toFixed(1)}" y="${(y - 5).toFixed(1)}" fill="#4ade80" font-size="10.5" font-weight="700" text-anchor="middle">${p.clicks}击</text>`;
-        }).join('');
-      }
-
-      // Avg Position layer (Amber dashed inverted curve)
-      let posSvg = '';
-      if (gscOverlays.position) {
-        const posPts = pts.filter(p => p.yPos !== null).map(p => ({ x: p.x, y: p.yPos }));
-        if (posPts.length > 1) {
-          posSvg = `<path d="${smoothPath(posPts)}" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.88"/>`;
-        }
-        posSvg += posPts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="#fbbf24" stroke="#09090b" stroke-width="1.5"/>`).join('');
-      }
-
-      // Peak callout badge
-      let peakSvg = '';
-      if (gscOverlays.impressions && pts[peakIdx] && pts[peakIdx].imp > 0) {
-        const pk = pts[peakIdx];
-        const bx = Math.min(W - padR - 66, Math.max(padL + 6, pk.x - 32));
-        const by = Math.max(4, pk.yImp - 26);
-        peakSvg = `
-          <rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="66" height="18" rx="9" fill="rgba(56,189,248,0.18)" stroke="rgba(56,189,248,0.55)"/>
-          <text x="${(bx + 33).toFixed(1)}" y="${(by + 12.5).toFixed(1)}" fill="#e0f2fe" font-size="10.5" font-weight="650" text-anchor="middle">峰值 ${fmt(pk.imp)}</text>`;
-      }
-
-      // X-axis labels (clean MM-DD, zero clipping)
-      const stepX = Math.max(1, Math.ceil(pts.length / 8));
-      const xLabels = pts.map((p, i) => {
-        if (i % stepX !== 0 && i !== pts.length - 1) return '';
-        const anchor = i === 0 ? 'start' : (i === pts.length - 1 ? 'end' : 'middle');
-        return `<text x="${p.x.toFixed(1)}" y="${H - 12}" fill="#71717a" font-size="11" text-anchor="${anchor}">${esc(p.short)}</text>`;
-      }).join('');
-
-      // Base dots
-      const baseDots = gscOverlays.impressions && chartType === 'line'
-        ? pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.yImp.toFixed(1)}" r="3.6" fill="#38bdf8" stroke="#09090b" stroke-width="1.8"/>`).join('')
-        : '';
-
-      box.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Google 搜索趋势图">
-          <defs>
-            <linearGradient id="gscAreaGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
-            </linearGradient>
-            <linearGradient id="gscBarGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72"/>
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.16"/>
-            </linearGradient>
-          </defs>
-          ${gridSvg}
-          ${refSvg}
-          ${impSvg}
-          ${clicksSvg}
-          ${posSvg}
-          ${baseDots}
-          ${peakSvg}
-          ${xLabels}
-          <g id="scrub-layer" style="display:none">
-            <line id="scrub-line" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="rgba(255,255,255,0.28)" stroke-dasharray="3 3" stroke-width="1.2"/>
-            <circle id="scrub-halo" cx="0" cy="0" r="9" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="1.4"/>
-            <circle id="scrub-dot" cx="0" cy="0" r="4.5" fill="#fff" stroke="#38bdf8" stroke-width="2"/>
-            <circle id="scrub-pos-dot" cx="0" cy="0" r="4.2" fill="#fbbf24" stroke="#09090b" stroke-width="1.8" style="display:none"/>
-          </g>
-          <rect id="scrub-overlay" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" style="cursor:crosshair"/>
-        </svg>
-        <div class="chart-tip" id="main-tip"></div>`;
-
-      const svgEl = box.querySelector('svg');
-      const overlay = box.querySelector('#scrub-overlay');
-      const scrubLayer = box.querySelector('#scrub-layer');
-      const scrubLine = box.querySelector('#scrub-line');
-      const scrubHalo = box.querySelector('#scrub-halo');
-      const scrubDot = box.querySelector('#scrub-dot');
-      const scrubPosDot = box.querySelector('#scrub-pos-dot');
-      const tip = box.querySelector('#main-tip');
-
-      const showPoint = (idx) => {
-        const p = pts[idx];
-        const prev = idx > 0 ? pts[idx - 1] : null;
-        const diffImp = prev ? p.imp - prev.imp : null;
-        const diffTxt = diffImp === null ? '起始日' : (diffImp >= 0 ? `+${diffImp} 较前日` : `${diffImp} 较前日`);
-        const diffColor = diffImp === null ? '#a1a1aa' : (diffImp >= 0 ? '#4ade80' : '#fbbf24');
-
-        scrubLayer.style.display = 'block';
-        scrubLine.setAttribute('x1', p.x.toFixed(1));
-        scrubLine.setAttribute('x2', p.x.toFixed(1));
-        scrubHalo.setAttribute('cx', p.x.toFixed(1));
-        scrubHalo.setAttribute('cy', p.yImp.toFixed(1));
-        scrubDot.setAttribute('cx', p.x.toFixed(1));
-        scrubDot.setAttribute('cy', p.yImp.toFixed(1));
-        scrubHalo.style.display = gscOverlays.impressions ? 'block' : 'none';
-        scrubDot.style.display = gscOverlays.impressions ? 'block' : 'none';
-        if (gscOverlays.position && p.yPos !== null) {
-          scrubPosDot.style.display = 'block';
-          scrubPosDot.setAttribute('cx', p.x.toFixed(1));
-          scrubPosDot.setAttribute('cy', p.yPos.toFixed(1));
-        } else {
-          scrubPosDot.style.display = 'none';
-        }
-
-        tip.innerHTML = `
-          <div class="tip-head">
-            <span>${esc(p.full)}</span>
-            <span class="num" style="font-size:11px;color:${diffColor}">${esc(diffTxt)}</span>
-          </div>
-          <div class="tip-row"><span class="tip-k"><i class="chip-dot" style="background:#38bdf8"></i>曝光次数</span><span class="tip-v num">${fmt(p.imp)}</span></div>
-          <div class="tip-row"><span class="tip-k"><i class="chip-dot" style="background:#4ade80"></i>搜索点击</span><span class="tip-v num">${fmt(p.clicks)}（CTR ${p.ctr}%）</span></div>
-          <div class="tip-row"><span class="tip-k"><i class="chip-dot" style="background:#fbbf24"></i>平均排名</span><span class="tip-v num">${p.pos > 0 ? `#${p.pos}` : '—'}</span></div>`;
-        tip.style.display = 'block';
-        const leftPct = (p.x / W) * 100;
-        const topPct = (Math.min(p.yImp, p.yPos ?? p.yImp) / H) * 100;
-        tip.style.left = leftPct > 65 ? `calc(${leftPct}% - 205px)` : `calc(${leftPct}% + 14px)`;
-        tip.style.top = `${Math.max(6, Math.min(52, topPct - 8))}%`;
-      };
-
-      const findNearest = (clientX) => {
-        const rect = svgEl.getBoundingClientRect();
-        const svgX = ((clientX - rect.left) / rect.width) * W;
-        let best = 0, bestD = Infinity;
-        pts.forEach((p, i) => {
-          const d = Math.abs(p.x - svgX);
-          if (d < bestD) { bestD = d; best = i; }
-        });
-        return best;
-      };
-
-      overlay.addEventListener('mousemove', (e) => showPoint(findNearest(e.clientX)));
-      overlay.addEventListener('touchmove', (e) => {
-        if (e.touches[0]) showPoint(findNearest(e.touches[0].clientX));
-      }, { passive: true });
-      overlay.addEventListener('mouseleave', () => {
-        if (pinnedIdx !== null && pts[pinnedIdx]) {
-          showPoint(pinnedIdx);
-        } else {
-          scrubLayer.style.display = 'none';
-          tip.style.display = 'none';
-        }
-      });
-      overlay.addEventListener('click', (e) => {
-        const idx = findNearest(e.clientX);
-        pinnedIdx = pinnedIdx === idx ? null : idx;
-        const strip = document.getElementById('pinned-strip');
-        if (pinnedIdx === null) {
-          strip.classList.remove('show');
-        } else {
-          const p = pts[pinnedIdx];
-          document.getElementById('pinned-text').textContent = `已固定日期 ${p.full}：曝光 ${fmt(p.imp)} 次 · 点击 ${fmt(p.clicks)} 次（CTR ${p.ctr}%）· 平均排名 ${p.pos > 0 ? '#' + p.pos : '—'}`;
-          strip.classList.add('show');
-          showPoint(pinnedIdx);
-        }
-      });
-      return;
+      unit = '次阅读';
+      const first = items[0], last = items[items.length - 1];
+      const diff = (first && last) ? last.value - first.value : 0;
+      const pct = (first && first.value > 0) ? ((diff / first.value) * 100).toFixed(1) : null;
+      takeEl.innerHTML = `<strong>周期摘要：</strong>${first?.full || '-'} 至 ${last?.full || '-'} 累计净增 <strong>+${fmt(diff)}</strong> 阅读${pct ? `（+${pct}%）` : ''}，当前全网总量 <strong>${fmt(last?.value || 0)}</strong> 次。`;
     }
 
-    // Other KPI-linked interactive charts
-    togglesEl.innerHTML = '';
-    if (activeKpi === 'views') {
-      const hist = DATA.history || [];
-      if (hist.length >= 2) {
-        rangeWrap.style.display = 'inline-flex';
-        typeWrap.style.display = 'inline-flex';
-        titleEl.textContent = '全网多平台累计阅读增长曲线';
-        subEl.textContent = `已累计追踪 ${hist.length} 天每日快照（每晚 22:45 自动归档）`;
-        renderCategoryBars(box, hist.slice(-rangeDays).map(h => ({
-          label: shortDate(h.date),
-          full: h.date,
-          value: h.totalViews,
-          sub: `知乎 ${fmt(h.zhihuViews)} · 掘金 ${fmt(h.juejinViews)} · 主站 ${fmt(h.blogViews)}`,
-          color: '#a78bfa',
-        })), '阅读');
-      } else {
-        rangeWrap.style.display = 'none';
-        typeWrap.style.display = 'none';
-        titleEl.textContent = '全网阅读渠道构成与单篇均值对比（每日曲线将随 22:45 快照自动生长）';
-        subEl.textContent = `今日基线总阅读 ${fmt(DATA.overview.totalViews)} 次 · 悬停柱体查看该渠道已发篇数、收藏与曝光明细`;
-        const b = DATA.overview.breakdownViews;
-        const plats = DATA.platforms || [];
-        const pMap = Object.fromEntries(plats.map(p => [p.id, p]));
-        renderCategoryBars(box, [
-          { label: '知乎专栏', full: '知乎专栏（深度技术长文）', value: b.zhihu, sub: `已发 ${pMap.zhihu?.published || 0} 篇 · ${fmt(pMap.zhihu?.collects || 0)} 收藏（收藏率 ${pMap.zhihu?.collectRate || 0}%）`, color: '#38bdf8' },
-          { label: '掘金社区', full: '掘金社区（推荐分发+回流）', value: b.juejin, sub: `已发 ${pMap.juejin?.published || 0} 篇 · ${fmt(pMap.juejin?.impressions || 0)} 次推荐曝光`, color: '#818cf8' },
-          { label: '博客主站', full: 'hippo0913.com 主站（GA4）', value: b.blog, sub: `${fmt(DATA.overview.activeUsers)} 访客 · ${fmt(DATA.overview.sessions)} 次会话 · 外部来源 ${DATA.overview.externalShare}%`, color: '#4ade80' },
-          { label: '博客园', full: '博客园（百度/必应高权重入口）', value: b.cnblogs, sub: `已同步 ${pMap.cnblogs?.published || 0} 篇，持续收录中`, color: '#fbbf24' },
-        ], '阅读');
-      }
-      return;
-    }
+    if (!items.length) { box.innerHTML = '<div style="text-align:center;padding:30px;color:var(--dim)">暂无趋势数据</div>'; return; }
 
-    if (activeKpi === 'traffic') {
-      rangeWrap.style.display = 'none';
-      typeWrap.style.display = 'none';
-      titleEl.textContent = '主站热门落地页浏览量对比（已映射中文标题）';
-      subEl.textContent = `统计周期：${DATA.ga4.period || DATA.periodLabel} · 悬停柱体查看访客数与平均停留时长`;
-      const pages = (DATA.ga4.pagesHuman || []).slice(0, 7);
-      renderCategoryBars(box, pages.map(p => ({
-        label: p.title.length > 14 ? p.title.slice(0, 14) + '…' : p.title,
-        full: `${p.title}（${p.localeShort}）`,
-        value: p.views,
-        sub: `${fmt(p.users)} 位访客 · 均停 ${p.avgDuration} · ${fmt(p.events)} 次事件`,
-        color: '#4ade80',
-        url: p.url,
-      })), '浏览');
-      return;
-    }
+    const W = 940, H = 215, padL = 46, padR = 24, padT = 26, padB = 34;
+    const plotW = W - padL - padR, plotH = H - padT - padB;
+    const yMax = Math.ceil(Math.max(...items.map(i => i.value), 1) * 1.2);
+    const slotW = plotW / items.length, barW = Math.min(48, Math.max(16, slotW * 0.52));
 
-    if (activeKpi === 'engagement') {
-      rangeWrap.style.display = 'none';
-      typeWrap.style.display = 'none';
-      titleEl.textContent = '4 大内容专栏收藏数与收藏率对比';
-      subEl.textContent = '收藏率 = 总收藏 / 总阅读，用于衡量哪些方向最值得深耕与扩写；点击柱体直接筛选该专栏';
-      renderCategoryBars(box, (DATA.series || []).map(s => ({
-        label: s.name,
-        full: `${s.name}（${s.publishedCount}/${s.postCount} 篇已分发）`,
-        value: s.collects,
-        sub: `收藏率 ${s.collectRate}% · 累计阅读 ${fmt(s.totalViews)} · 篇均 ${fmt(s.avgViewsPerPublished)} 读`,
-        color: PILLAR_COLORS[s.id] || '#38bdf8',
-        seriesId: s.id,
-      })), '收藏');
+    let grid = '';
+    for (let g = 0; g <= 3; g++) {
+      const y = padT + plotH - (plotH * g) / 3;
+      grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>`;
+      grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="#71717a" font-size="11" text-anchor="end">${fmt(Math.round((yMax * g) / 3))}</text>`;
     }
-  }
-
-  /* ===== Reusable Interactive Bar Chart with Hover Tooltip ===== */
-  function renderCategoryBars(box, items, unit) {
-    if (!items.length) {
-      box.innerHTML = '<div class="empty-state">暂无数据</div>';
-      return;
-    }
-    const W = 980, H = 240;
-    const padL = 48, padR = 32, padT = 26, padB = 42;
-    const plotW = W - padL - padR;
-    const plotH = H - padT - padB;
-    const maxV = Math.max(...items.map(i => Number(i.value || 0)), 1);
-    const yMax = Math.ceil(maxV * 1.18);
-    const slotW = plotW / items.length;
-    const barW = Math.min(72, Math.max(24, slotW * 0.46));
-
-    let gridSvg = '';
-    for (let g = 0; g <= 4; g++) {
-      const y = padT + plotH - (plotH * g) / 4;
-      const val = Math.round((yMax * g) / 4);
-      gridSvg += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>`;
-      gridSvg += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="#71717a" font-size="11" text-anchor="end">${fmt(val)}</text>`;
-    }
-
-    const barsSvg = items.map((it, idx) => {
-      const cx = padL + slotW * idx + slotW / 2;
-      const h = Math.max(4, (Number(it.value || 0) / yMax) * plotH);
+    const bars = items.map((it, i) => {
+      const cx = padL + slotW * i + slotW / 2;
+      const h = Math.max(4, (it.value / yMax) * plotH);
       const y = padT + plotH - h;
-      return `
-        <g class="cat-bar" data-idx="${idx}" style="cursor:pointer">
-          <rect x="${(cx - barW / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="6" fill="${it.color}" fill-opacity="0.72" stroke="${it.color}" stroke-width="1.2"/>
-          <text x="${cx.toFixed(1)}" y="${(y - 7).toFixed(1)}" fill="#fff" font-size="11.5" font-weight="700" text-anchor="middle">${fmt(it.value)}</text>
-          <text x="${cx.toFixed(1)}" y="${H - 14}" fill="#a1a1aa" font-size="11" text-anchor="middle">${esc(it.label)}</text>
-        </g>`;
+      return `<g class="sbar" data-idx="${i}" style="cursor:pointer">
+        <rect x="${(cx - barW / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="6" fill="${color}" fill-opacity="0.7" stroke="${color}" stroke-width="1"/>
+        <text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" fill="#e4e4e7" font-size="11" font-weight="650" text-anchor="middle">${fmt(it.value)}</text>
+        ${it.extra > 0 ? `<circle cx="${cx.toFixed(1)}" cy="${(y - 20).toFixed(1)}" r="4" fill="#4ade80"/><text x="${(cx + 8).toFixed(1)}" y="${(y - 16.5).toFixed(1)}" fill="#4ade80" font-size="10" font-weight="700">${it.extra}击</text>` : ''}
+        <text x="${cx.toFixed(1)}" y="${H - 11}" fill="#a1a1aa" font-size="11" text-anchor="middle">${esc(it.label)}</text>
+      </g>`;
     }).join('');
-
-    box.innerHTML = `
-      <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">${gridSvg}${barsSvg}</svg>
-      <div class="chart-tip" id="cat-tip"></div>`;
-
-    const tip = box.querySelector('#cat-tip');
-    box.querySelectorAll('.cat-bar').forEach(el => {
-      const idx = Number(el.dataset.idx);
-      const it = items[idx];
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}${bars}</svg><div class="chart-tip" id="sbar-tip"></div>`;
+    const tip = box.querySelector('#sbar-tip');
+    box.querySelectorAll('.sbar').forEach(el => {
+      const idx = Number(el.dataset.idx), it = items[idx];
       el.addEventListener('mouseenter', () => {
         el.querySelector('rect').setAttribute('fill-opacity', '0.96');
-        tip.innerHTML = `
-          <div class="tip-head"><span>${esc(it.full)}</span></div>
-          <div class="tip-row"><span class="tip-k">${esc(unit)}</span><span class="tip-v num">${fmt(it.value)}</span></div>
-          <div style="margin-top:4px;color:#a1a1aa;font-size:11.5px;line-height:1.45">${esc(it.sub)}</div>`;
+        tip.innerHTML = `<div style="font-weight:700;margin-bottom:4px">${esc(it.full)}</div><div>${fmt(it.value)} ${unit}</div><div style="color:#a1a1aa;font-size:11.5px;margin-top:3px">${esc(it.detail)}</div>`;
         tip.style.display = 'block';
-        const cxPct = ((padL + slotW * idx + slotW / 2) / W) * 100;
-        tip.style.left = cxPct > 65 ? `calc(${cxPct}% - 220px)` : `calc(${cxPct}% + 12px)`;
-        tip.style.top = '18%';
+        const pct = ((padL + slotW * idx + slotW / 2) / W) * 100;
+        tip.style.left = pct > 68 ? `calc(${pct}% - 200px)` : `calc(${pct}% + 10px)`;
+        tip.style.top = '16%';
       });
-      el.addEventListener('mouseleave', () => {
-        el.querySelector('rect').setAttribute('fill-opacity', '0.72');
-        tip.style.display = 'none';
-      });
-      el.addEventListener('click', () => {
-        if (it.url) window.open(it.url, '_blank', 'noopener');
-        else if (it.seriesId) toggleOverviewFilter('series', it.seriesId, `专栏：${it.label}`);
-      });
+      el.addEventListener('mouseleave', () => { el.querySelector('rect').setAttribute('fill-opacity', '0.7'); tip.style.display = 'none'; });
     });
   }
+  document.querySelectorAll('#trend-switch .seg-btn').forEach(b => b.addEventListener('click', () => {
+    trendMode = b.dataset.trend;
+    document.querySelectorAll('#trend-switch .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderSimpleTrend();
+  }));
 
-  document.querySelectorAll('#range-switch .seg-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      rangeDays = Number(btn.dataset.range);
-      pinnedIdx = null;
-      document.getElementById('pinned-strip').classList.remove('show');
-      document.querySelectorAll('#range-switch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-      renderMainChart();
-    });
-  });
-  document.querySelectorAll('#chart-type-switch .seg-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      chartType = btn.dataset.ctype;
-      document.querySelectorAll('#chart-type-switch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-      renderMainChart();
-    });
-  });
-  document.getElementById('pinned-clear').addEventListener('click', () => {
-    pinnedIdx = null;
-    document.getElementById('pinned-strip').classList.remove('show');
-    renderMainChart();
-  });
+  /* ===== TAB 2: 搜索引擎 ===== */
+  function renderSearch() {
+    const se = DATA.searchEngines || {};
+    const o = DATA.overview || {};
+    const koCount = o.localePostCounts?.ko ?? Math.max(0, (o.basePosts || 0) - 1);
+    const ruCount = o.localePostCounts?.ru ?? Math.max(0, (o.basePosts || 0) - 1);
+    const aiSessions = (DATA.ga4?.sources || []).filter(s => AI_PATTERNS.some(p => String(s.source || '').toLowerCase().includes(p))).reduce((a, b) => a + Number(b.sessions || 0), 0);
 
-  /* ===== Cross-Filtering Helper ===== */
-  function toggleOverviewFilter(type, value, label) {
-    if (overviewFilter && overviewFilter.type === type && overviewFilter.value === value) {
-      overviewFilter = null;
-    } else {
-      overviewFilter = { type, value, label };
-    }
-    if (type === 'series') {
-      diagSeriesFilter = overviewFilter ? value : 'all';
-      renderDiagnosisBuckets();
-    }
-    renderOverviewTop5();
-    renderOverviewSeriesCards();
+    const bingStatusTxt = se.bing?.impressions != null && se.bing.impressions > 0
+      ? '已接入站长'
+      : (se.bing?.homepageIndexed ? '首页已收 · 爬坡中' : '索引建立中');
+    const bingSubPrefix = se.bing?.indexedPages > 0
+      ? `已收录 ${fmt(se.bing.indexedPages)} 页`
+      : (se.bing?.homepageIndexed ? '首页已收录' : '等待首页收录');
+
+    const seCards = [
+      {
+        name: 'Google', dot: '#38bdf8', badge: se.google?.statusLabel || '已接入站长', badgeCls: 'green',
+        big: `${fmt(se.google?.impressions || 0)} 曝光 · ${fmt(se.google?.clicks || 0)} 点击`,
+        sub: `已收录 ${fmt(se.google?.indexedPages || 0)} 页 · 均排 ${rankPage(se.google?.avgPosition)}`,
+        plain: '多语种页面已进入索引并持续出曝光；当前核心目标是将第 2~3 页关键词推进前 10 位。',
+        url: se.google?.consoleUrl, linkTxt: 'Google Search Console ↗',
+      },
+      {
+        name: 'Bing', dot: '#2dd4bf', badge: bingStatusTxt, badgeCls: se.bing?.impressions > 0 ? 'green' : 'teal',
+        big: se.bing?.impressions != null ? `${fmt(se.bing.impressions)} 曝光 · ${fmt(se.bing.clicks || 0)} 点击` : `Sitemap 发现 ${fmt(se.bing?.sitemapsDiscoveredUrls || 0)} 页`,
+        sub: `${bingSubPrefix} · IndexNow 已推 ${fmt(se.bing?.indexNowUrls || 0)} URL`,
+        plain: '索引管道无报错，同步服务 DuckDuckGo 与 ChatGPT Search；已接入每日 Search Performance 采集。',
+        url: se.bing?.consoleUrl, linkTxt: 'Bing Webmaster ↗',
+      },
+      {
+        name: '百度搜索', dot: '#818cf8', badge: se.baidu?.status === 'connected' ? '已接入站长' : `GA4 ${fmt(se.baidu?.ga4Sessions || 0)} 会话`, badgeCls: 'violet',
+        big: se.baidu?.impressions != null ? `${fmt(se.baidu.impressions)} 曝光 · ${fmt(se.baidu.clicks || 0)} 点击` : `${fmt(se.baidu?.ga4Sessions || 0)} 次自然搜索会话`,
+        sub: se.baidu?.indexedPages != null ? `已收录 ${fmt(se.baidu.indexedPages)} 页 · GA4 ${fmt(se.baidu?.ga4Sessions || 0)} 会话` : '当前主站第一大自然搜索来源',
+        plain: '已稳定产生自然搜索访客；接入百度搜索资源平台后可补充收录量与搜索词曝光数据。',
+        url: 'https://ziyuan.baidu.com/', linkTxt: '百度搜索资源平台 ↗',
+      },
+      {
+        name: 'Naver', dot: '#4ade80', badge: se.naver?.status === 'connected' ? '已接入站长' : 'IndexNow 已覆盖', badgeCls: se.naver?.status === 'connected' ? 'green' : 'neutral',
+        big: se.naver?.indexedPages != null ? `已收录 ${fmt(se.naver.indexedPages)} 页` : `覆盖 ${fmt(koCount)} 篇 /ko/ 韩语页`,
+        sub: `GA4 ${fmt(se.naver?.ga4Sessions || 0)} 会话 · ${se.naver?.status === 'connected' ? '持续追踪中' : '待验站'}`,
+        plain: '韩国主流搜索引擎，已通过 IndexNow 推送全站 URL；验证站点后可提交 Sitemap 查看抓取诊断。',
+        url: 'https://searchadvisor.naver.com/', linkTxt: 'Naver Search Advisor ↗',
+      },
+      {
+        name: 'Yandex', dot: '#fbbf24', badge: se.yandex?.status === 'connected' ? '已接入站长' : 'IndexNow 已覆盖', badgeCls: se.yandex?.status === 'connected' ? 'green' : 'neutral',
+        big: se.yandex?.impressions != null ? `${fmt(se.yandex.impressions)} 曝光 · ${fmt(se.yandex.clicks || 0)} 点击` : `覆盖 ${fmt(ruCount)} 篇 /ru/ + 英文页`,
+        sub: `GA4 ${fmt(se.yandex?.ga4Sessions || 0)} 会话 · ${se.yandex?.status === 'connected' ? '持续追踪中' : '待验站'}`,
+        plain: '支持完整收录、曝光、点击与搜索词报表；完成站长域名验证后即可纳入看板统一追踪。',
+        url: 'https://webmaster.yandex.com/', linkTxt: 'Yandex Webmaster ↗',
+      },
+      {
+        name: 'AI 搜索引流', dot: '#fb7185', badge: 'llms.txt 已上线', badgeCls: 'neutral',
+        big: `${fmt(aiSessions)} 次 AI 来源会话`,
+        sub: `llms.txt / llms-full.txt 覆盖 ${o.basePosts} 篇`,
+        plain: '自动归类 ChatGPT、Perplexity、Claude、Kimi、秘塔等 AI 问答来源的真实点击引流。',
+        url: 'https://hippo0913.com/llms.txt', linkTxt: '查看 llms.txt ↗',
+      },
+    ];
+    document.getElementById('se-cards-grid').innerHTML = seCards.map(c => `
+      <div class="se-box">
+        <div>
+          <div class="se-head">
+            <div class="se-name"><span class="dot" style="background:${c.dot}"></span>${esc(c.name)}</div>
+            <span class="tag ${c.badgeCls}" style="font-size:10.5px;padding:2px 7px">${esc(c.badge)}</span>
+          </div>
+          <div class="se-big num" style="margin-top:10px">${esc(c.big)}</div>
+          <div class="se-sub num">${esc(c.sub)}</div>
+        </div>
+        <div class="se-plain">${esc(c.plain)}</div>
+        <div class="se-foot"><span>持续监测</span><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.linkTxt)}</a></div>
+      </div>`).join('');
+
+    const queries = (DATA.gsc?.queries || []).slice(0, 10);
+    const maxQ = Math.max(...queries.map(q => q.impressions), 1);
+    document.getElementById('gsc-queries-human').innerHTML = queries.map(q => `
+      <div class="bar-row">
+        <div class="bar-fill violet" style="width:${Math.max(8, (q.impressions / maxQ) * 100).toFixed(1)}%"></div>
+        <div class="bar-left">
+          <div class="bar-title">${esc(q.query)}</div>
+          <div class="bar-meta num"><span>排名 ${esc(rankPage(q.position))}</span><span>点击 ${fmt(q.clicks)} · CTR ${q.ctr}%</span></div>
+        </div>
+        <div class="bar-right num"><div class="bar-val">${fmt(q.impressions)} 曝</div></div>
+      </div>`).join('') || '<div style="color:var(--dim);text-align:center;padding:24px">暂无搜索词数据</div>';
+
+    renderGeoList();
   }
-  document.getElementById('overview-filter-clear').addEventListener('click', () => {
-    overviewFilter = null;
-    diagSeriesFilter = 'all';
-    renderOverviewTop5();
-    renderDiagnosisBuckets();
-    renderOverviewSeriesCards();
-  });
 
-  /* ===== Overview Top 5 Articles (Cross-Filtered) ===== */
-  function renderOverviewTop5() {
-    let list = [...(DATA.articles || [])];
-    const bar = document.getElementById('overview-filter-bar');
-    const lbl = document.getElementById('overview-filter-label');
-    const title = document.getElementById('top5-title');
-
-    if (overviewFilter) {
-      bar.classList.add('show');
-      lbl.textContent = `联动筛选：${overviewFilter.label}`;
-      if (overviewFilter.type === 'series') {
-        list = list.filter(a => a.pillarId === overviewFilter.value);
-        title.textContent = `${overviewFilter.label.replace(/^专栏：/, '')} · Top 5 文章`;
-      } else if (overviewFilter.type === 'channel') {
-        const ch = overviewFilter.value;
-        if (ch === 'zhihu') list = list.filter(a => a.zhihu.views > 0).sort((a, b) => b.zhihu.views - a.zhihu.views);
-        else if (ch === 'juejin') list = list.filter(a => a.juejin.views > 0).sort((a, b) => b.juejin.views - a.juejin.views);
-        else if (ch === 'blog') list = list.filter(a => a.ga4.views > 0).sort((a, b) => b.ga4.views - a.ga4.views);
-        title.textContent = `${overviewFilter.label} · Top 5 文章`;
-      } else if (overviewFilter.type === 'locale') {
-        list = list.filter(a => (a.gsc.locales || []).includes(overviewFilter.value))
-          .sort((a, b) => b.gsc.impressions - a.gsc.impressions);
-        title.textContent = `${overviewFilter.label} · Google 曝光 Top 5`;
-      }
-    } else {
-      bar.classList.remove('show');
-      title.textContent = '全网阅读 Top 5 文章';
-    }
-
-    const top5 = list.slice(0, 5);
-    if (!top5.length) {
-      document.getElementById('overview-top5').innerHTML = '<div class="empty-state">当前筛选条件下暂无文章数据</div>';
-      return;
-    }
-
-    const metricOf = a => {
-      if (overviewFilter?.type === 'channel') {
-        if (overviewFilter.value === 'zhihu') return a.zhihu.views;
-        if (overviewFilter.value === 'juejin') return a.juejin.views;
-        if (overviewFilter.value === 'blog') return a.ga4.views;
-      }
-      if (overviewFilter?.type === 'locale') return a.gsc.impressions;
-      return a.totalViews;
-    };
-    const maxV = Math.max(...top5.map(metricOf), 1);
-    document.getElementById('overview-top5').innerHTML = top5.map((a, idx) => {
-      const val = metricOf(a);
-      const pct = Math.max(6, (val / maxV) * 100).toFixed(1);
-      const unit = overviewFilter?.type === 'locale' ? '曝' : '读';
-      return `
-        <div class="bar-row" data-slug="${esc(a.slug)}">
-          <div class="bar-fill" style="width:${pct}%"></div>
+  function renderGeoList() {
+    const el = document.getElementById('gsc-geo-list');
+    if (geoMode === 'locales') {
+      const list = DATA.gsc?.locales || [];
+      const maxL = Math.max(...list.map(l => l.impressions), 1);
+      el.innerHTML = list.map(l => `
+        <div class="bar-row">
+          <div class="bar-fill" style="width:${Math.max(6, (l.impressions / maxL) * 100).toFixed(1)}%"></div>
           <div class="bar-left">
-            <a class="bar-title" href="${esc(a.blogUrl)}" target="_blank" rel="noopener">${idx + 1}. ${esc(a.title)}</a>
+            <div class="bar-title">${esc(l.label)} (${esc(l.code)})</div>
+            <div class="bar-meta num"><span>${fmt(l.pages)} 页获曝光</span><span>均排 ${esc(rankPage(l.avgPosition))}</span></div>
+          </div>
+          <div class="bar-right num"><div class="bar-val">${fmt(l.impressions)} 曝</div><div class="bar-sub">${fmt(l.clicks)} 点击</div></div>
+        </div>`).join('') || '<div style="color:var(--dim);text-align:center;padding:24px">暂无语种数据</div>';
+    } else {
+      const list = (DATA.gsc?.countries || []).slice(0, 10);
+      const maxC = Math.max(...list.map(c => c.impressions), 1);
+      el.innerHTML = list.map(c => `
+        <div class="bar-row">
+          <div class="bar-fill green" style="width:${Math.max(8, (c.impressions / maxC) * 100).toFixed(1)}%"></div>
+          <div class="bar-left">
+            <div class="bar-title">${esc(c.country)}</div>
+            <div class="bar-meta num"><span>均排 ${esc(rankPage(c.position))}</span><span>CTR ${c.ctr}%</span></div>
+          </div>
+          <div class="bar-right num"><div class="bar-val">${fmt(c.impressions)} 曝</div><div class="bar-sub">${fmt(c.clicks)} 点击</div></div>
+        </div>`).join('') || '<div style="color:var(--dim);text-align:center;padding:24px">暂无地区数据</div>';
+    }
+  }
+  document.querySelectorAll('#geo-switch .seg-btn').forEach(b => b.addEventListener('click', () => {
+    geoMode = b.dataset.geo;
+    document.querySelectorAll('#geo-switch .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderGeoList();
+  }));
+
+  /* ===== TAB 3: 分发渠道 ===== */
+  function renderChannels() {
+    const plats = DATA.platforms || [];
+    document.getElementById('cnt-channels').textContent = plats.length;
+    const done = plats.reduce((s, p) => s + Number(p.published || 0), 0);
+    const cap = plats.reduce((s, p) => s + Number(p.total || 0), 0);
+    const pctAll = cap > 0 ? ((done / cap) * 100).toFixed(1) : '0';
+    document.getElementById('plat-sub').textContent = `${DATA.overview.basePosts} 篇原创 × ${plats.length} 个外部平台（总进度 ${pctAll}%）`;
+    document.getElementById('plat-badge').textContent = `${fmt(done)} / ${fmt(cap)} 篇次`;
+    document.getElementById('plat-bar').style.width = `${Math.min(100, Number(pctAll))}%`;
+    document.getElementById('plat-grid').innerHTML = plats.map(p => {
+      const pct = p.total > 0 ? ((p.published / p.total) * 100).toFixed(1) : '0';
+      let metricsHtml = '';
+      if (p.viewsSupported !== false && p.views != null) {
+        metricsHtml = `${p.impressions != null ? `推荐曝光 <strong>${fmt(p.impressions)}</strong> · ` : ''}阅读 <strong>${fmt(p.views)}</strong>${p.collects ? ` · 收藏 <strong>${fmt(p.collects)}</strong>` : ''}${p.likes ? ` · 赞同 <strong>${fmt(p.likes)}</strong>` : ''}`;
+      } else {
+        const parts = [];
+        if (p.likes) parts.push(`赞同 <strong>${fmt(p.likes)}</strong>`);
+        if (p.collects) parts.push(`收藏 <strong>${fmt(p.collects)}</strong>`);
+        if (p.comments) parts.push(`评论 <strong>${fmt(p.comments)}</strong>`);
+        parts.push('<span style="color:var(--muted)">阅读统计未接入</span>');
+        metricsHtml = parts.join(' · ');
+      }
+      return `<div class="se-box">
+        <div>
+          <div class="se-head"><div class="se-name">${esc(p.name)}</div><span class="tag neutral" style="font-size:10.5px">${esc(p.lang)}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:10px 0 5px" class="num"><span>同步进度 ${p.published} / ${p.total}</span><span>${pct}%</span></div>
+          <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100, Number(pct))}%"></div></div>
+        </div>
+        <div class="se-plain num">${metricsHtml}</div>
+        <div class="se-foot"><span>${esc(p.schedule)}</span>${p.latestUrl ? `<a href="${esc(p.latestUrl)}" target="_blank" rel="noopener">最新文章 ↗</a>` : ''}</div>
+      </div>`;
+    }).join('');
+
+    const gh = DATA.github || { totals: {}, repos: [] }, t = gh.totals || {};
+    document.getElementById('gh-badges').innerHTML = `
+      <span class="tag ${(t.stars || 0) > 0 ? 'amber' : 'neutral'}">★ 总 Star ${fmt(t.stars || 0)}</span>
+      <span class="tag neutral">14 天 ${fmt(t.views14d || 0)} 浏览 / ${fmt(t.uniqueVisitors14d || 0)} 访客</span>`;
+    document.getElementById('gh-grid').innerHTML = (gh.repos || []).map(r => `
+      <div class="se-box">
+        <div>
+          <div class="se-head"><a class="se-name" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)} ↗</a><span class="tag neutral" style="font-size:10.5px">${esc(r.label)}</span></div>
+          <div class="se-sub" style="margin-top:5px">${esc(r.role)}</div>
+        </div>
+        <div class="se-plain num">★ Star <strong>${fmt(r.stars || 0)}</strong> · Fork <strong>${fmt(r.forks || 0)}</strong> · 14 天 <strong>${fmt(r.views14d || 0)}</strong> 浏览（${fmt(r.uniqueVisitors14d || 0)} 访客）</div>
+        <div class="se-foot"><span>最近推送 ${esc(r.pushedAt || '-')}</span><a href="${esc(r.trafficUrl)}" target="_blank" rel="noopener">Traffic 明细 ↗</a></div>
+      </div>`).join('');
+
+    document.getElementById('sources-sub').textContent = `统计周期：${DATA.ga4?.period || DATA.periodLabel}`;
+    document.getElementById('ext-share-badge').textContent = `外部来源 ${DATA.overview.externalShare}%`;
+    const srcs = (DATA.ga4?.sources || []).slice(0, 8);
+    const maxS = Math.max(...srcs.map(s => s.sessions), 1);
+    document.getElementById('sources-human').innerHTML = srcs.map(s => {
+      const cls = s.category === 'referral' ? 'green' : (s.category === 'organic' ? 'violet' : '');
+      const lbl = s.category === 'referral' ? '社区外链' : (s.category === 'organic' ? '自然搜索' : '直接访问');
+      return `<div class="bar-row">
+        <div class="bar-fill ${cls}" style="width:${Math.max(8, (s.sessions / maxS) * 100).toFixed(1)}%"></div>
+        <div class="bar-left">
+          <div class="bar-title">${esc(s.channel)}</div>
+          <div class="bar-meta num"><span class="tag ${cls || 'neutral'}" style="padding:0 6px;font-size:10.5px">${lbl}</span><span>均停 ${esc(s.avgDuration)}</span><span>互动率 ${esc(s.engagementRate)}</span></div>
+        </div>
+        <div class="bar-right num"><div class="bar-val">${fmt(s.sessions)} 会话</div></div>
+      </div>`;
+    }).join('');
+
+    const pages = (DATA.ga4?.pagesHuman || []).slice(0, 8);
+    const maxP = Math.max(...pages.map(p => p.views), 1);
+    document.getElementById('landing-pages-list').innerHTML = pages.map(p => `
+      <div class="bar-row">
+        <div class="bar-fill" style="width:${Math.max(8, (p.views / maxP) * 100).toFixed(1)}%"></div>
+        <div class="bar-left">
+          <a class="bar-title" href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a>
+          <div class="bar-meta num"><span class="tag neutral" style="padding:0 6px;font-size:10.5px">${esc(p.localeShort)}</span><span>${fmt(p.users)} 访客</span><span>均停 ${esc(p.avgDuration)}</span></div>
+        </div>
+        <div class="bar-right num"><div class="bar-val">${fmt(p.views)} 浏览</div></div>
+      </div>`).join('') || '<div style="color:var(--dim);text-align:center;padding:24px">暂无落地页数据</div>';
+  }
+
+  /* ===== TAB 4: 内容与专栏 ===== */
+  function syncPostModeUI() {
+    document.querySelectorAll('#posts-mode-switch .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.pmode === postMode));
+    document.getElementById('post-search').style.display = postMode === 'all' ? 'inline-block' : 'none';
+    renderPostsView();
+  }
+
+  function renderSeriesStrip() {
+    const list = DATA.series || [];
+    document.getElementById('reset-series').style.display = selectedSeries === 'all' ? 'none' : 'inline-flex';
+    document.getElementById('series-strip').innerHTML = list.map(s => `
+      <button type="button" class="series-pill ${selectedSeries === s.id ? 'active' : ''}" data-sid="${esc(s.id)}">
+        <div class="sp-name"><span class="dot" style="background:${PILLAR_COLORS[s.id] || '#38bdf8'}"></span>${esc(s.name)}</div>
+        <div class="sp-val num">${fmt(s.totalViews)} <span style="font-size:11px;color:var(--muted);font-weight:500">阅读</span></div>
+        <div class="sp-sub num">${s.postCount} 篇 · 收藏率 ${s.collectRate}%</div>
+      </button>`).join('');
+    document.querySelectorAll('.series-pill').forEach(btn => btn.addEventListener('click', () => {
+      selectedSeries = selectedSeries === btn.dataset.sid ? 'all' : btn.dataset.sid;
+      renderSeriesStrip();
+      renderPostsView();
+    }));
+  }
+  document.getElementById('reset-series').addEventListener('click', () => { selectedSeries = 'all'; renderSeriesStrip(); renderPostsView(); });
+
+  function renderPostsView() {
+    const titleEl = document.getElementById('posts-view-title');
+    const subEl = document.getElementById('posts-view-sub');
+    const bodyEl = document.getElementById('posts-view-body');
+    const bySlug = new Map((DATA.articles || []).map(a => [a.slug, a]));
+    let pool = (DATA.articles || []).filter(a => selectedSeries === 'all' || a.pillarId === selectedSeries);
+
+    if (postMode === 'winners') {
+      titleEl.textContent = '高表现标杆文章';
+      subEl.textContent = '按全网阅读与收藏表现排序，适合优先强化内链与延展关联主题';
+      const top = [...pool].sort((a, b) => b.totalViews - a.totalViews).slice(0, 12);
+      const maxV = Math.max(...top.map(a => a.totalViews), 1);
+      bodyEl.innerHTML = `<div class="bar-list">${top.map((a, i) => `
+        <div class="bar-row">
+          <div class="bar-fill green" style="width:${Math.max(8, (a.totalViews / maxV) * 100).toFixed(1)}%"></div>
+          <div class="bar-left">
+            <a class="bar-title" href="${esc(a.blogUrl)}" target="_blank" rel="noopener">${i + 1}. ${esc(a.title)}</a>
             <div class="bar-meta num">
               <span>${esc(a.series)}</span>
-              ${a.zhihu.views ? `<span>知乎 ${fmt(a.zhihu.views)}${a.zhihu.collects ? ` / ${a.zhihu.collects}藏` : ''}</span>` : ''}
+              <span>收藏率 ${a.collectRate}%</span>
+              ${a.zhihu.views ? `<span>知乎 ${fmt(a.zhihu.views)}</span>` : ''}
               ${a.juejin.views ? `<span>掘金 ${fmt(a.juejin.views)}</span>` : ''}
               ${a.ga4.views ? `<span>主站 ${fmt(a.ga4.views)}</span>` : ''}
             </div>
           </div>
-          <div class="bar-right num">
-            <div class="bar-val">${fmt(val)} ${unit}</div>
-            <div class="bar-sub">收藏率 ${a.collectRate}%</div>
-          </div>
-        </div>`;
-    }).join('');
-    bindSlugCrossHighlight(document.getElementById('overview-top5'));
-  }
-
-  function bindSlugCrossHighlight(container) {
-    if (!container) return;
-    container.querySelectorAll('[data-slug]').forEach(el => {
-      const slug = el.dataset.slug;
-      if (!slug) return;
-      el.addEventListener('mouseenter', () => {
-        const matches = document.querySelectorAll(`[data-slug="${CSS.escape(slug)}"]`);
-        if (matches.length > 1) {
-          matches.forEach(m => m.classList.add('same-hl'));
-        }
-      });
-      el.addEventListener('mouseleave', () => {
-        document.querySelectorAll('.same-hl').forEach(m => m.classList.remove('same-hl'));
-      });
-    });
-  }
-
-  async function copyTextSafe(text) {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        await navigator.clipboard.writeText(text);
-        return true;
-      }
-    } catch (_) {}
-    try {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-      return true;
-    } catch (_) {
-      return false;
-    }
-  }
-
-  /* ===== Interactive Donut Chart + Synchronized Side List ===== */
-  function renderOverviewSide() {
-    const titleEl = document.getElementById('donut-card-title');
-    const donutWrap = document.getElementById('donut-wrap');
-    const listEl = document.getElementById('overview-side');
-
-    let items = [];
-    let totalLabel = '';
-    let unit = '';
-    if (sideMode === 'channels') {
-      titleEl.textContent = '全网阅读渠道分布';
-      totalLabel = '总阅读';
-      unit = '读';
-      const b = DATA.overview.breakdownViews;
-      items = [
-        { key: 'zhihu', label: '知乎专栏', value: b.zhihu, sub: `${fmt(DATA.overview.breakdownInteractions.collects)} 收藏主力`, color: '#38bdf8', filter: { type: 'channel', value: 'zhihu', label: '知乎专栏' } },
-        { key: 'juejin', label: '掘金社区', value: b.juejin, sub: `${fmt(DATA.overview.breakdownImpressions.juejin)} 推荐曝光`, color: '#818cf8', filter: { type: 'channel', value: 'juejin', label: '掘金社区' } },
-        { key: 'blog', label: '博客主站', value: b.blog, sub: `${fmt(DATA.overview.activeUsers)} 真实访客`, color: '#4ade80', filter: { type: 'channel', value: 'blog', label: '博客主站' } },
-      ].filter(x => x.value > 0);
-    } else if (sideMode === 'sources') {
-      titleEl.textContent = '主站访客来源分布';
-      totalLabel = '总会话';
-      unit = '会话';
-      items = (DATA.ga4.sources || []).map((s, idx) => ({
-        key: s.source,
-        label: s.channel,
-        value: s.sessions,
-        sub: `互动率 ${s.engagementRate} · 停留 ${s.avgDuration}`,
-        color: s.category === 'referral' ? '#4ade80' : (s.category === 'organic' ? '#a78bfa' : DONUT_PALETTE[idx % DONUT_PALETTE.length]),
-      }));
-    } else {
-      titleEl.textContent = '7 语种 Google 曝光分布';
-      totalLabel = '总曝光';
-      unit = '曝';
-      items = (DATA.gsc.locales || []).map((l, idx) => ({
-        key: l.code,
-        label: l.label,
-        value: l.impressions,
-        sub: `${l.pages} 页有曝光 · ${l.clicks} 点击 · #${l.avgPosition}`,
-        color: DONUT_PALETTE[idx % DONUT_PALETTE.length],
-        filter: { type: 'locale', value: l.code, label: `${l.label} (${l.code})` },
-      }));
-    }
-
-    const total = items.reduce((s, x) => s + Number(x.value || 0), 0);
-    const totalSafe = Math.max(total, 1);
-
-    // SVG Donut via stroke-dasharray on r=58 (circumference ~ 364.42)
-    const R = 58;
-    const C = 2 * Math.PI * R;
-    let offset = 0;
-    const slicesSvg = items.map((it, idx) => {
-      const frac = Number(it.value || 0) / totalSafe;
-      const len = Math.max(2, frac * C - 2.5);
-      const dash = `${len.toFixed(2)} ${(C - len).toFixed(2)}`;
-      const seg = `<circle class="donut-slice" data-idx="${idx}" cx="82" cy="82" r="${R}" fill="none" stroke="${it.color}" stroke-width="18" stroke-dasharray="${dash}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 82 82)"/>`;
-      offset += frac * C;
-      return seg;
-    }).join('');
-
-    donutWrap.innerHTML = `
-      <svg viewBox="0 0 164 164" role="img" aria-label="${esc(titleEl.textContent)}">
-        <circle cx="82" cy="82" r="${R}" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="18"/>
-        ${slicesSvg}
-      </svg>
-      <div class="donut-center">
-        <div class="dc-val num" id="dc-val">${fmt(total)}</div>
-        <div class="dc-lbl" id="dc-lbl">${esc(totalLabel)}</div>
-        <div class="dc-pct num" id="dc-pct">100%</div>
-      </div>`;
-
-    const maxV = Math.max(...items.map(i => i.value), 1);
-    listEl.innerHTML = items.slice(0, 5).map((it, idx) => {
-      const pct = ((it.value / totalSafe) * 100).toFixed(1);
-      const barPct = Math.max(8, (it.value / maxV) * 100).toFixed(1);
-      return `
-        <div class="bar-row interactive" data-didx="${idx}">
-          <div class="bar-fill" style="width:${barPct}%;background:linear-gradient(90deg,${it.color}2e,${it.color}08)"></div>
-          <div class="bar-left">
-            <div class="bar-title" style="display:flex;align-items:center;gap:7px">
-              <span class="chip-dot" style="background:${it.color}"></span>
-              <span>${esc(it.label)}</span>
-            </div>
-            <div class="bar-meta num"><span>${esc(it.sub)}</span></div>
-          </div>
-          <div class="bar-right num">
-            <div class="bar-val">${fmt(it.value)} ${unit}</div>
-            <div class="bar-sub">${pct}%</div>
-          </div>
-        </div>`;
-    }).join('');
-
-    const dcVal = document.getElementById('dc-val');
-    const dcLbl = document.getElementById('dc-lbl');
-    const dcPct = document.getElementById('dc-pct');
-    const slices = [...donutWrap.querySelectorAll('.donut-slice')];
-    const rows = [...listEl.querySelectorAll('.bar-row')];
-
-    const highlight = (idx) => {
-      if (idx === null) {
-        dcVal.textContent = fmt(total);
-        dcLbl.textContent = totalLabel;
-        dcPct.textContent = '100%';
-        slices.forEach(s => { s.style.opacity = '1'; s.setAttribute('stroke-width', '18'); });
-        rows.forEach(r => r.classList.remove('hl'));
-        return;
-      }
-      const it = items[idx];
-      if (!it) return;
-      const pct = ((it.value / totalSafe) * 100).toFixed(1);
-      dcVal.textContent = fmt(it.value);
-      dcLbl.textContent = it.label;
-      dcPct.textContent = `${pct}%`;
-      slices.forEach((s, i) => {
-        s.style.opacity = i === idx ? '1' : '0.32';
-        s.setAttribute('stroke-width', i === idx ? '22' : '17');
-      });
-      rows.forEach((r, i) => r.classList.toggle('hl', i === idx));
-    };
-
-    slices.forEach(s => {
-      const idx = Number(s.dataset.idx);
-      s.addEventListener('mouseenter', () => highlight(idx));
-      s.addEventListener('mouseleave', () => highlight(null));
-      s.addEventListener('click', () => {
-        if (items[idx]?.filter) {
-          const f = items[idx].filter;
-          toggleOverviewFilter(f.type, f.value, f.label);
-        }
-      });
-    });
-    rows.forEach(r => {
-      const idx = Number(r.dataset.didx);
-      r.addEventListener('mouseenter', () => highlight(idx));
-      r.addEventListener('mouseleave', () => highlight(null));
-      r.addEventListener('click', () => {
-        if (items[idx]?.filter) {
-          const f = items[idx].filter;
-          toggleOverviewFilter(f.type, f.value, f.label);
-        }
-      });
-    });
-  }
-
-  document.querySelectorAll('#side-switch .seg-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      sideMode = btn.dataset.side;
-      document.querySelectorAll('#side-switch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-      renderOverviewSide();
-    });
-  });
-
-  /* ===== Content Diagnosis Center (Scheme A: Master-Detail Workspace) ===== */
-  function buildDiagBuckets() {
-    const bySlug = new Map((DATA.articles || []).map(a => [a.slug, a]));
-    const pool = (DATA.articles || []).filter(a => diagSeriesFilter === 'all' || a.pillarId === diagSeriesFilter);
-
-    const winners = pool
-      .filter(a => a.totalViews >= 30 && a.totalCollects >= 1)
-      .sort((a, b) => (b.totalCollects * 35 + b.totalViews) - (a.totalCollects * 35 + a.totalViews))
-      .map(a => ({
-        slug: a.slug,
-        title: a.title,
-        url: a.blogUrl,
-        series: a.series,
-        sub: `${a.series} · 全网 ${fmt(a.totalViews)} 读`,
-        badge: `${fmt(a.totalCollects)} 藏 · ${a.collectRate}%`,
-        badgeCls: 'green',
-        advice: `累计 ${fmt(a.totalViews)} 读 / ${fmt(a.totalCollects)} 藏（收藏率 ${a.collectRate}%），属于读者已投票验证的标杆爆款；建议在系列目录与首页置顶导流，并延展同方向进阶续篇。`,
-        article: a,
-      }));
-
-    const oppSeen = new Set();
-    const highImpItems = [];
-    const gscOpps = (DATA.gsc.opportunities || []).filter(op => {
-      if (diagSeriesFilter === 'all') return true;
-      const art = bySlug.get(op.slug);
-      return art && art.pillarId === diagSeriesFilter;
-    });
-    for (const op of gscOpps) {
-      if (oppSeen.has(`${op.slug}:${op.locale}`)) continue;
-      oppSeen.add(`${op.slug}:${op.locale}`);
-      const art = bySlug.get(op.slug) || null;
-      highImpItems.push({
-        slug: op.slug,
-        title: op.title,
-        url: op.url,
-        series: art?.series || '多语种页面',
-        sub: `Google ${op.localeShort || op.locale} · 均排 #${op.position}`,
-        badge: `${fmt(op.impressions)} 曝 · 0 点击`,
-        badgeCls: 'amber',
-        advice: op.advice,
-        article: art,
-      });
-    }
-    const juejinHighImp = pool
-      .filter(a => a.juejin.impressions >= 1000 && a.collectRate < 1.2)
-      .sort((a, b) => b.juejin.impressions - a.juejin.impressions);
-    for (const a of juejinHighImp) {
-      highImpItems.push({
-        slug: a.slug,
-        title: a.title,
-        url: a.blogUrl,
-        series: a.series,
-        sub: `${a.series} · 掘金 ${fmt(a.juejin.views)} 读`,
-        badge: `掘金 ${fmt(a.juejin.impressions)} 曝`,
-        badgeCls: 'amber',
-        advice: `掘金推荐曝光已达 ${fmt(a.juejin.impressions)} 次、阅读 ${fmt(a.juejin.views)} 次，但收藏率仅 ${a.collectRate}%；建议补强首屏“一键速查表/配置模板”并强化文末主站回流引导。`,
-        article: a,
-      });
-    }
-
-    const gems = pool
-      .filter(a => a.totalCollects >= 1 && a.totalViews > 0)
-      .sort((a, b) => b.collectRate - a.collectRate || b.totalCollects - a.totalCollects)
-      .map(a => ({
-        slug: a.slug,
-        title: a.title,
-        url: a.blogUrl,
-        series: a.series,
-        sub: `${a.series} · ${fmt(a.totalCollects)} 藏 / ${fmt(a.totalViews)} 读`,
-        badge: `收藏率 ${a.collectRate}%`,
-        badgeCls: '',
-        advice: `收藏率高达 ${a.collectRate}%（每 ${Math.max(1, Math.round(a.totalViews / Math.max(a.totalCollects, 1)))} 位读者就有 1 人收藏），干货密度突出；适合优先同步海外平台并从热门文章加内链引流。`,
-        article: a,
-      }));
-
-    const buckets = [
-      { id: 'win', name: '标杆爆款', dot: '#4ade80', items: winners },
-      { id: 'imp', name: '高曝光待转化', dot: '#fbbf24', items: highImpItems },
-      { id: 'gem', name: '高收藏黑马', dot: '#38bdf8', items: gems },
-    ];
-    const slugCounts = new Map();
-    buckets.forEach(b => {
-      const seen = new Set();
-      b.items.forEach(it => {
-        if (it.slug && !seen.has(it.slug)) {
-          seen.add(it.slug);
-          slugCounts.set(it.slug, (slugCounts.get(it.slug) || 0) + 1);
-        }
-      });
-    });
-    buckets.forEach(b => b.items.forEach(it => { it.isDual = (slugCounts.get(it.slug) || 0) >= 2; }));
-    return buckets;
-  }
-
-  function renderDiagnosisInspector(it) {
-    const inspEl = document.getElementById('diag-inspector');
-    if (!it) {
-      inspEl.innerHTML = '<div class="empty-state">当前筛选条件下暂无文章</div>';
-      return;
-    }
-    const a = it.article;
-    const zhV = a?.zhihu?.views || 0;
-    const jjV = a?.juejin?.views || 0;
-    const bgV = a?.ga4?.views || 0;
-    const gscI = a?.gsc?.impressions || 0;
-    const maxV = Math.max(zhV, jjV, bgV, gscI, 1);
-
-    const chBar = (name, valTxt, num, color) => {
-      const pct = num > 0 ? Math.max(6, Math.round((num / maxV) * 100)) : 0;
-      return `
-        <div class="ch-bar-row">
-          <div class="ch-bar-top num"><span>${name}</span><span style="font-weight:600;color:#fff">${valTxt}</span></div>
-          <div class="ch-bar-track"><div class="ch-bar-fill" style="width:${pct}%;background:${color}"></div></div>
-        </div>`;
-    };
-
-    const actionBtnLabel = diagActiveBucket === 'imp' ? '复制本文优化指令' : '复制扩量/续写指令';
-    const actionVerb = diagActiveBucket === 'imp' ? '优化' : '扩量或续写';
-
-    inspEl.innerHTML = `
-      <div>
-        <div class="insp-head">
-          <div class="insp-badges">
-            <span class="tag ${it.badgeCls}">${esc(it.badge)}</span>
-            <span class="tag neutral">${esc(it.series)}</span>
-            ${it.isDual ? '<span class="tag violet">跨栏双料赢家</span>' : ''}
-          </div>
-          <div class="insp-title">${esc(it.title)}</div>
-        </div>
-
-        <div class="insp-kpis num">
-          <div class="ik"><div class="ik-k">全网总阅读</div><div class="ik-v">${fmt(a?.totalViews || 0)}</div></div>
-          <div class="ik"><div class="ik-k">收藏 / 收藏率</div><div class="ik-v">${fmt(a?.totalCollects || 0)} <span style="font-size:11px;color:var(--green)">${a ? a.collectRate + '%' : '—'}</span></div></div>
-          <div class="ik"><div class="ik-k">全网总曝光</div><div class="ik-v">${fmt(a?.totalImpressions || 0)}</div></div>
-          <div class="ik"><div class="ik-k">Google 最佳排</div><div class="ik-v">${a?.gsc?.bestPosition ? '#' + a.gsc.bestPosition : '—'}</div></div>
-        </div>
-
-        <div class="ch-bars">
-          ${chBar('知乎专栏', `${fmt(zhV)} 读 · ${fmt(a?.zhihu?.collects || 0)} 藏 · ${fmt(a?.zhihu?.likes || 0)} 赞`, zhV, '#38bdf8')}
-          ${chBar('掘金社区', `${fmt(jjV)} 读 · ${fmt(a?.juejin?.impressions || 0)} 曝`, jjV, '#818cf8')}
-          ${chBar('博客主站', `${fmt(bgV)} 浏览${a?.ga4?.avgDuration ? ' · 均停 ' + esc(a.ga4.avgDuration) : ''}`, bgV, '#4ade80')}
-          ${chBar('Google 搜索', `${fmt(gscI)} 曝光 · ${fmt(a?.gsc?.clicks || 0)} 点击`, gscI, '#fbbf24')}
-        </div>
-
-        <div class="advice-box">
-          <strong>下一步诊断建议：</strong>${esc(it.advice)}
-        </div>
-      </div>
-
-      <div class="insp-actions">
-        <a class="btn-link primary" href="${esc(it.url)}" target="_blank" rel="noopener">打开主站原文 ↗</a>
-        ${a?.zhihu?.url ? `<a class="btn-link" href="${esc(a.zhihu.url)}" target="_blank" rel="noopener">知乎 ↗</a>` : ''}
-        ${a?.juejin?.url ? `<a class="btn-link" href="${esc(a.juejin.url)}" target="_blank" rel="noopener">掘金 ↗</a>` : ''}
-        <button type="button" class="btn-link" id="diag-copy-one">${actionBtnLabel}</button>
-      </div>`;
-
-    const copyOneBtn = document.getElementById('diag-copy-one');
-    if (copyOneBtn) {
-      copyOneBtn.addEventListener('click', async () => {
-        const prompt = `请帮我${actionVerb}这篇文章：\n- 标题：${it.title}\n- 链接：${it.url}\n- 当前表现：${it.sub}｜${it.badge}\n- 诊断建议：${it.advice}`;
-        const ok = await copyTextSafe(prompt);
-        copyOneBtn.textContent = ok ? '✓ 已复制指令' : '复制失败';
-        copyOneBtn.classList.toggle('ok', ok);
-        setTimeout(() => {
-          copyOneBtn.textContent = actionBtnLabel;
-          copyOneBtn.classList.remove('ok');
-        }, 1800);
-      });
-    }
-  }
-
-  function renderDiagnosisBuckets() {
-    const legendEl = document.getElementById('diag-legend');
-    const tabsEl = document.getElementById('diag-bucket-tabs');
-    const listEl = document.getElementById('diag-list');
-    const seriesList = DATA.series || [];
-
-    legendEl.innerHTML = `<button type="button" class="metric-chip ${diagSeriesFilter === 'all' ? 'active' : ''}" data-ds="all">全部专栏</button>` +
-      seriesList.map(s => {
-        const color = PILLAR_COLORS[s.id] || '#38bdf8';
-        return `<button type="button" class="metric-chip ${diagSeriesFilter === s.id ? 'active' : ''}" data-ds="${esc(s.id)}">
-          <span class="chip-dot" style="background:${color}"></span><span>${esc(s.name)}</span>
-        </button>`;
-      }).join('');
-
-    legendEl.querySelectorAll('.metric-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        diagSeriesFilter = btn.dataset.ds;
-        diagSelectedIdx = 0;
-        if (diagSeriesFilter === 'all') {
-          if (overviewFilter?.type === 'series') overviewFilter = null;
-        } else {
-          const s = seriesList.find(x => x.id === diagSeriesFilter);
-          overviewFilter = { type: 'series', value: diagSeriesFilter, label: `专栏：${s ? s.name : diagSeriesFilter}` };
-        }
-        renderDiagnosisBuckets();
-        renderOverviewTop5();
-        renderOverviewSeriesCards();
-      });
-    });
-
-    const buckets = buildDiagBuckets();
-    const curBucket = buckets.find(b => b.id === diagActiveBucket) || buckets[0];
-    const items = curBucket.items;
-    diagCurrentItems = items;
-    if (diagSelectedIdx >= items.length) diagSelectedIdx = Math.max(0, items.length - 1);
-
-    tabsEl.innerHTML = buckets.map(b => `
-      <button type="button" class="btab ${b.id === curBucket.id ? 'active' : ''}" data-bid="${b.id}">
-        <span class="btab-dot" style="background:${b.dot}"></span>
-        <span>${esc(b.name)}</span>
-        <span class="btab-cnt num">${b.items.length}</span>
-      </button>`).join('');
-
-    tabsEl.querySelectorAll('.btab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        diagActiveBucket = btn.dataset.bid;
-        diagSelectedIdx = 0;
-        renderDiagnosisBuckets();
-      });
-    });
-
-    listEl.innerHTML = items.length
-      ? items.map((it, idx) => `
-          <div class="md-row ${idx === diagSelectedIdx ? 'active' : ''}" data-idx="${idx}" data-slug="${esc(it.slug || '')}">
-            <div class="md-row-left">
-              <div class="md-row-title" title="${esc(it.title)}">${idx + 1}. ${esc(it.title)}</div>
-              <div class="md-row-sub num">
-                <span>${esc(it.sub)}</span>
-                ${it.isDual ? '<span class="tag violet" style="padding:0 5px;font-size:10px">双料</span>' : ''}
-              </div>
-            </div>
-            <span class="tag ${it.badgeCls} num">${esc(it.badge)}</span>
-          </div>`).join('')
-      : '<div class="empty-state">当前专栏在此分类下暂无文章</div>';
-
-    listEl.querySelectorAll('.md-row').forEach(row => {
-      row.addEventListener('click', () => {
-        diagSelectedIdx = Number(row.dataset.idx);
-        listEl.querySelectorAll('.md-row').forEach((r, i) => r.classList.toggle('active', i === diagSelectedIdx));
-        renderDiagnosisInspector(items[diagSelectedIdx]);
-      });
-    });
-
-    bindSlugCrossHighlight(listEl);
-    renderDiagnosisInspector(items[diagSelectedIdx]);
-  }
-
-  document.getElementById('diag-copy-bucket').addEventListener('click', async (e) => {
-    const buckets = buildDiagBuckets();
-    const b = buckets.find(x => x.id === diagActiveBucket) || buckets[0];
-    if (!b) return;
-    const lines = [
-      `## ${b.name}（${DATA.updatedAt} · 共 ${b.items.length} 篇）`,
-      '',
-      ...b.items.slice(0, 10).map((it, i) =>
-        `${i + 1}. **${it.title}**（${it.sub}｜${it.badge}）\n   - 链接：${it.url}\n   - 建议：${it.advice}`
-      ),
-    ];
-    const ok = await copyTextSafe(lines.join('\n'));
-    e.target.textContent = ok ? '✓ 已复制 Markdown 清单' : '复制失败';
-    e.target.classList.toggle('ok', ok);
-    setTimeout(() => {
-      e.target.textContent = '复制当前分类 Markdown 清单';
-      e.target.classList.remove('ok');
-    }, 1800);
-  });
-
-  /* ===== Overview 4 Series Cards ===== */
-  function renderOverviewSeriesCards() {
-    document.getElementById('overview-series').innerHTML = (DATA.series || []).map(s => {
-      const color = PILLAR_COLORS[s.id] || '#38bdf8';
-      const selected = overviewFilter?.type === 'series' && overviewFilter.value === s.id;
-      return `
-        <div class="series-card ${selected ? 'selected' : ''}" data-series-id="${esc(s.id)}">
-          <div>
-            <div class="series-head">
-              <div class="series-name"><span class="chip-dot" style="background:${color}"></span>${esc(s.name)}</div>
-              ${selected ? '<span class="tag" style="padding:0 6px;font-size:10px">筛选中</span>' : ''}
-            </div>
-            <div class="series-desc">${esc(s.desc)}</div>
-          </div>
-          <div class="series-metrics num">
-            <div><div class="sm-label">累计阅读</div><div class="sm-val">${fmt(s.totalViews)}</div></div>
-            <div><div class="sm-label">收藏率 / 收藏</div><div class="sm-val">${s.collectRate}% <span style="font-size:11px;font-weight:500;color:var(--dim)">(${fmt(s.collects)})</span></div></div>
-            <div><div class="sm-label">篇均阅读</div><div class="sm-val">${fmt(s.avgViewsPerPublished)}</div></div>
-            <div><div class="sm-label">Google 曝光</div><div class="sm-val">${fmt(s.gscImpressions)}</div></div>
-          </div>
-          <div class="series-top">代表作：${esc(s.topArticleTitle || '待分发')}</div>
-        </div>`;
-    }).join('');
-
-    document.querySelectorAll('.series-card').forEach(card => {
-      card.addEventListener('click', () => {
-        const sid = card.dataset.seriesId;
-        const s = (DATA.series || []).find(x => x.id === sid);
-        toggleOverviewFilter('series', sid, `专栏：${s ? s.name : sid}`);
-      });
-      card.addEventListener('dblclick', () => {
-        seriesFilter = card.dataset.seriesId;
-        document.getElementById('series-filter').value = seriesFilter;
-        switchTab('articles');
-        renderArticlesTable();
-      });
-    });
-  }
-
-  function renderGithubRepos() {
-    const gh = DATA.github || { totals: {}, repos: [] };
-    const totals = gh.totals || {};
-    const repos = gh.repos || [];
-    const badgesEl = document.getElementById('github-summary-badges');
-    const gridEl = document.getElementById('overview-github');
-    if (!badgesEl || !gridEl) return;
-
-    const totalStars = Number(totals.stars || 0);
-    const totalForks = Number(totals.forks || 0);
-    const totalViews = Number(totals.views14d || 0);
-    const totalVisitors = Number(totals.uniqueVisitors14d || 0);
-    badgesEl.innerHTML = `
-      <span class="tag ${totalStars > 0 ? 'amber' : 'neutral'}">★ 总 Star ${fmt(totalStars)}</span>
-      <span class="tag neutral">Fork ${fmt(totalForks)}</span>
-      <span class="tag ${totalViews > 0 ? '' : 'neutral'}">14 天 ${fmt(totalViews)} 浏览 / ${fmt(totalVisitors)} 访客</span>`;
-
-    gridEl.innerHTML = repos.length
-      ? repos.map(r => `
-          <div class="gh-repo-card">
-            <div class="gh-repo-head">
-              <a class="gh-repo-name" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)} ↗</a>
-              <span class="tag neutral">${esc(r.label || '公开仓库')}</span>
-            </div>
-            <div class="gh-repo-role">${esc(r.role || '')}</div>
-            <div class="plat-stats num" style="padding:9px 0">
-              <div>
-                <div class="plat-k">Star</div>
-                <div class="plat-v"><a href="${esc(r.stargazersUrl)}" target="_blank" rel="noopener" style="color:${r.stars > 0 ? 'var(--amber)' : '#fff'}">${fmt(r.stars || 0)}</a></div>
-              </div>
-              <div>
-                <div class="plat-k">14 天浏览</div>
-                <div class="plat-v"><a href="${esc(r.trafficUrl)}" target="_blank" rel="noopener">${fmt(r.views14d || 0)} <span style="font-size:11px;font-weight:500;color:var(--dim)">(${fmt(r.uniqueVisitors14d || 0)}人)</span></a></div>
-              </div>
-              <div>
-                <div class="plat-k">Fork / 克隆</div>
-                <div class="plat-v">${fmt(r.forks || 0)} <span style="font-size:11px;font-weight:500;color:var(--dim)">/ ${fmt(r.clones14d || 0)}</span></div>
-              </div>
-            </div>
-            <div class="gh-repo-foot">
-              <span class="num">${r.pushedAt ? `最近推送 ${esc(r.pushedAt)}` : ''}</span>
-              <div class="gh-repo-links">
-                <a class="mini-link" href="${esc(r.stargazersUrl)}" target="_blank" rel="noopener">Stargazers ↗</a>
-                <a class="mini-link" href="${esc(r.trafficUrl)}" target="_blank" rel="noopener">Traffic ↗</a>
-              </div>
-            </div>
-          </div>`).join('')
-      : '<div class="empty-state">暂无 GitHub 仓库数据</div>';
-  }
-
-  function renderOverview() {
-    renderKpis();
-    renderMainChart();
-    renderOverviewTop5();
-    renderOverviewSide();
-    renderDiagnosisBuckets();
-    renderOverviewSeriesCards();
-    renderGithubRepos();
-
-    document.getElementById('overview-insights').innerHTML = (DATA.insights || []).map((txt, i) => `
-      <div class="insight-item">
-        <span class="insight-idx num">${i + 1}</span>
-        <span>${esc(txt)}</span>
-      </div>`).join('');
-  }
-
-  /* ===== Tab 2: Articles & Series ===== */
-  function renderSeriesSection() {
-    const sel = document.getElementById('series-filter');
-    sel.innerHTML = '<option value="all">全部专栏（' + (DATA.articles || []).length + ' 篇有数据）</option>' +
-      (DATA.series || []).map(s => `<option value="${esc(s.id)}">${esc(s.name)}（${s.postCount} 篇）</option>`).join('');
-    sel.value = seriesFilter;
-
-    const tbl = document.getElementById('series-table');
-    tbl.innerHTML = `
-      <thead>
-        <tr>
-          <th>专栏方向</th>
-          <th class="r">已发 / 总篇数</th>
-          <th class="r">全网阅读</th>
-          <th class="r">篇均阅读</th>
-          <th class="r">收藏数 / 收藏率</th>
-          <th class="r">掘金曝光</th>
-          <th class="r">Google 曝光 / 点击</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${(DATA.series || []).map(s => `
-          <tr style="cursor:pointer" data-row-series="${esc(s.id)}">
-            <td>
-              <div style="font-weight:600;color:#fff;display:flex;align-items:center;gap:7px">
-                <span class="chip-dot" style="background:${PILLAR_COLORS[s.id] || '#38bdf8'}"></span>${esc(s.name)}
-              </div>
-              <div style="font-size:11.5px;color:var(--dim);padding-left:15px">${esc(s.desc)}</div>
-            </td>
-            <td class="r num">${s.publishedCount} / ${s.postCount}</td>
-            <td class="r num" style="font-weight:700;color:#fff">${fmt(s.totalViews)}</td>
-            <td class="r num">${fmt(s.avgViewsPerPublished)}</td>
-            <td class="r num">${fmt(s.collects)} <span style="color:var(--dim)">(${s.collectRate}%)</span></td>
-            <td class="r num">${fmt(s.juejinImpressions)}</td>
-            <td class="r num">${fmt(s.gscImpressions)} <span style="color:var(--green)">/ ${fmt(s.gscClicks)}</span></td>
-          </tr>`).join('')}
-      </tbody>`;
-
-    tbl.querySelectorAll('tr[data-row-series]').forEach(tr => {
-      tr.addEventListener('click', () => {
-        seriesFilter = tr.dataset.rowSeries;
-        sel.value = seriesFilter;
-        renderArticlesTable();
-      });
-    });
-  }
-
-  function renderArticlesTable() {
-    let list = [...(DATA.articles || [])];
-    if (seriesFilter !== 'all') list = list.filter(a => a.pillarId === seriesFilter);
-    if (searchQuery) {
-      const q = searchQuery.toLowerCase();
-      list = list.filter(a =>
-        a.title.toLowerCase().includes(q) ||
-        a.series.toLowerCase().includes(q) ||
-        a.slug.toLowerCase().includes(q)
-      );
-    }
-
-    const sorters = {
-      total: (a, b) => b.totalViews - a.totalViews || b.totalImpressions - a.totalImpressions,
-      blog: (a, b) => b.ga4.views - a.ga4.views || b.totalViews - a.totalViews,
-      zhihu: (a, b) => b.zhihu.views - a.zhihu.views || b.zhihu.collects - a.zhihu.collects,
-      juejin: (a, b) => b.juejin.views - a.juejin.views || b.juejin.impressions - a.juejin.impressions,
-      gsc: (a, b) => b.gsc.impressions - a.gsc.impressions || b.gsc.clicks - a.gsc.clicks,
-      collectRate: (a, b) => b.collectRate - a.collectRate || b.totalCollects - a.totalCollects,
-    };
-    list.sort(sorters[articleSort] || sorters.total);
-
-    document.getElementById('articles-count-note').textContent = `当前筛选展示 ${list.length} 篇文章`;
-
-    const tbl = document.getElementById('articles-table');
-    if (!list.length) {
-      tbl.innerHTML = '<tbody><tr><td colspan="7" class="empty-state">没有匹配的文章，请尝试切换专栏或清空搜索词</td></tr></tbody>';
+          <div class="bar-right num"><div class="bar-val">${fmt(a.totalViews)} 读</div><div class="bar-sub">${fmt(a.totalCollects)} 收藏</div></div>
+        </div>`).join('')}</div>`;
       return;
     }
 
-    tbl.innerHTML = `
-      <thead>
-        <tr>
-          <th style="width:42px">#</th>
-          <th>文章标题与阵地直达</th>
-          <th class="r">全网阅读</th>
-          <th class="r">知乎（读 / 藏）</th>
-          <th class="r">掘金（读 / 曝）</th>
-          <th class="r">主站（浏览）</th>
-          <th class="r">Google（曝 / 排）</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${list.map((a, idx) => `
-          <tr>
-            <td><span class="rank-badge num ${idx < 3 ? 'top' : ''}">${idx + 1}</span></td>
-            <td>
-              <a class="art-title" href="${esc(a.blogUrl)}" target="_blank" rel="noopener" title="${esc(a.title)}">${esc(a.title)}</a>
-              <div class="art-links">
-                <span>${esc(a.series)}</span>
-                ${a.zhihu.url ? `<a class="mini-link" href="${esc(a.zhihu.url)}" target="_blank" rel="noopener">知乎 ↗</a>` : ''}
-                ${a.juejin.url ? `<a class="mini-link" href="${esc(a.juejin.url)}" target="_blank" rel="noopener">掘金 ↗</a>` : ''}
-                ${a.collectRate > 0 ? `<span style="color:var(--green)">收藏率 ${a.collectRate}%</span>` : ''}
-              </div>
-            </td>
-            <td class="r num" style="font-weight:700;color:#fff">${fmt(a.totalViews)}</td>
-            <td class="r num">${a.zhihu.views ? `${fmt(a.zhihu.views)} <span style="color:var(--dim)">/ ${fmt(a.zhihu.collects)}</span>` : '<span style="color:var(--dim)">—</span>'}</td>
-            <td class="r num">${a.juejin.views || a.juejin.impressions ? `${fmt(a.juejin.views)} <span style="color:var(--dim)">/ ${fmt(a.juejin.impressions)}</span>` : '<span style="color:var(--dim)">—</span>'}</td>
-            <td class="r num">${a.ga4.views ? `${fmt(a.ga4.views)}${a.ga4.avgDuration ? `<div style="font-size:11px;color:var(--dim)">${esc(a.ga4.avgDuration)}</div>` : ''}` : '<span style="color:var(--dim)">—</span>'}</td>
-            <td class="r num">${a.gsc.impressions ? `${fmt(a.gsc.impressions)}${a.gsc.bestPosition ? ` <span style="color:var(--dim)">#${a.gsc.bestPosition}</span>` : ''}` : '<span style="color:var(--dim)">—</span>'}</td>
-          </tr>`).join('')}
-      </tbody>`;
-  }
-
-  document.querySelectorAll('#article-sort-bar .seg-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      articleSort = btn.dataset.sort;
-      document.querySelectorAll('#article-sort-bar .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-      renderArticlesTable();
-    });
-  });
-  document.getElementById('series-filter').addEventListener('change', (e) => {
-    seriesFilter = e.target.value;
-    renderArticlesTable();
-  });
-  document.getElementById('article-search').addEventListener('input', (e) => {
-    searchQuery = e.target.value.trim();
-    renderArticlesTable();
-  });
-
-  /* ===== Tab 3: Traffic & Search ===== */
-  function renderTraffic() {
-    const o = DATA.overview;
-    document.getElementById('ga4-period-sub').textContent = `统计周期：${DATA.ga4.period || DATA.periodLabel}`;
-    document.getElementById('external-share-tag').textContent = `外部来源 ${o.externalShare}%`;
-
-    const sources = DATA.ga4.sources || [];
-    const maxS = Math.max(...sources.map(s => s.sessions), 1);
-    document.getElementById('traffic-sources').innerHTML = sources.map(s => {
-      const pct = Math.max(8, (s.sessions / maxS) * 100).toFixed(1);
-      const fillCls = s.category === 'referral' ? 'green' : (s.category === 'organic' ? 'violet' : '');
-      const tagCls = s.category === 'referral' ? 'green' : (s.category === 'organic' ? 'violet' : 'neutral');
-      const tagTxt = s.category === 'referral' ? '外链引流' : (s.category === 'organic' ? '自然搜索' : '直接访问');
-      return `
-        <div class="bar-row">
-          <div class="bar-fill ${fillCls}" style="width:${pct}%"></div>
-          <div class="bar-left">
-            <div class="bar-title">${esc(s.channel)}</div>
-            <div class="bar-meta num">
-              <span class="tag ${tagCls}" style="padding:0 6px;font-size:10.5px">${tagTxt}</span>
-              <span>${esc(s.source)}</span>
-              <span>互动率 ${esc(s.engagementRate)}</span>
-            </div>
-          </div>
-          <div class="bar-right num">
-            <div class="bar-val">${fmt(s.sessions)} 会话</div>
-            <div class="bar-sub">均停 ${esc(s.avgDuration)}</div>
-          </div>
-        </div>`;
-    }).join('') || '<div class="empty-state">暂无来源数据</div>';
-
-    const pages = DATA.ga4.pagesHuman || [];
-    const maxP = Math.max(...pages.map(p => p.views), 1);
-    document.getElementById('traffic-pages').innerHTML = pages.slice(0, 10).map(p => {
-      const pct = Math.max(8, (p.views / maxP) * 100).toFixed(1);
-      return `
-        <div class="bar-row">
-          <div class="bar-fill" style="width:${pct}%"></div>
-          <div class="bar-left">
-            <a class="bar-title" href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(p.title)}">${esc(p.title)}</a>
-            <div class="bar-meta num">
-              <span class="tag neutral" style="padding:0 6px;font-size:10.5px">${esc(p.localeShort)}</span>
-              <span>${fmt(p.users)} 位访客</span>
-              <span>均停 ${esc(p.avgDuration)}</span>
-            </div>
-          </div>
-          <div class="bar-right num">
-            <div class="bar-val">${fmt(p.views)} 浏览</div>
-            <div class="bar-sub">${fmt(p.events)} 互动</div>
-          </div>
-        </div>`;
-    }).join('') || '<div class="empty-state">暂无热门页面数据</div>';
-
-    const ev = DATA.ga4.events || {};
-    const totalEv = (ev.code_copy || 0) + (ev.read_depth_50 || 0) + (ev.read_depth_90 || 0) + (ev.site_search || 0);
-    document.getElementById('events-status-tag').textContent = totalEv > 0 ? `累计 ${fmt(totalEv)} 次技术互动` : '事件追踪已上线 · 积累中';
-    document.getElementById('traffic-events').innerHTML = [
-      { name: '代码块复制', val: ev.code_copy || 0, hint: '读者点击文章内代码复制按钮' },
-      { name: '阅读过半（50%）', val: ev.read_depth_50 || 0, hint: '滚读超过正文一半的真实阅读' },
-      { name: '深度完读（90%）', val: ev.read_depth_90 || 0, hint: '完整读到文末的高质量会话' },
-      { name: '站内搜索', val: ev.site_search || 0, hint: '访客主动检索站内技术专题' },
-    ].map(item => `
-      <div class="event-card">
-        <div class="event-name">${esc(item.name)}</div>
-        <div class="event-val num">${fmt(item.val)}</div>
-        <div class="event-hint">${esc(item.hint)}</div>
-      </div>`).join('');
-
-    const opps = DATA.gsc.opportunities || [];
-    document.getElementById('traffic-opps').innerHTML = opps.slice(0, 8).map(item => `
-      <div class="opp-item">
-        <div class="opp-top">
-          <a class="opp-title" href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.title)}</a>
-          <span class="tag amber num">${fmt(item.impressions)} 曝 · #${item.position}</span>
-        </div>
-        <div class="opp-advice"><span class="tag neutral" style="margin-right:6px;padding:0 6px;font-size:10.5px">${esc(item.localeShort || item.locale)}</span>${esc(item.advice)}</div>
-      </div>`).join('') || '<div class="empty-state">暂无待优化的高曝光零点击页面</div>';
-
-    renderGscDetail();
-  }
-
-  function renderGscDetail() {
-    const el = document.getElementById('traffic-gsc-detail');
-    if (gscDetailMode === 'queries') {
-      const list = (DATA.gsc.queries || []).slice(0, 12);
-      const maxQ = Math.max(...list.map(q => q.impressions), 1);
-      el.innerHTML = list.map(q => {
-        const pct = Math.max(8, (q.impressions / maxQ) * 100).toFixed(1);
+    if (postMode === 'opps') {
+      titleEl.textContent = '高曝光零点击优化清单';
+      subEl.textContent = 'Google 已有展示但尚无点击的高潜页面，自动标注 21 天冷静期实验避免重复修改';
+      const observingMap = getObservingMap();
+      const opps = (DATA.gsc?.opportunities || []).filter(op => {
+        if (selectedSeries === 'all') return true;
+        const art = bySlug.get(op.slug);
+        return art && art.pillarId === selectedSeries;
+      });
+      bodyEl.innerHTML = `<div class="bar-list">${opps.map((op, i) => {
+        const lockedExp = observingMap.get(normUrl(op.url));
         return `
-          <div class="bar-row">
-            <div class="bar-fill violet" style="width:${pct}%"></div>
-            <div class="bar-left">
-              <div class="bar-title">${esc(q.query)}</div>
-              <div class="bar-meta num"><span>平均排名 #${q.position}</span><span>点击率 ${q.ctr}%</span></div>
+        <div class="exp-card">
+          <div class="exp-head">
+            <a class="exp-title" href="${esc(op.url)}" target="_blank" rel="noopener">${i + 1}. ${esc(op.title)} ↗</a>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span class="tag neutral">${esc(op.localeShort || op.locale)}</span>
+              <span class="tag amber num">${fmt(op.impressions)} 曝光 · 0 点击</span>
+              <span class="tag neutral num">排名 ${esc(rankPage(op.position))}</span>
+              ${lockedExp ? `<span class="tag teal">观察冷静期 · 截止 ${esc(lockedExp.cooldownUntil || '')}</span>` : ''}
             </div>
-            <div class="bar-right num">
-              <div class="bar-val">${fmt(q.impressions)} 曝</div>
-              <div class="bar-sub">${fmt(q.clicks)} 点击</div>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-2)">${esc(op.advice)}</div>
+          <div>${lockedExp
+            ? '<span style="font-size:12px;color:var(--muted)">已纳入 21 天对照实验，观察期内暂勿重复修改</span>'
+            : `<button type="button" class="btn" data-opp-copy="${i}">复制优化提示</button>`}</div>
+        </div>`;
+      }).join('') || '<div style="text-align:center;padding:30px;color:var(--dim)">当前专栏暂无高曝光零点击页面</div>'}</div>`;
+      bodyEl.querySelectorAll('[data-opp-copy]').forEach(btn => btn.addEventListener('click', async () => {
+        const op = opps[Number(btn.dataset.oppCopy)];
+        const ok = await copyText(`请优化以下高曝光零点击页面的标题与摘要：\n- 标题：${op.title}\n- 链接：${op.url}\n- 基线：Google ${op.impressions} 曝光 / 0 点击 / 平均排名 #${op.position}`);
+        btn.textContent = ok ? '✓ 已复制' : '复制失败'; btn.classList.add('ok');
+        setTimeout(() => { btn.textContent = '复制优化提示'; btn.classList.remove('ok'); }, 1800);
+      }));
+      return;
+    }
+
+    if (postQuery) {
+      const q = postQuery.toLowerCase();
+      pool = pool.filter(a => a.title.toLowerCase().includes(q) || a.series.toLowerCase().includes(q));
+    }
+    titleEl.textContent = `全部有数据文章（${pool.length} 篇）`;
+    subEl.textContent = '按全网阅读量降序排列，点击标题直达主站原文';
+    bodyEl.innerHTML = `<div class="table-wrap"><table class="dt">
+      <thead><tr><th>#</th><th>文章标题</th><th class="r">全网阅读</th><th class="r">知乎</th><th class="r">掘金</th><th class="r">主站</th><th class="r">Google 曝光</th></tr></thead>
+      <tbody>${pool.map((a, i) => `<tr>
+        <td class="num" style="color:var(--dim)">${i + 1}</td>
+        <td><a style="font-weight:550;color:#fff" href="${esc(a.blogUrl)}" target="_blank" rel="noopener">${esc(a.title)}</a><div style="font-size:11px;color:var(--dim)">${esc(a.series)}${a.totalCollects ? ` · ${a.totalCollects} 收藏 (${a.collectRate}%)` : ''}</div></td>
+        <td class="r num" style="font-weight:700;color:#fff">${fmt(a.totalViews)}</td>
+        <td class="r num">${a.zhihu.views ? fmt(a.zhihu.views) : '—'}</td>
+        <td class="r num">${a.juejin.views ? fmt(a.juejin.views) : '—'}</td>
+        <td class="r num">${a.ga4.views ? fmt(a.ga4.views) : '—'}</td>
+        <td class="r num">${a.gsc.impressions ? `${fmt(a.gsc.impressions)} · ${rankPage(a.gsc.bestPosition)}` : '—'}</td>
+      </tr>`).join('')}</tbody>
+    </table></div>`;
+  }
+  document.querySelectorAll('#posts-mode-switch .seg-btn').forEach(b => b.addEventListener('click', () => { postMode = b.dataset.pmode; syncPostModeUI(); }));
+  document.getElementById('post-search').addEventListener('input', e => { postQuery = e.target.value.trim(); renderPostsView(); });
+
+  /* ===== TAB 5: 运营台账 ===== */
+  function renderOps() {
+    const ops = DATA.ops || { experiments: [], autoPosts: [], weeklyRuns: [] };
+    const exps = ops.experiments || [], posts = ops.autoPosts || [], runs = ops.weeklyRuns || [];
+    document.getElementById('ops-exp-n').textContent = exps.length;
+    document.getElementById('ops-new-n').textContent = posts.length;
+    document.getElementById('ops-runs-n').textContent = runs.length;
+    document.getElementById('cnt-ops').textContent = exps.length + posts.length;
+
+    const todayMs = Date.now();
+    const locMap = { 'zh-CN': '中文', en: '英文', es: '西语', ja: '日语', ko: '韩语', 'zh-tw': '繁中', fr: '法语', ru: '俄语' };
+    const bodyEl = document.getElementById('ops-body');
+
+    if (opsMode === 'exp') {
+      bodyEl.innerHTML = exps.map(e => {
+        const endMs = e.cooldownUntil ? new Date(`${e.cooldownUntil}T23:59:59+08:00`).getTime() : 0;
+        const daysLeft = endMs ? Math.max(0, Math.ceil((endMs - todayMs) / 86400000)) : null;
+        const donePct = daysLeft != null ? Math.min(100, Math.max(8, Math.round(((21 - daysLeft) / 21) * 100))) : 50;
+        const b = e.baseline || {}, bf = e.before || {}, af = e.afterEdit || {};
+        const statusCls = e.status === 'won' ? 'green' : (e.status === 'reverted' ? 'amber' : (e.status === 'observing' ? '' : 'neutral'));
+        const statusTxt = e.status === 'observing'
+          ? (daysLeft != null ? `观察中 · 剩余 ${daysLeft} 天` : '21 天观察中')
+          : (e.status === 'won' ? '已胜出' : (e.status === 'reverted' ? '已回滚' : '已复盘'));
+        return `<div class="exp-card">
+          <div class="exp-head">
+            <a class="exp-title" href="${esc(e.url || '#')}" target="_blank" rel="noopener">${esc(e.title || e.slug)} ↗</a>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <span class="tag neutral">${esc(locMap[e.locale] || e.locale)}</span>
+              <span class="tag ${statusCls}">${statusTxt}</span>
             </div>
-          </div>`;
-      }).join('') || '<div class="empty-state">暂无搜索词数据</div>';
-    } else if (gscDetailMode === 'locales') {
-      const list = DATA.gsc.locales || [];
-      const maxL = Math.max(...list.map(l => l.impressions), 1);
-      el.innerHTML = list.map(l => {
-        const pct = Math.max(6, (l.impressions / maxL) * 100).toFixed(1);
-        return `
-          <div class="bar-row">
-            <div class="bar-fill" style="width:${pct}%"></div>
-            <div class="bar-left">
-              <div class="bar-title">${esc(l.label)} (${esc(l.code)})</div>
-              <div class="bar-meta num"><span>${fmt(l.pages)} 页获曝光</span><span>均排 #${l.avgPosition || '-'}</span></div>
-            </div>
-            <div class="bar-right num">
-              <div class="bar-val">${fmt(l.impressions)} 曝</div>
-              <div class="bar-sub">${fmt(l.clicks)} 点击</div>
-            </div>
-          </div>`;
+          </div>
+          <div style="font-size:12.5px;color:var(--text-2)">${esc(e.humanReason || '')}${e.humanAction ? ` → ${esc(e.humanAction)}` : ''}</div>
+          ${(bf.title || af.title) ? `<div class="exp-diff"><div><b>改前：</b>${esc(bf.title || '—')}</div><div><b>改后：</b>${esc(af.title || '—')}</div></div>` : ''}
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)" class="num">
+            <span>基线：排名 ${esc(rankPage(b.position))} · ${fmt(b.impressions || 0)} 曝光 · ${fmt(b.clicks || 0)} 点击</span>
+            <span>复盘日期：${esc(e.cooldownUntil || '-')}</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${donePct}%"></div></div>
+        </div>`;
       }).join('');
+    } else if (opsMode === 'new') {
+      bodyEl.innerHTML = posts.map(p => `<div class="exp-card">
+        <div class="exp-head"><a class="exp-title" href="${esc(p.url || '#')}" target="_blank" rel="noopener">${esc(p.title)} ↗</a><span class="tag green">发布于 ${esc(p.publishedAt || '')}</span></div>
+        <div style="font-size:12.5px;color:var(--text-2)">${esc(p.humanSummary || p.topic || '')}</div>
+      </div>`).join('') || '<div style="text-align:center;padding:30px;color:var(--dim)">暂无记录</div>';
     } else {
-      const list = (DATA.gsc.countries || []).slice(0, 12);
-      const maxC = Math.max(...list.map(c => c.impressions), 1);
-      el.innerHTML = list.map(c => {
-        const pct = Math.max(8, (c.impressions / maxC) * 100).toFixed(1);
-        return `
-          <div class="bar-row">
-            <div class="bar-fill green" style="width:${pct}%"></div>
-            <div class="bar-left">
-              <div class="bar-title">${esc(c.country)}</div>
-              <div class="bar-meta num"><span>均排 #${c.position}</span><span>点击率 ${c.ctr}%</span></div>
-            </div>
-            <div class="bar-right num">
-              <div class="bar-val">${fmt(c.impressions)} 曝</div>
-              <div class="bar-sub">${fmt(c.clicks)} 点击</div>
-            </div>
-          </div>`;
-      }).join('') || '<div class="empty-state">暂无地区数据</div>';
+      bodyEl.innerHTML = runs.map(r => `<div class="exp-card">
+        <div class="exp-head">
+          <div class="exp-title">${esc(r.label || r.id)}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <span class="tag neutral num">${esc(r.date || '')}</span>
+            <span class="tag ${r.gatesPassed ? 'green' : 'amber'}">${r.gatesPassed ? '门禁全绿' : '需核查'}</span>
+          </div>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-2)">${esc(r.newPostNote || '完成周度实验巡检与质量门禁核验')}</div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)" class="num">
+          <span>优化实验：${(r.optimizedIds || []).length} 篇</span>
+          <span>到期复盘：${(r.reviewedIds || []).length} 篇</span>
+          <span>新增实测：${(r.newPostIds || []).length} 篇</span>
+        </div>
+      </div>`).join('') || '<div style="text-align:center;padding:30px;color:var(--dim)">暂无周度复盘记录</div>';
     }
   }
+  document.querySelectorAll('#ops-switch .seg-btn').forEach(b => b.addEventListener('click', () => {
+    opsMode = b.dataset.omode;
+    document.querySelectorAll('#ops-switch .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderOps();
+  }));
 
-  document.querySelectorAll('#gsc-detail-switch .seg-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      gscDetailMode = btn.dataset.gsc;
-      document.querySelectorAll('#gsc-detail-switch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-      renderGscDetail();
-    });
-  });
+  /* Boot */
+  function boot(data) {
+    DATA = data;
+    document.getElementById('updated-pill').textContent = `更新于 ${DATA.updatedAt}`;
+    const freshEl = document.getElementById('freshness-pill');
+    if (DATA.capturedAt) {
+      const capMs = Date.parse(DATA.capturedAt);
+      if (!Number.isNaN(capMs)) {
+        const ageHours = (Date.now() - capMs) / 3600000;
+        if (ageHours >= 36) {
+          freshEl.textContent = `行为数据停留在 ${shortDate(DATA.capturedAt)}`;
+          freshEl.title = `GA4 / GSC / 知乎 / 掘金最近采集时间：${DATA.capturedAt}`;
+          freshEl.style.display = 'inline-block';
+        }
+      }
+    }
+    document.getElementById('nav-meta').textContent = `${DATA.overview.basePosts} 篇原创 · 8 语种 ${DATA.overview.localizedPages} 页`;
+    document.getElementById('cnt-posts').textContent = (DATA.articles || []).length;
+    document.getElementById('footer-meta').textContent = `数据截止：${DATA.capturedAt || DATA.updatedAt}`;
 
-  /* ===== Tab 4: 6 Platforms ===== */
-  function renderPlatforms() {
-    const plats = DATA.platforms || [];
-    const totalDone = plats.reduce((s, p) => s + Number(p.published || 0), 0);
-    const totalCap = plats.reduce((s, p) => s + Number(p.total || 0), 0);
-    const overallPct = totalCap > 0 ? ((totalDone / totalCap) * 100).toFixed(1) : '0.0';
-
-    document.getElementById('plat-summary-sub').textContent = `全站共 ${DATA.overview.basePosts} 篇中文原稿 × 6 个外部平台（总覆盖 ${fmt(totalCap)} 篇次，已完成 ${overallPct}%）`;
-    document.getElementById('plat-total-badge').textContent = `${fmt(totalDone)} / ${fmt(totalCap)} 篇次`;
-    document.getElementById('plat-total-bar').style.width = `${Math.min(100, Number(overallPct))}%`;
-
-    document.getElementById('platforms-grid').innerHTML = plats.map(p => {
-      const pct = p.total > 0 ? ((p.published / p.total) * 100).toFixed(1) : '0';
-      return `
-        <div class="plat-card">
-          <div class="plat-head">
-            <div>
-              <div class="plat-name">${esc(p.name)}</div>
-              <div style="font-size:11.5px;color:var(--dim);margin-top:2px">${esc(p.schedule)}</div>
-            </div>
-            <span class="tag neutral">${esc(p.lang)}</span>
-          </div>
-          <div>
-            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px" class="num">
-              <span style="color:var(--muted)">同步进度</span>
-              <span style="color:#fff;font-weight:600">${fmt(p.published)} / ${fmt(p.total)}（${pct}%）</span>
-            </div>
-            <div class="prog-track"><div class="prog-fill" style="width:${Math.min(100, Number(pct))}%"></div></div>
-          </div>
-          <div class="plat-stats num">
-            <div>
-              <div class="plat-k">${p.impressions !== null ? '推荐曝光' : '累计阅读'}</div>
-              <div class="plat-v">${p.impressions !== null ? fmt(p.impressions) : fmt(p.views)}</div>
-            </div>
-            <div>
-              <div class="plat-k">${p.impressions !== null ? '累计阅读' : '收藏数'}</div>
-              <div class="plat-v">${p.impressions !== null ? fmt(p.views) : fmt(p.collects)}</div>
-            </div>
-            <div>
-              <div class="plat-k">${p.collectRate > 0 ? '收藏率' : '赞同 / 互动'}</div>
-              <div class="plat-v">${p.collectRate > 0 ? `${p.collectRate}%` : fmt(p.likes + p.comments)}</div>
-            </div>
-          </div>
-          <div style="font-size:12px;color:var(--text-2);line-height:1.5">${esc(p.highlight)}</div>
-          ${p.latestTitle ? `<div class="plat-latest">最新：<a href="${esc(p.latestUrl)}" target="_blank" rel="noopener">${esc(p.latestTitle)} ↗</a></div>` : ''}
-        </div>`;
-    }).join('');
+    renderToday();
+    renderSearch();
+    renderChannels();
+    renderSeriesStrip();
+    renderPostsView();
+    renderOps();
   }
 
-  /* ===== Ops Ledger ===== */
-  let opsTabMode = 'experiments';
-  function renderOpsLedger() {
-    const ops = DATA.ops || { weeklyRuns: [], experiments: [], autoPosts: [] };
-    const runs = ops.weeklyRuns || [];
-    const exps = ops.experiments || [];
-    const posts = ops.autoPosts || [];
-    const expCntEl = document.getElementById('ops-exp-cnt');
-    const postCntEl = document.getElementById('ops-post-cnt');
-    const bannerEl = document.getElementById('ops-latest-banner');
-    const listEl = document.getElementById('ops-ledger-list');
-    if (!bannerEl || !listEl) return;
-
-    expCntEl.textContent = exps.length;
-    postCntEl.textContent = posts.length;
-
-    const latest = runs[0];
-    if (latest) {
-      const statusBadge = latest.gatesPassed === false
-        ? '<span class="tag amber">门禁拦截</span>'
-        : '<span class="tag green">检查全过已上线</span>';
-      bannerEl.innerHTML = `
-        <div><strong>最近一次运营（${esc(latest.label || latest.date)}）：</strong>优化 ${fmt((latest.optimizedIds || []).length)} 篇旧文 · 新发 ${fmt((latest.newPostIds || []).length)} 篇实测 · 复盘 ${fmt((latest.reviewedIds || []).length)} 篇</div>
-        <div class="ops-row-badges">${statusBadge}<span class="tag neutral">下次计划：每周日 23:10</span></div>`;
-    } else {
-      bannerEl.innerHTML = `
-        <div><strong>自动化运营已就绪：</strong>每周日 23:10 自动复盘 21 天到期实验、精调高曝光低点击旧文并择优实测发新文。</div>
-        <div class="ops-row-badges"><span class="tag neutral">等待首期执行</span></div>`;
-    }
-
-    const locMap = { 'zh-CN': '中文', en: '英文', es: '西语', ja: '日语', ko: '韩语', 'zh-tw': '繁中', fr: '法语' };
-    const stMap = {
-      observing: { text: '21 天观察中', cls: '' },
-      won: { text: '已验证生效', cls: 'green' },
-      neutral: { text: '效果持平', cls: 'neutral' },
-      reverted: { text: '变差已回滚', cls: 'amber' },
-    };
-
-    if (opsTabMode === 'experiments') {
-      listEl.innerHTML = exps.length
-        ? exps.map(e => {
-            const st = stMap[e.status] || { text: e.status, cls: 'neutral' };
-            const b = e.baseline || {};
-            const a = e.after || null;
-            const bf = e.before || {};
-            const af = e.afterEdit || {};
-            return `
-              <div class="ops-row">
-                <div class="ops-row-head">
-                  <a class="ops-row-title" href="${esc(e.url || '#')}" target="_blank" rel="noopener">${esc(e.title || e.slug)} ↗</a>
-                  <div class="ops-row-badges num">
-                    <span class="tag neutral">${esc(locMap[e.locale] || e.locale)}</span>
-                    <span class="tag ${st.cls}">${st.text}</span>
-                    <span class="tag neutral">${e.status === 'observing' ? `交卷：${esc(e.cooldownUntil)}` : `复盘：${esc(e.reviewedAt || e.cooldownUntil)}`}</span>
-                  </div>
-                </div>
-                <div style="font-size:12.5px;color:var(--text-2);line-height:1.6">${esc(e.humanReason || e.hypothesis || '')}${e.humanAction ? ` → ${esc(e.humanAction)}` : ''}</div>
-                ${(bf.title || af.title || bf.description || af.description) ? `
-                  <div class="ops-diff">
-                    <div><b>改前：</b>${esc(bf.title || bf.description || '—')}</div>
-                    <div><b>改后：</b>${esc(af.title || af.description || '—')}</div>
-                  </div>` : ''}
-                <div class="ops-metrics num">
-                  <span>改前基线：排名 <strong>#${esc(b.position ?? '-')}</strong> · 曝光 <strong>${fmt(b.impressions || 0)}</strong> · 点击 <strong>${fmt(b.clicks || 0)}</strong></span>
-                  ${a ? `<span>21 天后：排名 <strong>#${esc(a.position ?? '-')}</strong> · 曝光 <strong>${fmt(a.impressions || 0)}</strong> · 点击 <strong>${fmt(a.clicks || 0)}</strong></span>` : '<span>21 天后自动对比真实 Google 搜索点击与排名</span>'}
-                </div>
-              </div>`;
-          }).join('')
-        : '<div class="empty-state">暂无存量优化实验记录</div>';
-    } else {
-      listEl.innerHTML = posts.length
-        ? posts.map(p => `
-            <div class="ops-row">
-              <div class="ops-row-head">
-                <a class="ops-row-title" href="${esc(p.url || '#')}" target="_blank" rel="noopener">${esc(p.title)} ↗</a>
-                <div class="ops-row-badges num">
-                  <span class="tag green">独立审稿 ${esc(p.reviewScore ?? '-')} / 100</span>
-                  <span class="tag neutral">${esc(p.publishedAt || '')}</span>
-                </div>
-              </div>
-              <div style="font-size:12.5px;color:var(--text-2);line-height:1.6">${esc(p.humanSummary || p.topic || '')}</div>
-            </div>`).join('')
-        : '<div class="empty-state">本周聚焦首期 4 篇存量旧文优化，首篇 AI 工程实测新文将在周日 23:10 定时自动产出发车</div>';
-    }
-  }
-
-  document.querySelectorAll('#ops-tab-switch .seg-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      opsTabMode = btn.dataset.opstab;
-      document.querySelectorAll('#ops-tab-switch .seg-btn').forEach(b => b.classList.toggle('active', b === btn));
-      renderOpsLedger();
-    });
-  });
-
-  /* ===== Boot ===== */
   fetch(`./data.json?t=${Date.now()}`)
-    .then(r => {
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
-    })
-    .then(data => {
-      DATA = data;
-      document.getElementById('updated-pill').textContent = `更新于 ${data.updatedAt}`;
-      document.getElementById('period-note').textContent = `${data.overview.basePosts} 篇原稿 · ${data.overview.localizedPages} 个多语种页 · 每日 22:45 自动刷新`;
-      document.getElementById('tab-count-articles').textContent = (data.articles || []).length;
-      document.getElementById('tab-count-platforms').textContent = (data.platforms || []).length;
-      document.getElementById('footer-meta').textContent = `数据采集截止：${data.capturedAt || data.updatedAt}`;
-
-      renderOverview();
-      renderOpsLedger();
-      renderSeriesSection();
-      renderArticlesTable();
-      renderTraffic();
-      renderPlatforms();
-    })
+    .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+    .then(boot)
     .catch(err => {
-      document.getElementById('app').innerHTML = `<div class="card empty-state">数据加载失败（${esc(err.message)}），请稍后刷新页面重试。</div>`;
+      document.getElementById('app').innerHTML = `<div class="card" style="text-align:center;padding:36px;color:var(--dim)">数据加载失败（${esc(err.message)}），请稍后刷新重试。</div>`;
     });
 })();
 </script>

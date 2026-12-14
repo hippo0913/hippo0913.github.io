@@ -1,10 +1,20 @@
 {
-  "updatedAt": "2026-12-13 23:12 CST",
+  "updatedAt": "2026-12-14 09:31 CST",
   "capturedAt": "2026-12-10T22:53:29+08:00",
   "periodLabel": "2026-11-30 ~ 2026-12-10",
   "overview": {
     "basePosts": 88,
     "localizedPages": 698,
+    "localePostCounts": {
+      "zh-CN": 88,
+      "en": 87,
+      "ja": 87,
+      "ko": 87,
+      "zh-tw": 88,
+      "es": 87,
+      "fr": 87,
+      "ru": 87
+    },
     "totalViews": 5188,
     "breakdownViews": {
       "blog": 98,
@@ -17,9 +27,9 @@
       "gsc": 669,
       "juejin": 29559
     },
-    "totalInteractions": 120,
+    "totalInteractions": 122,
     "breakdownInteractions": {
-      "likes": 43,
+      "likes": 45,
       "collects": 73,
       "comments": 4,
       "codeCopies": 0
@@ -28,9 +38,9 @@
     "gscClicks": 7,
     "gscAvgCtr": 1,
     "gscAvgPosition": 21.1,
-    "bingHomepageIndexed": false,
+    "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 133,
+    "totalPublishedAcrossPlatforms": 134,
     "activeUsers": 54,
     "sessions": 61,
     "externalSessions": 37,
@@ -42,8 +52,8 @@
   },
   "deltas": {
     "daily": {
-      "baseDate": "2026-12-11",
-      "label": "较 2026-12-11",
+      "baseDate": "2026-12-13",
+      "label": "较 2026-12-13",
       "totalViews": {
         "diff": 0,
         "pct": 0
@@ -73,12 +83,12 @@
         "pct": 0
       },
       "totalInteractions": {
-        "diff": 4,
-        "pct": 3.4
+        "diff": 2,
+        "pct": 1.7
       },
       "totalPublished": {
-        "diff": 11,
-        "pct": 9
+        "diff": 1,
+        "pct": 0.8
       }
     },
     "weekly": {
@@ -113,15 +123,15 @@
         "pct": 8.4
       },
       "totalInteractions": {
-        "diff": 39,
-        "pct": 48.1
+        "diff": 41,
+        "pct": 50.6
       },
       "totalPublished": {
-        "diff": 71,
-        "pct": 114.5
+        "diff": 72,
+        "pct": 116.1
       }
     },
-    "historyDays": 5
+    "historyDays": 6
   },
   "history": [
     {
@@ -245,6 +255,31 @@
       "comments": 4,
       "codeCopies": 0,
       "totalPublished": 133,
+      "githubStars": 0
+    },
+    {
+      "date": "2026-12-14",
+      "capturedAt": "2026-12-10T22:53:29+08:00",
+      "totalViews": 5188,
+      "blogViews": 98,
+      "zhihuViews": 3105,
+      "juejinViews": 1985,
+      "cnblogsViews": 0,
+      "activeUsers": 54,
+      "sessions": 61,
+      "referralSessions": 15,
+      "gscIndexed": 589,
+      "gscImpressions": 669,
+      "gscClicks": 7,
+      "gscAvgPosition": 21.1,
+      "totalImpressions": 30228,
+      "juejinImpressions": 29559,
+      "totalInteractions": 122,
+      "collects": 73,
+      "likes": 45,
+      "comments": 4,
+      "codeCopies": 0,
+      "totalPublished": 134,
       "githubStars": 0
     }
   ],
@@ -1244,7 +1279,7 @@
       "name": "Bing",
       "status": "ramping",
       "statusLabel": "索引爬坡中",
-      "homepageIndexed": false,
+      "homepageIndexed": true,
       "indexedPages": 0,
       "sitemapsDiscoveredUrls": 783,
       "indexNowUrls": 701,
@@ -1308,6 +1343,7 @@
       "published": 40,
       "total": 88,
       "views": 3105,
+      "viewsSupported": true,
       "impressions": null,
       "likes": 36,
       "collects": 69,
@@ -1325,6 +1361,7 @@
       "published": 40,
       "total": 88,
       "views": 1985,
+      "viewsSupported": true,
       "impressions": 29559,
       "likes": 1,
       "collects": 2,
@@ -1339,17 +1376,18 @@
       "id": "devto",
       "name": "Dev.to",
       "lang": "English",
-      "published": 19,
+      "published": 20,
       "total": 88,
-      "views": 0,
+      "views": null,
+      "viewsSupported": false,
       "impressions": null,
-      "likes": 0,
+      "likes": 1,
       "collects": 0,
       "comments": 2,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步（11:20 / 16:30 / 22:30）",
-      "latestTitle": "Google Antigravity (AGY) Engineering in Practice · Series Index",
-      "latestUrl": "https://dev.to/hippo0913/google-antigravity-agy-engineering-in-practice-series-index-28bc",
+      "latestTitle": "Upgrading the agy Launch Experience: agyr Wrapper, Directory-Scoped Session Isolation, and 5-Color Terminal Notifications",
+      "latestUrl": "https://dev.to/hippo0913/upgrading-the-agy-launch-experience-agyr-wrapper-directory-scoped-session-isolation-and-5-color-444m",
       "highlight": "英文旗舰系列持续同步，带 UTM 引流与 canonical 指向主站"
     },
     {
@@ -1358,9 +1396,10 @@
       "lang": "日本語",
       "published": 19,
       "total": 88,
-      "views": 0,
+      "views": null,
+      "viewsSupported": false,
       "impressions": null,
-      "likes": 6,
+      "likes": 7,
       "collects": 2,
       "comments": 1,
       "collectRate": 0,
@@ -1375,7 +1414,8 @@
       "lang": "日本語",
       "published": 3,
       "total": 88,
-      "views": 0,
+      "views": null,
+      "viewsSupported": false,
       "impressions": null,
       "likes": 0,
       "collects": 0,
@@ -1392,7 +1432,8 @@
       "lang": "中文",
       "published": 12,
       "total": 88,
-      "views": 0,
+      "views": null,
+      "viewsSupported": false,
       "impressions": null,
       "likes": 0,
       "collects": 0,
@@ -1405,15 +1446,15 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-13 23:12 CST",
+    "updatedAt": "2026-12-14 09:31 CST",
     "totals": {
       "repos": 4,
       "stars": 0,
       "forks": 0,
-      "views14d": 14,
-      "uniqueVisitors14d": 5,
-      "clones14d": 903,
-      "uniqueCloners14d": 271
+      "views14d": 27,
+      "uniqueVisitors14d": 11,
+      "clones14d": 1484,
+      "uniqueCloners14d": 432
     },
     "repos": [
       {
@@ -1427,11 +1468,11 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 1,
-        "views14d": 14,
+        "views14d": 18,
         "uniqueVisitors14d": 5,
-        "clones14d": 903,
-        "uniqueCloners14d": 271,
-        "pushedAt": "2026-12-12",
+        "clones14d": 1398,
+        "uniqueCloners14d": 365,
+        "pushedAt": "2026-12-13",
         "trafficAvailable": true
       },
       {
@@ -1445,10 +1486,10 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 0,
-        "views14d": 0,
-        "uniqueVisitors14d": 0,
-        "clones14d": 0,
-        "uniqueCloners14d": 0,
+        "views14d": 2,
+        "uniqueVisitors14d": 2,
+        "clones14d": 39,
+        "uniqueCloners14d": 30,
         "pushedAt": "2026-12-10",
         "trafficAvailable": true
       },
@@ -1463,10 +1504,10 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 0,
-        "views14d": 0,
-        "uniqueVisitors14d": 0,
-        "clones14d": 0,
-        "uniqueCloners14d": 0,
+        "views14d": 6,
+        "uniqueVisitors14d": 3,
+        "clones14d": 19,
+        "uniqueCloners14d": 16,
         "pushedAt": "2026-12-10",
         "trafficAvailable": true
       },
@@ -1481,10 +1522,10 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 0,
-        "views14d": 0,
-        "uniqueVisitors14d": 0,
-        "clones14d": 0,
-        "uniqueCloners14d": 0,
+        "views14d": 1,
+        "uniqueVisitors14d": 1,
+        "clones14d": 28,
+        "uniqueCloners14d": 21,
         "pushedAt": "2026-12-10",
         "trafficAvailable": true
       }

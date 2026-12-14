@@ -58,6 +58,7 @@ const LOCALE_META = [
   { code: 'zh-TW', label: '繁體中文', short: '繁中', prefix: '/zh-tw/' },
   { code: 'es', label: 'Español', short: 'ES', prefix: '/es/' },
   { code: 'fr', label: 'Français', short: 'FR', prefix: '/fr/' },
+  { code: 'ru', label: 'Русский', short: 'RU', prefix: '/ru/' },
 ];
 
 const GITHUB_TRACKED_REPOS = [
@@ -65,7 +66,7 @@ const GITHUB_TRACKED_REPOS = [
     owner: 'hippo0913',
     repo: 'hippo0913.github.io',
     label: '博客主站源码',
-    role: 'Hexo 7 语种博客与自动部署仓库',
+    role: 'Hexo 8 语种博客与自动部署仓库',
   },
   {
     owner: 'hippo0913',
@@ -95,6 +96,7 @@ const STATIC_PAGE_TITLES = {
   '/zh-tw/': '繁体中文首页',
   '/es/': '西班牙语首页',
   '/fr/': '法语首页',
+  '/ru/': '俄语站首页',
   '/about/': '关于作者',
   '/archives/': '文章归档',
   '/categories/': '分类目录',
@@ -121,7 +123,7 @@ function extractSlugFromUrl(urlOrPath) {
   const p = String(urlOrPath || '')
     .replace(/^https?:\/\/[^/]+/, '')
     .split(/[?#]/)[0]
-    .replace(/^\/(?:en|ja|ko|zh-tw|es|fr)\//, '/')
+    .replace(/^\/(?:en|ja|ko|zh-tw|es|fr|ru)\//, '/')
     .replace(/\/+$/, '');
   const m = p.match(/^\/\d{4}\/\d{2}\/\d{2}\/(?:[^/]+\/)*([^/]+)$/);
   return m ? m[1] : null;
@@ -175,7 +177,7 @@ function humanizeGa4Page(rawPath, articleMap) {
       isPost: false,
     };
   }
-  const strippedLoc = withSlash.replace(/^\/(?:en|ja|ko|zh-tw|es|fr)\//, '/');
+  const strippedLoc = withSlash.replace(/^\/(?:en|ja|ko|zh-tw|es|fr|ru)\//, '/');
   if (STATIC_PAGE_TITLES[strippedLoc]) {
     return {
       title: `${STATIC_PAGE_TITLES[strippedLoc]}（${localeShortLabel(loc)}）`,
@@ -209,6 +211,13 @@ function classifyGa4Source(sourceStr) {
   if (s.includes('google') && s.includes('organic')) return { channel: 'Google 自然搜索', category: 'organic', platform: 'google' };
   if (s.includes('bing') && s.includes('organic')) return { channel: 'Bing 自然搜索', category: 'organic', platform: 'bing' };
   if (s.includes('baidu')) return { channel: '百度搜索', category: 'organic', platform: 'baidu' };
+  if (s.includes('naver')) return { channel: 'Naver 搜索', category: 'organic', platform: 'naver' };
+  if (s.includes('yandex')) return { channel: 'Yandex 搜索', category: 'organic', platform: 'yandex' };
+  if (s.includes('duckduckgo')) return { channel: 'DuckDuckGo 搜索', category: 'organic', platform: 'duckduckgo' };
+  if (s.includes('yahoo')) return { channel: 'Yahoo 搜索', category: 'organic', platform: 'yahoo' };
+  if (/(chatgpt|openai|perplexity|claude\.ai|kimi|moonshot|metaso|doubao|deepseek)/.test(s)) {
+    return { channel: raw.replace(/\s*\/\s*referral/i, ' AI 搜索'), category: 'ai', platform: 'ai' };
+  }
   if (s.includes('organic')) return { channel: '搜索引擎自然流量', category: 'organic', platform: 'search' };
   if (s.includes('syndication') || s.includes('referral')) return { channel: raw.replace(/\s*\/\s*referral/i, ' 外链引流'), category: 'referral', platform: 'other' };
   if (s.includes('(direct)')) return { channel: '直接访问 / 书签', category: 'direct', platform: 'direct' };
@@ -354,13 +363,13 @@ function readLatestIndexingLog() {
   const latest = files[files.length - 1];
   const txt = fs.readFileSync(path.join(LOGS_DIR, latest), 'utf8');
   const gscM = txt.match(/已编入索引[^0-9]*?(\d+)\s*页/);
-  const bingHomeOk = /Indexed successfully/i.test(txt);
+  const bingHomeOk = /Indexed successfully/i.test(txt) ? true : null;
   const bingSiteM = txt.match(/Site Explorer[^0-9]*?Indexed URLs[^0-9]*?(\d+)\s*页/);
   return {
     logFile: latest,
     gscIndexed: gscM ? Number(gscM[1]) : null,
     bingHomepageIndexed: bingHomeOk,
-    bingSiteExplorerIndexed: bingSiteM ? Number(bingSiteM[1]) : 0,
+    bingSiteExplorerIndexed: bingSiteM ? Number(bingSiteM[1]) : null,
   };
 }
 
@@ -798,6 +807,7 @@ function normalizeJuejinUrl(url) {
       published: Math.max(zhihuDone, (snapshot.zhihu || []).length),
       total: totalPosts,
       views: zhihuViews,
+      viewsSupported: true,
       impressions: null,
       likes: zhihuLikes,
       collects: zhihuCollects,
@@ -817,6 +827,7 @@ function normalizeJuejinUrl(url) {
       published: Math.max(juejinDone, (snapshot.juejin || []).length),
       total: totalPosts,
       views: juejinViews,
+      viewsSupported: true,
       impressions: juejinImpressions,
       likes: juejinLikes,
       collects: juejinCollects,
@@ -833,7 +844,8 @@ function normalizeJuejinUrl(url) {
       lang: 'English',
       published: devtoLive.length,
       total: totalPosts,
-      views: 0,
+      views: null,
+      viewsSupported: false,
       impressions: null,
       likes: devtoLikes,
       collects: 0,
@@ -850,7 +862,8 @@ function normalizeJuejinUrl(url) {
       lang: '日本語',
       published: qiitaLive.length,
       total: totalPosts,
-      views: 0,
+      views: null,
+      viewsSupported: false,
       impressions: null,
       likes: qiitaLikes,
       collects: qiitaCollects,
@@ -867,7 +880,8 @@ function normalizeJuejinUrl(url) {
       lang: '日本語',
       published: zennLive.length,
       total: totalPosts,
-      views: 0,
+      views: null,
+      viewsSupported: false,
       impressions: null,
       likes: zennLikes,
       collects: zennCollects,
@@ -884,7 +898,8 @@ function normalizeJuejinUrl(url) {
       lang: '中文',
       published: cnblogsList.length,
       total: totalPosts,
-      views: cnblogsViews,
+      views: cnblogsViews > 0 ? cnblogsViews : null,
+      viewsSupported: cnblogsViews > 0,
       impressions: null,
       likes: cnblogsLikes,
       collects: 0,
@@ -978,7 +993,7 @@ function normalizeJuejinUrl(url) {
       ? `掘金最吃香的是硬核工程实战：《${topJuejin.title}》拿到 ${topJuejin.juejin.impressions.toLocaleString()} 次推荐曝光、${topJuejin.juejin.views} 次阅读，且掘金已率先向主站产生外链回流。`
       : null,
     topSeries
-      ? `4 大专栏中「${topSeries.name}」领跑全网阅读（${topSeries.totalViews.toLocaleString()} 读，收藏率 ${topSeries.collectRate}%），篇均表现最优。`
+      ? `${seriesSummary.length} 大专栏中「${topSeries.name}」领跑全网阅读（${topSeries.totalViews.toLocaleString()} 读，收藏率 ${topSeries.collectRate}%），篇均表现最优。`
       : null,
     topGsc
       ? `Google 搜索当前最值得优化的是《${topGsc.title}》（${topGsc.localeShort}）：已有 ${topGsc.impressions} 次曝光、平均第 ${topGsc.position} 位但点击为 0，改写标题与前 80 字摘要最易转化。`
@@ -1002,19 +1017,123 @@ function normalizeJuejinUrl(url) {
   }
 
 function countLocalizedMarkdownPages() {
-  const dirs = ['source', 'source-en', 'source-ja', 'source-ko', 'source-zh-tw', 'source-es', 'source-fr'];
+  const map = [
+    ['zh-CN', 'source'],
+    ['en', 'source-en'],
+    ['ja', 'source-ja'],
+    ['ko', 'source-ko'],
+    ['zh-tw', 'source-zh-tw'],
+    ['es', 'source-es'],
+    ['fr', 'source-fr'],
+    ['ru', 'source-ru'],
+  ];
+  const byLocale = {};
   let total = 0;
-  function walk(dir) {
-    if (!fs.existsSync(dir)) return;
+  function countDir(dir) {
+    if (!fs.existsSync(dir)) return 0;
+    let n = 0;
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) walk(full);
-      else if (entry.isFile() && entry.name.endsWith('.md')) total += 1;
+      if (entry.isDirectory()) n += countDir(full);
+      else if (entry.isFile() && entry.name.endsWith('.md')) n += 1;
     }
+    return n;
   }
-  for (const d of dirs) walk(path.join(REPO_ROOT, d, '_posts'));
-  return total;
+  for (const [code, d] of map) {
+    const n = countDir(path.join(REPO_ROOT, d, '_posts'));
+    byLocale[code] = n;
+    total += n;
+  }
+  return { total, byLocale };
 }
+
+  const localizedStats = countLocalizedMarkdownPages();
+
+  const ga4SessionsByPlatform = (plat) => ga4Sources
+    .filter(s => s.platform === plat)
+    .reduce((sum, s) => sum + Number(s.sessions || 0), 0);
+
+  const bingSnap = snapshot.bing || {};
+  const bingHomeIdx = idxLog?.bingHomepageIndexed ?? Boolean(bingSnap.homepageIndexed);
+  const bingSiteIdx = idxLog?.bingSiteExplorerIndexed ?? Number(bingSnap.siteExplorerIndexed || 0);
+  const bingImpressions = bingSnap.impressions != null ? Number(bingSnap.impressions) : null;
+  const bingClicks = bingSnap.clicks != null ? Number(bingSnap.clicks) : null;
+
+  const searchEngines = {
+    google: {
+      id: 'google',
+      name: 'Google',
+      status: 'connected',
+      statusLabel: '已接入站长',
+      indexedPages: gscIndexed,
+      impressions: gscImpressions,
+      clicks: gscClicks,
+      ctr: Number(snapshot.gsc?.avgCtr || 0),
+      avgPosition: Number(snapshot.gsc?.avgPosition || 0),
+      ga4Sessions: ga4SessionsByPlatform('google'),
+      note: `覆盖 ${(snapshot.gsc?.countries || []).length} 个国家/地区 · 多语种已编入索引`,
+      consoleUrl: 'https://search.google.com/search-console?resource_id=sc-domain%3Ahippo0913.com',
+    },
+    bing: {
+      id: 'bing',
+      name: 'Bing',
+      status: bingImpressions !== null && bingImpressions > 0 ? 'connected' : 'ramping',
+      statusLabel: bingImpressions !== null && bingImpressions > 0 ? '已接入站长' : '索引爬坡中',
+      homepageIndexed: bingHomeIdx,
+      indexedPages: bingSiteIdx,
+      sitemapsDiscoveredUrls: Number(bingSnap.sitemapsDiscoveredUrls || 0),
+      indexNowUrls: Number(bingSnap.indexNowUrls || 0),
+      urlSubmissionCount: Number(bingSnap.urlSubmissionCount || 0),
+      sitemapsSubmitted: bingSnap.sitemapsSubmitted || [],
+      impressions: bingImpressions,
+      clicks: bingClicks,
+      avgCtr: bingSnap.avgCtr != null ? Number(bingSnap.avgCtr) : null,
+      avgPosition: bingSnap.avgPosition != null ? Number(bingSnap.avgPosition) : null,
+      queries: bingSnap.queries || [],
+      dates: bingSnap.dates || [],
+      ga4Sessions: ga4SessionsByPlatform('bing'),
+      note: bingImpressions !== null && bingImpressions > 0
+        ? `已收录 ${bingSiteIdx || (bingHomeIdx ? '首页' : '爬坡中')} · 近 28 天 ${bingImpressions} 曝光`
+        : `${bingHomeIdx ? '首页已收录' : '索引建立中'} · Sitemap 与 IndexNow 正常，等待曝光数据出数`,
+      consoleUrl: 'https://www.bing.com/webmasters/searchperformance?siteUrl=https%3A%2F%2Fhippo0913.com%2F',
+    },
+    baidu: {
+      id: 'baidu',
+      name: '百度搜索',
+      status: snapshot.baidu?.connected ? 'connected' : 'ga4_only',
+      statusLabel: snapshot.baidu?.connected ? '已接入站长' : 'GA4 实到',
+      indexedPages: snapshot.baidu?.indexedPages ?? null,
+      impressions: snapshot.baidu?.impressions ?? null,
+      clicks: snapshot.baidu?.clicks ?? null,
+      ga4Sessions: ga4SessionsByPlatform('baidu'),
+      note: '已带来站内搜索访客 · 暂未接入百度站长曝光',
+      consoleUrl: 'https://ziyuan.baidu.com/',
+    },
+    naver: {
+      id: 'naver',
+      name: 'Naver',
+      status: snapshot.naver?.connected ? 'connected' : 'indexnow',
+      statusLabel: snapshot.naver?.connected ? '已接入站长' : 'IndexNow 已推',
+      indexedPages: snapshot.naver?.indexedPages ?? null,
+      impressions: null,
+      clicks: null,
+      ga4Sessions: ga4SessionsByPlatform('naver'),
+      note: '面向 /ko/ 韩语站 · 已通过 IndexNow 覆盖，接入站长可看收录诊断',
+      consoleUrl: 'https://searchadvisor.naver.com/',
+    },
+    yandex: {
+      id: 'yandex',
+      name: 'Yandex',
+      status: snapshot.yandex?.connected ? 'connected' : 'indexnow',
+      statusLabel: snapshot.yandex?.connected ? '已接入站长' : 'IndexNow 已推',
+      indexedPages: snapshot.yandex?.indexedPages ?? null,
+      impressions: snapshot.yandex?.impressions ?? null,
+      clicks: snapshot.yandex?.clicks ?? null,
+      ga4Sessions: ga4SessionsByPlatform('yandex'),
+      note: '面向 /ru/ 俄语与英文站 · 已通过 IndexNow 覆盖，接入站长可看曝光与词表',
+      consoleUrl: 'https://webmaster.yandex.com/',
+    },
+  };
 
   const output = {
     updatedAt: nowCst,
@@ -1022,7 +1141,8 @@ function countLocalizedMarkdownPages() {
     periodLabel: snapshot.periodLabel || '近 28 天',
     overview: {
       basePosts: totalPosts,
-      localizedPages: countLocalizedMarkdownPages(),
+      localizedPages: localizedStats.total,
+      localePostCounts: localizedStats.byLocale,
       totalViews: totalAllViews,
       breakdownViews: {
         blog: ga4Views,
@@ -1077,6 +1197,7 @@ function countLocalizedMarkdownPages() {
       queries: (snapshot.gsc?.queries || []).slice(0, 30),
       opportunities: opportunities.slice(0, 15),
     },
+    searchEngines,
     platforms,
     github: {
       updatedAt: nowCst,
