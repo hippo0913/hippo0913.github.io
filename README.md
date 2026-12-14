@@ -1,6 +1,6 @@
 # 小河马的博客 · Technical Blog
 
-> 线上地址：**[https://hippo0913.com/](https://hippo0913.com/)**（7 语种 · 88 篇原创 / 611 页） · **[RSS 订阅](https://hippo0913.com/atom.xml)** · **[Sitemap](https://hippo0913.com/sitemap.xml)**
+> 线上地址：**[https://hippo0913.com/](https://hippo0913.com/)**（8 语种 · 88 篇原创 / 698 页） · **[RSS 订阅](https://hippo0913.com/atom.xml)** · **[Sitemap](https://hippo0913.com/sitemap.xml)**
 
 记录在 Linux 终端环境下折腾 AI 编程工具链与开发机的实操笔记，主要围绕 **Google Antigravity（`agy` CLI）**、**Claude Code**、**MCP / Hooks / Skills** 与 **Ubuntu + Vim 9 开发工作站**。所有配置、命令与脚本均在本机实测后整理，并尽量保留复现步骤和回滚入口。
 
@@ -46,7 +46,7 @@
 
 ## 站点架构
 
-- **构建与主题**：Hexo 7.3 + Butterfly 5.5，支持 `zh-CN / en / ja / ko / zh-tw / es / fr` 7 语种静态生成、构建期 JSON-LD / hreflang 注入与多语种一致性校验
+- **构建与主题**：Hexo 7.3 + Butterfly 5.5，支持 `zh-CN / en / ja / ko / zh-tw / es / fr / ru` 8 语种静态生成、构建期 JSON-LD / hreflang 注入与多语种一致性校验
 - **质量门禁**：`npm run lint:content` 风格与结构检查、`verify_translation.py` 翻译一致性校验与上线前自动化浏览器巡检
 - **交互与订阅**：Giscus（GitHub Discussions 评论）· Vercount 访问统计 · Atom RSS · Sitemap · `llms.txt`
 - **自动部署**：GitHub Actions（`.github/workflows/pages.yml`）构建并发布至 GitHub Pages

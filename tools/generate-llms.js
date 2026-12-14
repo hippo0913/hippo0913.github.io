@@ -167,7 +167,7 @@ function generateLlmsFiles() {
   const llmsLines = [
     '# Hippo\'s Tech Blog (hippo0913.com)',
     '',
-    `> Practical engineering notes on Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, multi-agent orchestration, and Ubuntu/Linux developer workstations. Published across ${localeCount} languages (zh-CN, en, ja, ko, zh-TW, es, fr) with ${postCount} original technical articles (${totalPages} localized article pages total).`,
+    `> Practical engineering notes on Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, multi-agent orchestration, and Ubuntu/Linux developer workstations. Published across ${localeCount} languages (zh-CN, en, ja, ko, zh-TW, es, fr, ru) with ${postCount} original technical articles (${totalPages} localized article pages total).`,
     '',
     '## Languages',
     '- Simplified Chinese (default): https://hippo0913.com/',
@@ -177,8 +177,9 @@ function generateLlmsFiles() {
     '- Traditional Chinese: https://hippo0913.com/zh-tw/',
     '- Spanish: https://hippo0913.com/es/',
     '- French: https://hippo0913.com/fr/',
+    '- Russian: https://hippo0913.com/ru/',
     '',
-    '## Core Completed Series (7 Languages)'
+    `## Core Completed Series (${localeCount} Languages)`
   ]
 
   for (const s of SERIES_ORDER) {
@@ -201,7 +202,7 @@ function generateLlmsFiles() {
     '## Sitemaps, Feeds & Full Catalog',
     `- Full Article Index (EN + ZH): ${SITE_ORIGIN}/llms-full.txt`,
     `- Master Sitemap Index: ${SITE_ORIGIN}/sitemap_index.xml`,
-    `- Atom Feeds: ${SITE_ORIGIN}/atom.xml (and \`/<lang>/atom.xml\` for en, ja, ko, zh-tw, es, fr)`
+    `- Atom Feeds: ${SITE_ORIGIN}/atom.xml (and \`/<lang>/atom.xml\` for en, ja, ko, zh-tw, es, fr, ru)`
   )
 
   const llmsTxt = `${llmsLines.join('\n')}\n`
@@ -210,7 +211,7 @@ function generateLlmsFiles() {
   const fullLines = [
     '# Hippo\'s Tech Blog — Full Article Index (hippo0913.com)',
     '',
-    `> Complete catalog of all ${postCount} original engineering articles (${totalPages} localized pages across ${localeCount} languages: zh-CN, en, ja, ko, zh-TW, es, fr). Most articles exist at \`/<lang>/YYYY/MM/DD/<slug>/\` (omit \`/<lang>\` for Simplified Chinese; Chinese-specific IME topics are kept on Chinese locales only).`,
+    `> Complete catalog of all ${postCount} original engineering articles (${totalPages} localized pages across ${localeCount} languages: zh-CN, en, ja, ko, zh-TW, es, fr, ru). Most articles exist at \`/<lang>/YYYY/MM/DD/<slug>/\` (omit \`/<lang>\` for Simplified Chinese; Chinese-specific IME topics are kept on Chinese locales only).`,
     ''
   ]
 

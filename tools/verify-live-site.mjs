@@ -18,7 +18,8 @@ const LOCALES = [
   { code: 'ko', prefix: '/ko', searchQuery: 'tmux' },
   { code: 'zh-tw', prefix: '/zh-tw', searchQuery: 'tmux' },
   { code: 'es', prefix: '/es', searchQuery: 'tmux' },
-  { code: 'fr', prefix: '/fr', searchQuery: 'tmux' }
+  { code: 'fr', prefix: '/fr', searchQuery: 'tmux' },
+  { code: 'ru', prefix: '/ru', searchQuery: 'tmux' }
 ]
 
 const PAGES = [
@@ -372,7 +373,7 @@ async function main() {
             await new Promise(r => setTimeout(r, 200));
           }
 
-          if (location.pathname === '/' || /^\\/(en|ja|ko|zh-tw|es|fr)\\/?$/.test(location.pathname)) {
+          if (location.pathname === '/' || /^\\/(en|ja|ko|zh-tw|es|fr|ru)\\/?$/.test(location.pathname)) {
             const searchBtn = document.querySelector('#search-button .search, .social-icon.search');
             if (searchBtn) {
               searchBtn.click();

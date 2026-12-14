@@ -1,6 +1,6 @@
 # Hippo's Tech Blog — Full Article Index (hippo0913.com)
 
-> Complete catalog of all 88 original engineering articles (611 localized pages across 7 languages: zh-CN, en, ja, ko, zh-TW, es, fr). Most articles exist at `/<lang>/YYYY/MM/DD/<slug>/` (omit `/<lang>` for Simplified Chinese; Chinese-specific IME topics are kept on Chinese locales only).
+> Complete catalog of all 88 original engineering articles (698 localized pages across 8 languages: zh-CN, en, ja, ko, zh-TW, es, fr, ru). Most articles exist at `/<lang>/YYYY/MM/DD/<slug>/` (omit `/<lang>` for Simplified Chinese; Chinese-specific IME topics are kept on Chinese locales only).
 
 ## Flagship Guides, FAQs & Cross-Tool Architecture (9)
 

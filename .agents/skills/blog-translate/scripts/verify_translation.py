@@ -8,12 +8,13 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[4]
 ZH_POSTS = REPO / "source" / "_posts"
-TARGET_LANGS = ("en", "ja", "ko", "zh-tw", "es", "fr")
+TARGET_LANGS = ("en", "ja", "ko", "zh-tw", "es", "fr", "ru")
 LOCKED_FM_KEYS = ("date", "updated", "series", "series_index", "sticky", "cover")
 
 CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 KANA_RE = re.compile(r"[\u3040-\u30ff]")
 HANGUL_RE = re.compile(r"[\uac00-\ud7af]")
+CYRILLIC_RE = re.compile(r"[\u0400-\u04ff]")
 
 # Strictly Simplified-only high-frequency characters (audited zero-false-positive vs zh-TW)
 STRICT_SIMP_ONLY = set(
@@ -67,6 +68,7 @@ def analyze_body(body: str, lang: str, zh_code_lines: set[str] | None = None) ->
     leaked_code_lines: list[tuple[int, str]] = []
     kana_count = 0
     hangul_count = 0
+    cyrillic_count = 0
 
     for lineno, line in enumerate(body.splitlines(), 1):
         stripped = line.strip()
@@ -82,7 +84,7 @@ def analyze_body(body: str, lang: str, zh_code_lines: set[str] | None = None) ->
         if in_fence:
             cur_lines += 1
             code_lines_set.add(line)
-            if lang in ("en", "es", "fr", "ko"):
+            if lang in ("en", "es", "fr", "ko", "ru"):
                 if len(CJK_RE.findall(line)) >= 2:
                     leaked_code_lines.append((lineno, stripped[:100]))
             elif lang == "zh-tw":
@@ -120,8 +122,9 @@ def analyze_body(body: str, lang: str, zh_code_lines: set[str] | None = None) ->
         no_inline_code = re.sub(r"`[^`]+`", "", line)
         kana_count += len(KANA_RE.findall(no_inline_code))
         hangul_count += len(HANGUL_RE.findall(no_inline_code))
+        cyrillic_count += len(CYRILLIC_RE.findall(no_inline_code))
 
-        if lang in ("en", "es", "fr", "ko"):
+        if lang in ("en", "es", "fr", "ko", "ru"):
             cjk_chars = CJK_RE.findall(no_inline_code)
             if len(cjk_chars) >= 4:
                 leaked_lines.append((lineno, stripped[:100]))
@@ -148,6 +151,7 @@ def analyze_body(body: str, lang: str, zh_code_lines: set[str] | None = None) ->
         "leaked_code_lines": leaked_code_lines,
         "kana_count": kana_count,
         "hangul_count": hangul_count,
+        "cyrillic_count": cyrillic_count,
     }
 
 
@@ -193,7 +197,7 @@ def verify_pair(zh_path: Path, lang: str) -> list[str]:
     desc = t_fm.get("description", "")
     if not title:
         errors.append(f"Missing [{lang}] 'title' in front matter")
-    elif lang in ("en", "es", "fr", "ko") and len(CJK_RE.findall(title)) >= 2:
+    elif lang in ("en", "es", "fr", "ko", "ru") and len(CJK_RE.findall(title)) >= 2:
         errors.append(f"[{lang}] title still contains CJK: {title!r}")
     elif lang == "zh-tw" and any(ch in STRICT_SIMP_ONLY for ch in title):
         hits = "".join(ch for ch in title if ch in STRICT_SIMP_ONLY)
@@ -203,7 +207,7 @@ def verify_pair(zh_path: Path, lang: str) -> list[str]:
         errors.append(f"[ja] title contains Simplified chars ({hits}): {title!r}")
 
     if desc:
-        if lang in ("en", "es", "fr", "ko") and len(CJK_RE.findall(desc)) >= 2:
+        if lang in ("en", "es", "fr", "ko", "ru") and len(CJK_RE.findall(desc)) >= 2:
             errors.append(f"[{lang}] description still contains CJK: {desc!r}")
         elif lang == "zh-tw" and sum(1 for ch in desc if ch in STRICT_SIMP_ONLY) >= 2:
             errors.append(f"[zh-tw] description contains Simplified chars: {desc!r}")
@@ -240,6 +244,8 @@ def verify_pair(zh_path: Path, lang: str) -> list[str]:
         errors.append(f"[ja] post has suspiciously few Hiragana/Katakana chars ({t['kana_count']})")
     if lang == "ko" and t["hangul_count"] < 20:
         errors.append(f"[ko] post has suspiciously few Hangul chars ({t['hangul_count']})")
+    if lang == "ru" and t["cyrillic_count"] < 20:
+        errors.append(f"[ru] post has suspiciously few Cyrillic chars ({t['cyrillic_count']})")
 
     if t["leaked_lines"]:
         sample = "; ".join(f"L{ln}: {txt}" for ln, txt in t["leaked_lines"][:5])

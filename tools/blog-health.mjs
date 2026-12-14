@@ -34,6 +34,7 @@ const LOCALE_DIRS = [
   { code: 'zh-TW', dir: 'source-zh-tw/_posts' },
   { code: 'es', dir: 'source-es/_posts' },
   { code: 'fr', dir: 'source-fr/_posts' },
+  { code: 'ru', dir: 'source-ru/_posts' },
 ];
 
 const CLOUD_WORKFLOWS = [

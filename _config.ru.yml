@@ -1,0 +1,66 @@
+# Russian Sub-site Configuration (merged on top of _config.yml via: hexo generate --config _config.yml,_config.ru.yml)
+
+title: "Технический блог Hippo"
+subtitle: "ИИ-агенты · Google Antigravity · Claude Code в продакшене"
+description: "Практические инженерные заметки о Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, мультиагентных процессах и рабочих станциях Linux."
+keywords: "Google Antigravity, AGY, Claude Code, ИИ-агенты, MCP, Skills, Hooks, Gemini, Ubuntu, Linux, Vim"
+language: ru
+
+url: https://hippo0913.com/ru
+root: /ru/
+source_dir: source-ru
+public_dir: public/ru
+
+sitemap:
+  path: sitemap.xml
+  rel: true
+
+feed:
+  enable: true
+  type: atom
+  path: atom.xml
+  limit: 0
+  content: false
+  content_limit: 200
+  order_by: -date
+
+search:
+  path: search.json
+  field: post
+  content: false
+
+theme_config:
+  error_404:
+    enable: false
+
+  noticeOutdate:
+    enable: true
+    style: flat
+    limit_day: 365
+    position: top
+    message_prev: "Эта статья последний раз обновлялась "
+    message_next: " дн. назад. Некоторые детали могли измениться."
+
+  footer:
+    custom_text: '<div class="footer-links"><a href="/ru/atom.xml" target="_blank" rel="noopener"><i class="fas fa-rss" aria-hidden="true"></i> RSS</a><a href="/ru/sitemap.xml" target="_blank" rel="noopener"><i class="fas fa-sitemap" aria-hidden="true"></i> Sitemap</a><a href="https://github.com/hippo0913" target="_blank" rel="noopener"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></div>'
+
+  aside:
+    card_author:
+      enable: true
+      description: "Инженер ИИ-агентов · Практика Google Antigravity и Claude Code"
+      button:
+        enable: true
+        icon: fab fa-github
+        text: Профиль GitHub
+        link: https://github.com/hippo0913
+    # card_announcement.content is dynamically built by scripts/i18n-bridge.js from actual posts
+
+  giscus:
+    option:
+      data-lang: ru
+
+  structured_data:
+    enable: true
+    alternate_name:
+      - Hippo Tech Blog
+      - hippo0913

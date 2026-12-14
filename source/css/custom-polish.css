@@ -797,6 +797,10 @@ html[lang="fr"] #recent-posts .recent-post-item > .recent-post-info > .article-t
   content: "Série épinglée";
 }
 
+html[lang="ru"] #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky::after {
+  content: "Закреплено";
+}
+
 [data-theme="dark"] #recent-posts .recent-post-item > .recent-post-info > .article-title .sticky {
   color: #93c5fd;
   background: rgba(59, 130, 246, 0.16);

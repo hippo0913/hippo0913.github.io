@@ -671,6 +671,91 @@ const LOCALES = [
       rssLabel: 'Flux RSS',
       aboutLabel: 'À propos'
     }
+  },
+  {
+    code: 'ru',
+    slug: 'ru',
+    isDefault: false,
+    prefix: '/ru',
+    sourceDir: 'source-ru',
+    publicDir: 'public/ru',
+    configFile: '_config.ru.yml',
+    hreflang: 'ru',
+    archiveDateFormat: 'YYYY-MM',
+    shortLabel: 'RU',
+    nativeLabel: 'Русский',
+    customThemeLangFile: 'i18n/theme-languages/ru.yml',
+    nav: {
+      home: 'Главная',
+      series: 'Серии',
+      archives: 'Архив',
+      categories: 'Категории',
+      tags: 'Теги',
+      about: 'О блоге'
+    },
+    seriesMenuLabels: {
+      'antigravity': 'Гид Antigravity',
+      'antigravity-advanced': 'Инженерия Antigravity',
+      'claude-code': 'Гид Claude Code',
+      'claude-code-advanced': 'Claude Code Про',
+      'ubuntu-gnome': 'Станция Ubuntu',
+      'harness-engineering': 'Инженерия Agent Harness'
+    },
+    seriesCountFormat: '({n})',
+    aboutSeriesCountFormat: '{n} ст.',
+    announcement: {
+      intro: 'Практические инженерные заметки о <strong>Google Antigravity (AGY)</strong>, <strong>Claude Code</strong> и <strong>рабочих станциях Linux</strong> ({count} серий):',
+      countFormat: ' ({n} ст.)'
+    },
+    seriesTitles: {
+      'antigravity': 'Практическое руководство Antigravity',
+      'antigravity-advanced': 'Инженерия Antigravity',
+      'claude-code': 'Полное руководство Claude Code',
+      'claude-code-advanced': 'Claude Code в продакшене',
+      'ubuntu-gnome': 'Настройка рабочей станции Ubuntu',
+      'harness-engineering': 'Заметки по инженерии Agent Harness'
+    },
+    a11y: {
+      home: 'Главная',
+      search: 'Поиск',
+      nextPage: 'Следующая страница',
+      prevPage: 'Предыдущая страница',
+      closeSearch: 'Закрыть поиск',
+      openDiagram: 'Открыть схему в новой вкладке'
+    },
+    pageLabel: 'Страница {n}',
+    error404: {
+      title: '404 - Страница не найдена | Технический блог Hippo',
+      subtitle: 'Страница не найдена. Вернитесь на главную, чтобы перейти к техническим заметкам.',
+      backHome: 'На главную'
+    },
+    startHere: {
+      eyebrow: 'Начать здесь',
+      heading: 'Воспроизводимые инженерные заметки об ИИ-агентах и Linux',
+      aboutLink: 'О блоге и подборки',
+      seriesBlurbs: {
+        'ubuntu-gnome': 'Тёмный матовый GNOME, Vim 9 и единый стиль инструментов',
+        'antigravity-advanced': 'Изоляция мультисессий, защита Chrome и MCP-прокси',
+        'claude-code-advanced': 'Реальные грабли, управление контекстом, Hooks и SOP'
+      },
+      quickLabel: 'Быстрый старт',
+      quickTitles: {
+        vs: 'AGY vs Claude Code',
+        agyFaq: 'FAQ по Antigravity',
+        ccFaq: 'Устранение сбоев Claude Code',
+        agyKit: 'OSS: agy-multi-session-kit',
+        ubuntuKit: 'OSS: ubuntu-dev-workstation-kit'
+      }
+    },
+    postCta: {
+      title: 'Продолжить чтение или следить за обновлениями',
+      nextLabel: 'Следующая статья',
+      seriesIndexLabel: 'Полное оглавление серии',
+      allSeriesLabel: 'Все серии и подборки',
+      githubLabel: 'GitHub',
+      rssLabel: 'RSS-лента',
+      aboutLabel: 'О блоге'
+    }
   }
 ]
 

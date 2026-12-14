@@ -358,7 +358,7 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     if (!srcMatch) return tag
     const normalizedSrc = srcMatch[1]
       .replace(/^https:\/\/hippo0913\.com/, '')
-      .replace(/^\/(?:en|ja|ko|zh-tw|es|fr)\/img\//, '/img/')
+      .replace(/^\/(?:en|ja|ko|zh-tw|es|fr|ru)\/img\//, '/img/')
       .split(/[?#]/)[0]
     const dims = imgDims.get(normalizedSrc)
     let extra = ''
@@ -509,7 +509,7 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     if (ogImgM) {
       const ogImgPath = ogImgM[1]
         .replace(/^https:\/\/hippo0913\.com/, '')
-        .replace(/^\/(?:en|ja|ko|zh-tw|es|fr)\/img\//, '/img/')
+        .replace(/^\/(?:en|ja|ko|zh-tw|es|fr|ru)\/img\//, '/img/')
         .split(/[?#]/)[0]
       const dims = imgDims.get(ogImgPath)
       if (dims && !html.includes('property="og:image:width"')) {

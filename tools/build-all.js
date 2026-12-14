@@ -98,7 +98,7 @@ function optimizePublicOutput(targets) {
     const files = walkFiles(locDir).filter(f => f.endsWith('.html'))
     // 仅处理属于当前语种的 HTML（避免处理主站时二次扫描子语种目录）
     const ownFiles = loc.isDefault
-      ? files.filter(f => !/^\/?(?:en|ja|ko|zh-tw|es|fr)\//.test(path.relative(publicRoot, f).replace(/\\/g, '/')))
+      ? files.filter(f => !/^\/?(?:en|ja|ko|zh-tw|es|fr|ru)\//.test(path.relative(publicRoot, f).replace(/\\/g, '/')))
       : files
 
     const escapedPrefix = loc.prefix ? loc.prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : ''

@@ -12,7 +12,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[4]
 ZH_POSTS = REPO / "source" / "_posts"
 
-TARGET_LANGS = ("en", "ja", "ko", "zh-tw", "es", "fr")
+TARGET_LANGS = ("en", "ja", "ko", "zh-tw", "es", "fr", "ru")
 
 INDEX_ORDER = {
     "antigravity-advanced-series-index": 0,

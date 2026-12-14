@@ -1,0 +1,123 @@
+footer:
+  framework: Работает на
+  theme: Тема
+
+copy:
+  success: Скопировано
+  error: Ошибка копирования
+  noSupport: Браузер не поддерживает копирование
+
+page:
+  articles: Все статьи
+  tag: Тег
+  category: Категория
+  archives: Архив
+
+card_post_count: комментариев
+
+no_title: Без названия
+
+post:
+  created: Опубликовано
+  updated: Обновлено
+  wordcount: Слов
+  min2read: Время чтения
+  min2read_unit: мин
+  page_pv: Просмотры
+  comments: Комментарии
+  copyright:
+    author: Автор
+    link: Ссылка
+    copyright_notice: Лицензия
+    copyright_content: 'Все статьи этого блога распространяются по лицензии <a href="%s">%s</a>, если не указано иное.'
+  recommend: Похожие статьи
+  edit: Редактировать
+  back_to_home: На главную
+
+search:
+  title: Поиск
+  load_data: Загрузка индекса
+  input_placeholder: Поиск статей
+  algolia_search:
+    hits_empty: 'Ничего не найдено по запросу: ${query}'
+    hits_stats: 'Найдено результатов: ${hits} за ${time} мс'
+  local_search:
+    hits_empty: 'Ничего не найдено по запросу: ${query}'
+    hits_stats: 'Найдено статей: ${hits}'
+
+pagination:
+  prev: Назад
+  next: Далее
+  page_info: 'Страница ${current} из ${total}'
+
+comment: Комментарии
+
+aside:
+  articles: Статьи
+  tags: Теги
+  categories: Категории
+  card_announcement: Объявление
+  card_categories: Категории
+  card_tags: Теги
+  card_archives: Архив
+  card_recent_post: Свежие статьи
+  card_webinfo:
+    headline: О сайте
+    article_name: Статей
+    runtime:
+      name: В сети
+      unit: дн.
+    last_push_date:
+      name: Обновление
+    site_wordcount: Всего слов
+    site_uv_name: Посетители
+    site_pv_name: Просмотры
+  more_button: Показать ещё
+  card_newest_comments:
+    headline: Последние комментарии
+    loading_text: Загрузка...
+    error: Не удалось загрузить комментарии, проверьте настройки
+    zero: Комментариев пока нет
+    image: Изображение
+    link: Ссылка
+    code: Код
+  card_toc: Содержание
+  card_post_series: Серия
+
+date_suffix:
+  just: Только что
+  min: мин
+  hour: ч
+  day: дн.
+  month: мес.
+
+donate: Поддержать
+share: Поделиться
+
+rightside:
+  readmode_title: Режим чтения
+  translate_title: Переключить упрощённый и традиционный китайский
+  night_mode_title: Переключить светлую и тёмную тему
+  back_to_top: Наверх
+  toc: Содержание
+  scroll_to_comment: К комментариям
+  setting: Настройки
+  aside: Переключить одно- и двухколоночный вид
+  chat: Чат
+
+copy_copyright:
+  author: Автор
+  link: Ссылка
+  source: Источник
+  info: Авторские права принадлежат автору. Для коммерческого использования требуется разрешение; при некоммерческом цитировании указывайте источник.
+
+Snackbar:
+  chs_to_cht: Переключено на традиционный китайский
+  cht_to_chs: Переключено на упрощённый китайский
+  day_to_night: Включена тёмная тема
+  night_to_day: Включена светлая тема
+
+loading: Загрузка...
+load_more: Загрузить ещё
+
+error404: Страница не найдена
