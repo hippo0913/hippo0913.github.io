@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-14 10:32 CST",
-  "capturedAt": "2026-12-10T22:53:29+08:00",
-  "periodLabel": "2026-11-30 ~ 2026-12-10",
+  "updatedAt": "2026-12-14 11:24 CST",
+  "capturedAt": "2026-12-14T11:24:20+08:00",
+  "periodLabel": "2026-11-16 ~ 2026-12-13",
   "overview": {
     "basePosts": 88,
     "localizedPages": 698,
@@ -27,9 +27,9 @@
       "gsc": 669,
       "juejin": 29559
     },
-    "totalInteractions": 122,
+    "totalInteractions": 123,
     "breakdownInteractions": {
-      "likes": 45,
+      "likes": 46,
       "collects": 73,
       "comments": 4,
       "codeCopies": 0
@@ -83,8 +83,8 @@
         "pct": 0
       },
       "totalInteractions": {
-        "diff": 2,
-        "pct": 1.7
+        "diff": 3,
+        "pct": 2.5
       },
       "totalPublished": {
         "diff": 11,
@@ -123,8 +123,8 @@
         "pct": 8.4
       },
       "totalInteractions": {
-        "diff": 41,
-        "pct": 50.6
+        "diff": 42,
+        "pct": 51.9
       },
       "totalPublished": {
         "diff": 82,
@@ -259,7 +259,7 @@
     },
     {
       "date": "2026-12-14",
-      "capturedAt": "2026-12-10T22:53:29+08:00",
+      "capturedAt": "2026-12-14T11:24:20+08:00",
       "totalViews": 5188,
       "blogViews": 98,
       "zhihuViews": 3105,
@@ -274,9 +274,9 @@
       "gscAvgPosition": 21.1,
       "totalImpressions": 30228,
       "juejinImpressions": 29559,
-      "totalInteractions": 122,
+      "totalInteractions": 123,
       "collects": 73,
-      "likes": 45,
+      "likes": 46,
       "comments": 4,
       "codeCopies": 0,
       "totalPublished": 144,
@@ -355,7 +355,7 @@
       "name": "Claude Code 与 AI 工具",
       "desc": "入门实践、进阶避坑与官方精读",
       "postCount": 47,
-      "publishedCount": 9,
+      "publishedCount": 7,
       "totalViews": 192,
       "zhihuViews": 65,
       "juejinViews": 121,
@@ -367,7 +367,7 @@
       "likes": 4,
       "topArticleTitle": "Claude Code 从入门到上手 · 目录",
       "topArticleViews": 69,
-      "avgViewsPerPublished": 21,
+      "avgViewsPerPublished": 27,
       "collectRate": 1.6
     },
     {
@@ -1277,25 +1277,222 @@
     "bing": {
       "id": "bing",
       "name": "Bing",
-      "status": "ramping",
-      "statusLabel": "索引爬坡中",
+      "status": "connected",
+      "statusLabel": "已接入站长",
       "homepageIndexed": true,
       "indexedPages": 0,
       "sitemapsDiscoveredUrls": 783,
       "indexNowUrls": 701,
       "urlSubmissionCount": 16,
       "sitemapsSubmitted": [
-        "https://hippo0913.com/sitemap.xml",
-        "https://hippo0913.com/sitemap_index.xml"
+        "https://hippo0913.com/sitemap_index.xml",
+        "https://hippo0913.com/sitemap.xml"
       ],
-      "impressions": null,
-      "clicks": null,
-      "avgCtr": null,
-      "avgPosition": null,
-      "queries": [],
-      "dates": [],
+      "impressions": 267,
+      "clicks": 3,
+      "avgCtr": 1.1,
+      "avgPosition": 6.5,
+      "queries": [
+        {
+          "query": "antigravity 2.0 desktop app",
+          "clicks": 0,
+          "impressions": 3,
+          "avgPosition": 5
+        },
+        {
+          "query": "what is rag anthropic research",
+          "clicks": 0,
+          "impressions": 3,
+          "avgPosition": 7
+        },
+        {
+          "query": "agy antigravity",
+          "clicks": 0,
+          "impressions": 3,
+          "avgPosition": 6
+        },
+        {
+          "query": "antigravity 2.0",
+          "clicks": 0,
+          "impressions": 3,
+          "avgPosition": 5
+        },
+        {
+          "query": "antigravity remote desktop control ?",
+          "clicks": 1,
+          "impressions": 2,
+          "avgPosition": 4
+        },
+        {
+          "query": "agy.exe agy.exe.old.d9d299d9",
+          "clicks": 0,
+          "impressions": 2,
+          "avgPosition": 10
+        },
+        {
+          "query": "google agy sup",
+          "clicks": 0,
+          "impressions": 2,
+          "avgPosition": 4
+        },
+        {
+          "query": "antygravity 2.0",
+          "clicks": 1,
+          "impressions": 1,
+          "avgPosition": 5
+        },
+        {
+          "query": "antigravity desktop",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 7
+        },
+        {
+          "query": "antigravity agy",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 4
+        },
+        {
+          "query": "\"google-antigravity/antigravity-cli\" install or brew or npm",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 4
+        },
+        {
+          "query": "antiy gravitiy mcp",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 10
+        },
+        {
+          "query": "anthropic jar rag",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 9
+        },
+        {
+          "query": "google antigravity claude equivalent",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 7
+        },
+        {
+          "query": "antigravity vs claude code orchestration subagents",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 7
+        },
+        {
+          "query": "antigravity fedora",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 9
+        },
+        {
+          "query": "antigavity チケット mcp",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 5
+        },
+        {
+          "query": "can you access remot antigraivy on the desktop app",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 4
+        },
+        {
+          "query": "my google antigravity genrated 3d study world doesnt let me see anything or move after i updated it",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 7
+        },
+        {
+          "query": "agy 浏览器",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 4
+        },
+        {
+          "query": "antigravity ide fork",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 3
+        },
+        {
+          "query": "google antigravity terminal command permissions default policy",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 6
+        },
+        {
+          "query": "antigraivity remote control",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 10
+        },
+        {
+          "query": "\"antigravity.google\" install agy cli windows winget or powershell",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 5
+        },
+        {
+          "query": "mcpサーバー導入　ui",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 8
+        },
+        {
+          "query": "install agy",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 10
+        },
+        {
+          "query": "agy work",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 10
+        },
+        {
+          "query": "ubuntu 22.04 vim visual  取消",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 7
+        },
+        {
+          "query": "fork conversation en antigravity ¿que hace exactamente?",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 10
+        },
+        {
+          "query": "antigravity có remote control không",
+          "clicks": 0,
+          "impressions": 1,
+          "avgPosition": 10
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-12-10",
+          "clicks": 2,
+          "impressions": 126
+        },
+        {
+          "date": "2026-12-11",
+          "clicks": 1,
+          "impressions": 100
+        },
+        {
+          "date": "2026-12-12",
+          "clicks": 0,
+          "impressions": 41
+        }
+      ],
       "ga4Sessions": 0,
-      "note": "首页已收录 · Sitemap 与 IndexNow 正常，等待曝光数据出数",
+      "note": "已收录 首页 · 近 28 天 267 曝光",
       "consoleUrl": "https://www.bing.com/webmasters/searchperformance?siteUrl=https%3A%2F%2Fhippo0913.com%2F"
     },
     "baidu": {
@@ -1399,7 +1596,7 @@
       "views": null,
       "viewsSupported": false,
       "impressions": null,
-      "likes": 7,
+      "likes": 8,
       "collects": 2,
       "comments": 1,
       "collectRate": 0,
@@ -1446,7 +1643,7 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-14 10:32 CST",
+    "updatedAt": "2026-12-14 11:24 CST",
     "totals": {
       "repos": 4,
       "stars": 0,
@@ -2595,7 +2792,7 @@
     {
       "slug": "claude-code-advanced-series-index",
       "title": "Claude Code 实战进阶 · 目录",
-      "series": "Claude Code 进阶",
+      "series": "Claude Code 入门",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-advanced-series-index/",
       "status": "done",
@@ -2782,7 +2979,7 @@
     {
       "slug": "claude-code-faq-troubleshooting-cheatsheet",
       "title": "Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查",
-      "series": "AI 工具与架构",
+      "series": "Claude Code 入门",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/",
       "status": "done",
@@ -2871,7 +3068,7 @@
     {
       "slug": "dual-agent-ssot-agents-md-skills-mcp-architecture",
       "title": "一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构",
-      "series": "AI 工具与架构",
+      "series": "Claude Code 入门",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/",
       "status": "done",
@@ -3230,7 +3427,7 @@
     {
       "slug": "what-is-rag",
       "title": "一文搞懂 RAG：让 AI 拥有\"记忆外挂\"的技术原理",
-      "series": "Claude Code 进阶",
+      "series": "Claude Code 入门",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/what-is-rag/",
       "status": "done",
@@ -3693,52 +3890,6 @@
       "collectRate": 0
     },
     {
-      "slug": "hooks",
-      "title": "精读官方文档：Hooks 参考",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/27/ai-tools/official-docs/hooks/",
-      "status": "pending",
-      "publishedAt": "",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 5,
-        "clicks": 0,
-        "bestPosition": 4,
-        "locales": [
-          "en",
-          "zh-CN",
-          "zh-TW"
-        ]
-      },
-      "totalViews": 0,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 5,
-      "collectRate": 0
-    },
-    {
       "slug": "gitlab-ci-cd",
       "title": "精读官方文档：Claude Code GitLab CI/CD",
       "series": "Claude Code 入门",
@@ -3775,6 +3926,52 @@
           "es",
           "fr",
           "ko"
+        ]
+      },
+      "totalViews": 0,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 5,
+      "collectRate": 0
+    },
+    {
+      "slug": "hooks",
+      "title": "精读官方文档：Hooks 参考",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/27/ai-tools/official-docs/hooks/",
+      "status": "pending",
+      "publishedAt": "",
+      "zhihu": {
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 5,
+        "clicks": 0,
+        "bestPosition": 4,
+        "locales": [
+          "en",
+          "zh-CN",
+          "zh-TW"
         ]
       },
       "totalViews": 0,
@@ -3875,54 +4072,9 @@
       "collectRate": 0
     },
     {
-      "slug": "claude-code-pitfalls-context-management",
-      "title": "上下文爆了怎么办：Claude Code 长任务生存指南",
-      "series": "Claude Code 进阶",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-context-management/",
-      "status": "pending",
-      "publishedAt": "",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 3,
-        "clicks": 0,
-        "bestPosition": 10,
-        "locales": [
-          "en",
-          "es"
-        ]
-      },
-      "totalViews": 0,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 3,
-      "collectRate": 0
-    },
-    {
       "slug": "claude-code-mindset-prompting",
       "title": "怎么给 Claude Code 下指令：Prompt 技巧实战",
-      "series": "Claude Code 进阶",
+      "series": "Claude Code 入门",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-mindset-prompting/",
       "status": "pending",
@@ -3954,6 +4106,51 @@
         "locales": [
           "zh-CN",
           "ja"
+        ]
+      },
+      "totalViews": 0,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 3,
+      "collectRate": 0
+    },
+    {
+      "slug": "claude-code-pitfalls-context-management",
+      "title": "上下文爆了怎么办：Claude Code 长任务生存指南",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-context-management/",
+      "status": "pending",
+      "publishedAt": "",
+      "zhihu": {
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 3,
+        "clicks": 0,
+        "bestPosition": 10,
+        "locales": [
+          "en",
+          "es"
         ]
       },
       "totalViews": 0,
@@ -4055,7 +4252,7 @@
     {
       "slug": "claude-code-pitfalls-claude-md-antipatterns",
       "title": "写好 CLAUDE.md 的 7 个反模式",
-      "series": "Claude Code 进阶",
+      "series": "Claude Code 入门",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-claude-md-antipatterns/",
       "status": "pending",
@@ -4100,7 +4297,7 @@
     {
       "slug": "claude-code-real-project-go-backend",
       "title": "用 Claude Code 从零搭建一个 Go 后端项目",
-      "series": "Claude Code 进阶",
+      "series": "Claude Code 入门",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-real-project-go-backend/",
       "status": "pending",
@@ -4234,7 +4431,7 @@
     {
       "slug": "claude-code-mindset-trust",
       "title": "什么时候该信任 Claude Code，什么时候自己来",
-      "series": "Claude Code 进阶",
+      "series": "Claude Code 入门",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-mindset-trust/",
       "status": "pending",
@@ -4265,6 +4462,50 @@
         "bestPosition": 11,
         "locales": [
           "es"
+        ]
+      },
+      "totalViews": 0,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 1,
+      "collectRate": 0
+    },
+    {
+      "slug": "claude-code-on-the-web",
+      "title": "精读官方文档：Claude Code 网页版",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/11/ai-tools/official-docs/claude-code-on-the-web/",
+      "status": "pending",
+      "publishedAt": "",
+      "zhihu": {
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 1,
+        "clicks": 0,
+        "bestPosition": 10,
+        "locales": [
+          "en"
         ]
       },
       "totalViews": 0,
@@ -4441,50 +4682,6 @@
         "bestPosition": 8,
         "locales": [
           "ko"
-        ]
-      },
-      "totalViews": 0,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 1,
-      "collectRate": 0
-    },
-    {
-      "slug": "claude-code-on-the-web",
-      "title": "精读官方文档：Claude Code 网页版",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/11/ai-tools/official-docs/claude-code-on-the-web/",
-      "status": "pending",
-      "publishedAt": "",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 1,
-        "clicks": 0,
-        "bestPosition": 10,
-        "locales": [
-          "en"
         ]
       },
       "totalViews": 0,
