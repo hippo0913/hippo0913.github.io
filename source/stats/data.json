@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 09:31 CST",
+  "updatedAt": "2026-12-14 10:07 CST",
   "capturedAt": "2026-12-10T22:53:29+08:00",
   "periodLabel": "2026-11-30 ~ 2026-12-10",
   "overview": {
@@ -40,7 +40,7 @@
     "gscAvgPosition": 21.1,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 134,
+    "totalPublishedAcrossPlatforms": 143,
     "activeUsers": 54,
     "sessions": 61,
     "externalSessions": 37,
@@ -87,8 +87,8 @@
         "pct": 1.7
       },
       "totalPublished": {
-        "diff": 1,
-        "pct": 0.8
+        "diff": 10,
+        "pct": 7.5
       }
     },
     "weekly": {
@@ -127,8 +127,8 @@
         "pct": 50.6
       },
       "totalPublished": {
-        "diff": 72,
-        "pct": 116.1
+        "diff": 81,
+        "pct": 130.6
       }
     },
     "historyDays": 6
@@ -279,7 +279,7 @@
       "likes": 45,
       "comments": 4,
       "codeCopies": 0,
-      "totalPublished": 134,
+      "totalPublished": 143,
       "githubStars": 0
     }
   ],
@@ -355,7 +355,7 @@
       "name": "Claude Code 与 AI 工具",
       "desc": "入门实践、进阶避坑与官方精读",
       "postCount": 47,
-      "publishedCount": 8,
+      "publishedCount": 9,
       "totalViews": 192,
       "zhihuViews": 65,
       "juejinViews": 121,
@@ -367,7 +367,7 @@
       "likes": 4,
       "topArticleTitle": "Claude Code 从入门到上手 · 目录",
       "topArticleViews": 69,
-      "avgViewsPerPublished": 24,
+      "avgViewsPerPublished": 21,
       "collectRate": 1.6
     },
     {
@@ -1340,7 +1340,7 @@
       "id": "zhihu",
       "name": "知乎专栏",
       "lang": "中文",
-      "published": 40,
+      "published": 41,
       "total": 88,
       "views": 3105,
       "viewsSupported": true,
@@ -1358,7 +1358,7 @@
       "id": "juejin",
       "name": "掘金社区",
       "lang": "中文",
-      "published": 40,
+      "published": 41,
       "total": 88,
       "views": 1985,
       "viewsSupported": true,
@@ -1430,7 +1430,7 @@
       "id": "cnblogs",
       "name": "博客园",
       "lang": "中文",
-      "published": 12,
+      "published": 19,
       "total": 88,
       "views": null,
       "viewsSupported": false,
@@ -1440,13 +1440,13 @@
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步",
-      "latestTitle": "Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战",
-      "latestUrl": "https://www.cnblogs.com/hippo0913/p/23934754",
+      "latestTitle": "打造你的 Claude Code 状态栏：一个 Shell 脚本的诞生",
+      "latestUrl": "https://www.cnblogs.com/hippo0913/p/23960907",
       "highlight": "中文百度/必应高权重入口，稳步收录中"
     }
   ],
   "github": {
-    "updatedAt": "2026-12-14 09:31 CST",
+    "updatedAt": "2026-12-14 10:07 CST",
     "totals": {
       "repos": 4,
       "stars": 0,
@@ -1472,7 +1472,7 @@
         "uniqueVisitors14d": 5,
         "clones14d": 1398,
         "uniqueCloners14d": 365,
-        "pushedAt": "2026-12-13",
+        "pushedAt": "2026-12-14",
         "trafficAvailable": true
       },
       {

@@ -1,0 +1,95 @@
+name: Sync Stats Dashboard
+
+on:
+  schedule:
+    # Daily at 15:15 UTC (23:15 CST), staggered 30m after optional local Zhihu/Juejin refresh
+    - cron: "15 15 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview without committing or pushing changes"
+        type: boolean
+        default: false
+
+concurrency:
+  group: sync-stats
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          fetch-depth: 1
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Collect cloud analytics (GSC / GA4 / Bing / CNBlogs)
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+          BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
+          CNBLOGS_TOKEN: ${{ secrets.CNBLOGS_TOKEN }}
+        run: node tools/fetch-cloud-analytics.mjs
+
+      - name: Aggregate dashboard data (Dev.to / Qiita / Zenn / GitHub / Snapshot)
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/update-dashboard-data.mjs
+
+      - name: Validate generated dashboard JSON
+        run: |
+          node -e '
+            const fs = require("fs");
+            const raw = fs.readFileSync("source/stats/data.json", "utf8");
+            if (raw.includes("/spost/")) throw new Error("Found unnormalized /spost/ URL in data.json");
+            const d = JSON.parse(raw);
+            if (!d.overview || d.overview.totalViews <= 0) throw new Error("Invalid totalViews");
+            if (d.overview.basePosts < 80) throw new Error("Unexpected basePosts drop: " + d.overview.basePosts);
+            if (d.overview.localizedPages < 600) throw new Error("Unexpected localizedPages drop: " + d.overview.localizedPages);
+            console.log("[stats-ci] Validated:", {
+              updatedAt: d.updatedAt,
+              capturedAt: d.capturedAt,
+              basePosts: d.overview.basePosts,
+              localizedPages: d.overview.localizedPages,
+              totalViews: d.overview.totalViews,
+              gscImpressions: d.overview.breakdownImpressions.gsc,
+              bingImpressions: d.searchEngines.bing.impressions,
+              githubStars: d.github.totals.stars,
+              totalPublished: d.overview.totalPublishedAcrossPlatforms
+            });
+          '
+
+      - name: Commit and push updated stats
+        if: ${{ inputs.dry_run != true }}
+        env:
+          HAS_PAT: ${{ secrets.GH_STATS_TOKEN != '' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet tools/analytics-snapshot.json tools/analytics-history.json source/stats/data.json; then
+            echo "[stats-ci] No changes to commit."
+            exit 0
+          fi
+          git config user.name "hippo0913"
+          git config user.email "hippo0913@users.noreply.github.com"
+          TODAY_CST="$(TZ=Asia/Shanghai date +%F)"
+          git add tools/analytics-snapshot.json tools/analytics-history.json source/stats/data.json
+          git commit -m "chore(stats): 云端自动刷新博客运营看板数据 (${TODAY_CST})"
+          git pull --rebase origin master
+          git push origin master
+          if [ "$HAS_PAT" != "true" ]; then
+            echo "[stats-ci] Pushed via default GITHUB_TOKEN; attempting workflow_dispatch on pages.yml"
+            gh workflow run pages.yml --ref master || echo "::warning::Configure GH_STATS_TOKEN PAT secret so stats pushes automatically trigger Pages deploy and read cross-repo GitHub traffic."
+          fi

@@ -253,7 +253,9 @@ function readSecretFromEnvOrFile(name) {
 }
 
 function resolveGithubToken() {
-  const fromEnv = readSecretFromEnvOrFile('GH_TOKEN') || readSecretFromEnvOrFile('GITHUB_TOKEN');
+  const fromEnv = readSecretFromEnvOrFile('GH_STATS_TOKEN')
+    || readSecretFromEnvOrFile('GH_TOKEN')
+    || readSecretFromEnvOrFile('GITHUB_TOKEN');
   if (fromEnv) return fromEnv;
   try {
     return execFileSync('gh', ['auth', 'token'], {
@@ -434,17 +436,91 @@ function updateHistory(todayRec, skipWrite) {
   return history;
 }
 
+function inferSeriesFromPostPath(relPath) {
+  const norm = relPath.replace(/\\/g, '/');
+  if (norm.includes('harness-engineering/')) return 'harness-engineering';
+  if (norm.includes('ubuntu-gnome/')) return 'ubuntu-gnome';
+  if (norm.includes('official-docs/')) return 'claude-code-official';
+  if (norm.includes('antigravity/')) {
+    const base = path.basename(norm, '.md');
+    if (base.startsWith('antigravity-advanced') || /^adv-/.test(base) || /^(16|17|18|19|20|21)-/.test(base)) {
+      return 'antigravity-advanced';
+    }
+    return 'antigravity';
+  }
+  if (norm.includes('ai-tools/')) return 'ai-tools';
+  if (norm.includes('linux-tools/')) return 'linux-tools';
+  return 'claude-code';
+}
+
+function loadQueueItems(prevOutput, snapshot) {
+  if (fs.existsSync(QUEUE_PATH)) {
+    const queueObj = JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf8'));
+    return {
+      items: Array.isArray(queueObj) ? queueObj : (queueObj.items || []),
+      fromQueueFile: true,
+    };
+  }
+
+  // Cloud CI fallback (republish/ is gitignored): synthesize index from source/_posts + prior snapshot/data.json
+  const postsRoot = path.join(REPO_ROOT, 'source', '_posts');
+  const prevArticlesBySlug = new Map(((prevOutput && prevOutput.articles) || []).map(a => [a.slug, a]));
+  const zhihuBySlug = new Map(((snapshot && snapshot.zhihu) || []).map(z => [z.slug, z]));
+  const juejinBySlug = new Map(((snapshot && snapshot.juejin) || []).map(j => [j.slug, j]));
+  const items = [];
+
+  function walk(dir) {
+    if (!fs.existsSync(dir)) return;
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        walk(full);
+      } else if (entry.isFile() && entry.name.endsWith('.md')) {
+        const relFromPosts = path.relative(postsRoot, full).replace(/\\/g, '/');
+        const slug = entry.name.replace(/\.md$/, '');
+        const raw = fs.readFileSync(full, 'utf8');
+        const fmM = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+        const fm = fmM ? fmM[1] : '';
+        const titleM = fm.match(/^title:\s*(.+)$/m);
+        const dateM = fm.match(/^date:\s*(\d{4})-(\d{2})-(\d{2})/m);
+        let title = titleM ? titleM[1].trim().replace(/^(['"])(.*)\1$/, '$2') : slug;
+        const prev = prevArticlesBySlug.get(slug);
+        if (prev?.title) title = prev.title;
+        const canonicalUrl = prev?.blogUrl || (dateM
+          ? `https://hippo0913.com/${dateM[1]}/${dateM[2]}/${dateM[3]}/${relFromPosts.replace(/\.md$/, '')}/`
+          : `https://hippo0913.com/${relFromPosts.replace(/\.md$/, '')}/`);
+        const zh = zhihuBySlug.get(slug);
+        const jj = juejinBySlug.get(slug);
+        const zhUrl = zh?.url || prev?.zhihu?.url || '';
+        const jjUrl = jj?.url || prev?.juejin?.url || '';
+        items.push({
+          source: `source/_posts/${relFromPosts}`,
+          slug,
+          title,
+          series: prev?.pillarId || inferSeriesFromPostPath(relFromPosts),
+          canonical_url: canonicalUrl,
+          status: (prev?.status === 'done' || zhUrl || jjUrl) ? 'done' : 'pending',
+          published_at: prev?.publishedAt || '',
+          zhihu_url: zhUrl || null,
+          juejin_url: jjUrl || null,
+        });
+      }
+    }
+  }
+  walk(postsRoot);
+  return { items, fromQueueFile: false };
+}
+
 async function main() {
   const offline = process.argv.includes('--offline');
   const noHistory = process.argv.includes('--no-history');
-  const queueObj = JSON.parse(fs.readFileSync(QUEUE_PATH, 'utf8'));
-  const queueItems = Array.isArray(queueObj) ? queueObj : (queueObj.items || []);
   const snapshot = fs.existsSync(SNAPSHOT_PATH)
     ? JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8'))
     : {};
   const prevOutput = fs.existsSync(OUT_PATH)
     ? (() => { try { return JSON.parse(fs.readFileSync(OUT_PATH, 'utf8')); } catch (_) { return {}; } })()
     : {};
+  const { items: queueItems, fromQueueFile } = loadQueueItems(prevOutput, snapshot);
   const idxLog = readLatestIndexingLog();
   const githubStats = await fetchGithubReposStats(offline, prevOutput.github);
 
@@ -797,6 +873,8 @@ function normalizeJuejinUrl(url) {
   const totalPosts = queueItems.length;
   const zhihuDone = queueItems.filter(i => i.status === 'done' || Boolean(i.zhihu_url)).length;
   const juejinDone = queueItems.filter(i => i.status === 'done' || Boolean(i.juejin_url)).length;
+  const prevZhihuPublished = Number((prevOutput.platforms || []).find(p => p.id === 'zhihu')?.published || 0);
+  const prevJuejinPublished = Number((prevOutput.platforms || []).find(p => p.id === 'juejin')?.published || 0);
 
   const topZhihuPost = [...(snapshot.zhihu || [])].sort((a, b) => Number(b.views || 0) - Number(a.views || 0))[0];
   const platforms = [
@@ -804,7 +882,7 @@ function normalizeJuejinUrl(url) {
       id: 'zhihu',
       name: '知乎专栏',
       lang: '中文',
-      published: Math.max(zhihuDone, (snapshot.zhihu || []).length),
+      published: Math.max(zhihuDone, (snapshot.zhihu || []).length, fromQueueFile ? 0 : prevZhihuPublished),
       total: totalPosts,
       views: zhihuViews,
       viewsSupported: true,
@@ -824,7 +902,7 @@ function normalizeJuejinUrl(url) {
       id: 'juejin',
       name: '掘金社区',
       lang: '中文',
-      published: Math.max(juejinDone, (snapshot.juejin || []).length),
+      published: Math.max(juejinDone, (snapshot.juejin || []).length, fromQueueFile ? 0 : prevJuejinPublished),
       total: totalPosts,
       views: juejinViews,
       viewsSupported: true,

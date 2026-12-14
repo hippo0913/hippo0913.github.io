@@ -3427,6 +3427,62 @@
   ],
   "cnblogs": [
     {
+      "slug": "claude-code-custom-statusline",
+      "title": "打造你的 Claude Code 状态栏：一个 Shell 脚本的诞生",
+      "url": "https://www.cnblogs.com/hippo0913/p/23960907",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "claude-code-real-project-go-backend",
+      "title": "用 Claude Code 从零搭建一个 Go 后端项目",
+      "url": "https://www.cnblogs.com/hippo0913/p/23958038",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "claude-code-mindset-trust",
+      "title": "什么时候该信任 Claude Code，什么时候自己来",
+      "url": "https://www.cnblogs.com/hippo0913/p/23954873",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "claude-code-pitfalls-claude-md-antipatterns",
+      "title": "写好 CLAUDE.md 的 7 个反模式",
+      "url": "https://www.cnblogs.com/hippo0913/p/23951803",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "claude-code-pitfalls-common-mistakes",
+      "title": "Claude Code 翻车现场：那些让我抓狂的时刻",
+      "url": "https://www.cnblogs.com/hippo0913/p/23947601",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "14-permissions-sandbox-and-enterprise-governance",
+      "title": "权限引擎、OS 终端沙盒与企业策略治理",
+      "url": "https://www.cnblogs.com/hippo0913/p/23942249",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "08-fcitx5-chinese-ime-troubleshooting-cheatsheet",
+      "title": "Ubuntu Fcitx5 中文输入法排坑速查：Chrome、VS Code、Qt5 打不出中文全解",
+      "url": "https://www.cnblogs.com/hippo0913/p/23936543",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
       "slug": "12-antigravity-desktop-and-remote-control",
       "title": "Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战",
       "url": "https://www.cnblogs.com/hippo0913/p/23934754",
@@ -3522,5 +3578,8 @@
       "likes": 0,
       "comments": 0
     }
-  ]
+  ],
+  "cloudSources": {
+    "cnblogs": "2026-12-14T10:07:39+08:00"
+  }
 }
