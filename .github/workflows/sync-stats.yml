@@ -10,6 +10,10 @@ on:
         description: "Preview without committing or pushing changes"
         type: boolean
         default: false
+      skip_notify:
+        description: "Skip sending the Feishu summary card"
+        type: boolean
+        default: false
 
 concurrency:
   group: sync-stats
@@ -34,15 +38,18 @@ jobs:
           node-version: "22"
 
       - name: Collect cloud analytics (GSC / GA4 / Bing / CNBlogs)
+        id: collect
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
           GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
           BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
           CNBLOGS_TOKEN: ${{ secrets.CNBLOGS_TOKEN }}
+          CLOUD_SUMMARY_PATH: /tmp/cloud-sync-summary.json
         run: node tools/fetch-cloud-analytics.mjs
 
       - name: Aggregate dashboard data (Dev.to / Qiita / Zenn / GitHub / Snapshot)
+        id: aggregate
         env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           GH_STATS_TOKEN: ${{ secrets.GH_STATS_TOKEN }}
@@ -50,6 +57,7 @@ jobs:
         run: node tools/update-dashboard-data.mjs
 
       - name: Validate generated dashboard JSON
+        id: validate
         run: |
           node -e '
             const fs = require("fs");
@@ -73,6 +81,7 @@ jobs:
           '
 
       - name: Commit and push updated stats
+        id: commit
         if: ${{ inputs.dry_run != true }}
         env:
           HAS_PAT: ${{ secrets.GH_STATS_TOKEN != '' }}
@@ -80,6 +89,7 @@ jobs:
         run: |
           if git diff --quiet tools/analytics-snapshot.json tools/analytics-history.json source/stats/data.json; then
             echo "[stats-ci] No changes to commit."
+            echo "committed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "hippo0913"
@@ -89,7 +99,34 @@ jobs:
           git commit -m "chore(stats): 云端自动刷新博客运营看板数据 (${TODAY_CST})"
           git pull --rebase origin master
           git push origin master
+          echo "committed=true" >> "$GITHUB_OUTPUT"
           if [ "$HAS_PAT" != "true" ]; then
             echo "[stats-ci] Pushed via default GITHUB_TOKEN; attempting workflow_dispatch on pages.yml"
             gh workflow run pages.yml --ref master || echo "::warning::Configure GH_STATS_TOKEN PAT secret so stats pushes automatically trigger Pages deploy and read cross-repo GitHub traffic."
           fi
+
+      - name: Notify Feishu stats digest
+        if: ${{ always() && !cancelled() && inputs.skip_notify != true }}
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
+          CLOUD_SUMMARY_PATH: /tmp/cloud-sync-summary.json
+          STATS_COMMITTED: ${{ steps.commit.outputs.committed }}
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+          COLLECT_OUTCOME: ${{ steps.collect.outcome }}
+          AGGREGATE_OUTCOME: ${{ steps.aggregate.outcome }}
+          VALIDATE_OUTCOME: ${{ steps.validate.outcome }}
+          COMMIT_OUTCOME: ${{ steps.commit.outcome }}
+        run: |
+          FAILED=()
+          [ "$COLLECT_OUTCOME" = "failure" ] && FAILED+=("云端采集")
+          [ "$AGGREGATE_OUTCOME" = "failure" ] && FAILED+=("数据聚合")
+          [ "$VALIDATE_OUTCOME" = "failure" ] && FAILED+=("数据校验")
+          [ "$COMMIT_OUTCOME" = "failure" ] && FAILED+=("提交推送")
+          if [ "${#FAILED[@]}" -gt 0 ]; then
+            export WORKFLOW_FAILED=true
+            export FAILED_STEPS="$(IFS=,; echo "${FAILED[*]}")"
+          else
+            export WORKFLOW_FAILED=false
+          fi
+          node tools/notify-feishu-stats.mjs

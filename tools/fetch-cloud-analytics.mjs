@@ -819,6 +819,11 @@ async function main() {
     console.log(`[cloud-stats] No cloud sources updated (skipped=${summary.skipped.join(',') || 'none'}, failed=${summary.failed.length})`);
   }
 
+  const summaryOut = process.env.CLOUD_SUMMARY_PATH;
+  if (summaryOut) {
+    fs.writeFileSync(summaryOut, JSON.stringify({ ...summary, capturedAt: snapshot.capturedAt }, null, 2) + '\n', 'utf8');
+  }
+
   if (strict && summary.failed.length > 0) {
     process.exit(1);
   }

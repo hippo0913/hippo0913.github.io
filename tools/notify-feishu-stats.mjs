@@ -1,0 +1,333 @@
+#!/usr/bin/env node
+'use strict';
+
+/**
+ * Zero-dependency Feishu custom-bot interactive card notifier for hippo0913.com stats.
+ *
+ * Reads source/stats/data.json (and optional CLOUD_SUMMARY_PATH JSON) and sends a
+ * compact daily operational digest card via Feishu Custom Bot Webhook.
+ *
+ * Environment variables:
+ *   FEISHU_WEBHOOK_URL    - Required (unless --dry-run)
+ *   FEISHU_WEBHOOK_SECRET - Optional HMAC-SHA256 signing secret
+ *   CLOUD_SUMMARY_PATH    - Optional JSON written by fetch-cloud-analytics.mjs
+ *   WORKFLOW_FAILED       - Optional "true" when an upstream CI step failed
+ *   FAILED_STEPS          - Optional comma-separated failed step names
+ *   STATS_COMMITTED       - Optional "true" | "false"
+ *   DRY_RUN               - Optional "true" (tags card header; still sends unless --dry-run CLI flag)
+ *   GITHUB_SERVER_URL / GITHUB_REPOSITORY / GITHUB_RUN_ID - Optional run link
+ *
+ * Usage:
+ *   node tools/notify-feishu-stats.mjs
+ *   node tools/notify-feishu-stats.mjs --dry-run
+ */
+
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, '..');
+const DATA_PATH = path.join(REPO_ROOT, 'source', 'stats', 'data.json');
+const DASHBOARD_URL = 'https://hippo0913.com/stats/';
+const DEFAULT_ACTIONS_URL = 'https://github.com/hippo0913/hippo0913.github.io/actions/workflows/sync-stats.yml';
+
+function fmtNum(n) {
+  if (typeof n !== 'number' || Number.isNaN(n)) return '-';
+  return n.toLocaleString('en-US');
+}
+
+function fmtDelta(deltaObj, compact = false) {
+  if (!deltaObj || typeof deltaObj.diff !== 'number') return '';
+  const sign = deltaObj.diff > 0 ? '+' : '';
+  const diffStr = `${sign}${fmtNum(deltaObj.diff)}`;
+  if (typeof deltaObj.pct === 'number' && deltaObj.pct !== 0) {
+    const pctSign = deltaObj.pct > 0 ? '+' : '';
+    return compact ? `${diffStr} / ${pctSign}${deltaObj.pct}%` : `${diffStr}（${pctSign}${deltaObj.pct}%）`;
+  }
+  return diffStr;
+}
+
+function escapeMd(text) {
+  return String(text || '').replace(/([*_~`\[\]])/g, '\\$1');
+}
+
+function truncate(text, maxLen = 40) {
+  const s = String(text || '').trim();
+  return s.length > maxLen ? `${s.slice(0, maxLen - 1)}…` : s;
+}
+
+function signFeishu(timestamp, secret) {
+  const stringToSign = `${timestamp}\n${secret}`;
+  return crypto.createHmac('sha256', stringToSign).digest('base64');
+}
+
+function readJsonIfExists(filePath) {
+  if (!filePath || !fs.existsSync(filePath)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch (err) {
+    console.warn(`[feishu-notify] WARN failed to parse ${filePath}: ${err.message}`);
+    return null;
+  }
+}
+
+function cstToday() {
+  const now = new Date();
+  const cst = new Date(now.getTime() + 8 * 3600 * 1000);
+  return cst.toISOString().slice(0, 10);
+}
+
+function buildActionsUrl() {
+  const { GITHUB_SERVER_URL, GITHUB_REPOSITORY, GITHUB_RUN_ID } = process.env;
+  if (GITHUB_SERVER_URL && GITHUB_REPOSITORY && GITHUB_RUN_ID) {
+    return `${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}`;
+  }
+  return DEFAULT_ACTIONS_URL;
+}
+
+function buildCard(data, cloudSummary) {
+  const ov = data?.overview || {};
+  const daily = data?.deltas?.daily || {};
+  const weekly = data?.deltas?.weekly || {};
+  const bing = data?.searchEngines?.bing || {};
+  const gh = data?.github?.totals || {};
+  const bv = ov.breakdownViews || {};
+  const bi = ov.breakdownInteractions || {};
+  const top3 = Array.isArray(data?.articles) ? data.articles.slice(0, 3) : [];
+
+  const workflowFailed = process.env.WORKFLOW_FAILED === 'true';
+  const failedSteps = (process.env.FAILED_STEPS || '')
+    .split(',')
+    .map(s => s.trim())
+    .filter(Boolean);
+  const cloudFailed = Array.isArray(cloudSummary?.failed) ? cloudSummary.failed : [];
+  const hasWarning = cloudFailed.length > 0;
+  const isDryRun = process.env.DRY_RUN === 'true';
+
+  const dateStr = (data?.updatedAt || '').slice(0, 10) || cstToday();
+  const prefix = isDryRun ? '[演练] ' : '';
+
+  let template = 'blue';
+  let title = `${prefix}小河马博客数据日报 · ${dateStr}`;
+  if (workflowFailed) {
+    template = 'red';
+    title = `${prefix}小河马博客采集异常 · ${dateStr}`;
+  } else if (hasWarning) {
+    template = 'orange';
+    title = `${prefix}小河马博客数据日报（部分数据源告警）· ${dateStr}`;
+  }
+
+  const elements = [];
+
+  // Subtitle / window info
+  elements.push({
+    tag: 'markdown',
+    content: `更新时间：**${data?.updatedAt || '-'}** ｜ 统计窗口：${data?.periodLabel || '-'}`,
+  });
+
+  // Alert banner on failure or partial cloud warning
+  if (workflowFailed || hasWarning) {
+    const lines = [];
+    if (workflowFailed) {
+      lines.push(`• 失败步骤：${failedSteps.length ? failedSteps.join('、') : '详见 Actions 日志'}`);
+    }
+    for (const item of cloudFailed) {
+      lines.push(`• 数据源告警：${escapeMd(item)}`);
+    }
+    elements.push({
+      tag: 'markdown',
+      content: `⚠️ **异常提醒**\n${lines.join('\n')}`,
+    });
+  }
+
+  elements.push({ tag: 'hr' });
+
+  // Core KPI 2x2 grid
+  const deltaLabel = daily.label || '较上次';
+  const viewsDelta = fmtDelta(daily.totalViews) || fmtDelta(weekly.totalViews) || '持平';
+  const impDelta = fmtDelta(daily.totalImpressions) || fmtDelta(weekly.totalImpressions) || '持平';
+  const usersDelta = fmtDelta(daily.activeUsers);
+  const pubDelta = fmtDelta(daily.totalPublished, true);
+
+  elements.push({
+    tag: 'div',
+    fields: [
+      {
+        is_short: true,
+        text: {
+          tag: 'lark_md',
+          content: `**全网累计阅读**\n**${fmtNum(ov.totalViews)}**\n${deltaLabel} ${viewsDelta}`,
+        },
+      },
+      {
+        is_short: true,
+        text: {
+          tag: 'lark_md',
+          content: `**全网总曝光**\n**${fmtNum(ov.totalImpressions)}**\n${deltaLabel} ${impDelta}`,
+        },
+      },
+      {
+        is_short: true,
+        text: {
+          tag: 'lark_md',
+          content: `**主站独立访客 / PV**\n**${fmtNum(ov.activeUsers)}** 人 / **${fmtNum(bv.blog)}** PV\n${usersDelta ? `访客${deltaLabel} ${usersDelta}` : `外部流量占比 ${ov.externalShare ?? '-'}%`}`,
+        },
+      },
+      {
+        is_short: true,
+        text: {
+          tag: 'lark_md',
+          content: `**内容与分发规模**\n**${fmtNum(ov.basePosts)}** 篇 / **${fmtNum(ov.localizedPages)}** 语种页\n6 平台已同步 ${fmtNum(ov.totalPublishedAcrossPlatforms)} 篇${pubDelta ? `（${pubDelta}）` : ''}`,
+        },
+      },
+    ],
+  });
+
+  elements.push({ tag: 'hr' });
+
+  // Search engines & GitHub & channel breakdown
+  const gscImpDelta = fmtDelta(daily.gscImpressions, true);
+  const gscClkDelta = fmtDelta(daily.gscClicks, true);
+  const searchLines = [
+    `**搜索与仓库动态**`,
+    `• **Google**：曝光 ${fmtNum(ov.breakdownImpressions?.gsc)}${gscImpDelta ? `（${gscImpDelta}）` : ''} ｜ 点击 ${fmtNum(ov.gscClicks)}${gscClkDelta ? `（${gscClkDelta}）` : ''} ｜ 收录 ${fmtNum(ov.gscIndexed)} 页 ｜ 均排 ${ov.gscAvgPosition ?? '-'}`,
+    `• **Bing**：曝光 ${fmtNum(bing.impressions)} ｜ 点击 ${fmtNum(bing.clicks)} ｜ Sitemap 发现 ${fmtNum(bing.sitemapsDiscoveredUrls)} URL ｜ 均排 ${bing.avgPosition ?? '-'}`,
+    `• **GitHub（${fmtNum(gh.repos)} 仓）**：Stars ${fmtNum(gh.stars)} ｜ 14 天访问 ${fmtNum(gh.views14d)}（独立 ${fmtNum(gh.uniqueVisitors14d)}）｜ Clone ${fmtNum(gh.clones14d)}`,
+    `• **阅读构成**：知乎 ${fmtNum(bv.zhihu)} · 掘金 ${fmtNum(bv.juejin)} · 独立站 ${fmtNum(bv.blog)} ｜ 互动 ${fmtNum(ov.totalInteractions)}（赞 ${fmtNum(bi.likes)} / 藏 ${fmtNum(bi.collects)} / 评 ${fmtNum(bi.comments)}）`,
+  ];
+  elements.push({
+    tag: 'markdown',
+    content: searchLines.join('\n'),
+  });
+
+  // Top 3 articles
+  if (top3.length > 0) {
+    elements.push({ tag: 'hr' });
+    const topLines = ['**热门文章 Top 3**'];
+    top3.forEach((article, idx) => {
+      topLines.push(`${idx + 1}. 《${escapeMd(truncate(article.title, 38))}》 — **${fmtNum(article.totalViews)}** 阅读`);
+    });
+    elements.push({
+      tag: 'markdown',
+      content: topLines.join('\n'),
+    });
+  }
+
+  // Action buttons
+  elements.push({
+    tag: 'action',
+    actions: [
+      {
+        tag: 'button',
+        text: { tag: 'plain_text', content: '打开实时看板' },
+        type: 'primary',
+        url: DASHBOARD_URL,
+      },
+      {
+        tag: 'button',
+        text: { tag: 'plain_text', content: '查看 Actions 日志' },
+        type: 'default',
+        url: buildActionsUrl(),
+      },
+    ],
+  });
+
+  // Footer note
+  const commitNote =
+    process.env.STATS_COMMITTED === 'true'
+      ? '本次已自动提交数据并触发主站更新'
+      : process.env.STATS_COMMITTED === 'false'
+        ? '本次核心数据无变化，未产生新提交'
+        : isDryRun
+          ? '演练模式（未提交仓库）'
+          : '由 GitHub Actions 自动推送';
+  elements.push({
+    tag: 'note',
+    elements: [
+      {
+        tag: 'plain_text',
+        content: `${commitNote} · 云端实采 GSC/GA4/Bing/博客园/Dev.to/Qiita/GitHub，知乎/掘金沿用最近本地快照`,
+      },
+    ],
+  });
+
+  return {
+    config: {
+      wide_screen_mode: true,
+      enable_forward: true,
+    },
+    header: {
+      template,
+      title: {
+        tag: 'plain_text',
+        content: title,
+      },
+    },
+    elements,
+  };
+}
+
+async function main() {
+  const cliDryRun = process.argv.includes('--dry-run');
+  const webhookUrl = (process.env.FEISHU_WEBHOOK_URL || '').trim();
+  const webhookSecret = (process.env.FEISHU_WEBHOOK_SECRET || '').trim();
+
+  if (!cliDryRun && !webhookUrl) {
+    console.log('[feishu-notify] SKIP: FEISHU_WEBHOOK_URL is not configured.');
+    return;
+  }
+
+  const data = readJsonIfExists(DATA_PATH);
+  if (!data && process.env.WORKFLOW_FAILED !== 'true') {
+    throw new Error(`Dashboard data file not found or invalid: ${DATA_PATH}`);
+  }
+  const cloudSummary = readJsonIfExists(process.env.CLOUD_SUMMARY_PATH);
+  const card = buildCard(data || {}, cloudSummary);
+
+  const payload = {
+    msg_type: 'interactive',
+    card,
+  };
+
+  if (webhookSecret) {
+    const timestamp = String(Math.floor(Date.now() / 1000));
+    payload.timestamp = timestamp;
+    payload.sign = signFeishu(timestamp, webhookSecret);
+  }
+
+  if (cliDryRun) {
+    console.log(JSON.stringify({ ...payload, sign: payload.sign ? '<redacted>' : undefined }, null, 2));
+    return;
+  }
+
+  const res = await fetch(webhookUrl, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify(payload),
+  });
+
+  const text = await res.text();
+  let body = null;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    body = { raw: text };
+  }
+
+  if (!res.ok) {
+    throw new Error(`Feishu webhook HTTP ${res.status}: ${text}`);
+  }
+  const code = body?.code ?? body?.StatusCode;
+  if (code !== 0) {
+    throw new Error(`Feishu webhook returned error (code=${code}): ${body?.msg || body?.StatusMessage || text}`);
+  }
+
+  console.log(`[feishu-notify] Sent Feishu daily stats card successfully (signed=${Boolean(webhookSecret)}, title="${card.header.title.content}")`);
+}
+
+main().catch(err => {
+  console.error(`[feishu-notify] Fatal: ${err.message}`);
+  process.exit(1);
+});
