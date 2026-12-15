@@ -1,11 +1,11 @@
 {
-  "capturedAt": "2026-12-14T22:53:03+08:00",
-  "periodLabel": "2026-11-16 ~ 2026-12-13",
+  "capturedAt": "2026-12-15T10:00:12+08:00",
+  "periodLabel": "2026-11-17 ~ 2026-12-14",
   "gsc": {
-    "period": "2026-11-15 ~ 2026-12-12",
+    "period": "2026-11-16 ~ 2026-12-13",
     "indexedPages": 589,
     "totalClicks": 9,
-    "totalImpressions": 1116,
+    "totalImpressions": 1119,
     "avgCtr": 0.8,
     "avgPosition": 17.8,
     "queries": [
@@ -362,9 +362,9 @@
       {
         "query": "antigravity yolo mode",
         "clicks": 0,
-        "impressions": 1,
+        "impressions": 2,
         "ctr": 0,
-        "position": 67
+        "position": 74.5
       },
       {
         "query": "antigravity.ide",
@@ -1218,9 +1218,9 @@
       {
         "url": "https://hippo0913.com/en/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/",
         "clicks": 0,
-        "impressions": 16,
+        "impressions": 17,
         "ctr": 0,
-        "position": 23.1
+        "position": 22.4
       },
       {
         "url": "https://hippo0913.com/en/2026/11/28/antigravity/15-python-sdk-and-claude-code-migration/",
@@ -1239,9 +1239,9 @@
       {
         "url": "https://hippo0913.com/en/2026/11/28/antigravity/antigravity-advanced-series-index/",
         "clicks": 0,
-        "impressions": 15,
+        "impressions": 16,
         "ctr": 0,
-        "position": 18
+        "position": 22
       },
       {
         "url": "https://hippo0913.com/en/2026/11/28/antigravity/antigravity-series-index/",
@@ -1739,6 +1739,13 @@
         "impressions": 1,
         "ctr": 0,
         "position": 11
+      },
+      {
+        "url": "https://hippo0913.com/fr/2026/04/07/ai-tools/claude-code-advanced-series-index/",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 9
       },
       {
         "url": "https://hippo0913.com/fr/2026/04/07/ai-tools/claude-code-real-project-go-backend/",
@@ -2592,9 +2599,9 @@
       {
         "country": "美国",
         "clicks": 1,
-        "impressions": 216,
+        "impressions": 219,
         "ctr": 0.5,
-        "position": 11.4
+        "position": 11.7
       },
       {
         "country": "阿联酋",
@@ -2902,9 +2909,9 @@
       {
         "device": "桌面",
         "clicks": 8,
-        "impressions": 767,
+        "impressions": 770,
         "ctr": 1,
-        "position": 11.4
+        "position": 11.5
       },
       {
         "device": "移动设备",
@@ -3012,6 +3019,13 @@
         "impressions": 99,
         "ctr": 1,
         "position": 11.5
+      },
+      {
+        "date": "2026-12-13",
+        "clicks": 0,
+        "impressions": 3,
+        "ctr": 0,
+        "position": 34
       }
     ]
   },
@@ -3031,10 +3045,10 @@
     "avgPosition": 6.5,
     "queries": [
       {
-        "query": "what is rag anthropic research",
+        "query": "agy antigravity",
         "clicks": 0,
         "impressions": 3,
-        "avgPosition": 7
+        "avgPosition": 6
       },
       {
         "query": "antigravity 2.0 desktop app",
@@ -3049,10 +3063,10 @@
         "avgPosition": 5
       },
       {
-        "query": "agy antigravity",
+        "query": "what is rag anthropic research",
         "clicks": 0,
         "impressions": 3,
-        "avgPosition": 6
+        "avgPosition": 7
       },
       {
         "query": "antigravity remote desktop control ?",
@@ -3079,7 +3093,91 @@
         "avgPosition": 5
       },
       {
+        "query": "mcpサーバー導入　ui",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 8
+      },
+      {
+        "query": "antigravity desktop",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 7
+      },
+      {
+        "query": "antigravity agy",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 4
+      },
+      {
+        "query": "antigavity チケット mcp",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 5
+      },
+      {
+        "query": "ubuntu 22.04 vim visual  取消",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 7
+      },
+      {
+        "query": "antigravity vs claude code orchestration subagents",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 7
+      },
+      {
+        "query": "antigravity fedora",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 9
+      },
+      {
+        "query": "antigravity có remote control không",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 10
+      },
+      {
         "query": "install agy",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 10
+      },
+      {
+        "query": "can you access remot antigraivy on the desktop app",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 4
+      },
+      {
+        "query": "my google antigravity genrated 3d study world doesnt let me see anything or move after i updated it",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 7
+      },
+      {
+        "query": "google antigravity claude equivalent",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 7
+      },
+      {
+        "query": "antigraivity remote control",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 10
+      },
+      {
+        "query": "\"antigravity.google\" install agy cli windows winget or powershell",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 5
+      },
+      {
+        "query": "fork conversation en antigravity ¿que hace exactamente?",
         "clicks": 0,
         "impressions": 1,
         "avgPosition": 10
@@ -3091,10 +3189,22 @@
         "avgPosition": 9
       },
       {
-        "query": "antigravity fedora",
+        "query": "google antigravity terminal command permissions default policy",
         "clicks": 0,
         "impressions": 1,
-        "avgPosition": 9
+        "avgPosition": 6
+      },
+      {
+        "query": "agy 浏览器",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 4
+      },
+      {
+        "query": "antigravity ide fork",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 3
       },
       {
         "query": "agy work",
@@ -3113,102 +3223,6 @@
         "clicks": 0,
         "impressions": 1,
         "avgPosition": 10
-      },
-      {
-        "query": "antigavity チケット mcp",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 5
-      },
-      {
-        "query": "can you access remot antigraivy on the desktop app",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 4
-      },
-      {
-        "query": "antigravity desktop",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 7
-      },
-      {
-        "query": "antigravity agy",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 4
-      },
-      {
-        "query": "google antigravity claude equivalent",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 7
-      },
-      {
-        "query": "agy 浏览器",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 4
-      },
-      {
-        "query": "antigravity ide fork",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 3
-      },
-      {
-        "query": "google antigravity terminal command permissions default policy",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 6
-      },
-      {
-        "query": "antigraivity remote control",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 10
-      },
-      {
-        "query": "mcpサーバー導入　ui",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 8
-      },
-      {
-        "query": "antigravity vs claude code orchestration subagents",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 7
-      },
-      {
-        "query": "my google antigravity genrated 3d study world doesnt let me see anything or move after i updated it",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 7
-      },
-      {
-        "query": "fork conversation en antigravity ¿que hace exactamente?",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 10
-      },
-      {
-        "query": "antigravity có remote control không",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 10
-      },
-      {
-        "query": "\"antigravity.google\" install agy cli windows winget or powershell",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 5
-      },
-      {
-        "query": "ubuntu 22.04 vim visual  取消",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 7
       }
     ],
     "dates": [
@@ -3230,29 +3244,38 @@
     ]
   },
   "ga4": {
-    "period": "过去 28 天（截止 2026-12-13）",
-    "activeUsers": 176,
-    "pageViews": 282,
-    "events": 899,
-    "sessions": 192,
+    "period": "过去 28 天（截止 2026-12-14）",
+    "activeUsers": 237,
+    "pageViews": 347,
+    "events": 1153,
+    "sessions": 254,
     "sources": [
       {
         "channel": "直接访问 / 书签",
         "sourceMedium": "(direct) / (none)",
-        "sessions": 119,
-        "engagedSessions": 39,
-        "engagementRate": 32.77,
-        "avgDuration": "1分14秒",
-        "events": 518
+        "sessions": 165,
+        "engagedSessions": 50,
+        "engagementRate": 30.3,
+        "avgDuration": "55秒",
+        "events": 700
       },
       {
         "channel": "百度搜索",
         "sourceMedium": "baidu / organic",
-        "sessions": 26,
+        "sessions": 34,
         "engagedSessions": 1,
-        "engagementRate": 3.85,
-        "avgDuration": "6秒",
-        "events": 101
+        "engagementRate": 2.94,
+        "avgDuration": "5秒",
+        "events": 133
+      },
+      {
+        "channel": "掘金引流",
+        "sourceMedium": "link.juejin.cn / referral",
+        "sessions": 12,
+        "engagedSessions": 6,
+        "engagementRate": 50,
+        "avgDuration": "2分48秒",
+        "events": 75
       },
       {
         "channel": "知乎引流",
@@ -3264,22 +3287,13 @@
         "events": 84
       },
       {
-        "channel": "掘金引流",
-        "sourceMedium": "link.juejin.cn / referral",
-        "sessions": 10,
-        "engagedSessions": 6,
-        "engagementRate": 60,
-        "avgDuration": "3分21秒",
-        "events": 68
-      },
-      {
         "channel": "博客园引流",
         "sourceMedium": "cnblogs / syndication",
-        "sessions": 6,
+        "sessions": 10,
         "engagedSessions": 1,
-        "engagementRate": 16.67,
-        "avgDuration": "8秒",
-        "events": 24
+        "engagementRate": 10,
+        "avgDuration": "7秒",
+        "events": 40
       },
       {
         "channel": "Google 自然搜索",
@@ -3298,6 +3312,15 @@
         "engagementRate": 60,
         "avgDuration": "37分18秒",
         "events": 23
+      },
+      {
+        "channel": "Qiita 引流",
+        "sourceMedium": "qiita.com / referral",
+        "sessions": 4,
+        "engagedSessions": 3,
+        "engagementRate": 75,
+        "avgDuration": "4分06秒",
+        "events": 24
       },
       {
         "channel": "(not set)",
@@ -3336,15 +3359,6 @@
         "events": 13
       },
       {
-        "channel": "Qiita 引流",
-        "sourceMedium": "qiita.com / referral",
-        "sessions": 1,
-        "engagedSessions": 1,
-        "engagementRate": 100,
-        "avgDuration": "1分37秒",
-        "events": 7
-      },
-      {
         "channel": "知乎引流",
         "sourceMedium": "zhihu / syndication",
         "sessions": 1,
@@ -3366,17 +3380,17 @@
     "pages": [
       {
         "path": "/",
-        "views": 33,
-        "users": 26,
-        "avgDuration": "4秒",
-        "events": 104
+        "views": 36,
+        "users": 29,
+        "avgDuration": "3秒",
+        "events": 116
       },
       {
         "path": "/en/",
-        "views": 28,
-        "users": 27,
+        "views": 31,
+        "users": 30,
         "avgDuration": "4秒",
-        "events": 64
+        "events": 70
       },
       {
         "path": "/2026/11/28/antigravity/antigravity-series-index/",
@@ -3407,6 +3421,20 @@
         "events": 21
       },
       {
+        "path": "/2026/11/28/antigravity/05-rules-agents-md-and-budget/",
+        "views": 5,
+        "users": 4,
+        "avgDuration": "27秒",
+        "events": 16
+      },
+      {
+        "path": "/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
+        "views": 5,
+        "users": 5,
+        "avgDuration": "2秒",
+        "events": 18
+      },
+      {
         "path": "/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/",
         "views": 5,
         "users": 5,
@@ -3433,6 +3461,13 @@
         "users": 2,
         "avgDuration": "18秒",
         "events": 11
+      },
+      {
+        "path": "/categories/Linux-工具/",
+        "views": 4,
+        "users": 4,
+        "avgDuration": "4秒",
+        "events": 10
       },
       {
         "path": "/en/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
@@ -3491,18 +3526,11 @@
         "events": 9
       },
       {
-        "path": "/2026/11/28/antigravity/05-rules-agents-md-and-budget/",
+        "path": "/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/",
         "views": 3,
         "users": 3,
-        "avgDuration": "35秒",
-        "events": 9
-      },
-      {
-        "path": "/2026/11/28/antigravity/12-antigravity-desktop-and-remote-control/",
-        "views": 3,
-        "users": 3,
-        "avgDuration": "0秒",
-        "events": 9
+        "avgDuration": "9秒",
+        "events": 13
       },
       {
         "path": "/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/",
@@ -3526,11 +3554,11 @@
         "events": 12
       },
       {
-        "path": "/categories/Linux-工具/",
+        "path": "/en/2026/04/01/linux-tools/vimplus-setup/",
         "views": 3,
         "users": 3,
-        "avgDuration": "5秒",
-        "events": 7
+        "avgDuration": "12秒",
+        "events": 9
       },
       {
         "path": "/en/2026/04/02/linux-tools/gnome-setup/",
@@ -3554,6 +3582,27 @@
         "events": 9
       },
       {
+        "path": "/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/",
+        "views": 3,
+        "users": 3,
+        "avgDuration": "0秒",
+        "events": 9
+      },
+      {
+        "path": "/en/2026/12/10/ai-tools/harness-engineering/01-harness-architecture-and-setup-handbook/",
+        "views": 3,
+        "users": 3,
+        "avgDuration": "0秒",
+        "events": 9
+      },
+      {
+        "path": "/ja/2026/12/10/ai-tools/harness-engineering/01-harness-architecture-and-setup-handbook/",
+        "views": 3,
+        "users": 3,
+        "avgDuration": "2秒",
+        "events": 10
+      },
+      {
         "path": "/2026/03/27/ai-tools/official-docs/claude-setup/",
         "views": 2,
         "users": 2,
@@ -3565,7 +3614,7 @@
         "views": 2,
         "users": 3,
         "avgDuration": "1分52秒",
-        "events": 8
+        "events": 10
       },
       {
         "path": "/2026/04/07/ai-tools/claude-code-advanced-series-index/",
@@ -3573,6 +3622,13 @@
         "users": 2,
         "avgDuration": "0秒",
         "events": 6
+      },
+      {
+        "path": "/2026/04/07/ai-tools/claude-code-pitfalls-context-management/",
+        "views": 2,
+        "users": 2,
+        "avgDuration": "0秒",
+        "events": 8
       },
       {
         "path": "/2026/04/07/ai-tools/what-is-rag/",
@@ -3589,11 +3645,18 @@
         "events": 4
       },
       {
-        "path": "/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/",
+        "path": "/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/",
         "views": 2,
         "users": 2,
-        "avgDuration": "11秒",
-        "events": 9
+        "avgDuration": "3秒",
+        "events": 7
+      },
+      {
+        "path": "/2026/11/28/antigravity/11-sidecars-schedule-and-automations/",
+        "views": 2,
+        "users": 2,
+        "avgDuration": "7秒",
+        "events": 8
       },
       {
         "path": "/2026/11/28/antigravity/antigravity-advanced-series-index/",
@@ -3638,11 +3701,18 @@
         "events": 7
       },
       {
-        "path": "/en/2026/04/01/linux-tools/vimplus-setup/",
+        "path": "/en/2026/04/07/ai-tools/claude-code-pitfalls-context-management/",
         "views": 2,
         "users": 2,
-        "avgDuration": "8秒",
-        "events": 5
+        "avgDuration": "1秒",
+        "events": 4
+      },
+      {
+        "path": "/en/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/",
+        "views": 2,
+        "users": 3,
+        "avgDuration": "1分03秒",
+        "events": 6
       },
       {
         "path": "/en/2026/12/03/linux-tools/ubuntu-gnome/02-fonts-fontconfig-fcitx5-and-shortcuts/",
@@ -3650,13 +3720,6 @@
         "users": 2,
         "avgDuration": "2秒",
         "events": 7
-      },
-      {
-        "path": "/en/2026/12/03/linux-tools/ubuntu-gnome/03-terminal-qt5-editors-and-chrome-unification/",
-        "views": 2,
-        "users": 2,
-        "avgDuration": "0秒",
-        "events": 6
       },
       {
         "path": "/en/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/",
@@ -3687,17 +3750,10 @@
         "events": 9
       },
       {
-        "path": "/en/2026/12/10/ai-tools/harness-engineering/01-harness-architecture-and-setup-handbook/",
+        "path": "/ja/",
         "views": 2,
         "users": 2,
-        "avgDuration": "0秒",
-        "events": 6
-      },
-      {
-        "path": "/ja/2026/12/10/ai-tools/harness-engineering/01-harness-architecture-and-setup-handbook/",
-        "views": 2,
-        "users": 2,
-        "avgDuration": "0秒",
+        "avgDuration": "4秒",
         "events": 6
       },
       {
@@ -3706,6 +3762,20 @@
         "users": 2,
         "avgDuration": "5分27秒",
         "events": 11
+      },
+      {
+        "path": "/ja/categories/AI-ツールシリーズ/",
+        "views": 2,
+        "users": 2,
+        "avgDuration": "12秒",
+        "events": 7
+      },
+      {
+        "path": "/page/5/",
+        "views": 2,
+        "users": 2,
+        "avgDuration": "0秒",
+        "events": 6
       },
       {
         "path": "/tags/工具集成",
@@ -3718,8 +3788,8 @@
         "path": "/2026/03/17/ai-tools/official-docs/settings/",
         "views": 1,
         "users": 1,
-        "avgDuration": "27秒",
-        "events": 1
+        "avgDuration": "51秒",
+        "events": 2
       },
       {
         "path": "/2026/03/24/ai-tools/official-docs/best-practices/",
@@ -3764,13 +3834,6 @@
         "events": 4
       },
       {
-        "path": "/2026/04/07/ai-tools/claude-code-pitfalls-context-management/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "0秒",
-        "events": 4
-      },
-      {
         "path": "/2026/04/07/ai-tools/claude-code-real-project-blog-workflow/",
         "views": 1,
         "users": 1,
@@ -3799,11 +3862,25 @@
         "events": 4
       },
       {
+        "path": "/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/",
+        "views": 1,
+        "users": 1,
+        "avgDuration": "6秒",
+        "events": 4
+      },
+      {
         "path": "/2026/11/28/antigravity/09-plugins-marketplace-and-team-sharing/",
         "views": 1,
         "users": 1,
         "avgDuration": "27秒",
         "events": 1
+      },
+      {
+        "path": "/2026/11/28/antigravity/10-multi-agent-subagents-swarm-and-workflows/",
+        "views": 1,
+        "users": 1,
+        "avgDuration": "6秒",
+        "events": 4
       },
       {
         "path": "/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/",
@@ -3876,6 +3953,13 @@
         "events": 6
       },
       {
+        "path": "/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/",
+        "views": 1,
+        "users": 1,
+        "avgDuration": "6秒",
+        "events": 4
+      },
+      {
         "path": "/archives/2026/03/",
         "views": 1,
         "users": 1,
@@ -3908,13 +3992,6 @@
         "views": 1,
         "users": 1,
         "avgDuration": "0秒",
-        "events": 2
-      },
-      {
-        "path": "/en/2026/04/07/ai-tools/claude-code-pitfalls-context-management/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "2秒",
         "events": 2
       },
       {
@@ -3953,10 +4030,10 @@
         "events": 2
       },
       {
-        "path": "/en/2026/11/28/antigravity/13-ide-editor-extensions-and-browser-automation/",
+        "path": "/en/2026/11/28/antigravity/01-antigravity-overview-and-architecture/",
         "views": 1,
-        "users": 2,
-        "avgDuration": "1分34秒",
+        "users": 1,
+        "avgDuration": "0秒",
         "events": 3
       },
       {
@@ -3967,107 +4044,44 @@
         "events": 3
       },
       {
+        "path": "/en/2026/11/28/antigravity/adv-01-agyr-launcher-isolation-and-notifications/",
+        "views": 1,
+        "users": 1,
+        "avgDuration": "0秒",
+        "events": 3
+      },
+      {
+        "path": "/en/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/",
+        "views": 1,
+        "users": 1,
+        "avgDuration": "4秒",
+        "events": 4
+      },
+      {
+        "path": "/en/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/",
+        "views": 1,
+        "users": 1,
+        "avgDuration": "7秒",
+        "events": 6
+      },
+      {
+        "path": "/en/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/",
+        "views": 1,
+        "users": 1,
+        "avgDuration": "4秒",
+        "events": 4
+      },
+      {
         "path": "/en/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/",
         "views": 1,
         "users": 1,
         "avgDuration": "0秒",
         "events": 3
-      },
-      {
-        "path": "/en/archives/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "0秒",
-        "events": 1
-      },
-      {
-        "path": "/en/categories/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "0秒",
-        "events": 1
-      },
-      {
-        "path": "/en/categories/Linux-Tools/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "0秒",
-        "events": 3
-      },
-      {
-        "path": "/en/tags/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "0秒",
-        "events": 3
-      },
-      {
-        "path": "/fr/2026/11/28/antigravity/antigravity-series-index/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "0秒",
-        "events": 3
-      },
-      {
-        "path": "/ja/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "8秒",
-        "events": 2
-      },
-      {
-        "path": "/ja/2026/04/01/linux-tools/vimplus-setup/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "41秒",
-        "events": 4
-      },
-      {
-        "path": "/ja/2026/04/07/ai-tools/what-is-rag/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "0秒",
-        "events": 3
-      },
-      {
-        "path": "/ja/2026/11/28/antigravity/03-models-thinking-and-context-budget/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "6秒",
-        "events": 6
-      },
-      {
-        "path": "/ja/2026/11/28/antigravity/antigravity-series-index/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "7秒",
-        "events": 2
-      },
-      {
-        "path": "/ja/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "1分04秒",
-        "events": 3
-      },
-      {
-        "path": "/ja/categories/AI-ツールシリーズ/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "11秒",
-        "events": 2
-      },
-      {
-        "path": "/ja/tags/ワークフローと入門/",
-        "views": 1,
-        "users": 1,
-        "avgDuration": "1秒",
-        "events": 1
       }
     ],
     "customEvents": {
       "code_copy": 0,
-      "read_depth": 87,
+      "read_depth": 103,
       "read_depth_50": 0,
       "read_depth_90": 0,
       "site_search": 0
@@ -5019,6 +5033,14 @@
   ],
   "cnblogs": [
     {
+      "slug": "claude-quickstart",
+      "title": "精读官方文档：快速开始",
+      "url": "https://www.cnblogs.com/hippo0913/p/23973560",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
       "slug": "01-harness-architecture-and-setup-handbook",
       "title": "Agent Harness 搭建手册：规则目录、沙箱与 Hooks 最小闭环",
       "url": "https://www.cnblogs.com/hippo0913/p/23967610",
@@ -5196,10 +5218,10 @@
     }
   ],
   "cloudSources": {
-    "cnblogs": "2026-12-14T22:53:23+08:00",
-    "bing": "2026-12-14T13:52:34+08:00",
-    "ga4": "2026-12-14T13:52:34+08:00",
-    "gsc": "2026-12-14T13:52:34+08:00"
+    "cnblogs": "2026-12-15T10:00:12+08:00",
+    "bing": "2026-12-15T10:00:12+08:00",
+    "ga4": "2026-12-15T10:00:12+08:00",
+    "gsc": "2026-12-15T10:00:12+08:00"
   },
   "naver": {
     "connected": true,
