@@ -1,11 +1,13 @@
 name: Sync Zenn
 
+run-name: >-
+  Sync Zenn${{ inputs.dry_run && ' [dry-run]' || '' }}
+
 on:
   schedule:
-    # Once daily (1 post per 24h rolling window to respect Zenn rate-limit,
-    # see https://zenn.dev/faq/rate-limit):
-    # - 02:43 UTC (11:43 JST / 10:43 CST)
-    - cron: "43 2 * * *"
+    # Secondary backup cron (+30m after primary hippo-stock cloud scheduler at 10:43 CST):
+    # - 03:13 UTC (11:13 CST / 12:13 JST)
+    - cron: "13 3 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -35,26 +37,37 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      actions: read
     steps:
       - name: Checkout master (source-ja + sync script)
         uses: actions/checkout@v4
-
-      - name: Checkout zenn deploy branch
-        uses: actions/checkout@v4
-        with:
-          ref: zenn
-          path: .zenn-worktree
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
+      - name: Check schedule deduplication
+        id: dedup
+        timeout-minutes: 2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/check-schedule-dedup.mjs --workflow sync-zenn.yml --hours 18
+
+      - name: Checkout zenn deploy branch
+        if: ${{ steps.dedup.outputs.skip != 'true' }}
+        uses: actions/checkout@v4
+        with:
+          ref: zenn
+          path: .zenn-worktree
+          token: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Validate all Japanese posts for Zenn
+        if: ${{ steps.dedup.outputs.skip != 'true' }}
         run: node tools/sync-zenn.mjs --validate-all
 
       - name: Generate next Zenn article(s)
+        if: ${{ steps.dedup.outputs.skip != 'true' }}
         timeout-minutes: 8
         env:
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
@@ -75,7 +88,7 @@ jobs:
           node tools/sync-zenn.mjs "${ARGS[@]}"
 
       - name: Commit and push new Zenn article(s) to zenn branch
-        if: ${{ inputs.dry_run != true }}
+        if: ${{ steps.dedup.outputs.skip != 'true' && inputs.dry_run != true }}
         run: |
           cd .zenn-worktree
           git config user.name "github-actions[bot]"

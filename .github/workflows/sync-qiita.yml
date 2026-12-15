@@ -1,12 +1,15 @@
 name: Sync Qiita
 
+run-name: >-
+  Sync Qiita${{ inputs.dry_run && ' [dry-run]' || '' }}
+
 on:
   schedule:
-    # Twice daily (1 post per slot, off-peak minutes to avoid GitHub cron queue lag):
-    # - 00:17 UTC (09:17 JST / 08:17 CST - Japan morning peak)
-    # - 11:17 UTC (20:17 JST / 19:17 CST - Japan evening peak)
-    - cron: "17 0 * * *"
-    - cron: "17 11 * * *"
+    # Secondary backup crons (+30m after primary hippo-stock cloud scheduler at 08:17 / 19:17 CST):
+    # - 00:47 UTC (08:47 CST / 09:47 JST)
+    # - 11:47 UTC (19:47 CST / 20:47 JST)
+    - cron: "47 0 * * *"
+    - cron: "47 11 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -36,6 +39,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
 
@@ -44,10 +48,19 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Check schedule deduplication
+        id: dedup
+        timeout-minutes: 2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/check-schedule-dedup.mjs --workflow sync-qiita.yml --hours 6
+
       - name: Validate all Japanese posts for Qiita
+        if: ${{ steps.dedup.outputs.skip != 'true' }}
         run: node tools/sync-qiita.mjs --validate-all
 
       - name: Publish next Japanese post(s) to Qiita
+        if: ${{ steps.dedup.outputs.skip != 'true' }}
         timeout-minutes: 8
         env:
           QIITA_API_TOKEN: ${{ secrets.QIITA_API_TOKEN }}

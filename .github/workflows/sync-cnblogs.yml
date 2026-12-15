@@ -1,12 +1,15 @@
 name: Sync CNBlogs
 
+run-name: >-
+  Sync CNBlogs${{ inputs.dry_run && ' [dry-run]' || '' }}
+
 on:
   schedule:
-    # Twice daily (1 post per slot, ~39 days for 78 Chinese posts, off-peak minutes):
-    # - 02:17 UTC (10:17 CST)
-    # - 12:43 UTC (20:43 CST)
-    - cron: "17 2 * * *"
-    - cron: "43 12 * * *"
+    # Secondary backup crons (+30m after primary hippo-stock cloud scheduler at 10:17 / 20:43 CST):
+    # - 02:47 UTC (10:47 CST)
+    # - 13:13 UTC (21:13 CST)
+    - cron: "47 2 * * *"
+    - cron: "13 13 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -32,6 +35,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   sync:
@@ -46,10 +50,19 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Check schedule deduplication
+        id: dedup
+        timeout-minutes: 2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/check-schedule-dedup.mjs --workflow sync-cnblogs.yml --hours 6
+
       - name: Validate all Chinese posts conversion
+        if: ${{ steps.dedup.outputs.skip != 'true' }}
         run: node tools/sync-cnblogs.mjs --validate-all
 
       - name: Publish next Chinese post(s) to CNBlogs
+        if: ${{ steps.dedup.outputs.skip != 'true' }}
         timeout-minutes: 8
         env:
           CNBLOGS_METAWEBLOG_URL: https://rpc.cnblogs.com/metaweblog/hippo0913

@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import * as Lark from '@larksuiteoapi/node-sdk';
 import {
   getFeishuConfig,
@@ -20,13 +21,16 @@ import {
   replyFeishuText,
   addFeishuReaction,
 } from './feishu-common.mjs';
+import { collectWorkflowStatus } from './cloud-scheduler.mjs';
 
 const execFileAsync = promisify(execFile);
 
-const REPO = '/home/yy/hippo/blog/hippo0913.github.io';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO = path.resolve(__dirname, '..');
 const DATA_JSON = path.join(REPO, 'source/stats/data.json');
 const EXP_JSON = path.join(REPO, 'tools/optimization-experiments.json');
-const AGY_BIN = path.join(os.homedir(), '.local/bin/agy');
+const LIVE_STATS_URL = 'https://hippo0913.com/stats/data.json';
+const AGY_BIN = process.env.AGY_BIN || path.join(os.homedir(), '.local/bin/agy');
 const SEEN_MSG_MAX = 500;
 const MAX_HISTORY_TURNS = 6;
 const AGY_TIMEOUT_MS = 18 * 60 * 1000;
@@ -79,10 +83,26 @@ function readJsonSafe(filePath) {
   }
 }
 
-function formatStatsSummary() {
-  const data = readJsonSafe(DATA_JSON);
+async function fetchLatestStatsJson() {
+  try {
+    const res = await fetch(LIVE_STATS_URL, {
+      headers: { 'User-Agent': 'hippo0913-feishu-bot' },
+      signal: AbortSignal.timeout(6000),
+    });
+    if (res.ok) {
+      const live = await res.json();
+      if (live?.overview) return live;
+    }
+  } catch {
+    // Fallback to local repo copy
+  }
+  return readJsonSafe(DATA_JSON);
+}
+
+async function formatStatsSummary() {
+  const data = await fetchLatestStatsJson();
   if (!data?.overview) {
-    return '还没读到最新的统计数据文件，可以先等今晚 22:45 自动刷新，或者直接让我现在跑一次统计。';
+    return '还没读到最新的统计数据文件，可以先等今晚 23:13 自动刷新。';
   }
   const ov = data.overview;
   const bv = ov.breakdownViews || {};
@@ -136,17 +156,26 @@ function formatExperimentsSummary() {
 }
 
 async function formatTimerStatus() {
-  const units = [
-    ['hippo-blog-stats.timer', '每日数据采集'],
-    ['hippo-blog-optimize.timer', '每周双轨运营'],
-    ['hippo-blog-republish.timer', '知乎掘金分发'],
-    ['hippo-blog-velog.timer', '韩语 Velog 分发'],
-    ['hippo-blog-ithome.timer', '繁中 iT邦幫忙分发'],
-    ['hippo-blog-translate.timer', '8 语种增量翻译'],
-    ['hippo-blog-cloud-sync.timer', '云端 5 路任务守卫'],
-    ['hippo-blog-feishu-bot.service', '飞书长连接机器人'],
-  ];
-  const lines = ['⚙️ 博客后台服务状态：'];
+  const isCloudSchedulerHost = fs.existsSync(
+    path.join(os.homedir(), '.config/systemd/user/hippo-blog-scheduler.timer')
+  );
+  const units = isCloudSchedulerHost
+    ? [
+        ['hippo-blog-scheduler.timer', '云端 5 路准点调度器'],
+        ['hippo-blog-feishu-bot.service', '飞书长连接机器人（24×7）'],
+      ]
+    : [
+        ['hippo-blog-stats.timer', '每日数据采集'],
+        ['hippo-blog-optimize.timer', '每周双轨运营'],
+        ['hippo-blog-republish.timer', '知乎掘金分发'],
+        ['hippo-blog-velog.timer', '韩语 Velog 分发'],
+        ['hippo-blog-ithome.timer', '繁中 iT邦幫忙分发'],
+        ['hippo-blog-translate.timer', '8 语种增量翻译'],
+        ['hippo-blog-cloud-sync.timer', '云端 5 路任务守卫'],
+        ['hippo-blog-feishu-bot.service', '飞书长连接机器人'],
+      ];
+  const hostTag = isCloudSchedulerHost ? `云端节点 ${os.hostname()}` : `本机 ${os.hostname()}`;
+  const lines = [`⚙️ 博客后台服务状态（${hostTag}）：`];
   for (const [unit, label] of units) {
     try {
       const { stdout } = await execFileAsync('systemctl', ['--user', 'is-active', unit], { timeout: 3000 });
@@ -156,6 +185,18 @@ async function formatTimerStatus() {
       const st = (err.stdout || '').trim() || '未启用';
       lines.push(`• ${label}：${st}`);
     }
+  }
+
+  try {
+    const { rows } = await collectWorkflowStatus();
+    lines.push('', '☁️ 今日云端工作流执行进度：');
+    for (const { wf, dueSlots, todayActive, todayFailures } of rows) {
+      const icon = todayFailures.length > 0 ? '⚠️' : todayActive.length >= dueSlots.length ? '✅' : '⏳';
+      const failNote = todayFailures.length ? `（失败 ${todayFailures.length}）` : '';
+      lines.push(`• ${icon} ${wf.label}：${todayActive.length}/${dueSlots.length} 到点（全天 ${wf.slots.length} 槽）${failNote}`);
+    }
+  } catch (err) {
+    lines.push('', `☁️ 云端工作流状态暂不可读：${err?.message || err}`);
   }
   return lines.join('\n');
 }
@@ -337,7 +378,7 @@ async function handleIncomingMessage(client, data) {
     return;
   }
   if (/^(数据|统计|概览|看板|今天数据|最新数据)$/i.test(text)) {
-    await replyFeishuText(client, messageId, formatStatsSummary());
+    await replyFeishuText(client, messageId, await formatStatsSummary());
     return;
   }
   if (/^(实验|台账|周报|优化进度)$/i.test(text)) {
@@ -346,6 +387,15 @@ async function handleIncomingMessage(client, data) {
   }
   if (/^(状态|定时任务|服务状态)$/i.test(text)) {
     await replyFeishuText(client, messageId, await formatTimerStatus());
+    return;
+  }
+
+  if (!fs.existsSync(AGY_BIN)) {
+    await replyFeishuText(
+      client,
+      messageId,
+      '当前云端机器人尚未安装 agy CLI，暂只支持秒回快捷指令（发「数据 / 实验 / 状态 / 帮助」）。等后续在云服务器装好 agy 后即可直接对话改文。'
+    );
     return;
   }
 

@@ -5,8 +5,9 @@ run-name: >-
 
 on:
   schedule:
-    # Daily at 15:13 UTC (23:13 CST, off-peak minute), staggered ~28m after optional local Zhihu/Juejin refresh
-    - cron: "13 15 * * *"
+    # Secondary backup cron (+30m after primary hippo-stock cloud scheduler at 23:13 CST):
+    # - 15:43 UTC (23:43 CST)
+    - cron: "43 15 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -41,8 +42,16 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Check schedule deduplication
+        id: dedup
+        timeout-minutes: 2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/check-schedule-dedup.mjs --workflow sync-stats.yml --hours 8
+
       - name: Collect cloud analytics (GSC / GA4 / Bing / CNBlogs / Yandex)
         id: collect
+        if: ${{ steps.dedup.outputs.skip != 'true' }}
         timeout-minutes: 6
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
@@ -56,6 +65,7 @@ jobs:
 
       - name: Aggregate dashboard data (Dev.to / Qiita / Zenn / GitHub / Snapshot)
         id: aggregate
+        if: ${{ steps.dedup.outputs.skip != 'true' }}
         timeout-minutes: 5
         env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
@@ -65,6 +75,7 @@ jobs:
 
       - name: Validate generated dashboard JSON
         id: validate
+        if: ${{ steps.dedup.outputs.skip != 'true' }}
         timeout-minutes: 2
         run: |
           node -e '
@@ -90,7 +101,7 @@ jobs:
 
       - name: Commit and push updated stats (with conflict retry)
         id: commit
-        if: ${{ inputs.dry_run != true }}
+        if: ${{ steps.dedup.outputs.skip != 'true' && inputs.dry_run != true }}
         timeout-minutes: 6
         env:
           HAS_PAT: ${{ secrets.GH_STATS_TOKEN != '' }}
@@ -151,7 +162,7 @@ jobs:
           fi
 
       - name: Push rotating Chinese URLs to Baidu
-        if: ${{ inputs.dry_run != true }}
+        if: ${{ steps.dedup.outputs.skip != 'true' && inputs.dry_run != true }}
         continue-on-error: true
         timeout-minutes: 3
         env:
@@ -159,10 +170,9 @@ jobs:
         run: node tools/submit-baidu.js --rotate
 
       - name: Notify Feishu stats digest
-        if: ${{ always() && !cancelled() && inputs.skip_notify != true }}
+        if: ${{ always() && !cancelled() && steps.dedup.outputs.skip != 'true' && inputs.skip_notify != true }}
         timeout-minutes: 3
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
           FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
           CLOUD_SUMMARY_PATH: /tmp/cloud-sync-summary.json
@@ -188,36 +198,4 @@ jobs:
           else
             export WORKFLOW_FAILED=false
           fi
-
-          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$WORKFLOW_FAILED" != "true" ]; then
-            RECENT_SENT="$(node -e '
-              const { execFileSync } = require("child_process");
-              try {
-                const raw = execFileSync("gh", [
-                  "run", "list",
-                  "--repo", process.env.GITHUB_REPOSITORY,
-                  "--workflow", "sync-stats.yml",
-                  "--limit", "10",
-                  "--json", "databaseId,conclusion,createdAt,displayTitle"
-                ], { encoding: "utf8", timeout: 15000 });
-                const runs = JSON.parse(raw);
-                const curId = Number(process.env.GITHUB_RUN_ID || 0);
-                const cutoff = Date.now() - 8 * 3600 * 1000;
-                const dup = runs.find(r =>
-                  Number(r.databaseId) !== curId &&
-                  r.conclusion === "success" &&
-                  !/\b(dry[_\s-]?run|skip[_\s-]?notify)\b/i.test(String(r.displayTitle || "")) &&
-                  Date.parse(r.createdAt) >= cutoff
-                );
-                if (dup) console.log(`${dup.databaseId}@${dup.createdAt}`);
-              } catch (e) {
-                console.error("[stats-ci] Dedup check warning:", e.message);
-              }
-            ')"
-            if [ -n "$RECENT_SENT" ]; then
-              echo "[stats-ci] Skipping duplicate scheduled Feishu digest (already sent within 8h by run $RECENT_SENT)."
-              exit 0
-            fi
-          fi
-
           node tools/notify-feishu-stats.mjs
