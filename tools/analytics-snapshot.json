@@ -5218,10 +5218,11 @@
     }
   ],
   "cloudSources": {
-    "cnblogs": "2026-12-15T10:26:04+08:00",
+    "cnblogs": "2026-12-15T10:28:27+08:00",
     "bing": "2026-12-15T10:26:04+08:00",
     "ga4": "2026-12-15T10:26:04+08:00",
-    "gsc": "2026-12-15T10:26:04+08:00"
+    "gsc": "2026-12-15T10:26:04+08:00",
+    "yandex": "2026-12-15T10:28:27+08:00"
   },
   "naver": {
     "connected": true,
@@ -5237,7 +5238,11 @@
     "sitemapsViaRobots": true,
     "indexedPages": null,
     "impressions": null,
-    "clicks": null
+    "clicks": null,
+    "apiConnected": true,
+    "hostLoaded": false,
+    "hostId": "https:hippo0913.com:443",
+    "updatedAt": "2026-12-15T10:28:30+08:00"
   },
   "baidu": {
     "connected": true,

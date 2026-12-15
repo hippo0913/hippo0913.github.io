@@ -1554,7 +1554,9 @@ function countLocalizedMarkdownPages() {
       note: snapshot.yandex?.connected
         ? (snapshot.yandex?.indexedPages != null || snapshot.yandex?.impressions != null
           ? `API 实采：已索引 ${snapshot.yandex.indexedPages ?? 0} 页 · 近 28 天 ${snapshot.yandex.impressions ?? 0} 曝光 / ${snapshot.yandex.clicks ?? 0} 点击${snapshot.yandex.sqi != null ? ` · SQI ${snapshot.yandex.sqi}` : ''}`
-          : '已完成所有权验证 · 已接入 Yandex Webmaster API v4，待配置 OAuth Token 出数')
+          : snapshot.yandex?.apiConnected
+            ? `API v4 已连通（${snapshot.yandex.hostId || 'hippo0913.com'}），新站等待 Yandex 首批索引加载出数`
+            : '已完成所有权验证 · 已接入 Yandex Webmaster API v4，待配置 OAuth Token 出数')
         : '面向 /ru/ 俄语与英文站 · 已通过 IndexNow 覆盖，接入站长可看曝光与词表',
       consoleUrl: 'https://webmaster.yandex.com/site/https:hippo0913.com:443/dashboard/',
     },

@@ -711,7 +711,25 @@ async function collectYandex(token, domain, prevYandex) {
   }
 
   const hostIdEnc = encodeURIComponent(matched.host_id);
-  const summary = await fetchJson(`${YANDEX_API_BASE}/user/${userId}/hosts/${hostIdEnc}/summary`, { headers });
+  let summary = null;
+  try {
+    summary = await fetchJson(`${YANDEX_API_BASE}/user/${userId}/hosts/${hostIdEnc}/summary`, { headers });
+  } catch (err) {
+    if (/HOST_NOT_LOADED/i.test(err.message)) {
+      console.log(`[cloud-stats] INFO yandex host ${matched.host_id} verified & connected, waiting for initial indexing load (HOST_NOT_LOADED)`);
+      return {
+        ...(prevYandex || {}),
+        connected: true,
+        apiConnected: true,
+        hostLoaded: false,
+        verifiedAt: prevYandex?.verifiedAt || cstDateOffset(0),
+        hostId: matched.host_id,
+        sitemapsViaRobots: true,
+        updatedAt: nowCstIso(),
+      };
+    }
+    throw err;
+  }
 
   const dateFrom = cstDateOffset(-28);
   const dateTo = cstDateOffset(-1);
@@ -779,6 +797,8 @@ async function collectYandex(token, domain, prevYandex) {
   return {
     ...(prevYandex || {}),
     connected: true,
+    apiConnected: true,
+    hostLoaded: true,
     verifiedAt: prevYandex?.verifiedAt || cstDateOffset(0),
     hostId: matched.host_id,
     sitemapsViaRobots: true,
