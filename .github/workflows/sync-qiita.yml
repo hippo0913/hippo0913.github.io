@@ -33,6 +33,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -47,6 +48,7 @@ jobs:
         run: node tools/sync-qiita.mjs --validate-all
 
       - name: Publish next Japanese post(s) to Qiita
+        timeout-minutes: 8
         env:
           QIITA_API_TOKEN: ${{ secrets.QIITA_API_TOKEN }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}

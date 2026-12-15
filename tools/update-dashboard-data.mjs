@@ -256,47 +256,59 @@ function classifyGa4Source(sourceStr) {
 }
 
 async function fetchVelogPostsSafe(username) {
+  const all = [];
+  let cursor = null;
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
-    const res = await fetch('https://v2.velog.io/graphql', {
-      method: 'POST',
-      signal: controller.signal,
-      headers: {
-        'Content-Type': 'application/json',
-        'User-Agent': 'hippo0913-dashboard/1.0',
-      },
-      body: JSON.stringify({
-        query: 'query($username:String!){ posts(username:$username, limit:100){ id title url_slug likes comments_count released_at } }',
-        variables: { username },
-      }),
-    });
-    clearTimeout(timer);
-    if (!res.ok) return null;
-    const json = await res.json();
-    const posts = json?.data?.posts;
-    if (!Array.isArray(posts)) return null;
-    return posts.map(a => ({
-      title: String(a.title || '').trim(),
-      url: `https://velog.io/@${username}/${encodeURIComponent(a.url_slug || '')}`,
-      publishedAt: String(a.released_at || '').slice(0, 10),
-      likes: Number(a.likes || 0),
-      comments: Number(a.comments_count || 0),
-    }));
+    for (let page = 0; page < 10; page += 1) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 9000);
+      let posts;
+      try {
+        const res = await fetch('https://v2.velog.io/graphql', {
+          method: 'POST',
+          signal: controller.signal,
+          headers: {
+            'Content-Type': 'application/json',
+            'User-Agent': 'hippo0913-dashboard/1.0',
+          },
+          body: JSON.stringify({
+            query: 'query($username:String!, $cursor:ID){ posts(username:$username, cursor:$cursor, limit:100){ id title url_slug likes comments_count released_at } }',
+            variables: { username, cursor },
+          }),
+        });
+        if (!res.ok) return page > 0 ? all : null;
+        const json = await res.json();
+        posts = json?.data?.posts;
+      } finally {
+        clearTimeout(timer);
+      }
+      if (!Array.isArray(posts)) return page > 0 ? all : null;
+      for (const a of posts) {
+        all.push({
+          title: String(a.title || '').trim(),
+          url: `https://velog.io/@${username}/${encodeURIComponent(a.url_slug || '')}`,
+          publishedAt: String(a.released_at || '').slice(0, 10),
+          likes: Number(a.likes || 0),
+          comments: Number(a.comments_count || 0),
+        });
+      }
+      if (posts.length < 100 || !posts[posts.length - 1]?.id) break;
+      cursor = posts[posts.length - 1].id;
+    }
+    return all;
   } catch (_) {
-    return null;
+    return all.length > 0 ? all : null;
   }
 }
 
 async function fetchHabrRssSafe(username) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 9000);
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(`https://habr.com/ru/rss/users/${username}/publications/articles/?fl=ru`, {
       signal: controller.signal,
       headers: { 'User-Agent': 'hippo0913-dashboard/1.0' },
     });
-    clearTimeout(timer);
     if (!res.ok) return null;
     const xml = await res.text();
     const items = [];
@@ -308,12 +320,18 @@ async function fetchHabrRssSafe(username) {
       const title = (titleM?.[1] || '').trim();
       const url = (linkM?.[1] || '').trim();
       if (!title || !url) continue;
-      const publishedAt = pubM?.[1] ? new Date(pubM[1]).toISOString().slice(0, 10) : '';
+      let publishedAt = '';
+      if (pubM?.[1]) {
+        const dt = new Date(pubM[1]);
+        if (Number.isFinite(dt.getTime())) publishedAt = dt.toISOString().slice(0, 10);
+      }
       items.push({ title, url, publishedAt, likes: 0, comments: 0 });
     }
     return items;
   } catch (_) {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -329,9 +347,9 @@ function decodeHtmlEntitiesSimple(str) {
 }
 
 async function fetchIthomePublicSafe(uid) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 9000);
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 9000);
     const res = await fetch(`https://ithelp.ithome.com.tw/users/${uid}/articles`, {
       signal: controller.signal,
       headers: {
@@ -339,7 +357,6 @@ async function fetchIthomePublicSafe(uid) {
         Accept: 'text/html,application/xhtml+xml',
       },
     });
-    clearTimeout(timer);
     if (!res.ok) return null;
     const html = await res.text();
     // Respect Cloudflare challenge gracefully without bypassing
@@ -386,6 +403,8 @@ async function fetchIthomePublicSafe(uid) {
     return items.length > 0 ? items : null;
   } catch (_) {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -445,19 +464,50 @@ async function fetchAwesomePrsStatus(offline, prevPrs) {
 }
 
 async function fetchJsonSafe(url, extraHeaders = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 9000);
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
     const res = await fetch(url, {
       headers: { 'User-Agent': 'hippo0913-dashboard/2.0', ...extraHeaders },
       signal: controller.signal,
     });
-    clearTimeout(timer);
     if (!res.ok) return null;
     return await res.json();
   } catch (_) {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
+}
+
+async function fetchPaginatedJsonArraySafe(urlForPage, extraHeaders = {}, maxPages = 10, pageSize = 100) {
+  const all = [];
+  for (let page = 1; page <= maxPages; page += 1) {
+    const batch = await fetchJsonSafe(urlForPage(page), extraHeaders);
+    if (!Array.isArray(batch)) {
+      return page > 1 ? all : null;
+    }
+    all.push(...batch);
+    if (batch.length < pageSize) break;
+  }
+  return all;
+}
+
+async function fetchZennArticlesSafe(username, maxPages = 10) {
+  const all = [];
+  let page = 1;
+  for (let i = 0; i < maxPages; i += 1) {
+    const data = await fetchJsonSafe(
+      `https://zenn.dev/api/articles?username=${encodeURIComponent(username)}&order=latest&count=100&page=${page}`
+    );
+    if (!data || !Array.isArray(data.articles)) {
+      return i > 0 ? all : null;
+    }
+    all.push(...data.articles);
+    if (!data.next_page || data.articles.length === 0) break;
+    page = data.next_page;
+  }
+  return all;
 }
 
 function readSecretFromEnvOrFile(name) {
@@ -590,8 +640,8 @@ function readLatestIndexingLog() {
   const latest = files[files.length - 1];
   const txt = fs.readFileSync(path.join(LOGS_DIR, latest), 'utf8');
   const gscM = txt.match(/已编入索引[^0-9]*?(\d+)\s*页/);
-  const bingHomeOk = /Indexed successfully/i.test(txt) ? true : null;
-  const bingSiteM = txt.match(/Site Explorer[^0-9]*?Indexed URLs[^0-9]*?(\d+)\s*页/);
+  const bingHomeOk = /Indexed successfully|已成功编入索引|Bing Webmaster Tools\s*\|\s*已收录/i.test(txt) ? true : null;
+  const bingSiteM = txt.match(/Indexed URLs[：:\s]*(\d+)/i) || txt.match(/Site Explorer[^0-9]*?(\d+)\s*页/);
   return {
     logFile: latest,
     gscIndexed: gscM ? Number(gscM[1]) : null,
@@ -708,6 +758,8 @@ function loadQueueItems(prevOutput, snapshot) {
         const fm = fmM ? fmM[1] : '';
         const titleM = fm.match(/^title:\s*(.+)$/m);
         const dateM = fm.match(/^date:\s*(\d{4})-(\d{2})-(\d{2})/m);
+        const seriesM = fm.match(/^series:\s*(.+)$/m);
+        const fmSeries = seriesM ? seriesM[1].trim().replace(/^(['"])(.*)\1$/, '$2') : '';
         let title = titleM ? titleM[1].trim().replace(/^(['"])(.*)\1$/, '$2') : slug;
         const prev = prevArticlesBySlug.get(slug);
         if (prev?.title) title = prev.title;
@@ -722,7 +774,7 @@ function loadQueueItems(prevOutput, snapshot) {
           source: `source/_posts/${relFromPosts}`,
           slug,
           title,
-          series: prev?.pillarId || inferSeriesFromPostPath(relFromPosts),
+          series: fmSeries || inferSeriesFromPostPath(relFromPosts),
           canonical_url: canonicalUrl,
           status: (prev?.status === 'done' || zhUrl || jjUrl) ? 'done' : 'pending',
           published_at: prev?.publishedAt || '',
@@ -753,26 +805,29 @@ async function main() {
   ]);
 
   // Fetch live public stats from Dev.to / Qiita / Zenn / Velog / Habr / iT邦幫忙 when online
-  let devtoLive = [];
-  let qiitaLive = [];
-  let zennLive = [];
-  let velogLive = [];
-  let habrLive = [];
+  // Track fetch success per platform so transient API errors or --offline fall back to prevOutput.platforms instead of zeroing out.
+  let devtoLive = null;
+  let qiitaLive = null;
+  let zennLive = null;
+  let velogLive = null;
+  let habrLive = null;
   let ithomeLive = [];
   let ithomeSource = 'snapshot';
   if (!offline) {
     const devtoKey = readSecretFromEnvOrFile('DEVTO_API_KEY');
     const devtoReq = devtoKey
-      ? fetchJsonSafe('https://dev.to/api/articles/me/published?per_page=100', {
-          'api-key': devtoKey,
-          Accept: 'application/vnd.forem.api-v1+json',
-        })
-      : fetchJsonSafe(`https://dev.to/api/articles?username=hippo0913&per_page=100&_=${Date.now()}`);
+      ? fetchPaginatedJsonArraySafe(
+          (page) => `https://dev.to/api/articles/me/published?per_page=100&page=${page}`,
+          { 'api-key': devtoKey, Accept: 'application/vnd.forem.api-v1+json' }
+        )
+      : fetchPaginatedJsonArraySafe(
+          (page) => `https://dev.to/api/articles?username=hippo0913&per_page=100&page=${page}&_=${Date.now()}`
+        );
     const ithomeUid = snapshot.ithome?.uid || '20185431';
     const [d, q, z, v, h, it] = await Promise.all([
       devtoReq,
-      fetchJsonSafe('https://qiita.com/api/v2/users/ohe009528/items?per_page=100'),
-      fetchJsonSafe('https://zenn.dev/api/articles?username=hippo0913&order=latest&count=100'),
+      fetchPaginatedJsonArraySafe((page) => `https://qiita.com/api/v2/users/ohe009528/items?per_page=100&page=${page}`),
+      fetchZennArticlesSafe('hippo0913'),
       fetchVelogPostsSafe('hippo0913'),
       fetchHabrRssSafe('hippo0913'),
       fetchIthomePublicSafe(ithomeUid),
@@ -799,8 +854,8 @@ async function main() {
         views: 0,
       }));
     }
-    if (z && Array.isArray(z.articles)) {
-      zennLive = z.articles.map(a => ({
+    if (Array.isArray(z)) {
+      zennLive = z.map(a => ({
         title: a.title,
         url: `https://zenn.dev${a.path}`,
         publishedAt: (a.published_at || '').slice(0, 10),
@@ -810,8 +865,8 @@ async function main() {
         views: 0,
       }));
     }
-    velogLive = Array.isArray(v) ? v : (snapshot.velog || []);
-    habrLive = Array.isArray(h) ? h : (snapshot.habr?.posts || []);
+    velogLive = Array.isArray(v) ? v : (Array.isArray(snapshot.velog) ? snapshot.velog : null);
+    habrLive = Array.isArray(h) ? h : (Array.isArray(snapshot.habr?.posts) ? snapshot.habr.posts : null);
     if (Array.isArray(it) && it.length > 0) {
       const snapById = new Map((snapshot.ithome?.posts || []).map(p => [String(p.id || p.url), p]));
       ithomeLive = it.map(p => {
@@ -829,12 +884,12 @@ async function main() {
       ithomeLive = Array.isArray(snapshot.ithome?.posts) ? snapshot.ithome.posts : [];
     }
   } else {
-    // Fallback to snapshot cached counts if offline
-    devtoLive = snapshot.devto || [];
-    qiitaLive = snapshot.qiita || [];
-    zennLive = snapshot.zenn || [];
-    velogLive = snapshot.velog || [];
-    habrLive = snapshot.habr?.posts || [];
+    // Fallback to snapshot cached lists if present, otherwise null triggers prevOutput.platforms preservation
+    devtoLive = Array.isArray(snapshot.devto) ? snapshot.devto : null;
+    qiitaLive = Array.isArray(snapshot.qiita) ? snapshot.qiita : null;
+    zennLive = Array.isArray(snapshot.zenn) ? snapshot.zenn : null;
+    velogLive = Array.isArray(snapshot.velog) ? snapshot.velog : null;
+    habrLive = Array.isArray(snapshot.habr?.posts) ? snapshot.habr.posts : null;
     ithomeLive = Array.isArray(snapshot.ithome?.posts) ? snapshot.ithome.posts : [];
   }
 
@@ -926,6 +981,7 @@ function normalizeJuejinUrl(url) {
   let directSessions = 0;
   let organicSessions = 0;
   let referralSessions = 0;
+  let aiSessions = 0;
   const ga4Sources = rawSources.map(s => {
     const sourceLabel = s.source || s.sourceMedium || '';
     const cls = classifyGa4Source(sourceLabel);
@@ -934,6 +990,7 @@ function normalizeJuejinUrl(url) {
     if (cls.category === 'direct') directSessions += sessions;
     else if (cls.category === 'organic') organicSessions += sessions;
     else if (cls.category === 'referral') referralSessions += sessions;
+    else if (cls.category === 'ai') aiSessions += sessions;
     const engagementRate = typeof s.engagementRate === 'number'
       ? `${s.engagementRate}%`
       : (s.engagementRate || '0%');
@@ -950,13 +1007,14 @@ function normalizeJuejinUrl(url) {
     };
   });
   const totalSessions = Number(snapshot.ga4?.sessions || totalSessionsFromSources || 0);
-  const externalSessions = organicSessions + referralSessions;
+  const externalSessions = organicSessions + referralSessions + aiSessions;
   const externalShare = totalSessions > 0 ? Number(((externalSessions / totalSessions) * 100).toFixed(1)) : 0;
   const referralShare = totalSessions > 0 ? Number(((referralSessions / totalSessions) * 100).toFixed(1)) : 0;
 
   // Custom GA4 technical engagement events
   const customEvents = {
     code_copy: Number(snapshot.ga4?.customEvents?.code_copy || 0),
+    read_depth: Number(snapshot.ga4?.customEvents?.read_depth || 0),
     read_depth_50: Number(snapshot.ga4?.customEvents?.read_depth_50 || 0),
     read_depth_90: Number(snapshot.ga4?.customEvents?.read_depth_90 || 0),
     site_search: Number(snapshot.ga4?.customEvents?.site_search || 0),
@@ -1117,20 +1175,41 @@ function normalizeJuejinUrl(url) {
   const cnblogsViews = cnblogsList.reduce((s, x) => s + Number(x.views || 0), 0);
   const cnblogsLikes = cnblogsList.reduce((s, x) => s + Number(x.likes || 0), 0);
 
-  const devtoLikes = devtoLive.reduce((s, x) => s + Number(x.likes || 0), 0);
+  const prevPlatformById = new Map(((prevOutput && prevOutput.platforms) || []).map(p => [p.id, p]));
+  const prevDevto = prevPlatformById.get('devto');
+  const prevQiita = prevPlatformById.get('qiita');
+  const prevZenn = prevPlatformById.get('zenn');
+  const prevVelog = prevPlatformById.get('velog');
+  const prevHabr = prevPlatformById.get('habr');
+
+  const devtoPublished = devtoLive ? devtoLive.length : Number(prevDevto?.published || 0);
+  const devtoLikes = devtoLive ? devtoLive.reduce((s, x) => s + Number(x.likes || 0), 0) : Number(prevDevto?.likes || 0);
+  const devtoComments = devtoLive ? devtoLive.reduce((s, x) => s + Number(x.comments || 0), 0) : Number(prevDevto?.comments || 0);
   const devtoByLocale = { en: 0, es: 0, fr: 0 };
-  for (const a of devtoLive) {
+  for (const a of devtoLive || []) {
     const cu = String(a.canonicalUrl || '').toLowerCase();
     if (cu.includes('/es/')) devtoByLocale.es += 1;
     else if (cu.includes('/fr/')) devtoByLocale.fr += 1;
     else devtoByLocale.en += 1;
   }
-  const qiitaLikes = qiitaLive.reduce((s, x) => s + Number(x.likes || 0), 0);
-  const qiitaCollects = qiitaLive.reduce((s, x) => s + Number(x.collects || 0), 0);
-  const zennLikes = zennLive.reduce((s, x) => s + Number(x.likes || 0), 0);
-  const zennCollects = zennLive.reduce((s, x) => s + Number(x.collects || 0), 0);
-  const velogLikes = velogLive.reduce((s, x) => s + Number(x.likes || 0), 0);
-  const velogComments = velogLive.reduce((s, x) => s + Number(x.comments || 0), 0);
+
+  const qiitaPublished = qiitaLive ? qiitaLive.length : Number(prevQiita?.published || 0);
+  const qiitaLikes = qiitaLive ? qiitaLive.reduce((s, x) => s + Number(x.likes || 0), 0) : Number(prevQiita?.likes || 0);
+  const qiitaCollects = qiitaLive ? qiitaLive.reduce((s, x) => s + Number(x.collects || 0), 0) : Number(prevQiita?.collects || 0);
+  const qiitaComments = qiitaLive ? qiitaLive.reduce((s, x) => s + Number(x.comments || 0), 0) : Number(prevQiita?.comments || 0);
+
+  const zennPublished = zennLive ? zennLive.length : Number(prevZenn?.published || 0);
+  const zennLikes = zennLive ? zennLive.reduce((s, x) => s + Number(x.likes || 0), 0) : Number(prevZenn?.likes || 0);
+  const zennCollects = zennLive ? zennLive.reduce((s, x) => s + Number(x.collects || 0), 0) : Number(prevZenn?.collects || 0);
+  const zennComments = zennLive ? zennLive.reduce((s, x) => s + Number(x.comments || 0), 0) : Number(prevZenn?.comments || 0);
+
+  const velogPublished = velogLive ? velogLive.length : Number(prevVelog?.published || 0);
+  const velogLikes = velogLive ? velogLive.reduce((s, x) => s + Number(x.likes || 0), 0) : Number(prevVelog?.likes || 0);
+  const velogComments = velogLive ? velogLive.reduce((s, x) => s + Number(x.comments || 0), 0) : Number(prevVelog?.comments || 0);
+
+  const habrPublished = habrLive ? habrLive.length : Number(prevHabr?.published || 0);
+  const cnblogsComments = cnblogsList.reduce((s, x) => s + Number(x.comments || 0), 0);
+
   const ithomeList = ithomeLive;
   const ithomeViews = ithomeList.reduce((s, x) => s + Number(x.views || 0), 0);
   const ithomeLikes = ithomeList.reduce((s, x) => s + Number(x.likes || 0), 0);
@@ -1138,7 +1217,7 @@ function normalizeJuejinUrl(url) {
   const ga4Views = Number(snapshot.ga4?.pageViews || 0);
   const gscImpressions = Number(snapshot.gsc?.totalImpressions || 0);
   const gscClicks = Number(snapshot.gsc?.totalClicks || 0);
-  const gscIndexed = snapshot.gsc?.indexedPages ?? idxLog?.gscIndexed ?? 559;
+  const gscIndexed = snapshot.gsc?.indexedPages ?? idxLog?.gscIndexed ?? prevOutput?.overview?.gscIndexed ?? 0;
 
   const totalPosts = queueItems.length;
   const zhihuDone = queueItems.filter(i => i.status === 'done' || Boolean(i.zhihu_url)).length;
@@ -1190,54 +1269,58 @@ function normalizeJuejinUrl(url) {
       id: 'devto',
       name: 'Dev.to',
       lang: 'EN / ES / FR',
-      published: devtoLive.length,
+      published: devtoPublished,
       total: totalPosts,
       views: null,
       viewsSupported: false,
       impressions: null,
       likes: devtoLikes,
       collects: 0,
-      comments: devtoLive.reduce((s, x) => s + Number(x.comments || 0), 0),
+      comments: devtoComments,
       collectRate: 0,
-      schedule: `每日自动同步（EN ${devtoByLocale.en} · ES ${devtoByLocale.es} · FR ${devtoByLocale.fr}）`,
-      latestTitle: devtoLive[0]?.title || '',
-      latestUrl: devtoLive[0]?.url || 'https://dev.to/hippo0913',
-      highlight: `英/西/法三语种自动同步（EN ${devtoByLocale.en} / ES ${devtoByLocale.es} / FR ${devtoByLocale.fr}），带 UTM 与 canonical 回链主站`,
+      schedule: devtoLive
+        ? `每日自动同步（EN ${devtoByLocale.en} · ES ${devtoByLocale.es} · FR ${devtoByLocale.fr}）`
+        : (prevDevto?.schedule || '每日自动同步（EN / ES / FR）'),
+      latestTitle: devtoLive ? (devtoLive[0]?.title || '') : (prevDevto?.latestTitle || ''),
+      latestUrl: devtoLive ? (devtoLive[0]?.url || 'https://dev.to/hippo0913') : (prevDevto?.latestUrl || 'https://dev.to/hippo0913'),
+      highlight: devtoLive
+        ? `英/西/法三语种自动同步（EN ${devtoByLocale.en} / ES ${devtoByLocale.es} / FR ${devtoByLocale.fr}），带 UTM 与 canonical 回链主站`
+        : (prevDevto?.highlight || '英/西/法三语种自动同步，带 UTM 与 canonical 回链主站'),
     },
     {
       id: 'qiita',
       name: 'Qiita',
       lang: '日本語',
-      published: qiitaLive.length,
+      published: qiitaPublished,
       total: totalPosts,
       views: null,
       viewsSupported: false,
       impressions: null,
       likes: qiitaLikes,
       collects: qiitaCollects,
-      comments: qiitaLive.reduce((s, x) => s + Number(x.comments || 0), 0),
+      comments: qiitaComments,
       collectRate: 0,
-      schedule: '每日 1 篇自动同步',
-      latestTitle: qiitaLive[0]?.title || '',
-      latestUrl: qiitaLive[0]?.url || 'https://qiita.com/ohe009528',
+      schedule: '每日 2 篇自动同步',
+      latestTitle: qiitaLive ? (qiitaLive[0]?.title || '') : (prevQiita?.latestTitle || ''),
+      latestUrl: qiitaLive ? (qiitaLive[0]?.url || 'https://qiita.com/ohe009528') : (prevQiita?.latestUrl || 'https://qiita.com/ohe009528'),
       highlight: '日文技术圈稳定同步中，持续积累日文外链',
     },
     {
       id: 'zenn',
       name: 'Zenn',
       lang: '日本語',
-      published: zennLive.length,
+      published: zennPublished,
       total: totalPosts,
       views: null,
       viewsSupported: false,
       impressions: null,
       likes: zennLikes,
       collects: zennCollects,
-      comments: zennLive.reduce((s, x) => s + Number(x.comments || 0), 0),
+      comments: zennComments,
       collectRate: 0,
       schedule: '每日 1 篇自动同步（Git 分支联动）',
-      latestTitle: zennLive[0]?.title || '',
-      latestUrl: zennLive[0]?.url || 'https://zenn.dev/hippo0913',
+      latestTitle: zennLive ? (zennLive[0]?.title || '') : (prevZenn?.latestTitle || ''),
+      latestUrl: zennLive ? (zennLive[0]?.url || 'https://zenn.dev/hippo0913') : (prevZenn?.latestUrl || 'https://zenn.dev/hippo0913'),
       highlight: '日文深度阅读阵地，与主站日文版双向联动',
     },
     {
@@ -1251,9 +1334,9 @@ function normalizeJuejinUrl(url) {
       impressions: null,
       likes: cnblogsLikes,
       collects: 0,
-      comments: 0,
+      comments: cnblogsComments,
       collectRate: 0,
-      schedule: '每日 1 篇自动同步',
+      schedule: '每日 2 篇自动同步',
       latestTitle: cnblogsList[0]?.title || '',
       latestUrl: cnblogsList[0]?.url || 'https://www.cnblogs.com/hippo0913/',
       highlight: '中文百度/必应高权重入口，稳步收录中',
@@ -1262,7 +1345,7 @@ function normalizeJuejinUrl(url) {
       id: 'velog',
       name: 'Velog',
       lang: '한국어',
-      published: velogLive.length,
+      published: velogPublished,
       total: totalPosts,
       views: null,
       viewsSupported: false,
@@ -1272,15 +1355,15 @@ function normalizeJuejinUrl(url) {
       comments: velogComments,
       collectRate: 0,
       schedule: '每日 2 篇独立队列（云端 GraphQL 实采）',
-      latestTitle: velogLive[0]?.title || '',
-      latestUrl: velogLive[0]?.url || 'https://velog.io/@hippo0913/posts',
+      latestTitle: velogLive ? (velogLive[0]?.title || '') : (prevVelog?.latestTitle || ''),
+      latestUrl: velogLive ? (velogLive[0]?.url || 'https://velog.io/@hippo0913/posts') : (prevVelog?.latestUrl || 'https://velog.io/@hippo0913/posts'),
       highlight: '韩国主流开发者博客，已建立 Agent Harness 与 Google Antigravity 两大韩语系列',
     },
     {
       id: 'habr',
       name: 'Habr',
       lang: 'Русский',
-      published: habrLive.length,
+      published: habrPublished,
       total: totalPosts,
       views: null,
       viewsSupported: false,
@@ -1289,12 +1372,12 @@ function normalizeJuejinUrl(url) {
       collects: 0,
       comments: 0,
       collectRate: 0,
-      schedule: habrLive.length > 0 ? '原创/深度译文同步（RSS 实采）' : 'Sandbox 审核中（过审后开放常态发文）',
-      statusNote: habrLive.length === 0 ? (snapshot.habr?.statusNote || '原创首篇 Sandbox #320162 审核中') : '',
-      latestTitle: habrLive[0]?.title || snapshot.habr?.sandboxTitle || '',
-      latestUrl: habrLive[0]?.url || snapshot.habr?.sandboxUrl || 'https://habr.com/ru/sandbox/320162/',
-      latestLabel: habrLive.length > 0 ? '最新文章 ↗' : '审核进度 ↗',
-      highlight: habrLive.length > 0 ? '俄语核心技术社区已获正式作者权限' : '100% 原创俄语教程已提交 Habr Sandbox #320162 审核',
+      schedule: habrPublished > 0 ? '原创/深度译文同步（RSS 实采）' : 'Sandbox 审核中（过审后开放常态发文）',
+      statusNote: habrPublished === 0 ? (snapshot.habr?.statusNote || '原创首篇 Sandbox #320162 审核中') : '',
+      latestTitle: habrLive ? (habrLive[0]?.title || snapshot.habr?.sandboxTitle || '') : (prevHabr?.latestTitle || snapshot.habr?.sandboxTitle || ''),
+      latestUrl: habrLive ? (habrLive[0]?.url || snapshot.habr?.sandboxUrl || 'https://habr.com/ru/sandbox/320162/') : (prevHabr?.latestUrl || snapshot.habr?.sandboxUrl || 'https://habr.com/ru/sandbox/320162/'),
+      latestLabel: habrPublished > 0 ? '最新文章 ↗' : '审核进度 ↗',
+      highlight: habrPublished > 0 ? '俄语核心技术社区已获正式作者权限' : '100% 原创俄语教程已提交 Habr Sandbox #320162 审核',
     },
     {
       id: 'ithome',
@@ -1325,7 +1408,8 @@ function normalizeJuejinUrl(url) {
   const totalAllImpressions = gscImpressions + juejinImpressions;
   const totalLikes = zhihuLikes + juejinLikes + devtoLikes + qiitaLikes + zennLikes + cnblogsLikes + velogLikes + ithomeLikes;
   const totalCollects = zhihuCollects + juejinCollects + qiitaCollects + zennCollects;
-  const totalComments = zhihuComments + juejinComments + velogComments;
+  const totalComments =
+    zhihuComments + juejinComments + devtoComments + qiitaComments + zennComments + cnblogsComments + velogComments;
   const totalAllInteractions = totalLikes + totalCollects + totalComments + customEvents.code_copy;
 
   const now = new Date();
@@ -1352,6 +1436,7 @@ function normalizeJuejinUrl(url) {
     zhihuViews,
     juejinViews,
     cnblogsViews,
+    ithomeViews,
     activeUsers: Number(snapshot.ga4?.activeUsers || 0),
     sessions: totalSessions,
     referralSessions,
@@ -1462,8 +1547,8 @@ function countLocalizedMarkdownPages() {
     .reduce((sum, s) => sum + Number(s.sessions || 0), 0);
 
   const bingSnap = snapshot.bing || {};
-  const bingHomeIdx = idxLog?.bingHomepageIndexed ?? Boolean(bingSnap.homepageIndexed);
-  const bingSiteIdx = idxLog?.bingSiteExplorerIndexed ?? Number(bingSnap.siteExplorerIndexed || 0);
+  const bingHomeIdx = Boolean(bingSnap.homepageIndexed) || Boolean(idxLog?.bingHomepageIndexed);
+  const bingSiteIdx = Math.max(Number(bingSnap.siteExplorerIndexed || 0), Number(idxLog?.bingSiteExplorerIndexed || 0));
   const bingImpressions = bingSnap.impressions != null ? Number(bingSnap.impressions) : null;
   const bingClicks = bingSnap.clicks != null ? Number(bingSnap.clicks) : null;
 
@@ -1563,11 +1648,10 @@ function countLocalizedMarkdownPages() {
   };
 
   const localSources = snapshot.localSources || {};
-  const fallbackLocalTs = snapshot.capturedAt || nowCst;
   const freshness = {
-    zhihuCapturedAt: localSources.zhihu || fallbackLocalTs,
-    juejinCapturedAt: localSources.juejin || fallbackLocalTs,
-    ithomeCapturedAt: ithomeSource === 'public' ? nowCst : (localSources.ithome || snapshot.ithome?.updatedAt || fallbackLocalTs),
+    zhihuCapturedAt: localSources.zhihu || null,
+    juejinCapturedAt: localSources.juejin || null,
+    ithomeCapturedAt: ithomeSource === 'public' ? nowCst : (localSources.ithome || snapshot.ithome?.updatedAt || null),
     baiduCapturedAt: localSources.baidu || snapshot.baidu?.updatedAt || null,
     naverCapturedAt: localSources.naver || snapshot.naver?.updatedAt || null,
     cloudSources: snapshot.cloudSources || {},
@@ -1587,6 +1671,7 @@ function countLocalizedMarkdownPages() {
         zhihu: zhihuViews,
         juejin: juejinViews,
         cnblogs: cnblogsViews,
+        ithome: ithomeViews,
       },
       totalImpressions: totalAllImpressions,
       breakdownImpressions: {
@@ -1604,14 +1689,15 @@ function countLocalizedMarkdownPages() {
       gscClicks,
       gscAvgCtr: Number(snapshot.gsc?.avgCtr || 0),
       gscAvgPosition: Number(snapshot.gsc?.avgPosition || 0),
-      bingHomepageIndexed: idxLog?.bingHomepageIndexed ?? Boolean(snapshot.bing?.homepageIndexed),
-      bingSiteExplorerIndexed: idxLog?.bingSiteExplorerIndexed ?? Number(snapshot.bing?.siteExplorerIndexed || 0),
+      bingHomepageIndexed: bingHomeIdx,
+      bingSiteExplorerIndexed: bingSiteIdx,
       totalPublishedAcrossPlatforms,
       activeUsers: Number(snapshot.ga4?.activeUsers || 0),
       sessions: totalSessions,
       externalSessions,
       referralSessions,
       organicSessions,
+      aiSessions,
       directSessions,
       externalShare,
       referralShare,
@@ -1643,8 +1729,8 @@ function countLocalizedMarkdownPages() {
     },
     ecosystem: {
       awesomePrs,
-      habrApproved: habrLive.length > 0,
-      habrPublishedCount: habrLive.length,
+      habrApproved: habrPublished > 0,
+      habrPublishedCount: habrPublished,
       habrSandboxUrl: snapshot.habr?.sandboxUrl || 'https://habr.com/ru/sandbox/320162/',
     },
     freshness,

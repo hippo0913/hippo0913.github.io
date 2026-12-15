@@ -45,12 +45,13 @@ const FLAGSHIP_PRIORITY_SLUGS = [
 ];
 
 const SERIES_META = {
-  'ubuntu-gnome': { priority: 0, defaultTags: ['Ubuntu', 'Linux', 'GNOME', '开发环境'] },
-  'antigravity-advanced': { priority: 1, defaultTags: ['Antigravity', 'AI Agent', 'MCP', '工程实践'] },
-  antigravity: { priority: 2, defaultTags: ['Antigravity', 'Gemini', 'AI Agent', 'CLI'] },
-  'claude-code-advanced': { priority: 3, defaultTags: ['Claude Code', 'AI Agent', '工程实践'] },
-  'claude-code': { priority: 4, defaultTags: ['Claude Code', 'AI Agent', 'CLI'] },
-  other: { priority: 5, defaultTags: ['技术笔记', 'AI', 'Linux'] },
+  'harness-engineering': { priority: 0, defaultTags: ['AI Agent', 'Harness', 'Claude Code', '工程实践'] },
+  'ubuntu-gnome': { priority: 1, defaultTags: ['Ubuntu', 'Linux', 'GNOME', '开发环境'] },
+  'antigravity-advanced': { priority: 2, defaultTags: ['Antigravity', 'AI Agent', 'MCP', '工程实践'] },
+  antigravity: { priority: 3, defaultTags: ['Antigravity', 'Gemini', 'AI Agent', 'CLI'] },
+  'claude-code-advanced': { priority: 4, defaultTags: ['Claude Code', 'AI Agent', '工程实践'] },
+  'claude-code': { priority: 5, defaultTags: ['Claude Code', 'AI Agent', 'CLI'] },
+  other: { priority: 6, defaultTags: ['技术笔记', 'AI', 'Linux'] },
 };
 
 const NOTE_LABEL = {
@@ -320,7 +321,7 @@ function convertMarkdownForCnblogs(rawBody, { title, canonicalUrl, cover }) {
   const trackedHomeUrl = `${SITE_ORIGIN}/?utm_source=cnblogs&utm_medium=syndication`;
 
   headerLines.push(
-    `> 本文首发于 [小河马的博客](${trackedUrl})，完整系列目录与 7 语种版本请访问主站。`,
+    `> 本文首发于 [小河马的博客](${trackedUrl})，完整系列目录与 8 语种版本请访问主站。`,
     '',
   );
 
@@ -329,16 +330,20 @@ function convertMarkdownForCnblogs(rawBody, { title, canonicalUrl, cover }) {
     '---',
     '',
     `> **持续更新版原文与完整目录**：[${title}](${trackedUrl})`,
-    `> 主站持续维护本系列完整脚本配置、高频排坑速查与 7 语种对照，直达入口：[小河马的博客 · 专题导航](${trackedHomeUrl})。`,
+    `> 主站持续维护本系列完整脚本配置、高频排坑速查与 8 语种对照，直达入口：[小河马的博客 · 专题导航](${trackedHomeUrl})。`,
     '',
   ].join('\n');
 
   const finalBody = `${headerLines.join('\n')}${bodyCore}${footer}`;
 
-  const leftoverHexo = finalBody.match(/\{%\s*(?:note|endnote|mermaid|endmermaid)\b/);
+  const prose = finalBody
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/`[^`]+`/g, '');
+
+  const leftoverHexo = prose.match(/\{%\s*(?:note|endnote|mermaid|endmermaid)\b/);
   if (leftoverHexo) throw new Error(`Leftover Hexo tag found: ${leftoverHexo[0]}`);
 
-  const leftoverRelLink = finalBody.match(/\]\(\/(?:20\d{2}|img|categories|tags|about|archives)\//);
+  const leftoverRelLink = prose.match(/\]\(\/(?:20\d{2}|img|categories|tags|about|archives)\//);
   if (leftoverRelLink) throw new Error(`Leftover root-relative link found: ${leftoverRelLink[0]}`);
 
   return {
@@ -582,11 +587,30 @@ async function main() {
   const existingTitles = new Set();
   const existingCanonicals = new Set();
 
+  const extractOwnCanonicalUrls = (body) => {
+    const out = [];
+    const text = String(body || '');
+    // 1. Prefer URLs explicitly tagged with utm_source=cnblogs (only attached to the post's own canonical link)
+    const utmMatches = text.match(/https:\/\/hippo0913\.com\/\d{4}\/\d{2}\/\d{2}\/[^\s)"'>]*utm_source=cnblogs[^\s)"'>]*/g) || [];
+    if (utmMatches.length > 0) {
+      for (const u of utmMatches) out.push(normalizeUrl(u));
+      return out;
+    }
+    // 2. Fallback for legacy posts without UTM: check only attribution header/footer regions, never body cross-links
+    const regions = [text.slice(0, 400)];
+    const lastHr = text.lastIndexOf('\n---');
+    if (lastHr !== -1) regions.push(text.slice(lastHr));
+    for (const seg of regions) {
+      const matches = seg.match(/https:\/\/hippo0913\.com\/\d{4}\/\d{2}\/\d{2}\/[^\s)"'>]+/g) || [];
+      for (const u of matches) out.push(normalizeUrl(u));
+    }
+    return out;
+  };
+
   for (const rp of remotePosts) {
     if (rp.title) existingTitles.add(normalizeTitle(rp.title));
     if (rp.description) {
-      const urlMatches = rp.description.match(/https:\/\/hippo0913\.com\/\d{4}\/\d{2}\/\d{2}\/[^\s)"'>]+/g) || [];
-      for (const u of urlMatches) existingCanonicals.add(normalizeUrl(u));
+      for (const u of extractOwnCanonicalUrls(rp.description)) existingCanonicals.add(u);
     }
   }
 

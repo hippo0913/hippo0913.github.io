@@ -133,10 +133,21 @@ async function main() {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(15_000),
   });
   const text = await res.text();
   if (!res.ok) {
     throw new Error(`Feishu webhook HTTP ${res.status}: ${text}`);
+  }
+  let parsed = null;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    // non-JSON 2xx fallback
+  }
+  const code = parsed?.code ?? parsed?.StatusCode;
+  if (code !== undefined && code !== 0) {
+    throw new Error(`Feishu webhook business error code=${code}: ${parsed?.msg || text}`);
   }
   console.log(`[feishu-ci-alert] Sent failure alert for workflow="${workflow}" job="${job}"`);
 }

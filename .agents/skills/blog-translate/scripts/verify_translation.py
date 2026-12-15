@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mechanical quality gate for 6 target languages & strict bidirectional link isolation."""
+"""Mechanical quality gate for 7 target languages & strict bidirectional link isolation."""
 
 import argparse
 import re
@@ -34,9 +34,20 @@ JA_FORBIDDEN_SIMP = set(
 )
 
 FORBIDDEN_CROSS_LABELS_RE = re.compile(
-    r"\[[^\]]*\((?:ZH|Chinese|中文|中国語|중국어|Chino|Chinois)\)[^\]]*\]\(",
+    r"\[[^\]]*\((?:ZH|Chinese|中文|中国語|중국어|Chino|Chinois|Китайский|на китайском|Кит\.)\)[^\]]*\]\(",
     re.I,
 )
+
+
+def allowed_target_langs(fm: dict) -> set[str]:
+    raw = fm.get("translate_locales", "").strip()
+    if not raw:
+        return set(TARGET_LANGS)
+    if raw.lower() in ("none", "[]", "false"):
+        return set()
+    cleaned = raw.strip("[]")
+    langs = {tok.strip().strip("\"'").lower() for tok in cleaned.split(",") if tok.strip()}
+    return langs & set(TARGET_LANGS)
 
 
 def split_fm(text: str) -> tuple[dict, str]:
@@ -211,6 +222,8 @@ def verify_pair(zh_path: Path, lang: str) -> list[str]:
             errors.append(f"[{lang}] description still contains CJK: {desc!r}")
         elif lang == "zh-tw" and sum(1 for ch in desc if ch in STRICT_SIMP_ONLY) >= 2:
             errors.append(f"[zh-tw] description contains Simplified chars: {desc!r}")
+        elif lang == "ja" and sum(1 for ch in desc if ch in JA_FORBIDDEN_SIMP) >= 2:
+            errors.append(f"[ja] description contains Simplified chars: {desc!r}")
 
     # 2. Structural & code fidelity checks
     z = analyze_body(zh_body, "zh")
@@ -260,19 +273,62 @@ def verify_pair(zh_path: Path, lang: str) -> list[str]:
 
 def verify_lang(lang: str, explicit_sources: list[str], verify_all: bool) -> int:
     t_posts = REPO / f"source-{lang}" / "_posts"
-    targets: list[Path] = []
+    failed = 0
+
     if verify_all:
+        # Forward scan from Chinese source posts so missing translations NEVER bypass CI
+        expected_rels: set[Path] = set()
+        for zh_p in sorted(ZH_POSTS.rglob("*.md")):
+            rel_under_posts = zh_p.relative_to(ZH_POSTS)
+            try:
+                zh_fm, _ = split_fm(zh_p.read_text(encoding="utf-8"))
+            except Exception as exc:
+                failed += 1
+                print(f"FAIL [{lang}]: {zh_p.relative_to(REPO)}")
+                print(f"  - Cannot parse ZH front matter: {exc}")
+                continue
+            if lang not in allowed_target_langs(zh_fm):
+                continue
+            expected_rels.add(rel_under_posts)
+            errs = verify_pair(zh_p, lang)
+            rel = zh_p.relative_to(REPO)
+            if errs:
+                failed += 1
+                print(f"FAIL [{lang}]: {rel}")
+                for err in errs:
+                    print(f"  - {err}")
+            else:
+                print(f"PASS [{lang}]: {rel}")
+
+        # Reverse scan for orphan or disallowed translations
         if t_posts.is_dir():
             for tp in sorted(t_posts.rglob("*.md")):
-                rel = tp.relative_to(t_posts)
-                targets.append(ZH_POSTS / rel)
-    else:
-        for s in explicit_sources:
-            p = Path(s)
-            targets.append(p if p.is_absolute() else REPO / p)
+                rel_under_posts = tp.relative_to(t_posts)
+                if rel_under_posts not in expected_rels:
+                    failed += 1
+                    print(f"FAIL [{lang}]: {tp.relative_to(REPO)}")
+                    print(f"  - Orphan or locale-disallowed translation (no matching allowed ZH source)")
+        return failed
 
-    failed = 0
-    for zh_p in targets:
+    for s in explicit_sources:
+        p = Path(s)
+        zh_p = p if p.is_absolute() else REPO / p
+        if not zh_p.is_file():
+            failed += 1
+            print(f"FAIL [{lang}]: {s}")
+            print(f"  - Missing ZH source file: {zh_p}")
+            continue
+        zh_fm, _ = split_fm(zh_p.read_text(encoding="utf-8"))
+        rel_under_posts = zh_p.resolve().relative_to(ZH_POSTS.resolve())
+        t_path = t_posts / rel_under_posts
+        if lang not in allowed_target_langs(zh_fm):
+            if t_path.is_file():
+                failed += 1
+                print(f"FAIL [{lang}]: {t_path.relative_to(REPO)}")
+                print(f"  - Translation exists for locale excluded by translate_locales")
+            else:
+                print(f"SKIP [{lang}]: {zh_p.relative_to(REPO)} (excluded by translate_locales)")
+            continue
         errs = verify_pair(zh_p, lang)
         rel = zh_p.relative_to(REPO)
         if errs:
@@ -290,7 +346,7 @@ def main() -> int:
     ap.add_argument("sources", nargs="*", help="Chinese source post path(s) to verify")
     ap.add_argument("--lang", default="en", choices=TARGET_LANGS, help="Target language slug (default: en)")
     ap.add_argument("--all", action="store_true", help="Verify all existing translations for --lang")
-    ap.add_argument("--all-langs", action="store_true", help="Verify all existing translations across all 6 target languages")
+    ap.add_argument("--all-langs", action="store_true", help="Verify all translations across all 7 target languages")
     args = ap.parse_args()
 
     failed = 0

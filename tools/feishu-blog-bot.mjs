@@ -96,7 +96,7 @@ function formatStatsSummary() {
   ];
   const topInsight = Array.isArray(data.insights) && data.insights.length > 0 ? data.insights[data.insights.length - 1] : '';
   if (topInsight) {
-    lines.push('', `💡 当前头号机会：${topInsight}`);
+    lines.push('', `💡 运营洞察：${topInsight}`);
   }
   lines.push('', '完整图表看板：https://hippo0913.com/stats/');
   return lines.join('\n');
@@ -127,7 +127,8 @@ function formatExperimentsSummary() {
   if (posts.length > 0) {
     lines.push('', '最近自动发布的实测新文：');
     for (const p of posts.slice(0, 3)) {
-      lines.push(`- ${p.title}（${p.publishedAt}，审稿 ${p.reviewScore ?? '-'} 分）${p.url ? '\n  ' + p.url : ''}`);
+      const pubDate = p.publishedAt || p.date || '-';
+      lines.push(`- ${p.title}（${pubDate}，审稿 ${p.reviewScore ?? '-'} 分）${p.url ? '\n  ' + p.url : ''}`);
     }
   }
   lines.push('', '看板详情：https://hippo0913.com/stats/');
@@ -202,11 +203,26 @@ function runAgyPrompt(userMessage) {
       userMessage,
     ].join('\n');
 
+    // Acquire shared repo flock (.lock-repo) so Feishu bot edits never race systemd translate/stats/optimize
+    const repoLockFile = path.join(REPO, 'republish/automation/.lock-repo');
+    fs.mkdirSync(path.dirname(repoLockFile), { recursive: true });
     const child = spawn(
-      AGY_BIN,
-      ['--dangerously-skip-permissions', '--project', 'hippo0913-github-io', '--print-timeout', '15m', `--print=${prompt}`],
+      'flock',
+      [
+        '-w',
+        '1800',
+        repoLockFile,
+        AGY_BIN,
+        '--dangerously-skip-permissions',
+        '--project',
+        'hippo0913-github-io',
+        '--print-timeout',
+        '15m',
+        `--print=${prompt}`,
+      ],
       {
         cwd: REPO,
+        detached: true,
         env: { ...process.env, HOME: os.homedir() },
         stdio: ['ignore', 'pipe', 'pipe'],
       }
@@ -214,9 +230,22 @@ function runAgyPrompt(userMessage) {
 
     let stdout = '';
     let stderr = '';
+    let timedOut = false;
+    let killEscalationTimer = null;
     const timer = setTimeout(() => {
-      child.kill('SIGTERM');
-      reject(new Error('处理时间超过 18 分钟，已自动中止，请稍后再试或到电脑终端查看。'));
+      timedOut = true;
+      try {
+        process.kill(-child.pid, 'SIGTERM');
+      } catch {
+        child.kill('SIGTERM');
+      }
+      killEscalationTimer = setTimeout(() => {
+        try {
+          process.kill(-child.pid, 'SIGKILL');
+        } catch {
+          child.kill('SIGKILL');
+        }
+      }, 5000);
     }, AGY_TIMEOUT_MS);
 
     child.stdout.on('data', (chunk) => {
@@ -227,10 +256,16 @@ function runAgyPrompt(userMessage) {
     });
     child.on('error', (err) => {
       clearTimeout(timer);
+      if (killEscalationTimer) clearTimeout(killEscalationTimer);
       reject(err);
     });
     child.on('close', (code) => {
       clearTimeout(timer);
+      if (killEscalationTimer) clearTimeout(killEscalationTimer);
+      if (timedOut) {
+        reject(new Error('处理时间超过 18 分钟，已自动中止子进程组，请稍后再试或到电脑终端查看。'));
+        return;
+      }
       const reply = stdout.trim();
       if (code === 0 && reply) {
         resolve(reply);
@@ -334,14 +369,17 @@ async function handleIncomingMessage(client, data) {
         await replyFeishuText(client, messageId, safeReply);
       } catch (err) {
         log('ERROR', 'agy task failed:', err.message);
-        await replyFeishuText(client, messageId, `这次没处理成功：${err.message}`);
+        try {
+          await replyFeishuText(client, messageId, `这次没处理成功：${err.message}`);
+        } catch (replyErr) {
+          log('ERROR', 'failed to reply error message:', replyErr.message);
+        }
       } finally {
         pendingCount = Math.max(0, pendingCount - 1);
       }
     })
     .catch((err) => {
       log('ERROR', 'queue error:', err.message);
-      pendingCount = Math.max(0, pendingCount - 1);
     });
 }
 
@@ -366,6 +404,10 @@ async function main() {
     appSecret,
     domain: Lark.Domain.Feishu,
     loggerLevel: Lark.LoggerLevel.info,
+    onError: (err) => {
+      log('ERROR', 'Feishu WSClient terminal error, exiting for systemd restart:', err?.message || String(err));
+      process.exit(1);
+    },
   });
 
   log('INFO', `Starting Feishu WSClient for app ${appId}...`);

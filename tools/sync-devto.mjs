@@ -459,7 +459,7 @@ function extractInlineImageUrls(markdown) {
   const urls = new Set();
   const parts = markdown.split(/(```[\s\S]*?```)/g);
   for (let i = 0; i < parts.length; i += 2) {
-    for (const m of parts[i].matchAll(/!\[[^\n]*\]\((https?:\/\/[^)\s]+)\)/g)) {
+    for (const m of parts[i].matchAll(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/g)) {
       urls.add(m[1]);
     }
   }
@@ -555,6 +555,7 @@ async function checkUrl200(url) {
       method,
       redirect: 'follow',
       headers: { 'User-Agent': USER_AGENT },
+      signal: AbortSignal.timeout(20_000),
     });
     return res.status;
   };
@@ -584,21 +585,22 @@ function normUrl(u) {
 async function fetchExistingDevtoArticles(apiKey) {
   const all = [];
   let page = 1;
-  while (true) {
+  while (page <= 50) {
     const res = await fetch(`${DEVTO_API}/articles/me/all?per_page=1000&page=${page}`, {
       headers: {
         'api-key': apiKey,
         Accept: 'application/vnd.forem.api-v1+json',
         'User-Agent': USER_AGENT,
       },
+      signal: AbortSignal.timeout(30_000),
     });
     if (!res.ok) {
       const text = await res.text();
       throw new Error(`Dev.to GET /articles/me/all failed (${res.status}): ${text.slice(0, 300)}`);
     }
     const batch = await res.json();
+    if (!Array.isArray(batch) || batch.length === 0) break;
     all.push(...batch);
-    if (batch.length < 1000) break;
     page += 1;
   }
   return all;

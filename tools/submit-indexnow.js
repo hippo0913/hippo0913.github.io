@@ -33,7 +33,8 @@ function extractLocs(xml) {
 
 async function fetchText(url) {
   const res = await fetch(url, {
-    headers: { 'User-Agent': 'hippo0913-indexnow/1.0' }
+    headers: { 'User-Agent': 'hippo0913-indexnow/1.0' },
+    signal: AbortSignal.timeout(20_000),
   })
   if (!res.ok) {
     throw new Error(`GET ${url} failed: HTTP ${res.status}`)
@@ -111,7 +112,8 @@ async function main() {
     const res = await fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(20_000),
     })
     const body = await res.text().catch(() => '')
     console.log(`[indexnow] Batch ${Math.floor(i / MAX_URLS_PER_BATCH) + 1}: HTTP ${res.status} (${batch.length} URLs)${body ? ' - ' + body.slice(0, 200) : ''}`)

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15 10:29 CST",
+  "updatedAt": "2026-12-15 11:24 CST",
   "capturedAt": "2026-12-15T10:29:08+08:00",
   "periodLabel": "2026-11-17 ~ 2026-12-14",
   "overview": {
@@ -20,18 +20,19 @@
       "blog": 347,
       "zhihu": 3987,
       "juejin": 3066,
-      "cnblogs": 0
+      "cnblogs": 0,
+      "ithome": 0
     },
     "totalImpressions": 32192,
     "breakdownImpressions": {
       "gsc": 1119,
       "juejin": 31073
     },
-    "totalInteractions": 175,
+    "totalInteractions": 178,
     "breakdownInteractions": {
       "likes": 63,
       "collects": 107,
-      "comments": 5,
+      "comments": 8,
       "codeCopies": 0
     },
     "gscIndexed": 589,
@@ -39,13 +40,14 @@
     "gscAvgCtr": 0.8,
     "gscAvgPosition": 17.8,
     "bingHomepageIndexed": true,
-    "bingSiteExplorerIndexed": 0,
+    "bingSiteExplorerIndexed": 26,
     "totalPublishedAcrossPlatforms": 184,
     "activeUsers": 237,
     "sessions": 254,
     "externalSessions": 89,
     "referralSessions": 42,
     "organicSessions": 47,
+    "aiSessions": 0,
     "directSessions": 165,
     "externalShare": 35,
     "referralShare": 16.5
@@ -83,8 +85,8 @@
         "pct": 0
       },
       "totalInteractions": {
-        "diff": 1,
-        "pct": 0.6
+        "diff": 4,
+        "pct": 2.3
       },
       "totalPublished": {
         "diff": 3,
@@ -123,8 +125,8 @@
         "pct": 15.4
       },
       "totalInteractions": {
-        "diff": 94,
-        "pct": 116
+        "diff": 97,
+        "pct": 119.8
       },
       "totalPublished": {
         "diff": 122,
@@ -290,6 +292,7 @@
       "zhihuViews": 3987,
       "juejinViews": 3066,
       "cnblogsViews": 0,
+      "ithomeViews": 0,
       "activeUsers": 237,
       "sessions": 254,
       "referralSessions": 42,
@@ -299,10 +302,10 @@
       "gscAvgPosition": 17.8,
       "totalImpressions": 32192,
       "juejinImpressions": 31073,
-      "totalInteractions": 175,
+      "totalInteractions": 178,
       "collects": 107,
       "likes": 63,
-      "comments": 5,
+      "comments": 8,
       "codeCopies": 0,
       "totalPublished": 184,
       "githubStars": 0
@@ -1778,6 +1781,7 @@
     ],
     "events": {
       "code_copy": 0,
+      "read_depth": 103,
       "read_depth_50": 0,
       "read_depth_90": 0,
       "site_search": 0
@@ -2475,7 +2479,7 @@
       "status": "connected",
       "statusLabel": "已接入站长",
       "homepageIndexed": true,
-      "indexedPages": 0,
+      "indexedPages": 26,
       "sitemapsDiscoveredUrls": 783,
       "indexNowUrls": 701,
       "urlSubmissionCount": 16,
@@ -2687,7 +2691,7 @@
         }
       ],
       "ga4Sessions": 5,
-      "note": "已收录 首页 · 近 28 天 267 曝光",
+      "note": "已收录 26 · 近 28 天 267 曝光",
       "consoleUrl": "https://www.bing.com/webmasters/searchperformance?siteUrl=https%3A%2F%2Fhippo0913.com%2F"
     },
     "baidu": {
@@ -2798,7 +2802,7 @@
       "collects": 6,
       "comments": 1,
       "collectRate": 0,
-      "schedule": "每日 1 篇自动同步",
+      "schedule": "每日 2 篇自动同步",
       "latestTitle": "公式ドキュメント精読：CLI リファレンス",
       "latestUrl": "https://qiita.com/ohe009528/items/f078add37c16e004a01c",
       "highlight": "日文技术圈稳定同步中，持续积累日文外链"
@@ -2834,7 +2838,7 @@
       "collects": 0,
       "comments": 0,
       "collectRate": 0,
-      "schedule": "每日 1 篇自动同步",
+      "schedule": "每日 2 篇自动同步",
       "latestTitle": "精读官方文档：快速开始",
       "latestUrl": "https://www.cnblogs.com/hippo0913/p/23973560",
       "highlight": "中文百度/必应高权重入口，稳步收录中"
@@ -2899,7 +2903,7 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-15 10:29 CST",
+    "updatedAt": "2026-12-15 11:24 CST",
     "totals": {
       "repos": 4,
       "kitRepos": 3,
@@ -4183,7 +4187,7 @@
     {
       "slug": "claude-code-advanced-series-index",
       "title": "Claude Code 实战进阶 · 目录",
-      "series": "Claude Code 入门",
+      "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-advanced-series-index/",
       "status": "done",
@@ -4369,7 +4373,7 @@
     {
       "slug": "claude-code-faq-troubleshooting-cheatsheet",
       "title": "Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查",
-      "series": "Claude Code 入门",
+      "series": "AI 工具与架构",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/",
       "status": "done",
@@ -4503,7 +4507,7 @@
     {
       "slug": "dual-agent-ssot-agents-md-skills-mcp-architecture",
       "title": "一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构",
-      "series": "Claude Code 入门",
+      "series": "AI 工具与架构",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/",
       "status": "done",
@@ -4730,7 +4734,7 @@
     {
       "slug": "what-is-rag",
       "title": "一文搞懂 RAG：让 AI 拥有\"记忆外挂\"的技术原理",
-      "series": "Claude Code 入门",
+      "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/what-is-rag/",
       "status": "done",
@@ -4866,7 +4870,7 @@
     {
       "slug": "claude-code-hooks-guard-workflow",
       "title": "用 Hooks 保卫你的 Claude Code 工作流",
-      "series": "Claude Code 入门",
+      "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/21/ai-tools/claude-code-hooks-guard-workflow/",
       "status": "done",
@@ -4995,7 +4999,7 @@
     {
       "slug": "claude-code-custom-statusline",
       "title": "打造你的 Claude Code 状态栏：一个 Shell 脚本的诞生",
-      "series": "Claude Code 入门",
+      "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/17/ai-tools/claude-code-custom-statusline/",
       "status": "done",
@@ -5037,7 +5041,7 @@
     {
       "slug": "claude-code-real-project-blog-workflow",
       "title": "Claude Code 写博客的完整工作流：我就是这么管理 30+ 篇文章的",
-      "series": "Claude Code 入门",
+      "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-real-project-blog-workflow/",
       "status": "done",
@@ -5178,7 +5182,7 @@
     {
       "slug": "claude-code-pitfalls-context-management",
       "title": "上下文爆了怎么办：Claude Code 长任务生存指南",
-      "series": "Claude Code 入门",
+      "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-context-management/",
       "status": "done",
@@ -5310,7 +5314,7 @@
     {
       "slug": "claude-code-pitfalls-common-mistakes",
       "title": "Claude Code 翻车现场：那些让我抓狂的时刻",
-      "series": "Claude Code 入门",
+      "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-common-mistakes/",
       "status": "done",
@@ -5490,7 +5494,7 @@
     {
       "slug": "claude-code-pitfalls-claude-md-antipatterns",
       "title": "写好 CLAUDE.md 的 7 个反模式",
-      "series": "Claude Code 入门",
+      "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-claude-md-antipatterns/",
       "status": "pending",
@@ -5628,7 +5632,7 @@
     {
       "slug": "claude-code-mindset-trust",
       "title": "什么时候该信任 Claude Code，什么时候自己来",
-      "series": "Claude Code 入门",
+      "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-mindset-trust/",
       "status": "pending",
@@ -5672,7 +5676,7 @@
     {
       "slug": "claude-code-real-project-go-backend",
       "title": "用 Claude Code 从零搭建一个 Go 后端项目",
-      "series": "Claude Code 入门",
+      "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-real-project-go-backend/",
       "status": "pending",
@@ -5717,7 +5721,7 @@
     {
       "slug": "claude-code-mindset-daily-sop",
       "title": "Claude Code 日常 SOP：我的标准操作流程",
-      "series": "Claude Code 入门",
+      "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-mindset-daily-sop/",
       "status": "pending",
@@ -6126,7 +6130,7 @@
     {
       "slug": "claude-code-mindset-prompting",
       "title": "怎么给 Claude Code 下指令：Prompt 技巧实战",
-      "series": "Claude Code 入门",
+      "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-mindset-prompting/",
       "status": "pending",
@@ -6393,50 +6397,6 @@
       "collectRate": 0
     },
     {
-      "slug": "legal-and-compliance",
-      "title": "精读官方文档：法律和合规",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/02/ai-tools/official-docs/legal-and-compliance/",
-      "status": "pending",
-      "publishedAt": "",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 3,
-        "clicks": 0,
-        "bestPosition": 55,
-        "locales": [
-          "en"
-        ]
-      },
-      "totalViews": 0,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 3,
-      "collectRate": 0
-    },
-    {
       "slug": "troubleshooting",
       "title": "精读官方文档：故障排除",
       "series": "Claude Code 入门",
@@ -6472,6 +6432,50 @@
           "zh-CN",
           "ko",
           "zh-TW"
+        ]
+      },
+      "totalViews": 0,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 3,
+      "collectRate": 0
+    },
+    {
+      "slug": "legal-and-compliance",
+      "title": "精读官方文档：法律和合规",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/02/ai-tools/official-docs/legal-and-compliance/",
+      "status": "pending",
+      "publishedAt": "",
+      "zhihu": {
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 3,
+        "clicks": 0,
+        "bestPosition": 55,
+        "locales": [
+          "en"
         ]
       },
       "totalViews": 0,
@@ -6527,50 +6531,6 @@
       "collectRate": 0
     },
     {
-      "slug": "remote-control",
-      "title": "精读官方文档：Remote Control 远程控制",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/10/ai-tools/official-docs/remote-control/",
-      "status": "pending",
-      "publishedAt": "",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 2,
-        "clicks": 0,
-        "bestPosition": 23,
-        "locales": [
-          "zh-CN"
-        ]
-      },
-      "totalViews": 0,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 2,
-      "collectRate": 0
-    },
-    {
       "slug": "skills",
       "title": "精读官方文档：Agent Skills（技能扩展）",
       "series": "Claude Code 入门",
@@ -6602,6 +6562,50 @@
         "impressions": 2,
         "clicks": 0,
         "bestPosition": 24,
+        "locales": [
+          "zh-CN"
+        ]
+      },
+      "totalViews": 0,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 2,
+      "collectRate": 0
+    },
+    {
+      "slug": "remote-control",
+      "title": "精读官方文档：Remote Control 远程控制",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/10/ai-tools/official-docs/remote-control/",
+      "status": "pending",
+      "publishedAt": "",
+      "zhihu": {
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 2,
+        "clicks": 0,
+        "bestPosition": 23,
         "locales": [
           "zh-CN"
         ]
@@ -6704,50 +6708,6 @@
       "collectRate": 0
     },
     {
-      "slug": "claude-code-on-the-web",
-      "title": "精读官方文档：Claude Code 网页版",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/11/ai-tools/official-docs/claude-code-on-the-web/",
-      "status": "pending",
-      "publishedAt": "",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 1,
-        "clicks": 0,
-        "bestPosition": 10,
-        "locales": [
-          "en"
-        ]
-      },
-      "totalViews": 0,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 1,
-      "collectRate": 0
-    },
-    {
       "slug": "common-workflows",
       "title": "精读官方文档：常见工作流程",
       "series": "Claude Code 入门",
@@ -6825,6 +6785,50 @@
         "bestPosition": 8,
         "locales": [
           "ko"
+        ]
+      },
+      "totalViews": 0,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 1,
+      "collectRate": 0
+    },
+    {
+      "slug": "claude-code-on-the-web",
+      "title": "精读官方文档：Claude Code 网页版",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/11/ai-tools/official-docs/claude-code-on-the-web/",
+      "status": "pending",
+      "publishedAt": "",
+      "zhihu": {
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 1,
+        "clicks": 0,
+        "bestPosition": 10,
+        "locales": [
+          "en"
         ]
       },
       "totalViews": 0,

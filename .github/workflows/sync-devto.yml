@@ -1,16 +1,19 @@
 name: Sync Dev.to
 
+run-name: >-
+  Sync Dev.to (${{ github.event_name == 'schedule' && (github.event.schedule == '49 11 * * *' && 'lang=fr' || (github.event.schedule == '49 14 * * *' && 'lang=es' || 'lang=en')) || format('lang={0}{1}', inputs.lang || 'en', inputs.dry_run && ' dry-run' || '') }})
+
 on:
   schedule:
     # Daily multilingual slots (1 post per slot, off-peak minutes):
     # - 07:19 UTC (15:19 CST) -> English
     # - 11:49 UTC (19:49 CST / Paris noon) -> French
     # - 13:19 UTC (21:19 CST / US Eastern morning) -> English
-    # - 15:49 UTC (23:49 CST / Madrid afternoon & LatAm morning) -> Spanish
+    # - 14:49 UTC (22:49 CST / Madrid afternoon & LatAm morning, 71m before CST midnight) -> Spanish
     - cron: "19 7 * * *"
     - cron: "49 11 * * *"
     - cron: "19 13 * * *"
-    - cron: "49 15 * * *"
+    - cron: "49 14 * * *"
   workflow_dispatch:
     inputs:
       lang:
@@ -45,6 +48,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -56,12 +60,14 @@ jobs:
           node-version: "22"
 
       - name: Validate English / Spanish / French posts
+        timeout-minutes: 3
         run: |
           node tools/sync-devto.mjs --lang en --validate-all
           node tools/sync-devto.mjs --lang es --validate-all
           node tools/sync-devto.mjs --lang fr --validate-all
 
       - name: Publish next post(s) to Dev.to
+        timeout-minutes: 8
         env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
           EVENT_NAME: ${{ github.event_name }}
@@ -80,7 +86,7 @@ jobs:
           if [ "$EVENT_NAME" = "schedule" ]; then
             case "$SCHEDULE_CRON" in
               "49 11 * * *") LANG_CODE="fr" ;;
-              "49 15 * * *") LANG_CODE="es" ;;
+              "49 14 * * *") LANG_CODE="es" ;;
               *) LANG_CODE="en" ;;
             esac
           fi

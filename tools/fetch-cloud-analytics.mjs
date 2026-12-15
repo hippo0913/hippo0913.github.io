@@ -546,39 +546,52 @@ async function collectBing(apiKey, siteUrl, prevBing) {
   const clicks = dates.reduce((s, r) => s + r.clicks, 0);
   const avgCtr = impressions > 0 ? Number(((clicks / impressions) * 100).toFixed(1)) : 0;
 
-  const rawQueries = Array.isArray(queryRes?.d) ? queryRes.d : [];
-  const queryAgg = new Map();
-  for (const r of rawQueries) {
-    const q = String(r.Query || '').trim();
-    if (!q) continue;
-    const imp = Number(r.Impressions || 0);
-    const clk = Number(r.Clicks || 0);
-    const pos = Number(r.AvgImpressionPosition || 0);
-    const cur = queryAgg.get(q) || { query: q, clicks: 0, impressions: 0, weightedPos: 0 };
-    cur.clicks += clk;
-    cur.impressions += imp;
-    if (pos > 0) cur.weightedPos += pos * Math.max(1, imp);
-    queryAgg.set(q, cur);
-  }
-  const queries = Array.from(queryAgg.values())
-    .map(x => ({
-      query: x.query,
-      clicks: x.clicks,
-      impressions: x.impressions,
-      avgPosition: x.impressions > 0 ? Number((x.weightedPos / x.impressions).toFixed(1)) : 0,
-    }))
-    .sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks)
-    .slice(0, 30);
+  let queries = Array.isArray(prevBing?.queries) ? prevBing.queries : [];
+  let avgPosition = prevBing?.avgPosition ?? null;
 
-  let weightedPosSum = 0;
-  let weightedImpSum = 0;
-  for (const q of queries) {
-    if (q.avgPosition > 0 && q.impressions > 0) {
-      weightedPosSum += q.avgPosition * q.impressions;
-      weightedImpSum += q.impressions;
+  if (queryRes && Array.isArray(queryRes.d)) {
+    const rawQueries = queryRes.d;
+    const queryAgg = new Map();
+    for (const r of rawQueries) {
+      const q = String(r.Query || '').trim();
+      if (!q) continue;
+      // Filter to recent 28-day window matching GetRankAndTrafficStats when Date is present
+      if (r.Date) {
+        const qDate = parseBingDate(r.Date);
+        if (qDate && qDate < cutoff) continue;
+      }
+      const imp = Number(r.Impressions || 0);
+      const clk = Number(r.Clicks || 0);
+      const pos = Number(r.AvgImpressionPosition || 0);
+      const cur = queryAgg.get(q) || { query: q, clicks: 0, impressions: 0, weightedPos: 0, weightedImp: 0 };
+      cur.clicks += clk;
+      cur.impressions += imp;
+      if (pos > 0 && imp > 0) {
+        cur.weightedPos += pos * imp;
+        cur.weightedImp += imp;
+      }
+      queryAgg.set(q, cur);
     }
+    queries = Array.from(queryAgg.values())
+      .map(x => ({
+        query: x.query,
+        clicks: x.clicks,
+        impressions: x.impressions,
+        avgPosition: x.weightedImp > 0 ? Number((x.weightedPos / x.weightedImp).toFixed(1)) : 0,
+      }))
+      .sort((a, b) => b.impressions - a.impressions || b.clicks - a.clicks)
+      .slice(0, 30);
+
+    let weightedPosSum = 0;
+    let weightedImpSum = 0;
+    for (const q of queries) {
+      if (q.avgPosition > 0 && q.impressions > 0) {
+        weightedPosSum += q.avgPosition * q.impressions;
+        weightedImpSum += q.impressions;
+      }
+    }
+    avgPosition = weightedImpSum > 0 ? Number((weightedPosSum / weightedImpSum).toFixed(1)) : null;
   }
-  const avgPosition = weightedImpSum > 0 ? Number((weightedPosSum / weightedImpSum).toFixed(1)) : null;
 
   const feeds = Array.isArray(feedsRes?.d) ? feedsRes.d : [];
   const sitemapsSubmitted = feeds.length
@@ -629,7 +642,7 @@ async function collectCnblogs(token, prevList) {
     <param><value><string>${xmlEscape(DEFAULT_CNBLOGS_USER)}</string></value></param>
     <param><value><string>${xmlEscape(DEFAULT_CNBLOGS_USER)}</string></value></param>
     <param><value><string>${xmlEscape(token)}</string></value></param>
-    <param><value><int>100</int></value></param>
+    <param><value><int>500</int></value></param>
   </params>
 </methodCall>`;
 
@@ -733,6 +746,7 @@ async function collectYandex(token, domain, prevYandex) {
 
   const dateFrom = cstDateOffset(-28);
   const dateTo = cstDateOffset(-1);
+  let historyOk = false;
   let impressions = 0;
   let clicks = 0;
   let avgPosition = null;
@@ -780,6 +794,7 @@ async function collectYandex(token, domain, prevYandex) {
     if (validPos.length > 0) {
       avgPosition = Math.round((validPos.reduce((a, b) => a + b, 0) / validPos.length) * 10) / 10;
     }
+    historyOk = true;
   } catch (err) {
     console.warn(`[cloud-stats] WARN yandex search-queries history unavailable: ${err.message}`);
   }
@@ -805,10 +820,12 @@ async function collectYandex(token, domain, prevYandex) {
     indexedPages,
     excludedPages,
     sqi,
-    impressions: Math.round(impressions),
-    clicks: Math.round(clicks),
-    avgPosition,
-    dates: Array.from(datesMap.values()).sort((a, b) => a.date.localeCompare(b.date)),
+    impressions: historyOk ? Math.round(impressions) : (prevYandex?.impressions ?? null),
+    clicks: historyOk ? Math.round(clicks) : (prevYandex?.clicks ?? null),
+    avgPosition: historyOk ? avgPosition : (prevYandex?.avgPosition ?? null),
+    dates: historyOk
+      ? Array.from(datesMap.values()).sort((a, b) => a.date.localeCompare(b.date))
+      : (prevYandex?.dates || []),
     updatedAt: nowCstIso(),
   };
 }

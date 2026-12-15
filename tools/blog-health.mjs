@@ -46,7 +46,7 @@ const CLOUD_WORKFLOWS = [
   { file: 'sync-qiita.yml', label: 'Qiita (JA)', deadlinesCst: [9.25, 20.25] },
   { file: 'sync-zenn.yml', label: 'Zenn (JA)', deadlinesCst: [11.75] },
   { file: 'sync-cnblogs.yml', label: 'CNBlogs (CN)', deadlinesCst: [11.25, 21.75] },
-  { file: 'sync-devto.yml', label: 'Dev.to (EN/FR/ES)', deadlinesCst: [16.25, 20.75, 22.25, 23.92] },
+  { file: 'sync-devto.yml', label: 'Dev.to (EN/FR/ES)', deadlinesCst: [16.25, 20.75, 22.25, 23.75] },
   { file: 'sync-stats.yml', label: 'Stats (Cloud)', deadlinesCst: [23.75] },
 ];
 
@@ -104,9 +104,10 @@ function tryExec(bin, args, timeout = 15_000) {
     });
     return { ok: true, stdout };
   } catch (err) {
+    const detail = (err?.stderr && String(err.stderr).trim()) || (err?.stdout && String(err.stdout).trim()) || err.message;
     return {
       ok: false,
-      error: err?.stderr ? String(err.stderr).trim() : err.message,
+      error: detail,
     };
   }
 }
@@ -195,7 +196,9 @@ function checkLocalTimers(todayStr) {
 
   const timers = SYSTEMD_TIMERS.map((t) => {
     let matchedLine = timerLines.find((l) => l.includes(t.unit)) || null;
-    if (t.isService && systemdAvailable) {
+    if (t.unit === 'hippo-blog-indexing.timer' && fs.existsSync(path.join(autoDir, '.indexing-done'))) {
+      matchedLine = 'done (retired)';
+    } else if (t.isService && systemdAvailable) {
       const svcRes = tryExec('systemctl', ['--user', 'is-active', t.unit], 3000);
       matchedLine = svcRes.ok ? svcRes.stdout.trim() : (svcRes.error || 'inactive');
     }
@@ -293,7 +296,7 @@ function checkLatestIndexingLog() {
   const latestFile = logs[logs.length - 1];
   const content = fs.readFileSync(path.join(logDir, latestFile), 'utf8');
   const gscIndexed = content.match(/(?:已编入索引|Indexed)[^\d]{0,15}(\d+)/i)?.[1] || null;
-  const bingOk = /Indexed successfully|已成功编入索引/i.test(content);
+  const bingOk = /Indexed successfully|已成功编入索引|Bing Webmaster Tools\s*\|\s*已收录|Indexed URLs[：:\s]*[1-9]\d*/i.test(content);
   const finishedOk = /exit code 0/i.test(content);
   return {
     available: true,

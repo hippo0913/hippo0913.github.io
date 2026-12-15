@@ -92,7 +92,7 @@ function startStaticServer(rootDir) {
       } catch (_) {}
       const rel = decoded.replace(/^\/+/, '')
       let filePath = path.join(rootDir, rel)
-      if (!filePath.startsWith(rootDir)) {
+      if (filePath !== rootDir && !filePath.startsWith(rootDir + path.sep)) {
         res.writeHead(403)
         res.end('Forbidden')
         return
@@ -228,47 +228,52 @@ async function main() {
   const { mode, origin: argOrigin } = parseArgs(process.argv.slice(2))
   let serverObj = null
   let origin = argOrigin
-  if (mode === 'local') {
-    serverObj = await startStaticServer(PUBLIC_DIR)
-    origin = serverObj.origin
-  }
-  console.log(`[verify-site] Auditing ${LOCALES.length * PAGES.length} pages via headless Chrome (${mode}: ${origin})`)
-
-  const { proc, wsUrl, userDir } = await startChrome()
-  const cdp = new CDP(wsUrl)
-  await cdp.ready
-  await cdp.send('Page.enable')
-  await cdp.send('Runtime.enable')
-  await cdp.send('Network.enable')
-
-  let consoleErrors = []
-  let pageErrors = []
-  let badStatuses = []
-
-  cdp.on('Runtime.consoleAPICalled', p => {
-    if (p.type === 'error') {
-      const txt = p.args.map(a => a.value ?? a.description ?? '').join(' ')
-      if (!/vercount|giscus|busuanzi|googletagmanager|google-analytics/i.test(txt)) {
-        consoleErrors.push(txt)
-      }
-    }
-  })
-  cdp.on('Runtime.exceptionThrown', p => {
-    pageErrors.push(p.exceptionDetails?.exception?.description || p.exceptionDetails?.text || 'exception')
-  })
-  cdp.on('Network.responseReceived', p => {
-    if (p.response.status >= 400) {
-      const u = p.response.url || ''
-      if (u.startsWith(origin) || (!/vercount|giscus|busuanzi|fonts\.googleapis|googletagmanager|google-analytics/i.test(u) && mode === 'remote')) {
-        badStatuses.push(`${p.response.status} ${u}`)
-      }
-    }
-  })
-
+  let proc = null
+  let userDir = null
+  let cdp = null
   const issues = []
   const tStart = Date.now()
 
   try {
+    if (mode === 'local') {
+      serverObj = await startStaticServer(PUBLIC_DIR)
+      origin = serverObj.origin
+    }
+    console.log(`[verify-site] Auditing ${LOCALES.length * PAGES.length} pages via headless Chrome (${mode}: ${origin})`)
+
+    const started = await startChrome()
+    proc = started.proc
+    userDir = started.userDir
+    cdp = new CDP(started.wsUrl)
+    await cdp.ready
+    await cdp.send('Page.enable')
+    await cdp.send('Runtime.enable')
+    await cdp.send('Network.enable')
+
+    let consoleErrors = []
+    let pageErrors = []
+    let badStatuses = []
+
+    cdp.on('Runtime.consoleAPICalled', p => {
+      if (p.type === 'error') {
+        const txt = p.args.map(a => a.value ?? a.description ?? '').join(' ')
+        if (!/vercount|giscus|busuanzi|googletagmanager|google-analytics/i.test(txt)) {
+          consoleErrors.push(txt)
+        }
+      }
+    })
+    cdp.on('Runtime.exceptionThrown', p => {
+      pageErrors.push(p.exceptionDetails?.exception?.description || p.exceptionDetails?.text || 'exception')
+    })
+    cdp.on('Network.responseReceived', p => {
+      if (p.response.status >= 400) {
+        const u = p.response.url || ''
+        if (u.startsWith(origin) || !/vercount|giscus|busuanzi|fonts\.googleapis|googletagmanager|google-analytics/i.test(u)) {
+          badStatuses.push(`${p.response.status} ${u}`)
+        }
+      }
+    })
+
     for (const loc of LOCALES) {
       for (const pg of PAGES) {
         const url = `${origin}${loc.prefix}${pg.path}`
@@ -277,10 +282,11 @@ async function main() {
         badStatuses = []
 
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false })
+        let didLoad = false
         const loaded = new Promise(resolve => {
-          cdp.listeners.set('Page.loadEventFired', [() => resolve()])
+          cdp.listeners.set('Page.loadEventFired', [() => { didLoad = true; resolve() }])
         })
-        await cdp.send('Page.navigate', { url })
+        const navRes = await cdp.send('Page.navigate', { url })
         await Promise.race([loaded, sleep(15000)])
         await sleep(mode === 'local' ? 400 : 900)
 
@@ -411,7 +417,15 @@ async function main() {
           const nav = document.getElementById('nav');
           const menus = nav ? Array.from(nav.querySelectorAll('#menus .menus_item')) : [];
           const tops = new Set(menus.map(m => Math.round(m.getBoundingClientRect().top)));
-          return { overflow: document.documentElement.scrollWidth - window.innerWidth, navWrapped1280: tops.size > 1 };
+          let navOverlap1280 = false;
+          const blogInfo = nav ? nav.querySelector('#blog-info') : null;
+          const menusEl = nav ? nav.querySelector('#menus') : null;
+          if (blogInfo && menusEl) {
+            const br = blogInfo.getBoundingClientRect();
+            const mr = menusEl.getBoundingClientRect();
+            if (br.right > mr.left + 2 && Math.abs(br.top - mr.top) < 30) navOverlap1280 = true;
+          }
+          return { overflow: document.documentElement.scrollWidth - window.innerWidth, navWrapped1280: tops.size > 1, navOverlap1280 };
         })()`)
 
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true })
@@ -419,6 +433,8 @@ async function main() {
         const overflowMobile = await cdp.eval('document.documentElement.scrollWidth - window.innerWidth')
 
         const pageProblems = []
+        if (navRes?.errorText) pageProblems.push(`navError=${navRes.errorText}`)
+        if (!didLoad) pageProblems.push('loadTimeout>15s')
         if (consoleErrors.length) pageProblems.push(`consoleErrors=${JSON.stringify(consoleErrors)}`)
         if (pageErrors.length) pageProblems.push(`pageErrors=${JSON.stringify(pageErrors)}`)
         if (badStatuses.length) pageProblems.push(`httpErrors=${JSON.stringify(badStatuses)}`)
@@ -429,6 +445,7 @@ async function main() {
         if (audit.navWrapped) pageProblems.push('navWrapped@1440')
         if (d1280.navWrapped1280) pageProblems.push('navWrapped@1280')
         if (audit.navOverlap) pageProblems.push('navOverlap@1440')
+        if (d1280.navOverlap1280) pageProblems.push('navOverlap@1280')
         if (audit.codeFiguresCount > 0 && audit.highlightToolsCount !== audit.codeFiguresCount) {
           pageProblems.push(`highlightTools=${audit.highlightToolsCount}/${audit.codeFiguresCount}`)
         }
@@ -443,13 +460,18 @@ async function main() {
           pageProblems.push('asideWordBreak=break-all')
         }
 
-        const expectEn = !['zh', 'zh-tw'].includes(loc.code)
+        const expectedLocalizedImg = (relImg) => {
+          if (['zh', 'zh-tw'].includes(loc.code)) return `/img/${relImg}`
+          const nativePath = path.join(REPO_ROOT, 'source', 'img', loc.code, relImg)
+          if (fs.existsSync(nativePath)) return `/img/${loc.code}/${relImg}`
+          return `/img/en/${relImg}`
+        }
         if (pg.name === 'post_06_imgs') {
-          const wantTypora = expectEn ? '/img/en/ubuntu-gnome/06-devtools-typora-mocha.webp' : '/img/ubuntu-gnome/06-devtools-typora-mocha.webp'
+          const wantTypora = expectedLocalizedImg('ubuntu-gnome/06-devtools-typora-mocha.webp')
           if (!audit.imgSrcs.includes(wantTypora)) pageProblems.push(`missingLocalizedImg=${wantTypora}`)
         }
         if (pg.name === 'post_01_arch') {
-          const wantArch = expectEn ? '/img/en/antigravity/01-ecosystem-architecture.webp' : '/img/antigravity/01-ecosystem-architecture.webp'
+          const wantArch = expectedLocalizedImg('antigravity/01-ecosystem-architecture.webp')
           if (!audit.imgSrcs.includes(wantArch)) pageProblems.push(`missingLocalizedImg=${wantArch}`)
         }
 
@@ -459,10 +481,12 @@ async function main() {
       }
     }
   } finally {
-    cdp.close()
-    proc.kill('SIGTERM')
+    if (cdp) cdp.close()
+    if (proc) proc.kill('SIGTERM')
     await sleep(500)
-    try { fs.rmSync(userDir, { recursive: true, force: true }) } catch (_) {}
+    if (userDir) {
+      try { fs.rmSync(userDir, { recursive: true, force: true }) } catch (_) {}
+    }
     if (serverObj) serverObj.server.close()
   }
 

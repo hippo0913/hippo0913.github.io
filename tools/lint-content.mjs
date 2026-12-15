@@ -476,7 +476,7 @@ function main() {
     for (const r of all) {
       if (r.issues.length === 0) continue;
       const hasErr = r.issues.some((i) => i.level === 'ERROR');
-      if (fileArgs.length > 0 || hasErr || r.issues.length >= 2) {
+      if (strict || fileArgs.length > 0 || hasErr || r.issues.length >= 2) {
         console.log(`\n${r.relPath}`);
         for (const iss of r.issues) {
           console.log(`  [${iss.level}] ${iss.rule}: ${iss.msg}`);

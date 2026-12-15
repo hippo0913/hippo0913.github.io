@@ -83,6 +83,7 @@ function prioritizeUrls(entries) {
     filtered.push(item)
   }
 
+  if (filtered.length === 0) return []
   const homepage = `${SITE_ORIGIN}/`
   const rest = filtered.filter(x => x.loc !== homepage)
 
@@ -109,7 +110,8 @@ function applyDailyRotation(urls, sliceSize) {
 
 async function fetchText(url) {
   const res = await fetch(url, {
-    headers: { 'User-Agent': 'hippo0913-baidu-push/1.0' }
+    headers: { 'User-Agent': 'hippo0913-baidu-push/1.0' },
+    signal: AbortSignal.timeout(20_000),
   })
   if (!res.ok) {
     throw new Error(`GET ${url} failed: HTTP ${res.status}`)
@@ -136,7 +138,8 @@ async function pushBatch(endpoint, batch) {
   const res = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-    body: batch.join('\n')
+    body: batch.join('\n'),
+    signal: AbortSignal.timeout(20_000),
   })
   const rawBody = await res.text().catch(() => '')
   let parsed = null

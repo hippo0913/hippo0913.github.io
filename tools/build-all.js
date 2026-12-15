@@ -37,6 +37,16 @@ function runHexo(args) {
     cwd: REPO_ROOT,
     stdio: 'inherit'
   })
+  if (res.error) {
+    console.error(`[build-all] Failed to spawn hexo: ${res.error.message}`)
+    cleanTemp()
+    process.exit(1)
+  }
+  if (res.signal) {
+    console.error(`[build-all] hexo terminated by signal ${res.signal}`)
+    cleanTemp()
+    process.exit(1)
+  }
   if (res.status !== 0) {
     cleanTemp()
     process.exit(res.status || 1)
@@ -265,6 +275,15 @@ function optimizePublicOutput(targets) {
 
 function main() {
   const { langs, cleanOnly } = parseArgs(process.argv.slice(2))
+  if (langs) {
+    const unknown = langs.filter(
+      token => !LOCALES.some(l => l.slug.toLowerCase() === token || l.code.toLowerCase() === token)
+    )
+    if (unknown.length > 0) {
+      console.error(`[build-all] Unknown locale(s) in --lang: ${unknown.join(', ')}`)
+      process.exit(2)
+    }
+  }
   const targets = langs
     ? LOCALES.filter(l => langs.includes(l.slug.toLowerCase()) || langs.includes(l.code.toLowerCase()))
     : LOCALES
@@ -275,9 +294,25 @@ function main() {
   }
 
   const startAll = Date.now()
+  if (cleanOnly && !langs) {
+    cleanTemp()
+    const publicDir = path.join(REPO_ROOT, 'public')
+    if (fs.existsSync(publicDir)) fs.rmSync(publicDir, { recursive: true, force: true })
+    const totalSec = ((Date.now() - startAll) / 1000).toFixed(2)
+    console.log(`\n[build-all] Cleaned public/ and temp db in ${totalSec}s.`)
+    return
+  }
+
   if (!cleanOnly) {
-    const llmsRes = generateLlmsFiles()
-    console.log(`[build-all] Synced source/llms.txt & source/llms-full.txt (${llmsRes.postCount} posts/locale, ${llmsRes.totalPages} pages).`)
+    if (!langs) {
+      // Remove stale build artifacts before full build so zero-broken-link checks cannot hit old files
+      const publicDir = path.join(REPO_ROOT, 'public')
+      if (fs.existsSync(publicDir)) fs.rmSync(publicDir, { recursive: true, force: true })
+    }
+    if (!langs || targets.some(t => t.isDefault)) {
+      const llmsRes = generateLlmsFiles()
+      console.log(`[build-all] Synced source/llms.txt & source/llms-full.txt (${llmsRes.postCount} posts/locale, ${llmsRes.totalPages} pages).`)
+    }
   }
   for (const loc of targets) {
     cleanTemp()

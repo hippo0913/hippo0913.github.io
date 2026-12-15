@@ -11,6 +11,12 @@ const EN_POSTS_DIR = path.join(REPO_ROOT, 'source-en', '_posts')
 
 const SERIES_ORDER = [
   {
+    key: 'harness-engineering',
+    name: 'Agent Harness Engineering Notes',
+    indexSlug: 'ai-tools/harness-engineering/harness-engineering-series-index',
+    summary: 'End-to-end engineering handbook for building, running, evaluating, and hardening AI coding agent harnesses (Hooks, Skills, MCP, evals, and production field lessons).'
+  },
+  {
     key: 'antigravity-advanced',
     name: 'Google Antigravity (AGY) Engineering in Practice',
     indexSlug: 'antigravity/antigravity-advanced-series-index',
@@ -95,6 +101,7 @@ function parseFrontMatter(text) {
 
 function inferSeriesKey(relNoExt, fmSeries) {
   if (fmSeries && SERIES_ORDER.some(s => s.key === fmSeries)) return fmSeries
+  if (relNoExt.startsWith('ai-tools/harness-engineering/')) return 'harness-engineering'
   if (relNoExt.startsWith('linux-tools/')) return 'ubuntu-gnome'
   if (relNoExt.startsWith('antigravity/adv-') || relNoExt === 'antigravity/antigravity-advanced-series-index') {
     return 'antigravity-advanced'
@@ -133,7 +140,7 @@ function loadPosts() {
       enTitle: enFm.title || zhFm.title || relNoExt,
       enDesc: (enFm.description || zhFm.description || '').trim(),
       zhUrl,
-      enUrl: enUrl || zhUrl
+      enUrl
     })
   }
   return posts
@@ -155,11 +162,11 @@ function generateLlmsFiles() {
   const localeCount = LOCALES.length
   const totalPages = countAllLocalizedPages()
 
-  // Count non-index articles per series for accurate part counts
+  // Count non-index English-available articles per series so counts match the linked /en/ series index
   const seriesCounts = new Map()
   for (const s of SERIES_ORDER) seriesCounts.set(s.key, 0)
   for (const p of posts) {
-    if (seriesCounts.has(p.seriesKey) && !p.relNoExt.endsWith('-series-index')) {
+    if (seriesCounts.has(p.seriesKey) && !p.relNoExt.endsWith('-series-index') && p.enUrl) {
       seriesCounts.set(p.seriesKey, seriesCounts.get(p.seriesKey) + 1)
     }
   }
@@ -186,7 +193,7 @@ function generateLlmsFiles() {
     const idxPost = byRel.get(s.indexSlug)
     const count = seriesCounts.get(s.key) || 0
     if (idxPost) {
-      llmsLines.push(`- [${s.name} (${count} Parts)](${idxPost.enUrl}): ${s.summary}`)
+      llmsLines.push(`- [${s.name} (${count} Parts)](${idxPost.enUrl || idxPost.zhUrl}): ${s.summary}`)
     }
   }
 
@@ -194,7 +201,7 @@ function generateLlmsFiles() {
   for (const relNoExt of FLAGSHIP_REL_PATHS) {
     const p = byRel.get(relNoExt)
     if (!p) continue
-    llmsLines.push(`- [${p.enTitle}](${p.enUrl}): ${p.enDesc}`)
+    llmsLines.push(`- [${p.enTitle}](${p.enUrl || p.zhUrl}): ${p.enDesc}`)
   }
 
   llmsLines.push(
@@ -242,8 +249,10 @@ function generateLlmsFiles() {
     fullLines.push(`## ${g.title} (${list.length})`, '')
     for (const p of list) {
       fullLines.push(`- **${p.enTitle}** (${p.date})`)
-      fullLines.push(`  - EN: ${p.enUrl}`)
-      fullLines.push(`  - ZH: ${p.zhUrl} — ${p.zhTitle}`)
+      if (p.enUrl) {
+        fullLines.push(`  - EN: ${p.enUrl}`)
+      }
+      fullLines.push(`  - ZH${p.enUrl ? '' : ' (Chinese-only)'}: ${p.zhUrl} — ${p.zhTitle}`)
       if (p.enDesc) fullLines.push(`  - Summary: ${p.enDesc}`)
     }
     fullLines.push('')

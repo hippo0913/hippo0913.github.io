@@ -550,12 +550,12 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     html = html.replace(postLinkRe, (match, targetRel, inner) => (curRoutes.has(targetRel) ? match : inner))
   }
 
-  // 1b. 全 7 语种识别文末“系列导航”标题，自动打标卡片样式 class 并隐藏右侧 TOC 条目
+  // 1b. 全 8 语种识别文末“系列导航”标题，自动打标卡片样式 class 并隐藏右侧 TOC 条目
   const seriesNavHeadingRe = /<h2(\s+id="([^"]+)")([^>]*)>([\s\S]*?)<\/h2>/gi
   let seriesNavId = null
   html = html.replace(seriesNavHeadingRe, (match, idAttr, idVal, restAttrs, inner) => {
     const plain = inner.replace(/<[^>]+>/g, '').trim()
-    if (/^(系列导航|系列導覽|系列導航|Series Navigation|シリーズナビゲーション|連載ナビゲーション|シリーズ案内|シリーズ一覧|시리즈 내비게이션|시리즈 탐색|시리즈 안내|Navegación (?:de|en) la serie|Navigation (?:de|dans) la série)$/i.test(plain)) {
+    if (/^(系列导航|系列導覽|系列導航|Series Navigation|シリーズナビゲーション|連載ナビゲーション|シリーズ案内|シリーズ一覧|시리즈 내비게이션|시리즈 탐색|시리즈 안내|Navegación (?:de|en) la serie|Navigation (?:de|dans) la série|Навигация по серии|Оглавление серии)$/i.test(plain)) {
       seriesNavId = idVal
       if (/class="/i.test(restAttrs)) {
         return `<h2${idAttr}${restAttrs.replace(/class="/i, 'class="series-nav-heading ')}>${inner}</h2>`
@@ -612,9 +612,22 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     const availLocales = LOCALES.filter(loc => routeSets[loc.code] && routeSets[loc.code].has(relRoute))
 
     if (availLocales.length >= 2) {
+      const ogLocaleByCode = {
+        'zh-CN': 'zh_CN',
+        en: 'en_US',
+        ja: 'ja_JP',
+        ko: 'ko_KR',
+        'zh-TW': 'zh_TW',
+        es: 'es_ES',
+        fr: 'fr_FR',
+        ru: 'ru_RU',
+      }
       for (const loc of availLocales) {
         const absUrl = `${SITE_ORIGIN}${buildLocalizedHref(loc, relRoute)}`
         headParts.push(`<link rel="alternate" hreflang="${loc.hreflang}" href="${absUrl}">`)
+        if (loc.code !== curLoc.code && ogLocaleByCode[loc.code]) {
+          headParts.push(`<meta property="og:locale:alternate" content="${ogLocaleByCode[loc.code]}">`)
+        }
       }
       const xDefaultLoc = LOCALE_BY_CODE['zh-CN']
       headParts.push(`<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${buildLocalizedHref(xDefaultLoc, relRoute)}">`)

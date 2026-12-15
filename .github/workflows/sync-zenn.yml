@@ -32,6 +32,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: write
     steps:
@@ -54,6 +55,7 @@ jobs:
         run: node tools/sync-zenn.mjs --validate-all
 
       - name: Generate next Zenn article(s)
+        timeout-minutes: 8
         env:
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
           INPUT_LIMIT: ${{ inputs.limit }}
@@ -84,6 +86,7 @@ jobs:
           fi
           git add articles/ README.md
           git commit -m "chore(zenn): release or retry scheduled Japanese article(s)"
+          git pull --rebase origin zenn
           git push origin zenn
 
       - name: Notify Feishu on Failure

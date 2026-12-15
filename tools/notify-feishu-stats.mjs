@@ -157,19 +157,23 @@ function buildCard(data, cloudSummary) {
     { label: '知乎', ms: zhMs, raw: freshness.zhihuCapturedAt },
     { label: '掘金', ms: jjMs, raw: freshness.juejinCapturedAt },
   ];
+  const missingTsItems = localChecks.filter(c => c.ms == null).map(c => c.label);
+  if (missingTsItems.length > 0) {
+    staleAlerts.push(`${missingTsItems.join('/')}缺少本机采集时间戳，请确认每日 22:45 stats 任务正常运行`);
+  }
   const staleItems = localChecks
     .filter(c => c.ms != null && (nowMs - c.ms) / 3600000 > LOCAL_STALE_THRESHOLD_HOURS)
     .map(c => ({
       label: c.label,
+      ms: c.ms,
       days: Math.floor((nowMs - c.ms) / 86400000),
       hours: Math.round((nowMs - c.ms) / 3600000),
       date: String(c.raw || '').slice(0, 10),
     }));
   if (staleItems.length > 0) {
     const names = staleItems.map(x => x.label).join('/');
-    const maxDays = Math.max(...staleItems.map(x => x.days));
-    const oldestDate = staleItems[0].date || '-';
-    staleAlerts.push(`${names}本机数据已超过 ${maxDays >= 2 ? `${maxDays} 天` : `${staleItems[0].hours} 小时`}未更新（上次 ${oldestDate}），请检查桌面解锁与 Chrome 登录态`);
+    const oldest = staleItems.reduce((a, b) => (a.ms <= b.ms ? a : b));
+    staleAlerts.push(`${names}本机数据已超过 ${oldest.days >= 2 ? `${oldest.days} 天` : `${oldest.hours} 小时`}未更新（上次 ${oldest.date || '-'}），请检查桌面解锁与 Chrome 登录态`);
   }
 
   const hasWarning = cloudFailed.length > 0 || staleAlerts.length > 0;
@@ -396,10 +400,12 @@ function buildCard(data, cloudSummary) {
       nextFutureGate = { ...gate, left };
     }
   }
+  const nextExpDue = sortedDueDates.find(d => (diffDaysYmd(d, today) ?? -1) > 3);
+  const expHint = nextExpDue ? `下批实验解封 ${nextExpDue}（${observingByDue.get(nextExpDue).length} 篇）` : '';
   if (nextFutureGate) {
-    const nextExpDue = sortedDueDates.find(d => (diffDaysYmd(d, today) ?? -1) > 3);
-    const expHint = nextExpDue ? ` ｜ 下批实验解封 ${nextExpDue}（${observingByDue.get(nextExpDue).length} 篇）` : '';
-    todoLines.push(`• **下个节点**：${nextFutureGate.date}（${nextFutureGate.left} 天后）${escapeMd(truncate(nextFutureGate.title, 34))}${expHint}`);
+    todoLines.push(`• **下个节点**：${nextFutureGate.date}（${nextFutureGate.left} 天后）${escapeMd(truncate(nextFutureGate.title, 34))}${expHint ? ` ｜ ${expHint}` : ''}`);
+  } else if (expHint) {
+    todoLines.push(`• **下个节点**：${expHint}`);
   }
 
   if (todoLines.length > 0) {
@@ -501,6 +507,7 @@ async function main() {
     method: 'POST',
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
     body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(15_000),
   });
 
   const text = await res.text();

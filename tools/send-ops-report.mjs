@@ -38,13 +38,19 @@ function parseArgs(argv) {
     reason: '',
     logPath: '',
   };
-  for (const arg of argv) {
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
     if (arg === '--dry-run') opts.dryRun = true;
     else if (arg === '--failure') opts.failure = true;
     else if (arg.startsWith('--reason=')) opts.reason = arg.slice(9).trim();
+    else if (arg === '--reason' && i + 1 < argv.length) opts.reason = argv[++i].trim();
     else if (arg.startsWith('--log=')) opts.logPath = arg.slice(6).trim();
-    else if (arg.startsWith('--only=')) {
-      opts.only = new Set(arg.slice(7).split(',').map((s) => s.trim()).filter(Boolean));
+    else if (arg === '--log' && i + 1 < argv.length) opts.logPath = argv[++i].trim();
+    else if (arg.startsWith('--only=') || (arg === '--only' && i + 1 < argv.length)) {
+      const raw = arg.startsWith('--only=') ? arg.slice(7) : argv[++i];
+      const parsed = raw.split(',').map((s) => s.trim()).filter(Boolean);
+      if (parsed.length === 0) throw new Error('Invalid empty --only channel list');
+      opts.only = new Set(parsed);
     }
   }
   return opts;
@@ -64,7 +70,7 @@ function escapeHtml(s) {
 
 function formatLocale(loc) {
   const map = {
-    'zh-CN': '中文',
+    'zh-cn': '中文',
     en: '英文',
     es: '西语',
     ja: '日语',
@@ -73,15 +79,25 @@ function formatLocale(loc) {
     fr: '法语',
     ru: '俄语',
   };
-  return map[loc] || loc;
+  return map[String(loc || '').toLowerCase()] || loc;
+}
+
+function todayCstDate() {
+  return new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(new Date());
 }
 
 function buildReportModel(ledger, stats) {
   const runs = Array.isArray(ledger.weeklyRuns) ? ledger.weeklyRuns : [];
+  const cstDate = todayCstDate();
   const latestRun = runs[0] || {
-    id: `run-${new Date().toISOString().slice(0, 10)}`,
-    date: new Date().toISOString().slice(0, 10),
-    label: `${new Date().getMonth() + 1} 月运营快报`,
+    id: `run-${cstDate}`,
+    date: cstDate,
+    label: `${Number(cstDate.slice(5, 7))} 月运营快报`,
     status: 'ok',
     gatesPassed: true,
     optimizedIds: [],
@@ -473,10 +489,11 @@ function buildFailureCard(reason, logPath) {
     },
   ];
   if (tailSnippet) {
+    const safeTail = tailSnippet.replace(/```/g, "'''");
     elements.push({ tag: 'hr' });
     elements.push({
       tag: 'markdown',
-      content: `**日志尾部摘要**\n\`\`\`\n${tailSnippet}\n\`\`\``,
+      content: `**日志尾部摘要**\n\`\`\`\n${safeTail}\n\`\`\``,
     });
   }
   elements.push({ tag: 'hr' });
@@ -530,20 +547,22 @@ async function sendFailureAlert(opts) {
   }
 
   // 1. Primary: Feishu self-built app direct message to owner
-  try {
-    const ownerOpenId = getEffectiveOwnerOpenId();
-    if (!ownerOpenId) {
-      results.feishu = { ok: false, reason: 'Feishu owner not bound' };
-    } else {
-      const client = createFeishuClient();
-      const res = await sendFeishuCard(client, ownerOpenId, card, 'open_id');
-      if (res?.code && res.code !== 0) {
-        throw new Error(`Feishu API error ${res.code}: ${res.msg}`);
+  if (opts.only.has('feishu')) {
+    try {
+      const ownerOpenId = getEffectiveOwnerOpenId();
+      if (!ownerOpenId) {
+        results.feishu = { ok: false, reason: 'Feishu owner not bound' };
+      } else {
+        const client = createFeishuClient();
+        const res = await sendFeishuCard(client, ownerOpenId, card, 'open_id');
+        if (res?.code && res.code !== 0) {
+          throw new Error(`Feishu API error ${res.code}: ${res.msg}`);
+        }
+        results.feishu = { ok: true, messageId: res?.data?.message_id || '' };
       }
-      results.feishu = { ok: true, messageId: res?.data?.message_id || '' };
+    } catch (err) {
+      results.feishu = { ok: false, reason: err.message };
     }
-  } catch (err) {
-    results.feishu = { ok: false, reason: err.message };
   }
 
   // 2. Desktop critical toast if DISPLAY available
@@ -571,6 +590,10 @@ async function main() {
   if (opts.failure) {
     const out = await sendFailureAlert(opts);
     console.log(JSON.stringify(out, null, 2));
+    if (!opts.dryRun) {
+      const vals = Object.values(out.results || {});
+      if (vals.length > 0 && vals.every((v) => !v?.ok)) process.exitCode = 1;
+    }
     return;
   }
 
@@ -601,6 +624,10 @@ async function main() {
     }
   }
   console.log(JSON.stringify({ runId: model.latestRun.id, results }, null, 2));
+  if (!opts.dryRun) {
+    const vals = Object.values(results);
+    if (vals.length > 0 && vals.every((v) => !v?.ok)) process.exitCode = 1;
+  }
 }
 
 main().catch((err) => {

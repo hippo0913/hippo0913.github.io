@@ -44,28 +44,32 @@ const FLAGSHIP_PRIORITY_SLUGS = [
 ];
 
 const SERIES_META = {
-  'ubuntu-gnome': {
+  'harness-engineering': {
     priority: 0,
+    defaultTags: ['AIエージェント', 'ClaudeCode', 'LLM', '開発効率化'],
+  },
+  'ubuntu-gnome': {
+    priority: 1,
     defaultTags: ['Ubuntu', 'Linux', 'GNOME', 'dotfiles'],
   },
   'antigravity-advanced': {
-    priority: 1,
+    priority: 2,
     defaultTags: ['AI', 'Gemini', 'Antigravity', 'DevOps'],
   },
   antigravity: {
-    priority: 2,
+    priority: 3,
     defaultTags: ['AI', 'Gemini', 'Antigravity', 'CLI'],
   },
   'claude-code-advanced': {
-    priority: 3,
+    priority: 4,
     defaultTags: ['ClaudeCode', 'AI', 'LLM', '開発効率化'],
   },
   'claude-code': {
-    priority: 4,
+    priority: 5,
     defaultTags: ['ClaudeCode', 'AI', 'CLI', '開発効率化'],
   },
   other: {
-    priority: 5,
+    priority: 6,
     defaultTags: ['AI', '開発効率化', 'Linux'],
   },
 };
@@ -223,6 +227,12 @@ function classifyPost(relPath) {
     if (agyM) return { seriesKey: 'antigravity', order: parseInt(agyM[1], 10) };
     return { seriesKey: 'antigravity', order: 99 };
   }
+  if (norm.startsWith('ai-tools/harness-engineering/')) {
+    if (slug === 'harness-engineering-series-index') return { seriesKey: 'harness-engineering', order: 0 };
+    const hm = slug.match(/^(\d+)-/);
+    if (hm) return { seriesKey: 'harness-engineering', order: parseInt(hm[1], 10) };
+    return { seriesKey: 'harness-engineering', order: 50 };
+  }
   if (norm.startsWith('ai-tools/')) {
     const advOrder = {
       'claude-code-advanced-series-index': 0,
@@ -307,7 +317,7 @@ function convertBodyForQiita(rawBody, canonicalUrl, coverUrl) {
     headerLines.push('', `![cover](${coverUrl})`);
   }
 
-  const footer = `\n\n---\n\n元記事：[Hippo's Tech Blog](${trackedUrl})（日本語・英語・中国語ほか 7 言語アーカイブ：[hippo0913.com/ja/](${trackedHomeUrl})）\n`;
+  const footer = `\n\n---\n\n元記事：[Hippo's Tech Blog](${trackedUrl})（日本語・英語・中国語ほか 8 言語アーカイブ：[hippo0913.com/ja/](${trackedHomeUrl})）\n`;
   return `${headerLines.join('\n')}\n\n${text}${footer}`;
 }
 
@@ -315,7 +325,7 @@ function extractInlineImageUrls(markdown) {
   const urls = new Set();
   const parts = markdown.split(/(```[\s\S]*?```)/g);
   for (let i = 0; i < parts.length; i += 2) {
-    for (const m of parts[i].matchAll(/!\[[^\n]*\]\((https?:\/\/[^)\s]+)\)/g)) {
+    for (const m of parts[i].matchAll(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/g)) {
       urls.add(m[1]);
     }
   }
@@ -496,12 +506,28 @@ async function main() {
 
   const existing = await fetchExistingQiitaItems(token);
   const existingTitles = new Set(existing.map((it) => String(it.title || '').trim().toLowerCase()));
-  const existingBodies = existing.map((it) => String(it.body || ''));
+  const normalizeQiitaUrl = (u) => String(u || '').split(/[?#]/)[0].replace(/\/+$/, '').toLowerCase();
+  const existingCanonicals = new Set();
+  for (const it of existing) {
+    const body = String(it.body || '');
+    const utmMatches = body.match(/https:\/\/hippo0913\.com\/ja\/\d{4}\/\d{2}\/\d{2}\/[^\s)"'>]*utm_source=qiita[^\s)"'>]*/g) || [];
+    if (utmMatches.length > 0) {
+      for (const u of utmMatches) existingCanonicals.add(normalizeQiitaUrl(u));
+      continue;
+    }
+    // Fallback for legacy posts without UTM: scan attribution regions only, never body cross-links
+    const regions = [body.slice(0, 450)];
+    const lastHr = body.lastIndexOf('\n---');
+    if (lastHr !== -1) regions.push(body.slice(lastHr));
+    for (const seg of regions) {
+      const matches = seg.match(/https:\/\/hippo0913\.com\/ja\/\d{4}\/\d{2}\/\d{2}\/[^\s)"'>]+/g) || [];
+      for (const u of matches) existingCanonicals.add(normalizeQiitaUrl(u));
+    }
+  }
 
   const isSynced = (p) => {
     if (existingTitles.has(p.title.toLowerCase())) return true;
-    const bare = p.canonicalUrl.replace(/\/+$/, '');
-    return existingBodies.some((b) => b.includes(bare));
+    return existingCanonicals.has(normalizeQiitaUrl(p.canonicalUrl));
   };
 
   const syncedCount = posts.filter(isSynced).length;

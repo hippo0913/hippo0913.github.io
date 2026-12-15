@@ -1162,7 +1162,7 @@
     document.getElementById('cnt-ops').textContent = exps.length + posts.length;
 
     const todayMs = Date.now();
-    const locMap = { 'zh-CN': '中文', en: '英文', es: '西语', ja: '日语', ko: '韩语', 'zh-tw': '繁中', fr: '法语', ru: '俄语' };
+    const locMap = { 'zh-CN': '中文', en: '英文', es: '西语', ja: '日语', ko: '韩语', 'zh-tw': '繁中', 'zh-TW': '繁中', fr: '法语', ru: '俄语' };
     const bodyEl = document.getElementById('ops-body');
 
     if (opsMode === 'exp') {
@@ -1194,7 +1194,7 @@
       }).join('');
     } else if (opsMode === 'new') {
       bodyEl.innerHTML = posts.map(p => `<div class="exp-card">
-        <div class="exp-head"><a class="exp-title" href="${esc(p.url || '#')}" target="_blank" rel="noopener">${esc(p.title)} ↗</a><span class="tag green">发布于 ${esc(p.publishedAt || '')}</span></div>
+        <div class="exp-head"><a class="exp-title" href="${esc(p.url || '#')}" target="_blank" rel="noopener">${esc(p.title)} ↗</a><span class="tag green">发布于 ${esc(p.publishedAt || p.date || '')}</span></div>
         <div style="font-size:12.5px;color:var(--text-2)">${esc(p.humanSummary || p.topic || '')}</div>
       </div>`).join('') || '<div style="text-align:center;padding:30px;color:var(--dim)">暂无记录</div>';
     } else {

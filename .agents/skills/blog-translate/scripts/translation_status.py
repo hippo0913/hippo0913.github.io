@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Track Chinese -> 6 target languages translation status via sha256 hashes."""
+"""Track Chinese -> 7 target languages translation status via sha256 hashes."""
 
 import argparse
 import hashlib
@@ -15,16 +15,20 @@ ZH_POSTS = REPO / "source" / "_posts"
 TARGET_LANGS = ("en", "ja", "ko", "zh-tw", "es", "fr", "ru")
 
 INDEX_ORDER = {
-    "antigravity-advanced-series-index": 0,
-    "antigravity-series-index": 1,
-    "claude-code-advanced-series-index": 2,
-    "claude-code-series-index": 3,
+    "harness-engineering-series-index": 0,
+    "antigravity-advanced-series-index": 1,
+    "antigravity-series-index": 2,
+    "claude-code-advanced-series-index": 3,
+    "claude-code-series-index": 4,
+    "ubuntu-gnome-series-index": 5,
 }
 SERIES_ORDER = {
+    "harness-engineering": 0,
     "antigravity-advanced": 1,
     "antigravity": 2,
     "claude-code-advanced": 3,
     "claude-code": 4,
+    "ubuntu-gnome": 5,
 }
 
 
@@ -165,7 +169,7 @@ def mark_synced(lang: str, paths: list[str]) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", default="en", choices=TARGET_LANGS, help="Target language slug (default: en)")
-    ap.add_argument("--all-langs", action="store_true", help="Show progress summary across all 6 target languages")
+    ap.add_argument("--all-langs", action="store_true", help="Show progress summary across all 7 target languages")
     ap.add_argument("--json", action="store_true", help="Output JSON summary")
     ap.add_argument("--next", type=int, default=0, help="Show next N pending posts for --lang")
     ap.add_argument("--next-tasks", type=int, default=0, help="Show next N (lang, source) pending tasks across all languages")
@@ -178,10 +182,12 @@ def main() -> int:
     if args.next_tasks > 0:
         # Priority order: finish flagship posts across all langs first (article-major order)
         by_lang = {lg: scan_posts(lg) for lg in TARGET_LANGS}
-        total_posts = len(by_lang[TARGET_LANGS[0]])
+        total_posts = max((len(v) for v in by_lang.values()), default=0)
         tasks = []
         for idx in range(total_posts):
             for lg in TARGET_LANGS:
+                if idx >= len(by_lang[lg]):
+                    continue
                 item = by_lang[lg][idx]
                 if item["status"] != "synced":
                     tasks.append(item)

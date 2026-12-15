@@ -8,17 +8,39 @@ on:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
+    outputs:
+      is_stats_only: ${{ steps.diffcheck.outputs.is_stats_only }}
     steps:
       - uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 2
+      - name: Classify commit scope (skip duplicate search pings on stats-only pushes)
+        id: diffcheck
+        run: |
+          if [ "${{ github.event_name }}" != "push" ]; then
+            echo "is_stats_only=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          CHANGED="$(git diff --name-only HEAD~1 HEAD 2>/dev/null || true)"
+          if [ -z "$CHANGED" ]; then
+            echo "is_stats_only=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          NON_STATS="$(echo "$CHANGED" | grep -Ev '^(source/stats/data\.json|tools/analytics-snapshot\.json|tools/analytics-history\.json)$' || true)"
+          if [ -z "$NON_STATS" ]; then
+            echo "is_stats_only=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "is_stats_only=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
@@ -32,18 +54,31 @@ jobs:
         run: python3 .agents/skills/blog-translate/scripts/verify_translation.py --all-langs
       - name: Validate 4-Platform Sync Formatting
         run: |
-          node tools/sync-devto.mjs --validate-all
+          node tools/sync-devto.mjs --lang en --validate-all
+          node tools/sync-devto.mjs --lang es --validate-all
+          node tools/sync-devto.mjs --lang fr --validate-all
           node tools/sync-qiita.mjs --validate-all
           node tools/sync-zenn.mjs --validate-all
           node tools/sync-cnblogs.mjs --validate-all
       - name: Build
+        timeout-minutes: 10
         run: npm run build
       - name: Browser Smoke Audit (8 Locales)
+        timeout-minutes: 8
         run: node tools/verify-live-site.mjs --local
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
+      - name: Upload sitemaps artifact for post-deploy search pings
+        uses: actions/upload-artifact@v4
+        with:
+          name: built-sitemaps
+          retention-days: 1
+          path: |
+            public/sitemap_index.xml
+            public/sitemap.xml
+            public/*/sitemap.xml
       - name: Notify Feishu on Build Failure
         if: failure()
         env:
@@ -54,6 +89,7 @@ jobs:
 
   deploy:
     needs: build
+    timeout-minutes: 10
     permissions:
       contents: read
       pages: write
@@ -78,14 +114,24 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Download built sitemaps
+        if: needs.build.outputs.is_stats_only != 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: built-sitemaps
+          path: ./public
       - name: Notify IndexNow
+        if: needs.build.outputs.is_stats_only != 'true'
         continue-on-error: true
-        run: node tools/submit-indexnow.js
+        timeout-minutes: 3
+        run: node tools/submit-indexnow.js --local
       - name: Notify Baidu Search
+        if: needs.build.outputs.is_stats_only != 'true'
         continue-on-error: true
+        timeout-minutes: 3
         env:
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
-        run: node tools/submit-baidu.js
+        run: node tools/submit-baidu.js --local
       - name: Notify Feishu on Deploy Failure
         if: failure()
         env:

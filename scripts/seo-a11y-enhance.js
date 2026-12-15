@@ -12,7 +12,8 @@ const OG_LOCALE_BY_CODE = {
   ko: 'ko_KR',
   'zh-TW': 'zh_TW',
   es: 'es_ES',
-  fr: 'fr_FR'
+  fr: 'fr_FR',
+  ru: 'ru_RU'
 }
 
 function decodeEntities(str) {
@@ -50,7 +51,7 @@ function extractFaqEntities(html) {
   const body = containerMatch ? containerMatch[1] : html
   const entities = []
   const h2Re = /<h2\b[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)(?=<h2\b|$)/gi
-  const answerLeadRe = /^(?:一句话结论|一句話結論|TL;DR|One-line|Short answer|Bottom line|一言(?:で|結論)|結論|한\s*줄\s*결론|결론|Respuesta en una frase|Conclusión en una frase|En una frase|En resumen|Respuesta rápida|En une phrase|En bref|En résumé|Réponse courte)/i
+  const answerLeadRe = /^(?:一句话结论|一句話結論|TL;DR|One-line|Short answer|Bottom line|一言(?:で|結論)|結論|한\s*줄\s*결론|결론|Respuesta en una frase|Conclusión en una frase|En una frase|En resumen|Respuesta rápida|En une phrase|En bref|En résumé|Réponse courte|Короткий ответ|Краткий ответ|В одной фразе|Коротко|Итог)/i
   const sectionPrefixRe = /^(?:[一二三四五六七八九十]+[、.．]\s*|\d+[.、)）]\s*|Q\d+\s*[:：.\-]\s*)/i
 
   let m
@@ -525,13 +526,6 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     }
     if (ogDescM && !html.includes('name="twitter:description"')) {
       metaAdditions.push(`<meta name="twitter:description" content="${ogDescM[1]}">`)
-    }
-    for (const loc of LOCALES) {
-      if (loc.code === curLoc.code) continue
-      const ogLoc = OG_LOCALE_BY_CODE[loc.code]
-      if (ogLoc) {
-        metaAdditions.push(`<meta property="og:locale:alternate" content="${ogLoc}">`)
-      }
     }
     if (faFontBase) {
       metaAdditions.push(

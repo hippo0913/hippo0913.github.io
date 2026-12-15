@@ -2,7 +2,26 @@
 
 > Complete catalog of all 88 original engineering articles (698 localized pages across 8 languages: zh-CN, en, ja, ko, zh-TW, es, fr, ru). Most articles exist at `/<lang>/YYYY/MM/DD/<slug>/` (omit `/<lang>` for Simplified Chinese; Chinese-specific IME topics are kept on Chinese locales only).
 
-## Flagship Guides, FAQs & Cross-Tool Architecture (9)
+## Flagship Guides, FAQs & Cross-Tool Architecture (4)
+
+- **Claude Code Troubleshooting FAQ: Auth, MCP, Hooks & Context Cheatsheet** (2026-12-08)
+  - EN: https://hippo0913.com/en/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/
+  - ZH: https://hippo0913.com/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/ — Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查
+  - Summary: Quick-reference FAQ for 6 common Claude Code issues: 401 auth and proxy conflicts, context overflow, MCP disconnects and stdout pollution, broken or looping Hooks, permission prompts, and Subagent file conflicts.
+- **One Spec Driving Two Agents: Cross-Tool SSOT Architecture for AGENTS.md, Skills & MCP** (2026-12-08)
+  - EN: https://hippo0913.com/en/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/
+  - ZH: https://hippo0913.com/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/ — 一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构
+  - Summary: Prevent config drift when running Claude Code and Antigravity together: an SSOT architecture with thin AGENTS.md wrappers, shared Skills, dual-protocol Hooks, and CI checks.
+- **Google Antigravity (AGY) vs Claude Code: Practical Selection & Dual-Tool Coexistence Guide** (2026-12-08)
+  - EN: https://hippo0913.com/en/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/
+  - ZH: https://hippo0913.com/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/ — Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南
+  - Summary: A hands-on engineering comparison of Google Antigravity (AGY) and Claude Code across 8 core dimensions—surfaces, Rules/Skills budgets, Hooks interception and parameter rewriting, multi-agent orchestration, and OS sandboxes—with a selection decision tree and a zero-conflict single-repo coexistence architecture.
+- **Google Antigravity (AGY) FAQ: Install, /fork & Extensions** (2026-12-07)
+  - EN: https://hippo0913.com/en/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/
+  - ZH: https://hippo0913.com/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/ — Google Antigravity（AGY）实战 FAQ：安装、/fork 与浏览器扩展避坑速查
+  - Summary: Google Antigravity (AGY) FAQ: agy install & login, /fork vs /rewind, IDE & browser extensions, Python SDK vs agy -p, and Claude Code comparison.
+
+## Agent Harness Engineering Notes (5)
 
 - **Agent Harness Engineering Notes: Series Index** (2026-12-10)
   - EN: https://hippo0913.com/en/2026/12/10/ai-tools/harness-engineering/harness-engineering-series-index/
@@ -24,22 +43,6 @@
   - EN: https://hippo0913.com/en/2026/12/10/ai-tools/harness-engineering/04-harness-field-notes-pitfalls-and-lessons/
   - ZH: https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/04-harness-field-notes-pitfalls-and-lessons/ — Agent Harness 避坑笔记：大厂复盘里最值钱的几条经验
   - Summary: Field lessons from Ghostty, OpenAI, Anthropic, Stripe, Vercel & ETH Zurich: 4 common pitfalls, cost math, when to skip harnesses, and rollout order.
-- **Claude Code Troubleshooting FAQ: Auth, MCP, Hooks & Context Cheatsheet** (2026-12-08)
-  - EN: https://hippo0913.com/en/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/
-  - ZH: https://hippo0913.com/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/ — Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查
-  - Summary: Quick-reference FAQ for 6 common Claude Code issues: 401 auth and proxy conflicts, context overflow, MCP disconnects and stdout pollution, broken or looping Hooks, permission prompts, and Subagent file conflicts.
-- **One Spec Driving Two Agents: Cross-Tool SSOT Architecture for AGENTS.md, Skills & MCP** (2026-12-08)
-  - EN: https://hippo0913.com/en/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/
-  - ZH: https://hippo0913.com/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/ — 一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构
-  - Summary: Prevent config drift when running Claude Code and Antigravity together: an SSOT architecture with thin AGENTS.md wrappers, shared Skills, dual-protocol Hooks, and CI checks.
-- **Google Antigravity (AGY) vs Claude Code: Practical Selection & Dual-Tool Coexistence Guide** (2026-12-08)
-  - EN: https://hippo0913.com/en/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/
-  - ZH: https://hippo0913.com/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/ — Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南
-  - Summary: A hands-on engineering comparison of Google Antigravity (AGY) and Claude Code across 8 core dimensions—surfaces, Rules/Skills budgets, Hooks interception and parameter rewriting, multi-agent orchestration, and OS sandboxes—with a selection decision tree and a zero-conflict single-repo coexistence architecture.
-- **Google Antigravity (AGY) FAQ: Install, /fork & Extensions** (2026-12-07)
-  - EN: https://hippo0913.com/en/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/
-  - ZH: https://hippo0913.com/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/ — Google Antigravity（AGY）实战 FAQ：安装、/fork 与浏览器扩展避坑速查
-  - Summary: Google Antigravity (AGY) FAQ: agy install & login, /fork vs /rewind, IDE & browser extensions, Python SDK vs agy -p, and Claude Code comparison.
 
 ## Google Antigravity (AGY) Engineering in Practice (7)
 
@@ -368,6 +371,5 @@
   - ZH: https://hippo0913.com/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/ — Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解
   - Summary: Ubuntu 22.04/24.04 Vim 9 + vimplus cheatsheet: fix tmux truecolor, frosted-glass blur, coc.nvim floats, large-file leaks, and slow cold starts.
 - **Ubuntu Fcitx5 中文输入法排坑速查：Chrome、VS Code、Qt5 打不出中文全解** (2026-12-10)
-  - EN: https://hippo0913.com/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/
-  - ZH: https://hippo0913.com/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/ — Ubuntu Fcitx5 中文输入法排坑速查：Chrome、VS Code、Qt5 打不出中文全解
+  - ZH (Chinese-only): https://hippo0913.com/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/ — Ubuntu Fcitx5 中文输入法排坑速查：Chrome、VS Code、Qt5 打不出中文全解
   - Summary: Ubuntu 22.04 实测、兼顾 24.04/Wayland 差异的 Fcitx5 排坑速查：覆盖环境变量、前端缺失、Chrome/VS Code/Qt5 失灵与 Rime 故障。

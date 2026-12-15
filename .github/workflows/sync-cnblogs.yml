@@ -36,7 +36,7 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -50,6 +50,7 @@ jobs:
         run: node tools/sync-cnblogs.mjs --validate-all
 
       - name: Publish next Chinese post(s) to CNBlogs
+        timeout-minutes: 8
         env:
           CNBLOGS_METAWEBLOG_URL: https://rpc.cnblogs.com/metaweblog/hippo0913
           CNBLOGS_USERNAME: hippo0913

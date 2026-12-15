@@ -43,38 +43,44 @@ const FLAGSHIP_PRIORITY_SLUGS = [
 ];
 
 const SERIES_META = {
-  'ubuntu-gnome': {
+  'harness-engineering': {
     priority: 0,
+    short: 'harness',
+    emoji: '⚙️',
+    defaultTopics: ['aiagent', 'claudecode', 'llm', 'devops'],
+  },
+  'ubuntu-gnome': {
+    priority: 1,
     short: 'ubuntu',
     emoji: '🐧',
     defaultTopics: ['ubuntu', 'linux', 'gnome', 'dotfiles'],
   },
   'antigravity-advanced': {
-    priority: 1,
+    priority: 2,
     short: 'agyadv',
     emoji: '🚀',
     defaultTopics: ['ai', 'gemini', 'antigravity', 'devops'],
   },
   antigravity: {
-    priority: 2,
+    priority: 3,
     short: 'agy',
     emoji: '✨',
     defaultTopics: ['ai', 'gemini', 'antigravity', 'cli'],
   },
   'claude-code-advanced': {
-    priority: 3,
+    priority: 4,
     short: 'ccadv',
     emoji: '🤖',
     defaultTopics: ['claudecode', 'ai', 'llm', 'devops'],
   },
   'claude-code': {
-    priority: 4,
+    priority: 5,
     short: 'cc',
     emoji: '📘',
     defaultTopics: ['claudecode', 'ai', 'cli', 'productivity'],
   },
   other: {
-    priority: 5,
+    priority: 6,
     short: 'tech',
     emoji: '💻',
     defaultTopics: ['ai', 'linux', 'cli'],
@@ -207,6 +213,12 @@ function classifyPost(relPath) {
     if (agyM) return { seriesKey: 'antigravity', order: parseInt(agyM[1], 10) };
     return { seriesKey: 'antigravity', order: 99 };
   }
+  if (norm.startsWith('ai-tools/harness-engineering/')) {
+    if (slug === 'harness-engineering-series-index') return { seriesKey: 'harness-engineering', order: 0 };
+    const hm = slug.match(/^(\d+)-/);
+    if (hm) return { seriesKey: 'harness-engineering', order: parseInt(hm[1], 10) };
+    return { seriesKey: 'harness-engineering', order: 50 };
+  }
   if (norm.startsWith('ai-tools/')) {
     const advOrder = {
       'claude-code-advanced-series-index': 0,
@@ -329,7 +341,7 @@ function extractInlineImageUrls(markdown) {
   const urls = new Set();
   const parts = markdown.split(/(```[\s\S]*?```)/g);
   for (let i = 0; i < parts.length; i += 2) {
-    for (const m of parts[i].matchAll(/!\[[^\n]*\]\((https?:\/\/[^)\s]+)\)/g)) {
+    for (const m of parts[i].matchAll(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/g)) {
       urls.add(m[1]);
     }
   }
@@ -418,6 +430,7 @@ async function checkUrl200(url) {
       method,
       redirect: 'follow',
       headers: { 'User-Agent': USER_AGENT },
+      signal: AbortSignal.timeout(20_000),
     });
     return res.status;
   };
@@ -448,6 +461,7 @@ async function fetchLiveZennSlugs() {
       const url = `https://zenn.dev/api/articles?username=${ZENN_USERNAME}&count=100&page=${page}`;
       const res = await fetch(url, {
         headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
+        signal: AbortSignal.timeout(20_000),
       });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
@@ -465,10 +479,43 @@ async function fetchLiveZennSlugs() {
   }
 }
 
+function isPublishedZennFile(filePath) {
+  try {
+    const raw = fs.readFileSync(filePath, 'utf8');
+    const fm = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    if (!fm) return true;
+    const pub = fm[1].match(/^published:\s*(true|false)\s*$/mi);
+    if (pub && pub[1].toLowerCase() === 'false') return false;
+    return true;
+  } catch {
+    return true;
+  }
+}
+
 function touchBacklogTrigger(targetDir, backlogSlugs) {
   const readmePath = path.join(targetDir, 'README.md');
-  const baseLines = fs.existsSync(readmePath)
-    ? fs.readFileSync(readmePath, 'utf8').replace(/\r\n/g, '\n').split('\n').filter((l) => !l.startsWith('Last backlog retry:'))
+  const prevRaw = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8').replace(/\r\n/g, '\n') : '';
+  const prevLines = prevRaw ? prevRaw.split('\n') : [];
+  const prevKeyLine = prevLines.find((l) => l.startsWith('Backlog signature:'));
+  const prevSinceLine = prevLines.find((l) => l.startsWith('Backlog stuck since:'));
+
+  const signature = backlogSlugs.join(',');
+  const nowIso = new Date().toISOString();
+  let stuckSinceIso = nowIso;
+  if (prevKeyLine && prevKeyLine.slice('Backlog signature:'.length).trim() === signature && prevSinceLine) {
+    const parsedSince = prevSinceLine.slice('Backlog stuck since:'.length).trim();
+    if (!Number.isNaN(Date.parse(parsedSince))) {
+      stuckSinceIso = parsedSince;
+    }
+  }
+
+  const baseLines = prevRaw
+    ? prevLines.filter(
+        (l) =>
+          !l.startsWith('Last backlog retry:') &&
+          !l.startsWith('Backlog signature:') &&
+          !l.startsWith('Backlog stuck since:')
+      )
     : [
         '# Hippo Tech Blog — Zenn Deploy Branch',
         '',
@@ -476,9 +523,30 @@ function touchBacklogTrigger(targetDir, backlogSlugs) {
         'Original multilingual blog: https://hippo0913.com/ja/',
       ];
   while (baseLines.length > 0 && baseLines[baseLines.length - 1] === '') baseLines.pop();
-  const stamp = new Date().toISOString();
-  baseLines.push('', `Last backlog retry: ${stamp} (pending Zenn rate-limit: ${backlogSlugs.length})`, '');
+  baseLines.push(
+    '',
+    `Last backlog retry: ${nowIso} (pending Zenn rate-limit: ${backlogSlugs.length})`,
+    `Backlog signature: ${signature}`,
+    `Backlog stuck since: ${stuckSinceIso}`,
+    ''
+  );
   fs.writeFileSync(readmePath, baseLines.join('\n'), 'utf8');
+
+  // Touch the oldest single backlog article file so Zenn's GitHub integration sees an actual diff under articles/
+  const retrySlug = backlogSlugs[0];
+  let touchedArticle = null;
+  if (retrySlug) {
+    const artPath = path.join(targetDir, 'articles', `${retrySlug}.md`);
+    if (fs.existsSync(artPath)) {
+      const artRaw = fs.readFileSync(artPath, 'utf8').replace(/\r\n/g, '\n');
+      const cleaned = artRaw.replace(/\n?<!-- zenn-retry: [^>]+ -->\s*$/, '').trimEnd();
+      fs.writeFileSync(artPath, `${cleaned}\n<!-- zenn-retry: ${nowIso} -->\n`, 'utf8');
+      touchedArticle = `articles/${retrySlug}.md`;
+    }
+  }
+
+  const stuckHours = (Date.now() - Date.parse(stuckSinceIso)) / 3_600_000;
+  return { stuckSinceIso, stuckHours, touchedArticle };
 }
 
 function appendStepSummary(lines) {
@@ -516,8 +584,12 @@ async function main() {
   const articlesDir = path.join(opts.targetDir, 'articles');
   fs.mkdirSync(articlesDir, { recursive: true });
 
-  const existingFiles = new Set(
-    fs.readdirSync(articlesDir).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3))
+  const allMdFiles = fs.readdirSync(articlesDir).filter((f) => f.endsWith('.md'));
+  const existingFiles = new Set(allMdFiles.map((f) => f.slice(0, -3)));
+  const existingPublishedFiles = new Set(
+    allMdFiles
+      .filter((f) => isPublishedZennFile(path.join(articlesDir, f)))
+      .map((f) => f.slice(0, -3))
   );
   const syncedCount = posts.filter((p) => existingFiles.has(p.zennSlug)).length;
   const pending = posts.filter((p) => {
@@ -528,27 +600,33 @@ async function main() {
     return true;
   });
 
-  console.log(`Zenn articles in branch: ${existingFiles.size} | Matched in repo: ${syncedCount}/${posts.length} | Pending: ${pending.length}`);
+  console.log(`Zenn articles in branch: ${existingFiles.size} (published: ${existingPublishedFiles.size}) | Matched in repo: ${syncedCount}/${posts.length} | Pending: ${pending.length}`);
 
   if (opts.checkLive && !opts.draft) {
     const liveSlugs = await fetchLiveZennSlugs();
     if (liveSlugs) {
-      const backlog = [...existingFiles].filter((s) => !liveSlugs.has(s)).sort();
+      const backlog = [...existingPublishedFiles].filter((s) => !liveSlugs.has(s)).sort();
       console.log(`Zenn live articles: ${liveSlugs.size} | Rate-limit backlog in branch: ${backlog.length}`);
       if (backlog.length > 0) {
         console.log(`Backlog slugs awaiting Zenn rate-limit cooldown: ${backlog.join(', ')}`);
+        let retryMeta = { stuckSinceIso: new Date().toISOString(), stuckHours: 0, touchedArticle: null };
         if (!opts.dryRun) {
-          touchBacklogTrigger(opts.targetDir, backlog);
-          console.log('Skipped adding new articles to prevent backlog buildup; updated README.md to trigger Zenn webhook retry.');
+          retryMeta = touchBacklogTrigger(opts.targetDir, backlog);
+          console.log(`Skipped adding new articles; touched ${retryMeta.touchedArticle || 'README.md'} to trigger Zenn deploy retry (stuck ${retryMeta.stuckHours.toFixed(1)}h).`);
         } else {
-          console.log('[DRY-RUN] Would skip adding new articles and trigger backlog retry.');
+          console.log('[DRY-RUN] Would skip adding new articles and touch oldest backlog article to trigger retry.');
         }
         appendStepSummary([
           '### Zenn Sync Summary (Backlog Cooldown Guard)',
-          `- Live on Zenn: **${liveSlugs.size}** | In \`zenn\` branch: **${existingFiles.size}** | Backlog: **${backlog.length}**`,
+          `- Live on Zenn: **${liveSlugs.size}** | Published in \`zenn\` branch: **${existingPublishedFiles.size}** | Backlog: **${backlog.length}**`,
           `- Backlog slugs: ${backlog.map((s) => `\`${s}\``).join(', ')}`,
-          `- Action: ${opts.dryRun ? 'Dry-run (would trigger webhook retry without adding new files).' : 'Triggered Zenn webhook retry without adding new files so Zenn can drain 1 rate-limited post per 24h window.'}`,
+          `- Retried file: ${retryMeta.touchedArticle ? `\`${retryMeta.touchedArticle}\`` : 'dry-run'} (stuck ${retryMeta.stuckHours.toFixed(1)}h since ${retryMeta.stuckSinceIso})`,
         ]);
+        if (!opts.dryRun && retryMeta.stuckHours >= 48) {
+          throw new Error(
+            `Zenn backlog has remained unchanged for ${retryMeta.stuckHours.toFixed(1)}h (${backlog.length} articles: ${backlog.join(', ')}). Check Zenn GitHub deploy dashboard.`
+          );
+        }
         return;
       }
     }
