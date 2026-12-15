@@ -55,11 +55,19 @@ const SYSTEMD_TIMERS = [
   { unit: 'hippo-blog-velog.timer', lastRunFile: '.last-run-velog.txt' },
   { unit: 'hippo-blog-ithome.timer', lastRunFile: '.last-run-ithome.txt' },
   { unit: 'hippo-blog-stats.timer', lastRunFile: '.last-run-stats.txt' },
-  { unit: 'hippo-blog-optimize.timer', lastRunFile: '.last-run-optimize.txt' },
-  { unit: 'hippo-blog-cloud-sync.timer', lastRunFile: null },
-  { unit: 'hippo-blog-translate.timer', lastRunFile: '.last-run-translate.txt' },
-  { unit: 'hippo-blog-feishu-bot.service', lastRunFile: null, isService: true },
-  { unit: 'hippo-blog-indexing.timer', lastRunFile: '.last-run-indexing.txt' },
+];
+
+const CLOUD_HOSTED_UNITS = [
+  'hippo-blog-feishu-bot.service',
+  'hippo-blog-scheduler.timer',
+  'hippo-blog-translate.timer',
+  'hippo-blog-optimize.timer',
+];
+
+const LOCAL_QUEUES = [
+  { key: 'zhihuJuejin', label: 'Zhihu + Juejin', file: 'republish/publish-queue.json' },
+  { key: 'velog', label: 'Velog (KO)', file: 'republish/velog-queue.json' },
+  { key: 'ithome', label: 'iT邦幫忙 (zh-TW)', file: 'republish/ithome-queue.json' },
 ];
 
 function getCstParts(date = new Date()) {
@@ -160,8 +168,8 @@ function checkContentParity() {
   };
 }
 
-function checkRepublishQueue(todayStr) {
-  const qPath = path.join(REPO_ROOT, 'republish/publish-queue.json');
+function checkQueueFile(relFile, todayStr) {
+  const qPath = path.join(REPO_ROOT, relFile);
   if (!fs.existsSync(qPath)) return { available: false };
   const q = JSON.parse(fs.readFileSync(qPath, 'utf8'));
   const items = q.items || [];
@@ -181,7 +189,18 @@ function checkRepublishQueue(todayStr) {
   };
 }
 
-function checkLocalTimers(todayStr) {
+function checkLocalQueues(todayStr) {
+  const queues = {};
+  for (const cfg of LOCAL_QUEUES) {
+    queues[cfg.key] = {
+      label: cfg.label,
+      ...checkQueueFile(cfg.file, todayStr),
+    };
+  }
+  return queues;
+}
+
+function checkLocalTimers() {
   const autoDir = path.join(REPO_ROOT, 'republish/automation');
   const sysRes = tryExec('systemctl', [
     '--user',
@@ -195,23 +214,11 @@ function checkLocalTimers(todayStr) {
   const timerLines = systemdAvailable ? sysRes.stdout.trim().split(/\r?\n/).filter(Boolean) : [];
 
   const timers = SYSTEMD_TIMERS.map((t) => {
-    let matchedLine = timerLines.find((l) => l.includes(t.unit)) || null;
-    if (t.unit === 'hippo-blog-indexing.timer' && fs.existsSync(path.join(autoDir, '.indexing-done'))) {
-      matchedLine = 'done (retired)';
-    } else if (t.isService && systemdAvailable) {
-      const svcRes = tryExec('systemctl', ['--user', 'is-active', t.unit], 3000);
-      matchedLine = svcRes.ok ? svcRes.stdout.trim() : (svcRes.error || 'inactive');
-    }
+    const matchedLine = timerLines.find((l) => l.includes(t.unit)) || null;
     let lastMarker = null;
     if (t.lastRunFile) {
       const p = path.join(autoDir, t.lastRunFile);
       if (fs.existsSync(p)) lastMarker = fs.readFileSync(p, 'utf8').trim();
-    } else if (t.unit.includes('cloud-sync')) {
-      const logP = path.join(autoDir, 'logs', `cloud-sync-${todayStr}.log`);
-      if (fs.existsSync(logP)) {
-        const lines = fs.readFileSync(logP, 'utf8').trim().split(/\r?\n/).filter(Boolean);
-        lastMarker = lines[lines.length - 1] || null;
-      }
     }
     return {
       unit: t.unit,
@@ -220,7 +227,7 @@ function checkLocalTimers(todayStr) {
     };
   });
 
-  return { systemdAvailable, timers };
+  return { systemdAvailable, timers, cloudHosted: CLOUD_HOSTED_UNITS };
 }
 
 function checkCloudSync(now) {
@@ -273,19 +280,7 @@ function checkCloudSync(now) {
     });
   }
 
-  // Fallback read of latest local cloud-sync guard log if gh unavailable
-  let latestGuardLog = null;
-  const logDir = path.join(REPO_ROOT, 'republish/automation/logs');
-  if (fs.existsSync(logDir)) {
-    const logs = fs.readdirSync(logDir).filter((f) => /^cloud-sync-\d{4}-\d{2}-\d{2}\.log$/.test(f)).sort();
-    if (logs.length) {
-      const f = logs[logs.length - 1];
-      const tail = fs.readFileSync(path.join(logDir, f), 'utf8').trim().split(/\r?\n/).slice(-6);
-      latestGuardLog = { file: f, tail };
-    }
-  }
-
-  return { mode: ghReachable ? 'live' : 'fallback', workflows: results, latestGuardLog };
+  return { mode: ghReachable ? 'live' : 'offline-fallback', workflows: results };
 }
 
 function checkLatestIndexingLog() {
@@ -316,37 +311,37 @@ function printHuman(report) {
   console.log(`    Assets: non-WebP raster images=${c.nonWebpImages} | llms.txt=${c.llmsTxtExists ? 'OK' : 'MISSING'} | llms-full.txt=${c.llmsFullTxtExists ? 'OK' : 'MISSING'}`);
   console.log(`    Locales: ${c.locales.map((l) => `${l.code}:${l.count}${l.missing ? `(-${l.missing})` : ''}`).join('  ')}\n`);
 
-  const q = report.republishQueue;
-  console.log(`[2] Zhihu + Juejin Queue (Local Autopilot)`);
-  if (!q.available) {
-    console.log(`    Queue file not found.`);
-  } else {
-    console.log(`    Progress: ${q.done}/${q.total} done | ${q.pending} pending | ${q.partial} partial | Today: ${q.todayDoneCount}`);
-    console.log(`    Next up : ${q.nextPending.map((n) => `#${n.seq} ${n.slug}`).join(' -> ')}`);
+  console.log(`[2] Local Browser Publish Queues`);
+  for (const cfg of LOCAL_QUEUES) {
+    const q = report.localQueues[cfg.key];
+    if (!q || !q.available) {
+      console.log(`    - ${cfg.label}: queue file not found`);
+    } else {
+      const nextStr = q.nextPending.length ? q.nextPending.map((n) => `#${n.seq} ${n.slug}`).join(' -> ') : 'none';
+      console.log(`    - ${cfg.label}: ${q.done}/${q.total} done | ${q.pending} pending | ${q.partial} partial | Today: ${q.todayDoneCount}`);
+      console.log(`      Next: ${nextStr}`);
+    }
   }
   console.log('');
 
   const t = report.localTimers;
-  console.log(`[3] Local Systemd Timers (${t.systemdAvailable ? 'DBus live' : 'log fallback'})`);
+  console.log(`[3] Local Browser Timers (${t.systemdAvailable ? 'DBus live' : 'log fallback'})`);
   for (const item of t.timers) {
     const status = item.systemdLine ? item.systemdLine : `last=${item.lastMarker || 'n/a'}`;
     console.log(`    - ${item.unit}: ${status}`);
   }
+  console.log(`    Hosted 24x7 on hippo-stock: ${t.cloudHosted.join(', ')}`);
   console.log('');
 
   const cl = report.cloudSync;
   console.log(`[4] Cloud 5-Workflow Sync (${cl.mode})`);
   for (const w of cl.workflows) {
     if (w.status === 'unavailable') {
-      console.log(`    - ${w.label.padEnd(13)} : unavailable (${w.error})`);
+      console.log(`    - ${w.label.padEnd(18)} : unavailable (${w.error})`);
     } else {
       const flag = w.okToday ? 'OK' : 'LAG';
-      console.log(`    - ${w.label.padEnd(13)} : [${flag}] today ${w.todayCount}/${w.expectedToday} | latest=${w.latestRunAt || 'n/a'} (${w.latestConclusion || 'n/a'})`);
+      console.log(`    - ${w.label.padEnd(18)} : [${flag}] today ${w.todayCount}/${w.expectedToday} | latest=${w.latestRunAt || 'n/a'} (${w.latestConclusion || 'n/a'})`);
     }
-  }
-  if (cl.mode !== 'live' && cl.latestGuardLog) {
-    console.log(`    Latest guard log (${cl.latestGuardLog.file}):`);
-    for (const line of cl.latestGuardLog.tail) console.log(`      ${line}`);
   }
   console.log('');
 
@@ -361,11 +356,13 @@ function printHuman(report) {
 
 function main() {
   const now = getCstParts();
+  const localQueues = checkLocalQueues(now.dateStr);
   const report = {
     timestamp: now.isoLike,
     content: checkContentParity(),
-    republishQueue: checkRepublishQueue(now.dateStr),
-    localTimers: checkLocalTimers(now.dateStr),
+    localQueues,
+    republishQueue: localQueues.zhihuJuejin,
+    localTimers: checkLocalTimers(),
     cloudSync: checkCloudSync(now),
     indexing: checkLatestIndexingLog(),
   };
