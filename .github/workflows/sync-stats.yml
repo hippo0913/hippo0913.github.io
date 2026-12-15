@@ -1,9 +1,12 @@
 name: Sync Stats Dashboard
 
+run-name: >-
+  Sync Stats Dashboard${{ inputs.dry_run && ' [dry-run]' || '' }}${{ inputs.skip_notify && ' [skip-notify]' || '' }}
+
 on:
   schedule:
-    # Daily at 15:15 UTC (23:15 CST), staggered 30m after optional local Zhihu/Juejin refresh
-    - cron: "15 15 * * *"
+    # Daily at 15:13 UTC (23:13 CST, off-peak minute), staggered ~28m after optional local Zhihu/Juejin refresh
+    - cron: "13 15 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -159,6 +162,7 @@ jobs:
         if: ${{ always() && !cancelled() && inputs.skip_notify != true }}
         timeout-minutes: 3
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
           FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
           CLOUD_SUMMARY_PATH: /tmp/cloud-sync-summary.json
@@ -184,4 +188,36 @@ jobs:
           else
             export WORKFLOW_FAILED=false
           fi
+
+          if [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$WORKFLOW_FAILED" != "true" ]; then
+            RECENT_SENT="$(node -e '
+              const { execFileSync } = require("child_process");
+              try {
+                const raw = execFileSync("gh", [
+                  "run", "list",
+                  "--repo", process.env.GITHUB_REPOSITORY,
+                  "--workflow", "sync-stats.yml",
+                  "--limit", "10",
+                  "--json", "databaseId,conclusion,createdAt,displayTitle"
+                ], { encoding: "utf8", timeout: 15000 });
+                const runs = JSON.parse(raw);
+                const curId = Number(process.env.GITHUB_RUN_ID || 0);
+                const cutoff = Date.now() - 8 * 3600 * 1000;
+                const dup = runs.find(r =>
+                  Number(r.databaseId) !== curId &&
+                  r.conclusion === "success" &&
+                  !/\b(dry[_\s-]?run|skip[_\s-]?notify)\b/i.test(String(r.displayTitle || "")) &&
+                  Date.parse(r.createdAt) >= cutoff
+                );
+                if (dup) console.log(`${dup.databaseId}@${dup.createdAt}`);
+              } catch (e) {
+                console.error("[stats-ci] Dedup check warning:", e.message);
+              }
+            ')"
+            if [ -n "$RECENT_SENT" ]; then
+              echo "[stats-ci] Skipping duplicate scheduled Feishu digest (already sent within 8h by run $RECENT_SENT)."
+              exit 0
+            fi
+          fi
+
           node tools/notify-feishu-stats.mjs
