@@ -31,6 +31,9 @@ const DATA_JSON = path.join(REPO, 'source/stats/data.json');
 const EXP_JSON = path.join(REPO, 'tools/optimization-experiments.json');
 const LIVE_STATS_URL = 'https://hippo0913.com/stats/data.json';
 const AGY_BIN = process.env.AGY_BIN || path.join(os.homedir(), '.local/bin/agy');
+const AGY_PROXY_URL = (process.env.AGY_PROXY_URL || '').trim();
+const REPO_LOCK_FILE =
+  process.env.HIPPO_BLOG_REPO_LOCK || path.join(os.tmpdir(), `hippo-blog-repo-${process.getuid?.() ?? 'user'}.lock`);
 const SEEN_MSG_MAX = 500;
 const MAX_HISTORY_TURNS = 6;
 const AGY_TIMEOUT_MS = 18 * 60 * 1000;
@@ -163,6 +166,8 @@ async function formatTimerStatus() {
     ? [
         ['hippo-blog-scheduler.timer', '云端 5 路准点调度器'],
         ['hippo-blog-feishu-bot.service', '飞书长连接机器人（24×7）'],
+        ['hippo-blog-translate.timer', '8 语种云端增量翻译'],
+        ['hippo-blog-optimize.timer', '每周云端双轨运营'],
       ]
     : [
         ['hippo-blog-stats.timer', '每日数据采集'],
@@ -244,15 +249,23 @@ function runAgyPrompt(userMessage) {
       userMessage,
     ].join('\n');
 
-    // Acquire shared repo flock (.lock-repo) so Feishu bot edits never race systemd translate/stats/optimize
-    const repoLockFile = path.join(REPO, 'republish/automation/.lock-repo');
-    fs.mkdirSync(path.dirname(repoLockFile), { recursive: true });
+    // Acquire shared repo flock so Feishu bot edits never race translate/optimize/scheduler
+    fs.mkdirSync(path.dirname(REPO_LOCK_FILE), { recursive: true });
+    const agyEnv = { ...process.env, HOME: os.homedir(), AGY_NO_NOTIFY: '1' };
+    if (AGY_PROXY_URL) {
+      agyEnv.http_proxy = AGY_PROXY_URL;
+      agyEnv.https_proxy = AGY_PROXY_URL;
+      agyEnv.HTTP_PROXY = AGY_PROXY_URL;
+      agyEnv.HTTPS_PROXY = AGY_PROXY_URL;
+      agyEnv.all_proxy = AGY_PROXY_URL.replace(/^http:\/\//i, 'socks5://');
+      agyEnv.no_proxy = '127.0.0.1,localhost,::1,open.feishu.cn,feishu.cn,api.github.com,hippo0913.com';
+    }
     const child = spawn(
       'flock',
       [
         '-w',
         '1800',
-        repoLockFile,
+        REPO_LOCK_FILE,
         AGY_BIN,
         '--dangerously-skip-permissions',
         '--project',
@@ -264,7 +277,7 @@ function runAgyPrompt(userMessage) {
       {
         cwd: REPO,
         detached: true,
-        env: { ...process.env, HOME: os.homedir() },
+        env: agyEnv,
         stdio: ['ignore', 'pipe', 'pipe'],
       }
     );

@@ -34,6 +34,8 @@ const TZ = 'Asia/Shanghai';
 const SECRETS_FILE = path.join(os.homedir(), '.env.secrets');
 const LOG_DIR = path.join(os.homedir(), '.local', 'state', 'hippo-blog', 'logs');
 const LOCK_PATH = path.join(os.tmpdir(), `hippo-blog-scheduler-${process.getuid?.() ?? 'user'}.lock`);
+const REPO_LOCK_PATH =
+  process.env.HIPPO_BLOG_REPO_LOCK || path.join(os.tmpdir(), `hippo-blog-repo-${process.getuid?.() ?? 'user'}.lock`);
 const ACTIVE_STATUSES = new Set(['in_progress', 'queued', 'waiting', 'pending', 'requested']);
 const MAX_DAILY_FAILURES_BEFORE_TRIP = 2;
 const EARLY_TOLERANCE_HOURS = 2 / 60; // 2-minute early tolerance for timer jitter
@@ -222,23 +224,32 @@ async function ghApi(endpoint, token, { method = 'GET', body = null } = {}) {
 
 function syncRepoFastForward(log) {
   try {
-    const dirty = execFileSync('git', ['status', '--porcelain'], {
-      cwd: REPO_ROOT,
-      encoding: 'utf8',
-      timeout: 10_000,
-    }).trim();
-    if (dirty) {
+    const out = execFileSync(
+      'flock',
+      [
+        '-n',
+        REPO_LOCK_PATH,
+        'bash',
+        '-lc',
+        'if [ -n "$(git status --porcelain)" ]; then echo "SKIP_DIRTY"; exit 0; fi; git pull --ff-only origin master',
+      ],
+      {
+        cwd: REPO_ROOT,
+        encoding: 'utf8',
+        timeout: 30_000,
+      }
+    ).trim();
+    if (out === 'SKIP_DIRTY') {
       log('SKIP git pull: working tree has local modifications.');
-      return;
+    } else {
+      log(`REPO sync: ${out.split('\n').pop()}`);
     }
-    const out = execFileSync('git', ['pull', '--ff-only', 'origin', 'master'], {
-      cwd: REPO_ROOT,
-      encoding: 'utf8',
-      timeout: 30_000,
-    }).trim();
-    log(`REPO sync: ${out.split('\n').pop()}`);
   } catch (err) {
-    log(`WARN git pull failed: ${err?.message || err}`);
+    if (err?.status === 1 && !err?.stderr) {
+      log('SKIP git pull: repo lock busy with translate/optimize/feishu-bot.');
+    } else {
+      log(`WARN git pull failed: ${err?.message || err}`);
+    }
   }
 }
 

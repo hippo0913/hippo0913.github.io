@@ -14,6 +14,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
+import { fileURLToPath } from 'node:url';
 import {
   createFeishuClient,
   getEffectiveOwnerOpenId,
@@ -22,7 +23,8 @@ import {
 
 const execFileAsync = promisify(execFile);
 
-const REPO = '/home/yy/hippo/blog/hippo0913.github.io';
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO = path.resolve(__dirname, '..');
 const DATA_JSON = path.join(REPO, 'source/stats/data.json');
 const EXP_JSON = path.join(REPO, 'tools/optimization-experiments.json');
 const GWS_BIN = path.join(os.homedir(), '.local/bin/gws');
