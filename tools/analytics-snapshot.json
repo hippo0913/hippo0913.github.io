@@ -5253,5 +5253,12 @@
         "slug": "01-harness-architecture-and-setup-handbook"
       }
     ]
+  },
+  "localSources": {
+    "zhihu": "2026-12-14T22:53:03+08:00",
+    "juejin": "2026-12-14T22:53:03+08:00",
+    "ithome": "2026-12-14T20:05:00+08:00",
+    "baidu": null,
+    "naver": null
   }
 }

@@ -45,6 +45,7 @@ jobs:
           GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
           BING_WEBMASTER_API_KEY: ${{ secrets.BING_WEBMASTER_API_KEY }}
           CNBLOGS_TOKEN: ${{ secrets.CNBLOGS_TOKEN }}
+          YANDEX_WEBMASTER_TOKEN: ${{ secrets.YANDEX_WEBMASTER_TOKEN }}
           CLOUD_SUMMARY_PATH: /tmp/cloud-sync-summary.json
         run: node tools/fetch-cloud-analytics.mjs
 

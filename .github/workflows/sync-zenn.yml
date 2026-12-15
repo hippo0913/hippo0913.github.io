@@ -85,3 +85,11 @@ jobs:
           git add articles/ README.md
           git commit -m "chore(zenn): release or retry scheduled Japanese article(s)"
           git push origin zenn
+
+      - name: Notify Feishu on Failure
+        if: failure()
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
+          ALERT_CONTEXT: Zenn 日语自动分发失败
+        run: node tools/notify-feishu-ci-alert.mjs

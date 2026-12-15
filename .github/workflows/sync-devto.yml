@@ -95,3 +95,11 @@ jobs:
             ARGS+=(--slug "$INPUT_SLUG")
           fi
           node tools/sync-devto.mjs "${ARGS[@]}"
+
+      - name: Notify Feishu on Failure
+        if: failure()
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
+          ALERT_CONTEXT: Dev.to 多语种自动分发失败
+        run: node tools/notify-feishu-ci-alert.mjs

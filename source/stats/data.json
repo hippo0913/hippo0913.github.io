@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-14 22:53 CST",
+  "updatedAt": "2026-12-15 09:56 CST",
   "capturedAt": "2026-12-14T22:53:03+08:00",
   "periodLabel": "2026-11-16 ~ 2026-12-13",
   "overview": {
@@ -27,9 +27,9 @@
       "gsc": 1116,
       "juejin": 31073
     },
-    "totalInteractions": 174,
+    "totalInteractions": 175,
     "breakdownInteractions": {
-      "likes": 62,
+      "likes": 63,
       "collects": 107,
       "comments": 5,
       "codeCopies": 0
@@ -40,7 +40,7 @@
     "gscAvgPosition": 17.8,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 181,
+    "totalPublishedAcrossPlatforms": 182,
     "activeUsers": 176,
     "sessions": 192,
     "externalSessions": 72,
@@ -52,43 +52,43 @@
   },
   "deltas": {
     "daily": {
-      "baseDate": "2026-12-13",
-      "label": "较 2026-12-13",
+      "baseDate": "2026-12-14",
+      "label": "较 2026-12-14",
       "totalViews": {
-        "diff": 2147,
-        "pct": 41.4
+        "diff": 0,
+        "pct": 0
       },
       "blogViews": {
-        "diff": 184,
-        "pct": 187.8
+        "diff": 0,
+        "pct": 0
       },
       "activeUsers": {
-        "diff": 122,
-        "pct": 225.9
+        "diff": 0,
+        "pct": 0
       },
       "gscIndexed": {
         "diff": 0,
         "pct": 0
       },
       "gscImpressions": {
-        "diff": 447,
-        "pct": 66.8
+        "diff": 0,
+        "pct": 0
       },
       "gscClicks": {
-        "diff": 2,
-        "pct": 28.6
+        "diff": 0,
+        "pct": 0
       },
       "totalImpressions": {
-        "diff": 1961,
-        "pct": 6.5
+        "diff": 0,
+        "pct": 0
       },
       "totalInteractions": {
-        "diff": 54,
-        "pct": 45
+        "diff": 1,
+        "pct": 0.6
       },
       "totalPublished": {
-        "diff": 48,
-        "pct": 36.1
+        "diff": 1,
+        "pct": 0.6
       }
     },
     "weekly": {
@@ -123,15 +123,15 @@
         "pct": 15.4
       },
       "totalInteractions": {
-        "diff": 93,
-        "pct": 114.8
+        "diff": 94,
+        "pct": 116
       },
       "totalPublished": {
-        "diff": 119,
-        "pct": 191.9
+        "diff": 120,
+        "pct": 193.5
       }
     },
-    "historyDays": 6
+    "historyDays": 7
   },
   "history": [
     {
@@ -281,6 +281,31 @@
       "codeCopies": 0,
       "totalPublished": 181,
       "githubStars": 0
+    },
+    {
+      "date": "2026-12-15",
+      "capturedAt": "2026-12-14T22:53:03+08:00",
+      "totalViews": 7335,
+      "blogViews": 282,
+      "zhihuViews": 3987,
+      "juejinViews": 3066,
+      "cnblogsViews": 0,
+      "activeUsers": 176,
+      "sessions": 192,
+      "referralSessions": 33,
+      "gscIndexed": 589,
+      "gscImpressions": 1116,
+      "gscClicks": 9,
+      "gscAvgPosition": 17.8,
+      "totalImpressions": 32189,
+      "juejinImpressions": 31073,
+      "totalInteractions": 175,
+      "collects": 107,
+      "likes": 63,
+      "comments": 5,
+      "codeCopies": 0,
+      "totalPublished": 182,
+      "githubStars": 0
     }
   ],
   "insights": [
@@ -355,7 +380,7 @@
       "name": "Claude Code 与 AI 工具",
       "desc": "入门实践、进阶避坑与官方精读",
       "postCount": 47,
-      "publishedCount": 13,
+      "publishedCount": 14,
       "totalViews": 556,
       "zhihuViews": 164,
       "juejinViews": 332,
@@ -367,7 +392,7 @@
       "likes": 10,
       "topArticleTitle": "Claude Code 从入门到上手 · 目录",
       "topArticleViews": 109,
-      "avgViewsPerPublished": 43,
+      "avgViewsPerPublished": 40,
       "collectRate": 1.6
     },
     {
@@ -2679,7 +2704,7 @@
       "impressions": null,
       "clicks": null,
       "ga4Sessions": 0,
-      "note": "已完成所有权验证并提交 sitemap_index.xml · 等待首批韩语/全站抓取报告生成",
+      "note": "已完成所有权验证并提交 sitemap_index.xml · 每周自动巡检出数",
       "consoleUrl": "https://searchadvisor.naver.com/console/site/summary?site=https%3A%2F%2Fhippo0913.com"
     },
     "yandex": {
@@ -2688,10 +2713,13 @@
       "status": "connected",
       "statusLabel": "已接入站长",
       "indexedPages": null,
+      "excludedPages": null,
+      "sqi": null,
       "impressions": null,
       "clicks": null,
+      "avgPosition": null,
       "ga4Sessions": 0,
-      "note": "已完成所有权验证 · 已在 robots.txt 声明 8 语种 Sitemap（含 /ru/），等待首批索引出数",
+      "note": "已完成所有权验证 · 已接入 Yandex Webmaster API v4，待配置 OAuth Token 出数",
       "consoleUrl": "https://webmaster.yandex.com/site/https:hippo0913.com:443/dashboard/"
     }
   },
@@ -2754,18 +2782,18 @@
       "id": "qiita",
       "name": "Qiita",
       "lang": "日本語",
-      "published": 23,
+      "published": 24,
       "total": 88,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
-      "likes": 14,
+      "likes": 15,
       "collects": 6,
       "comments": 1,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步",
-      "latestTitle": "公式ドキュメント精読：法務とコンプライアンス",
-      "latestUrl": "https://qiita.com/ohe009528/items/569060db287cd581ebf3",
+      "latestTitle": "公式ドキュメント精読：CLI リファレンス",
+      "latestUrl": "https://qiita.com/ohe009528/items/f078add37c16e004a01c",
       "highlight": "日文技术圈稳定同步中，持续积累日文外链"
     },
     {
@@ -2817,10 +2845,10 @@
       "collects": 0,
       "comments": 0,
       "collectRate": 0,
-      "schedule": "系列专栏同步（云端 GraphQL 实采）",
+      "schedule": "每日 2 篇独立队列（云端 GraphQL 实采）",
       "latestTitle": "Google Antigravity (AGY) vs Claude Code 실전 선택 기준과 듀얼 도구 협업 가이드",
       "latestUrl": "https://velog.io/@hippo0913/Google-Antigravity-AGY-vs-Claude-Code-%EC%8B%A4%EC%A0%84-%EC%84%A0%ED%83%9D-%EA%B8%B0%EC%A4%80%EA%B3%BC-%EB%93%80%EC%96%BC-%EB%8F%84%EA%B5%AC-%ED%98%91%EC%97%85-%EA%B0%80%EC%9D%B4%EB%93%9C",
-      "highlight": "韩国主流开发者博客，已建立 Agent Harness 完整 4 篇韩语专栏"
+      "highlight": "韩国主流开发者博客，已建立 Agent Harness 与 Google Antigravity 两大韩语系列"
     },
     {
       "id": "habr",
@@ -2855,7 +2883,7 @@
       "collects": 0,
       "comments": 0,
       "collectRate": 0,
-      "schedule": "旗舰系列精选同步",
+      "schedule": "每日 2 篇独立队列（自动同步实采）",
       "statusNote": "",
       "latestTitle": "Agent Harness 教學：跨會話交接、三角色拆分與 Git Worktree 多任務並行",
       "latestUrl": "https://ithelp.ithome.com.tw/articles/10425860",
@@ -2864,7 +2892,7 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-14 22:53 CST",
+    "updatedAt": "2026-12-15 09:56 CST",
     "totals": {
       "repos": 4,
       "kitRepos": 3,
@@ -2955,6 +2983,68 @@
         "trafficAvailable": true
       }
     ]
+  },
+  "ecosystem": {
+    "awesomePrs": [
+      {
+        "id": "biTQ-m#116",
+        "kit": "agy-multi-session-kit",
+        "listLabel": "awesome-antigravity-plugins",
+        "number": 116,
+        "url": "https://github.com/biTQ-m/awesome-antigravity-plugins/pull/116",
+        "state": "open",
+        "merged": false,
+        "comments": 0,
+        "reviewComments": 0,
+        "totalDiscussion": 0,
+        "updatedAt": "2026-12-14",
+        "mergedAt": null
+      },
+      {
+        "id": "webpro#111",
+        "kit": "ubuntu-dev-workstation-kit",
+        "listLabel": "awesome-dotfiles",
+        "number": 111,
+        "url": "https://github.com/webpro/awesome-dotfiles/pull/111",
+        "state": "open",
+        "merged": false,
+        "comments": 0,
+        "reviewComments": 0,
+        "totalDiscussion": 0,
+        "updatedAt": "2026-12-14",
+        "mergedAt": null
+      },
+      {
+        "id": "slavakurilyak#1328",
+        "kit": "agent-harness-starter",
+        "listLabel": "awesome-ai-agents",
+        "number": 1328,
+        "url": "https://github.com/slavakurilyak/awesome-ai-agents/pull/1328",
+        "state": "open",
+        "merged": false,
+        "comments": 0,
+        "reviewComments": 0,
+        "totalDiscussion": 0,
+        "updatedAt": "2026-12-14",
+        "mergedAt": null
+      }
+    ],
+    "habrApproved": false,
+    "habrPublishedCount": 0,
+    "habrSandboxUrl": "https://habr.com/ru/sandbox/320162/"
+  },
+  "freshness": {
+    "zhihuCapturedAt": "2026-12-14T22:53:03+08:00",
+    "juejinCapturedAt": "2026-12-14T22:53:03+08:00",
+    "ithomeCapturedAt": "2026-12-14T20:05:00+08:00",
+    "baiduCapturedAt": null,
+    "naverCapturedAt": null,
+    "cloudSources": {
+      "cnblogs": "2026-12-14T22:53:23+08:00",
+      "bing": "2026-12-14T13:52:34+08:00",
+      "ga4": "2026-12-14T13:52:34+08:00",
+      "gsc": "2026-12-14T13:52:34+08:00"
+    }
   },
   "articles": [
     {
@@ -5439,14 +5529,14 @@
       "series": "Claude Code 进阶",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-context-management/",
-      "status": "pending",
-      "publishedAt": "",
+      "status": "done",
+      "publishedAt": "2026-12-15",
       "zhihu": {
         "views": 0,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://zhuanlan.zhihu.com/p/2116103671192752229"
       },
       "juejin": {
         "impressions": 0,
@@ -5454,7 +5544,7 @@
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://juejin.cn/post/7719060235750965248"
       },
       "ga4": {
         "views": 2,

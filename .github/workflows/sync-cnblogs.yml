@@ -70,3 +70,11 @@ jobs:
             args+=(--slug "${INPUT_SLUG}")
           fi
           node tools/sync-cnblogs.mjs "${args[@]}"
+
+      - name: Notify Feishu on Failure
+        if: failure()
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
+          ALERT_CONTEXT: 博客园中文自动分发失败
+        run: node tools/notify-feishu-ci-alert.mjs

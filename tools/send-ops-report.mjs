@@ -31,9 +31,18 @@ const STATS_URL = 'https://hippo0913.com/stats/';
 const REPO_COMMITS_URL = 'https://github.com/hippo0913/hippo0913.github.io/commits/master';
 
 function parseArgs(argv) {
-  const opts = { dryRun: false, only: new Set(['desktop', 'feishu', 'gmail']) };
+  const opts = {
+    dryRun: false,
+    only: new Set(['desktop', 'feishu', 'gmail']),
+    failure: false,
+    reason: '',
+    logPath: '',
+  };
   for (const arg of argv) {
     if (arg === '--dry-run') opts.dryRun = true;
+    else if (arg === '--failure') opts.failure = true;
+    else if (arg.startsWith('--reason=')) opts.reason = arg.slice(9).trim();
+    else if (arg.startsWith('--log=')) opts.logPath = arg.slice(6).trim();
     else if (arg.startsWith('--only=')) {
       opts.only = new Set(arg.slice(7).split(',').map((s) => s.trim()).filter(Boolean));
     }
@@ -62,6 +71,7 @@ function formatLocale(loc) {
     ko: '韩语',
     'zh-tw': '繁中',
     fr: '法语',
+    ru: '俄语',
   };
   return map[loc] || loc;
 }
@@ -89,7 +99,12 @@ function buildReportModel(ledger, stats) {
   const newPosts = (latestRun.newPostIds || []).map((id) => postById.get(id)).filter(Boolean);
   const reverted = reviewed.filter((e) => e.status === 'reverted');
   const won = reviewed.filter((e) => e.status === 'won');
-  const observingCount = (ledger.experiments || []).filter((e) => e.status === 'observing').length;
+  const observingExps = (ledger.experiments || []).filter((e) => e.status === 'observing');
+  const observingCount = observingExps.length;
+  const earliestObservingDue = observingExps
+    .map((e) => e.cooldownUntil)
+    .filter(Boolean)
+    .sort()[0] || '';
 
   const hasWarning =
     latestRun.status !== 'ok' ||
@@ -120,7 +135,8 @@ function buildReportModel(ledger, stats) {
     Number.isFinite(viewsDiffNum) && viewsDiffNum !== 0
       ? `全网累计阅读 ${ov.totalViews ?? 0}（近期 ${viewsDiffNum > 0 ? '+' : ''}${viewsDiffNum}）`
       : `全网累计阅读 ${ov.totalViews ?? 0}`;
-  const summaryParagraph = `这周博客整体情况：${viewsNote}，Google 曝光 ${ov.breakdownImpressions?.gsc ?? 0} 次，6 平台已同步 ${ov.totalPublishedAcrossPlatforms ?? 0} 篇。后台一共帮你${actionLine}。${healthLine}`;
+  const platformCount = Array.isArray(stats?.platforms) && stats.platforms.length > 0 ? stats.platforms.length : 9;
+  const summaryParagraph = `这周博客整体情况：${viewsNote}，Google 曝光 ${ov.breakdownImpressions?.gsc ?? 0} 次，${platformCount} 平台已同步 ${ov.totalPublishedAcrossPlatforms ?? 0} 篇。后台一共帮你${actionLine}。${healthLine}`;
 
   // Desktop notification (2 crisp lines)
   const desktopTitle = hasWarning
@@ -147,6 +163,7 @@ function buildReportModel(ledger, stats) {
     reverted,
     won,
     observingCount,
+    earliestObservingDue,
     hasWarning,
     ov,
     summaryParagraph,
@@ -190,7 +207,7 @@ function buildFeishuCard(m) {
     for (const p of m.newPosts) {
       const link = p.url ? ` [点开审阅](${p.url})` : '';
       lines.push(
-        `• **《${p.title}》**：${p.humanSummary || p.topic}。已对照官方文档并在本机跑通验证，独立审稿打分 **${p.reviewScore ?? '-'} / 100**，封面图已配齐上线，后续会自动同步 6 语种与外部平台。${link}`
+        `• **《${p.title}》**：${p.humanSummary || p.topic}。已对照官方文档并在本机跑通验证，独立审稿打分 **${p.reviewScore ?? '-'} / 100**，封面图已配齐上线，后续会自动同步全部 8 语种与外部平台。${link}`
       );
     }
     elements.push({ tag: 'markdown', content: lines.join('\n') });
@@ -214,7 +231,7 @@ function buildFeishuCard(m) {
     }
     elements.push({ tag: 'markdown', content: lines.join('\n') });
   } else {
-    const nextDue = m.optimized[0]?.cooldownUntil || '';
+    const nextDue = m.earliestObservingDue || m.optimized[0]?.cooldownUntil || '';
     elements.push({
       tag: 'markdown',
       content: `**三、21 天效果复盘**\n本周暂无到期项目（目前共 ${m.observingCount} 篇正在观察期${nextDue ? `，最近一批将在 **${nextDue}** 自动交卷` : ''}）。`,
@@ -429,8 +446,134 @@ async function sendGmail(m, dryRun) {
   return { ok: true, id: parsed?.id || '' };
 }
 
+function buildFailureCard(reason, logPath) {
+  const today = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  }).format(new Date()) + ' CST';
+
+  let tailSnippet = '';
+  if (logPath && fs.existsSync(logPath)) {
+    try {
+      const lines = fs.readFileSync(logPath, 'utf8').trim().split(/\r?\n/).slice(-8);
+      tailSnippet = lines.join('\n').slice(-600);
+    } catch {
+      tailSnippet = '';
+    }
+  }
+
+  const elements = [
+    {
+      tag: 'markdown',
+      content: `**触发时间**：${today}\n**失败原因**：${reason || '每周双轨运营任务未正常跑通，已拦截旧周报防误报。'}${logPath ? `\n**日志文件**：\`${logPath}\`` : ''}`,
+    },
+  ];
+  if (tailSnippet) {
+    elements.push({ tag: 'hr' });
+    elements.push({
+      tag: 'markdown',
+      content: `**日志尾部摘要**\n\`\`\`\n${tailSnippet}\n\`\`\``,
+    });
+  }
+  elements.push({ tag: 'hr' });
+  elements.push({
+    tag: 'action',
+    actions: [
+      {
+        tag: 'button',
+        text: { tag: 'plain_text', content: '打开 /stats/ 看板' },
+        type: 'primary',
+        url: STATS_URL,
+      },
+      {
+        tag: 'button',
+        text: { tag: 'plain_text', content: '查看仓库提交' },
+        type: 'default',
+        url: REPO_COMMITS_URL,
+      },
+    ],
+  });
+  elements.push({
+    tag: 'note',
+    elements: [
+      {
+        tag: 'plain_text',
+        content: '已自动阻止发送上周旧周报；待本机解锁或修复后下次将自动补跑。',
+      },
+    ],
+  });
+
+  return {
+    config: { wide_screen_mode: true },
+    header: {
+      template: 'red',
+      title: {
+        tag: 'plain_text',
+        content: '🚨 小河马博客 · 每周自动运营执行失败',
+      },
+    },
+    elements,
+  };
+}
+
+async function sendFailureAlert(opts) {
+  const card = buildFailureCard(opts.reason, opts.logPath);
+  const results = {};
+
+  if (opts.dryRun) {
+    console.log('[DRY-RUN failure feishu]', JSON.stringify(card, null, 2));
+    return { mode: 'failure', results: { feishu: { ok: true, skipped: true } } };
+  }
+
+  // 1. Primary: Feishu self-built app direct message to owner
+  try {
+    const ownerOpenId = getEffectiveOwnerOpenId();
+    if (!ownerOpenId) {
+      results.feishu = { ok: false, reason: 'Feishu owner not bound' };
+    } else {
+      const client = createFeishuClient();
+      const res = await sendFeishuCard(client, ownerOpenId, card, 'open_id');
+      if (res?.code && res.code !== 0) {
+        throw new Error(`Feishu API error ${res.code}: ${res.msg}`);
+      }
+      results.feishu = { ok: true, messageId: res?.data?.message_id || '' };
+    }
+  } catch (err) {
+    results.feishu = { ok: false, reason: err.message };
+  }
+
+  // 2. Desktop critical toast if DISPLAY available
+  if (opts.only.has('desktop')) {
+    try {
+      await sendDesktop(
+        {
+          hasWarning: true,
+          desktopTitle: '小河马博客 · 每周自动运营失败',
+          desktopBody: `${opts.reason || '请检查 optimize 日志'}（已推飞书告警）`,
+        },
+        false
+      );
+      results.desktop = { ok: true };
+    } catch (err) {
+      results.desktop = { ok: false, reason: err.message };
+    }
+  }
+
+  return { mode: 'failure', results };
+}
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
+  if (opts.failure) {
+    const out = await sendFailureAlert(opts);
+    console.log(JSON.stringify(out, null, 2));
+    return;
+  }
+
   const ledger = readJson(EXP_JSON);
   const stats = fs.existsSync(DATA_JSON) ? readJson(DATA_JSON) : {};
   const model = buildReportModel(ledger, stats);

@@ -16,6 +16,8 @@
  * - BING_WEBMASTER_API_KEY      : Bing Webmaster Tools API key
  * - BING_SITE_URL               : Optional override (default: https://hippo0913.com/)
  * - CNBLOGS_TOKEN               : CNBlogs MetaWeblog token (for live post list sync)
+ * - YANDEX_WEBMASTER_TOKEN      : Yandex Webmaster API v4 OAuth token
+ * - YANDEX_HOST_DOMAIN          : Optional override (default: hippo0913.com)
  *
  * Usage:
  *   node tools/fetch-cloud-analytics.mjs
@@ -38,6 +40,8 @@ const DEFAULT_GSC_SITE_URL = 'sc-domain:hippo0913.com';
 const DEFAULT_BING_SITE_URL = 'https://hippo0913.com/';
 const DEFAULT_CNBLOGS_RPC = 'https://rpc.cnblogs.com/metaweblog/hippo0913';
 const DEFAULT_CNBLOGS_USER = 'hippo0913';
+const DEFAULT_YANDEX_DOMAIN = 'hippo0913.com';
+const YANDEX_API_BASE = 'https://api.webmaster.yandex.net/v4';
 const USER_AGENT = 'hippo0913-cloud-analytics/1.0 (+https://hippo0913.com/)';
 
 const DEVICE_LABELS = {
@@ -688,6 +692,107 @@ async function collectCnblogs(token, prevList) {
   return posts;
 }
 
+// ---------- Yandex Webmaster API v4 ----------
+
+async function collectYandex(token, domain, prevYandex) {
+  const headers = { Authorization: `OAuth ${token}` };
+  const userInfo = await fetchJson(`${YANDEX_API_BASE}/user`, { headers });
+  const userId = userInfo?.user_id;
+  if (!userId) throw new Error('Failed to resolve Yandex user_id');
+
+  const hostsRes = await fetchJson(`${YANDEX_API_BASE}/user/${userId}/hosts`, { headers });
+  const hosts = Array.isArray(hostsRes?.hosts) ? hostsRes.hosts : [];
+  const normDomain = String(domain || DEFAULT_YANDEX_DOMAIN).toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  const matched =
+    hosts.find(h => String(h.ascii_host_url || h.unicode_host_url || '').toLowerCase().includes(normDomain) && h.verified) ||
+    hosts.find(h => String(h.ascii_host_url || h.unicode_host_url || '').toLowerCase().includes(normDomain));
+  if (!matched?.host_id) {
+    throw new Error(`Host matching "${normDomain}" not found in Yandex Webmaster (${hosts.length} hosts)`);
+  }
+
+  const hostIdEnc = encodeURIComponent(matched.host_id);
+  const summary = await fetchJson(`${YANDEX_API_BASE}/user/${userId}/hosts/${hostIdEnc}/summary`, { headers });
+
+  const dateFrom = cstDateOffset(-28);
+  const dateTo = cstDateOffset(-1);
+  let impressions = 0;
+  let clicks = 0;
+  let avgPosition = null;
+  const datesMap = new Map();
+
+  try {
+    const qs = new URLSearchParams();
+    qs.append('query_indicator', 'TOTAL_SHOWS');
+    qs.append('query_indicator', 'TOTAL_CLICKS');
+    qs.append('query_indicator', 'AVG_SHOW_POSITION');
+    qs.set('device_type_indicator', 'ALL');
+    qs.set('date_from', dateFrom);
+    qs.set('date_to', dateTo);
+
+    const hist = await fetchJson(
+      `${YANDEX_API_BASE}/user/${userId}/hosts/${hostIdEnc}/search-queries/all/history?${qs.toString()}`,
+      { headers }
+    );
+    const ind = hist?.indicators || {};
+    const showsArr = Array.isArray(ind.TOTAL_SHOWS) ? ind.TOTAL_SHOWS : [];
+    const clicksArr = Array.isArray(ind.TOTAL_CLICKS) ? ind.TOTAL_CLICKS : [];
+    const posArr = Array.isArray(ind.AVG_SHOW_POSITION) ? ind.AVG_SHOW_POSITION : [];
+
+    for (const p of showsArr) {
+      const d = String(p.date || '').slice(0, 10);
+      const val = Number(p.value || 0);
+      impressions += val;
+      if (d) {
+        const cur = datesMap.get(d) || { date: d, impressions: 0, clicks: 0 };
+        cur.impressions += val;
+        datesMap.set(d, cur);
+      }
+    }
+    for (const p of clicksArr) {
+      const d = String(p.date || '').slice(0, 10);
+      const val = Number(p.value || 0);
+      clicks += val;
+      if (d) {
+        const cur = datesMap.get(d) || { date: d, impressions: 0, clicks: 0 };
+        cur.clicks += val;
+        datesMap.set(d, cur);
+      }
+    }
+    const validPos = posArr.map(p => Number(p.value)).filter(v => Number.isFinite(v) && v > 0);
+    if (validPos.length > 0) {
+      avgPosition = Math.round((validPos.reduce((a, b) => a + b, 0) / validPos.length) * 10) / 10;
+    }
+  } catch (err) {
+    console.warn(`[cloud-stats] WARN yandex search-queries history unavailable: ${err.message}`);
+  }
+
+  const indexedPages =
+    typeof summary?.searchable_pages_count === 'number'
+      ? summary.searchable_pages_count
+      : (prevYandex?.indexedPages ?? null);
+  const excludedPages =
+    typeof summary?.excluded_pages_count === 'number'
+      ? summary.excluded_pages_count
+      : (prevYandex?.excludedPages ?? null);
+  const sqi = typeof summary?.sqi === 'number' ? summary.sqi : (prevYandex?.sqi ?? null);
+
+  return {
+    ...(prevYandex || {}),
+    connected: true,
+    verifiedAt: prevYandex?.verifiedAt || cstDateOffset(0),
+    hostId: matched.host_id,
+    sitemapsViaRobots: true,
+    indexedPages,
+    excludedPages,
+    sqi,
+    impressions: Math.round(impressions),
+    clicks: Math.round(clicks),
+    avgPosition,
+    dates: Array.from(datesMap.values()).sort((a, b) => a.date.localeCompare(b.date)),
+    updatedAt: nowCstIso(),
+  };
+}
+
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
   const strict = process.argv.includes('--strict');
@@ -703,6 +808,8 @@ async function main() {
   const bingApiKey = readSecret('BING_WEBMASTER_API_KEY');
   const bingSiteUrl = readSecret('BING_SITE_URL') || DEFAULT_BING_SITE_URL;
   const cnblogsToken = readSecret('CNBLOGS_TOKEN');
+  const yandexToken = readSecret('YANDEX_WEBMASTER_TOKEN');
+  const yandexDomain = readSecret('YANDEX_HOST_DOMAIN') || DEFAULT_YANDEX_DOMAIN;
 
   const summary = { updated: [], skipped: [], failed: [] };
   const stamp = nowCstIso();
@@ -712,6 +819,7 @@ async function main() {
     console.log(`  GOOGLE_SERVICE_ACCOUNT_JSON : ${googleSaRaw ? 'SET' : 'MISSING'} (GSC=${gscSiteUrl}, GA4=${ga4PropertyId})`);
     console.log(`  BING_WEBMASTER_API_KEY      : ${bingApiKey ? 'SET' : 'MISSING'} (site=${bingSiteUrl})`);
     console.log(`  CNBLOGS_TOKEN               : ${cnblogsToken ? 'SET' : 'MISSING'}`);
+    console.log(`  YANDEX_WEBMASTER_TOKEN      : ${yandexToken ? 'SET' : 'MISSING'} (domain=${yandexDomain})`);
     return;
   }
 
@@ -805,6 +913,22 @@ async function main() {
   } else {
     console.log('[cloud-stats] SKIP cnblogs: CNBLOGS_TOKEN not configured');
     summary.skipped.push('cnblogs');
+  }
+
+  // 4. Yandex Webmaster API v4
+  if (yandexToken) {
+    try {
+      const yandex = await collectYandex(yandexToken, yandexDomain, snapshot.yandex);
+      snapshot.yandex = yandex;
+      cloudSources.yandex = stamp;
+      summary.updated.push(`yandex(idx=${yandex.indexedPages ?? '-'},imp=${yandex.impressions},clk=${yandex.clicks},sqi=${yandex.sqi ?? '-'})`);
+    } catch (err) {
+      console.error(`[cloud-stats] FAIL yandex: ${err.message}`);
+      summary.failed.push(`yandex: ${err.message}`);
+    }
+  } else {
+    console.log('[cloud-stats] SKIP yandex: YANDEX_WEBMASTER_TOKEN not configured');
+    summary.skipped.push('yandex');
   }
 
   // Only advance capturedAt / periodLabel when core search/behavior sources refreshed

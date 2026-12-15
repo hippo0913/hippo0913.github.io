@@ -38,12 +38,19 @@ jobs:
           node tools/sync-cnblogs.mjs --validate-all
       - name: Build
         run: npm run build
-      - name: Browser Smoke Audit (7 Locales)
+      - name: Browser Smoke Audit (8 Locales)
         run: node tools/verify-live-site.mjs --local
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
+      - name: Notify Feishu on Build Failure
+        if: failure()
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
+          ALERT_CONTEXT: 主站 8 语种门禁/构建失败，尚未部署上线
+        run: node tools/notify-feishu-ci-alert.mjs
 
   deploy:
     needs: build
@@ -56,20 +63,21 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
-      - name: Checkout search submit scripts
+      - name: Checkout search submit and alert scripts
         uses: actions/checkout@v4
         with:
           sparse-checkout: |
             tools/submit-indexnow.js
             tools/submit-baidu.js
+            tools/notify-feishu-ci-alert.mjs
           sparse-checkout-cone-mode: false
-      - name: Use Node.js 22 for search push
+      - name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
       - name: Notify IndexNow
         continue-on-error: true
         run: node tools/submit-indexnow.js
@@ -78,3 +86,10 @@ jobs:
         env:
           BAIDU_PUSH_TOKEN: ${{ secrets.BAIDU_PUSH_TOKEN }}
         run: node tools/submit-baidu.js
+      - name: Notify Feishu on Deploy Failure
+        if: failure()
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
+          ALERT_CONTEXT: GitHub Pages 部署阶段失败
+        run: node tools/notify-feishu-ci-alert.mjs

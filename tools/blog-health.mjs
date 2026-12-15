@@ -3,10 +3,10 @@
  * One-stop blog operations health check CLI (zero external dependencies).
  *
  * Aggregates:
- *  1. Repository content & 7-language translation parity (source/_posts vs source-<lang>/_posts)
- *  2. Local Zhihu + Juejin publish queue progress & next scheduled items
- *  3. Local systemd user timers (graceful fallback to .last-run-* logs if DBus unavailable)
- *  4. Cloud GitHub Actions 4-platform sync status (CNBlogs / Dev.to / Qiita / Zenn)
+ *  1. Repository content & 8-language translation parity (source/_posts vs source-<lang>/_posts)
+ *  2. Local Zhihu + Juejin (+ Velog / iT邦幫忙) publish queue progress & next scheduled items
+ *  3. Local systemd user timers & services (graceful fallback to .last-run-* logs if DBus unavailable)
+ *  4. Cloud GitHub Actions 5 workflows status (CNBlogs / Dev.to / Qiita / Zenn / Stats)
  *  5. Latest GSC / Bing indexing log summary
  *
  * Usage:
@@ -37,17 +37,28 @@ const LOCALE_DIRS = [
   { code: 'ru', dir: 'source-ru/_posts' },
 ];
 
+// Intentionally Chinese-only posts (zh-CN + zh-TW only, excluded from non-Chinese translation parity)
+const CHINESE_ONLY_POSTS = new Set([
+  'linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet.md',
+]);
+
 const CLOUD_WORKFLOWS = [
   { file: 'sync-qiita.yml', label: 'Qiita (JA)', deadlinesCst: [9.25, 20.25] },
-  { file: 'sync-zenn.yml', label: 'Zenn (JA)', deadlinesCst: [10.75, 20.75] },
+  { file: 'sync-zenn.yml', label: 'Zenn (JA)', deadlinesCst: [11.75] },
   { file: 'sync-cnblogs.yml', label: 'CNBlogs (CN)', deadlinesCst: [11.25, 21.75] },
-  { file: 'sync-devto.yml', label: 'Dev.to (EN)', deadlinesCst: [16.25, 22.25] },
+  { file: 'sync-devto.yml', label: 'Dev.to (EN/FR/ES)', deadlinesCst: [16.25, 20.75, 22.25, 23.92] },
+  { file: 'sync-stats.yml', label: 'Stats (Cloud)', deadlinesCst: [23.75] },
 ];
 
 const SYSTEMD_TIMERS = [
   { unit: 'hippo-blog-republish.timer', lastRunFile: '.last-run-republish.txt' },
+  { unit: 'hippo-blog-velog.timer', lastRunFile: '.last-run-velog.txt' },
+  { unit: 'hippo-blog-ithome.timer', lastRunFile: '.last-run-ithome.txt' },
+  { unit: 'hippo-blog-stats.timer', lastRunFile: '.last-run-stats.txt' },
+  { unit: 'hippo-blog-optimize.timer', lastRunFile: '.last-run-optimize.txt' },
   { unit: 'hippo-blog-cloud-sync.timer', lastRunFile: null },
   { unit: 'hippo-blog-translate.timer', lastRunFile: '.last-run-translate.txt' },
+  { unit: 'hippo-blog-feishu-bot.service', lastRunFile: null, isService: true },
   { unit: 'hippo-blog-indexing.timer', lastRunFile: '.last-run-indexing.txt' },
 ];
 
@@ -109,7 +120,11 @@ function checkContentParity() {
   for (const loc of LOCALE_DIRS) {
     const files = walkMd(path.join(REPO_ROOT, loc.dir));
     const fileSet = new Set(files);
-    const missing = loc.code === 'zh-CN' ? [] : zhPosts.filter((p) => !fileSet.has(p));
+    const expectedPosts =
+      loc.code === 'zh-CN' || loc.code === 'zh-TW'
+        ? zhPosts
+        : zhPosts.filter((p) => !CHINESE_ONLY_POSTS.has(p));
+    const missing = loc.code === 'zh-CN' ? [] : expectedPosts.filter((p) => !fileSet.has(p));
     const extra = loc.code === 'zh-CN' ? [] : files.filter((p) => !zhSet.has(p));
     totalMissing += missing.length;
     locales.push({
@@ -179,7 +194,11 @@ function checkLocalTimers(todayStr) {
   const timerLines = systemdAvailable ? sysRes.stdout.trim().split(/\r?\n/).filter(Boolean) : [];
 
   const timers = SYSTEMD_TIMERS.map((t) => {
-    const matchedLine = timerLines.find((l) => l.includes(t.unit)) || null;
+    let matchedLine = timerLines.find((l) => l.includes(t.unit)) || null;
+    if (t.isService && systemdAvailable) {
+      const svcRes = tryExec('systemctl', ['--user', 'is-active', t.unit], 3000);
+      matchedLine = svcRes.ok ? svcRes.stdout.trim() : (svcRes.error || 'inactive');
+    }
     let lastMarker = null;
     if (t.lastRunFile) {
       const p = path.join(autoDir, t.lastRunFile);
@@ -289,7 +308,7 @@ function printHuman(report) {
   console.log(`=== Hippo Blog Health Report (${report.timestamp}) ===\n`);
 
   const c = report.content;
-  console.log(`[1] Content & 7-Locale Parity`);
+  console.log(`[1] Content & 8-Locale Parity`);
   console.log(`    Base posts: ${c.basePosts} | Localized pages: ${c.totalLocalizedPages} | Missing translations: ${c.totalMissing}`);
   console.log(`    Assets: non-WebP raster images=${c.nonWebpImages} | llms.txt=${c.llmsTxtExists ? 'OK' : 'MISSING'} | llms-full.txt=${c.llmsFullTxtExists ? 'OK' : 'MISSING'}`);
   console.log(`    Locales: ${c.locales.map((l) => `${l.code}:${l.count}${l.missing ? `(-${l.missing})` : ''}`).join('  ')}\n`);
@@ -313,7 +332,7 @@ function printHuman(report) {
   console.log('');
 
   const cl = report.cloudSync;
-  console.log(`[4] Cloud 4-Platform Sync (${cl.mode})`);
+  console.log(`[4] Cloud 5-Workflow Sync (${cl.mode})`);
   for (const w of cl.workflows) {
     if (w.status === 'unavailable') {
       console.log(`    - ${w.label.padEnd(13)} : unavailable (${w.error})`);

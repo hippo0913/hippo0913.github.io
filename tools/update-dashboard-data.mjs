@@ -89,6 +89,33 @@ const GITHUB_TRACKED_REPOS = [
   },
 ];
 
+const AWESOME_TRACKED_PRS = [
+  {
+    id: 'biTQ-m#116',
+    owner: 'biTQ-m',
+    repo: 'awesome-antigravity-plugins',
+    number: 116,
+    kit: 'agy-multi-session-kit',
+    listLabel: 'awesome-antigravity-plugins',
+  },
+  {
+    id: 'webpro#111',
+    owner: 'webpro',
+    repo: 'awesome-dotfiles',
+    number: 111,
+    kit: 'ubuntu-dev-workstation-kit',
+    listLabel: 'awesome-dotfiles',
+  },
+  {
+    id: 'slavakurilyak#1328',
+    owner: 'slavakurilyak',
+    repo: 'awesome-ai-agents',
+    number: 1328,
+    kit: 'agent-harness-starter',
+    listLabel: 'awesome-ai-agents',
+  },
+];
+
 const STATIC_PAGE_TITLES = {
   '/': '博客首页',
   '/en/': '英文站首页',
@@ -288,6 +315,133 @@ async function fetchHabrRssSafe(username) {
   } catch (_) {
     return null;
   }
+}
+
+function decodeHtmlEntitiesSimple(str) {
+  return String(str || '')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;|&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+async function fetchIthomePublicSafe(uid) {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 9000);
+    const res = await fetch(`https://ithelp.ithome.com.tw/users/${uid}/articles`, {
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+        Accept: 'text/html,application/xhtml+xml',
+      },
+    });
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const html = await res.text();
+    // Respect Cloudflare challenge gracefully without bypassing
+    if (/Just a moment\.\.\.|_cf_chl_opt|challenge-platform/i.test(html)) {
+      return null;
+    }
+    const items = [];
+    const seen = new Set();
+    const cardRe = /<div[^>]*class="[^"]*qa-list[^"]*"[^>]*>([\s\S]*?)(?=<div[^>]*class="[^"]*qa-list\b|<\/section>|<ul[^>]*class="[^"]*pagination|$)/gi;
+    for (const m of html.matchAll(cardRe)) {
+      const block = m[1];
+      const linkM = block.match(/<a[^>]*href="(https:\/\/ithelp\.ithome\.com\.tw\/articles\/(\d+))"[^>]*>([\s\S]*?)<\/a>/i);
+      if (!linkM) continue;
+      const url = linkM[1].trim();
+      const id = linkM[2].trim();
+      if (seen.has(id)) continue;
+      seen.add(id);
+      const title = decodeHtmlEntitiesSimple(linkM[3].replace(/<[^>]+>/g, ''));
+      if (!title) continue;
+      const dateM = block.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+      const viewsM = block.match(/(\d[\d,]*)\s*(?:瀏覽|views?)/i) || block.match(/qa-condition__count[^>]*>\s*(\d[\d,]*)\s*<[\s\S]{0,80}?瀏覽/i);
+      const likesM = block.match(/(\d[\d,]*)\s*(?:Like|讚)/i) || block.match(/qa-condition__count[^>]*>\s*(\d[\d,]*)\s*<[\s\S]{0,80}?Like/i);
+      items.push({
+        id,
+        title,
+        url,
+        publishedAt: dateM ? dateM[1] : '',
+        views: viewsM ? Number(viewsM[1].replace(/,/g, '')) : 0,
+        likes: likesM ? Number(likesM[1].replace(/,/g, '')) : 0,
+      });
+    }
+    if (items.length === 0) {
+      // Fallback looser anchor scan on non-challenge profile HTML
+      for (const m of html.matchAll(/<a[^>]*href="(https:\/\/ithelp\.ithome\.com\.tw\/articles\/(\d+))"[^>]*>([\s\S]*?)<\/a>/gi)) {
+        const url = m[1].trim();
+        const id = m[2].trim();
+        if (seen.has(id)) continue;
+        const title = decodeHtmlEntitiesSimple(m[3].replace(/<[^>]+>/g, ''));
+        if (!title || title.length < 4) continue;
+        seen.add(id);
+        items.push({ id, title, url, publishedAt: '', views: 0, likes: 0 });
+      }
+    }
+    return items.length > 0 ? items : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+async function fetchAwesomePrsStatus(offline, prevPrs) {
+  const prevById = new Map((Array.isArray(prevPrs) ? prevPrs : []).map(p => [p.id, p]));
+  const token = offline ? '' : resolveGithubToken();
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  const results = [];
+  for (const cfg of AWESOME_TRACKED_PRS) {
+    const prev = prevById.get(cfg.id) || null;
+    const url = `https://github.com/${cfg.owner}/${cfg.repo}/pull/${cfg.number}`;
+    let data = null;
+    if (!offline) {
+      data = await fetchJsonSafe(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/pulls/${cfg.number}`, headers);
+    }
+    if (data && typeof data.state === 'string') {
+      const merged = Boolean(data.merged || data.merged_at);
+      results.push({
+        id: cfg.id,
+        kit: cfg.kit,
+        listLabel: cfg.listLabel,
+        number: cfg.number,
+        url: data.html_url || url,
+        state: merged ? 'merged' : data.state,
+        merged,
+        comments: Number(data.comments || 0),
+        reviewComments: Number(data.review_comments || 0),
+        totalDiscussion: Number(data.comments || 0) + Number(data.review_comments || 0),
+        updatedAt: data.updated_at ? String(data.updated_at).slice(0, 10) : (prev?.updatedAt || ''),
+        mergedAt: data.merged_at ? String(data.merged_at).slice(0, 10) : null,
+      });
+    } else if (prev) {
+      results.push(prev);
+    } else {
+      results.push({
+        id: cfg.id,
+        kit: cfg.kit,
+        listLabel: cfg.listLabel,
+        number: cfg.number,
+        url,
+        state: 'open',
+        merged: false,
+        comments: 0,
+        reviewComments: 0,
+        totalDiscussion: 0,
+        updatedAt: '',
+        mergedAt: null,
+      });
+    }
+  }
+  return results;
 }
 
 async function fetchJsonSafe(url, extraHeaders = {}) {
@@ -593,14 +747,19 @@ async function main() {
     : {};
   const { items: queueItems, fromQueueFile } = loadQueueItems(prevOutput, snapshot);
   const idxLog = readLatestIndexingLog();
-  const githubStats = await fetchGithubReposStats(offline, prevOutput.github);
+  const [githubStats, awesomePrs] = await Promise.all([
+    fetchGithubReposStats(offline, prevOutput.github),
+    fetchAwesomePrsStatus(offline, prevOutput.ecosystem?.awesomePrs),
+  ]);
 
-  // Fetch live public stats from Dev.to / Qiita / Zenn / Velog / Habr when online
+  // Fetch live public stats from Dev.to / Qiita / Zenn / Velog / Habr / iT邦幫忙 when online
   let devtoLive = [];
   let qiitaLive = [];
   let zennLive = [];
   let velogLive = [];
   let habrLive = [];
+  let ithomeLive = [];
+  let ithomeSource = 'snapshot';
   if (!offline) {
     const devtoKey = readSecretFromEnvOrFile('DEVTO_API_KEY');
     const devtoReq = devtoKey
@@ -609,12 +768,14 @@ async function main() {
           Accept: 'application/vnd.forem.api-v1+json',
         })
       : fetchJsonSafe(`https://dev.to/api/articles?username=hippo0913&per_page=100&_=${Date.now()}`);
-    const [d, q, z, v, h] = await Promise.all([
+    const ithomeUid = snapshot.ithome?.uid || '20185431';
+    const [d, q, z, v, h, it] = await Promise.all([
       devtoReq,
       fetchJsonSafe('https://qiita.com/api/v2/users/ohe009528/items?per_page=100'),
       fetchJsonSafe('https://zenn.dev/api/articles?username=hippo0913&order=latest&count=100'),
       fetchVelogPostsSafe('hippo0913'),
       fetchHabrRssSafe('hippo0913'),
+      fetchIthomePublicSafe(ithomeUid),
     ]);
     if (Array.isArray(d)) {
       devtoLive = d.map(a => ({
@@ -651,6 +812,22 @@ async function main() {
     }
     velogLive = Array.isArray(v) ? v : (snapshot.velog || []);
     habrLive = Array.isArray(h) ? h : (snapshot.habr?.posts || []);
+    if (Array.isArray(it) && it.length > 0) {
+      const snapById = new Map((snapshot.ithome?.posts || []).map(p => [String(p.id || p.url), p]));
+      ithomeLive = it.map(p => {
+        const old = snapById.get(String(p.id)) || snapById.get(String(p.url)) || {};
+        return {
+          ...old,
+          ...p,
+          views: p.views > 0 ? p.views : Number(old.views || 0),
+          likes: p.likes > 0 ? p.likes : Number(old.likes || 0),
+          publishedAt: p.publishedAt || old.publishedAt || '',
+        };
+      });
+      ithomeSource = 'public';
+    } else {
+      ithomeLive = Array.isArray(snapshot.ithome?.posts) ? snapshot.ithome.posts : [];
+    }
   } else {
     // Fallback to snapshot cached counts if offline
     devtoLive = snapshot.devto || [];
@@ -658,6 +835,7 @@ async function main() {
     zennLive = snapshot.zenn || [];
     velogLive = snapshot.velog || [];
     habrLive = snapshot.habr?.posts || [];
+    ithomeLive = Array.isArray(snapshot.ithome?.posts) ? snapshot.ithome.posts : [];
   }
 
 function normalizeJuejinUrl(url) {
@@ -953,7 +1131,7 @@ function normalizeJuejinUrl(url) {
   const zennCollects = zennLive.reduce((s, x) => s + Number(x.collects || 0), 0);
   const velogLikes = velogLive.reduce((s, x) => s + Number(x.likes || 0), 0);
   const velogComments = velogLive.reduce((s, x) => s + Number(x.comments || 0), 0);
-  const ithomeList = Array.isArray(snapshot.ithome?.posts) ? snapshot.ithome.posts : [];
+  const ithomeList = ithomeLive;
   const ithomeViews = ithomeList.reduce((s, x) => s + Number(x.views || 0), 0);
   const ithomeLikes = ithomeList.reduce((s, x) => s + Number(x.likes || 0), 0);
 
@@ -1093,10 +1271,10 @@ function normalizeJuejinUrl(url) {
       collects: 0,
       comments: velogComments,
       collectRate: 0,
-      schedule: '系列专栏同步（云端 GraphQL 实采）',
+      schedule: '每日 2 篇独立队列（云端 GraphQL 实采）',
       latestTitle: velogLive[0]?.title || '',
       latestUrl: velogLive[0]?.url || 'https://velog.io/@hippo0913/posts',
-      highlight: '韩国主流开发者博客，已建立 Agent Harness 完整 4 篇韩语专栏',
+      highlight: '韩国主流开发者博客，已建立 Agent Harness 与 Google Antigravity 两大韩语系列',
     },
     {
       id: 'habr',
@@ -1131,7 +1309,9 @@ function normalizeJuejinUrl(url) {
       collects: 0,
       comments: 0,
       collectRate: 0,
-      schedule: ithomeList.length > 0 ? '旗舰系列精选同步' : '待完成 3 项新手任务解锁發文',
+      schedule: ithomeList.length > 0
+        ? (ithomeSource === 'public' ? '每日 2 篇独立队列（公开页实采）' : '每日 2 篇独立队列（自动同步实采）')
+        : '待完成 3 项新手任务解锁發文',
       statusNote: ithomeList.length === 0 ? (snapshot.ithome?.statusNote || '首两篇繁中草稿已就绪，完成新手任务即可发布') : '',
       latestTitle: ithomeList[0]?.title || '',
       latestUrl: ithomeList[0]?.url || 'https://ithelp.ithome.com.tw/users/20185431/articles',
@@ -1353,7 +1533,9 @@ function countLocalizedMarkdownPages() {
       clicks: snapshot.naver?.clicks ?? null,
       ga4Sessions: ga4SessionsByPlatform('naver'),
       note: snapshot.naver?.connected
-        ? '已完成所有权验证并提交 sitemap_index.xml · 等待首批韩语/全站抓取报告生成'
+        ? (snapshot.naver?.indexedPages != null
+          ? `已收录 ${snapshot.naver.indexedPages} 页 · 每周自动巡检 Naver Search Advisor`
+          : '已完成所有权验证并提交 sitemap_index.xml · 每周自动巡检出数')
         : '面向 /ko/ 韩语站 · 已通过 IndexNow 覆盖，接入站长可看收录诊断',
       consoleUrl: 'https://searchadvisor.naver.com/console/site/summary?site=https%3A%2F%2Fhippo0913.com',
     },
@@ -1363,14 +1545,30 @@ function countLocalizedMarkdownPages() {
       status: snapshot.yandex?.connected ? 'connected' : 'indexnow',
       statusLabel: snapshot.yandex?.connected ? '已接入站长' : 'IndexNow 已推',
       indexedPages: snapshot.yandex?.indexedPages ?? null,
+      excludedPages: snapshot.yandex?.excludedPages ?? null,
+      sqi: snapshot.yandex?.sqi ?? null,
       impressions: snapshot.yandex?.impressions ?? null,
       clicks: snapshot.yandex?.clicks ?? null,
+      avgPosition: snapshot.yandex?.avgPosition ?? null,
       ga4Sessions: ga4SessionsByPlatform('yandex'),
       note: snapshot.yandex?.connected
-        ? '已完成所有权验证 · 已在 robots.txt 声明 8 语种 Sitemap（含 /ru/），等待首批索引出数'
+        ? (snapshot.yandex?.indexedPages != null || snapshot.yandex?.impressions != null
+          ? `API 实采：已索引 ${snapshot.yandex.indexedPages ?? 0} 页 · 近 28 天 ${snapshot.yandex.impressions ?? 0} 曝光 / ${snapshot.yandex.clicks ?? 0} 点击${snapshot.yandex.sqi != null ? ` · SQI ${snapshot.yandex.sqi}` : ''}`
+          : '已完成所有权验证 · 已接入 Yandex Webmaster API v4，待配置 OAuth Token 出数')
         : '面向 /ru/ 俄语与英文站 · 已通过 IndexNow 覆盖，接入站长可看曝光与词表',
       consoleUrl: 'https://webmaster.yandex.com/site/https:hippo0913.com:443/dashboard/',
     },
+  };
+
+  const localSources = snapshot.localSources || {};
+  const fallbackLocalTs = snapshot.capturedAt || nowCst;
+  const freshness = {
+    zhihuCapturedAt: localSources.zhihu || fallbackLocalTs,
+    juejinCapturedAt: localSources.juejin || fallbackLocalTs,
+    ithomeCapturedAt: ithomeSource === 'public' ? nowCst : (localSources.ithome || snapshot.ithome?.updatedAt || fallbackLocalTs),
+    baiduCapturedAt: localSources.baidu || snapshot.baidu?.updatedAt || null,
+    naverCapturedAt: localSources.naver || snapshot.naver?.updatedAt || null,
+    cloudSources: snapshot.cloudSources || {},
   };
 
   const output = {
@@ -1441,6 +1639,13 @@ function countLocalizedMarkdownPages() {
       updatedAt: nowCst,
       ...githubStats,
     },
+    ecosystem: {
+      awesomePrs,
+      habrApproved: habrLive.length > 0,
+      habrPublishedCount: habrLive.length,
+      habrSandboxUrl: snapshot.habr?.sandboxUrl || 'https://habr.com/ru/sandbox/320162/',
+    },
+    freshness,
     articles: rankedArticles,
     ops: opsLedger,
   };

@@ -92,7 +92,7 @@ function formatStatsSummary() {
     `• 全网总曝光：${ov.totalImpressions ?? 0}（Google ${ov.breakdownImpressions?.gsc ?? 0} / 掘金 ${ov.breakdownImpressions?.juejin ?? 0}）`,
     `• 收藏与互动：${ov.totalInteractions ?? 0}（收藏 ${ov.breakdownInteractions?.collects ?? 0} / 点赞 ${ov.breakdownInteractions?.likes ?? 0}）`,
     `• Google 收录与搜索：${ov.gscIndexed ?? 0} 页已收录，点击 ${ov.gscClicks ?? 0} 次，平均第 ${ov.gscAvgPosition ?? '-'} 名`,
-    `• 6 平台累计同步：${ov.totalPublishedAcrossPlatforms ?? 0} 篇`,
+    `• ${(data.platforms || []).length || 9} 平台累计同步：${ov.totalPublishedAcrossPlatforms ?? 0} 篇`,
   ];
   const topInsight = Array.isArray(data.insights) && data.insights.length > 0 ? data.insights[data.insights.length - 1] : '';
   if (topInsight) {
@@ -139,8 +139,10 @@ async function formatTimerStatus() {
     ['hippo-blog-stats.timer', '每日数据采集'],
     ['hippo-blog-optimize.timer', '每周双轨运营'],
     ['hippo-blog-republish.timer', '知乎掘金分发'],
-    ['hippo-blog-translate.timer', '7 语种增量翻译'],
-    ['hippo-blog-cloud-sync.timer', '海外三站与博客园'],
+    ['hippo-blog-velog.timer', '韩语 Velog 分发'],
+    ['hippo-blog-ithome.timer', '繁中 iT邦幫忙分发'],
+    ['hippo-blog-translate.timer', '8 语种增量翻译'],
+    ['hippo-blog-cloud-sync.timer', '云端 5 路任务守卫'],
     ['hippo-blog-feishu-bot.service', '飞书长连接机器人'],
   ];
   const lines = ['⚙️ 博客后台服务状态：'];
@@ -164,7 +166,7 @@ function formatHelp() {
     '【秒回快捷指令】',
     '• 发「数据」或「看板」：看最新全网阅读、曝光和头号机会',
     '• 发「实验」或「台账」：看正在观察期的旧文优化和自动新文',
-    '• 发「状态」：看后台 6 个自动化服务的运行状态',
+    '• 发「状态」：看后台 8 个自动化服务的运行状态',
     '',
     '【直接用大白话吩咐我干活】',
     '• “帮我看看这周哪篇文章最值得改，为什么？”',

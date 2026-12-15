@@ -32,6 +32,36 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const DATA_PATH = path.join(REPO_ROOT, 'source', 'stats', 'data.json');
 const DASHBOARD_URL = 'https://hippo0913.com/stats/';
 const DEFAULT_ACTIONS_URL = 'https://github.com/hippo0913/hippo0913.github.io/actions/workflows/sync-stats.yml';
+const LOCAL_STALE_THRESHOLD_HOURS = 48;
+
+const MILESTONE_GATES = [
+  {
+    id: 'awesome-claude-code-14d',
+    date: '2026-12-24',
+    title: 'agent-harness-starter 满 14 天，补一次实质提交后去 hesreallyhim/awesome-claude-code (60k★) 提 Issue Form',
+    url: 'https://github.com/hesreallyhim/awesome-claude-code/issues/new/choose',
+  },
+  {
+    id: 'geeknews-ko-30d',
+    date: '2027-01-13',
+    title: 'GeekNews 注册满 30 天，手动发布韩语首篇（republish/01-harness-architecture-and-setup-handbook/geeknews-ko.md）',
+    url: 'https://news.hada.io/write',
+  },
+];
+
+function parseIsoMs(ts) {
+  if (!ts) return null;
+  const normalized = String(ts).replace(/\s+CST$/, '+08:00').replace(' ', 'T');
+  const ms = Date.parse(normalized);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+function diffDaysYmd(targetYmd, todayYmd) {
+  const t1 = Date.parse(`${targetYmd}T00:00:00+08:00`);
+  const t2 = Date.parse(`${todayYmd}T00:00:00+08:00`);
+  if (!Number.isFinite(t1) || !Number.isFinite(t2)) return null;
+  return Math.round((t1 - t2) / 86400000);
+}
 
 function fmtNum(n) {
   if (typeof n !== 'number' || Number.isNaN(n)) return '-';
@@ -118,7 +148,31 @@ function buildCard(data, cloudSummary) {
     .map(s => s.trim())
     .filter(Boolean);
   const cloudFailed = Array.isArray(cloudSummary?.failed) ? cloudSummary.failed : [];
-  const hasWarning = cloudFailed.length > 0;
+  const staleAlerts = [];
+  const freshness = data?.freshness || {};
+  const nowMs = Date.now();
+  const zhMs = parseIsoMs(freshness.zhihuCapturedAt);
+  const jjMs = parseIsoMs(freshness.juejinCapturedAt);
+  const localChecks = [
+    { label: '知乎', ms: zhMs, raw: freshness.zhihuCapturedAt },
+    { label: '掘金', ms: jjMs, raw: freshness.juejinCapturedAt },
+  ];
+  const staleItems = localChecks
+    .filter(c => c.ms != null && (nowMs - c.ms) / 3600000 > LOCAL_STALE_THRESHOLD_HOURS)
+    .map(c => ({
+      label: c.label,
+      days: Math.floor((nowMs - c.ms) / 86400000),
+      hours: Math.round((nowMs - c.ms) / 3600000),
+      date: String(c.raw || '').slice(0, 10),
+    }));
+  if (staleItems.length > 0) {
+    const names = staleItems.map(x => x.label).join('/');
+    const maxDays = Math.max(...staleItems.map(x => x.days));
+    const oldestDate = staleItems[0].date || '-';
+    staleAlerts.push(`${names}本机数据已超过 ${maxDays >= 2 ? `${maxDays} 天` : `${staleItems[0].hours} 小时`}未更新（上次 ${oldestDate}），请检查桌面解锁与 Chrome 登录态`);
+  }
+
+  const hasWarning = cloudFailed.length > 0 || staleAlerts.length > 0;
   const isDryRun = process.env.DRY_RUN === 'true';
 
   const dateStr = (data?.updatedAt || '').slice(0, 10) || cstToday();
@@ -131,7 +185,7 @@ function buildCard(data, cloudSummary) {
     title = `${prefix}小河马博客采集异常 · ${dateStr}`;
   } else if (hasWarning) {
     template = 'orange';
-    title = `${prefix}小河马博客数据日报（部分数据源告警）· ${dateStr}`;
+    title = `${prefix}小河马博客数据日报（需留意告警）· ${dateStr}`;
   }
 
   const elements = [];
@@ -142,14 +196,17 @@ function buildCard(data, cloudSummary) {
     content: `更新时间：**${data?.updatedAt || '-'}** ｜ 统计窗口：${data?.periodLabel || '-'}`,
   });
 
-  // Alert banner on failure or partial cloud warning
+  // Alert banner on failure, partial cloud warning, or stale local snapshot
   if (workflowFailed || hasWarning) {
     const lines = [];
     if (workflowFailed) {
       lines.push(`• 失败步骤：${failedSteps.length ? failedSteps.join('、') : '详见 Actions 日志'}`);
     }
     for (const item of cloudFailed) {
-      lines.push(`• 数据源告警：${escapeMd(item)}`);
+      lines.push(`• 云端数据源告警：${escapeMd(item)}`);
+    }
+    for (const item of staleAlerts) {
+      lines.push(`• 数据过期告警：${escapeMd(item)}`);
     }
     elements.push({
       tag: 'markdown',
@@ -205,13 +262,21 @@ function buildCard(data, cloudSummary) {
   // Search engines & GitHub & channel breakdown
   const gscImpDelta = fmtDelta(daily.gscImpressions, true);
   const gscClkDelta = fmtDelta(daily.gscClicks, true);
+  const yandex = data?.searchEngines?.yandex || {};
   const searchLines = [
     `**搜索与仓库动态**`,
     `• **Google**：曝光 ${fmtNum(ov.breakdownImpressions?.gsc)}${gscImpDelta ? `（${gscImpDelta}）` : ''} ｜ 点击 ${fmtNum(ov.gscClicks)}${gscClkDelta ? `（${gscClkDelta}）` : ''} ｜ 收录 ${fmtNum(ov.gscIndexed)} 页 ｜ 均排 ${ov.gscAvgPosition ?? '-'}`,
     `• **Bing**：曝光 ${fmtNum(bing.impressions)} ｜ 点击 ${fmtNum(bing.clicks)} ｜ Sitemap 发现 ${fmtNum(bing.sitemapsDiscoveredUrls)} URL ｜ 均排 ${bing.avgPosition ?? '-'}`,
-    `• **GitHub（${fmtNum(gh.repos)} 仓）**：Stars ${fmtNum(gh.stars)} ｜ 14 天访问 ${fmtNum(gh.views14d)}（独立 ${fmtNum(gh.uniqueVisitors14d)}）｜ 配套仓 Clone ${fmtNum(gh.kitClones14d ?? gh.clones14d)}（独立 ${fmtNum(gh.kitUniqueCloners14d ?? gh.uniqueCloners14d)} 人）`,
-    `• **阅读构成**：知乎 ${fmtNum(bv.zhihu)} · 掘金 ${fmtNum(bv.juejin)} · 独立站 ${fmtNum(bv.blog)} ｜ 互动 ${fmtNum(ov.totalInteractions)}（赞 ${fmtNum(bi.likes)} / 藏 ${fmtNum(bi.collects)} / 评 ${fmtNum(bi.comments)}）`,
   ];
+  if (yandex.indexedPages != null || yandex.impressions != null) {
+    searchLines.push(
+      `• **Yandex**：收录 ${fmtNum(yandex.indexedPages)} 页 ｜ 曝光 ${fmtNum(yandex.impressions)} ｜ 点击 ${fmtNum(yandex.clicks)}${yandex.sqi != null ? ` ｜ SQI ${fmtNum(yandex.sqi)}` : ''}`
+    );
+  }
+  searchLines.push(
+    `• **GitHub（${fmtNum(gh.repos)} 仓）**：Stars ${fmtNum(gh.stars)} ｜ 14 天访问 ${fmtNum(gh.views14d)}（独立 ${fmtNum(gh.uniqueVisitors14d)}）｜ 配套仓 Clone ${fmtNum(gh.kitClones14d ?? gh.clones14d)}（独立 ${fmtNum(gh.kitUniqueCloners14d ?? gh.uniqueCloners14d)} 人）`,
+    `• **阅读构成**：知乎 ${fmtNum(bv.zhihu)} · 掘金 ${fmtNum(bv.juejin)} · 独立站 ${fmtNum(bv.blog)} ｜ 互动 ${fmtNum(ov.totalInteractions)}（赞 ${fmtNum(bi.likes)} / 藏 ${fmtNum(bi.collects)} / 评 ${fmtNum(bi.comments)}）`
+  );
   elements.push({
     tag: 'markdown',
     content: searchLines.join('\n'),
@@ -263,6 +328,88 @@ function buildCard(data, cloudSummary) {
     });
   }
 
+  // Todos, ecosystem PRs, Habr moderation & milestone gates (consolidated, non-spammy)
+  const todoLines = [];
+  const eco = data?.ecosystem || {};
+  const prs = Array.isArray(eco.awesomePrs) ? eco.awesomePrs : [];
+  if (prs.length > 0) {
+    const highlights = [];
+    const quietOpen = [];
+    for (const pr of prs) {
+      if (pr.merged || pr.state === 'merged') {
+        highlights.push(`🎉 [${escapeMd(pr.id)}](${pr.url}) 已合并`);
+      } else if (pr.state === 'closed') {
+        highlights.push(`⚠️ [${escapeMd(pr.id)}](${pr.url}) 已关闭（${pr.totalDiscussion || 0} 评）`);
+      } else if ((pr.totalDiscussion || 0) > 0) {
+        highlights.push(`💬 [${escapeMd(pr.id)}](${pr.url}) 有 ${pr.totalDiscussion} 条评审讨论`);
+      } else {
+        quietOpen.push(`[${escapeMd(pr.id)}](${pr.url})`);
+      }
+    }
+    if (highlights.length > 0) {
+      todoLines.push(`• **Awesome PR 动态**：${highlights.join(' ｜ ')}`);
+    }
+    if (quietOpen.length > 0) {
+      todoLines.push(`• **Awesome PR 待审**：${quietOpen.join(' · ')}（暂无新评论）`);
+    }
+  }
+
+  // Habr Sandbox moderation check
+  const habrPlat = (data?.platforms || []).find(p => p.id === 'habr');
+  const habrApproved = Boolean(eco.habrApproved || (habrPlat && habrPlat.published > 0));
+  if (habrApproved) {
+    todoLines.push(`• 🎉 **Habr 已过审上线（${habrPlat?.published || eco.habrPublishedCount || 1} 篇）**：请到 Habr 个人主页补挂 \`https://hippo0913.com/ru/\``);
+  } else {
+    const sbUrl = eco.habrSandboxUrl || 'https://habr.com/ru/sandbox/320162/';
+    todoLines.push(`• **Habr 审核中**：[Sandbox #320162](${sbUrl})（过审后 RSS 自动亮灯提醒）`);
+  }
+
+  // Experiment cooldown maturities
+  const observingByDue = new Map();
+  for (const exp of experiments) {
+    if (exp?.status !== 'observing' || !exp.cooldownUntil) continue;
+    const list = observingByDue.get(exp.cooldownUntil) || [];
+    list.push(exp);
+    observingByDue.set(exp.cooldownUntil, list);
+  }
+  const sortedDueDates = Array.from(observingByDue.keys()).sort();
+  for (const due of sortedDueDates) {
+    const left = diffDaysYmd(due, today);
+    const cnt = observingByDue.get(due).length;
+    if (left !== null && left <= 0) {
+      todoLines.push(`• 🔔 **实验冷静期已到期（${due}）**：${cnt} 篇观察页待自动复盘交卷`);
+    } else if (left !== null && left <= 3) {
+      todoLines.push(`• ⏳ **实验即将解封（${due}，剩 ${left} 天）**：${cnt} 篇观察页`);
+    }
+  }
+
+  // Milestone gates (show due/within 3 days prominently, or next upcoming gate compactly)
+  let nextFutureGate = null;
+  for (const gate of MILESTONE_GATES) {
+    const left = diffDaysYmd(gate.date, today);
+    if (left === null) continue;
+    if (left <= 0 && left >= -7) {
+      todoLines.push(`• 🔔 **里程碑已到期（${gate.date}）**：[${escapeMd(gate.title)}](${gate.url})`);
+    } else if (left > 0 && left <= 3) {
+      todoLines.push(`• ⏳ **里程碑倒计时 ${left} 天（${gate.date}）**：[${escapeMd(gate.title)}](${gate.url})`);
+    } else if (left > 3 && !nextFutureGate) {
+      nextFutureGate = { ...gate, left };
+    }
+  }
+  if (nextFutureGate) {
+    const nextExpDue = sortedDueDates.find(d => (diffDaysYmd(d, today) ?? -1) > 3);
+    const expHint = nextExpDue ? ` ｜ 下批实验解封 ${nextExpDue}（${observingByDue.get(nextExpDue).length} 篇）` : '';
+    todoLines.push(`• **下个节点**：${nextFutureGate.date}（${nextFutureGate.left} 天后）${escapeMd(truncate(nextFutureGate.title, 34))}${expHint}`);
+  }
+
+  if (todoLines.length > 0) {
+    elements.push({ tag: 'hr' });
+    elements.push({
+      tag: 'markdown',
+      content: `**待办与生态动态**\n${todoLines.join('\n')}`,
+    });
+  }
+
   // Action buttons
   elements.push({
     tag: 'action',
@@ -296,7 +443,7 @@ function buildCard(data, cloudSummary) {
     elements: [
       {
         tag: 'plain_text',
-        content: `${commitNote} · 云端实采 GSC/GA4/Bing/博客园/Dev.to/Qiita/Zenn/Velog/Habr/GitHub，知乎/掘金沿用最近本地快照`,
+        content: `${commitNote} · 云端实采 GSC/GA4/Bing/Yandex/博客园/Dev.to/Qiita/Zenn/Velog/Habr/GitHub，知乎/掘金/iT邦幫忙自动刷新`,
       },
     ],
   });
