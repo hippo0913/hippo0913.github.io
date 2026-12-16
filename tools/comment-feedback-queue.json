@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T08:22:00.000Z",
+  "updatedAt": "2026-12-16T08:28:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -47,6 +47,24 @@
       "status": "replied",
       "repliedAt": "2026-12-16T08:18:00.000Z",
       "replyUrl": "https://dev.to/hippo0913/comment/3phnj"
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5279989:3phe6",
+      "articleTitle": "Agent Harness Tuning: Context, Evals & Anti-Cheating",
+      "commentUrl": "https://dev.to/hippo0913/agent-harness-tuning-context-evals-anti-cheating-1592#comment-3phe6",
+      "author": "hon6",
+      "createdAt": "2026-12-16T06:55:00Z",
+      "status": "pending"
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5272837:3pdjl",
+      "articleTitle": "Agent Harness Workflows: Handoffs to Multi-Agent",
+      "commentUrl": "https://dev.to/hippo0913/agent-harness-workflows-handoffs-to-multi-agent-4n3l#comment-3pdjl",
+      "author": "crisstiank",
+      "createdAt": "2026-12-15T13:41:16Z",
+      "status": "pending"
     }
   ]
 }
