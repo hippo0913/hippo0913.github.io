@@ -20,6 +20,7 @@ on:
       - 'tools/notify-feishu-*.mjs'
       - 'tools/send-ops-report.mjs'
       - 'tools/fetch-cloud-analytics.mjs'
+      - 'tools/fetch-local-platform-stats.mjs'
       - 'tools/update-dashboard-data.mjs'
       - 'tools/sync-stats-branch.mjs'
       - 'tools/pre-commit-check.mjs'
