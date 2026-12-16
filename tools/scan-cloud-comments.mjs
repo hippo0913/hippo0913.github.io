@@ -435,14 +435,21 @@ async function main() {
     seen: {},
     threadReplies: {},
   });
+  const queue = readJsonSafe(FEEDBACK_QUEUE_PATH, { schemaVersion: 1, items: [], pendingBrowserReplies: [] });
+  const queuedBrowserKeys = new Set(
+    (Array.isArray(queue.pendingBrowserReplies) ? queue.pendingBrowserReplies : [])
+      .map((r) => r && r.commentKey)
+      .filter(Boolean)
+  );
 
   const errors = [];
-  const [qiita, giscus, github, devto] = await Promise.all([
+  const [qiita, giscus, github, devtoRaw] = await Promise.all([
     scanQiita(fileEnv, state, errors),
     scanGiscus(ghToken, state, errors),
     scanGithubOssRepos(ghToken, state, errors),
     scanDevto(fileEnv, state, errors),
   ]);
+  const devto = devtoRaw.filter((c) => !queuedBrowserKeys.has(c.commentKey));
 
   const newComments = [...qiita, ...giscus, ...github, ...devto];
 
@@ -460,7 +467,6 @@ async function main() {
     writeJsonAtomic(opts.statePath, state);
   }
 
-  const queue = readJsonSafe(FEEDBACK_QUEUE_PATH, { schemaVersion: 1, items: [], pendingBrowserReplies: [] });
   const todayYmd = new Date().toISOString().slice(0, 10);
   const queueSummary = summarizeFeedbackQueue(queue, todayYmd);
 

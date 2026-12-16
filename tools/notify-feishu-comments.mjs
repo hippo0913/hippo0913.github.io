@@ -25,11 +25,6 @@
  */
 
 import fs from 'node:fs';
-import {
-  createFeishuClient,
-  getEffectiveOwnerOpenId,
-  sendFeishuCard,
-} from './feishu-common.mjs';
 
 function escapeMd(s) {
   return String(s || '').replace(/([\[\]()*`])/g, '\\$1');
@@ -132,6 +127,11 @@ async function main() {
     return;
   }
 
+  const {
+    createFeishuClient,
+    getEffectiveOwnerOpenId,
+    sendFeishuCard,
+  } = await import('./feishu-common.mjs');
   const ownerOpenId = getEffectiveOwnerOpenId();
   if (!ownerOpenId) {
     throw new Error('Missing FEISHU_BLOG_OWNER_OPEN_ID');

@@ -25,5 +25,24 @@
       "updatedAt": "2026-12-16T07:23:19.000Z"
     }
   ],
-  "pendingBrowserReplies": []
+  "pendingBrowserReplies": [
+    {
+      "platform": "devto",
+      "commentKey": "devto:5226354:3og4k",
+      "articleTitle": "Inside Claude Code's Engine: Understanding the Agent Harness",
+      "commentUrl": "https://dev.to/hippo0913/inside-claude-codes-engine-understanding-the-agent-harness-3d5n#comment-3og4k",
+      "author": "autocatsol",
+      "createdAt": "2026-12-09T22:43:35Z",
+      "status": "pending"
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5220438:3od1n",
+      "articleTitle": "Running 4+ Parallel Google Antigravity (agy CLI) Sessions Without Chrome Collisions or Repo Mix-Ups",
+      "commentUrl": "https://dev.to/hippo0913/running-4-parallel-google-antigravity-agy-cli-sessions-without-chrome-collisions-or-repo-mix-ups-44fp#comment-3od1n",
+      "author": "dosaygo",
+      "createdAt": "2026-12-09T07:58:49Z",
+      "status": "pending"
+    }
+  ]
 }
