@@ -17,6 +17,7 @@ on:
       - 'tools/cloud-scheduler.mjs'
       - 'tools/create-auto-pr.mjs'
       - 'tools/setup-gcp-oidc.sh'
+      - 'tools/ops_db.py'
       - 'tools/check-schedule-dedup.mjs'
       - 'tools/check-cloud-node-external.mjs'
       - 'tools/feishu-*.mjs'
