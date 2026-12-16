@@ -114,6 +114,7 @@ function parseArgs(argv) {
     checkUrls: true,
     limit: 1,
     slug: '',
+    updateItem: '',
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -124,6 +125,7 @@ function parseArgs(argv) {
     else if (a === '--check-urls') opts.checkUrls = true;
     else if (a === '--limit' && argv[i + 1]) opts.limit = Math.max(1, parseInt(argv[++i], 10) || 1);
     else if (a === '--slug' && argv[i + 1]) opts.slug = argv[++i].trim();
+    else if (a === '--update-item' && argv[i + 1]) opts.updateItem = argv[++i].trim();
     else throw new Error(`Unknown argument: ${a}`);
   }
   return opts;
@@ -315,6 +317,29 @@ async function publishToQiita(token, post, isPrivate) {
   return JSON.parse(text);
 }
 
+async function updateQiitaItem(token, itemId, post, isPrivate) {
+  const payload = {
+    title: post.title,
+    body: post.bodyMarkdown,
+    private: isPrivate,
+    tags: post.tags.map((name) => ({ name })),
+  };
+  const res = await fetch(`${QIITA_API}/items/${encodeURIComponent(itemId)}`, {
+    method: 'PATCH',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'User-Agent': USER_AGENT,
+    },
+    body: JSON.stringify(payload),
+  });
+  const text = await res.text();
+  if (!res.ok) {
+    throw new Error(`Qiita PATCH /items/${itemId} failed (${res.status}): ${text.slice(0, 500)}`);
+  }
+  return JSON.parse(text);
+}
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const posts = loadAllPosts();
@@ -331,6 +356,26 @@ async function main() {
     }
     console.log(`Static validation complete: ${posts.length - failed}/${posts.length} passed.`);
     if (failed > 0) process.exit(1);
+    return;
+  }
+
+  if (opts.updateItem) {
+    if (!opts.slug) throw new Error('--update-item requires --slug <relPath-or-slug>');
+    const matched = posts.filter((p) => p.relPath.toLowerCase().includes(opts.slug.toLowerCase()));
+    if (matched.length !== 1) {
+      throw new Error(`--slug "${opts.slug}" matched ${matched.length} post(s); please be more specific.`);
+    }
+    const post = matched[0];
+    const errs = validatePost(post);
+    if (errs.length > 0) throw new Error(`Validation failed for ${post.relPath}: ${errs.join('; ')}`);
+    if (opts.dryRun) {
+      console.log(`[DRY-RUN] Would PATCH Qiita item ${opts.updateItem} with ${post.relPath} (${post.bodyMarkdown.length} chars)`);
+      return;
+    }
+    const token = loadApiToken();
+    if (!token) throw new Error('QIITA_API_TOKEN is required for --update-item');
+    const updated = await updateQiitaItem(token, opts.updateItem, post, opts.isPrivate);
+    console.log(`[UPDATED] id=${updated.id} url=${updated.url}`);
     return;
   }
 

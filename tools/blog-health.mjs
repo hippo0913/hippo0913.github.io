@@ -34,12 +34,14 @@ const SYSTEMD_TIMERS = [
   { unit: 'hippo-blog-republish.timer', lastRunFile: '.last-run-republish.txt' },
   { unit: 'hippo-blog-velog.timer', lastRunFile: '.last-run-velog.txt' },
   { unit: 'hippo-blog-ithome.timer', lastRunFile: '.last-run-ithome.txt' },
+  { unit: 'hippo-blog-comments.timer', lastRunFile: '.last-run-comments.txt' },
   { unit: 'hippo-blog-stats.timer', lastRunFile: '.last-run-stats.txt' },
 ];
 
 const CLOUD_HOSTED_UNITS = [
   'hippo-blog-feishu-bot.service',
   'hippo-blog-scheduler.timer',
+  'hippo-blog-comments.timer',
   'hippo-blog-translate.timer',
   'hippo-blog-optimize.timer',
 ];

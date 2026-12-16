@@ -26,10 +26,12 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { summarizeFeedbackQueue } from './lib/comments-core.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const DATA_PATH = path.join(REPO_ROOT, 'source', 'stats', 'data.json');
+const FEEDBACK_QUEUE_PATH = path.join(REPO_ROOT, 'tools', 'comment-feedback-queue.json');
 const DASHBOARD_URL = 'https://hippo0913.com/stats/';
 const DEFAULT_ACTIONS_URL = 'https://github.com/hippo0913/hippo0913.github.io/actions/workflows/sync-stats.yml';
 const LOCAL_STALE_THRESHOLD_HOURS = 48;
@@ -384,6 +386,27 @@ function buildCard(data, cloudSummary) {
       todoLines.push(`• 🔔 **实验冷静期已到期（${due}）**：${cnt} 篇观察页待自动复盘交卷`);
     } else if (left !== null && left <= 3) {
       todoLines.push(`• ⏳ **实验即将解封（${due}，剩 ${left} 天）**：${cnt} 篇观察页`);
+    }
+  }
+
+  // Comment bug feedback closed-loop backlog
+  const feedbackQueue = readJsonIfExists(FEEDBACK_QUEUE_PATH);
+  if (feedbackQueue) {
+    const fb = summarizeFeedbackQueue(feedbackQueue, today);
+    if (fb.digestPendingCount > 0) {
+      const parts = [];
+      if (fb.open.length > 0) parts.push(`待自动修复 ${fb.open.length}`);
+      if (fb.unlockedReady.length > 0) parts.push(`冷静期已解封 ${fb.unlockedReady.length}`);
+      if (fb.needsReview.length > 0) parts.push(`需你拍板 ${fb.needsReview.length}`);
+      if (fb.pendingFollowup.length > 0) parts.push(`待回访评论 ${fb.pendingFollowup.length}`);
+      if (fb.waitingCooldown.length > 0) parts.push(`冷静期排队 ${fb.waitingCooldown.length}`);
+      const headItem = fb.needsReview[0] || fb.open[0] || fb.unlockedReady[0] || fb.pendingFollowup[0] || fb.waitingCooldown[0];
+      const headLabel = headItem
+        ? (headItem.commentUrl
+            ? `（[${escapeMd(truncate(headItem.summaryZh || headItem.articleTitle || headItem.id, 30))}](${headItem.commentUrl})）`
+            : `（${escapeMd(truncate(headItem.summaryZh || headItem.id, 30))}）`)
+        : '';
+      todoLines.push(`• 🐛 **评论反馈闭环**：${parts.join(' · ')}${headLabel}`);
     }
   }
 

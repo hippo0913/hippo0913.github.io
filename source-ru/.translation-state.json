@@ -63,9 +63,9 @@
       "synced_at": "2026-12-11T03:47:00Z"
     },
     "ai-tools/claude-code-pitfalls-common-mistakes.md": {
-      "source_sha256": "7268d67bbe0792ef1643c4e0b3f6e9cc13ef2d2a4a9b4e7fb94d4e54c58bb0b8",
-      "target_sha256": "a12b1304b9ebcbec0610b9928f82afd971813ab2d27e65872a50fb9e28c4aac3",
-      "synced_at": "2026-12-11T03:47:00Z"
+      "source_sha256": "612972705e4c79982d8fa64a5c3bd8a26d11a4c4f8e6ec701d1dd6fe4b87908f",
+      "target_sha256": "1c9430a41456a624c5d26edfd290f0a4b7aac07da248839c4ff5ad6a6a49585a",
+      "synced_at": "2026-12-16T07:20:26Z"
     },
     "ai-tools/claude-code-pitfalls-context-management.md": {
       "source_sha256": "8c9236748bc500e10e44102c5564687b68a00eae678ad45c0d8958626186c329",

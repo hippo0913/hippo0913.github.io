@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-16T07:23:19.000Z",
+  "items": [
+    {
+      "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
+      "platform": "qiita",
+      "commentKey": "qiita:39911b5f2d3c871e92e4:e2169accb128516d157e",
+      "commentUrl": "https://qiita.com/ohe009528/items/39911b5f2d3c871e92e4#comment-e2169accb128516d157e",
+      "articleTitle": "Claude Code 翻车现场：那些让我抓狂的时刻",
+      "targetType": "blog_post",
+      "targetFile": "source/_posts/ai-tools/claude-code-pitfalls-common-mistakes.md",
+      "author": "sandscale",
+      "summaryZh": "翻车 1 的 rm 拦截正则漏掉了不带 -f 的 rm -r / rm -R 以及 find -delete / git clean，并建议配合 permissions.deny",
+      "verificationStatus": "verified_bug",
+      "verificationEvidence": "grep -qP 实测复现：旧正则放过 rm -r build / rm -R build / find . -name *.tmp -delete / git clean -fdx；新正则全部拦截且放行 rm single.txt 与 git status",
+      "status": "closed",
+      "unlockDate": null,
+      "replySentAt": "2026-12-16T07:04:48.000Z",
+      "replyId": "4cac66509f81ccd47e63",
+      "qiitaUpdatedItemId": "39911b5f2d3c871e92e4",
+      "followupRepliedAt": "2026-12-16T07:23:19.000Z",
+      "followupReplyId": "cadf3eb44c4414fc6a5d",
+      "createdAt": "2026-12-12T02:49:48.000Z",
+      "updatedAt": "2026-12-16T07:23:19.000Z"
+    }
+  ],
+  "pendingBrowserReplies": []
+}

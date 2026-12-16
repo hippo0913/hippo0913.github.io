@@ -47,7 +47,7 @@ git restore path/to/deprecated-config/
         "hooks": [
           {
             "type": "command",
-            "command": "cat /dev/stdin | jq -r '.tool_input.command // empty' | grep -qP 'rm\\s+(-[a-zA-Z]*f[a-zA-Z]*\\s+|.*--recursive)' && echo 'BLOCKED: dangerous rm command detected' >&2 && exit 2; exit 0"
+            "command": "cat /dev/stdin | jq -r '.tool_input.command // empty' | grep -qP 'rm\\s+(-[a-zA-Z]*[rRf][a-zA-Z]*\\s+|.*--recursive)|find\\s+.*-delete|git\\s+clean\\s+.*-[a-zA-Z]*[fd]' && echo 'BLOCKED: dangerous delete command detected' >&2 && exit 2; exit 0"
           }
         ]
       }
@@ -56,7 +56,7 @@ git restore path/to/deprecated-config/
 }
 ```
 
-При попытке запустить `rm -rf` сработает жёсткая блокировка через `exit 2` (важно: блокирует выполнение и возвращает причину из `stderr` модели только код выхода `2`, тогда как `exit 1` даёт неблокирующее предупреждение).
+При попытке запустить `rm -rf`, `rm -r` / `rm -R`, `find -delete` или `git clean -fdx` сработает жёсткая блокировка через `exit 2` (важно: блокирует выполнение и возвращает причину из `stderr` модели только код выхода `2`, тогда как `exit 1` даёт неблокирующее предупреждение). Дополнительно этот Hook стоит сочетать с правилами `permissions.deny` в `.claude/settings.json` (порядок проверки `deny → ask → allow`) для двойной подстраховки.
 
 Плюс добавьте жёсткое правило в CLAUDE.md:
 

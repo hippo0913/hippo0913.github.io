@@ -47,7 +47,7 @@ git restore path/to/deprecated-config/
         "hooks": [
           {
             "type": "command",
-            "command": "cat /dev/stdin | jq -r '.tool_input.command // empty' | grep -qP 'rm\\s+(-[a-zA-Z]*f[a-zA-Z]*\\s+|.*--recursive)' && echo 'BLOCKED: dangerous rm command detected' >&2 && exit 2; exit 0"
+            "command": "cat /dev/stdin | jq -r '.tool_input.command // empty' | grep -qP 'rm\\s+(-[a-zA-Z]*[rRf][a-zA-Z]*\\s+|.*--recursive)|find\\s+.*-delete|git\\s+clean\\s+.*-[a-zA-Z]*[fd]' && echo 'BLOCKED: dangerous delete command detected' >&2 && exit 2; exit 0"
           }
         ]
       }
@@ -56,7 +56,7 @@ git restore path/to/deprecated-config/
 }
 ```
 
-このように設定しておくと、Claude が `rm -rf` を実行しようとした瞬間に `exit 2` で強制ブロックされます（補足：実行をブロックして `stderr` の理由を Claude に返せるのは終了コード `2` のみです。`exit 1` は非ブロッキングの警告にとどまり、実行自体は止まりません）。
+このように設定しておくと、Claude が `rm -rf` だけでなく `rm -r` / `rm -R`、`find -delete`、`git clean -fdx` を実行しようとした際も `exit 2` で強制ブロックされます（補足：実行をブロックして `stderr` の理由を Claude に返せるのは終了コード `2` のみです。`exit 1` は非ブロッキングの警告にとどまり、実行自体は止まりません）。あわせて `.claude/settings.json` の `permissions.deny`（`deny → ask → allow` の順で評価）と併用しておくと、片方の書き漏らしも補えます。
 
 あわせて CLAUDE.md にも強制ルールを 1 行追記しておきます。
 

@@ -47,7 +47,7 @@ git restore path/to/deprecated-config/
         "hooks": [
           {
             "type": "command",
-            "command": "cat /dev/stdin | jq -r '.tool_input.command // empty' | grep -qP 'rm\\s+(-[a-zA-Z]*f[a-zA-Z]*\\s+|.*--recursive)' && echo 'BLOCKED: dangerous rm command detected' >&2 && exit 2; exit 0"
+            "command": "cat /dev/stdin | jq -r '.tool_input.command // empty' | grep -qP 'rm\\s+(-[a-zA-Z]*[rRf][a-zA-Z]*\\s+|.*--recursive)|find\\s+.*-delete|git\\s+clean\\s+.*-[a-zA-Z]*[fd]' && echo 'BLOCKED: dangerous delete command detected' >&2 && exit 2; exit 0"
           }
         ]
       }
@@ -56,7 +56,7 @@ git restore path/to/deprecated-config/
 }
 ```
 
-這樣一來，Claude 執行 `rm -rf` 時就會被 `exit 2` 強制攔截（注意：只有結束碼 `2` 會阻斷執行並將 `stderr` 原因回傳給 Claude，`exit 1` 只會當作非阻塞警告，不會攔截）。
+這樣一來，Claude 執行 `rm -rf`、`rm -r` / `rm -R`、`find -delete` 或 `git clean -fdx` 時都會被 `exit 2` 強制攔截（注意：只有結束碼 `2` 會阻斷執行並將 `stderr` 原因回傳給 Claude，`exit 1` 只會當作非阻塞警告，不會攔截）。另外也可以在 `.claude/settings.json` 的 `permissions.deny` 中配一層禁止規則（依 `deny → ask → allow` 順序優先攔截），和 Hook 互相補位。
 
 同時在 CLAUDE.md 裡加上一條硬性規則：
 

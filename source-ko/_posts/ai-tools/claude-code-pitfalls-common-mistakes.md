@@ -47,7 +47,7 @@ git restore path/to/deprecated-config/
         "hooks": [
           {
             "type": "command",
-            "command": "cat /dev/stdin | jq -r '.tool_input.command // empty' | grep -qP 'rm\\s+(-[a-zA-Z]*f[a-zA-Z]*\\s+|.*--recursive)' && echo 'BLOCKED: dangerous rm command detected' >&2 && exit 2; exit 0"
+            "command": "cat /dev/stdin | jq -r '.tool_input.command // empty' | grep -qP 'rm\\s+(-[a-zA-Z]*[rRf][a-zA-Z]*\\s+|.*--recursive)|find\\s+.*-delete|git\\s+clean\\s+.*-[a-zA-Z]*[fd]' && echo 'BLOCKED: dangerous delete command detected' >&2 && exit 2; exit 0"
           }
         ]
       }
@@ -56,7 +56,7 @@ git restore path/to/deprecated-config/
 }
 ```
 
-이렇게 설정해 두면 Claude가 `rm -rf`를 실행하려 할 때 `exit 2`로 즉시 차단됩니다. (주의: 종료 코드 `2`만 실행을 차단하고 `stderr`의 사유를 Claude에게 되돌려 보내며, `exit 1`은 실행을 막지 않는 단순 경고로만 동작합니다.)
+이렇게 설정해 두면 Claude가 `rm -rf`뿐 아니라 `rm -r` / `rm -R`, `find -delete`, `git clean -fdx`를 실행하려 할 때도 `exit 2`로 즉시 차단됩니다. (주의: 종료 코드 `2`만 실행을 차단하고 `stderr`의 사유를 Claude에게 되돌려 보내며, `exit 1`은 실행을 막지 않는 단순 경고로만 동작합니다.) 여기에 `.claude/settings.json`의 `permissions.deny` 규칙(`deny → ask → allow` 순으로 평가)을 함께 쓰면 이중 안전망으로 서로 보완할 수 있습니다.
 
 동시에 `CLAUDE.md`에도 명확한 필수 규칙을 한 줄 추가합니다.
 

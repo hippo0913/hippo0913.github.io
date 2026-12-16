@@ -47,7 +47,7 @@ git restore path/to/deprecated-config/
         "hooks": [
           {
             "type": "command",
-            "command": "cat /dev/stdin | jq -r '.tool_input.command // empty' | grep -qP 'rm\\s+(-[a-zA-Z]*f[a-zA-Z]*\\s+|.*--recursive)' && echo 'BLOCKED: dangerous rm command detected' >&2 && exit 2; exit 0"
+            "command": "cat /dev/stdin | jq -r '.tool_input.command // empty' | grep -qP 'rm\\s+(-[a-zA-Z]*[rRf][a-zA-Z]*\\s+|.*--recursive)|find\\s+.*-delete|git\\s+clean\\s+.*-[a-zA-Z]*[fd]' && echo 'BLOCKED: dangerous delete command detected' >&2 && exit 2; exit 0"
           }
         ]
       }
@@ -56,7 +56,7 @@ git restore path/to/deprecated-config/
 }
 ```
 
-De este modo, cuando Claude intente ejecutar `rm -rf`, quedará bloqueado de forma estricta mediante `exit 2` (nota: solo el código de salida `2` detiene la ejecución y devuelve el motivo por `stderr` a Claude; `exit 1` solo actúa como una advertencia no bloqueante y no frena el comando).
+De este modo, cuando Claude intente ejecutar `rm -rf`, `rm -r` / `rm -R`, `find -delete` o `git clean -fdx`, quedará bloqueado de forma estricta mediante `exit 2` (nota: solo el código de salida `2` detiene la ejecución y devuelve el motivo por `stderr` a Claude; `exit 1` solo actúa como una advertencia no bloqueante y no frena el comando). Además, conviene combinar este Hook con reglas `permissions.deny` en `.claude/settings.json` (evaluadas en orden `deny → ask → allow`) para contar con una doble capa de protección.
 
 Añade además una regla estricta en `CLAUDE.md`:
 
