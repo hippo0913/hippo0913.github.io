@@ -206,3 +206,4 @@ Agent が急にルールに従わなくなった、MCP に接続できない、�
 ---
 
 元記事：[Hippo's Tech Blog](https://hippo0913.com/ja/2026/12/07/antigravity/antigravity-faq-install-fork-browser-troubleshooting/?utm_source=zenn&utm_medium=syndication)（7 言語アーカイブ：[hippo0913.com/ja/](https://hippo0913.com/ja/?utm_source=zenn&utm_medium=syndication)）
+<!-- zenn-retry: 2026-12-16T02:43:24.035Z -->
