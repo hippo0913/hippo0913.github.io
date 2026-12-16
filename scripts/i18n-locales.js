@@ -105,7 +105,7 @@ const FOLLOW_IT_ENDPOINTS = {
   en: {
     action: 'https://api.follow.it/subscription-form/TjMxb0k4U3dFL1RqbENFQ3NZOU9DZGwzWEZldDRJSjN1dHp1a2NPTXpXOFNBdVhJTTF5THFMTGh5SUdZV1FCRXdjMHE1TjFINThCQk9RdGVndFU1ZWFOUmlXYVZ0eXM4UzdMVU5EQUwwb04rQkFGNEZxQlhNVE9VeGpVbWx0SFJ8MDNoRk80OGV3eFJoN2dIN1JROXpUWHlOM29nc2pyZjRJR2FHbWVhQUthWT0=/8',
     page: 'https://follow.it/hippo-s-tech-blog?leanpub',
-    verificationCode: ''
+    verificationCode: '5nAcqHQmdXgTXFKLHmsv'
   }
 }
 
