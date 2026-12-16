@@ -23,6 +23,7 @@ import {
   LOCALE_META,
   SERIES_PILLARS,
 } from './lib/locales.mjs';
+import { loadSecretFromEnvOrFile } from './lib/post-adapter.mjs';
 import {
   buildDeltaBlock,
   buildOpportunityAdvice,
@@ -198,7 +199,7 @@ async function main() {
   let ithomeLive = [];
   let ithomeSource = 'snapshot';
   if (!offline) {
-    const devtoKey = readSecretFromEnvOrFile('DEVTO_API_KEY');
+    const devtoKey = loadSecretFromEnvOrFile('DEVTO_API_KEY');
     const devtoReq = devtoKey
       ? fetchPaginatedJsonArraySafe(
           (page) => `https://dev.to/api/articles/me/published?per_page=100&page=${page}`,
