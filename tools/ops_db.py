@@ -353,18 +353,34 @@ def backup_db(src_path: Path, dest_path: Path) -> str:
     fd, tmp_name = tempfile.mkstemp(prefix=".blog-ops-backup-", suffix=".db", dir=str(dest_path.parent))
     os.close(fd)
     tmp_path = Path(tmp_name)
+    src_conn = None
+    dst_conn = None
     try:
-        with open_db(src_path) as src_conn:
-            with sqlite3.connect(str(tmp_path)) as dst_conn:
-                src_conn.backup(dst_conn)
-                check = dst_conn.execute("PRAGMA integrity_check;").fetchone()[0]
-                if check != "ok":
-                    raise RuntimeError(f"SQLite backup integrity_check failed: {check}")
+        src_conn = open_db(src_path)
+        dst_conn = sqlite3.connect(str(tmp_path))
+        src_conn.backup(dst_conn)
+        dst_conn.execute("PRAGMA journal_mode=DELETE;")
+        check = dst_conn.execute("PRAGMA integrity_check;").fetchone()[0]
+        if check != "ok":
+            raise RuntimeError(f"SQLite backup integrity_check failed: {check}")
+        dst_conn.close()
+        dst_conn = None
+        src_conn.close()
+        src_conn = None
+        for suffix in ("-wal", "-shm"):
+            sidecar = Path(f"{tmp_path}{suffix}")
+            if sidecar.exists():
+                sidecar.unlink()
         os.replace(tmp_path, dest_path)
         return "ok"
     except Exception:
-        if tmp_path.exists():
-            tmp_path.unlink()
+        if dst_conn is not None:
+            dst_conn.close()
+        if src_conn is not None:
+            src_conn.close()
+        for p in (tmp_path, Path(f"{tmp_path}-wal"), Path(f"{tmp_path}-shm")):
+            if p.exists():
+                p.unlink()
         raise
 
 

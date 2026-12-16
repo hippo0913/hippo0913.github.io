@@ -74,11 +74,12 @@ test('ops_db.py initializes WAL mode, imports scattered JSON queues idempotently
     runOpsDb(['--db', dbPath, 'record-run', '--task', 'republish', '--slot', '2026-12-16-19', '--exit-code', '0']);
     runOpsDb(['--db', dbPath, 'has-run', '--task', 'republish', '--slot', '2026-12-16-19']);
 
-    // Online backup with PRAGMA integrity_check
+    // Online backup with PRAGMA integrity_check and zero WAL/SHM sidecar leftovers
     const backupPath = path.join(tmp, 'backup', 'blog-ops.db');
     const bak = JSON.parse(runOpsDb(['--db', dbPath, 'backup', '--dest', backupPath]));
     assert.equal(bak.integrity_check, 'ok');
     assert.equal(fs.existsSync(backupPath), true);
+    assert.deepEqual(fs.readdirSync(path.dirname(backupPath)), ['blog-ops.db']);
 
     const bakStats = JSON.parse(runOpsDb(['--db', backupPath, 'stats']));
     assert.equal(bakStats.task_runs, 2);
