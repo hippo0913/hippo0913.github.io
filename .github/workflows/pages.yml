@@ -21,6 +21,7 @@ on:
       - 'tools/send-ops-report.mjs'
       - 'tools/fetch-cloud-analytics.mjs'
       - 'tools/update-dashboard-data.mjs'
+      - 'tools/sync-stats-branch.mjs'
       - 'tools/pre-commit-check.mjs'
       - 'tools/sync-*.mjs'
       - 'tools/lib/**'
@@ -123,6 +124,9 @@ jobs:
           node tools/sync-qiita.mjs --validate-all
           node tools/sync-zenn.mjs --validate-all
           node tools/sync-cnblogs.mjs --validate-all
+      - name: Pull latest stats-data fallback snapshot
+        if: steps.build_mode.outputs.fast_path != 'true'
+        run: node tools/sync-stats-branch.mjs pull --optional
       - name: Build
         if: steps.build_mode.outputs.fast_path != 'true'
         timeout-minutes: 10

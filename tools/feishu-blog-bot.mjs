@@ -23,6 +23,7 @@ import {
 } from './feishu-common.mjs';
 import { collectWorkflowStatus } from './cloud-scheduler.mjs';
 import { resolveRepoLockPath } from './lib/schedules.mjs';
+import { STATS_BRANCH_CDN_URL, STATS_BRANCH_RAW_URL } from './lib/stats-branch.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -30,7 +31,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(__dirname, '..');
 const DATA_JSON = path.join(REPO, 'source/stats/data.json');
 const EXP_JSON = path.join(REPO, 'tools/optimization-experiments.json');
-const LIVE_STATS_URL = 'https://hippo0913.com/stats/data.json';
+const LIVE_STATS_URLS = [
+  STATS_BRANCH_RAW_URL,
+  STATS_BRANCH_CDN_URL,
+  'https://hippo0913.com/stats/data.json',
+];
 const AGY_BIN = process.env.AGY_BIN || path.join(os.homedir(), '.local/bin/agy');
 const AGY_PROXY_URL = (process.env.AGY_PROXY_URL || '').trim();
 const REPO_LOCK_FILE = resolveRepoLockPath();
@@ -88,17 +93,19 @@ function readJsonSafe(filePath) {
 }
 
 async function fetchLatestStatsJson() {
-  try {
-    const res = await fetch(LIVE_STATS_URL, {
-      headers: { 'User-Agent': 'hippo0913-feishu-bot' },
-      signal: AbortSignal.timeout(6000),
-    });
-    if (res.ok) {
-      const live = await res.json();
-      if (live?.overview) return live;
+  for (const url of LIVE_STATS_URLS) {
+    try {
+      const res = await fetch(`${url}?t=${Date.now()}`, {
+        headers: { 'User-Agent': 'hippo0913-feishu-bot' },
+        signal: AbortSignal.timeout(6000),
+      });
+      if (res.ok) {
+        const live = await res.json();
+        if (live?.overview) return live;
+      }
+    } catch {
+      // Try next fallback URL
     }
-  } catch {
-    // Fallback to local repo copy
   }
   return readJsonSafe(DATA_JSON);
 }

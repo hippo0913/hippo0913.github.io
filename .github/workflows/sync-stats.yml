@@ -49,6 +49,11 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node tools/check-schedule-dedup.mjs --workflow sync-stats.yml --hours 8
 
+      - name: Pull latest stats baseline from stats-data branch
+        if: ${{ steps.dedup.outputs.skip != 'true' }}
+        timeout-minutes: 2
+        run: node tools/sync-stats-branch.mjs pull --optional
+
       - name: Collect cloud analytics (GSC / GA4 / Bing / CNBlogs / Yandex)
         id: collect
         if: ${{ steps.dedup.outputs.skip != 'true' }}
@@ -99,13 +104,11 @@ jobs:
             });
           '
 
-      - name: Commit and push updated stats (with conflict retry)
+      - name: Push updated stats to dedicated stats-data branch (zero master noise)
         id: commit
         if: ${{ steps.dedup.outputs.skip != 'true' && inputs.dry_run != true }}
         timeout-minutes: 6
         env:
-          HAS_PAT: ${{ secrets.GH_STATS_TOKEN != '' }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
           GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
@@ -117,49 +120,29 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CLOUD_SUMMARY_PATH: /tmp/cloud-sync-summary.json
         run: |
-          git config user.name "hippo0913"
-          git config user.email "hippo0913@users.noreply.github.com"
           TODAY_CST="$(TZ=Asia/Shanghai date +%F)"
-          PUSHED="false"
+          COMMIT_MSG="chore(stats): 云端自动刷新博客运营看板数据 (${TODAY_CST})"
 
           for ATTEMPT in 1 2; do
-            if git diff --quiet tools/analytics-snapshot.json tools/analytics-history.json source/stats/data.json; then
-              echo "[stats-ci] No changes to commit (attempt $ATTEMPT)."
-              echo "committed=false" >> "$GITHUB_OUTPUT"
+            OUT="$(node tools/sync-stats-branch.mjs push --message "$COMMIT_MSG" 2>&1)" && RC=0 || RC=$?
+            echo "$OUT"
+            if [ "$RC" -eq 0 ]; then
+              if echo "$OUT" | grep -q "No changes"; then
+                echo "committed=false" >> "$GITHUB_OUTPUT"
+              else
+                echo "committed=true" >> "$GITHUB_OUTPUT"
+              fi
               exit 0
             fi
-            git add tools/analytics-snapshot.json tools/analytics-history.json source/stats/data.json
-            git commit -m "chore(stats): 云端自动刷新博客运营看板数据 (${TODAY_CST})"
-            if git pull --rebase origin master && git push origin master; then
-              PUSHED="true"
-              break
-            fi
-            echo "::warning::[stats-ci] Rebase/push conflict on attempt $ATTEMPT; resetting to origin/master and recomputing."
-            git rebase --abort || true
-            git fetch origin master
-            git reset --hard origin/master
+            echo "::warning::[stats-ci] stats-data push conflict on attempt $ATTEMPT; re-pulling and recomputing."
             if [ "$ATTEMPT" -eq 2 ]; then
-              echo "::error::[stats-ci] Failed to push stats after 2 attempts."
+              echo "::error::[stats-ci] Failed to push stats-data after 2 attempts."
               exit 1
             fi
+            node tools/sync-stats-branch.mjs pull --optional
             node tools/fetch-cloud-analytics.mjs
             node tools/update-dashboard-data.mjs
           done
-
-          if [ "$PUSHED" = "true" ]; then
-            if [ "$HAS_PAT" = "true" ]; then
-              echo "committed=true" >> "$GITHUB_OUTPUT"
-            else
-              echo "[stats-ci] Pushed via default GITHUB_TOKEN; dispatching pages.yml"
-              if gh workflow run pages.yml --ref master; then
-                echo "committed=true" >> "$GITHUB_OUTPUT"
-              else
-                echo "committed=false" >> "$GITHUB_OUTPUT"
-                echo "::error::Failed to trigger pages.yml after GITHUB_TOKEN push."
-                exit 1
-              fi
-            fi
-          fi
 
       - name: Push rotating Chinese URLs to Baidu
         if: ${{ steps.dedup.outputs.skip != 'true' && inputs.dry_run != true }}
