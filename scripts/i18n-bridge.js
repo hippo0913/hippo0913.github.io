@@ -689,9 +689,13 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     }
   )
 
-  // 3. 注入 N 向 hreflang 矩阵 + 首次访问浏览器语言自动分流与偏好记忆脚本
+  // 3. 注入 Follow.it 所有权验证标签（首页）+ N 向 hreflang 矩阵 + 首次访问浏览器语言自动分流与偏好记忆脚本
   if (html.includes('</head>')) {
     const headParts = []
+    const followEp = FOLLOW_IT_ENDPOINTS[curLoc.slug]
+    if (relRoute === '/' && followEp && followEp.verificationCode && !html.includes('name="follow.it-verification-code"')) {
+      headParts.push(`<meta name="follow.it-verification-code" content="${escapeHtml(followEp.verificationCode)}">`)
+    }
     const availLocales = LOCALES.filter(loc => routeSets[loc.code] && routeSets[loc.code].has(relRoute))
 
     if (availLocales.length >= 2) {

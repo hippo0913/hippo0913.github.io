@@ -99,11 +99,13 @@ const OSS_KITS = [
 const FOLLOW_IT_ENDPOINTS = {
   zh: {
     action: 'https://api.follow.it/subscription-form/cjIxeWtsNTZvZVp0b0pTMEkweThNdmJBbXlkVDhpR3BXWEpieHlWV1FrTC9FMFFIVUNlY2lHOGJKOXdYcEg3dW80QjY5Zk1JYlpEelBVQ0c4WXlkUzR3eUZSNlJzajYzSmhvV1pvSGdpeUR0c3B6anp5cWtkWXc0VUR5SkJKZW58WXdPVjE1QVVkSzNELzBUazFGV0VFazZBWlVhR25udkxoMlB0eXZ3dG9zTT0=/8',
-    page: 'https://follow.it/bg8skz?leanpub'
+    page: 'https://follow.it/bg8skz?leanpub',
+    verificationCode: 'ljPnjgCYZSTq0Hm0XAG7'
   },
   en: {
     action: 'https://api.follow.it/subscription-form/TjMxb0k4U3dFL1RqbENFQ3NZOU9DZGwzWEZldDRJSjN1dHp1a2NPTXpXOFNBdVhJTTF5THFMTGh5SUdZV1FCRXdjMHE1TjFINThCQk9RdGVndFU1ZWFOUmlXYVZ0eXM4UzdMVU5EQUwwb04rQkFGNEZxQlhNVE9VeGpVbWx0SFJ8MDNoRk80OGV3eFJoN2dIN1JROXpUWHlOM29nc2pyZjRJR2FHbWVhQUthWT0=/8',
-    page: 'https://follow.it/hippo-s-tech-blog?leanpub'
+    page: 'https://follow.it/hippo-s-tech-blog?leanpub',
+    verificationCode: ''
   }
 }
 
