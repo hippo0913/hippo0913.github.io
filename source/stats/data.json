@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16 10:39 CST",
+  "updatedAt": "2026-12-16 13:31 CST",
   "capturedAt": "2026-12-16T10:38:06+08:00",
   "periodLabel": "2026-11-18 ~ 2026-12-15",
   "overview": {
@@ -429,7 +429,7 @@
       "name": "Agent Harness 工程化",
       "desc": "5 篇搭建、工作流、Evals 与避坑笔记",
       "postCount": 5,
-      "publishedCount": 3,
+      "publishedCount": 4,
       "totalViews": 149,
       "zhihuViews": 55,
       "juejinViews": 86,
@@ -441,7 +441,7 @@
       "likes": 0,
       "topArticleTitle": "Agent Harness 搭建手册：规则目录、沙箱与 Hooks 最小闭环",
       "topArticleViews": 79,
-      "avgViewsPerPublished": 50,
+      "avgViewsPerPublished": 37,
       "collectRate": 0
     }
   ],
@@ -2934,7 +2934,7 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-16 10:39 CST",
+    "updatedAt": "2026-12-16 13:31 CST",
     "totals": {
       "repos": 4,
       "kitRepos": 3,
@@ -2942,6 +2942,8 @@
       "forks": 0,
       "views14d": 34,
       "uniqueVisitors14d": 17,
+      "kitViews14d": 17,
+      "kitUniqueVisitors14d": 12,
       "clones14d": 1482,
       "uniqueCloners14d": 444,
       "kitClones14d": 101,
@@ -6567,14 +6569,14 @@
       "series": "Agent Harness 工程化",
       "pillarId": "harness-engineering",
       "blogUrl": "https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/03-harness-optimization-and-evals-guide/",
-      "status": "pending",
-      "publishedAt": "",
+      "status": "done",
+      "publishedAt": "2026-12-16",
       "zhihu": {
         "views": 0,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://zhuanlan.zhihu.com/p/2116511527855575510"
       },
       "juejin": {
         "impressions": 0,
@@ -6582,7 +6584,7 @@
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://juejin.cn/post/7719467001668272163"
       },
       "ga4": {
         "views": 0,

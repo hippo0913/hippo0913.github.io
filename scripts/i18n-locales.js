@@ -47,7 +47,8 @@ const ANNOUNCEMENT_SERIES_ORDER = [
 const START_HERE_SERIES_SLUGS = [
   'ubuntu-gnome',
   'antigravity-advanced',
-  'claude-code-advanced'
+  'claude-code-advanced',
+  'harness-engineering'
 ]
 
 const QUICK_GUIDE_ROUTES = [
@@ -65,20 +66,46 @@ const QUICK_GUIDE_ROUTES = [
     key: 'ccFaq',
     route: '/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/',
     icon: 'fas fa-screwdriver-wrench'
+  }
+]
+
+const OSS_KITS = [
+  {
+    key: 'ubuntuKit',
+    repo: 'ubuntu-dev-workstation-kit',
+    href: 'https://github.com/hippo0913/ubuntu-dev-workstation-kit',
+    icon: 'fas fa-desktop',
+    series: ['ubuntu-gnome'],
+    pathMatch: /\/linux-tools\//
   },
   {
     key: 'agyKit',
+    repo: 'agy-multi-session-kit',
     href: 'https://github.com/hippo0913/agy-multi-session-kit',
-    icon: 'fab fa-github',
-    external: true
+    icon: 'fas fa-rocket',
+    series: ['antigravity', 'antigravity-advanced'],
+    pathMatch: /\/antigravity\//
   },
   {
-    key: 'ubuntuKit',
-    href: 'https://github.com/hippo0913/ubuntu-dev-workstation-kit',
-    icon: 'fab fa-github',
-    external: true
+    key: 'harnessKit',
+    repo: 'agent-harness-starter',
+    href: 'https://github.com/hippo0913/agent-harness-starter',
+    icon: 'fas fa-shield-halved',
+    series: ['harness-engineering', 'claude-code', 'claude-code-advanced'],
+    pathMatch: /\/ai-tools\//
   }
 ]
+
+const FOLLOW_IT_ENDPOINTS = {
+  zh: {
+    action: 'https://api.follow.it/subscription-form/cjIxeWtsNTZvZVp0b0pTMEkweThNdmJBbXlkVDhpR3BXWEpieHlWV1FrTC9FMFFIVUNlY2lHOGJKOXdYcEg3dW80QjY5Zk1JYlpEelBVQ0c4WXlkUzR3eUZSNlJzajYzSmhvV1pvSGdpeUR0c3B6anp5cWtkWXc0VUR5SkJKZW58WXdPVjE1QVVkSzNELzBUazFGV0VFazZBWlVhR25udkxoMlB0eXZ3dG9zTT0=/8',
+    page: 'https://follow.it/bg8skz?leanpub'
+  },
+  en: {
+    action: 'https://api.follow.it/subscription-form/TjMxb0k4U3dFL1RqbENFQ3NZOU9DZGwzWEZldDRJSjN1dHp1a2NPTXpXOFNBdVhJTTF5THFMTGh5SUdZV1FCRXdjMHE1TjFINThCQk9RdGVndFU1ZWFOUmlXYVZ0eXM4UzdMVU5EQUwwb04rQkFGNEZxQlhNVE9VeGpVbWx0SFJ8MDNoRk80OGV3eFJoN2dIN1JROXpUWHlOM29nc2pyZjRJR2FHbWVhQUthWT0=/8',
+    page: 'https://follow.it/hippo-s-tech-blog?leanpub'
+  }
+}
 
 const LOCALES = [
   {
@@ -145,16 +172,34 @@ const LOCALES = [
       seriesBlurbs: {
         'ubuntu-gnome': '暗色毛玻璃、Vim 9 零侵入改造与全栈工具视觉统一',
         'antigravity-advanced': '多会话隔离、Chrome 防冲突护栏与 MCP 懒加载实战',
-        'claude-code-advanced': '翻车复盘、上下文治理、Hooks 护栏与真实项目 SOP'
+        'claude-code-advanced': '翻车复盘、上下文治理、Hooks 护栏与真实项目 SOP',
+        'harness-engineering': '用门禁、状态外置与确定性防线把 Agent 改造成工程系统'
       },
       quickLabel: '高频速查',
       quickTitles: {
         vs: 'AGY vs Claude Code 选型对比',
         agyFaq: 'Antigravity 安装与避坑 FAQ',
-        ccFaq: 'Claude Code 高频报错速查',
-        agyKit: '开源套件：agy-multi-session-kit',
-        ubuntuKit: '开源套件：ubuntu-dev-workstation-kit'
+        ccFaq: 'Claude Code 高频报错速查'
       }
+    },
+    followItLang: 'zh',
+    ossKits: {
+      sectionLabel: '可直接克隆的开源工具箱',
+      starLabel: 'GitHub · Star',
+      postKicker: '配套开源工具箱',
+      postCtaLabel: '查看仓库 & Star',
+      items: {
+        ubuntuKit: 'Ubuntu GNOME 暗色开发工作站、Vim 9 与字体配置一键脚本',
+        agyKit: 'Antigravity 多会话 Chrome 标签组隔离与工作流护栏套件',
+        harnessKit: 'Agent Harness 最小起步模板：Hooks 门禁、契约测试与上下文治理'
+      }
+    },
+    subscribe: {
+      title: '邮件追踪新文章与开源更新',
+      desc: '发新文自动推送，随时一键退订，绝不发垃圾邮件',
+      placeholder: '输入常用邮箱地址',
+      button: '免费订阅',
+      rssLabel: 'RSS'
     },
     postCta: {
       title: '继续深入或追踪更新',
@@ -229,16 +274,34 @@ const LOCALES = [
       seriesBlurbs: {
         'ubuntu-gnome': 'Dark frosted GNOME desktop, Vim 9 upgrades & unified dev tools',
         'antigravity-advanced': 'Multi-session isolation, Chrome guardrails & lazy MCP proxies',
-        'claude-code-advanced': 'Real pitfalls, context hygiene, Hook guardrails & project SOPs'
+        'claude-code-advanced': 'Real pitfalls, context hygiene, Hook guardrails & project SOPs',
+        'harness-engineering': 'Deterministic guardrails, externalized state & pass^k evals for agents'
       },
       quickLabel: 'Quick Guides',
       quickTitles: {
         vs: 'AGY vs Claude Code',
         agyFaq: 'Antigravity FAQ',
-        ccFaq: 'Claude Code Troubleshooting',
-        agyKit: 'Open Source: agy-multi-session-kit',
-        ubuntuKit: 'Open Source: ubuntu-dev-workstation-kit'
+        ccFaq: 'Claude Code Troubleshooting'
       }
+    },
+    followItLang: 'en',
+    ossKits: {
+      sectionLabel: 'Cloneable Open-Source Kits',
+      starLabel: 'GitHub · Star',
+      postKicker: 'Companion Open-Source Kit',
+      postCtaLabel: 'View Repo & Star',
+      items: {
+        ubuntuKit: 'Reproducible Ubuntu GNOME dark workstation, Vim 9 & terminal setup',
+        agyKit: 'Multi-session Chrome tab-group isolation & workflow guardrails for AGY',
+        harnessKit: 'Minimal Agent Harness starter: Hook gates, eval checks & context hygiene'
+      }
+    },
+    subscribe: {
+      title: 'Get new posts & open-source releases by email',
+      desc: 'Automatic updates when new engineering notes drop. Unsubscribe anytime.',
+      placeholder: 'you@example.com',
+      button: 'Subscribe',
+      rssLabel: 'RSS'
     },
     postCta: {
       title: 'Keep reading or follow updates',
@@ -313,16 +376,34 @@ const LOCALES = [
       seriesBlurbs: {
         'ubuntu-gnome': 'すりガラス調 GNOME、Vim 9 改善、開発ツールの見た目統一',
         'antigravity-advanced': 'マルチセッション分離、Chrome 衝突防止、MCP 遅延起動',
-        'claude-code-advanced': '失敗事例、コンテキスト管理、Hooks ガードと実践 SOP'
+        'claude-code-advanced': '失敗事例、コンテキスト管理、Hooks ガードと実践 SOP',
+        'harness-engineering': 'ガードレール・状態外出し・自動評価で Agent を安定運用'
       },
       quickLabel: '定番リファレンス',
       quickTitles: {
         vs: 'AGY vs Claude Code 比較',
         agyFaq: 'Antigravity FAQ',
-        ccFaq: 'Claude Code トラブル対処',
-        agyKit: 'OSS: agy-multi-session-kit',
-        ubuntuKit: 'OSS: ubuntu-dev-workstation-kit'
+        ccFaq: 'Claude Code トラブル対処'
       }
+    },
+    followItLang: 'en',
+    ossKits: {
+      sectionLabel: 'そのまま使える OSS スターターキット',
+      starLabel: 'GitHub · Star',
+      postKicker: '関連オープンソースキット',
+      postCtaLabel: 'GitHub で見る & Star',
+      items: {
+        ubuntuKit: 'Ubuntu GNOME ダーク開発環境・Vim 9・ターミナル再現スクリプト',
+        agyKit: 'Antigravity マルチセッション Chrome タブ分離＆安全ガードキット',
+        harnessKit: 'Agent Harness 最小構成テンプレート：Hooks ゲート・評価・状態管理'
+      }
+    },
+    subscribe: {
+      title: '新着記事と OSS 更新をメールで受け取る',
+      desc: '新記事公開時のみ自動配信（英語フィード）。いつでも解除できます。',
+      placeholder: 'メールアドレスを入力',
+      button: '無料購読',
+      rssLabel: 'RSS'
     },
     postCta: {
       title: '続けて読む・更新を受け取る',
@@ -397,16 +478,34 @@ const LOCALES = [
       seriesBlurbs: {
         'ubuntu-gnome': '다크 반투명 GNOME, Vim 9 개선, 개발 도구 테마 통일',
         'antigravity-advanced': '멀티 세션 격리, Chrome 충돌 가드레일, 지연 로딩 MCP',
-        'claude-code-advanced': '실전 함정 복기, 컨텍스트 관리, Hooks 가드와 운영 SOP'
+        'claude-code-advanced': '실전 함정 복기, 컨텍스트 관리, Hooks 가드와 운영 SOP',
+        'harness-engineering': '결정적 가드레일·상태 외부화·자동 평가로 에이전트 안정화'
       },
       quickLabel: '핵심 치트시트',
       quickTitles: {
         vs: 'AGY vs Claude Code 비교',
         agyFaq: 'Antigravity FAQ',
-        ccFaq: 'Claude Code 오류 해결',
-        agyKit: '오픈소스: agy-multi-session-kit',
-        ubuntuKit: '오픈소스: ubuntu-dev-workstation-kit'
+        ccFaq: 'Claude Code 오류 해결'
       }
+    },
+    followItLang: 'en',
+    ossKits: {
+      sectionLabel: '바로 복제해 쓰는 오픈소스 키트',
+      starLabel: 'GitHub · Star',
+      postKicker: '연관 오픈소스 키트',
+      postCtaLabel: '저장소 보기 & Star',
+      items: {
+        ubuntuKit: 'Ubuntu GNOME 다크 개발 환경, Vim 9 및 터미널 자동 설정 키트',
+        agyKit: 'Antigravity 멀티 세션 Chrome 탭 그룹 격리 및 워크플로 가드레일',
+        harnessKit: 'Agent Harness 스타터 템플릿: Hooks 게이트, 평가 스크립트, 컨텍스트 관리'
+      }
+    },
+    subscribe: {
+      title: '새 글과 오픈소스 업데이트를 이메일로 받아보세요',
+      desc: '새 글이 올라올 때만 자동 발송(영문 피드). 언제든 구독 취소 가능합니다.',
+      placeholder: '이메일 주소 입력',
+      button: '무료 구독',
+      rssLabel: 'RSS'
     },
     postCta: {
       title: '이어 읽기 및 업데이트 구독',
@@ -481,16 +580,34 @@ const LOCALES = [
       seriesBlurbs: {
         'ubuntu-gnome': '暗色毛玻璃、Vim 9 零侵入改造與全棧工具視覺統一',
         'antigravity-advanced': '多會話隔離、Chrome 防衝突護欄與 MCP 懶加載實戰',
-        'claude-code-advanced': '踩坑復盤、上下文治理、Hooks 護欄與真實專案 SOP'
+        'claude-code-advanced': '踩坑復盤、上下文治理、Hooks 護欄與真實專案 SOP',
+        'harness-engineering': '用門禁、狀態外置與確定性防線打造可靠的 Agent 工程系統'
       },
       quickLabel: '高頻速查',
       quickTitles: {
         vs: 'AGY vs Claude Code 選型對比',
         agyFaq: 'Antigravity 安裝與避坑 FAQ',
-        ccFaq: 'Claude Code 高頻報錯速查',
-        agyKit: '開源套件：agy-multi-session-kit',
-        ubuntuKit: '開源套件：ubuntu-dev-workstation-kit'
+        ccFaq: 'Claude Code 高頻報錯速查'
       }
+    },
+    followItLang: 'zh',
+    ossKits: {
+      sectionLabel: '可直接 Clone 的開源工具箱',
+      starLabel: 'GitHub · Star',
+      postKicker: '配套開源工具箱',
+      postCtaLabel: '查看倉庫 & Star',
+      items: {
+        ubuntuKit: 'Ubuntu GNOME 暗色開發工作站、Vim 9 與字體配置一鍵腳本',
+        agyKit: 'Antigravity 多會話 Chrome 分頁群組隔離與工作流護欄套件',
+        harnessKit: 'Agent Harness 最小起步模板：Hooks 門禁、契約測試與上下文治理'
+      }
+    },
+    subscribe: {
+      title: '透過 Email 追蹤新文章與開源更新',
+      desc: '發表新文自動推送，隨時一鍵退訂，絕不發垃圾郵件',
+      placeholder: '輸入常用 Email 地址',
+      button: '免費訂閱',
+      rssLabel: 'RSS'
     },
     postCta: {
       title: '繼續深入或追蹤更新',
@@ -566,16 +683,34 @@ const LOCALES = [
       seriesBlurbs: {
         'ubuntu-gnome': 'GNOME oscuro translúcido, Vim 9 y herramientas unificadas',
         'antigravity-advanced': 'Aislamiento multisesión, protección de Chrome y proxy MCP',
-        'claude-code-advanced': 'Errores reales, control de contexto, Hooks y SOPs en producción'
+        'claude-code-advanced': 'Errores reales, control de contexto, Hooks y SOPs en producción',
+        'harness-engineering': 'Reglas deterministas, estado externo y evaluaciones para agentes'
       },
       quickLabel: 'Guías rápidas',
       quickTitles: {
         vs: 'AGY vs Claude Code',
         agyFaq: 'FAQ de Antigravity',
-        ccFaq: 'Solución de fallos Claude Code',
-        agyKit: 'OSS: agy-multi-session-kit',
-        ubuntuKit: 'OSS: ubuntu-dev-workstation-kit'
+        ccFaq: 'Solución de fallos Claude Code'
       }
+    },
+    followItLang: 'en',
+    ossKits: {
+      sectionLabel: 'Kits Open-Source listos para clonar',
+      starLabel: 'GitHub · Star',
+      postKicker: 'Kit Open-Source complementario',
+      postCtaLabel: 'Ver repo y Star',
+      items: {
+        ubuntuKit: 'Estación Ubuntu GNOME oscura reproducible, Vim 9 y terminal unificada',
+        agyKit: 'Aislamiento de pestañas Chrome multisesión y guardrails para Antigravity',
+        harnessKit: 'Plantilla inicial Agent Harness: Hooks, validaciones y control de contexto'
+      }
+    },
+    subscribe: {
+      title: 'Recibe nuevos artículos y lanzamientos por correo',
+      desc: 'Aviso automático al publicar (feed en inglés). Cancela cuando quieras.',
+      placeholder: 'tu@correo.com',
+      button: 'Suscribirme',
+      rssLabel: 'RSS'
     },
     postCta: {
       title: 'Sigue leyendo o recibe novedades',
@@ -651,16 +786,34 @@ const LOCALES = [
       seriesBlurbs: {
         'ubuntu-gnome': 'GNOME sombre dépoli, Vim 9 et outils unifiés',
         'antigravity-advanced': 'Isolation multi-session, garde-fous Chrome et proxy MCP',
-        'claude-code-advanced': 'Pièges réels, gestion du contexte, Hooks et SOP de projet'
+        'claude-code-advanced': 'Pièges réels, gestion du contexte, Hooks et SOP de projet',
+        'harness-engineering': 'Garde-fous déterministes, état externalisé et évaluations d’agents'
       },
       quickLabel: 'Guides rapides',
       quickTitles: {
         vs: 'AGY vs Claude Code',
         agyFaq: 'FAQ Antigravity',
-        ccFaq: 'Dépannage Claude Code',
-        agyKit: 'OSS : agy-multi-session-kit',
-        ubuntuKit: 'OSS : ubuntu-dev-workstation-kit'
+        ccFaq: 'Dépannage Claude Code'
       }
+    },
+    followItLang: 'en',
+    ossKits: {
+      sectionLabel: 'Kits Open-Source prêts à cloner',
+      starLabel: 'GitHub · Star',
+      postKicker: 'Kit Open-Source associé',
+      postCtaLabel: 'Voir le dépôt & Star',
+      items: {
+        ubuntuKit: 'Poste Ubuntu GNOME sombre reproductible, Vim 9 et terminal unifié',
+        agyKit: 'Isolation multi-session par groupes d’onglets Chrome pour Antigravity',
+        harnessKit: 'Starter Agent Harness : Hooks, garde-fous et hygiène du contexte'
+      }
+    },
+    subscribe: {
+      title: 'Recevoir les nouveaux articles et sorties par e-mail',
+      desc: 'Envoi automatique à chaque publication (flux anglais). Désinscription en un clic.',
+      placeholder: 'vous@exemple.com',
+      button: "S'abonner",
+      rssLabel: 'RSS'
     },
     postCta: {
       title: 'Poursuivre la lecture ou suivre les mises à jour',
@@ -736,16 +889,34 @@ const LOCALES = [
       seriesBlurbs: {
         'ubuntu-gnome': 'Тёмный матовый GNOME, Vim 9 и единый стиль инструментов',
         'antigravity-advanced': 'Изоляция мультисессий, защита Chrome и MCP-прокси',
-        'claude-code-advanced': 'Реальные грабли, управление контекстом, Hooks и SOP'
+        'claude-code-advanced': 'Реальные грабли, управление контекстом, Hooks и SOP',
+        'harness-engineering': 'Детерминированные проверки, внешнее состояние и тесты для агентов'
       },
       quickLabel: 'Быстрый старт',
       quickTitles: {
         vs: 'AGY vs Claude Code',
         agyFaq: 'FAQ по Antigravity',
-        ccFaq: 'Устранение сбоев Claude Code',
-        agyKit: 'OSS: agy-multi-session-kit',
-        ubuntuKit: 'OSS: ubuntu-dev-workstation-kit'
+        ccFaq: 'Устранение сбоев Claude Code'
       }
+    },
+    followItLang: 'en',
+    ossKits: {
+      sectionLabel: 'Готовые Open-Source наборы',
+      starLabel: 'GitHub · Star',
+      postKicker: 'Связанный Open-Source репозиторий',
+      postCtaLabel: 'Открыть на GitHub & Star',
+      items: {
+        ubuntuKit: 'Воспроизводимая рабочая станция Ubuntu GNOME, Vim 9 и терминал',
+        agyKit: 'Изоляция вкладок Chrome для мультисессий Antigravity и защитные скрипты',
+        harnessKit: 'Стартовый шаблон Agent Harness: Hooks, проверки и контроль контекста'
+      }
+    },
+    subscribe: {
+      title: 'Новые статьи и релизы на почту',
+      desc: 'Авторассылка при выходе статей (англоязычный фид). Отписка в один клик.',
+      placeholder: 'you@example.com',
+      button: 'Подписаться',
+      rssLabel: 'RSS'
     },
     postCta: {
       title: 'Продолжить чтение или следить за обновлениями',
@@ -780,6 +951,8 @@ module.exports = {
   ANNOUNCEMENT_SERIES_ORDER,
   START_HERE_SERIES_SLUGS,
   QUICK_GUIDE_ROUTES,
+  OSS_KITS,
+  FOLLOW_IT_ENDPOINTS,
   LOCALES,
   LOCALE_BY_CODE,
   LOCALE_BY_SLUG,

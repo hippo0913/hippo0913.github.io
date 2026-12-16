@@ -278,7 +278,7 @@ function buildCard(data, cloudSummary) {
     );
   }
   searchLines.push(
-    `• **GitHub（${fmtNum(gh.repos)} 仓）**：Stars ${fmtNum(gh.stars)} ｜ 14 天访问 ${fmtNum(gh.views14d)}（独立 ${fmtNum(gh.uniqueVisitors14d)}）｜ 配套仓 Clone ${fmtNum(gh.kitClones14d ?? gh.clones14d)}（独立 ${fmtNum(gh.kitUniqueCloners14d ?? gh.uniqueCloners14d)} 人）`,
+    `• **GitHub（${fmtNum(gh.kitRepos ?? gh.repos)} 工具仓）**：Stars ${fmtNum(gh.stars)} ｜ 14 天浏览 ${fmtNum(gh.kitViews14d ?? gh.views14d)}（独立 ${fmtNum(gh.kitUniqueVisitors14d ?? gh.uniqueVisitors14d)}）｜ Clone ${fmtNum(gh.kitClones14d ?? gh.clones14d)}（独立 ${fmtNum(gh.kitUniqueCloners14d ?? gh.uniqueCloners14d)} 人）`,
     `• **阅读构成**：知乎 ${fmtNum(bv.zhihu)} · 掘金 ${fmtNum(bv.juejin)} · 独立站 ${fmtNum(bv.blog)} ｜ 互动 ${fmtNum(ov.totalInteractions)}（赞 ${fmtNum(bi.likes)} / 藏 ${fmtNum(bi.collects)} / 评 ${fmtNum(bi.comments)}）`
   );
   elements.push({

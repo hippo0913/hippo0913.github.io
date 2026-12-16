@@ -1,4 +1,5 @@
-/* Lightweight GA4 technical-blog telemetry (code_copy, read_depth 50/90, site_search)
+/* Lightweight GA4 technical-blog telemetry
+ * (code_copy, read_depth 50/90, site_search, github_cta_click, rss_click, newsletter_subscribe)
  * Honors owner self-visit opt-out (localStorage['hippo_owner_ignore'] === '1').
  * Compatible with Hexo Butterfly PJAX navigation.
  */
@@ -101,6 +102,45 @@
       });
     }, 900);
   });
+
+  /* 4. GitHub OSS CTA & RSS click tracking (delegated across PJAX navigations) */
+  document.addEventListener('click', (ev) => {
+    const link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!link) return;
+    const ctaType = link.getAttribute('data-hippo-cta') || '';
+    const href = link.getAttribute('href') || '';
+    const slot = link.getAttribute('data-cta-slot') || 'inline';
+
+    if (ctaType === 'github-kit' || ctaType === 'github-profile' || /^https:\/\/github\.com\/hippo0913(\/|$)/i.test(href)) {
+      const kitAttr = link.getAttribute('data-kit') || '';
+      const repoMatch = href.match(/^https:\/\/github\.com\/hippo0913\/([^/?#]+)/i);
+      const repoName = kitAttr || (repoMatch ? repoMatch[1] : 'profile');
+      sendEvent('github_cta_click', {
+        post_path: window.location.pathname,
+        cta_slot: slot,
+        repo_name: repoName,
+      });
+      return;
+    }
+
+    if (ctaType === 'rss' || /\/atom\.xml(?:$|[?#])/i.test(href)) {
+      sendEvent('rss_click', {
+        post_path: window.location.pathname,
+        cta_slot: slot,
+      });
+    }
+  }, { passive: true });
+
+  /* 5. Follow.it email newsletter subscription submit tracking */
+  document.addEventListener('submit', (ev) => {
+    const form = ev.target && ev.target.matches && ev.target.matches('form[data-hippo-subscribe]') ? ev.target : null;
+    if (!form) return;
+    sendEvent('newsletter_subscribe', {
+      post_path: window.location.pathname,
+      form_slot: form.getAttribute('data-hippo-subscribe') || 'unknown',
+      locale: form.getAttribute('data-locale') || document.documentElement.lang || 'zh-CN',
+    });
+  }, { passive: true });
 
   if (window.btf && typeof window.btf.addGlobalFn === 'function') {
     window.btf.addGlobalFn('pjaxComplete', resetScrollState, 'analyticsEnhance');

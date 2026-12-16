@@ -634,7 +634,7 @@
         <div class="hs-box">
           <div class="hs-k">GitHub 开源热度</div>
           <div class="hs-v">★ ${fmt(gh.stars || 0)}<span style="font-size:13px;color:var(--muted);font-weight:500"> · ${fmt(gh.kitClones14d ?? gh.clones14d ?? 0)} Clone</span></div>
-          <div class="hs-s">配套仓 14 天 ${fmt(gh.kitUniqueCloners14d ?? gh.uniqueCloners14d ?? 0)} 人拉取 · 全仓 ${fmt(gh.views14d || 0)} 浏览</div>
+          <div class="hs-s">工具仓 14 天 ${fmt(gh.kitUniqueCloners14d ?? gh.uniqueCloners14d ?? 0)} 人拉取 · ${fmt(gh.kitViews14d ?? gh.views14d ?? 0)} 浏览</div>
         </div>
       </div>`;
 
@@ -997,17 +997,22 @@
     const gh = DATA.github || { totals: {}, repos: [] }, t = gh.totals || {};
     document.getElementById('gh-badges').innerHTML = `
       <span class="tag ${(t.stars || 0) > 0 ? 'amber' : 'neutral'}">★ 总 Star ${fmt(t.stars || 0)}</span>
-      <span class="tag ${(t.kitClones14d || 0) > 0 ? 'teal' : 'neutral'}">配套仓 14 天 ${fmt(t.kitClones14d ?? 0)} Clone / ${fmt(t.kitUniqueCloners14d ?? 0)} 人拉取</span>
-      <span class="tag neutral">全仓 14 天 ${fmt(t.views14d || 0)} 浏览 / ${fmt(t.uniqueVisitors14d || 0)} 访客</span>`;
-    document.getElementById('gh-grid').innerHTML = (gh.repos || []).map(r => `
+      <span class="tag ${(t.kitClones14d || 0) > 0 ? 'teal' : 'neutral'}">配套工具仓 14 天 ${fmt(t.kitClones14d ?? 0)} Clone / ${fmt(t.kitUniqueCloners14d ?? 0)} 人拉取</span>
+      <span class="tag neutral">工具仓 14 天 ${fmt(t.kitViews14d ?? t.views14d ?? 0)} 浏览 / ${fmt(t.kitUniqueVisitors14d ?? t.uniqueVisitors14d ?? 0)} 访客</span>`;
+    document.getElementById('gh-grid').innerHTML = (gh.repos || []).map(r => {
+      const cloneMetric = r.isBlogSite
+        ? `源码部署仓（CI 检出不计入工具拉取）`
+        : `<strong>${fmt(r.clones14d || 0)}</strong> Clone（${fmt(r.uniqueCloners14d || 0)} 人）`;
+      return `
       <div class="se-box">
         <div>
           <div class="se-head"><a class="se-name" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)} ↗</a><span class="tag neutral" style="font-size:10.5px">${esc(r.label)}</span></div>
           <div class="se-sub" style="margin-top:5px">${esc(r.role)}</div>
         </div>
-        <div class="se-plain num">★ Star <strong>${fmt(r.stars || 0)}</strong> · Fork <strong>${fmt(r.forks || 0)}</strong> · 14 天 <strong>${fmt(r.views14d || 0)}</strong> 浏览（${fmt(r.uniqueVisitors14d || 0)} 访客）· <strong>${fmt(r.clones14d || 0)}</strong> Clone（${fmt(r.uniqueCloners14d || 0)} 人${r.isBlogSite ? '，含 CI 检出' : ''}）</div>
+        <div class="se-plain num">★ Star <strong>${fmt(r.stars || 0)}</strong> · Fork <strong>${fmt(r.forks || 0)}</strong> · 14 天 <strong>${fmt(r.views14d || 0)}</strong> 浏览（${fmt(r.uniqueVisitors14d || 0)} 访客）· ${cloneMetric}</div>
         <div class="se-foot"><span>最近推送 ${esc(r.pushedAt || '-')}</span><a href="${esc(r.trafficUrl)}" target="_blank" rel="noopener">Traffic 明细 ↗</a></div>
-      </div>`).join('');
+      </div>`;
+    }).join('');
 
     document.getElementById('sources-sub').textContent = `统计周期：${DATA.ga4?.period || DATA.periodLabel}`;
     document.getElementById('ext-share-badge').textContent = `外部来源 ${DATA.overview.externalShare}%`;

@@ -526,6 +526,8 @@ export async function fetchGithubReposStats(offline, prevGithub) {
     forks: repos.reduce((s, r) => s + r.forks, 0),
     views14d: repos.reduce((s, r) => s + r.views14d, 0),
     uniqueVisitors14d: repos.reduce((s, r) => s + r.uniqueVisitors14d, 0),
+    kitViews14d: kitRepos.reduce((s, r) => s + r.views14d, 0),
+    kitUniqueVisitors14d: kitRepos.reduce((s, r) => s + r.uniqueVisitors14d, 0),
     clones14d: repos.reduce((s, r) => s + r.clones14d, 0),
     uniqueCloners14d: repos.reduce((s, r) => s + r.uniqueCloners14d, 0),
     kitClones14d: kitRepos.reduce((s, r) => s + r.clones14d, 0),

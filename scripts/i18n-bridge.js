@@ -9,6 +9,8 @@ const {
   ANNOUNCEMENT_SERIES_ORDER,
   START_HERE_SERIES_SLUGS,
   QUICK_GUIDE_ROUTES,
+  OSS_KITS,
+  FOLLOW_IT_ENDPOINTS,
   LOCALES,
   LOCALE_BY_CODE,
   getLocaleByLanguage,
@@ -172,6 +174,37 @@ function escapeRegExp(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
+function renderSubscribeBar(curLoc, slot) {
+  const sub = curLoc.subscribe
+  const ep = FOLLOW_IT_ENDPOINTS[curLoc.followItLang || 'en']
+  if (!sub || !ep || !ep.action) return ''
+  const rssHref = buildLocalizedHref(curLoc, '/atom.xml')
+  return (
+    `<div class="hippo-sub-bar hippo-sub-bar--${escapeHtml(slot)}">` +
+      `<div class="hippo-sub-copy">` +
+        `<div class="hippo-sub-title"><i class="fas fa-envelope-open-text fa-fw" aria-hidden="true"></i><span>${escapeHtml(sub.title)}</span></div>` +
+        (sub.desc ? `<div class="hippo-sub-desc">${escapeHtml(sub.desc)}</div>` : '') +
+      `</div>` +
+      `<form class="hippo-sub-form" action="${escapeHtml(ep.action)}" method="post" target="_blank" rel="noopener" data-hippo-subscribe="${escapeHtml(slot)}" data-locale="${escapeHtml(curLoc.code)}">` +
+        `<input class="hippo-sub-input" type="email" name="email" required autocomplete="email" aria-label="${escapeHtml(sub.placeholder)}" placeholder="${escapeHtml(sub.placeholder)}">` +
+        `<button class="hippo-sub-submit" type="submit">${escapeHtml(sub.button)}</button>` +
+        `<a class="hippo-sub-rss" href="${rssHref}" data-hippo-cta="rss" data-cta-slot="${escapeHtml(slot)}" aria-label="${escapeHtml(sub.rssLabel || 'RSS')}"><i class="fas fa-rss fa-fw" aria-hidden="true"></i><span>${escapeHtml(sub.rssLabel || 'RSS')}</span></a>` +
+      `</form>` +
+    `</div>`
+  )
+}
+
+function resolvePostOssKit(meta, relRoute) {
+  const series = meta && meta.series ? String(meta.series) : ''
+  if (series) {
+    const bySeries = OSS_KITS.find(k => Array.isArray(k.series) && k.series.includes(series))
+    if (bySeries) return bySeries
+  }
+  const route = String(relRoute || '')
+  const byPath = OSS_KITS.find(k => k.pathMatch && k.pathMatch.test(route))
+  return byPath || null
+}
+
 function renderStartHereBlock(curLoc, localeIndex) {
   const cfg = curLoc.startHere
   if (!cfg) return ''
@@ -207,6 +240,30 @@ function renderStartHereBlock(curLoc, localeIndex) {
   }
   if (!cards.length) return ''
 
+  const ossCfg = curLoc.ossKits
+  let ossHtml = ''
+  if (ossCfg && ossCfg.items) {
+    const kitCards = OSS_KITS.map(kit => {
+      const desc = ossCfg.items[kit.key] || ''
+      return (
+        `<a class="hippo-oss-card" href="${escapeHtml(kit.href)}" target="_blank" rel="noopener noreferrer" data-hippo-cta="github-kit" data-kit="${escapeHtml(kit.repo)}" data-cta-slot="home">` +
+          `<div class="hippo-oss-top">` +
+            `<span class="hippo-oss-repo"><i class="fab fa-github fa-fw" aria-hidden="true"></i><span>${escapeHtml(kit.repo)}</span></span>` +
+            `<span class="hippo-oss-badge">${escapeHtml(ossCfg.starLabel || 'Star')}</span>` +
+          `</div>` +
+          (desc ? `<div class="hippo-oss-desc">${escapeHtml(desc)}</div>` : '') +
+        `</a>`
+      )
+    })
+    if (kitCards.length) {
+      ossHtml =
+        `<div class="hippo-oss-section">` +
+          `<div class="hippo-oss-label"><i class="fab fa-github fa-fw" aria-hidden="true"></i><span>${escapeHtml(ossCfg.sectionLabel)}</span></div>` +
+          `<div class="hippo-oss-grid">${kitCards.join('')}</div>` +
+        `</div>`
+    }
+  }
+
   const quickLinks = []
   for (const qg of QUICK_GUIDE_ROUTES) {
     const label = cfg.quickTitles && cfg.quickTitles[qg.key]
@@ -229,6 +286,7 @@ function renderStartHereBlock(curLoc, localeIndex) {
   const quickHtml = quickLinks.length
     ? `<div class="hippo-sh-quick"><span class="hippo-sh-quick-label">${escapeHtml(cfg.quickLabel)}</span><div class="hippo-sh-pills">${quickLinks.join('')}</div></div>`
     : ''
+  const subHtml = renderSubscribeBar(curLoc, 'home')
 
   return (
     `<section class="hippo-start-here" aria-label="${escapeHtml(cfg.eyebrow)}">` +
@@ -240,7 +298,9 @@ function renderStartHereBlock(curLoc, localeIndex) {
         `<a class="hippo-sh-about" href="${aboutHref}">${escapeHtml(cfg.aboutLink)} <i class="fas fa-arrow-right fa-fw" aria-hidden="true"></i></a>` +
       `</div>` +
       `<div class="hippo-sh-grid">${cards.join('')}</div>` +
+      ossHtml +
       quickHtml +
+      subHtml +
     `</section>`
   )
 }
@@ -304,20 +364,43 @@ function renderPostCtaBlock(curLoc, localeIndex, relRoute) {
     )
   }
 
+  const matchedKit = resolvePostOssKit(meta, relRoute)
+  const ossCfg = curLoc.ossKits
+  let kitHtml = ''
+  if (matchedKit && ossCfg && ossCfg.items) {
+    const kitDesc = ossCfg.items[matchedKit.key] || ''
+    kitHtml =
+      `<div class="hippo-cta-kit">` +
+        `<div class="hippo-cta-kit-info">` +
+          `<div class="hippo-cta-kit-kicker"><i class="fab fa-github fa-fw" aria-hidden="true"></i><span>${escapeHtml(ossCfg.postKicker)}</span></div>` +
+          `<div class="hippo-cta-kit-repo">${escapeHtml(matchedKit.repo)}</div>` +
+          (kitDesc ? `<div class="hippo-cta-kit-desc">${escapeHtml(kitDesc)}</div>` : '') +
+        `</div>` +
+        `<a class="hippo-cta-kit-btn" href="${escapeHtml(matchedKit.href)}" target="_blank" rel="noopener noreferrer" data-hippo-cta="github-kit" data-kit="${escapeHtml(matchedKit.repo)}" data-cta-slot="post">` +
+          `<i class="fab fa-github fa-fw" aria-hidden="true"></i><span>${escapeHtml(ossCfg.postCtaLabel)}</span><i class="fas fa-arrow-up-right-from-square fa-fw" aria-hidden="true"></i>` +
+        `</a>` +
+      `</div>`
+  }
+
   const rssHref = buildLocalizedHref(curLoc, '/atom.xml')
   const aboutHref = buildLocalizedHref(curLoc, '/about/')
+  const subHtml = renderSubscribeBar(curLoc, 'post')
 
   return (
     `<aside class="hippo-post-cta" aria-label="${escapeHtml(cfg.title)}">` +
-      `<div class="hippo-cta-main">` +
-        `<div class="hippo-cta-title">${escapeHtml(cfg.title)}</div>` +
-        `<div class="hippo-cta-nav">${navLinks.join('')}</div>` +
+      kitHtml +
+      `<div class="hippo-cta-row">` +
+        `<div class="hippo-cta-main">` +
+          `<div class="hippo-cta-title">${escapeHtml(cfg.title)}</div>` +
+          `<div class="hippo-cta-nav">${navLinks.join('')}</div>` +
+        `</div>` +
+        `<div class="hippo-cta-actions">` +
+          `<a class="hippo-cta-btn" href="https://github.com/hippo0913" target="_blank" rel="noopener" data-hippo-cta="github-profile" data-cta-slot="post"><i class="fab fa-github fa-fw" aria-hidden="true"></i><span>${escapeHtml(cfg.githubLabel)}</span></a>` +
+          `<a class="hippo-cta-btn" href="${rssHref}" data-hippo-cta="rss" data-cta-slot="post"><i class="fas fa-rss fa-fw" aria-hidden="true"></i><span>${escapeHtml(cfg.rssLabel)}</span></a>` +
+          `<a class="hippo-cta-btn" href="${aboutHref}"><i class="fas fa-user fa-fw" aria-hidden="true"></i><span>${escapeHtml(cfg.aboutLabel)}</span></a>` +
+        `</div>` +
       `</div>` +
-      `<div class="hippo-cta-actions">` +
-        `<a class="hippo-cta-btn" href="https://github.com/hippo0913" target="_blank" rel="noopener"><i class="fab fa-github fa-fw" aria-hidden="true"></i><span>${escapeHtml(cfg.githubLabel)}</span></a>` +
-        `<a class="hippo-cta-btn" href="${rssHref}"><i class="fas fa-rss fa-fw" aria-hidden="true"></i><span>${escapeHtml(cfg.rssLabel)}</span></a>` +
-        `<a class="hippo-cta-btn" href="${aboutHref}"><i class="fas fa-user fa-fw" aria-hidden="true"></i><span>${escapeHtml(cfg.aboutLabel)}</span></a>` +
-      `</div>` +
+      subHtml +
     `</aside>`
   )
 }
