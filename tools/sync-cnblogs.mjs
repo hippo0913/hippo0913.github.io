@@ -19,13 +19,19 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { SITE_ORIGIN } from './lib/locales.mjs';
+import {
+  appendStepSummary as writeJobSummary,
+  loadSecretFromEnvOrFile as loadEnvValue,
+  normalizeUrl,
+  parseFrontMatter as parseFrontMatterShared,
+  walkMarkdown,
+} from './lib/post-adapter.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const ZH_POSTS_DIR = path.join(REPO_ROOT, 'source', '_posts');
-const SITE_ORIGIN = 'https://hippo0913.com';
 const DEFAULT_METAWEBLOG_URL = 'https://rpc.cnblogs.com/metaweblog/hippo0913';
 const DEFAULT_USERNAME = 'hippo0913';
 const USER_AGENT = 'hippo-blog-cnblogs-sync/1.0 (+https://hippo0913.com/)';
@@ -87,93 +93,19 @@ function parseArgs(argv) {
   return opts;
 }
 
-function loadEnvValue(key, fallback = '') {
-  if (process.env[key] && process.env[key].trim()) {
-    return process.env[key].trim();
-  }
-  const secretsPath = path.join(os.homedir(), '.env.secrets');
-  if (fs.existsSync(secretsPath)) {
-    const lines = fs.readFileSync(secretsPath, 'utf8').split(/\r?\n/);
-    const re = new RegExp(`^(?:export\\s+)?${key}=(.*)$`);
-    for (const line of lines) {
-      const m = line.trim().match(re);
-      if (m) {
-        let val = m[1].trim();
-        if (val.length >= 2 && val[0] === val[val.length - 1] && (val[0] === '"' || val[0] === "'")) {
-          val = val.slice(1, -1);
-        }
-        if (val) return val;
-      }
-    }
-  }
-  return fallback;
-}
-
-function unquoteYaml(val) {
-  const s = val.trim();
-  if (s.length >= 2 && s[0] === '"' && s[s.length - 1] === '"') {
-    try { return JSON.parse(s); } catch { return s.slice(1, -1); }
-  }
-  if (s.length >= 2 && s[0] === "'" && s[s.length - 1] === "'") {
-    return s.slice(1, -1).replace(/''/g, "'");
-  }
-  return s;
-}
-
 function parseFrontMatter(raw) {
-  const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
-  if (!m) throw new Error('Missing YAML front matter');
-  const yamlBlock = m[1];
-  const body = m[2];
-  const data = {};
-  const lines = yamlBlock.split(/\r?\n/);
-  let currentListKey = null;
-  for (const line of lines) {
-    if (!line.trim() || line.trim().startsWith('#')) continue;
-    const listItem = line.match(/^\s+-\s+(.*)$/);
-    if (listItem && currentListKey) {
-      data[currentListKey].push(unquoteYaml(listItem[1]));
-      continue;
-    }
-    const kv = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
-    if (!kv) continue;
-    const key = kv[1];
-    const rest = kv[2].trim();
-    if (rest === '') {
-      data[key] = [];
-      currentListKey = key;
-    } else if (rest.startsWith('[') && rest.endsWith(']')) {
-      data[key] = rest
-        .slice(1, -1)
-        .split(',')
-        .map((x) => unquoteYaml(x))
-        .filter(Boolean);
-      currentListKey = null;
-    } else {
-      data[key] = unquoteYaml(rest);
-      currentListKey = null;
-    }
-  }
-  return { data, body };
+  const { fm, body } = parseFrontMatterShared(raw);
+  return { data: fm, body };
 }
 
 function walkMarkdownFiles(dir, baseDir = dir) {
-  const results = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      results.push(...walkMarkdownFiles(full, baseDir));
-    } else if (entry.isFile() && entry.name.endsWith('.md')) {
-      results.push({
-        fullPath: full,
-        relPath: path.relative(baseDir, full).replace(/\\/g, '/'),
-      });
-    }
-  }
-  return results;
+  return walkMarkdown(dir).map((full) => ({
+    fullPath: full,
+    relPath: path.relative(baseDir, full).replace(/\\/g, '/'),
+  }));
 }
 
-function computeCanonicalUrl(dateStr, relPath) {
+export function computeCanonicalUrl(dateStr, relPath) {
   const dm = String(dateStr || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
   if (!dm) throw new Error(`Invalid date in front matter: ${dateStr}`);
   const [, yyyy, mm, dd] = dm;
@@ -181,11 +113,7 @@ function computeCanonicalUrl(dateStr, relPath) {
   return `${SITE_ORIGIN}/${yyyy}/${mm}/${dd}/${slugPath}/`;
 }
 
-function normalizeUrl(u) {
-  return String(u || '').trim().split(/[?#]/)[0].replace(/\/+$/, '').toLowerCase();
-}
-
-function normalizeTitle(t) {
+export function normalizeTitle(t) {
   return String(t || '').trim().toLowerCase().replace(/\s+/g, ' ');
 }
 
@@ -224,7 +152,7 @@ function transformLineOutsideInlineCode(line, fn) {
   return parts.join('');
 }
 
-function convertMarkdownForCnblogs(rawBody, { title, canonicalUrl, cover }) {
+export function convertMarkdownForCnblogs(rawBody, { title, canonicalUrl, cover }) {
   const lines = rawBody.replace(/\r\n/g, '\n').split('\n');
   const out = [];
   const inlineImageUrls = new Set();
@@ -553,12 +481,6 @@ async function verifyPostAssets(post) {
   return unique.length;
 }
 
-function writeJobSummary(lines) {
-  const summaryPath = process.env.GITHUB_STEP_SUMMARY;
-  if (!summaryPath) return;
-  fs.appendFileSync(summaryPath, lines.join('\n') + '\n', 'utf8');
-}
-
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const posts = loadAllPosts();
@@ -679,7 +601,10 @@ async function main() {
   writeJobSummary(summaryLines);
 }
 
-main().catch((err) => {
-  console.error(`\n[ERROR] ${err.message}`);
-  process.exit(1);
-});
+const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (IS_MAIN) {
+  main().catch((err) => {
+    console.error(`\n[ERROR] ${err.message}`);
+    process.exit(1);
+  });
+}

@@ -17,8 +17,10 @@
  */
 
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
   const opts = { workflow: '', hours: 6, lang: '' };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
@@ -41,15 +43,31 @@ function writeOutput(skip, reason) {
   console.log(`[schedule-dedup] skip=${skip ? 'true' : 'false'} (${reason})`);
 }
 
-function isIgnoredTitle(title) {
+export function isIgnoredTitle(title) {
   return /\b(dry[_\s-]?run|skip[_\s-]?notify)\b/i.test(String(title || ''));
 }
 
-function matchesLang(title, lang) {
+export function matchesLang(title, lang) {
   if (!lang) return true;
   const text = String(title || '');
   const m = text.match(/\blang=(en|es|fr)\b/i) || text.match(/\((en|es|fr)\)/i);
   return m ? m[1].toLowerCase() === lang : false;
+}
+
+export function findCoveringRun(runs, { curRunId = 0, hours = 6, lang = '', nowMs = Date.now() } = {}) {
+  const cutoffMs = nowMs - hours * 3600 * 1000;
+  const activeStatuses = new Set(['in_progress', 'queued', 'waiting', 'pending', 'requested']);
+  return (Array.isArray(runs) ? runs : []).find((r) => {
+    if (Number(r.id) === curRunId) return false;
+    const isCompletedSuccess = r.status === 'completed' && r.conclusion === 'success';
+    const isActive = activeStatuses.has(r.status);
+    if (!isCompletedSuccess && !isActive) return false;
+    const title = r.display_title || r.name || '';
+    if (isIgnoredTitle(title)) return false;
+    if (!matchesLang(title, lang)) return false;
+    const createdMs = Date.parse(r.created_at || '');
+    return Number.isFinite(createdMs) && createdMs >= cutoffMs;
+  }) || null;
 }
 
 async function main() {
@@ -85,20 +103,7 @@ async function main() {
 
   const payload = await res.json();
   const runs = Array.isArray(payload?.workflow_runs) ? payload.workflow_runs : [];
-  const cutoffMs = Date.now() - hours * 3600 * 1000;
-  const activeStatuses = new Set(['in_progress', 'queued', 'waiting', 'pending', 'requested']);
-
-  const dup = runs.find((r) => {
-    if (Number(r.id) === curRunId) return false;
-    const isCompletedSuccess = r.status === 'completed' && r.conclusion === 'success';
-    const isActive = activeStatuses.has(r.status);
-    if (!isCompletedSuccess && !isActive) return false;
-    const title = r.display_title || r.name || '';
-    if (isIgnoredTitle(title)) return false;
-    if (!matchesLang(title, lang)) return false;
-    const createdMs = Date.parse(r.created_at || '');
-    return Number.isFinite(createdMs) && createdMs >= cutoffMs;
-  });
+  const dup = findCoveringRun(runs, { curRunId, hours, lang });
 
   if (dup) {
     writeOutput(
@@ -110,6 +115,9 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  writeOutput(false, `unexpected error: ${err?.message || err}; fail-open`);
-});
+const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (IS_MAIN) {
+  main().catch((err) => {
+    writeOutput(false, `unexpected error: ${err?.message || err}; fail-open`);
+  });
+}

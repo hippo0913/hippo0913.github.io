@@ -16,12 +16,21 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { SITE_ORIGIN } from './lib/locales.mjs';
+import {
+  appendStepSummary,
+  classifyPost,
+  extractInlineImageUrls,
+  loadSecretFromEnvOrFile,
+  normalizeUrl as normUrl,
+  parseFrontMatter,
+  verifyPostLiveUrls as verifyPostLiveUrlsShared,
+  walkMarkdown,
+} from './lib/post-adapter.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
-const SITE_ORIGIN = 'https://hippo0913.com';
 const DEVTO_API = 'https://dev.to/api';
 const USER_AGENT = 'hippo-blog-devto-sync/1.1 (+https://hippo0913.com/)';
 
@@ -220,149 +229,10 @@ function parseArgs(argv) {
 }
 
 function loadApiKey() {
-  if (process.env.DEVTO_API_KEY && process.env.DEVTO_API_KEY.trim()) {
-    return process.env.DEVTO_API_KEY.trim();
-  }
-  // Local convenience fallback: read ~/.env.secrets if present (never printed)
-  const secretsPath = path.join(os.homedir(), '.env.secrets');
-  if (fs.existsSync(secretsPath)) {
-    const lines = fs.readFileSync(secretsPath, 'utf8').split(/\r?\n/);
-    for (const line of lines) {
-      const m = line.trim().match(/^(?:export\s+)?DEVTO_API_KEY=(.*)$/);
-      if (m) {
-        let val = m[1].trim();
-        if (val.length >= 2 && val[0] === val[val.length - 1] && (val[0] === '"' || val[0] === "'")) {
-          val = val.slice(1, -1);
-        }
-        if (val) return val;
-      }
-    }
-  }
-  return '';
+  return loadSecretFromEnvOrFile('DEVTO_API_KEY');
 }
 
-function walkMarkdown(dir) {
-  const out = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...walkMarkdown(full));
-    else if (entry.isFile() && entry.name.endsWith('.md')) out.push(full);
-  }
-  return out.sort();
-}
-
-function unquoteYaml(raw) {
-  const s = raw.trim();
-  if (s.length >= 2 && s.startsWith('"') && s.endsWith('"')) {
-    try {
-      return JSON.parse(s);
-    } catch {
-      return s.slice(1, -1);
-    }
-  }
-  if (s.length >= 2 && s.startsWith("'") && s.endsWith("'")) {
-    return s.slice(1, -1).replace(/''/g, "'");
-  }
-  return s;
-}
-
-function parseFrontMatter(content, filePath) {
-  const m = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
-  if (!m) throw new Error(`Missing YAML front-matter in ${filePath}`);
-  const fmText = m[1];
-  const body = m[2];
-  const fm = { tags: [], categories: [] };
-  const lines = fmText.split(/\r?\n/);
-  let currentListKey = null;
-
-  for (const line of lines) {
-    if (!line.trim() || line.trim().startsWith('#')) continue;
-    const listItem = line.match(/^\s+-\s+(.*)$/);
-    if (listItem && currentListKey) {
-      fm[currentListKey].push(unquoteYaml(listItem[1]));
-      continue;
-    }
-    const kv = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
-    if (!kv) {
-      currentListKey = null;
-      continue;
-    }
-    const key = kv[1];
-    const val = kv[2].trim();
-    if (val === '') {
-      if (!Array.isArray(fm[key])) fm[key] = [];
-      currentListKey = key;
-    } else if (val.startsWith('[') && val.endsWith(']')) {
-      currentListKey = null;
-      fm[key] = val
-        .slice(1, -1)
-        .split(',')
-        .map((x) => unquoteYaml(x))
-        .filter(Boolean);
-    } else {
-      currentListKey = null;
-      fm[key] = unquoteYaml(val);
-    }
-  }
-  return { fm, body };
-}
-
-function classifyPost(relPath) {
-  const norm = relPath.replace(/\\/g, '/');
-  const slug = path.basename(norm, '.md');
-  if (norm.startsWith('linux-tools/')) {
-    let order = 50;
-    if (slug === 'ubuntu-gnome-series-index') order = 0;
-    else if (slug.startsWith('01-')) order = 1;
-    else if (slug.startsWith('02-')) order = 2;
-    else if (slug.startsWith('03-')) order = 3;
-    else if (slug.startsWith('04-')) order = 4;
-    else if (slug.startsWith('05-')) order = 5;
-    else if (slug.startsWith('06-')) order = 6;
-    else if (slug === 'gnome-setup') order = 7;
-    else if (slug === 'vimplus-setup') order = 8;
-    return { seriesKey: 'ubuntu-gnome', order };
-  }
-  if (norm.startsWith('antigravity/')) {
-    if (slug === 'antigravity-advanced-series-index') return { seriesKey: 'antigravity-advanced', order: 0 };
-    const advM = slug.match(/^adv-(\d+)-/);
-    if (advM) return { seriesKey: 'antigravity-advanced', order: parseInt(advM[1], 10) };
-    if (slug === 'antigravity-series-index') return { seriesKey: 'antigravity', order: 0 };
-    const agyM = slug.match(/^(\d+)-/);
-    if (agyM) return { seriesKey: 'antigravity', order: parseInt(agyM[1], 10) };
-    return { seriesKey: 'antigravity', order: 99 };
-  }
-  if (norm.startsWith('ai-tools/harness-engineering/')) {
-    if (slug === 'harness-engineering-series-index') return { seriesKey: 'harness-engineering', order: 0 };
-    const hm = slug.match(/^(\d+)-/);
-    if (hm) return { seriesKey: 'harness-engineering', order: parseInt(hm[1], 10) };
-    return { seriesKey: 'harness-engineering', order: 50 };
-  }
-  if (norm.startsWith('ai-tools/')) {
-    const advOrder = {
-      'claude-code-advanced-series-index': 0,
-      'claude-code-pitfalls-common-mistakes': 1,
-      'claude-code-pitfalls-context-management': 2,
-      'claude-code-pitfalls-claude-md-antipatterns': 3,
-      'claude-code-mindset-prompting': 4,
-      'claude-code-mindset-trust': 5,
-      'claude-code-mindset-daily-sop': 6,
-      'claude-code-real-project-go-backend': 7,
-      'claude-code-real-project-blog-workflow': 8,
-      'claude-code-custom-statusline': 9,
-      'claude-code-hooks-guard-workflow': 10,
-      'what-is-rag': 11,
-    };
-    if (slug in advOrder) return { seriesKey: 'claude-code-advanced', order: advOrder[slug] };
-    if (slug === 'claude-code-series-index') return { seriesKey: 'claude-code', order: 0 };
-    if (slug === 'claude-code-best-practice') return { seriesKey: 'claude-code', order: 1 };
-    if (norm.startsWith('ai-tools/official-docs/')) return { seriesKey: 'claude-code', order: 10 };
-    return { seriesKey: 'claude-code', order: 50 };
-  }
-  return { seriesKey: 'other', order: 99 };
-}
-
-function fitDevtoTitle(rawTitle, maxLen = 128) {
+export function fitDevtoTitle(rawTitle, maxLen = 128) {
   const clean = String(rawTitle || '').trim();
   if (clean.length <= maxLen) return clean;
   // Prefer keeping the main clause before colon if still descriptive
@@ -399,7 +269,7 @@ function buildDevtoTags(fmTags, seriesKey, locale) {
   return tags.slice(0, 4);
 }
 
-function convertBodyForDevto(rawBody, canonicalUrl, locale) {
+export function convertBodyForDevto(rawBody, canonicalUrl, locale) {
   let text = rawBody.replace(/\r\n/g, '\n');
 
   // 1. Strip Hexo excerpt divider
@@ -453,17 +323,6 @@ function convertBodyForDevto(rawBody, canonicalUrl, locale) {
   text = text.replace(/\n{3,}/g, '\n\n').trim();
   const footer = locale.footer(trackedUrl, trackedHomeUrl);
   return text + footer;
-}
-
-function extractInlineImageUrls(markdown) {
-  const urls = new Set();
-  const parts = markdown.split(/(```[\s\S]*?```)/g);
-  for (let i = 0; i < parts.length; i += 2) {
-    for (const m of parts[i].matchAll(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/g)) {
-      urls.add(m[1]);
-    }
-  }
-  return [...urls];
 }
 
 function loadAllPosts(locale) {
@@ -524,7 +383,7 @@ function loadAllPosts(locale) {
   return posts;
 }
 
-function validatePost(post, locale) {
+export function validatePost(post, locale) {
   const errors = [];
   if (!post.title) errors.push('missing title');
   if (post.title.length > 128) errors.push(`title too long (${post.title.length} > 128)`);
@@ -549,37 +408,8 @@ function validatePost(post, locale) {
   return errors;
 }
 
-async function checkUrl200(url) {
-  const tryReq = async (method) => {
-    const res = await fetch(url, {
-      method,
-      redirect: 'follow',
-      headers: { 'User-Agent': USER_AGENT },
-      signal: AbortSignal.timeout(20_000),
-    });
-    return res.status;
-  };
-  let status = await tryReq('HEAD');
-  if (status === 405 || status === 403) status = await tryReq('GET');
-  return status;
-}
-
 async function verifyPostLiveUrls(post) {
-  const urls = [post.canonicalUrl, post.coverUrl, ...post.inlineImages].filter(Boolean);
-  const failures = [];
-  for (const u of urls) {
-    try {
-      const status = await checkUrl200(u);
-      if (status !== 200) failures.push(`${status} ${u}`);
-    } catch (err) {
-      failures.push(`ERR(${err.message}) ${u}`);
-    }
-  }
-  return failures;
-}
-
-function normUrl(u) {
-  return String(u || '').trim().replace(/\/+$/, '').toLowerCase();
+  return verifyPostLiveUrlsShared(post, USER_AGENT);
 }
 
 async function fetchExistingDevtoArticles(apiKey) {
@@ -635,12 +465,6 @@ async function publishToDevto(apiKey, post, published) {
     throw new Error(`Dev.to POST /articles failed (${res.status}): ${text.slice(0, 500)}`);
   }
   return JSON.parse(text);
-}
-
-function appendStepSummary(lines) {
-  const summaryPath = process.env.GITHUB_STEP_SUMMARY;
-  if (!summaryPath) return;
-  fs.appendFileSync(summaryPath, lines.join('\n') + '\n', 'utf8');
 }
 
 async function main() {
@@ -747,7 +571,12 @@ async function main() {
   appendStepSummary(summaryLines);
 }
 
-main().catch((err) => {
-  console.error(`[ERROR] ${err.message}`);
-  process.exit(1);
-});
+const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (IS_MAIN) {
+  main().catch((err) => {
+    console.error(`[ERROR] ${err.message}`);
+    process.exit(1);
+  });
+}
+
+export { LOCALE_CONFIG, buildDevtoTags };

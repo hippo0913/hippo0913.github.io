@@ -19,11 +19,19 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { SITE_ORIGIN } from './lib/locales.mjs';
+import {
+  appendStepSummary,
+  classifyPost,
+  extractInlineImageUrls,
+  parseFrontMatter,
+  verifyPostLiveUrls as verifyPostLiveUrlsShared,
+  walkMarkdown,
+} from './lib/post-adapter.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const JA_POSTS_DIR = path.join(REPO_ROOT, 'source-ja', '_posts');
-const SITE_ORIGIN = 'https://hippo0913.com';
 const JA_BASE = `${SITE_ORIGIN}/ja`;
 const ZENN_USERNAME = 'hippo0913';
 const USER_AGENT = 'hippo-blog-zenn-sync/1.0 (+https://hippo0913.com/ja/)';
@@ -128,122 +136,7 @@ function parseArgs(argv) {
   return opts;
 }
 
-function walkMarkdown(dir) {
-  const out = [];
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) out.push(...walkMarkdown(full));
-    else if (entry.isFile() && entry.name.endsWith('.md')) out.push(full);
-  }
-  return out.sort();
-}
-
-function unquoteYaml(raw) {
-  const s = raw.trim();
-  if (s.length >= 2 && s.startsWith('"') && s.endsWith('"')) {
-    try {
-      return JSON.parse(s);
-    } catch {
-      return s.slice(1, -1);
-    }
-  }
-  if (s.length >= 2 && s.startsWith("'") && s.endsWith("'")) {
-    return s.slice(1, -1).replace(/''/g, "'");
-  }
-  return s;
-}
-
-function parseFrontMatter(content, filePath) {
-  const m = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
-  if (!m) throw new Error(`Missing YAML front-matter in ${filePath}`);
-  const fm = { tags: [], categories: [] };
-  const lines = m[1].split(/\r?\n/);
-  let currentListKey = null;
-
-  for (const line of lines) {
-    if (!line.trim() || line.trim().startsWith('#')) continue;
-    const listItem = line.match(/^\s+-\s+(.*)$/);
-    if (listItem && currentListKey) {
-      fm[currentListKey].push(unquoteYaml(listItem[1]));
-      continue;
-    }
-    const kv = line.match(/^([A-Za-z0-9_-]+):\s*(.*)$/);
-    if (!kv) {
-      currentListKey = null;
-      continue;
-    }
-    const key = kv[1];
-    const val = kv[2].trim();
-    if (val === '') {
-      if (!Array.isArray(fm[key])) fm[key] = [];
-      currentListKey = key;
-    } else if (val.startsWith('[') && val.endsWith(']')) {
-      currentListKey = null;
-      fm[key] = val.slice(1, -1).split(',').map(unquoteYaml).filter(Boolean);
-    } else {
-      currentListKey = null;
-      fm[key] = unquoteYaml(val);
-    }
-  }
-  return { fm, body: m[2] };
-}
-
-function classifyPost(relPath) {
-  const norm = relPath.replace(/\\/g, '/');
-  const slug = path.basename(norm, '.md');
-  if (norm.startsWith('linux-tools/')) {
-    let order = 50;
-    if (slug === 'ubuntu-gnome-series-index') order = 0;
-    else if (slug.startsWith('01-')) order = 1;
-    else if (slug.startsWith('02-')) order = 2;
-    else if (slug.startsWith('03-')) order = 3;
-    else if (slug.startsWith('04-')) order = 4;
-    else if (slug.startsWith('05-')) order = 5;
-    else if (slug.startsWith('06-')) order = 6;
-    else if (slug === 'gnome-setup') order = 7;
-    else if (slug === 'vimplus-setup') order = 8;
-    return { seriesKey: 'ubuntu-gnome', order };
-  }
-  if (norm.startsWith('antigravity/')) {
-    if (slug === 'antigravity-advanced-series-index') return { seriesKey: 'antigravity-advanced', order: 0 };
-    const advM = slug.match(/^adv-(\d+)-/);
-    if (advM) return { seriesKey: 'antigravity-advanced', order: parseInt(advM[1], 10) };
-    if (slug === 'antigravity-series-index') return { seriesKey: 'antigravity', order: 0 };
-    const agyM = slug.match(/^(\d+)-/);
-    if (agyM) return { seriesKey: 'antigravity', order: parseInt(agyM[1], 10) };
-    return { seriesKey: 'antigravity', order: 99 };
-  }
-  if (norm.startsWith('ai-tools/harness-engineering/')) {
-    if (slug === 'harness-engineering-series-index') return { seriesKey: 'harness-engineering', order: 0 };
-    const hm = slug.match(/^(\d+)-/);
-    if (hm) return { seriesKey: 'harness-engineering', order: parseInt(hm[1], 10) };
-    return { seriesKey: 'harness-engineering', order: 50 };
-  }
-  if (norm.startsWith('ai-tools/')) {
-    const advOrder = {
-      'claude-code-advanced-series-index': 0,
-      'claude-code-pitfalls-common-mistakes': 1,
-      'claude-code-pitfalls-context-management': 2,
-      'claude-code-pitfalls-claude-md-antipatterns': 3,
-      'claude-code-mindset-prompting': 4,
-      'claude-code-mindset-trust': 5,
-      'claude-code-mindset-daily-sop': 6,
-      'claude-code-real-project-go-backend': 7,
-      'claude-code-real-project-blog-workflow': 8,
-      'claude-code-custom-statusline': 9,
-      'claude-code-hooks-guard-workflow': 10,
-      'what-is-rag': 11,
-    };
-    if (slug in advOrder) return { seriesKey: 'claude-code-advanced', order: advOrder[slug] };
-    if (slug === 'claude-code-series-index') return { seriesKey: 'claude-code', order: 0 };
-    if (slug === 'claude-code-best-practice') return { seriesKey: 'claude-code', order: 1 };
-    if (norm.startsWith('ai-tools/official-docs/')) return { seriesKey: 'claude-code', order: 10 };
-    return { seriesKey: 'claude-code', order: 50 };
-  }
-  return { seriesKey: 'other', order: 99 };
-}
-
-function buildZennSlug(relPath, seriesKey) {
+export function buildZennSlug(relPath, seriesKey) {
   const base = path.basename(relPath, '.md').toLowerCase().replace(/[^a-z0-9_-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
   const hash = crypto.createHash('sha1').update(relPath).digest('hex').slice(0, 6);
   let slug = base;
@@ -259,13 +152,13 @@ function buildZennSlug(relPath, seriesKey) {
   return slug;
 }
 
-function trimZennTitle(fullTitle) {
+export function trimZennTitle(fullTitle) {
   const chars = [...fullTitle.trim()];
   if (chars.length <= 70) return { title: fullTitle.trim(), truncated: false };
   return { title: `${chars.slice(0, 69).join('')}…`, truncated: true };
 }
 
-function buildZennTopics(fmTags, seriesKey) {
+export function buildZennTopics(fmTags, seriesKey) {
   const topics = [];
   const add = (raw) => {
     const key = raw.trim().toLowerCase();
@@ -279,7 +172,7 @@ function buildZennTopics(fmTags, seriesKey) {
   return topics.slice(0, 5);
 }
 
-function buildZennMarkdown(post, published) {
+export function buildZennMarkdown(post, published) {
   let text = post.rawBody.replace(/\r\n/g, '\n');
 
   // 1. Strip Hexo excerpt divider
@@ -335,17 +228,6 @@ function buildZennMarkdown(post, published) {
   ].join('\n');
 
   return `${fm}\n\n${introLines.join('\n')}\n\n${text}${footer}`;
-}
-
-function extractInlineImageUrls(markdown) {
-  const urls = new Set();
-  const parts = markdown.split(/(```[\s\S]*?```)/g);
-  for (let i = 0; i < parts.length; i += 2) {
-    for (const m of parts[i].matchAll(/!\[[^\]]*\]\((https?:\/\/[^)\s]+)\)/g)) {
-      urls.add(m[1]);
-    }
-  }
-  return [...urls];
 }
 
 function loadAllPosts() {
@@ -408,7 +290,7 @@ function loadAllPosts() {
   return posts;
 }
 
-function validatePost(post) {
+export function validatePost(post) {
   const errors = [];
   if (!/^[a-z0-9_-]{12,50}$/.test(post.zennSlug)) errors.push(`invalid zenn slug: ${post.zennSlug}`);
   if (!post.zennTitle || [...post.zennTitle].length > 70) errors.push(`invalid zenn title len: ${[...post.zennTitle].length}`);
@@ -424,33 +306,8 @@ function validatePost(post) {
   return errors;
 }
 
-async function checkUrl200(url) {
-  const tryReq = async (method) => {
-    const res = await fetch(url, {
-      method,
-      redirect: 'follow',
-      headers: { 'User-Agent': USER_AGENT },
-      signal: AbortSignal.timeout(20_000),
-    });
-    return res.status;
-  };
-  let status = await tryReq('HEAD');
-  if (status === 405 || status === 403) status = await tryReq('GET');
-  return status;
-}
-
 async function verifyPostLiveUrls(post) {
-  const urls = [...new Set([post.canonicalUrl, post.coverUrl, ...post.inlineImages].filter(Boolean))];
-  const failures = [];
-  for (const u of urls) {
-    try {
-      const status = await checkUrl200(u);
-      if (status !== 200) failures.push(`${status} ${u}`);
-    } catch (err) {
-      failures.push(`ERR(${err.message}) ${u}`);
-    }
-  }
-  return failures;
+  return verifyPostLiveUrlsShared(post, USER_AGENT);
 }
 
 async function fetchLiveZennSlugs() {
@@ -547,12 +404,6 @@ function touchBacklogTrigger(targetDir, backlogSlugs) {
 
   const stuckHours = (Date.now() - Date.parse(stuckSinceIso)) / 3_600_000;
   return { stuckSinceIso, stuckHours, touchedArticle };
-}
-
-function appendStepSummary(lines) {
-  const summaryPath = process.env.GITHUB_STEP_SUMMARY;
-  if (!summaryPath) return;
-  fs.appendFileSync(summaryPath, lines.join('\n') + '\n', 'utf8');
 }
 
 async function main() {
@@ -688,7 +539,10 @@ async function main() {
   appendStepSummary(summaryLines);
 }
 
-main().catch((err) => {
-  console.error(`[ERROR] ${err.message}`);
-  process.exit(1);
-});
+const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (IS_MAIN) {
+  main().catch((err) => {
+    console.error(`[ERROR] ${err.message}`);
+    process.exit(1);
+  });
+}

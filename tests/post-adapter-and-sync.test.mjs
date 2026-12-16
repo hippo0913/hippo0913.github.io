@@ -1,0 +1,160 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+import {
+  CHINESE_ONLY_POSTS,
+  LOCALE_DIRS,
+  LOCALE_META,
+  SITE_ORIGIN,
+} from '../tools/lib/locales.mjs';
+import {
+  classifyPost,
+  extractInlineImageUrls,
+  loadSecretFromEnvOrFile,
+  normalizeUrl,
+  parseFrontMatter,
+  unquoteYaml,
+} from '../tools/lib/post-adapter.mjs';
+import {
+  LOCALE_CONFIG,
+  convertBodyForDevto,
+  fitDevtoTitle,
+  validatePost as validateDevtoPost,
+} from '../tools/sync-devto.mjs';
+import { buildQiitaTags, convertBodyForQiita } from '../tools/sync-qiita.mjs';
+import { buildZennMarkdown, buildZennSlug, buildZennTopics, trimZennTitle } from '../tools/sync-zenn.mjs';
+import { computeCanonicalUrl, convertMarkdownForCnblogs } from '../tools/sync-cnblogs.mjs';
+
+test('locales single source of truth exposes all 8 locales and Chinese-only exclusions', () => {
+  assert.equal(SITE_ORIGIN, 'https://hippo0913.com');
+  assert.equal(LOCALE_DIRS.length, 8);
+  assert.equal(LOCALE_META.length, 8);
+  assert.deepEqual(
+    LOCALE_META.map((l) => l.code),
+    ['zh-CN', 'en', 'ja', 'ko', 'zh-TW', 'es', 'fr', 'ru']
+  );
+  assert.equal(
+    CHINESE_ONLY_POSTS.has('linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet.md'),
+    true
+  );
+});
+
+test('post-adapter: parseFrontMatter, unquoteYaml, classifyPost, extractInlineImageUrls, normalizeUrl', () => {
+  assert.equal(unquoteYaml('"hello \\"world\\""'), 'hello "world"');
+  assert.equal(unquoteYaml("'it''s ok'"), "it's ok");
+
+  const sample = [
+    '---',
+    'title: "Test Post"',
+    'date: 2026-12-16 10:00:00',
+    'tags:',
+    '  - Antigravity',
+    '  - "MCP 与工具集成"',
+    'categories: [Antigravity 实战]',
+    '---',
+    'Hello body',
+  ].join('\n');
+  const { fm, body } = parseFrontMatter(sample, 'test.md');
+  assert.equal(fm.title, 'Test Post');
+  assert.deepEqual(fm.tags, ['Antigravity', 'MCP 与工具集成']);
+  assert.deepEqual(fm.categories, ['Antigravity 实战']);
+  assert.equal(body, 'Hello body');
+
+  assert.deepEqual(classifyPost('antigravity/adv-02-hooks.md'), { seriesKey: 'antigravity-advanced', order: 2 });
+  assert.deepEqual(classifyPost('ai-tools/harness-engineering/01-harness.md'), { seriesKey: 'harness-engineering', order: 1 });
+
+  const mdWithCode = [
+    '![real](https://hippo0913.com/img/a.webp)',
+    '```markdown',
+    '![fake-in-code](https://hippo0913.com/img/fake.webp)',
+    '```',
+  ].join('\n');
+  assert.deepEqual(extractInlineImageUrls(mdWithCode), ['https://hippo0913.com/img/a.webp']);
+  assert.equal(normalizeUrl('https://Hippo0913.com/en/test/?utm_source=x#top'), 'https://hippo0913.com/en/test');
+});
+
+test('post-adapter: loadSecretFromEnvOrFile reads quoted entries from custom secrets file', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hippo-secret-test-'));
+  const secFile = path.join(tmpDir, '.env.secrets');
+  fs.writeFileSync(secFile, 'export TEST_BLOG_DUMMY_KEY="dummy_value_123"\n', 'utf8');
+  try {
+    assert.equal(loadSecretFromEnvOrFile('TEST_BLOG_DUMMY_KEY', '', secFile), 'dummy_value_123');
+    assert.equal(loadSecretFromEnvOrFile('NON_EXISTENT_KEY', 'fb', secFile), 'fb');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('sync-devto: converts Hexo note, relative image/link, strips more, and validates cleanly', () => {
+  const raw = [
+    'Intro paragraph.',
+    '',
+    '<!-- more -->',
+    '',
+    '{% note info %}',
+    'Important tip with [local](/en/about/) and ![img](/img/demo.webp)',
+    '{% endnote %}',
+  ].join('\n');
+  const out = convertBodyForDevto(raw, 'https://hippo0913.com/en/2026/12/16/demo/', LOCALE_CONFIG.en);
+  assert.ok(!out.includes('<!-- more -->'));
+  assert.ok(!out.includes('{% note'));
+  assert.ok(out.includes('https://hippo0913.com/en/about/'));
+  assert.ok(out.includes('https://hippo0913.com/img/demo.webp'));
+  assert.ok(out.includes('utm_source=devto'));
+  assert.ok(fitDevtoTitle('A'.repeat(150), 128).length <= 128);
+
+  const errs = validateDevtoPost(
+    {
+      title: 'Demo Title',
+      canonicalUrl: 'https://hippo0913.com/en/2026/12/16/demo/',
+      coverUrl: 'https://hippo0913.com/img/demo.webp',
+      tags: ['ai', 'claude'],
+      bodyMarkdown: out,
+    },
+    LOCALE_CONFIG.en
+  );
+  assert.deepEqual(errs, []);
+});
+
+test('sync-qiita & sync-zenn & sync-cnblogs: produce platform-compliant output without residual Hexo tags', () => {
+  const jaBody = '{% note warning %}\n注意 [link](/ja/about/) ![c](/img/x.webp)\n{% endnote %}';
+  const qiitaOut = convertBodyForQiita(jaBody, 'https://hippo0913.com/ja/2026/12/16/x/', 'https://hippo0913.com/img/x.webp');
+  assert.ok(qiitaOut.includes(':::note warn'));
+  assert.ok(qiitaOut.includes('https://hippo0913.com/ja/about/'));
+  assert.ok(buildQiitaTags(['Claude Code'], 'claude-code').length >= 1);
+
+  const zennSlug = buildZennSlug('antigravity/01-antigravity-overview-and-architecture.md', 'antigravity');
+  assert.match(zennSlug, /^[a-z0-9_-]{12,50}$/);
+  assert.ok([...trimZennTitle('あ'.repeat(90)).title].length <= 70);
+  const zennTopics = buildZennTopics(['Claude Code'], 'claude-code');
+  assert.ok(zennTopics.length >= 1 && zennTopics.length <= 5);
+  const zennMd = buildZennMarkdown(
+    {
+      zennTitle: 'テスト記事',
+      emoji: '🚀',
+      topics: zennTopics,
+      canonicalUrl: 'https://hippo0913.com/ja/2026/12/16/x/',
+      coverUrl: 'https://hippo0913.com/img/x.webp',
+      rawBody: jaBody,
+    },
+    true
+  );
+  assert.ok(zennMd.includes(':::message alert'));
+  assert.ok(!zennMd.includes('{% note'));
+
+  assert.equal(
+    computeCanonicalUrl('2026-12-16 10:00:00', 'ai-tools/demo.md'),
+    'https://hippo0913.com/2026/12/16/ai-tools/demo/'
+  );
+  const cnblogs = convertMarkdownForCnblogs('{% note info %}\n正文 ![图](/img/a.webp)\n{% endnote %}', {
+    title: '测试文章',
+    canonicalUrl: 'https://hippo0913.com/2026/12/16/ai-tools/demo/',
+    cover: '/img/a.webp',
+  });
+  assert.ok(!cnblogs.bodyMarkdown.includes('{% note'));
+  assert.ok(cnblogs.bodyMarkdown.includes('https://hippo0913.com/img/a.webp'));
+  assert.ok(cnblogs.inlineImageUrls.includes('https://hippo0913.com/img/a.webp'));
+});

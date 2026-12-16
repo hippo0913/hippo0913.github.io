@@ -156,7 +156,7 @@ function parsePost(raw) {
   return { fm, body: m[2] };
 }
 
-function lintZhPost(absPath) {
+export function lintZhPost(absPath) {
   const relPath = path.relative(REPO_ROOT, absPath).replace(/\\/g, '/');
   const raw = fs.readFileSync(absPath, 'utf8');
   const { fm, body } = parsePost(raw);
@@ -496,4 +496,7 @@ function main() {
   }
 }
 
-main();
+const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (IS_MAIN) {
+  main();
+}

@@ -114,7 +114,7 @@ function getDispatchToken() {
   ).trim();
 }
 
-function getCstParts(date = new Date()) {
+export function getCstParts(date = new Date()) {
   const fmt = new Intl.DateTimeFormat('en-CA', {
     timeZone: TZ,
     year: 'numeric',
@@ -166,17 +166,17 @@ function releaseLock() {
   }
 }
 
-function isIgnoredTitle(run) {
+export function isIgnoredTitle(run) {
   return /\b(dry[_\s-]?run|skip[_\s-]?notify)\b/i.test(String(run.display_title || run.name || ''));
 }
 
-function detectDevtoRunLang(run) {
+export function detectDevtoRunLang(run) {
   const title = String(run.display_title || run.name || '');
   const m = title.match(/\blang=(en|es|fr)\b/i) || title.match(/\((en|es|fr)\)/i);
   return m ? m[1].toLowerCase() : null;
 }
 
-function pickMissingDevtoSlot(dueSlots, todayActive) {
+export function pickMissingDevtoSlot(dueSlots, todayActive) {
   const activeByLang = {};
   let unknownLangRuns = 0;
   for (const r of todayActive) {

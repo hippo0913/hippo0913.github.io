@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { CHINESE_ONLY_POSTS, LOCALE_DIRS } from './lib/locales.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -25,22 +26,6 @@ const TZ = 'Asia/Shanghai';
 
 const AS_JSON = process.argv.includes('--json');
 const OFFLINE = process.argv.includes('--offline');
-
-const LOCALE_DIRS = [
-  { code: 'zh-CN', dir: 'source/_posts' },
-  { code: 'en', dir: 'source-en/_posts' },
-  { code: 'ja', dir: 'source-ja/_posts' },
-  { code: 'ko', dir: 'source-ko/_posts' },
-  { code: 'zh-TW', dir: 'source-zh-tw/_posts' },
-  { code: 'es', dir: 'source-es/_posts' },
-  { code: 'fr', dir: 'source-fr/_posts' },
-  { code: 'ru', dir: 'source-ru/_posts' },
-];
-
-// Intentionally Chinese-only posts (zh-CN + zh-TW only, excluded from non-Chinese translation parity)
-const CHINESE_ONLY_POSTS = new Set([
-  'linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet.md',
-]);
 
 const CLOUD_WORKFLOWS = [
   { file: 'sync-qiita.yml', label: 'Qiita (JA)', deadlinesCst: [9.25, 20.25] },

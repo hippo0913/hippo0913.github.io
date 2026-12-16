@@ -1,0 +1,53 @@
+name: Tools & Tests CI
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'tools/**'
+      - 'tests/**'
+      - '.githooks/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/tools-ci.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: tools-ci
+  cancel-in-progress: true
+
+jobs:
+  verify-tools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Syntax Check All Tool Scripts
+        run: |
+          for f in tools/*.mjs tools/*.js tools/lib/*.mjs; do
+            node --check "$f"
+          done
+      - name: Run Unit Tests (node --test)
+        run: npm test
+      - name: Validate 4-Platform Sync Formatting
+        run: |
+          node tools/sync-devto.mjs --lang en --validate-all
+          node tools/sync-devto.mjs --lang es --validate-all
+          node tools/sync-devto.mjs --lang fr --validate-all
+          node tools/sync-qiita.mjs --validate-all
+          node tools/sync-zenn.mjs --validate-all
+          node tools/sync-cnblogs.mjs --validate-all
+      - name: Notify Feishu on Tools CI Failure
+        if: failure()
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
+          ALERT_CONTEXT: 工具链单元测试或静态校验失败（tools-ci.yml）
+        run: node tools/notify-feishu-ci-alert.mjs

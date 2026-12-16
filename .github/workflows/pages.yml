@@ -4,6 +4,27 @@ on:
   push:
     branches:
       - master
+    paths-ignore:
+      - 'AGENTS.md'
+      - 'README*.md'
+      - 'tests/**'
+      - '.githooks/**'
+      - '.github/workflows/sync-*.yml'
+      - '.github/workflows/tools-ci.yml'
+      - 'tools/blog-health.mjs'
+      - 'tools/cloud-scheduler.mjs'
+      - 'tools/check-schedule-dedup.mjs'
+      - 'tools/feishu-*.mjs'
+      - 'tools/notify-feishu-*.mjs'
+      - 'tools/send-ops-report.mjs'
+      - 'tools/fetch-cloud-analytics.mjs'
+      - 'tools/update-dashboard-data.mjs'
+      - 'tools/pre-commit-check.mjs'
+      - 'tools/sync-*.mjs'
+      - 'tools/lib/**'
+      - 'tools/optimization-experiments.json'
+      - 'tools/analytics-snapshot.json'
+      - 'tools/analytics-history.json'
   workflow_dispatch:
 
 concurrency:
@@ -48,6 +69,8 @@ jobs:
           cache: "npm"
       - name: Install Dependencies
         run: npm ci --omit=dev
+      - name: Run Unit Tests
+        run: npm test
       - name: Lint Content Quality (Strict)
         run: node tools/lint-content.mjs --strict
       - name: Verify Multilingual Translations
