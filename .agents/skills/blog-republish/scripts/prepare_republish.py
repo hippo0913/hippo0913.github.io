@@ -9,6 +9,47 @@ from pathlib import Path
 
 SITE_URL = "https://hippo0913.com"
 
+COMPANION_KITS = [
+    {
+        "repo": "ubuntu-dev-workstation-kit",
+        "full_name": "hippo0913/ubuntu-dev-workstation-kit",
+        "url": "https://github.com/hippo0913/ubuntu-dev-workstation-kit",
+        "path_token": "/linux-tools/",
+        "summary": "一键 --dry-run / --restore 可回滚配置脚本（Ubuntu GNOME / Vim 9 / tmux）",
+    },
+    {
+        "repo": "agy-multi-session-kit",
+        "full_name": "hippo0913/agy-multi-session-kit",
+        "url": "https://github.com/hippo0913/agy-multi-session-kit",
+        "path_token": "/antigravity/",
+        "summary": "多会话隔离启动器 agyr、MCP 懒加载与 Chrome Tab Group 扩展",
+    },
+    {
+        "repo": "agent-harness-starter",
+        "full_name": "hippo0913/agent-harness-starter",
+        "url": "https://github.com/hippo0913/agent-harness-starter",
+        "path_token": "/ai-tools/",
+        "summary": "0 依赖 Hooks 防逃逸护栏、SHA-256 测试防篡改与 --verify 自检脚本",
+    },
+]
+
+
+def resolve_companion_kit(rel_source: str, slug: str) -> dict | None:
+    norm = "/" + rel_source.replace("\\", "/").lstrip("/")
+    for kit in COMPANION_KITS:
+        if kit["path_token"] in norm:
+            return {
+                "repo": kit["repo"],
+                "full_name": kit["full_name"],
+                "url": kit["url"],
+                "summary": kit["summary"],
+                "utm_urls": {
+                    "zhihu": f"{kit['url']}?utm_source=zhihu&utm_medium=syndication&utm_campaign={slug}",
+                    "juejin": f"{kit['url']}?utm_source=juejin&utm_medium=syndication&utm_campaign={slug}",
+                },
+            }
+    return None
+
 
 def parse_front_matter(text: str) -> tuple[dict, str]:
     match = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n(.*)$", text, re.S)
@@ -149,9 +190,10 @@ def main() -> int:
         "tags": meta.get("tags", []),
         "canonical_url": canonical_url,
         "utm_urls": {
-            "zhihu": f"{canonical_url}?utm_source=zhihu&utm_medium=syndication",
-            "juejin": f"{canonical_url}?utm_source=juejin&utm_medium=syndication",
+            "zhihu": f"{canonical_url}?utm_source=zhihu&utm_medium=syndication&utm_campaign={slug}",
+            "juejin": f"{canonical_url}?utm_source=juejin&utm_medium=syndication&utm_campaign={slug}",
         },
+        "companion_kit": resolve_companion_kit(str(post_path.relative_to(repo_root)), slug),
         "cover_url": cover_url,
         "mermaid_blocks": mermaid_count,
         "has_tables": has_table,

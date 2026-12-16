@@ -181,3 +181,130 @@ export function appendStepSummary(lines) {
   if (!summaryPath) return;
   fs.appendFileSync(summaryPath, `${lines.join('\n')}\n`, 'utf8');
 }
+
+/**
+ * Shared flagship priority order for 4-platform automated syndication
+ * (Dev.to / Qiita / Zenn / Cnblogs). Never removes any post; promotes
+ * proven high-ROI viral hits and OSS Kit-backed deep dives to the front.
+ */
+export const FLAGSHIP_PRIORITY_SLUGS = [
+  '05-vim9-vimplus-frosted-glass-and-performance',
+  '07-vim9-vimplus-troubleshooting-cheatsheet',
+  '01-dark-frosted-glass-and-file-manager-blur',
+  '06-dev-tools-unification-vscode-tmux-delta-fzf-typora',
+  '01-harness-architecture-and-setup-handbook',
+  '02-harness-daily-workflow-and-usage-tutorial',
+  '03-harness-optimization-and-evals-guide',
+  '04-harness-field-notes-pitfalls-and-lessons',
+  'claude-code-harness-engineering',
+  'dual-agent-ssot-agents-md-skills-mcp-architecture',
+  'antigravity-vs-claude-code-selection-and-coexistence',
+  'adv-01-agyr-launcher-isolation-and-notifications',
+  'adv-02-mcp-lazy-proxy-and-chrome-tab-group',
+  'adv-03-project-agent-isolation-hooks-and-readonly-mcp',
+  'adv-05-multi-session-chrome-guard-and-orange-ui-state',
+  'adv-06-stop-hook-quality-gate-and-three-plugin-architecture',
+  'claude-code-hooks-guard-workflow',
+  'claude-code-hooks-practice',
+  'claude-code-faq-troubleshooting-cheatsheet',
+  'antigravity-faq-install-fork-browser-troubleshooting',
+  '14-permissions-sandbox-and-enterprise-governance',
+  '15-python-sdk-and-claude-code-migration',
+  '13-ide-editor-extensions-and-browser-automation',
+  '01-antigravity-overview-and-architecture',
+  '02-agy-cli-daily-workflow',
+  'what-is-rag',
+];
+
+export const COMPANION_KITS = [
+  {
+    key: 'ubuntuKit',
+    repo: 'ubuntu-dev-workstation-kit',
+    fullName: 'hippo0913/ubuntu-dev-workstation-kit',
+    url: 'https://github.com/hippo0913/ubuntu-dev-workstation-kit',
+    series: new Set(['ubuntu-gnome']),
+    pathMatch: /(?:^|\/)linux-tools\//,
+    copy: {
+      'zh-CN': '配套开源仓库（含一键 `--dry-run` / `--restore` 可回滚脚本与 Vim 9 / GNOME 配置）',
+      'zh-TW': '配套開源倉庫（含一鍵 `--dry-run` / `--restore` 可還原腳本與 Vim 9 / GNOME 設定）',
+      en: 'Companion open-source kit (reversible `--dry-run` / `--restore` scripts for Ubuntu GNOME & Vim 9)',
+      ja: '関連オープンソースキット（`--dry-run` / `--restore` 対応の Ubuntu GNOME・Vim 9 設定スクリプト）',
+      es: 'Kit open-source complementario (scripts reversibles `--dry-run` / `--restore` para Ubuntu GNOME y Vim 9)',
+      fr: 'Kit open-source associé (scripts réversibles `--dry-run` / `--restore` pour Ubuntu GNOME et Vim 9)',
+    },
+  },
+  {
+    key: 'agyKit',
+    repo: 'agy-multi-session-kit',
+    fullName: 'hippo0913/agy-multi-session-kit',
+    url: 'https://github.com/hippo0913/agy-multi-session-kit',
+    series: new Set(['antigravity', 'antigravity-advanced']),
+    pathMatch: /(?:^|\/)antigravity\//,
+    copy: {
+      'zh-CN': '配套开源仓库（含 `agyr` 多会话隔离启动器、MCP 懒加载与 Chrome Tab Group 扩展）',
+      'zh-TW': '配套開源倉庫（含 `agyr` 多會話隔離啟動器、MCP 延遲載入與 Chrome Tab Group 擴充）',
+      en: 'Companion open-source kit (`agyr` multi-session launcher, lazy MCP proxy & Chrome Tab Group extension)',
+      ja: '関連オープンソースキット（`agyr` マルチセッション分離ランチャー・遅延 MCP・Chrome Tab Group 拡張）',
+      es: 'Kit open-source complementario (lanzador multisesión `agyr`, proxy MCP lazy y extensión Chrome Tab Group)',
+      fr: 'Kit open-source associé (lanceur multi-session `agyr`, proxy MCP lazy et extension Chrome Tab Group)',
+    },
+  },
+  {
+    key: 'harnessKit',
+    repo: 'agent-harness-starter',
+    fullName: 'hippo0913/agent-harness-starter',
+    url: 'https://github.com/hippo0913/agent-harness-starter',
+    series: new Set(['harness-engineering', 'claude-code', 'claude-code-advanced']),
+    pathMatch: /(?:^|\/)ai-tools\//,
+    copy: {
+      'zh-CN': '配套开源仓库（0 依赖 Hooks 防逃逸护栏、SHA-256 测试防篡改与 `--verify` 自检脚本）',
+      'zh-TW': '配套開源倉庫（0 依賴 Hooks 防逃逸護欄、SHA-256 測試防竄改與 `--verify` 自檢腳本）',
+      en: 'Companion open-source kit (zero-dependency Hooks guardrails, SHA-256 test integrity & `--verify` checks)',
+      ja: '関連オープンソースキット（依存ゼロの Hooks ガードレール・SHA-256 改ざん検知・`--verify` 検証）',
+      es: 'Kit open-source complementario (guardrails de Hooks sin dependencias, integridad SHA-256 y `--verify`)',
+      fr: 'Kit open-source associé (garde-fous Hooks sans dépendance, intégrité SHA-256 et `--verify`)',
+    },
+  },
+];
+
+export function deriveSlugFromUrl(url) {
+  const clean = String(url || '').trim().split(/[?#]/)[0].replace(/\/+$/, '');
+  if (!clean) return '';
+  const seg = clean.split('/').pop() || '';
+  return seg.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 80);
+}
+
+export function buildTrackedUrl(rawUrl, { source, medium = 'syndication', campaign = '' } = {}) {
+  const base = String(rawUrl || '').trim();
+  if (!base || !source) return base;
+  const [withoutHash, hash = ''] = base.split('#');
+  const sep = withoutHash.includes('?') ? '&' : '?';
+  const params = new URLSearchParams();
+  params.set('utm_source', String(source).trim());
+  params.set('utm_medium', String(medium || 'syndication').trim());
+  const cleanCampaign = String(campaign || '').trim();
+  if (cleanCampaign) params.set('utm_campaign', cleanCampaign);
+  return `${withoutHash}${sep}${params.toString()}${hash ? `#${hash}` : ''}`;
+}
+
+export function resolveCompanionKit(seriesKey = '', relPath = '') {
+  const key = String(seriesKey || '').trim();
+  const norm = String(relPath || '').replace(/\\/g, '/');
+  for (const kit of COMPANION_KITS) {
+    if (key && kit.series.has(key)) return kit;
+  }
+  for (const kit of COMPANION_KITS) {
+    if (norm && kit.pathMatch.test(norm)) return kit;
+  }
+  return null;
+}
+
+export function buildCompanionKitNote({ seriesKey = '', relPath = '', locale = 'en', source = '', campaign = '' } = {}) {
+  const kit = resolveCompanionKit(seriesKey, relPath);
+  if (!kit) return '';
+  const label = kit.copy[locale] || kit.copy.en;
+  const href = source
+    ? buildTrackedUrl(kit.url, { source, medium: 'syndication', campaign })
+    : kit.url;
+  return `${label}: [${kit.fullName}](${href})`;
+}

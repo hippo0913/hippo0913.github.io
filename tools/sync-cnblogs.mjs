@@ -22,7 +22,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_ORIGIN } from './lib/locales.mjs';
 import {
+  FLAGSHIP_PRIORITY_SLUGS,
   appendStepSummary as writeJobSummary,
+  buildCompanionKitNote,
+  buildTrackedUrl,
+  deriveSlugFromUrl,
   loadSecretFromEnvOrFile as loadEnvValue,
   normalizeUrl,
   parseFrontMatter as parseFrontMatterShared,
@@ -35,20 +39,6 @@ const ZH_POSTS_DIR = path.join(REPO_ROOT, 'source', '_posts');
 const DEFAULT_METAWEBLOG_URL = 'https://rpc.cnblogs.com/metaweblog/hippo0913';
 const DEFAULT_USERNAME = 'hippo0913';
 const USER_AGENT = 'hippo-blog-cnblogs-sync/1.0 (+https://hippo0913.com/)';
-
-const FLAGSHIP_PRIORITY_SLUGS = [
-  '13-ide-editor-extensions-and-browser-automation',
-  '01-antigravity-overview-and-architecture',
-  '02-agy-cli-daily-workflow',
-  '01-harness-architecture-and-setup-handbook',
-  'antigravity-vs-claude-code-selection-and-coexistence',
-  'antigravity-faq-install-fork-browser-troubleshooting',
-  'claude-code-faq-troubleshooting-cheatsheet',
-  'dual-agent-ssot-agents-md-skills-mcp-architecture',
-  '05-vim9-vimplus-frosted-glass-and-performance',
-  'claude-code-harness-engineering',
-  'what-is-rag',
-];
 
 const SERIES_META = {
   'harness-engineering': { priority: 0, defaultTags: ['AI Agent', 'Harness', 'Claude Code', '工程实践'] },
@@ -152,7 +142,7 @@ function transformLineOutsideInlineCode(line, fn) {
   return parts.join('');
 }
 
-export function convertMarkdownForCnblogs(rawBody, { title, canonicalUrl, cover }) {
+export function convertMarkdownForCnblogs(rawBody, { title, canonicalUrl, cover, slug = '', seriesKey = '', relPath = '' }) {
   const lines = rawBody.replace(/\r\n/g, '\n').split('\n');
   const out = [];
   const inlineImageUrls = new Set();
@@ -245,22 +235,32 @@ export function convertMarkdownForCnblogs(rawBody, { title, canonicalUrl, cover 
     coverUrl = resolveInlineImageUrl(cover.trim());
     headerLines.push(`![${title}](${coverUrl})`, '');
   }
-  const trackedUrl = `${canonicalUrl}?utm_source=cnblogs&utm_medium=syndication`;
-  const trackedHomeUrl = `${SITE_ORIGIN}/?utm_source=cnblogs&utm_medium=syndication`;
+  const campaign = slug || deriveSlugFromUrl(canonicalUrl);
+  const trackedUrl = buildTrackedUrl(canonicalUrl, { source: 'cnblogs', medium: 'syndication', campaign });
+  const trackedHomeUrl = buildTrackedUrl(`${SITE_ORIGIN}/`, { source: 'cnblogs', medium: 'syndication', campaign });
 
   headerLines.push(
     `> 本文首发于 [小河马的博客](${trackedUrl})，完整系列目录与 8 语种版本请访问主站。`,
     '',
   );
 
-  const footer = [
+  const kitNote = buildCompanionKitNote({
+    seriesKey,
+    relPath,
+    locale: 'zh-CN',
+    source: 'cnblogs',
+    campaign,
+  });
+  const footerLines = [
     '',
     '---',
     '',
     `> **持续更新版原文与完整目录**：[${title}](${trackedUrl})`,
     `> 主站持续维护本系列完整脚本配置、高频排坑速查与 8 语种对照，直达入口：[小河马的博客 · 专题导航](${trackedHomeUrl})。`,
-    '',
-  ].join('\n');
+  ];
+  if (kitNote) footerLines.push(`> ${kitNote}`);
+  footerLines.push('');
+  const footer = footerLines.join('\n');
 
   const finalBody = `${headerLines.join('\n')}${bodyCore}${footer}`;
 
@@ -335,6 +335,9 @@ function loadAllPosts() {
       title: data.title,
       canonicalUrl,
       cover: data.cover,
+      slug,
+      seriesKey,
+      relPath,
     });
     posts.push({
       relPath,

@@ -19,8 +19,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_ORIGIN } from './lib/locales.mjs';
 import {
+  FLAGSHIP_PRIORITY_SLUGS,
   appendStepSummary,
+  buildCompanionKitNote,
+  buildTrackedUrl,
   classifyPost,
+  deriveSlugFromUrl,
   extractInlineImageUrls,
   loadSecretFromEnvOrFile,
   normalizeUrl as normUrl,
@@ -123,20 +127,6 @@ const LOCALE_CONFIG = {
     },
   },
 };
-
-const FLAGSHIP_PRIORITY_SLUGS = [
-  '13-ide-editor-extensions-and-browser-automation',
-  '01-antigravity-overview-and-architecture',
-  '02-agy-cli-daily-workflow',
-  '01-harness-architecture-and-setup-handbook',
-  'antigravity-vs-claude-code-selection-and-coexistence',
-  'antigravity-faq-install-fork-browser-troubleshooting',
-  'claude-code-faq-troubleshooting-cheatsheet',
-  'dual-agent-ssot-agents-md-skills-mcp-architecture',
-  '05-vim9-vimplus-frosted-glass-and-performance',
-  'claude-code-harness-engineering',
-  'what-is-rag',
-];
 
 const SERIES_META = {
   'harness-engineering': {
@@ -269,7 +259,7 @@ function buildDevtoTags(fmTags, seriesKey, locale) {
   return tags.slice(0, 4);
 }
 
-export function convertBodyForDevto(rawBody, canonicalUrl, locale) {
+export function convertBodyForDevto(rawBody, canonicalUrl, locale, opts = {}) {
   let text = rawBody.replace(/\r\n/g, '\n');
 
   // 1. Strip Hexo excerpt divider
@@ -290,8 +280,9 @@ export function convertBodyForDevto(rawBody, canonicalUrl, locale) {
     return `\n${quoted.join('\n')}\n`;
   });
 
-  const trackedUrl = `${canonicalUrl}?utm_source=devto&utm_medium=syndication`;
-  const trackedHomeUrl = `${locale.baseUrl}/?utm_source=devto&utm_medium=syndication`;
+  const campaign = opts.slug || deriveSlugFromUrl(canonicalUrl);
+  const trackedUrl = buildTrackedUrl(canonicalUrl, { source: 'devto', medium: 'syndication', campaign });
+  const trackedHomeUrl = buildTrackedUrl(`${locale.baseUrl}/`, { source: 'devto', medium: 'syndication', campaign });
 
   // 3. Convert {% mermaid %}...{% endmermaid %} to fenced mermaid + interactive link
   text = text.replace(/\{%\s*mermaid[^%]*%\}([\s\S]*?)\{%\s*endmermaid\s*%\}/g, (_m, inner) => {
@@ -319,9 +310,17 @@ export function convertBodyForDevto(rawBody, canonicalUrl, locale) {
   }
   text = parts.join('');
 
-  // 5. Collapse excessive blank lines and append attribution footer
+  // 5. Collapse excessive blank lines and append attribution + Value-Ladder footer
   text = text.replace(/\n{3,}/g, '\n\n').trim();
-  const footer = locale.footer(trackedUrl, trackedHomeUrl);
+  const kitNote = buildCompanionKitNote({
+    seriesKey: opts.seriesKey,
+    relPath: opts.relPath,
+    locale: locale.code || 'en',
+    source: 'devto',
+    campaign,
+  });
+  const baseFooter = locale.footer(trackedUrl, trackedHomeUrl);
+  const footer = kitNote ? `${baseFooter.trimEnd()}\n>\n> ${kitNote}\n` : baseFooter;
   return text + footer;
 }
 
@@ -351,10 +350,10 @@ function loadAllPosts(locale) {
     const title = fitDevtoTitle(fm.title, 128);
     const description = String(fm.description || '').trim().slice(0, 160);
     const tags = buildDevtoTags(fm.tags, seriesKey, locale);
-    const bodyMarkdown = convertBodyForDevto(body, canonicalUrl, locale);
+    const slug = path.basename(relNoExt);
+    const bodyMarkdown = convertBodyForDevto(body, canonicalUrl, locale, { slug, seriesKey, relPath });
     const inlineImages = extractInlineImageUrls(bodyMarkdown);
 
-    const slug = path.basename(relNoExt);
     const flagshipIdx = FLAGSHIP_PRIORITY_SLUGS.indexOf(slug);
     posts.push({
       relPath,

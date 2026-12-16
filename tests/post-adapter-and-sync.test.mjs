@@ -11,11 +11,16 @@ import {
   SITE_ORIGIN,
 } from '../tools/lib/locales.mjs';
 import {
+  FLAGSHIP_PRIORITY_SLUGS,
+  buildCompanionKitNote,
+  buildTrackedUrl,
   classifyPost,
+  deriveSlugFromUrl,
   extractInlineImageUrls,
   loadSecretFromEnvOrFile,
   normalizeUrl,
   parseFrontMatter,
+  resolveCompanionKit,
   unquoteYaml,
 } from '../tools/lib/post-adapter.mjs';
 import {
@@ -153,8 +158,74 @@ test('sync-qiita & sync-zenn & sync-cnblogs: produce platform-compliant output w
     title: '测试文章',
     canonicalUrl: 'https://hippo0913.com/2026/12/16/ai-tools/demo/',
     cover: '/img/a.webp',
+    slug: 'demo',
+    seriesKey: 'harness-engineering',
+    relPath: 'ai-tools/harness-engineering/demo.md',
   });
   assert.ok(!cnblogs.bodyMarkdown.includes('{% note'));
   assert.ok(cnblogs.bodyMarkdown.includes('https://hippo0913.com/img/a.webp'));
   assert.ok(cnblogs.inlineImageUrls.includes('https://hippo0913.com/img/a.webp'));
+  assert.ok(cnblogs.bodyMarkdown.includes('utm_source=cnblogs&utm_medium=syndication&utm_campaign=demo'));
+  assert.ok(cnblogs.bodyMarkdown.includes('https://github.com/hippo0913/agent-harness-starter?utm_source=cnblogs&utm_medium=syndication&utm_campaign=demo'));
+});
+
+test('post-adapter: UTM builder, Value-Ladder companion kit mapping, and flagship order', () => {
+  assert.equal(FLAGSHIP_PRIORITY_SLUGS[0], '05-vim9-vimplus-frosted-glass-and-performance');
+  assert.equal(deriveSlugFromUrl('https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/05-vim9/'), '05-vim9');
+  assert.equal(
+    buildTrackedUrl('https://hippo0913.com/en/demo/', { source: 'devto', campaign: 'demo' }),
+    'https://hippo0913.com/en/demo/?utm_source=devto&utm_medium=syndication&utm_campaign=demo'
+  );
+  assert.equal(
+    buildTrackedUrl('https://hippo0913.com/en/demo/?ref=1#sec', { source: 'qiita', campaign: 'demo' }),
+    'https://hippo0913.com/en/demo/?ref=1&utm_source=qiita&utm_medium=syndication&utm_campaign=demo#sec'
+  );
+
+  assert.equal(resolveCompanionKit('ubuntu-gnome', '')?.repo, 'ubuntu-dev-workstation-kit');
+  assert.equal(resolveCompanionKit('antigravity-advanced', '')?.repo, 'agy-multi-session-kit');
+  assert.equal(resolveCompanionKit('harness-engineering', '')?.repo, 'agent-harness-starter');
+  assert.equal(resolveCompanionKit('other', 'misc/hello.md'), null);
+
+  const noteJa = buildCompanionKitNote({
+    seriesKey: 'ubuntu-gnome',
+    locale: 'ja',
+    source: 'qiita',
+    campaign: '05-vim9',
+  });
+  assert.ok(noteJa.includes('hippo0913/ubuntu-dev-workstation-kit'));
+  assert.ok(noteJa.includes('utm_source=qiita&utm_medium=syndication&utm_campaign=05-vim9'));
+
+  const devtoOut = convertBodyForDevto('Body text', 'https://hippo0913.com/en/2026/12/03/linux-tools/05-vim9/', LOCALE_CONFIG.en, {
+    slug: '05-vim9',
+    seriesKey: 'ubuntu-gnome',
+    relPath: 'linux-tools/ubuntu-gnome/05-vim9.md',
+  });
+  assert.ok(devtoOut.includes('utm_source=devto&utm_medium=syndication&utm_campaign=05-vim9'));
+  assert.ok(devtoOut.includes('https://github.com/hippo0913/ubuntu-dev-workstation-kit?utm_source=devto&utm_medium=syndication&utm_campaign=05-vim9'));
+
+  const qiitaOut = convertBodyForQiita('本文', 'https://hippo0913.com/ja/2026/12/03/antigravity/adv-01/', '', {
+    slug: 'adv-01',
+    seriesKey: 'antigravity-advanced',
+    relPath: 'antigravity/adv-01.md',
+  });
+  assert.ok(qiitaOut.includes('utm_source=qiita&utm_medium=syndication&utm_campaign=adv-01'));
+  assert.ok(qiitaOut.includes('https://github.com/hippo0913/agy-multi-session-kit?utm_source=qiita&utm_medium=syndication&utm_campaign=adv-01'));
+
+  const zennMd = buildZennMarkdown(
+    {
+      rawSlug: '01-harness',
+      seriesKey: 'harness-engineering',
+      relPath: 'ai-tools/harness-engineering/01-harness.md',
+      zennTitle: 'テスト',
+      emoji: '⚙️',
+      topics: ['ai'],
+      canonicalUrl: 'https://hippo0913.com/ja/2026/12/10/ai-tools/harness-engineering/01-harness/',
+      coverUrl: '',
+      rawBody: '本文',
+    },
+    true
+  );
+  assert.ok(zennMd.includes('8 言語アーカイブ'));
+  assert.ok(zennMd.includes('utm_source=zenn&utm_medium=syndication&utm_campaign=01-harness'));
+  assert.ok(zennMd.includes('https://github.com/hippo0913/agent-harness-starter?utm_source=zenn&utm_medium=syndication&utm_campaign=01-harness'));
 });

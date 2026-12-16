@@ -21,8 +21,12 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { SITE_ORIGIN } from './lib/locales.mjs';
 import {
+  FLAGSHIP_PRIORITY_SLUGS,
   appendStepSummary,
+  buildCompanionKitNote,
+  buildTrackedUrl,
   classifyPost,
+  deriveSlugFromUrl,
   extractInlineImageUrls,
   parseFrontMatter,
   verifyPostLiveUrls as verifyPostLiveUrlsShared,
@@ -35,20 +39,6 @@ const JA_POSTS_DIR = path.join(REPO_ROOT, 'source-ja', '_posts');
 const JA_BASE = `${SITE_ORIGIN}/ja`;
 const ZENN_USERNAME = 'hippo0913';
 const USER_AGENT = 'hippo-blog-zenn-sync/1.0 (+https://hippo0913.com/ja/)';
-
-const FLAGSHIP_PRIORITY_SLUGS = [
-  '13-ide-editor-extensions-and-browser-automation',
-  '01-antigravity-overview-and-architecture',
-  '02-agy-cli-daily-workflow',
-  '01-harness-architecture-and-setup-handbook',
-  'antigravity-vs-claude-code-selection-and-coexistence',
-  'antigravity-faq-install-fork-browser-troubleshooting',
-  'claude-code-faq-troubleshooting-cheatsheet',
-  'dual-agent-ssot-agents-md-skills-mcp-architecture',
-  '05-vim9-vimplus-frosted-glass-and-performance',
-  'claude-code-harness-engineering',
-  'what-is-rag',
-];
 
 const SERIES_META = {
   'harness-engineering': {
@@ -200,8 +190,9 @@ export function buildZennMarkdown(post, published) {
   }
   text = parts.join('').replace(/\n{3,}/g, '\n\n').trim();
 
-  const trackedUrl = `${post.canonicalUrl}?utm_source=zenn&utm_medium=syndication`;
-  const trackedHomeUrl = `${JA_BASE}/?utm_source=zenn&utm_medium=syndication`;
+  const campaign = post.rawSlug || deriveSlugFromUrl(post.canonicalUrl);
+  const trackedUrl = buildTrackedUrl(post.canonicalUrl, { source: 'zenn', medium: 'syndication', campaign });
+  const trackedHomeUrl = buildTrackedUrl(`${JA_BASE}/`, { source: 'zenn', medium: 'syndication', campaign });
 
   const introLines = [
     ':::message',
@@ -215,7 +206,21 @@ export function buildZennMarkdown(post, published) {
     introLines.push('', `![](${post.coverUrl})`);
   }
 
-  const footer = `\n\n---\n\n元記事：[Hippo's Tech Blog](${trackedUrl})（7 言語アーカイブ：[hippo0913.com/ja/](${trackedHomeUrl})）\n`;
+  const kitNote = buildCompanionKitNote({
+    seriesKey: post.seriesKey,
+    relPath: post.relPath,
+    locale: 'ja',
+    source: 'zenn',
+    campaign,
+  });
+  const footerLines = [
+    '',
+    '---',
+    '',
+    `元記事（最新版・設定早見表）：[Hippo's Tech Blog](${trackedUrl})（8 言語アーカイブ：[hippo0913.com/ja/](${trackedHomeUrl})）`,
+  ];
+  if (kitNote) footerLines.push('', kitNote);
+  const footer = `\n${footerLines.join('\n')}\n`;
   const topicsYaml = `[${post.topics.map((t) => JSON.stringify(t)).join(', ')}]`;
   const fm = [
     '---',
@@ -262,6 +267,7 @@ function loadAllPosts() {
     const flagshipIdx = FLAGSHIP_PRIORITY_SLUGS.indexOf(rawSlug);
     const post = {
       relPath,
+      rawSlug,
       zennSlug,
       date: dateStr,
       seriesKey,

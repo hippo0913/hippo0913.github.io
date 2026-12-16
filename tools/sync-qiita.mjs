@@ -21,8 +21,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE_ORIGIN } from './lib/locales.mjs';
 import {
+  FLAGSHIP_PRIORITY_SLUGS,
   appendStepSummary,
+  buildCompanionKitNote,
+  buildTrackedUrl,
   classifyPost,
+  deriveSlugFromUrl,
   extractInlineImageUrls,
   loadSecretFromEnvOrFile,
   parseFrontMatter,
@@ -36,20 +40,6 @@ const JA_POSTS_DIR = path.join(REPO_ROOT, 'source-ja', '_posts');
 const JA_BASE = `${SITE_ORIGIN}/ja`;
 const QIITA_API = 'https://qiita.com/api/v2';
 const USER_AGENT = 'hippo-blog-qiita-sync/1.0 (+https://hippo0913.com/ja/)';
-
-const FLAGSHIP_PRIORITY_SLUGS = [
-  '13-ide-editor-extensions-and-browser-automation',
-  '01-antigravity-overview-and-architecture',
-  '02-agy-cli-daily-workflow',
-  '01-harness-architecture-and-setup-handbook',
-  'antigravity-vs-claude-code-selection-and-coexistence',
-  'antigravity-faq-install-fork-browser-troubleshooting',
-  'claude-code-faq-troubleshooting-cheatsheet',
-  'dual-agent-ssot-agents-md-skills-mcp-architecture',
-  '05-vim9-vimplus-frosted-glass-and-performance',
-  'claude-code-harness-engineering',
-  'what-is-rag',
-];
 
 const SERIES_META = {
   'harness-engineering': {
@@ -154,7 +144,7 @@ export function buildQiitaTags(fmTags, seriesKey) {
   return tags.slice(0, 5);
 }
 
-export function convertBodyForQiita(rawBody, canonicalUrl, coverUrl) {
+export function convertBodyForQiita(rawBody, canonicalUrl, coverUrl, opts = {}) {
   let text = rawBody.replace(/\r\n/g, '\n');
 
   // 1. Strip Hexo excerpt divider
@@ -183,19 +173,34 @@ export function convertBodyForQiita(rawBody, canonicalUrl, coverUrl) {
   text = parts.join('');
   text = text.replace(/\n{3,}/g, '\n\n').trim();
 
-  const trackedUrl = `${canonicalUrl}?utm_source=qiita&utm_medium=syndication`;
-  const trackedHomeUrl = `${JA_BASE}/?utm_source=qiita&utm_medium=syndication`;
+  const campaign = opts.slug || deriveSlugFromUrl(canonicalUrl);
+  const trackedUrl = buildTrackedUrl(canonicalUrl, { source: 'qiita', medium: 'syndication', campaign });
+  const trackedHomeUrl = buildTrackedUrl(`${JA_BASE}/`, { source: 'qiita', medium: 'syndication', campaign });
 
   const headerLines = [
     `:::note info`,
-    `この記事は筆者の技術ブログ [Hippo's Tech Blog](${trackedUrl}) の日本語版クロスポストです。全シリーズの最新アップデートはオリジナルブログで公開しています。`,
+    `この記事は筆者の技術ブログ [Hippo's Tech Blog](${trackedUrl}) の日本語版クロスポストです。全シリーズの最新アップデート・トラブルシューティング早見表はオリジナルブログで公開しています。`,
     `:::`,
   ];
   if (coverUrl) {
     headerLines.push('', `![cover](${coverUrl})`);
   }
 
-  const footer = `\n\n---\n\n元記事：[Hippo's Tech Blog](${trackedUrl})（日本語・英語・中国語ほか 8 言語アーカイブ：[hippo0913.com/ja/](${trackedHomeUrl})）\n`;
+  const kitNote = buildCompanionKitNote({
+    seriesKey: opts.seriesKey,
+    relPath: opts.relPath,
+    locale: 'ja',
+    source: 'qiita',
+    campaign,
+  });
+  const footerLines = [
+    '',
+    '---',
+    '',
+    `元記事（最新版・設定早見表）：[Hippo's Tech Blog](${trackedUrl})（日本語・英語・中国語ほか 8 言語アーカイブ：[hippo0913.com/ja/](${trackedHomeUrl})）`,
+  ];
+  if (kitNote) footerLines.push('', kitNote);
+  const footer = `\n${footerLines.join('\n')}\n`;
   return `${headerLines.join('\n')}\n\n${text}${footer}`;
 }
 
@@ -223,10 +228,10 @@ function loadAllPosts() {
     const { seriesKey, order } = classifyPost(relPath);
     const title = String(fm.title || '').trim();
     const tags = buildQiitaTags(fm.tags, seriesKey);
-    const bodyMarkdown = convertBodyForQiita(body, canonicalUrl, coverUrl);
+    const slug = path.basename(relNoExt);
+    const bodyMarkdown = convertBodyForQiita(body, canonicalUrl, coverUrl, { slug, seriesKey, relPath });
     const inlineImages = extractInlineImageUrls(bodyMarkdown);
 
-    const slug = path.basename(relNoExt);
     const flagshipIdx = FLAGSHIP_PRIORITY_SLUGS.indexOf(slug);
     posts.push({
       relPath,
