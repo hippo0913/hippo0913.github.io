@@ -1,14 +1,14 @@
 ---
 title: Ubuntu vimplus 설치 및 설정 가이드
 date: 2026-04-01 15:30:00
-updated: 2026-12-04 10:20:00
+updated: 2026-12-16 18:10:00
 tags:
   - Linux 환경
 categories:
   - Linux 도구
 series: ubuntu-gnome
 series_index: 6
-description: "Ubuntu에서 비침습적으로 vimplus를 개조해 모던 Vim 9 터미널 개발 환경을 구축하는 가이드입니다. YCM 대신 coc.nvim + clangd를 도입해 자동 완성/정의 이동/호버 문서/심볼 이름 변경과 glow + 브라우저 듀얼 모드 Markdown 미리보기를 한 번에 구성합니다."
+description: "Ubuntu 비침습 vimplus Vim 9 환경 구축: coc.nvim + clangd로 YCM 대체, 자동 완성·점프와 glow Markdown 미리보기 설정."
 cover: /img/covers/linux-tools.webp
 ---
 
@@ -52,9 +52,15 @@ sudo apt install -y nodejs
 # 3. yarn (markdown-preview.nvim 빌드에 필요)
 sudo npm install -g yarn
 
-# 4. glow (터미널에서 Markdown 직접 렌더링)
-sudo snap install glow
+# 4. glow v3.1.0 (공식 정적 바이너리를 ~/.local/bin에 설치해 Snap 샌드박스 권한 제한 회피)
+mkdir -p ~/.local/bin /tmp/glow-dl
+curl -fsSL https://github.com/charmbracelet/glow/releases/download/v3.1.0/glow_3.1.0_Linux_x86_64.tar.gz \
+  | tar -xz -C /tmp/glow-dl
+install -m 755 "$(find /tmp/glow-dl -type f -name glow | head -n 1)" ~/.local/bin/glow
+rm -rf /tmp/glow-dl
 ```
+
+> **왜 `sudo snap install glow`를 사용하지 않나요?** Snap 버전 `glow`는 샌드박스 제한으로 인해 점(`.`)으로 시작하는 숨김 디렉터리(예: `~/.config/`, `.agents/`)와 `/tmp` 아래 임시 파일을 읽지 못하며, 헤드리스 서버나 컨테이너에서는 설치 자체가 되지 않는 경우가 많습니다. 공식 정적 바이너리를 `~/.local/bin/glow`에 배치하는 방식(`~/.local/bin`이 `PATH` 앞쪽에 있도록 확인)이 가장 안정적입니다.
 
 핵심 의존성별 역할은 다음과 같습니다.
 
@@ -64,7 +70,7 @@ sudo snap install glow
 | `universal-ctags` / `ack-grep` | 각각 `Tagbar` 심볼 아웃라인과 `LeaderF` 전체 검색을 구동 |
 | `nodejs` + `yarn` | `coc.nvim` 비동기 LSP 프로세스 실행 및 `markdown-preview.nvim` 빌드에 사용 |
 | `clangd` | C/C++ 언어 서버. 자동 완성, 정의로 이동, 참조 조회, 실시간 진단 제공 |
-| `glow` | 경량 터미널 Markdown 렌더러. 독립 창 또는 Vim 내장 터미널 분할 창에서 문서 열람 지원 |
+| `glow` | 경량 터미널 Markdown 렌더러(v3.1.0 정적 바이너리), 독립 창 또는 Vim 내장 터미널 분할 창에서 문서 열람 지원 |
 
 설치를 마친 뒤 버전을 확인합니다.
 
@@ -101,9 +107,10 @@ cd ~/.vimplus
 " 무겁고 컴파일이 까다로운 YouCompleteMe를 비활성화하고 coc.nvim + clangd로 대체
 UnPlug 'ycm-core/YouCompleteMe'
 
-" 현대 LSP 클라이언트 및 브라우저 Markdown 실시간 미리보기
+" 모던 LSP 클라이언트, 브라우저 미리보기 및 Markdown 인라인 구문 숨김(파일 타입별 지연 로딩)
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && yarn install' }
+Plug 'preservim/vim-markdown', { 'for': 'markdown' }
 ```
 
 ### 3.3 플러그인 일괄 설치
@@ -171,17 +178,93 @@ autocmd VimEnter * nmap <silent> gi <Plug>(coc-implementation)
 autocmd VimEnter * nmap <silent> gr <Plug>(coc-references)
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 2. Markdown 듀얼 모드 미리보기 (브라우저 실시간 동기화 + glow 터미널 렌더링)
+" 2. Markdown 미리보기 (브라우저 실시간 동기화 + glow 분할 창/독립 창 + 인라인 구문 숨김)
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " <F7> 브라우저 실시간 미리보기 시작, <F8> 중지
 nmap <silent> <F7> <Plug>MarkdownPreview
 nmap <silent> <F8> <Plug>MarkdownPreviewStop
 
-" Markdown 파일에서만 활성화되는 glow 터미널 미리보기 (기본 leader는 쉼표 ,)
-" ,mp: 별도 Terminator 창을 띄워 읽기 / ,mv: Vim 9 내장 :terminal 분할 창으로 미리보기
-autocmd FileType markdown nnoremap <buffer> <leader>mp :silent !terminator -x 'cd %:h && glow %:t'<CR>
-autocmd FileType markdown nnoremap <buffer> <leader>mv :terminal glow %:p<CR>A
+" vim-markdown: 기본 접기 비활성화, 구문 기호 기본 숨김, 커서가 해당 줄로 이동하면 원본 자동 전개
+let g:vim_markdown_folding_disabled = 1
+let g:vim_markdown_conceal = 2
+let g:vim_markdown_conceal_code_blocks = 1
+let g:vim_markdown_math = 1
+let g:vim_markdown_frontmatter = 1
+let g:vim_markdown_strikethrough = 1
+
+function! s:ResolveGlowBin() abort
+  let l:local_glow = expand('~/.local/bin/glow')
+  return executable(l:local_glow) ? l:local_glow : exepath('glow')
+endfunction
+
+function! s:ToggleGlowPreview() abort
+  for l:w in range(1, winnr('$'))
+    if getbufvar(winbufnr(l:w), 'is_glow_preview', 0)
+      execute 'silent! bwipeout! ' . winbufnr(l:w)
+      return
+    endif
+  endfor
+
+  let l:glow = s:ResolveGlowBin()
+  let l:file = expand('%:p')
+  if empty(l:glow) || empty(l:file) || !filereadable(l:file)
+    echohl WarningMsg | echom '[Markdown] 먼저 ~/.local/bin/glow를 설치하고 현재 파일을 저장하세요' | echohl None
+    return
+  endif
+  if &modified | silent! update | endif
+
+  let l:buf = term_start([l:glow, '-s', 'dark', '-p', l:file], {
+        \ 'term_finish': 'close',
+        \ 'term_name': 'Glow: ' . expand('%:t'),
+        \ 'vertical': (&columns >= 120 ? 1 : 0),
+        \ 'env': {'PAGER': 'less -R', 'LESS': '-R'},
+        \ })
+  if l:buf > 0
+    call setbufvar(l:buf, 'is_glow_preview', 1)
+    execute 'tnoremap <buffer> <silent> ' . g:mapleader . 'mv <C-w>:bwipeout!<CR>'
+  endif
+endfunction
+
+function! s:OpenGlowTerminator() abort
+  let l:glow = s:ResolveGlowBin()
+  let l:file = expand('%:p')
+  if !executable('terminator') || empty($DISPLAY) || empty(l:glow) || !filereadable(l:file)
+    echohl WarningMsg | echom '[Markdown] Terminator 데스크톱 환경이 없거나 파일이 저장되지 않았습니다. ,mv 분할 미리보기를 사용하세요' | echohl None
+    return
+  endif
+  if &modified | silent! update | endif
+  call job_start(['terminator', '-x', l:glow, '-s', 'dark', '-p', l:file], {
+        \ 'env': {'PAGER': 'less -R', 'LESS': '-R'},
+        \ })
+endfunction
+
+function! s:ToggleMarkdownConceal() abort
+  if &l:conceallevel > 0
+    setlocal conceallevel=0
+    echo '[Markdown] 원본 소스 모드 (conceallevel=0)'
+  else
+    setlocal conceallevel=2 concealcursor=
+    echo '[Markdown] 구문 숨김 모드 (conceallevel=2, 커서가 위치한 줄 자동 전개)'
+  endif
+endfunction
+
+augroup MarkdownPreview
+  autocmd!
+  autocmd FileType markdown setlocal conceallevel=2 concealcursor=
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mv :call <SID>ToggleGlowPreview()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mv <Esc>:call <SID>ToggleGlowPreview()<CR>
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mp :call <SID>OpenGlowTerminator()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mp <Esc>:call <SID>OpenGlowTerminator()<CR>
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mc :call <SID>ToggleMarkdownConceal()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mc <Esc>:call <SID>ToggleMarkdownConceal()<CR>
+augroup END
 ```
+
+위 두 함수는 한 줄짜리 단순 매핑을 쓸 때 가장 흔히 겪는 두 가지 함정을 피해 가도록 설계했습니다.
+- **`,mv`에 `:terminal glow %:p` 대신 `term_start`를 쓰는 이유**: `-p`와 `PAGER=less -R`을 지정하지 않으면 `glow`가 출력 직후 분할 창을 닫아 버리거나 읽기 전용 버퍼에서 `E21` 오류가 발생합니다. `ToggleGlowPreview()`로 감싸 두면 넓은 화면에서는 세로 분할, 좁은 화면에서는 가로 분할로 자동 열리고 `,mv`를 한 번 더 누르면 그 자리에서 바로 닫힙니다.
+- **`,mp`에서 `terminator -x`를 인자 배열로 호출하는 이유**: `terminator -x 'cd %:h && glow %:t'`처럼 문자열로 넘기면 `terminator`가 전체를 하나의 실행 파일 이름으로 해석해 오류가 납니다. `job_start(['terminator', '-x', l:glow, '-s', 'dark', '-p', l:file], ...)`처럼 인자 배열로 넘겨야 파싱 실패를 방지할 수 있습니다.
+
+Vim에서 로컬 스크린샷이 포함된 문서를 자주 작성한다면 [hippo0913/dotfiles](https://github.com/hippo0913/dotfiles)의 `.vimrc.custom.config`에서 바로 가져다 쓸 수 있는 확장 매핑 두 세트도 준비되어 있습니다. `gx` / `,mo`는 커서가 위치한 줄의 인라인 이미지, 로컬 `file://` 경로 또는 웹 링크를 즉시 열어 주며, `,mb`는 상대 이미지 경로를 자동 보정한 뒤 Typora를 우선 실행해 텍스트와 이미지를 함께 미리 봅니다(데스크톱 환경이 없으면 자동으로 `,mv`로 폴백됩니다).
 
 ### 4.2 `~/.vim/coc-settings.json` 및 `coc-clangd` 초기화
 
@@ -240,7 +323,9 @@ Terminator / GNOME Terminal 환경 설정에서 해당 Nerd Font를 선택한 �
 | 이름 변경 및 빠른 수정 | `,rn` / `,qf` | 파일 간 안전한 심볼 이름 변경 / 진단 빠른 수정(Quickfix) 제안 표시 |
 | 심볼 아웃라인 | `,t` | 오른쪽에 `Tagbar` 함수/구조체 아웃라인 토글 |
 | 브라우저 Markdown 미리보기 | `<F7>` / `<F8>` | 브라우저 실시간 동기화 미리보기 시작 및 중지 |
-| 터미널 Markdown 미리보기 | `,mp` / `,mv` | 독립 터미널 창 또는 Vim 9 `:terminal` 분할 창에서 `glow`로 렌더링 |
+| 터미널 Markdown 미리보기 | `,mv` / `,mp` | `,mv` 같은 키로 Vim 내장 `glow -p` 분할 창 토글, `,mp`로 독립 Terminator 창 실행 |
+| 인라인 구문 숨김 전환 | `,mc` | `conceallevel=2`(구문 기호 숨김, 커서 줄 자동 전개)와 원본 소스 모드 간 전환 |
+| 스크린샷 열기 및 문서 전체 미리보기(선택 확장) | `gx` / `,mo` / `,mb` | dotfiles 확장 매핑 재사용 시 인라인 이미지/링크 바로 열기 또는 Typora 전체 미리보기 실행 |
 | LSP 상태 점검 | `:CocInfo` | `clangd` 서비스 상태가 `running`으로 표시됨 |
 
 Python, JSON, Shell 또는 프론트엔드 언어 지원을 확장하고 싶다면 해당 확장만 바로 설치하면 됩니다.

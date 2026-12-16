@@ -1,14 +1,14 @@
 ---
 title: "Guía de instalación y configuración de vimplus en Ubuntu"
 date: 2026-04-01 15:30:00
-updated: 2026-12-04 10:20:00
+updated: 2026-12-16 18:10:00
 tags:
   - Entorno Linux
 categories:
   - Herramientas Linux
 series: ubuntu-gnome
 series_index: 6
-description: "Cómo transformar vimplus de forma no invasiva en Ubuntu para montar un entorno moderno de desarrollo en terminal con Vim 9: sustituye YCM por coc.nvim + clangd, configura autocompletado, navegación, documentación flotante, renombrado y vista previa dual de Markdown con glow y navegador."
+description: "Instala y configura vimplus en Ubuntu con Vim 9: sustituye YCM por coc.nvim + clangd, autocompletado LSP y vista previa de Markdown con glow."
 cover: /img/covers/linux-tools.webp
 ---
 
@@ -52,9 +52,15 @@ sudo apt install -y nodejs
 # 3. yarn (necesario para compilar markdown-preview.nvim)
 sudo npm install -g yarn
 
-# 4. glow (renderizado directo de Markdown en el terminal)
-sudo snap install glow
+# 4. glow v3.1.0 (binario estático oficial en ~/.local/bin para evitar las restricciones del sandbox de Snap)
+mkdir -p ~/.local/bin /tmp/glow-dl
+curl -fsSL https://github.com/charmbracelet/glow/releases/download/v3.1.0/glow_3.1.0_Linux_x86_64.tar.gz \
+  | tar -xz -C /tmp/glow-dl
+install -m 755 "$(find /tmp/glow-dl -type f -name glow | head -n 1)" ~/.local/bin/glow
+rm -rf /tmp/glow-dl
 ```
+
+> **¿Por qué no usar `sudo snap install glow`?** La versión Snap de `glow` está limitada por su sandbox: no puede leer directorios ocultos que comienzan con punto (como `~/.config/` o `.agents/`) ni archivos temporales en `/tmp`, y a menudo ni siquiera se puede instalar en servidores sin entorno gráfico (headless) o contenedores. Instalar el binario estático oficial en `~/.local/bin/glow` (asegurándote de que `~/.local/bin` esté al principio de `PATH`) es la opción más limpia y fiable.
 
 Resumen rápido del propósito de cada componente principal:
 
@@ -64,7 +70,7 @@ Resumen rápido del propósito de cada componente principal:
 | `universal-ctags` / `ack-grep` | Impulsan el esquema de símbolos de `Tagbar` y la búsqueda global de `LeaderF` respectivamente |
 | `nodejs` + `yarn` | Ejecutan el proceso LSP asíncrono de `coc.nvim` y compilan `markdown-preview.nvim` |
 | `clangd` | Servidor de lenguaje C/C++ para autocompletado, salto a definición, búsqueda de referencias y diagnósticos en tiempo real |
-| `glow` | Renderizador ligero de Markdown para terminal, compatible con ventana independiente o panel dividido con la terminal integrada de Vim |
+| `glow` | Renderizador ligero de Markdown para terminal (binario estático v3.1.0), compatible con ventana independiente o panel dividido en la terminal integrada de Vim |
 
 Una vez instalado, verifica las versiones:
 
@@ -101,9 +107,10 @@ Abre `~/.vimrc.custom.plugins`, desactiva el YCM original y añade `coc.nvim` ju
 " Desactivar YouCompleteMe (pesado y difícil de compilar) y delegar en coc.nvim + clangd
 UnPlug 'ycm-core/YouCompleteMe'
 
-" Cliente LSP moderno y vista previa de Markdown en tiempo real en el navegador
+" Cliente LSP moderno, vista previa en navegador y ocultación de sintaxis Markdown en línea (carga diferida por tipo de archivo)
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && yarn install' }
+Plug 'preservim/vim-markdown', { 'for': 'markdown' }
 ```
 
 ### 3.3 Instalar todos los plugins en lote
@@ -171,17 +178,93 @@ autocmd VimEnter * nmap <silent> gi <Plug>(coc-implementation)
 autocmd VimEnter * nmap <silent> gr <Plug>(coc-references)
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 2. Vista previa dual de Markdown (sincronización en navegador + renderizado en terminal con glow)
+" 2. Vista previa de Markdown (navegador en tiempo real + panel/ventana con glow + ocultación de sintaxis en línea)
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " <F7> inicia la vista previa en tiempo real en el navegador; <F8> la detiene
 nmap <silent> <F7> <Plug>MarkdownPreview
 nmap <silent> <F8> <Plug>MarkdownPreviewStop
 
-" Vista previa en terminal con glow activa solo en archivos Markdown (leader predeterminado: coma ,)
-" ,mp: abrir ventana independiente de Terminator para lectura; ,mv: vista previa dividida en :terminal integrado de Vim 9
-autocmd FileType markdown nnoremap <buffer> <leader>mp :silent !terminator -x 'cd %:h && glow %:t'<CR>
-autocmd FileType markdown nnoremap <buffer> <leader>mv :terminal glow %:p<CR>A
+" vim-markdown: desactivar plegado predeterminado, ocultar símbolos de sintaxis y desplegar la línea bajo el cursor
+let g:vim_markdown_folding_disabled = 1
+let g:vim_markdown_conceal = 2
+let g:vim_markdown_conceal_code_blocks = 1
+let g:vim_markdown_math = 1
+let g:vim_markdown_frontmatter = 1
+let g:vim_markdown_strikethrough = 1
+
+function! s:ResolveGlowBin() abort
+  let l:local_glow = expand('~/.local/bin/glow')
+  return executable(l:local_glow) ? l:local_glow : exepath('glow')
+endfunction
+
+function! s:ToggleGlowPreview() abort
+  for l:w in range(1, winnr('$'))
+    if getbufvar(winbufnr(l:w), 'is_glow_preview', 0)
+      execute 'silent! bwipeout! ' . winbufnr(l:w)
+      return
+    endif
+  endfor
+
+  let l:glow = s:ResolveGlowBin()
+  let l:file = expand('%:p')
+  if empty(l:glow) || empty(l:file) || !filereadable(l:file)
+    echohl WarningMsg | echom '[Markdown] Instala ~/.local/bin/glow y guarda el archivo actual primero' | echohl None
+    return
+  endif
+  if &modified | silent! update | endif
+
+  let l:buf = term_start([l:glow, '-s', 'dark', '-p', l:file], {
+        \ 'term_finish': 'close',
+        \ 'term_name': 'Glow: ' . expand('%:t'),
+        \ 'vertical': (&columns >= 120 ? 1 : 0),
+        \ 'env': {'PAGER': 'less -R', 'LESS': '-R'},
+        \ })
+  if l:buf > 0
+    call setbufvar(l:buf, 'is_glow_preview', 1)
+    execute 'tnoremap <buffer> <silent> ' . g:mapleader . 'mv <C-w>:bwipeout!<CR>'
+  endif
+endfunction
+
+function! s:OpenGlowTerminator() abort
+  let l:glow = s:ResolveGlowBin()
+  let l:file = expand('%:p')
+  if !executable('terminator') || empty($DISPLAY) || empty(l:glow) || !filereadable(l:file)
+    echohl WarningMsg | echom '[Markdown] Sin escritorio con Terminator o archivo sin guardar; usa ,mv para vista dividida' | echohl None
+    return
+  endif
+  if &modified | silent! update | endif
+  call job_start(['terminator', '-x', l:glow, '-s', 'dark', '-p', l:file], {
+        \ 'env': {'PAGER': 'less -R', 'LESS': '-R'},
+        \ })
+endfunction
+
+function! s:ToggleMarkdownConceal() abort
+  if &l:conceallevel > 0
+    setlocal conceallevel=0
+    echo '[Markdown] Modo código fuente (conceallevel=0)'
+  else
+    setlocal conceallevel=2 concealcursor=
+    echo '[Markdown] Modo sintaxis oculta (conceallevel=2, la línea del cursor se despliega automáticamente)'
+  endif
+endfunction
+
+augroup MarkdownPreview
+  autocmd!
+  autocmd FileType markdown setlocal conceallevel=2 concealcursor=
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mv :call <SID>ToggleGlowPreview()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mv <Esc>:call <SID>ToggleGlowPreview()<CR>
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mp :call <SID>OpenGlowTerminator()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mp <Esc>:call <SID>OpenGlowTerminator()<CR>
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mc :call <SID>ToggleMarkdownConceal()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mc <Esc>:call <SID>ToggleMarkdownConceal()<CR>
+augroup END
 ```
+
+Las dos funciones anteriores evitan de forma explícita los dos problemas más frecuentes de los mapeos en una sola línea:
+- **Por qué `,mv` usa `term_start` en lugar de `:terminal glow %:p`**: sin `-p` ni `PAGER=less -R`, `glow` cierra el panel nada más terminar de imprimir o dispara el error `E21` en un buffer de solo lectura; encapsulado en `ToggleGlowPreview()`, divide en vertical en pantallas anchas y en horizontal en pantallas estrechas, y volver a pulsar `,mv` cierra el panel al instante.
+- **Por qué `,mp` invoca `terminator -x` con un arreglo de argumentos**: escribir `terminator -x 'cd %:h && glow %:t'` hace que `terminator` interprete toda la cadena como un único ejecutable y falle; pasar `job_start(['terminator', '-x', l:glow, '-s', 'dark', '-p', l:file], ...)` evita errores de análisis de argumentos.
+
+Si sueles redactar en Vim documentos con capturas de pantalla locales, también puedes tomar directamente dos conjuntos de mapeos extendidos listos para usar en el archivo `.vimrc.custom.config` de [hippo0913/dotfiles](https://github.com/hippo0913/dotfiles): `gx` / `,mo` abren al instante imágenes en línea, rutas locales `file://` o enlaces web bajo el cursor; `,mb` reescribe automáticamente las rutas relativas de imágenes y lanza Typora como prioridad para una vista completa con gráficos (con respaldo automático a `,mv` en entornos sin escritorio).
 
 ### 4.2 Inicializar `~/.vim/coc-settings.json` y `coc-clangd`
 
@@ -240,7 +323,9 @@ Abre un archivo C/C++ con `compile_commands.json` y un documento `.md`, y compru
 | Renombrado y corrección rápida | `,rn` / `,qf` | Renombra símbolos de forma segura entre archivos / abre sugerencias de corrección de diagnósticos |
 | Esquema de símbolos | `,t` | Abre o cierra el panel derecho de `Tagbar` con funciones y estructuras |
 | Vista previa de Markdown en navegador | `<F7>` / `<F8>` | Inicia o detiene la vista previa sincronizada en tiempo real en el navegador |
-| Vista previa de Markdown en terminal | `,mp` / `,mv` | Renderiza con `glow` en una ventana independiente o en un panel `:terminal` de Vim 9 |
+| Vista previa de Markdown en terminal | `,mv` / `,mp` | `,mv` abre o cierra el panel integrado con `glow -p` en Vim; `,mp` abre una ventana independiente de Terminator |
+| Alternar ocultación de sintaxis en línea | `,mc` | Alterna entre `conceallevel=2` (oculta símbolos de sintaxis y despliega la línea del cursor) y el modo código fuente |
+| Apertura de capturas y vista gráfica (opcional) | `gx` / `,mo` / `,mb` | Con los mapeos extendidos de dotfiles, abre imágenes/enlaces en línea o lanza Typora para vista completa con gráficos |
 | Comprobación de estado LSP | `:CocInfo` | Muestra el servicio `clangd` en estado `running` |
 
 Cuando necesites añadir soporte para Python, JSON, Shell o tecnologías frontend, instala directamente la extensión correspondiente:

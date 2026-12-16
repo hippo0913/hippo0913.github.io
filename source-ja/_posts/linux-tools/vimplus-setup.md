@@ -1,14 +1,14 @@
 ---
 title: Ubuntu vimplus インストール・設定ガイド
 date: 2026-04-01 15:30:00
-updated: 2026-12-04 10:20:00
+updated: 2026-12-16 18:10:00
 tags:
   - Linux 環境
 categories:
   - Linux ツール
 series: ubuntu-gnome
 series_index: 6
-description: "Ubuntu 上で vimplus を非侵襲的にカスタマイズし、モダンな Vim 9 ターミナル開発環境を構築する手順を解説：YCM を coc.nvim + clangd に置き換え、補完・ジャンプ・ホバー・リネームと glow + ブラウザのデュアルモード Markdown プレビューまで整えます。"
+description: "Ubuntu の vimplus を非侵襲カスタマイズ。coc.nvim + clangd と glow／ブラウザの Markdown プレビューまで Vim 9 構築手順を解説します。"
 cover: /img/covers/linux-tools.webp
 ---
 
@@ -52,9 +52,15 @@ sudo apt install -y nodejs
 # 3. yarn（markdown-preview.nvim のビルドに必要）
 sudo npm install -g yarn
 
-# 4. glow（ターミナル内で Markdown を直接レンダリング）
-sudo snap install glow
+# 4. glow v3.1.0（公式静的バイナリを ~/.local/bin へ配置し、Snap サンドボックスの権限制限を回避）
+mkdir -p ~/.local/bin /tmp/glow-dl
+curl -fsSL https://github.com/charmbracelet/glow/releases/download/v3.1.0/glow_3.1.0_Linux_x86_64.tar.gz \
+  | tar -xz -C /tmp/glow-dl
+install -m 755 "$(find /tmp/glow-dl -type f -name glow | head -n 1)" ~/.local/bin/glow
+rm -rf /tmp/glow-dl
 ```
+
+> **なぜ `sudo snap install glow` を使わないのか？** Snap 版の `glow` はサンドボックス制限により、ドット始まりの隠しディレクトリ（`~/.config/` や `.agents/` など）や `/tmp` 配下の一時ファイルを読み取れず、ヘッドレスサーバーやコンテナ環境ではそもそも導入できないことも多いです。公式の静的バイナリを `~/.local/bin/glow` に配置する（`~/.local/bin` を `PATH` の先頭側に通しておく）のが最も確実です。
 
 主要コンポーネントの役割一覧は以下のとおりです。
 
@@ -64,7 +70,7 @@ sudo snap install glow
 | `universal-ctags` / `ack-grep` | それぞれ `Tagbar` のシンボルアウトラインと `LeaderF` の全体検索を駆動 |
 | `nodejs` + `yarn` | `coc.nvim` の非同期 LSP プロセス実行、および `markdown-preview.nvim` のビルドに必要 |
 | `clangd` | C/C++ 言語サーバー。自動補完、定義ジャンプ、参照検索、リアルタイム診断を提供 |
-| `glow` | 軽量なターミナル Markdown レンダラー。独立ウィンドウや Vim 内蔵ターミナル分割での閲覧に対応 |
+| `glow` | 軽量なターミナル Markdown レンダラー（v3.1.0 静的バイナリ）。独立ウィンドウや Vim 内蔵ターミナル分割での閲覧に対応 |
 
 インストール後、各ツールのバージョンを確認しておきます。
 
@@ -101,9 +107,10 @@ cd ~/.vimplus
 " 重量級でビルドが煩雑な YouCompleteMe を無効化し、coc.nvim + clangd に移行
 UnPlug 'ycm-core/YouCompleteMe'
 
-" モダンな LSP クライアントとブラウザ Markdown リアルタイムプレビュー
+" モダンな LSP クライアント、ブラウザプレビュー、Markdown のインライン構文非表示（ファイルタイプ別に遅延読み込み）
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && yarn install' }
+Plug 'preservim/vim-markdown', { 'for': 'markdown' }
 ```
 
 ### 3.3 プラグインの一括インストール
@@ -171,17 +178,93 @@ autocmd VimEnter * nmap <silent> gi <Plug>(coc-implementation)
 autocmd VimEnter * nmap <silent> gr <Plug>(coc-references)
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 2. Markdown デュアルプレビュー（ブラウザリアルタイム同期 + glow ターミナル描画）
+" 2. Markdown プレビュー（ブラウザリアルタイム同期 + glow 分割/独立ウィンドウ + インライン構文非表示）
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " <F7> でブラウザリアルタイムプレビュー起動、<F8> で停止
 nmap <silent> <F7> <Plug>MarkdownPreview
 nmap <silent> <F8> <Plug>MarkdownPreviewStop
 
-" Markdown ファイルでのみ有効な glow ターミナルプレビュー（デフォルト leader はカンマ ,）
-" ,mp：独立 Terminator ウィンドウで閲覧；,mv：Vim 9 内蔵 :terminal で分割プレビュー
-autocmd FileType markdown nnoremap <buffer> <leader>mp :silent !terminator -x 'cd %:h && glow %:t'<CR>
-autocmd FileType markdown nnoremap <buffer> <leader>mv :terminal glow %:p<CR>A
+" vim-markdown：デフォルト折りたたみを無効化し、構文記号を非表示（カーソル行はソースを自動展開）
+let g:vim_markdown_folding_disabled = 1
+let g:vim_markdown_conceal = 2
+let g:vim_markdown_conceal_code_blocks = 1
+let g:vim_markdown_math = 1
+let g:vim_markdown_frontmatter = 1
+let g:vim_markdown_strikethrough = 1
+
+function! s:ResolveGlowBin() abort
+  let l:local_glow = expand('~/.local/bin/glow')
+  return executable(l:local_glow) ? l:local_glow : exepath('glow')
+endfunction
+
+function! s:ToggleGlowPreview() abort
+  for l:w in range(1, winnr('$'))
+    if getbufvar(winbufnr(l:w), 'is_glow_preview', 0)
+      execute 'silent! bwipeout! ' . winbufnr(l:w)
+      return
+    endif
+  endfor
+
+  let l:glow = s:ResolveGlowBin()
+  let l:file = expand('%:p')
+  if empty(l:glow) || empty(l:file) || !filereadable(l:file)
+    echohl WarningMsg | echom '[Markdown] 先に ~/.local/bin/glow を導入し、現在のファイルを保存してください' | echohl None
+    return
+  endif
+  if &modified | silent! update | endif
+
+  let l:buf = term_start([l:glow, '-s', 'dark', '-p', l:file], {
+        \ 'term_finish': 'close',
+        \ 'term_name': 'Glow: ' . expand('%:t'),
+        \ 'vertical': (&columns >= 120 ? 1 : 0),
+        \ 'env': {'PAGER': 'less -R', 'LESS': '-R'},
+        \ })
+  if l:buf > 0
+    call setbufvar(l:buf, 'is_glow_preview', 1)
+    execute 'tnoremap <buffer> <silent> ' . g:mapleader . 'mv <C-w>:bwipeout!<CR>'
+  endif
+endfunction
+
+function! s:OpenGlowTerminator() abort
+  let l:glow = s:ResolveGlowBin()
+  let l:file = expand('%:p')
+  if !executable('terminator') || empty($DISPLAY) || empty(l:glow) || !filereadable(l:file)
+    echohl WarningMsg | echom '[Markdown] Terminator デスクトップ環境がないか未保存です。,mv で分割プレビューを使用してください' | echohl None
+    return
+  endif
+  if &modified | silent! update | endif
+  call job_start(['terminator', '-x', l:glow, '-s', 'dark', '-p', l:file], {
+        \ 'env': {'PAGER': 'less -R', 'LESS': '-R'},
+        \ })
+endfunction
+
+function! s:ToggleMarkdownConceal() abort
+  if &l:conceallevel > 0
+    setlocal conceallevel=0
+    echo '[Markdown] ソース表示モード (conceallevel=0)'
+  else
+    setlocal conceallevel=2 concealcursor=
+    echo '[Markdown] 構文非表示モード (conceallevel=2、カーソル行を自動展開)'
+  endif
+endfunction
+
+augroup MarkdownPreview
+  autocmd!
+  autocmd FileType markdown setlocal conceallevel=2 concealcursor=
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mv :call <SID>ToggleGlowPreview()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mv <Esc>:call <SID>ToggleGlowPreview()<CR>
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mp :call <SID>OpenGlowTerminator()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mp <Esc>:call <SID>OpenGlowTerminator()<CR>
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mc :call <SID>ToggleMarkdownConceal()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mc <Esc>:call <SID>ToggleMarkdownConceal()<CR>
+augroup END
 ```
+
+上記 2 つの関数は、1 行マッピングを直書きしたときに陥りやすい 2 つの落とし穴を回避するためのものです。
+- **`,mv` で `:terminal glow %:p` ではなく `term_start` を使う理由**：`-p` と `PAGER=less -R` を指定しないと、`glow` の出力直後に分割ウィンドウが閉じてしまったり、読み取り専用バッファで `E21` が発生したりします。`ToggleGlowPreview()` としてまとめておけば、横幅が広いときは縦分割、狭いときは横分割を自動で選び、もう一度 `,mv` を押すだけでその場で閉じられます。
+- **`,mp` で `terminator -x` に引数配列を渡す理由**：`terminator -x 'cd %:h && glow %:t'` のように 1 つの文字列で渡すと、`terminator` が全体を単一の実行ファイル名として解釈してエラーになります。`job_start(['terminator', '-x', l:glow, '-s', 'dark', '-p', l:file], ...)` のように引数配列へ分けることで解析エラーを防げます。
+
+ローカルのスクリーンショットを含むドキュメントを Vim でよく書く場合は、[hippo0913/dotfiles](https://github.com/hippo0913/dotfiles) の `.vimrc.custom.config` にある 2 種類の拡張マッピングもそのまま活用できます。`gx` / `,mo` でカーソル行のインライン画像・ローカル `file://`・Web リンクを直接開け、`,mb` は相対画像パスを自動変換したうえで Typora を優先起動して画像付きの全体プレビューを表示します（デスクトップ環境がない場合は自動で `,mv` へフォールバックします）。
 
 ### 4.2 `~/.vim/coc-settings.json` の初期化と `coc-clangd` の導入
 
@@ -240,7 +323,9 @@ Terminator や GNOME Terminal の設定画面で対象の Nerd Font を選択し
 | リネーム・クイックフィックス | `,rn` / `,qf` | 複数ファイルにまたがる安全なシンボルリネーム / 診断に対する修正候補の表示 |
 | シンボルアウトライン | `,t` | 右側で `Tagbar` の関数・構造体アウトラインを開閉できる |
 | ブラウザ Markdown プレビュー | `<F7>` / `<F8>` | ブラウザでのリアルタイム同期プレビューを開始・停止できる |
-| ターミナル Markdown プレビュー | `,mp` / `,mv` | 独立ターミナルウィンドウ、または Vim 9 `:terminal` 分割で `glow` レンダリング表示 |
+| ターミナル Markdown プレビュー | `,mv` / `,mp` | `,mv` で Vim 内蔵の `glow -p` 分割をトグル開閉、`,mp` で独立 Terminator ウィンドウを起動 |
+| インライン構文非表示の切り替え | `,mc` | `conceallevel=2`（構文記号を非表示・カーソル行は自動展開）とソース表示モードを切り替え |
+| 画像直開き・全体プレビュー（任意拡張） | `gx` / `,mo` / `,mb` | dotfiles の拡張マッピングを導入すると、行内画像・リンクを直接開くか Typora で画像付き全体プレビューを表示 |
 | LSP ヘルスチェック | `:CocInfo` | `clangd` サービスの状態が `running` と表示される |
 
 Python、JSON、Shell、フロントエンド言語にも対応させたい場合は、該当する coc 拡張機能を追加するだけです。

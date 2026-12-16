@@ -357,7 +357,7 @@
 - **Ubuntu vimplus Setup and Configuration Guide** (2026-04-01)
   - EN: https://hippo0913.com/en/2026/04/01/linux-tools/vimplus-setup/
   - ZH: https://hippo0913.com/2026/04/01/linux-tools/vimplus-setup/ — Ubuntu vimplus 安装配置指南
-  - Summary: Non-invasively modernize vimplus on Ubuntu into a Vim 9 terminal IDE: replace YCM with coc.nvim + clangd, configure completion, go-to-definition, hover, and rename, and add dual-mode Markdown preview with glow and a browser.
+  - Summary: Modernize vimplus on Ubuntu into a Vim 9 IDE: replace YCM with coc.nvim + clangd, wire LSP keymaps, and add glow, browser, and conceal Markdown preview.
 - **No Neovim Required: Non-Invasively Turn Classic Vim 9 + vimplus into a Modern Dark Frosted-Glass Editor** (2026-12-04)
   - EN: https://hippo0913.com/en/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/
   - ZH: https://hippo0913.com/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/ — 不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器

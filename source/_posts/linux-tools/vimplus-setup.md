@@ -1,7 +1,7 @@
 ---
 title: Ubuntu vimplus 安装配置指南
 date: 2026-04-01 15:30:00
-updated: 2026-12-04 10:20:00
+updated: 2026-12-16 18:10:00
 tags:
   - Linux 环境
 categories:
@@ -52,9 +52,15 @@ sudo apt install -y nodejs
 # 3. yarn（构建 markdown-preview.nvim 所需）
 sudo npm install -g yarn
 
-# 4. glow（终端内直接渲染 Markdown）
-sudo snap install glow
+# 4. glow v3.1.0（官方静态二进制装到 ~/.local/bin，避开 Snap 沙箱权限限制）
+mkdir -p ~/.local/bin /tmp/glow-dl
+curl -fsSL https://github.com/charmbracelet/glow/releases/download/v3.1.0/glow_3.1.0_Linux_x86_64.tar.gz \
+  | tar -xz -C /tmp/glow-dl
+install -m 755 "$(find /tmp/glow-dl -type f -name glow | head -n 1)" ~/.local/bin/glow
+rm -rf /tmp/glow-dl
 ```
+
+> **为什么不用 `sudo snap install glow`？** Snap 版 `glow` 受沙箱限制，无法读取点号开头的隐藏目录（如 `~/.config/`、`.agents/`）和 `/tmp` 下的临时文件，在无头服务器或容器里也往往装不了。用官方静态二进制放到 `~/.local/bin/glow`（确保 `~/.local/bin` 已在 `PATH` 前列）最省心。
 
 各核心依赖用途速览：
 
@@ -64,7 +70,7 @@ sudo snap install glow
 | `universal-ctags` / `ack-grep` | 分别驱动 `Tagbar` 符号大纲与 `LeaderF` 全局搜索 |
 | `nodejs` + `yarn` | 驱动 `coc.nvim` 异步 LSP 进程，以及构建 `markdown-preview.nvim` |
 | `clangd` | C/C++ 语言服务器，提供自动补全、跳转定义、查找引用与实时诊断 |
-| `glow` | 轻量终端 Markdown 渲染器，支持在独立窗口或 Vim 内置终端分屏阅读文档 |
+| `glow` | 轻量终端 Markdown 渲染器（v3.1.0 静态二进制），支持独立窗口或 Vim 内置终端分屏阅读 |
 
 装完顺手核验版本：
 
@@ -101,9 +107,10 @@ cd ~/.vimplus
 " 禁用重型且难编译的 YouCompleteMe，改由 coc.nvim + clangd 接管
 UnPlug 'ycm-core/YouCompleteMe'
 
-" 现代 LSP 客户端与浏览器 Markdown 实时预览
+" 现代 LSP 客户端、浏览器预览与 Markdown 原地语法隐藏（按文件类型懒加载）
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && yarn install' }
+Plug 'preservim/vim-markdown', { 'for': 'markdown' }
 ```
 
 ### 3.3 批量安装插件
@@ -171,17 +178,93 @@ autocmd VimEnter * nmap <silent> gi <Plug>(coc-implementation)
 autocmd VimEnter * nmap <silent> gr <Plug>(coc-references)
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 2. Markdown 双模式预览（浏览器实时同步 + glow 终端渲染）
+" 2. Markdown 预览（浏览器实时同步 + glow 分屏/独立窗口 + 原地语法隐藏）
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " <F7> 启动浏览器实时预览，<F8> 停止
 nmap <silent> <F7> <Plug>MarkdownPreview
 nmap <silent> <F8> <Plug>MarkdownPreviewStop
 
-" 仅在 Markdown 文件中生效的 glow 终端预览（默认 leader 为逗号 ,）
-" ,mp：弹出独立 Terminator 窗口阅读；,mv：在 Vim 9 内置 :terminal 分屏预览
-autocmd FileType markdown nnoremap <buffer> <leader>mp :silent !terminator -x 'cd %:h && glow %:t'<CR>
-autocmd FileType markdown nnoremap <buffer> <leader>mv :terminal glow %:p<CR>A
+" vim-markdown：关闭默认折叠，默认隐藏语法符，光标移到该行自动展开源码
+let g:vim_markdown_folding_disabled = 1
+let g:vim_markdown_conceal = 2
+let g:vim_markdown_conceal_code_blocks = 1
+let g:vim_markdown_math = 1
+let g:vim_markdown_frontmatter = 1
+let g:vim_markdown_strikethrough = 1
+
+function! s:ResolveGlowBin() abort
+  let l:local_glow = expand('~/.local/bin/glow')
+  return executable(l:local_glow) ? l:local_glow : exepath('glow')
+endfunction
+
+function! s:ToggleGlowPreview() abort
+  for l:w in range(1, winnr('$'))
+    if getbufvar(winbufnr(l:w), 'is_glow_preview', 0)
+      execute 'silent! bwipeout! ' . winbufnr(l:w)
+      return
+    endif
+  endfor
+
+  let l:glow = s:ResolveGlowBin()
+  let l:file = expand('%:p')
+  if empty(l:glow) || empty(l:file) || !filereadable(l:file)
+    echohl WarningMsg | echom '[Markdown] 请先安装 ~/.local/bin/glow 并保存当前文件' | echohl None
+    return
+  endif
+  if &modified | silent! update | endif
+
+  let l:buf = term_start([l:glow, '-s', 'dark', '-p', l:file], {
+        \ 'term_finish': 'close',
+        \ 'term_name': 'Glow: ' . expand('%:t'),
+        \ 'vertical': (&columns >= 120 ? 1 : 0),
+        \ 'env': {'PAGER': 'less -R', 'LESS': '-R'},
+        \ })
+  if l:buf > 0
+    call setbufvar(l:buf, 'is_glow_preview', 1)
+    execute 'tnoremap <buffer> <silent> ' . g:mapleader . 'mv <C-w>:bwipeout!<CR>'
+  endif
+endfunction
+
+function! s:OpenGlowTerminator() abort
+  let l:glow = s:ResolveGlowBin()
+  let l:file = expand('%:p')
+  if !executable('terminator') || empty($DISPLAY) || empty(l:glow) || !filereadable(l:file)
+    echohl WarningMsg | echom '[Markdown] 无 Terminator 桌面或未保存文件，请改用 ,mv 分屏预览' | echohl None
+    return
+  endif
+  if &modified | silent! update | endif
+  call job_start(['terminator', '-x', l:glow, '-s', 'dark', '-p', l:file], {
+        \ 'env': {'PAGER': 'less -R', 'LESS': '-R'},
+        \ })
+endfunction
+
+function! s:ToggleMarkdownConceal() abort
+  if &l:conceallevel > 0
+    setlocal conceallevel=0
+    echo '[Markdown] 源码模式 (conceallevel=0)'
+  else
+    setlocal conceallevel=2 concealcursor=
+    echo '[Markdown] 隐藏语法模式 (conceallevel=2，光标所在行自动展开)'
+  endif
+endfunction
+
+augroup MarkdownPreview
+  autocmd!
+  autocmd FileType markdown setlocal conceallevel=2 concealcursor=
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mv :call <SID>ToggleGlowPreview()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mv <Esc>:call <SID>ToggleGlowPreview()<CR>
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mp :call <SID>OpenGlowTerminator()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mp <Esc>:call <SID>OpenGlowTerminator()<CR>
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mc :call <SID>ToggleMarkdownConceal()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mc <Esc>:call <SID>ToggleMarkdownConceal()<CR>
+augroup END
 ```
+
+上面两段函数专门避开了直接写一行映射最容易踩的两个坑：
+- **`,mv` 为什么用 `term_start` 而不是 `:terminal glow %:p`**：不加 `-p` 和 `PAGER=less -R` 时，`glow` 输出完直接退出分屏，或在只读缓冲区触发 `E21`；封装成 `ToggleGlowPreview()` 后，宽屏自动纵分屏、窄屏横分屏，再按一次 `,mv` 即可原地关闭。
+- **`,mp` 为什么用参数数组调 `terminator -x`**：直接写 `terminator -x 'cd %:h && glow %:t'` 会被 `terminator` 当成单个可执行文件名而报错；改成 `job_start(['terminator', '-x', l:glow, '-s', 'dark', '-p', l:file], ...)` 才不会解析失败。
+
+如果你经常在 Vim 里写带本地截图的文档，还可以在 [hippo0913/dotfiles](https://github.com/hippo0913/dotfiles) 的 `.vimrc.custom.config` 里直接拿现成的两套扩展映射：`gx` / `,mo` 支持在光标行直开行内图片、本地 `file://` 或网页链接；`,mb` 会自动改写相对图片路径并优先唤起 Typora 做图文全览（无桌面环境自动回退 `,mv`）。
 
 ### 4.2 初始化 `~/.vim/coc-settings.json` 与 `coc-clangd`
 
@@ -240,7 +323,9 @@ fc-cache -vf ~/.local/share/fonts
 | 重命名与修复 | `,rn` / `,qf` | 跨文件安全重命名符号 / 弹出诊断快速修复 |
 | 符号大纲 | `,t` | 右侧开关 `Tagbar` 函数/结构体大纲 |
 | 浏览器 Markdown 预览 | `<F7>` / `<F8>` | 浏览器实时同步预览与停止 |
-| 终端 Markdown 预览 | `,mp` / `,mv` | 独立终端窗口或 Vim 9 `:terminal` 分屏用 `glow` 渲染 |
+| 终端 Markdown 预览 | `,mv` / `,mp` | `,mv` 同键开合 Vim 内置 `glow -p` 分屏；`,mp` 弹出独立 Terminator 窗口 |
+| 原地语法隐藏切换 | `,mc` | 在 `conceallevel=2`（隐藏语法符、光标行自动展开）与源码模式间切换 |
+| 截图直开与图文全览（可选扩展） | `gx` / `,mo` / `,mb` | 复用 dotfiles 扩展映射后，直开行内图片/链接或唤起 Typora 图文全览 |
 | LSP 健康检查 | `:CocInfo` | 显示 `clangd` 服务状态为 `running` |
 
 需要扩展 Python、JSON、Shell 或前端语言支持时，直接装对应扩展即可：

@@ -1,7 +1,7 @@
 ---
 title: "Установка и настройка vimplus в Ubuntu с coc.nvim"
 date: 2026-04-01 15:30:00
-updated: 2026-12-04 10:20:00
+updated: 2026-12-16 18:10:00
 tags:
   - Среда Linux
 categories:
@@ -52,9 +52,15 @@ sudo apt install -y nodejs
 # 3. yarn (для сборки markdown-preview.nvim)
 sudo npm install -g yarn
 
-# 4. glow (рендеринг Markdown прямо в терминале)
-sudo snap install glow
+# 4. glow v3.1.0 (официальный статический бинарник в ~/.local/bin, без ограничений песочницы Snap)
+mkdir -p ~/.local/bin /tmp/glow-dl
+curl -fsSL https://github.com/charmbracelet/glow/releases/download/v3.1.0/glow_3.1.0_Linux_x86_64.tar.gz \
+  | tar -xz -C /tmp/glow-dl
+install -m 755 "$(find /tmp/glow-dl -type f -name glow | head -n 1)" ~/.local/bin/glow
+rm -rf /tmp/glow-dl
 ```
+
+> **Почему не `sudo snap install glow`?** Snap-версия `glow` ограничена песочницей: она не может читать скрытые каталоги с точкой в начале (например, `~/.config/`, `.agents/`) и временные файлы в `/tmp`, а на headless-серверах и в контейнерах Snap часто вообще недоступен. Проще и надёжнее положить официальный статический бинарник в `~/.local/bin/glow` (убедившись, что `~/.local/bin` указан в начале `PATH`).
 
 За что отвечает каждый компонент:
 
@@ -64,7 +70,7 @@ sudo snap install glow
 | `universal-ctags` / `ack-grep` | Дерево символов `Tagbar` и глобальный поиск `LeaderF` |
 | `nodejs` + `yarn` | Асинхронный LSP-процесс `coc.nvim` и сборка `markdown-preview.nvim` |
 | `clangd` | Языковой сервер C/C++: автодополнение, переход к определению, поиск ссылок и диагностика |
-| `glow` | Лёгкий просмотрщик Markdown в отдельном окне терминала или встроенном сплите Vim |
+| `glow` | Лёгкий терминальный рендерер Markdown (статический бинарник v3.1.0) для отдельного окна или встроенного сплита Vim |
 
 Сразу проверим версии:
 
@@ -101,9 +107,10 @@ cd ~/.vimplus
 " Отключаем тяжёлый YouCompleteMe и передаём автодополнение coc.nvim + clangd
 UnPlug 'ycm-core/YouCompleteMe'
 
-" Современный LSP-клиент и живой предпросмотр Markdown в браузере
+" Современный LSP-клиент, живой предпросмотр в браузере и встроенное скрытие разметки Markdown (ленивая загрузка по filetype)
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && yarn install' }
+Plug 'preservim/vim-markdown', { 'for': 'markdown' }
 ```
 
 ### 3.3 Пакетная установка плагинов
@@ -171,17 +178,93 @@ autocmd VimEnter * nmap <silent> gi <Plug>(coc-implementation)
 autocmd VimEnter * nmap <silent> gr <Plug>(coc-references)
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 2. Двойной предпросмотр Markdown (браузер + терминальный glow)
+" 2. Предпросмотр Markdown (браузер + сплит/отдельное окно glow + скрытие разметки)
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " <F7> запускает живой предпросмотр в браузере, <F8> останавливает
 nmap <silent> <F7> <Plug>MarkdownPreview
 nmap <silent> <F8> <Plug>MarkdownPreviewStop
 
-" Терминальный предпросмотр через glow только для Markdown (leader — запятая ,)
-" ,mp: открыть отдельное окно Terminator; ,mv: открыть во встроенном :terminal Vim 9
-autocmd FileType markdown nnoremap <buffer> <leader>mp :silent !terminator -x 'cd %:h && glow %:t'<CR>
-autocmd FileType markdown nnoremap <buffer> <leader>mv :terminal glow %:p<CR>A
+" vim-markdown: отключить автосвёртывание, скрывать синтаксис и раскрывать исходник на строке с курсором
+let g:vim_markdown_folding_disabled = 1
+let g:vim_markdown_conceal = 2
+let g:vim_markdown_conceal_code_blocks = 1
+let g:vim_markdown_math = 1
+let g:vim_markdown_frontmatter = 1
+let g:vim_markdown_strikethrough = 1
+
+function! s:ResolveGlowBin() abort
+  let l:local_glow = expand('~/.local/bin/glow')
+  return executable(l:local_glow) ? l:local_glow : exepath('glow')
+endfunction
+
+function! s:ToggleGlowPreview() abort
+  for l:w in range(1, winnr('$'))
+    if getbufvar(winbufnr(l:w), 'is_glow_preview', 0)
+      execute 'silent! bwipeout! ' . winbufnr(l:w)
+      return
+    endif
+  endfor
+
+  let l:glow = s:ResolveGlowBin()
+  let l:file = expand('%:p')
+  if empty(l:glow) || empty(l:file) || !filereadable(l:file)
+    echohl WarningMsg | echom '[Markdown] Сначала установите ~/.local/bin/glow и сохраните текущий файл' | echohl None
+    return
+  endif
+  if &modified | silent! update | endif
+
+  let l:buf = term_start([l:glow, '-s', 'dark', '-p', l:file], {
+        \ 'term_finish': 'close',
+        \ 'term_name': 'Glow: ' . expand('%:t'),
+        \ 'vertical': (&columns >= 120 ? 1 : 0),
+        \ 'env': {'PAGER': 'less -R', 'LESS': '-R'},
+        \ })
+  if l:buf > 0
+    call setbufvar(l:buf, 'is_glow_preview', 1)
+    execute 'tnoremap <buffer> <silent> ' . g:mapleader . 'mv <C-w>:bwipeout!<CR>'
+  endif
+endfunction
+
+function! s:OpenGlowTerminator() abort
+  let l:glow = s:ResolveGlowBin()
+  let l:file = expand('%:p')
+  if !executable('terminator') || empty($DISPLAY) || empty(l:glow) || !filereadable(l:file)
+    echohl WarningMsg | echom '[Markdown] Нет окружения Terminator или файл не сохранён — используйте сплит-предпросмотр ,mv' | echohl None
+    return
+  endif
+  if &modified | silent! update | endif
+  call job_start(['terminator', '-x', l:glow, '-s', 'dark', '-p', l:file], {
+        \ 'env': {'PAGER': 'less -R', 'LESS': '-R'},
+        \ })
+endfunction
+
+function! s:ToggleMarkdownConceal() abort
+  if &l:conceallevel > 0
+    setlocal conceallevel=0
+    echo '[Markdown] Режим исходника (conceallevel=0)'
+  else
+    setlocal conceallevel=2 concealcursor=
+    echo '[Markdown] Режим скрытия разметки (conceallevel=2, строка под курсором раскрывается автоматически)'
+  endif
+endfunction
+
+augroup MarkdownPreview
+  autocmd!
+  autocmd FileType markdown setlocal conceallevel=2 concealcursor=
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mv :call <SID>ToggleGlowPreview()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mv <Esc>:call <SID>ToggleGlowPreview()<CR>
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mp :call <SID>OpenGlowTerminator()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mp <Esc>:call <SID>OpenGlowTerminator()<CR>
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mc :call <SID>ToggleMarkdownConceal()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mc <Esc>:call <SID>ToggleMarkdownConceal()<CR>
+augroup END
 ```
+
+Эти функции закрывают две типовые проблемы, с которыми сталкиваются при однострочных привязках:
+- **Почему `,mv` использует `term_start` вместо `:terminal glow %:p`**: без флага `-p` и `PAGER=less -R` утилита `glow` завершается сразу после вывода и закрывает сплит либо вызывает ошибку `E21` в буфере только для чтения. Обёртка `ToggleGlowPreview()` автоматически выбирает вертикальный сплит на широком экране и горизонтальный на узком, а повторное нажатие `,mv` закрывает окно на месте.
+- **Почему `,mp` передаёт массив аргументов в `terminator -x`**: строка вида `terminator -x 'cd %:h && glow %:t'` воспринимается `terminator` как имя одного исполняемого файла и завершается с ошибкой; вызов `job_start(['terminator', '-x', l:glow, '-s', 'dark', '-p', l:file], ...)` исключает ошибку разбора аргументов.
+
+Если вы часто пишете в Vim документацию с локальными скриншотами, из файла `.vimrc.custom.config` в [hippo0913/dotfiles](https://github.com/hippo0913/dotfiles) можно взять ещё два готовых набора привязок: `gx` / `,mo` открывают встроенные изображения, локальные `file://` и веб-ссылки прямо со строки под курсором, а `,mb` автоматически переписывает относительные пути к картинкам и открывает полный просмотр в Typora (при отсутствии графического окружения автоматически переключаясь на `,mv`).
 
 ### 4.2 Инициализация `~/.vim/coc-settings.json` и установка `coc-clangd`
 
@@ -240,7 +323,9 @@ fc-cache -vf ~/.local/share/fonts
 | Переименование и исправление | `,rn` / `,qf` | Безопасный рефакторинг по проекту / список быстрых исправлений |
 | Структура символов | `,t` | Справа открывается/закрывается `Tagbar` со списком функций и структур |
 | Предпросмотр Markdown в браузере | `<F7>` / `<F8>` | Запуск и остановка синхронизированного предпросмотра |
-| Предпросмотр Markdown в терминале | `,mp` / `,mv` | Рендеринг через `glow` в новом окне или сплите `:terminal` Vim 9 |
+| Предпросмотр Markdown в терминале | `,mv` / `,mp` | `,mv` открывает и закрывает встроенный сплит Vim с `glow -p`; `,mp` открывает отдельное окно Terminator |
+| Переключение скрытия разметки | `,mc` | Переключение между `conceallevel=2` (скрытие синтаксиса с авторазворачиванием текущей строки) и режимом исходника |
+| Открытие скриншотов и просмотр в Typora (опционально) | `gx` / `,mo` / `,mb` | С расширенными привязками из dotfiles: быстрое открытие картинок/ссылок или полный просмотр в Typora |
 | Диагностика LSP | `:CocInfo` | В статусе сервиса `clangd` указано `running` |
 
 При необходимости поддержку Python, JSON, Shell или фронтенда легко доустановить:

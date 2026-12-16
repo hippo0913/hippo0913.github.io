@@ -338,9 +338,9 @@
       "synced_at": "2026-12-08T06:54:48Z"
     },
     "linux-tools/vimplus-setup.md": {
-      "source_sha256": "e84c105a6c0c55b6f3f509b90376a1f8e61574fa1005d2050b7c365240714cfa",
-      "target_sha256": "16f448bc205e199bdfb679644a7e577dd31bcf4322aa54f965dddf19ed06b434",
-      "synced_at": "2026-12-08T06:54:48Z"
+      "source_sha256": "ded2cf75d8a023805d06514a19d01b502a282cd259013533c585b5186297b46d",
+      "target_sha256": "bd15ee333a1afd9375ea34f7f5d5840976bbfccb4d6e1a9da13b6699db7ed64d",
+      "synced_at": "2026-12-16T10:09:22Z"
     },
     "linux-tools/gnome-setup.md": {
       "source_sha256": "82f9e153bbb3d961d528f2c776ae3dc031db6cb5d170800f0aedab6ac2f82fe4",

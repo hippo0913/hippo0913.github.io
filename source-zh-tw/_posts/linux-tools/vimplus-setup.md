@@ -1,14 +1,14 @@
 ---
 title: Ubuntu vimplus 安裝設定指南
 date: 2026-04-01 15:30:00
-updated: 2026-12-04 10:20:00
+updated: 2026-12-16 18:10:00
 tags:
   - Linux 環境
 categories:
   - Linux 工具
 series: ubuntu-gnome
 series_index: 6
-description: 在 Ubuntu 上零侵入改造 vimplus 建置現代 Vim 9 終端機開發環境：以 coc.nvim + clangd 取代 YCM，配齊補全／跳轉／懸停／重新命名與 glow + 瀏覽器雙模式 Markdown 預覽。
+description: Ubuntu 零侵入改造 vimplus 建置現代 Vim 9 開發環境：以 coc.nvim + clangd 取代 YCM，配齊補全跳轉與 glow 雙模式 Markdown 預覽。
 cover: /img/covers/linux-tools.webp
 ---
 
@@ -52,9 +52,15 @@ sudo apt install -y nodejs
 # 3. yarn（建置 markdown-preview.nvim 所需）
 sudo npm install -g yarn
 
-# 4. glow（終端機內直接渲染 Markdown）
-sudo snap install glow
+# 4. glow v3.1.0（將官方靜態執行檔裝到 ~/.local/bin，避開 Snap 沙箱權限限制）
+mkdir -p ~/.local/bin /tmp/glow-dl
+curl -fsSL https://github.com/charmbracelet/glow/releases/download/v3.1.0/glow_3.1.0_Linux_x86_64.tar.gz \
+  | tar -xz -C /tmp/glow-dl
+install -m 755 "$(find /tmp/glow-dl -type f -name glow | head -n 1)" ~/.local/bin/glow
+rm -rf /tmp/glow-dl
 ```
+
+> **為什麼不用 `sudo snap install glow`？** Snap 版 `glow` 受沙箱限制，無法讀取點號開頭的隱藏目錄（如 `~/.config/`、`.agents/`）與 `/tmp` 下的暫存檔案，在無頭伺服器或容器中往往也無法安裝。將官方靜態執行檔放到 `~/.local/bin/glow`（確認 `~/.local/bin` 已位於 `PATH` 前方）最省心。
 
 各核心相依套件用途速覽：
 
@@ -64,7 +70,7 @@ sudo snap install glow
 | `universal-ctags` / `ack-grep` | 分別驅動 `Tagbar` 符號大綱與 `LeaderF` 全域搜尋 |
 | `nodejs` + `yarn` | 驅動 `coc.nvim` 非同步 LSP 程序，以及建置 `markdown-preview.nvim` |
 | `clangd` | C/C++ 語言伺服器，提供自動補全、跳轉定義、尋找引用與即時診斷 |
-| `glow` | 輕量終端機 Markdown 渲染器，支援在獨立視窗或 Vim 內建終端機分割視窗閱讀文件 |
+| `glow` | 輕量終端機 Markdown 渲染器（v3.1.0 靜態執行檔），支援獨立視窗或 Vim 內建終端機分割視窗閱讀 |
 
 裝完順手核驗版本：
 
@@ -101,9 +107,10 @@ cd ~/.vimplus
 " 停用重型且難編譯的 YouCompleteMe，改由 coc.nvim + clangd 接管
 UnPlug 'ycm-core/YouCompleteMe'
 
-" 現代 LSP 用戶端與瀏覽器 Markdown 即時預覽
+" 現代 LSP 用戶端、瀏覽器預覽與 Markdown 原地語法隱藏（依檔案類型延遲載入）
 Plug 'neoclide/coc.nvim', {'branch': 'release'}
 Plug 'iamcco/markdown-preview.nvim', { 'do': 'cd app && yarn install' }
+Plug 'preservim/vim-markdown', { 'for': 'markdown' }
 ```
 
 ### 3.3 批次安裝外掛
@@ -171,17 +178,93 @@ autocmd VimEnter * nmap <silent> gi <Plug>(coc-implementation)
 autocmd VimEnter * nmap <silent> gr <Plug>(coc-references)
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" 2. Markdown 雙模式預覽（瀏覽器即時同步 + glow 終端機渲染）
+" 2. Markdown 預覽（瀏覽器即時同步 + glow 分割視窗／獨立視窗 + 原地語法隱藏）
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " <F7> 啟動瀏覽器即時預覽，<F8> 停止
 nmap <silent> <F7> <Plug>MarkdownPreview
 nmap <silent> <F8> <Plug>MarkdownPreviewStop
 
-" 僅在 Markdown 檔案中生效的 glow 終端機預覽（預設 leader 為逗號 ,）
-" ,mp：彈出獨立 Terminator 視窗閱讀；,mv：在 Vim 9 內建 :terminal 分割視窗預覽
-autocmd FileType markdown nnoremap <buffer> <leader>mp :silent !terminator -x 'cd %:h && glow %:t'<CR>
-autocmd FileType markdown nnoremap <buffer> <leader>mv :terminal glow %:p<CR>A
+" vim-markdown：關閉預設摺疊，預設隱藏語法符號，游標移到該行自動展開原始碼
+let g:vim_markdown_folding_disabled = 1
+let g:vim_markdown_conceal = 2
+let g:vim_markdown_conceal_code_blocks = 1
+let g:vim_markdown_math = 1
+let g:vim_markdown_frontmatter = 1
+let g:vim_markdown_strikethrough = 1
+
+function! s:ResolveGlowBin() abort
+  let l:local_glow = expand('~/.local/bin/glow')
+  return executable(l:local_glow) ? l:local_glow : exepath('glow')
+endfunction
+
+function! s:ToggleGlowPreview() abort
+  for l:w in range(1, winnr('$'))
+    if getbufvar(winbufnr(l:w), 'is_glow_preview', 0)
+      execute 'silent! bwipeout! ' . winbufnr(l:w)
+      return
+    endif
+  endfor
+
+  let l:glow = s:ResolveGlowBin()
+  let l:file = expand('%:p')
+  if empty(l:glow) || empty(l:file) || !filereadable(l:file)
+    echohl WarningMsg | echom '[Markdown] 請先安裝 ~/.local/bin/glow 並儲存目前檔案' | echohl None
+    return
+  endif
+  if &modified | silent! update | endif
+
+  let l:buf = term_start([l:glow, '-s', 'dark', '-p', l:file], {
+        \ 'term_finish': 'close',
+        \ 'term_name': 'Glow: ' . expand('%:t'),
+        \ 'vertical': (&columns >= 120 ? 1 : 0),
+        \ 'env': {'PAGER': 'less -R', 'LESS': '-R'},
+        \ })
+  if l:buf > 0
+    call setbufvar(l:buf, 'is_glow_preview', 1)
+    execute 'tnoremap <buffer> <silent> ' . g:mapleader . 'mv <C-w>:bwipeout!<CR>'
+  endif
+endfunction
+
+function! s:OpenGlowTerminator() abort
+  let l:glow = s:ResolveGlowBin()
+  let l:file = expand('%:p')
+  if !executable('terminator') || empty($DISPLAY) || empty(l:glow) || !filereadable(l:file)
+    echohl WarningMsg | echom '[Markdown] 無 Terminator 桌面環境或尚未儲存檔案，請改用 ,mv 分割視窗預覽' | echohl None
+    return
+  endif
+  if &modified | silent! update | endif
+  call job_start(['terminator', '-x', l:glow, '-s', 'dark', '-p', l:file], {
+        \ 'env': {'PAGER': 'less -R', 'LESS': '-R'},
+        \ })
+endfunction
+
+function! s:ToggleMarkdownConceal() abort
+  if &l:conceallevel > 0
+    setlocal conceallevel=0
+    echo '[Markdown] 原始碼模式 (conceallevel=0)'
+  else
+    setlocal conceallevel=2 concealcursor=
+    echo '[Markdown] 隱藏語法模式 (conceallevel=2，游標所在行自動展開)'
+  endif
+endfunction
+
+augroup MarkdownPreview
+  autocmd!
+  autocmd FileType markdown setlocal conceallevel=2 concealcursor=
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mv :call <SID>ToggleGlowPreview()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mv <Esc>:call <SID>ToggleGlowPreview()<CR>
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mp :call <SID>OpenGlowTerminator()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mp <Esc>:call <SID>OpenGlowTerminator()<CR>
+  autocmd FileType markdown nnoremap <buffer> <silent> <leader>mc :call <SID>ToggleMarkdownConceal()<CR>
+  autocmd FileType markdown inoremap <buffer> <silent> <leader>mc <Esc>:call <SID>ToggleMarkdownConceal()<CR>
+augroup END
 ```
+
+上面兩段函式專門避開了直接寫單行對應最容易踩的兩個坑：
+- **`,mv` 為什麼用 `term_start` 而不是 `:terminal glow %:p`**：不加 `-p` 與 `PAGER=less -R` 環境變數時，`glow` 輸出完會直接關閉分割視窗，或在唯讀緩衝區觸發 `E21`；封裝成 `ToggleGlowPreview()` 後，寬螢幕自動垂直分割、窄螢幕水平分割，再按一次 `,mv` 即可原地關閉。
+- **`,mp` 為什麼用參數陣列呼叫 `terminator -x`**：直接寫 `terminator -x 'cd %:h && glow %:t'` 會被 `terminator` 當成單一執行檔名稱而報錯；改為 `job_start(['terminator', '-x', l:glow, '-s', 'dark', '-p', l:file], ...)` 才不會解析失敗。
+
+如果你經常在 Vim 裡撰寫附帶本機截圖的文件，還可以直接從 [hippo0913/dotfiles](https://github.com/hippo0913/dotfiles) 的 `.vimrc.custom.config` 取得現成的兩組擴充快捷鍵對應：`gx` / `,mo` 支援在游標行直接開啟行內圖片、本機 `file://` 或網頁連結；`,mb` 會自動改寫相對圖片路徑，並優先喚起 Typora 進行圖文全覽（無桌面環境自動回退至 `,mv`）。
 
 ### 4.2 初始化 `~/.vim/coc-settings.json` 與 `coc-clangd`
 
@@ -240,7 +323,9 @@ fc-cache -vf ~/.local/share/fonts
 | 重新命名與修復 | `,rn` / `,qf` | 跨檔案安全重新命名符號／彈出診斷快速修復 |
 | 符號大綱 | `,t` | 右側開關 `Tagbar` 函式／結構體大綱 |
 | 瀏覽器 Markdown 預覽 | `<F7>` / `<F8>` | 瀏覽器即時同步預覽與停止 |
-| 終端機 Markdown 預覽 | `,mp` / `,mv` | 獨立終端機視窗或 Vim 9 `:terminal` 分割視窗用 `glow` 渲染 |
+| 終端機 Markdown 預覽 | `,mv` / `,mp` | `,mv` 同鍵開關 Vim 內建 `glow -p` 分割視窗；`,mp` 彈出獨立 Terminator 視窗 |
+| 原地語法隱藏切換 | `,mc` | 在 `conceallevel=2`（隱藏語法符號、游標行自動展開）與原始碼模式間切換 |
+| 截圖直開與圖文全覽（選用擴充） | `gx` / `,mo` / `,mb` | 套用 dotfiles 擴充快捷鍵對應後，直開行內圖片／連結或喚起 Typora 圖文全覽 |
 | LSP 健康檢查 | `:CocInfo` | 顯示 `clangd` 服務狀態為 `running` |
 
 需要擴充 Python、JSON、Shell 或前端語言支援時，直接裝對應擴充套件即可：
