@@ -24,6 +24,12 @@ import {
 import { collectWorkflowStatus } from './cloud-scheduler.mjs';
 import { resolveRepoLockPath } from './lib/schedules.mjs';
 import { STATS_BRANCH_CDN_URL, STATS_BRANCH_RAW_URL } from './lib/stats-branch.mjs';
+import {
+  CLOUD_OPS_UNITS,
+  WORKSTATION_OPS_UNITS,
+  findOpsDbPath,
+  formatOpsHealthReport,
+} from './lib/ops-health.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -214,6 +220,80 @@ async function formatTimerStatus() {
   return lines.join('\n');
 }
 
+async function formatOpsHealth() {
+  const isCloud = fs.existsSync(
+    path.join(os.homedir(), '.config/systemd/user/hippo-blog-scheduler.timer')
+  );
+  const units = isCloud ? CLOUD_OPS_UNITS : WORKSTATION_OPS_UNITS;
+
+  const unitStatuses = [];
+  for (const [unit, label] of units) {
+    try {
+      const { stdout } = await execFileAsync('systemctl', ['--user', 'is-active', unit], { timeout: 3000 });
+      unitStatuses.push({ unit, label, state: stdout.trim() || 'unknown' });
+    } catch (err) {
+      unitStatuses.push({ unit, label, state: (err.stdout || '').trim() || 'inactive' });
+    }
+  }
+
+  let failedUnits = [];
+  try {
+    const { stdout } = await execFileAsync(
+      'systemctl',
+      ['--user', 'list-units', '--state=failed', '--plain', '--no-legend'],
+      { timeout: 3000 }
+    );
+    failedUnits = stdout
+      .split('\n')
+      .map((line) => line.trim().split(/\s+/)[0])
+      .filter((name) => name && name.startsWith('hippo-blog-'));
+  } catch {
+    // Ignore when systemd user bus is unavailable
+  }
+
+  let gitHead = '';
+  try {
+    const { stdout } = await execFileAsync('git', ['-C', REPO, 'rev-parse', '--short', 'HEAD'], { timeout: 3000 });
+    gitHead = stdout.trim();
+  } catch {}
+
+  const statsData = await fetchLatestStatsJson();
+
+  let workflowRows = null;
+  let workflowError = '';
+  try {
+    const wf = await collectWorkflowStatus();
+    workflowRows = wf.rows;
+  } catch (err) {
+    workflowError = err?.message || String(err);
+  }
+
+  let dbStats = null;
+  const dbPath = findOpsDbPath(REPO);
+  if (dbPath) {
+    try {
+      const { stdout } = await execFileAsync(
+        'python3',
+        [path.join(REPO, 'tools/ops_db.py'), '--db', dbPath, 'stats'],
+        { timeout: 5000 }
+      );
+      dbStats = JSON.parse(stdout);
+    } catch {}
+  }
+
+  return formatOpsHealthReport({
+    hostname: os.hostname(),
+    isCloud,
+    gitHead,
+    unitStatuses,
+    failedUnits,
+    statsData,
+    workflowRows,
+    workflowError,
+    dbStats,
+  });
+}
+
 function formatHelp() {
   return [
     '👋 你好，我是小河马博客运营官，随时可以在这里跟我聊博客的事：',
@@ -221,7 +301,8 @@ function formatHelp() {
     '【秒回快捷指令】',
     '• 发「数据」或「看板」：看最新全网阅读、曝光和头号机会',
     '• 发「实验」或「台账」：看正在观察期的旧文优化和自动新文',
-    '• 发「状态」：看后台 8 个自动化服务的运行状态',
+    '• 发「状态」：看后台自动化服务与今日工作流进度',
+    '• 发「/ops」或「巡检」：一键运维健康体检（服务、failed 单元、stats-data 新鲜度、队列账本）',
     '',
     '【直接用大白话吩咐我干活】',
     '• “帮我看看这周哪篇文章最值得改，为什么？”',
@@ -422,6 +503,10 @@ async function handleIncomingMessage(client, data) {
     await replyFeishuText(client, messageId, await formatTimerStatus());
     return;
   }
+  if (/^(\/?ops|运维|巡检|健康|运维巡检)$/i.test(text)) {
+    await replyFeishuText(client, messageId, await formatOpsHealth());
+    return;
+  }
 
   if (!fs.existsSync(AGY_BIN)) {
     await replyFeishuText(
@@ -498,7 +583,19 @@ async function main() {
   log('INFO', 'Feishu WSClient connected and listening for im.message.receive_v1');
 }
 
-main().catch((err) => {
-  log('ERROR', 'Fatal startup error:', err?.stack || err?.message || String(err));
-  process.exit(1);
-});
+if (process.argv.includes('--print-ops')) {
+  formatOpsHealth()
+    .then((report) => {
+      console.log(report);
+      process.exit(0);
+    })
+    .catch((err) => {
+      console.error('Failed to generate /ops report:', err?.stack || err?.message || err);
+      process.exit(1);
+    });
+} else {
+  main().catch((err) => {
+    log('ERROR', 'Fatal startup error:', err?.stack || err?.message || String(err));
+    process.exit(1);
+  });
+}

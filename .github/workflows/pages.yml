@@ -136,6 +136,10 @@ jobs:
         if: steps.build_mode.outputs.fast_path != 'true'
         timeout-minutes: 10
         run: npm run build
+      - name: Full Site Technical Audit (Links, Images, Canonical, Hreflang, JSON-LD, Sitemaps)
+        if: steps.build_mode.outputs.fast_path != 'true'
+        timeout-minutes: 5
+        run: npm run audit:site
       - name: Browser Smoke Audit (8 Locales)
         if: steps.build_mode.outputs.fast_path != 'true'
         timeout-minutes: 8
