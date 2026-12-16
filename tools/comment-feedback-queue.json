@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T07:23:19.000Z",
+  "updatedAt": "2026-12-16T08:22:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -33,7 +33,9 @@
       "commentUrl": "https://dev.to/hippo0913/inside-claude-codes-engine-understanding-the-agent-harness-3d5n#comment-3og4k",
       "author": "autocatsol",
       "createdAt": "2026-12-09T22:43:35Z",
-      "status": "pending"
+      "status": "replied",
+      "repliedAt": "2026-12-16T08:17:00.000Z",
+      "replyUrl": "https://dev.to/hippo0913/comment/3phng"
     },
     {
       "platform": "devto",
@@ -42,7 +44,9 @@
       "commentUrl": "https://dev.to/hippo0913/running-4-parallel-google-antigravity-agy-cli-sessions-without-chrome-collisions-or-repo-mix-ups-44fp#comment-3od1n",
       "author": "dosaygo",
       "createdAt": "2026-12-09T07:58:49Z",
-      "status": "pending"
+      "status": "replied",
+      "repliedAt": "2026-12-16T08:18:00.000Z",
+      "replyUrl": "https://dev.to/hippo0913/comment/3phnj"
     }
   ]
 }
