@@ -61,6 +61,20 @@ export function evaluateStatsFreshness(statsData, nowMs = Date.now(), staleHours
   };
 }
 
+export function pickNewestStatsPayload(candidates = []) {
+  let best = null;
+  let bestTs = -1;
+  for (const item of candidates) {
+    if (!item || typeof item !== 'object' || !item.overview) continue;
+    const ts = parseUpdatedAtMs(item.updatedAt) ?? 0;
+    if (!best || ts > bestTs) {
+      best = item;
+      bestTs = ts;
+    }
+  }
+  return best;
+}
+
 export function findOpsDbPath(repoDir, homeDir = os.homedir()) {
   const candidates = [
     path.join(repoDir, 'republish/automation/blog-ops.db'),

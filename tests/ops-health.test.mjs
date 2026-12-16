@@ -3,8 +3,18 @@ import assert from 'node:assert/strict';
 import {
   parseUpdatedAtMs,
   evaluateStatsFreshness,
+  pickNewestStatsPayload,
   formatOpsHealthReport,
 } from '../tools/lib/ops-health.mjs';
+
+test('pickNewestStatsPayload selects highest updatedAt across stale CDN and fresh snapshots', () => {
+  const picked = pickNewestStatsPayload([
+    null,
+    { updatedAt: '2026-12-16 15:28 CST', overview: { totalViews: 9356 } },
+    { updatedAt: '2026-12-16 18:53 CST', overview: { totalViews: 9563 } },
+  ]);
+  assert.equal(picked.overview.totalViews, 9563);
+});
 
 test('parseUpdatedAtMs handles CST display timestamp and ISO strings', () => {
   const cstMs = parseUpdatedAtMs('2026-12-16 18:53 CST');

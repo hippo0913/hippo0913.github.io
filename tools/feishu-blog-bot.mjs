@@ -28,6 +28,7 @@ import {
   CLOUD_OPS_UNITS,
   WORKSTATION_OPS_UNITS,
   findOpsDbPath,
+  pickNewestStatsPayload,
   formatOpsHealthReport,
 } from './lib/ops-health.mjs';
 
@@ -99,21 +100,22 @@ function readJsonSafe(filePath) {
 }
 
 async function fetchLatestStatsJson() {
-  for (const url of LIVE_STATS_URLS) {
-    try {
+  const local = readJsonSafe(DATA_JSON);
+  const results = await Promise.allSettled(
+    LIVE_STATS_URLS.map(async (url) => {
       const res = await fetch(`${url}?t=${Date.now()}`, {
         headers: { 'User-Agent': 'hippo0913-feishu-bot' },
         signal: AbortSignal.timeout(6000),
       });
-      if (res.ok) {
-        const live = await res.json();
-        if (live?.overview) return live;
-      }
-    } catch {
-      // Try next fallback URL
-    }
-  }
-  return readJsonSafe(DATA_JSON);
+      if (!res.ok) return null;
+      return await res.json();
+    })
+  );
+  const candidates = results
+    .filter((r) => r.status === 'fulfilled' && r.value)
+    .map((r) => r.value);
+  if (local) candidates.push(local);
+  return pickNewestStatsPayload(candidates);
 }
 
 async function formatStatsSummary() {
