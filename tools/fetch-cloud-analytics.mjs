@@ -30,6 +30,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadSecret } from './lib/secrets.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -108,17 +109,7 @@ const ISO3_COUNTRY_LABELS = {
 };
 
 function readSecret(name) {
-  if (process.env[name] && process.env[name].trim()) {
-    return process.env[name].trim();
-  }
-  const secretsPath = path.join(os.homedir(), '.env.secrets');
-  if (!fs.existsSync(secretsPath)) return '';
-  for (const rawLine of fs.readFileSync(secretsPath, 'utf8').split(/\r?\n/)) {
-    const line = rawLine.trim().replace(/^export\s+/, '');
-    if (!line || line.startsWith('#') || !line.startsWith(`${name}=`)) continue;
-    return line.slice(name.length + 1).trim().replace(/^(['"])(.*)\1$/, '$2');
-  }
-  return '';
+  return loadSecret(name, '');
 }
 
 function nowCstIso() {

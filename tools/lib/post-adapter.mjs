@@ -5,28 +5,11 @@
  */
 
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
+import { loadSecret } from './secrets.mjs';
 
-export function loadSecretFromEnvOrFile(key, fallback = '', secretsPath = path.join(os.homedir(), '.env.secrets')) {
-  if (process.env[key] && process.env[key].trim()) {
-    return process.env[key].trim();
-  }
-  if (fs.existsSync(secretsPath)) {
-    const lines = fs.readFileSync(secretsPath, 'utf8').split(/\r?\n/);
-    const re = new RegExp(`^(?:export\\s+)?${key}=(.*)$`);
-    for (const line of lines) {
-      const m = line.trim().match(re);
-      if (m) {
-        let val = m[1].trim();
-        if (val.length >= 2 && val[0] === val[val.length - 1] && (val[0] === '"' || val[0] === "'")) {
-          val = val.slice(1, -1);
-        }
-        if (val) return val;
-      }
-    }
-  }
-  return fallback;
+export function loadSecretFromEnvOrFile(key, fallback = '', secretsPath = '') {
+  return loadSecret(key, fallback, secretsPath);
 }
 
 export function walkMarkdown(dir) {

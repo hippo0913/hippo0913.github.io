@@ -26,16 +26,16 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { CLOUD_WORKFLOW_SCHEDULES, resolveRepoLockPath } from './lib/schedules.mjs';
+import { loadSecret } from './lib/secrets.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const REPO = 'hippo0913/hippo0913.github.io';
 const TZ = 'Asia/Shanghai';
-const SECRETS_FILE = path.join(os.homedir(), '.env.secrets');
 const LOG_DIR = path.join(os.homedir(), '.local', 'state', 'hippo-blog', 'logs');
 const LOCK_PATH = path.join(os.tmpdir(), `hippo-blog-scheduler-${process.getuid?.() ?? 'user'}.lock`);
-const REPO_LOCK_PATH =
-  process.env.HIPPO_BLOG_REPO_LOCK || path.join(os.tmpdir(), `hippo-blog-repo-${process.getuid?.() ?? 'user'}.lock`);
+const REPO_LOCK_PATH = resolveRepoLockPath();
 const ACTIVE_STATUSES = new Set(['in_progress', 'queued', 'waiting', 'pending', 'requested']);
 const MAX_DAILY_FAILURES_BEFORE_TRIP = 2;
 const EARLY_TOLERANCE_HOURS = 2 / 60; // 2-minute early tolerance for timer jitter
@@ -44,74 +44,11 @@ const DRY_RUN = process.argv.includes('--dry-run');
 const STATUS_ONLY = process.argv.includes('--status');
 const SYNC_REPO = process.argv.includes('--sync-repo');
 
-// Primary CST slots (GitHub native `schedule` crons are staggered +30m later as backup)
-export const WORKFLOWS = [
-  {
-    file: 'sync-qiita.yml',
-    label: 'Qiita (JA)',
-    slots: [
-      { triggerCst: 8 + 17 / 60 },
-      { triggerCst: 19 + 17 / 60 },
-    ],
-  },
-  {
-    file: 'sync-zenn.yml',
-    label: 'Zenn (JA)',
-    slots: [{ triggerCst: 10 + 43 / 60 }],
-  },
-  {
-    file: 'sync-cnblogs.yml',
-    label: 'CNBlogs (CN)',
-    slots: [
-      { triggerCst: 10 + 17 / 60 },
-      { triggerCst: 20 + 43 / 60 },
-    ],
-  },
-  {
-    file: 'sync-devto.yml',
-    label: 'Dev.to (EN/FR/ES)',
-    perLangMatch: true,
-    slots: [
-      { triggerCst: 15 + 19 / 60, lang: 'en', inputs: { lang: 'en' } },
-      { triggerCst: 19 + 49 / 60, lang: 'fr', inputs: { lang: 'fr' } },
-      { triggerCst: 21 + 19 / 60, lang: 'en', inputs: { lang: 'en' } },
-      { triggerCst: 22 + 49 / 60, lang: 'es', inputs: { lang: 'es' } },
-    ],
-  },
-  {
-    file: 'sync-stats.yml',
-    label: 'Stats & Feishu Digest',
-    minStartCst: 22.5, // Only evening runs (>= 22:30 CST) satisfy the 23:13 daily digest
-    slots: [{ triggerCst: 23 + 13 / 60 }],
-  },
-];
-
-function loadSecretsEnv() {
-  const env = {};
-  if (!fs.existsSync(SECRETS_FILE)) return env;
-  const raw = fs.readFileSync(SECRETS_FILE, 'utf8');
-  for (const line of raw.split(/\r?\n/)) {
-    const trimmed = line.trim().replace(/^export\s+/, '');
-    if (!trimmed || trimmed.startsWith('#')) continue;
-    const eq = trimmed.indexOf('=');
-    if (eq <= 0) continue;
-    const key = trimmed.slice(0, eq).trim();
-    let val = trimmed.slice(eq + 1).trim();
-    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-      val = val.slice(1, -1);
-    }
-    env[key] = val;
-  }
-  return env;
-}
+// Primary CST slots (single source of truth in tools/lib/schedules.mjs)
+export const WORKFLOWS = CLOUD_WORKFLOW_SCHEDULES;
 
 function getDispatchToken() {
-  const fileEnv = loadSecretsEnv();
-  return (
-    process.env.GH_BLOG_DISPATCH_TOKEN ||
-    fileEnv.GH_BLOG_DISPATCH_TOKEN ||
-    ''
-  ).trim();
+  return loadSecret('GH_BLOG_DISPATCH_TOKEN', '');
 }
 
 export function getCstParts(date = new Date()) {

@@ -22,6 +22,7 @@ import {
   addFeishuReaction,
 } from './feishu-common.mjs';
 import { collectWorkflowStatus } from './cloud-scheduler.mjs';
+import { resolveRepoLockPath } from './lib/schedules.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -32,8 +33,8 @@ const EXP_JSON = path.join(REPO, 'tools/optimization-experiments.json');
 const LIVE_STATS_URL = 'https://hippo0913.com/stats/data.json';
 const AGY_BIN = process.env.AGY_BIN || path.join(os.homedir(), '.local/bin/agy');
 const AGY_PROXY_URL = (process.env.AGY_PROXY_URL || '').trim();
-const REPO_LOCK_FILE =
-  process.env.HIPPO_BLOG_REPO_LOCK || path.join(os.tmpdir(), `hippo-blog-repo-${process.getuid?.() ?? 'user'}.lock`);
+const REPO_LOCK_FILE = resolveRepoLockPath();
+const ALLOW_TOFU_BIND = process.env.FEISHU_ALLOW_TOFU_BIND === '1';
 const SEEN_MSG_MAX = 500;
 const MAX_HISTORY_TURNS = 6;
 const AGY_TIMEOUT_MS = 18 * 60 * 1000;
@@ -348,9 +349,21 @@ async function handleIncomingMessage(client, data) {
   if (!text) return;
   log('INFO', `Received ${chatType} msg from ${openId.slice(0, 12)}...: ${text.slice(0, 80)}`);
 
-  // Owner binding & strict authorization check
+  // Owner binding & strict authorization check (TOFU disabled by default in production)
   let ownerOpenId = getEffectiveOwnerOpenId();
   if (!ownerOpenId) {
+    if (!ALLOW_TOFU_BIND) {
+      log(
+        'WARN',
+        `Rejected sender ${openId} because FEISHU_BLOG_OWNER_OPEN_ID is not configured and FEISHU_ALLOW_TOFU_BIND!=1`
+      );
+      await replyFeishuText(
+        client,
+        messageId,
+        '机器人尚未配置主人身份（FEISHU_BLOG_OWNER_OPEN_ID），请联系管理员在服务端显式配置后再使用。'
+      );
+      return;
+    }
     if (chatType !== 'p2p') {
       await replyFeishuText(client, messageId, '请先私聊我发一句「绑定」，锁定你的主人身份后再在群里使用。');
       return;

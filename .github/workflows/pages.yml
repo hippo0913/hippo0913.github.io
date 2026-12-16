@@ -11,9 +11,11 @@ on:
       - '.githooks/**'
       - '.github/workflows/sync-*.yml'
       - '.github/workflows/tools-ci.yml'
+      - '.github/workflows/cloud-watchdog-external.yml'
       - 'tools/blog-health.mjs'
       - 'tools/cloud-scheduler.mjs'
       - 'tools/check-schedule-dedup.mjs'
+      - 'tools/check-cloud-node-external.mjs'
       - 'tools/feishu-*.mjs'
       - 'tools/notify-feishu-*.mjs'
       - 'tools/send-ops-report.mjs'
@@ -44,7 +46,7 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 2
-      - name: Classify commit scope (skip duplicate search pings on stats-only pushes)
+      - name: Classify commit scope (detect stats-only pushes)
         id: diffcheck
         run: |
           if [ "${{ github.event_name }}" != "push" ]; then
@@ -62,20 +64,58 @@ jobs:
           else
             echo "is_stats_only=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Restore built public/ cache for stats-only fast path
+        id: public_cache
+        uses: actions/cache@v4
+        with:
+          path: .pages-public-cache/public.tar.gz
+          key: pages-public-v1-${{ hashFiles('source/**', 'source-*/**', '_config*.yml', 'themes/**', 'scripts/**', 'package-lock.json', 'tools/build-all.js', '!source/stats/data.json') }}
+      - name: Decide build mode (fast stats refresh vs full 8-locale build)
+        id: build_mode
+        run: |
+          if [ "${{ steps.diffcheck.outputs.is_stats_only }}" = "true" ] && [ "${{ steps.public_cache.outputs.cache-hit }}" = "true" ] && [ -f ".pages-public-cache/public.tar.gz" ]; then
+            echo "fast_path=true" >> "$GITHUB_OUTPUT"
+            echo "[pages] Fast path enabled: reusing cached 8-locale public/ and refreshing stats/data.json only."
+          else
+            echo "fast_path=false" >> "$GITHUB_OUTPUT"
+            echo "[pages] Full 8-locale build required (is_stats_only=${{ steps.diffcheck.outputs.is_stats_only }}, cache_hit=${{ steps.public_cache.outputs.cache-hit }})."
+          fi
       - name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
+      - name: Fast-path refresh public/stats/data.json
+        if: steps.build_mode.outputs.fast_path == 'true'
+        run: |
+          rm -rf public
+          mkdir -p public
+          tar -xzf .pages-public-cache/public.tar.gz -C public
+          test -f public/index.html
+          test -f public/stats/index.html
+          cp source/stats/data.json public/stats/data.json
+          node -e '
+            const fs = require("node:fs");
+            const d = JSON.parse(fs.readFileSync("public/stats/data.json", "utf8"));
+            if (!d.updatedAt || typeof d?.overview?.totalViews !== "number") {
+              throw new Error("Invalid public/stats/data.json payload");
+            }
+            console.log("[pages-fast-path] Verified data.json:", d.updatedAt, "totalViews=", d.overview.totalViews);
+          '
       - name: Install Dependencies
+        if: steps.build_mode.outputs.fast_path != 'true'
         run: npm ci --omit=dev
       - name: Run Unit Tests
+        if: steps.build_mode.outputs.fast_path != 'true'
         run: npm test
       - name: Lint Content Quality (Strict)
+        if: steps.build_mode.outputs.fast_path != 'true'
         run: node tools/lint-content.mjs --strict
       - name: Verify Multilingual Translations
+        if: steps.build_mode.outputs.fast_path != 'true'
         run: python3 .agents/skills/blog-translate/scripts/verify_translation.py --all-langs
       - name: Validate 4-Platform Sync Formatting
+        if: steps.build_mode.outputs.fast_path != 'true'
         run: |
           node tools/sync-devto.mjs --lang en --validate-all
           node tools/sync-devto.mjs --lang es --validate-all
@@ -84,16 +124,24 @@ jobs:
           node tools/sync-zenn.mjs --validate-all
           node tools/sync-cnblogs.mjs --validate-all
       - name: Build
+        if: steps.build_mode.outputs.fast_path != 'true'
         timeout-minutes: 10
         run: npm run build
       - name: Browser Smoke Audit (8 Locales)
+        if: steps.build_mode.outputs.fast_path != 'true'
         timeout-minutes: 8
         run: node tools/verify-live-site.mjs --local
+      - name: Pack built public/ for future stats-only fast path
+        if: steps.build_mode.outputs.fast_path != 'true'
+        run: |
+          mkdir -p .pages-public-cache
+          tar -czf .pages-public-cache/public.tar.gz -C public .
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
       - name: Upload sitemaps artifact for post-deploy search pings
+        if: steps.diffcheck.outputs.is_stats_only != 'true'
         uses: actions/upload-artifact@v4
         with:
           name: built-sitemaps

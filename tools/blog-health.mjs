@@ -18,6 +18,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { CHINESE_ONLY_POSTS, LOCALE_DIRS } from './lib/locales.mjs';
+import { getHealthWorkflowConfigs } from './lib/schedules.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -27,13 +28,7 @@ const TZ = 'Asia/Shanghai';
 const AS_JSON = process.argv.includes('--json');
 const OFFLINE = process.argv.includes('--offline');
 
-const CLOUD_WORKFLOWS = [
-  { file: 'sync-qiita.yml', label: 'Qiita (JA)', deadlinesCst: [9.25, 20.25] },
-  { file: 'sync-zenn.yml', label: 'Zenn (JA)', deadlinesCst: [11.75] },
-  { file: 'sync-cnblogs.yml', label: 'CNBlogs (CN)', deadlinesCst: [11.25, 21.75] },
-  { file: 'sync-devto.yml', label: 'Dev.to (EN/FR/ES)', deadlinesCst: [16.25, 20.75, 22.25, 23.75] },
-  { file: 'sync-stats.yml', label: 'Stats (Cloud)', deadlinesCst: [23.75] },
-];
+const CLOUD_WORKFLOWS = getHealthWorkflowConfigs();
 
 const SYSTEMD_TIMERS = [
   { unit: 'hippo-blog-republish.timer', lastRunFile: '.last-run-republish.txt' },

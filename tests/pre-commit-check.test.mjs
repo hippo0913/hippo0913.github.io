@@ -43,9 +43,19 @@ test('pre-commit: blocks editing posts under active SEO cooldown unless explicit
 
 test('pre-commit: detects secret tokens in staged diff lines and ignores tests/', () => {
   const leaks = checkAddedLinesForSecrets({
-    'tools/foo.mjs': ['const tok = "github_pat_1234567890abcdefghijklmnopqrstuvwx";'],
+    'tools/foo.mjs': [
+      'const tok = "github_pat_1234567890abcdefghijklmnopqrstuvwx";',
+      'const hook = "https://open.feishu.cn/open-apis/bot/v2/hook/12345678-1234-1234-1234-1234567890ab";',
+      'const sa = "eyJ0eXBlIjoic2VydmljZV9hY2NvdW50IiwicHJvamVjdF9pZCI6ImRlbW8iLCJwcml2YXRlX2tleSI6ImFiYyJ9";',
+      'QIITA_TOKEN="abcdef1234567890abcdef1234567890"',
+    ],
+    'docs/example.md': [
+      'QIITA_TOKEN=YOUR_QIITA_TOKEN_PLACEHOLDER',
+      'DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}',
+      'FEISHU_WEBHOOK_SECRET=<feishu_webhook_secret_here>',
+    ],
     'tests/fake.test.mjs': ['const fake = "sk-1234567890abcdefghijklmnop";'],
   });
-  assert.equal(leaks.length, 1);
-  assert.ok(leaks[0].includes('tools/foo.mjs'));
+  assert.equal(leaks.length, 4);
+  assert.ok(leaks.every((msg) => msg.includes('tools/foo.mjs')));
 });

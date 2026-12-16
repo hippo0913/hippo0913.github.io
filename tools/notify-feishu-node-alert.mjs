@@ -205,19 +205,21 @@ async function deliverFeishuCard(card, dryRun) {
   console.log('[node-alert] Sent Feishu app direct alert.');
 }
 
-async function runUnitFailureMode(unit, dryRun) {
+async function runUnitFailureMode(unit, dryRun, role = 'cloud') {
   const cooldownMap = readCooldownMap();
-  const key = `unit:${unit}`;
+  const key = `unit:${role}:${unit}`;
   if (!dryRun && shouldSuppressAlert(cooldownMap, key, 15 * 60 * 1000)) {
     console.log(`[node-alert] Cooldown active for ${unit}; skipping duplicate alert.`);
     return;
   }
 
   const host = os.hostname();
+  const roleLabel = role === 'workstation' ? '本机工作站' : '云端节点';
+  const titlePrefix = role === 'workstation' ? '🚨 本机博客服务异常' : '🚨 云端博客服务异常';
   const tail = readJournalTail(unit, 12);
   const body = [
     `**告警时间**：${nowCst()}`,
-    `**云端节点**：\`${host}\``,
+    `**${roleLabel}**：\`${host}\``,
     `**失败服务**：\`${unit}\``,
     '',
     '**最近日志片段**：',
@@ -226,11 +228,31 @@ async function runUnitFailureMode(unit, dryRun) {
     '```',
   ].join('\n');
 
-  const card = buildAlertCard(`🚨 云端博客服务异常 · ${unit}`, body);
+  const card = buildAlertCard(`${titlePrefix} · ${unit}`, body);
   await deliverFeishuCard(card, dryRun);
   if (!dryRun) {
     cooldownMap[key] = Date.now();
     writeCooldownMap(cooldownMap);
+  }
+}
+
+async function pingExternalHeartbeat(dryRun) {
+  const pingUrl = loadSecretFromEnvOrFile('HEARTBEAT_PING_URL', '');
+  if (!pingUrl) return false;
+  if (dryRun) {
+    console.log('[node-alert] Dry-run: would ping HEARTBEAT_PING_URL.');
+    return true;
+  }
+  try {
+    const res = await fetch(pingUrl, { method: 'GET', signal: AbortSignal.timeout(10_000) });
+    if (!res.ok) {
+      console.warn(`[node-alert] External heartbeat HTTP ${res.status}`);
+      return false;
+    }
+    return true;
+  } catch (err) {
+    console.warn(`[node-alert] External heartbeat error: ${err?.message || err}`);
+    return false;
   }
 }
 
@@ -244,8 +266,11 @@ async function runWatchdogMode(dryRun) {
   const issues = evaluateNodeHealth({ unitStates, proxyReachable, diskUsedPct });
 
   if (issues.length === 0) {
+    const pinged = await pingExternalHeartbeat(dryRun);
     if (dryRun) {
-      console.log(JSON.stringify({ ok: true, host: os.hostname(), diskUsedPct, proxyReachable, unitStates }, null, 2));
+      console.log(
+        JSON.stringify({ ok: true, host: os.hostname(), diskUsedPct, proxyReachable, unitStates, heartbeatPinged: pinged }, null, 2)
+      );
     }
     return;
   }
@@ -279,13 +304,15 @@ async function main() {
   const watchdog = args.includes('--watchdog');
   const unitIdx = args.indexOf('--unit');
   const unit = unitIdx !== -1 ? args[unitIdx + 1] : '';
+  const roleIdx = args.indexOf('--role');
+  const role = roleIdx !== -1 && args[roleIdx + 1] === 'workstation' ? 'workstation' : 'cloud';
 
   if (unit) {
-    await runUnitFailureMode(unit, dryRun);
+    await runUnitFailureMode(unit, dryRun, role);
   } else if (watchdog) {
     await runWatchdogMode(dryRun);
   } else {
-    console.error('Usage: node tools/notify-feishu-node-alert.mjs (--unit <name> | --watchdog) [--dry-run]');
+    console.error('Usage: node tools/notify-feishu-node-alert.mjs (--unit <name> [--role cloud|workstation] | --watchdog) [--dry-run]');
     process.exit(2);
   }
 }

@@ -1,0 +1,46 @@
+name: Cloud Node External Watchdog
+
+on:
+  schedule:
+    # 11:30 CST (03:30 UTC) & 20:30 CST (12:30 UTC) — independent of hippo-stock
+    - cron: '30 3,12 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run without sending Feishu alert'
+        type: boolean
+        default: false
+
+concurrency:
+  group: cloud-watchdog-external
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/check-cloud-node-external.mjs
+            tools/lib/schedules.mjs
+            tools/lib/secrets.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify hippo-stock external scheduler liveness
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            node tools/check-cloud-node-external.mjs --dry-run
+          else
+            node tools/check-cloud-node-external.mjs
+          fi

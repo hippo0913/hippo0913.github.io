@@ -3,28 +3,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import * as Lark from '@larksuiteoapi/node-sdk';
+import { DEFAULT_SECRETS_FILE, loadSecretsEnv as loadUnifiedSecretsEnv } from './lib/secrets.mjs';
 
-export const SECRETS_FILE = path.join(os.homedir(), '.env.secrets');
+export const SECRETS_FILE = DEFAULT_SECRETS_FILE;
 export const OWNER_STATE_DIR = path.join(os.homedir(), '.config', 'hippo-blog');
 export const OWNER_STATE_FILE = path.join(OWNER_STATE_DIR, 'feishu-owner.json');
 
-export function loadSecretsEnv() {
-  const env = {};
-  if (!fs.existsSync(SECRETS_FILE)) return env;
-  const raw = fs.readFileSync(SECRETS_FILE, 'utf8');
-  for (const line of raw.split(/\r?\n/)) {
-    const trimmed = line.trim().replace(/^export\s+/, '');
-    if (!trimmed || trimmed.startsWith('#')) continue;
-    const eq = trimmed.indexOf('=');
-    if (eq <= 0) continue;
-    const key = trimmed.slice(0, eq).trim();
-    let val = trimmed.slice(eq + 1).trim();
-    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-      val = val.slice(1, -1);
-    }
-    env[key] = val;
-  }
-  return env;
+export function loadSecretsEnv(explicitPath = '') {
+  return loadUnifiedSecretsEnv(explicitPath);
 }
 
 export function getFeishuConfig() {

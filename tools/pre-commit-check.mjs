@@ -31,7 +31,14 @@ const SECRET_PATTERNS = [
   { name: 'Google API key', re: /\bAIza[0-9A-Za-z_-]{20,}\b/ },
   { name: 'AWS access key', re: /\bAKIA[0-9A-Z]{16}\b/ },
   { name: 'Yandex OAuth token', re: /\by0__[A-Za-z0-9_-]{20,}\b/ },
+  { name: 'Feishu Bot Webhook URL', re: /https:\/\/open\.feishu\.cn\/open-apis\/bot\/v2\/hook\/[0-9a-f-]{20,}/i },
+  { name: 'Base64 Google Service Account JSON', re: /\beyJ0eXBlIjoi[A-Za-z0-9+/=]{40,}\b/ },
   { name: 'Private key block', re: /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/ },
+  {
+    name: 'Hardcoded platform/Feishu secret assignment',
+    re: /\b(?:FEISHU_WEBHOOK_SECRET|FEISHU_BLOG_APP_SECRET|QIITA_TOKEN|DEVTO_API_KEY|CNBLOGS_TOKEN|BING_WEBMASTER_API_KEY|BAIDU_PUSH_TOKEN|GH_BLOG_DISPATCH_TOKEN|GH_STATS_TOKEN)\s*[:=]\s*['"]?[A-Za-z0-9_+/=-]{16,}['"]?/,
+    ignoreRe: /(?:YOUR_|EXAMPLE|PLACEHOLDER|DUMMY|REDACTED|TEST_TOKEN|xxxx|\$\{\{|<[A-Za-z0-9_-]+>)/i,
+  },
 ];
 
 export function getCstDateStr(date = new Date()) {
@@ -86,7 +93,7 @@ export function checkAddedLinesForSecrets(addedLinesByFile) {
     if (norm.startsWith('tests/')) continue;
     for (const line of lines) {
       for (const pat of SECRET_PATTERNS) {
-        if (pat.re.test(line)) {
+        if (pat.re.test(line) && (!pat.ignoreRe || !pat.ignoreRe.test(line))) {
           errors.push(`Possible secret leak (${pat.name}) in staged file: ${norm}`);
         }
       }

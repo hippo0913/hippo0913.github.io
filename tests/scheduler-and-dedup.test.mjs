@@ -1,3 +1,6 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -7,6 +10,7 @@ import {
   matchesLang,
   parseArgs,
 } from '../tools/check-schedule-dedup.mjs';
+import { evaluateCloudDispatcherLiveness } from '../tools/check-cloud-node-external.mjs';
 import {
   WORKFLOWS,
   detectDevtoRunLang,
@@ -14,6 +18,8 @@ import {
   isIgnoredTitle as isSchedulerIgnoredTitle,
   pickMissingDevtoSlot,
 } from '../tools/cloud-scheduler.mjs';
+import { CLOUD_WORKFLOW_SCHEDULES, getHealthWorkflowConfigs, resolveRepoLockPath } from '../tools/lib/schedules.mjs';
+import { loadSecret, parseEnvText } from '../tools/lib/secrets.mjs';
 import {
   evaluateNodeHealth,
   shouldSuppressAlert,
@@ -125,4 +131,69 @@ test('notify-feishu-node-alert: evaluates node health and enforces alert cooldow
   const now = 1_700_000_000_000;
   assert.equal(shouldSuppressAlert({ 'unit:a': now - 60_000 }, 'unit:a', 15 * 60_000, now), true);
   assert.equal(shouldSuppressAlert({ 'unit:a': now - 20 * 60_000 }, 'unit:a', 15 * 60_000, now), false);
+});
+
+test('schedules SSOT: covers all sync-*.yml workflows and resolves unified repo lock path', () => {
+  const wfDir = path.resolve('.github/workflows');
+  const syncFiles = fs
+    .readdirSync(wfDir)
+    .filter((f) => /^sync-.*\.yml$/.test(f))
+    .sort();
+  const declaredFiles = CLOUD_WORKFLOW_SCHEDULES.map((w) => w.file).sort();
+  assert.deepEqual(declaredFiles, syncFiles);
+
+  const health = getHealthWorkflowConfigs();
+  assert.equal(health.length, CLOUD_WORKFLOW_SCHEDULES.length);
+  for (const item of health) {
+    assert.ok(item.deadlinesCst.length >= 1);
+  }
+
+  assert.equal(resolveRepoLockPath({ HIPPO_BLOG_REPO_LOCK: '/tmp/custom.lock' }), '/tmp/custom.lock');
+  assert.ok(resolveRepoLockPath({}).includes('hippo-blog-repo-'));
+});
+
+test('secrets loader: parses export/quotes cleanly and honors explicit scoped env files', () => {
+  const parsed = parseEnvText(`
+    # comment
+    export FOO="bar_123"
+    BAR='baz_456'
+    PLAIN=hello
+  `);
+  assert.deepEqual(parsed, { FOO: 'bar_123', BAR: 'baz_456', PLAIN: 'hello' });
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hippo-secrets-test-'));
+  const scopedFile = path.join(tmpDir, 'scoped.env');
+  fs.writeFileSync(scopedFile, 'ONLY_SCOPED="secret_val"\n', 'utf8');
+  try {
+    assert.equal(loadSecret('ONLY_SCOPED', '', scopedFile), 'secret_val');
+    assert.equal(loadSecret('UNRELATED_KEY', 'fallback', scopedFile), 'fallback');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('external cloud watchdog: detects silent cloud-node outage when only schedule fallbacks run', () => {
+  const nowMs = Date.parse('2026-12-16T12:30:00Z');
+  // Healthy: at least one recent workflow_dispatch from hippo-stock
+  const ok = evaluateCloudDispatcherLiveness(
+    [
+      { event: 'workflow_dispatch', created_at: '2026-12-16T02:17:00Z' },
+      { event: 'schedule', created_at: '2026-12-16T02:47:00Z' },
+    ],
+    { nowMs, windowHours: 14 }
+  );
+  assert.equal(ok.healthy, true);
+
+  // Unhealthy: 0 workflow_dispatch + >=2 schedule fallback runs in window
+  const dead = evaluateCloudDispatcherLiveness(
+    [
+      { event: 'schedule', created_at: '2026-12-16T02:47:00Z' },
+      { event: 'schedule', created_at: '2026-12-16T07:49:00Z' },
+      { event: 'workflow_dispatch', created_at: '2026-12-15T15:13:00Z' }, // outside 14h window
+    ],
+    { nowMs, windowHours: 14 }
+  );
+  assert.equal(dead.healthy, false);
+  assert.equal(dead.dispatchCount, 0);
+  assert.equal(dead.scheduleCount, 2);
 });
