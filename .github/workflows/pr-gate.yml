@@ -1,0 +1,109 @@
+name: PR Quality Gate & Safe Auto-Merge
+
+on:
+  pull_request:
+    branches:
+      - master
+    types: [opened, synchronize, reopened, labeled]
+
+concurrency:
+  group: pr-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Use Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Syntax Check Tool Scripts
+        run: |
+          for f in tools/*.mjs tools/*.js tools/lib/*.mjs; do
+            node --check "$f"
+          done
+
+      - name: Run Unit Tests
+        run: npm test
+
+      - name: Lint Content Quality (Strict)
+        run: node tools/lint-content.mjs --strict
+
+      - name: Verify 8-Locale Translations
+        run: python3 .agents/skills/blog-translate/scripts/verify_translation.py --all-langs
+
+      - name: Validate 4-Platform Sync Formatting
+        run: |
+          node tools/sync-devto.mjs --lang en --validate-all
+          node tools/sync-devto.mjs --lang es --validate-all
+          node tools/sync-devto.mjs --lang fr --validate-all
+          node tools/sync-qiita.mjs --validate-all
+          node tools/sync-zenn.mjs --validate-all
+          node tools/sync-cnblogs.mjs --validate-all
+
+      - name: Auto-merge verified translation PRs (never auto-merge optimize PRs)
+        if: >-
+          success() &&
+          contains(github.event.pull_request.labels.*.name, 'auto-translate') &&
+          !contains(github.event.pull_request.labels.*.name, 'auto-optimize') &&
+          github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ secrets.GH_STATS_TOKEN || secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          gh pr merge "$PR_NUMBER" --squash --delete-branch --subject "$PR_TITLE (#$PR_NUMBER)"
+
+      - name: Notify Feishu on PR Gate Result (optimize PRs or any failure)
+        if: >-
+          failure() ||
+          contains(github.event.pull_request.labels.*.name, 'auto-optimize')
+        env:
+          FEISHU_WEBHOOK_URL: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          FEISHU_WEBHOOK_SECRET: ${{ secrets.FEISHU_WEBHOOK_SECRET }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          JOB_STATUS: ${{ job.status }}
+        run: |
+          node -e '
+            const crypto = require("node:crypto");
+            const url = process.env.FEISHU_WEBHOOK_URL || "";
+            if (!url) process.exit(0);
+            const ok = process.env.JOB_STATUS === "success";
+            const card = {
+              config: { wide_screen_mode: true, enable_forward: true },
+              header: {
+                template: ok ? "green" : "red",
+                title: { tag: "plain_text", content: ok ? `✅ PR #${process.env.PR_NUMBER} 门禁全绿，可审阅合并` : `🚨 PR #${process.env.PR_NUMBER} 质量门禁失败` },
+              },
+              elements: [{
+                tag: "markdown",
+                content: [
+                  `**标题**：${process.env.PR_TITLE}`,
+                  `**状态**：${ok ? "全部单测、内容门禁、8 语种校验与 4 平台静态校验通过" : "CI 门禁未通过，已拦截合入 master"}`,
+                  `**入口**：[点击查看 PR #${process.env.PR_NUMBER}](${process.env.PR_URL})`,
+                ].join("\n"),
+              }],
+            };
+            const payload = { msg_type: "interactive", card };
+            const sec = process.env.FEISHU_WEBHOOK_SECRET || "";
+            if (sec) {
+              const ts = String(Math.floor(Date.now() / 1000));
+              payload.timestamp = ts;
+              payload.sign = crypto.createHmac("sha256", `${ts}\n${sec}`).digest("base64");
+            }
+            fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+              .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); });
+          '

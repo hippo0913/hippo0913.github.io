@@ -830,6 +830,7 @@ async function main() {
     : {};
   const cloudSources = { ...(snapshot.cloudSources || {}) };
 
+  const googleOauthToken = readSecret('GOOGLE_OAUTH_ACCESS_TOKEN');
   const googleSaRaw = readSecret('GOOGLE_SERVICE_ACCOUNT_JSON');
   const ga4PropertyId = readSecret('GA4_PROPERTY_ID') || DEFAULT_GA4_PROPERTY_ID;
   const gscSiteUrl = readSecret('GSC_SITE_URL') || DEFAULT_GSC_SITE_URL;
@@ -844,26 +845,29 @@ async function main() {
 
   if (dryRun) {
     console.log('[cloud-stats] DRY RUN — credential availability:');
-    console.log(`  GOOGLE_SERVICE_ACCOUNT_JSON : ${googleSaRaw ? 'SET' : 'MISSING'} (GSC=${gscSiteUrl}, GA4=${ga4PropertyId})`);
+    console.log(`  GOOGLE_OAUTH_ACCESS_TOKEN   : ${googleOauthToken ? 'SET (OIDC keyless)' : 'MISSING'}`);
+    console.log(`  GOOGLE_SERVICE_ACCOUNT_JSON : ${googleSaRaw ? 'SET (legacy fallback)' : 'MISSING'} (GSC=${gscSiteUrl}, GA4=${ga4PropertyId})`);
     console.log(`  BING_WEBMASTER_API_KEY      : ${bingApiKey ? 'SET' : 'MISSING'} (site=${bingSiteUrl})`);
     console.log(`  CNBLOGS_TOKEN               : ${cnblogsToken ? 'SET' : 'MISSING'}`);
     console.log(`  YANDEX_WEBMASTER_TOKEN      : ${yandexToken ? 'SET' : 'MISSING'} (domain=${yandexDomain})`);
     return;
   }
 
-  // 1. Google Search Console + GA4
-  if (googleSaRaw) {
+  // 1. Google Search Console + GA4 (prefer keyless OIDC access token, fall back to SA JSON)
+  if (googleOauthToken || googleSaRaw) {
     let sa = null;
-    let token = '';
-    try {
-      sa = parseServiceAccount(googleSaRaw);
-      token = await getGoogleAccessToken(sa, [
-        'https://www.googleapis.com/auth/webmasters.readonly',
-        'https://www.googleapis.com/auth/analytics.readonly',
-      ]);
-    } catch (err) {
-      console.error(`[cloud-stats] FAIL google-auth: ${err.message}`);
-      summary.failed.push(`google-auth: ${err.message}`);
+    let token = googleOauthToken || '';
+    if (!token && googleSaRaw) {
+      try {
+        sa = parseServiceAccount(googleSaRaw);
+        token = await getGoogleAccessToken(sa, [
+          'https://www.googleapis.com/auth/webmasters.readonly',
+          'https://www.googleapis.com/auth/analytics.readonly',
+        ]);
+      } catch (err) {
+        console.error(`[cloud-stats] FAIL google-auth: ${err.message}`);
+        summary.failed.push(`google-auth: ${err.message}`);
+      }
     }
 
     if (token) {

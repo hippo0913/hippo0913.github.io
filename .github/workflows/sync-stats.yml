@@ -30,6 +30,7 @@ jobs:
     permissions:
       contents: write
       actions: write
+      id-token: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -54,11 +55,22 @@ jobs:
         timeout-minutes: 2
         run: node tools/sync-stats-branch.mjs pull --optional
 
+      - name: Authenticate to Google Cloud via Workload Identity Federation (OIDC, keyless)
+        id: gcp_auth
+        if: ${{ steps.dedup.outputs.skip != 'true' && vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' && vars.GCP_SERVICE_ACCOUNT_EMAIL != '' }}
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT_EMAIL }}
+          token_format: access_token
+          access_token_scopes: "https://www.googleapis.com/auth/webmasters.readonly,https://www.googleapis.com/auth/analytics.readonly"
+
       - name: Collect cloud analytics (GSC / GA4 / Bing / CNBlogs / Yandex)
         id: collect
         if: ${{ steps.dedup.outputs.skip != 'true' }}
         timeout-minutes: 6
         env:
+          GOOGLE_OAUTH_ACCESS_TOKEN: ${{ steps.gcp_auth.outputs.access_token }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
           GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
@@ -109,6 +121,7 @@ jobs:
         if: ${{ steps.dedup.outputs.skip != 'true' && inputs.dry_run != true }}
         timeout-minutes: 6
         env:
+          GOOGLE_OAUTH_ACCESS_TOKEN: ${{ steps.gcp_auth.outputs.access_token }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
           GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
