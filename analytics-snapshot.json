@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-16T15:28:22+08:00",
+  "capturedAt": "2026-12-16T23:13:33+08:00",
   "periodLabel": "2026-11-18 ~ 2026-12-15",
   "gsc": {
     "period": "2026-11-17 ~ 2026-12-14",
@@ -3073,6 +3073,12 @@
     "avgPosition": 6.5,
     "queries": [
       {
+        "query": "antigravity 2.0 desktop app",
+        "clicks": 0,
+        "impressions": 3,
+        "avgPosition": 5
+      },
+      {
         "query": "antigravity 2.0",
         "clicks": 0,
         "impressions": 3,
@@ -3091,14 +3097,14 @@
         "avgPosition": 7
       },
       {
-        "query": "antigravity 2.0 desktop app",
-        "clicks": 0,
-        "impressions": 3,
-        "avgPosition": 5
-      },
-      {
         "query": "antigravity remote desktop control ?",
         "clicks": 1,
+        "impressions": 2,
+        "avgPosition": 4
+      },
+      {
+        "query": "google agy sup",
+        "clicks": 0,
         "impressions": 2,
         "avgPosition": 4
       },
@@ -3109,40 +3115,10 @@
         "avgPosition": 10
       },
       {
-        "query": "google agy sup",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 4
-      },
-      {
         "query": "antygravity 2.0",
         "clicks": 1,
         "impressions": 1,
         "avgPosition": 5
-      },
-      {
-        "query": "\"google-antigravity/antigravity-cli\" install or brew or npm",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 4
-      },
-      {
-        "query": "agy 浏览器",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 4
-      },
-      {
-        "query": "antigravity ide fork",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 3
-      },
-      {
-        "query": "mcpサーバー導入　ui",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 8
       },
       {
         "query": "google antigravity terminal command permissions default policy",
@@ -3151,25 +3127,7 @@
         "avgPosition": 6
       },
       {
-        "query": "\"antigravity.google\" install agy cli windows winget or powershell",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 5
-      },
-      {
-        "query": "ubuntu 22.04 vim visual  取消",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 7
-      },
-      {
-        "query": "antigavity チケット mcp",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 5
-      },
-      {
-        "query": "agy work",
+        "query": "antigraivity remote control",
         "clicks": 0,
         "impressions": 1,
         "avgPosition": 10
@@ -3181,55 +3139,19 @@
         "avgPosition": 4
       },
       {
+        "query": "mcpサーバー導入　ui",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 8
+      },
+      {
         "query": "my google antigravity genrated 3d study world doesnt let me see anything or move after i updated it",
         "clicks": 0,
         "impressions": 1,
         "avgPosition": 7
       },
       {
-        "query": "antigraivity remote control",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 10
-      },
-      {
-        "query": "antiy gravitiy mcp",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 10
-      },
-      {
-        "query": "install agy",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 10
-      },
-      {
         "query": "antigravity có remote control không",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 10
-      },
-      {
-        "query": "antigravity vs claude code orchestration subagents",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 7
-      },
-      {
-        "query": "anthropic jar rag",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 9
-      },
-      {
-        "query": "antigravity fedora",
-        "clicks": 0,
-        "impressions": 1,
-        "avgPosition": 9
-      },
-      {
-        "query": "fork conversation en antigravity ¿que hace exactamente?",
         "clicks": 0,
         "impressions": 1,
         "avgPosition": 10
@@ -3245,6 +3167,84 @@
         "clicks": 0,
         "impressions": 1,
         "avgPosition": 4
+      },
+      {
+        "query": "antigravity vs claude code orchestration subagents",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 7
+      },
+      {
+        "query": "fork conversation en antigravity ¿que hace exactamente?",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 10
+      },
+      {
+        "query": "install agy",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 10
+      },
+      {
+        "query": "agy 浏览器",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 4
+      },
+      {
+        "query": "antigravity ide fork",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 3
+      },
+      {
+        "query": "agy work",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 10
+      },
+      {
+        "query": "antiy gravitiy mcp",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 10
+      },
+      {
+        "query": "antigavity チケット mcp",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 5
+      },
+      {
+        "query": "antigravity fedora",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 9
+      },
+      {
+        "query": "\"google-antigravity/antigravity-cli\" install or brew or npm",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 4
+      },
+      {
+        "query": "\"antigravity.google\" install agy cli windows winget or powershell",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 5
+      },
+      {
+        "query": "ubuntu 22.04 vim visual  取消",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 7
+      },
+      {
+        "query": "anthropic jar rag",
+        "clicks": 0,
+        "impressions": 1,
+        "avgPosition": 9
       },
       {
         "query": "google antigravity claude equivalent",
@@ -5263,6 +5263,14 @@
   ],
   "cnblogs": [
     {
+      "slug": "05-vim9-vimplus-frosted-glass-and-performance",
+      "title": "不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器",
+      "url": "https://www.cnblogs.com/hippo0913/p/23994429",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
       "slug": "13-ide-editor-extensions-and-browser-automation",
       "title": "Antigravity IDE、浏览器扩展与主流编辑器插件指南（agy acp 与 /browser）",
       "url": "https://www.cnblogs.com/hippo0913/p/23987080",
@@ -5456,11 +5464,11 @@
     }
   ],
   "cloudSources": {
-    "cnblogs": "2026-12-16T15:28:22+08:00",
-    "bing": "2026-12-16T15:28:22+08:00",
-    "ga4": "2026-12-16T15:28:22+08:00",
-    "gsc": "2026-12-16T15:28:22+08:00",
-    "yandex": "2026-12-16T15:28:22+08:00"
+    "cnblogs": "2026-12-16T23:13:33+08:00",
+    "bing": "2026-12-16T23:13:33+08:00",
+    "ga4": "2026-12-16T23:13:33+08:00",
+    "gsc": "2026-12-16T23:13:33+08:00",
+    "yandex": "2026-12-16T23:13:33+08:00"
   },
   "naver": {
     "connected": true,
@@ -5480,7 +5488,7 @@
     "apiConnected": true,
     "hostLoaded": true,
     "hostId": "https:hippo0913.com:443",
-    "updatedAt": "2026-12-16T15:28:28+08:00",
+    "updatedAt": "2026-12-16T23:13:44+08:00",
     "excludedPages": 0,
     "sqi": 0,
     "avgPosition": null,
