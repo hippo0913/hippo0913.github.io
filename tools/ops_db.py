@@ -258,7 +258,14 @@ def import_all_json(conn: sqlite3.Connection, repo_root: Path) -> dict[str, int]
                 if not isinstance(entry, dict):
                     continue
                 platform = str(entry.get("platform") or "unknown")
-                cid = str(entry.get("comment_id") or entry.get("commentId") or entry.get("id") or entry.get("key") or "").strip()
+                cid = str(
+                    entry.get("comment_id")
+                    or entry.get("commentId")
+                    or entry.get("id")
+                    or entry.get("commentKey")
+                    or entry.get("key")
+                    or ""
+                ).strip()
                 if not cid:
                     continue
                 conn.execute(
@@ -277,7 +284,14 @@ def import_all_json(conn: sqlite3.Connection, repo_root: Path) -> dict[str, int]
                         str(entry.get("slug") or ""),
                         kind,
                         str(entry.get("status") or ("replied" if kind == "reply" else "pending")),
-                        str(entry.get("summary") or entry.get("reason") or entry.get("reply") or "")[:300],
+                        str(
+                            entry.get("summary")
+                            or entry.get("summaryZh")
+                            or entry.get("reason")
+                            or entry.get("articleTitle")
+                            or entry.get("reply")
+                            or ""
+                        )[:300],
                         json.dumps(entry, ensure_ascii=False),
                         stamp,
                     ),

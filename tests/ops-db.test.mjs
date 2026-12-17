@@ -52,11 +52,34 @@ test('ops_db.py initializes WAL mode, imports scattered JSON queues idempotently
       path.join(repo, 'tools/optimization-experiments.json'),
       JSON.stringify({ experiments: [{ id: 'exp-1', slug: 'demo-post', locale: 'en', status: 'observing', cooldownUntil: '2026-12-30' }] }),
     );
+    fs.writeFileSync(
+      path.join(repo, 'tools/comment-feedback-queue.json'),
+      JSON.stringify({
+        items: [
+          {
+            id: 'fb-qiita-1',
+            platform: 'qiita',
+            summaryZh: '正则漏掉 rm -r',
+            status: 'closed',
+          },
+        ],
+        pendingBrowserReplies: [
+          {
+            platform: 'devto',
+            commentKey: 'devto:5279989:3phe6',
+            articleTitle: 'Agent Harness Tuning',
+            author: 'hon6',
+            status: 'replied',
+          },
+        ],
+      }),
+    );
 
     const dbPath = path.join(tmp, 'blog-ops.db');
     const imp1 = JSON.parse(runOpsDb(['--db', dbPath, '--repo', repo, 'import-json']));
     assert.equal(imp1.imported.publish_rows, 5); // 2*2 + 1
     assert.equal(imp1.imported.task_runs, 1);
+    assert.equal(imp1.imported.comment_events, 2);
     assert.equal(imp1.imported.experiments, 1);
 
     // Second import must be idempotent (UNIQUE constraints prevent duplicates)
@@ -68,6 +91,7 @@ test('ops_db.py initializes WAL mode, imports scattered JSON queues idempotently
     assert.equal(stats.publish_queue.juejin.done, 1);
     assert.equal(stats.publish_queue.velog.done, 1);
     assert.equal(stats.task_runs, 1);
+    assert.equal(stats.comment_events, 2);
     assert.equal(stats.experiments, 1);
 
     // Record run & verify has-run
