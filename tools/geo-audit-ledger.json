@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "owner": "hippo0913.com",
+  "cadence": "monthly (1st of each month)",
+  "scoringRubric": {
+    "0": "Not cited (neither hippo0913.com, github.com/hippo0913/*, nor syndicated editions appeared in citations)",
+    "1": "Indirect / Syndicated citation (cited via Dev.to, Qiita, Zenn, iT邦幫忙, Velog, Zhihu, Juejin, or CNBlogs)",
+    "2": "Direct canonical citation (hippo0913.com or github.com/hippo0913/* directly cited with link)"
+  },
+  "engines": [
+    "google_ai_grounding",
+    "perplexity",
+    "chatgpt_search"
+  ],
+  "questions": [
+    {
+      "id": "Q01",
+      "lang": "en",
+      "pillar": "antigravity",
+      "query": "What is Google Antigravity agy CLI and how does it compare to Claude Code?",
+      "targetUrl": "https://hippo0913.com/en/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/",
+      "companionRepo": "hippo0913/agy-multi-session-kit"
+    },
+    {
+      "id": "Q02",
+      "lang": "zh-CN",
+      "pillar": "antigravity",
+      "query": "Google Antigravity agy CLI 是什么 和 Claude Code 有什么区别 共存",
+      "targetUrl": "https://hippo0913.com/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/",
+      "companionRepo": "hippo0913/agy-multi-session-kit"
+    },
+    {
+      "id": "Q03",
+      "lang": "en",
+      "pillar": "antigravity",
+      "query": "How to run multiple Google Antigravity agy CLI sessions in parallel without Chrome tab collisions?",
+      "targetUrl": "https://hippo0913.com/en/2026/11/30/antigravity/adv-05-multi-session-chrome-guard-and-orange-ui-state/",
+      "companionRepo": "hippo0913/agy-multi-session-kit"
+    },
+    {
+      "id": "Q04",
+      "lang": "zh-CN",
+      "pillar": "antigravity",
+      "query": "Google Antigravity 终端沙盒权限 Deny Ask Allow 怎么配 报错排查",
+      "targetUrl": "https://hippo0913.com/2026/11/28/antigravity/14-permissions-sandbox-and-enterprise-governance/",
+      "companionRepo": "hippo0913/agy-multi-session-kit"
+    },
+    {
+      "id": "Q05",
+      "lang": "en",
+      "pillar": "agent-harness",
+      "query": "How to build a zero-dependency Agent Harness guardrail with Claude Code hooks and SHA-256 test lock?",
+      "targetUrl": "https://hippo0913.com/en/2026/12/10/ai-tools/harness-engineering/01-harness-architecture-and-setup-handbook/",
+      "companionRepo": "hippo0913/agent-harness-starter"
+    },
+    {
+      "id": "Q06",
+      "lang": "zh-CN",
+      "pillar": "agent-harness",
+      "query": "Agent Harness 怎么防 Claude Code 改测试作弊 0 依赖 Hooks 护栏",
+      "targetUrl": "https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/03-harness-optimization-and-evals-guide/",
+      "companionRepo": "hippo0913/agent-harness-starter"
+    },
+    {
+      "id": "Q07",
+      "lang": "zh-CN",
+      "pillar": "claude-code",
+      "query": "CLAUDE.md 怎么写避免反模式和上下文膨胀",
+      "targetUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-claude-md-antipatterns/",
+      "companionRepo": "hippo0913/agent-harness-starter"
+    },
+    {
+      "id": "Q08",
+      "lang": "en",
+      "pillar": "ubuntu-gnome",
+      "query": "Catppuccin Mocha frosted glass classic Vim 9 vimplus without Neovim large file guard",
+      "targetUrl": "https://hippo0913.com/en/2026/12/04/linux-tools/ubuntu-gnome/05-vim9-vimplus-frosted-glass-and-performance/",
+      "companionRepo": "hippo0913/ubuntu-dev-workstation-kit"
+    },
+    {
+      "id": "Q09",
+      "lang": "zh-CN",
+      "pillar": "ubuntu-gnome",
+      "query": "Ubuntu 22.04 Blur my Shell Nautilus Nemo 透明度不一致 gnome-shell 内存泄漏",
+      "targetUrl": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/",
+      "companionRepo": "hippo0913/ubuntu-dev-workstation-kit"
+    },
+    {
+      "id": "Q10",
+      "lang": "zh-CN",
+      "pillar": "ubuntu-gnome",
+      "query": "Ubuntu Fcitx5 Chrome VS Code Qt5 打不出中文 排查修复",
+      "targetUrl": "https://hippo0913.com/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/",
+      "companionRepo": "hippo0913/ubuntu-dev-workstation-kit"
+    }
+  ],
+  "runs": [
+    {
+      "runId": "geo-2026-12-17",
+      "date": "2026-12-17",
+      "label": "Baseline #1 (2026-12)",
+      "engineStatus": {
+        "google_ai_grounding": "audited",
+        "perplexity": "auth_required",
+        "chatgpt_search": "auth_required"
+      },
+      "notes": "Google AI Grounding audited across all 10 queries with redirect resolution verified by HTTP HEAD. Perplexity & ChatGPT were unauthenticated in local Chrome and left unaudited (never bypassed). Notable finding: Q10 cited old /en/ URL for 08-fcitx5 which now returns HTTP 404 after ZH-only cleanup.",
+      "results": {
+        "Q01": {
+          "google_ai_grounding": {
+            "score": 0,
+            "rank": null,
+            "citedUrl": "",
+            "note": "Dominated by antigravity.google, openagents.org, shiplight.ai, testmuai.com, codegen.com."
+          }
+        },
+        "Q02": {
+          "google_ai_grounding": {
+            "score": 0,
+            "rank": null,
+            "citedUrl": "",
+            "note": "Dominated by antigravity.google, google.com, openagents.org, wikipedia.org."
+          }
+        },
+        "Q03": {
+          "google_ai_grounding": {
+            "score": 1,
+            "rank": 2,
+            "citedUrl": "https://dev.to/hippo0913/running-4-parallel-google-antigravity-agy-cli-sessions-without-chrome-collisions-or-repo-mix-ups-44fp",
+            "note": "Syndicated Dev.to EN post cited as source #2 right behind official antigravity.google."
+          }
+        },
+        "Q04": {
+          "google_ai_grounding": {
+            "score": 0,
+            "rank": null,
+            "citedUrl": "",
+            "note": "Dominated by antigravity.google, ye-yu.com, atamel.dev, google.dev."
+          }
+        },
+        "Q05": {
+          "google_ai_grounding": {
+            "score": 0,
+            "rank": null,
+            "citedUrl": "",
+            "note": "Cited claude.com, codacy.com, medium.com, reddit.com, nextwork.ai; agent-harness-starter not indexed high yet."
+          }
+        },
+        "Q06": {
+          "google_ai_grounding": {
+            "score": 1,
+            "rank": 4,
+            "citedUrl": "https://ithelp.ithome.com.tw/articles/10425907",
+            "note": "Syndicated iT邦幫忙 Harness series index (published 2026-12-16) already cited as source #4."
+          }
+        },
+        "Q07": {
+          "google_ai_grounding": {
+            "score": 0,
+            "rank": null,
+            "citedUrl": "",
+            "note": "Cited cnblogs/didispace, medium.com, aicodex.to, agentlint.app, claude-world.com."
+          }
+        },
+        "Q08": {
+          "google_ai_grounding": {
+            "score": 1,
+            "rank": 1,
+            "citedUrl": "https://dev.to/hippo0913/modular-dark-frosted-glass-workstation-classic-vim-9-catppuccin-mocha-toolkit-for-ubuntu-2204-1fbn",
+            "note": "Sole cited source (#1 of 1) powering the entire generated answer."
+          }
+        },
+        "Q09": {
+          "google_ai_grounding": {
+            "score": 0,
+            "rank": null,
+            "citedUrl": "",
+            "note": "Cited github.com (Blur my Shell issues), askubuntu.com, reddit.com, gnome.org; gnome-setup updated today (2026-12-17) not re-indexed yet."
+          }
+        },
+        "Q10": {
+          "google_ai_grounding": {
+            "score": 2,
+            "rank": 1,
+            "citedUrl": "https://hippo0913.com/en/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/",
+            "note": "Primary domain hippo0913.com cited as #1 source! WARNING: cited URL is legacy /en/ path currently returning HTTP 404; add static redirect to ZH canonical."
+          }
+        }
+      }
+    }
+  ]
+}

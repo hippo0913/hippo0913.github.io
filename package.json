@@ -15,6 +15,7 @@
     "stats:update": "node tools/update-dashboard-data.mjs",
     "lint:content": "node tools/lint-content.mjs",
     "audit:site": "node tools/audit-site.mjs",
+    "audit:geo": "node tools/geo-audit-report.mjs --validate",
     "test": "node --test tests/*.test.mjs",
     "llms": "node tools/generate-llms.js",
     "clean": "node tools/build-all.js --clean",
