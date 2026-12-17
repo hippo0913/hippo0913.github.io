@@ -1,14 +1,14 @@
 ---
 title: "Настройка Ubuntu 22.04 GNOME: расширения и gsettings"
 date: 2026-04-02 16:00:00
-updated: 2026-11-30 21:35:00
+updated: 2026-12-17 13:20:00
 tags:
   - Среда Linux
 categories:
   - Инструменты Linux
 series: ubuntu-gnome
 series_index: 1
-description: "Пошаговая настройка Ubuntu 22.04 / GNOME 42.9 / X11: ускорение анимаций, темы, 14 расширений, полезные gsettings, X11 vs Wayland и бэкап dconf."
+description: "Настройка Ubuntu 22.04 GNOME 42.9 / X11 и разбор лагов: расширения, gsettings, случайный orca, утечка памяти gnome-shell и замеры GPU с blur."
 cover: /img/covers/linux-tools.webp
 ---
 
@@ -140,8 +140,8 @@ wget -O ext.zip "https://extensions.gnome.org/download-extension/UUID.shell-exte
 mkdir -p ~/.local/share/gnome-shell/extensions/UUID
 unzip ext.zip -d ~/.local/share/gnome-shell/extensions/UUID
 
-# Перезапустить GNOME Shell (работает только в X11; в Wayland нужен перелогин)
-killall -HUP gnome-shell
+# Перезапустить GNOME Shell (только X11, systemd перезапустит без потери окон; в Wayland нужен перелогин)
+kill -TERM "$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service)"
 
 # Включить расширение
 gnome-extensions enable UUID
@@ -223,33 +223,191 @@ gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/or
 
 ---
 
-## 7. Типичные проблемы и решения
+## 7. Типичные проблемы и диагностика производительности (обновлено по замерам)
 
-### 7.1 Высокое потребление памяти GNOME Shell
+Эта конфигурация долго работает на основной рабочей машине (Ubuntu 22.04 LTS / GNOME 42.9 / X11 / RTX 4060 Ti). Со временем чаще всего проявляются подтормаживания интерфейса, рывки при переключении окон и завышенная нагрузка на GPU. Ниже — три реальные причины, найденные в ходе диагностики, и способы их устранить.
+
+### 7.1 Непонятные лаги и скачок переключений контекста: проверьте случайно включённый `orca`
+
+По умолчанию в GNOME на сочетание `Alt+Super+S` назначен экранный диктор `orca`, и его легко задеть при работе с горячими клавишами. После первого срабатывания `gnome-session-binary` начинает автоматически запускать `orca` при каждом входе в систему. На моей машине он постоянно держал `768MiB` памяти (из них `624MiB` в Swap) и непрерывно слушал события доступности AT-SPI по всему рабочему столу и в терминалах — в сумме со свопингом это разгоняло переключения контекста системы до `43k~66k/s`, а аппаратные прерывания — до `24k~33k/s`.
+
+Сначала проверьте состояние, затем отключите экранный диктор и очистите сочетание клавиш:
 
 ```bash
-# Проверить потребление памяти
-ps aux | grep gnome-shell
+# Проверить, не включён ли экранный диктор и запущен ли процесс orca
+gsettings get org.gnome.desktop.a11y.applications screen-reader-enabled
+pgrep -af orca
 
-# Поиск конфликтующего расширения: отключить все и включать по одному
-gnome-extensions list --enabled | while read ext; do gnome-extensions disable "$ext"; done
-# Затем включайте по одному, пока не найдёте источник утечки
+# Отключить экранный диктор и убрать привязку Alt+Super+S, чтобы исключить случайный запуск
+gsettings set org.gnome.desktop.a11y.applications screen-reader-enabled false
+gsettings set org.gnome.settings-daemon.plugins.media-keys screenreader "[]"
+
+# Если диктор не нужен: зафиксировать pyatspi (при использовании дерева AT-SPI) и удалить orca
+sudo apt-mark manual python3-pyatspi
+sudo apt-get remove -y orca
 ```
 
-### 7.2 X11 против Wayland
+Здесь есть нюанс: если на машине работают скрипты автоматизации рабочего стола на `pyatspi` или другие инструменты, завязанные на дерево доступности AT-SPI, оставьте `org.gnome.desktop.interface toolkit-accessibility` в значении `true`. Команда `apt-mark manual python3-pyatspi` выше не даст `apt autoremove` случайно удалить `python3-pyatspi` вместе с `orca`.
 
-По умолчанию Ubuntu 22.04 использует Wayland, но часть расширений (включая эффекты семейства Compiz) стабильнее работает под X11. Переключить сессию можно через шестерёнку в правом нижнем углу экрана входа:
+### 7.2 Рост памяти GNOME Shell (X11 + NVIDIA): ежечасная незаметная автоперезагрузка
 
-- **X11**: можно перезапустить Shell командой `killall -HUP gnome-shell`, высокая совместимость расширений.
-- **Wayland**: более безопасный и плавный, но не все расширения совместимы, а при падении Shell приходится заново входить в систему.
+У связки `gnome-shell 42.9 + X11 + NVIDIA` в Ubuntu 22.04 есть медленная утечка памяти. За несколько дней без перелогина процесс `gnome-shell` легко разрастается свыше `3GiB` (до диагностики у меня он дошёл до `3,632MiB`, из которых `2,985MiB` ушли в Swap), из-за чего переключение окон начинает дёргаться на подкачке страниц.
 
-Если используете расширения Compiz, лучше выбрать X11.
+Первым шагом стоит отключить расширения, чтобы исключить утечку в конкретном плагине:
 
-### 7.3 Расширение не появляется после установки
+```bash
+# Проверить потребление физической памяти и Swap процессом gnome-shell
+pid="$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service)"
+grep -E '^(VmRSS|VmSwap):' "/proc/${pid}/status"
 
-После ручной установки расширений GNOME Shell нужно перезапустить:
-- X11: `killall -HUP gnome-shell`
-- Wayland: завершить сеанс и войти заново
+# Если подозреваете конкретное расширение, отключите все и проверяйте по одному
+gnome-extensions list --enabled | while read -r ext; do gnome-extensions disable "$ext"; done
+```
+
+Если после отключения расширений сам `gnome-shell` продолжает понемногу расти, в X11 можно добавить подстраховочный таймер `systemd --user`. Скрипт запускает перезагрузку только когда `VmRSS + VmSwap >= 1536MiB`, а экран заблокирован либо клавиатура и мышь не трогались 5 минут — в обычной работе это не ощущается.
+
+Здесь намеренно используется `kill -TERM <MainPID>`, а не привычные `killall -HUP` или `kill -9`: по проверке в GNOME 42.9 интерфейс `org.gnome.Shell.Eval` уже отключён, а `SIGHUP` не воспринимается как сигнал перезагрузки. Зато на `SIGTERM` процесс завершается штатно (exit 0), после чего `org.gnome.Shell@x11.service` (по умолчанию с `Restart=always` и `RestartSec=0ms`) тут же поднимает его без потерь: без coredump, без обрыва терминальных процессов и без срабатывания `OnFailure`, которое отключает все расширения.
+
+Создайте `~/.local/bin/gnome-shell-mem-guard.sh` и выдайте права на выполнение (`chmod +x`):
+
+```bash
+#!/usr/bin/env bash
+# Только для X11: мягкий перезапуск gnome-shell при превышении VmRSS+VmSwap и блокировке/простое
+set -euo pipefail
+
+readonly THRESHOLD_MB="${THRESHOLD_MB:-1536}"
+readonly MIN_IDLE_SEC="${MIN_IDLE_SEC:-300}"
+DRY_RUN=0
+if [[ "${1:-}" == "--dry-run" ]]; then
+  DRY_RUN=1
+fi
+
+log() { printf '[gnome-shell-mem-guard] %s\n' "$*"; }
+
+# В Wayland выходим сразу, чтобы не закрыть всю графическую сессию и окна
+if ! systemctl --user is-active --quiet org.gnome.Shell@x11.service; then
+  log "Skip: org.gnome.Shell@x11.service is not active (non-X11 session)."
+  exit 0
+fi
+
+pid="$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service 2>/dev/null || true)"
+if [[ -z "$pid" || "$pid" == "0" || ! -r "/proc/${pid}/status" ]]; then
+  log "Skip: unable to locate active gnome-shell PID."
+  exit 0
+fi
+
+total_mb="$(awk '/^VmRSS:/{r=$2} /^VmSwap:/{s=$2} END{printf "%d\n", int((r+s)/1024)}' "/proc/${pid}/status")"
+if (( total_mb < THRESHOLD_MB )); then
+  log "OK: gnome-shell (PID=${pid}) total=${total_mb}MiB < threshold=${THRESHOLD_MB}MiB."
+  exit 0
+fi
+
+# При ошибке D-Bus считаем сессию активной (idle=0s) и пропускаем перезапуск, чтобы не мешать работе
+locked=0
+lock_out="$(gdbus call --session --dest org.gnome.ScreenSaver --object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.GetActive 2>/dev/null || true)"
+if [[ "$lock_out" == *"(true,"* ]]; then
+  locked=1
+fi
+
+idle_out="$(gdbus call --session --dest org.gnome.Mutter.IdleMonitor --object-path /org/gnome/Mutter/IdleMonitor/Core --method org.gnome.Mutter.IdleMonitor.GetIdletime 2>/dev/null || true)"
+idle_ms="$(printf '%s' "$idle_out" | sed -En 's/.*uint64 ([0-9]+).*/\1/p')"
+idle_sec=$(( ${idle_ms:-0} / 1000 ))
+
+if (( locked == 0 && idle_sec < MIN_IDLE_SEC )); then
+  log "Defer: total=${total_mb}MiB >= ${THRESHOLD_MB}MiB, user active (idle=${idle_sec}s)."
+  exit 0
+fi
+
+if (( DRY_RUN == 1 )); then
+  log "DRY-RUN: would send SIGTERM to PID=${pid} (total=${total_mb}MiB, locked=${locked}, idle=${idle_sec}s)."
+  exit 0
+fi
+
+log "Reloading gnome-shell PID=${pid} (total=${total_mb}MiB, locked=${locked}, idle=${idle_sec}s)."
+kill -TERM "$pid"
+```
+
+Создайте парные юниты `~/.config/systemd/user/gnome-shell-mem-guard.service` и `.timer`:
+
+```ini
+# ~/.config/systemd/user/gnome-shell-mem-guard.service
+[Unit]
+Description=Reload GNOME Shell (X11) when memory exceeds threshold while idle/locked
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+Environment=THRESHOLD_MB=1536
+Environment=MIN_IDLE_SEC=300
+ExecStart=%h/.local/bin/gnome-shell-mem-guard.sh
+```
+
+```ini
+# ~/.config/systemd/user/gnome-shell-mem-guard.timer
+[Unit]
+Description=Hourly GNOME Shell (X11) memory leak guard timer
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=120
+Persistent=false
+
+[Install]
+WantedBy=timers.target
+```
+
+Включите таймер и проверьте работу в режиме `--dry-run`:
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now gnome-shell-mem-guard.timer
+~/.local/bin/gnome-shell-mem-guard.sh --dry-run
+# Пример реального вывода:
+# [gnome-shell-mem-guard] OK: gnome-shell (PID=1544621) total=454MiB < threshold=1536MiB.
+
+# Проверить журнал ежечасных запусков
+journalctl --user -u gnome-shell-mem-guard.service -n 20
+```
+
+У такого подхода есть два важных ограничения. Во-первых, он **подходит только для сессии X11** (в Wayland сигнал `SIGTERM` для `gnome-shell` завершит все GUI-процессы, поэтому в начале скрипта стоит обязательная проверка). Во-вторых, хотя в X11 окна и процессы в терминалах сохраняются, экран всё равно мигнёт чёрным на `1~2` секунды — поэтому условие блокировки экрана или 5-минутного простоя необходимо, чтобы перезапуск не вмешался во время работы или записи экрана.
+
+### 7.3 Высокая нагрузка GPU от `Blur my Shell`: цена `hacks-level=3` и компромисс
+
+Если вы установили `Blur my Shell` (замеры ниже сняты на версии v47 под GNOME 42.9; в версиях для GNOME 45+ внутренняя реализация отличается) и включили `hacks-level=3` ради матового размытия терминала, загляните в функцию `_update_clipped_redraws` файла `~/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/extension.js`. При `HACKS_LEVEL === 3` расширение вызывает `Meta.add_clutter_debug_flags(..., DISABLE_CLIPPED_REDRAWS, null)`, отключая частичную перерисовку композитора: даже мигающий курсор начинает вызывать перерисовку всего экрана целиком.
+
+Отдельный замер параметров расширения на той же RTX 4060 Ti показал: после отключения `hacks-level=3` и перехода на статическое размытие верхней панели и Dock нагрузка GPU упала с `37% / 1211MiB` до `17~20% / 979MiB`. Если хочется сохранить размытие терминала и при этом вдвое снизить нагрузку на видеокарту, самый простой компромисс — снизить `hacks-level` с `3` до `1`, оставив размытие окон приложений включённым:
+
+```bash
+dconf write /org/gnome/shell/extensions/blur-my-shell/hacks-level 1
+dconf write /org/gnome/shell/extensions/blur-my-shell/applications/blur true
+```
+
+Если в приоритете полноценное динамическое размытие и запаса по видеокарте хватает, можно оставить `hacks-level=3`, подстраховавшись ежечасным контролем памяти из раздела 7.2.
+
+### 7.4 Сравнение до и после оптимизации (14,5 часа ночного прогона)
+
+Ниже приведены повторные замеры системы после удаления `orca` и включения таймера контроля памяти из раздела 7.2 при **полностью сохранённом динамическом размытии `Blur my Shell`** спустя 14,5 часа ночной работы (измерялась обычная фоновая нагрузка всей системы, в отличие от изолированного теста уровней размытия в разделе 7.3):
+
+| Показатель | До оптимизации | После оптимизации |
+| :--- | :--- | :--- |
+| Переключения контекста `cs` | `43k~66k/s` | `23k~26k/s` (снижение более чем вдвое) |
+| Системные прерывания `in` | `24k~33k/s` | `15k~16.5k/s` |
+| Простой CPU / load average (15m) | `82%~84%` / `2.37` | `90%~91%` / `1.58` |
+| Суммарная память `gnome-shell` (RSS+Swap) | `3,632MiB` | `451MiB` (после 14,5 ч работы) |
+| Нагрузка GPU / температура (с blur) | `40%` / `55°C` | `36%` / `50°C` |
+| Заполнение Swap `zram0` | `98%` (`15.3/15.6GiB`) | `88%` (`13.7/15.6GiB`) |
+
+Небольшое замечание напоследок: если после наведения порядка в рабочем столе `zram0` Swap всё равно держится выше 80%, причина уже не в `gnome-shell`. В первую очередь проверьте через `ps` или `smem` потребление памяти браузерами с множеством вкладок, IDE и локальными контейнерами.
+
+### 7.5 X11 против Wayland и ручная перезагрузка расширений
+
+По умолчанию Ubuntu 22.04 использует Wayland, но часть визуальных расширений и старых утилит стабильнее работает под X11 (переключить сессию можно через шестерёнку в правом нижнем углу экрана входа). Когда нужно подхватить вручную установленное расширение или сразу перезагрузить оболочку:
+
+- **X11**: отправляйте `SIGTERM`, чтобы `systemd` мягко перезапустил Shell без закрытия окон и процессов в терминалах:
+  ```bash
+  kill -TERM "$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service)"
+  ```
+- **Wayland**: перезапуск Shell на месте не поддерживается — после изменения системных расширений нужно выйти из сессии и войти заново.
 
 ---
 
@@ -277,7 +435,7 @@ dconf load /org/gnome/ < ~/gnome-dconf.ini
 
 ---
 
-*Последнее обновление: 2026-12-03*
+*Последнее обновление: 2026-12-17*
 ---
 
 ## Навигация по серии

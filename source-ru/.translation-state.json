@@ -388,9 +388,9 @@
       "synced_at": "2026-12-11T03:47:00Z"
     },
     "linux-tools/gnome-setup.md": {
-      "source_sha256": "82f9e153bbb3d961d528f2c776ae3dc031db6cb5d170800f0aedab6ac2f82fe4",
-      "target_sha256": "9ae94b08b8ed580552b2515eaca640fe5e27922f2fbec266f50f1405e89e303f",
-      "synced_at": "2026-12-11T03:47:00Z"
+      "source_sha256": "6c670e892fbe1fca342b96b44f6089ba42b5bdb7674b4aa5426facb301527385",
+      "target_sha256": "8f0d94d9f5f1a92e7a25afb87617384d663a6d43f1897a522d88b2cdd3e189e3",
+      "synced_at": "2026-12-17T05:22:07Z"
     },
     "linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur.md": {
       "source_sha256": "26ed66660fff8ea6fda81d2e93113d5592e46e7fe868d5b3889ca95abaf859e9",

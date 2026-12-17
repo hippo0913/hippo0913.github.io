@@ -337,7 +337,7 @@
 - **Ubuntu 22.04 GNOME Desktop Configuration Guide** (2026-04-02)
   - EN: https://hippo0913.com/en/2026/04/02/linux-tools/gnome-setup/
   - ZH: https://hippo0913.com/2026/04/02/linux-tools/gnome-setup/ — Ubuntu 22.04 GNOME 桌面环境配置指南
-  - Summary: A practical GNOME desktop configuration guide for Ubuntu 22.04 (GNOME 42.9 on X11), covering animation tuning, themes, recommended extensions, gsettings tweaks, common pitfalls, and dconf backup/restore.
+  - Summary: Ubuntu 22.04 GNOME 42.9 / X11 desktop setup & lag fixes: extensions, gsettings, orca fix, gnome-shell memory guard, and Blur my Shell GPU benchmarks.
 - **Ubuntu 22.04/24.04 GNOME Frosted Glass & Blur my Shell Fix** (2026-12-03)
   - EN: https://hippo0913.com/en/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/
   - ZH: https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/ — Ubuntu GNOME 暗色磨砂玻璃桌面框架与双文件管理器透明度统一排坑（22.04 / 24.04）

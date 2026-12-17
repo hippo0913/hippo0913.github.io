@@ -1,14 +1,14 @@
 ---
 title: Ubuntu 22.04 GNOME 桌面環境設定指南
 date: 2026-04-02 16:00:00
-updated: 2026-11-30 21:35:00
+updated: 2026-12-17 13:20:00
 tags:
   - Linux 環境
 categories:
   - Linux 工具
 series: ubuntu-gnome
 series_index: 1
-description: 基於 Ubuntu 22.04 / GNOME 42.9 / X11 的桌面環境設定指南，涵蓋 GNOME 擴充功能推薦、佈景主題外觀、常用 gsettings 設定與踩坑經驗。
+description: Ubuntu 22.04 GNOME 42.9 / X11 桌面設定與卡頓排錯：含擴充功能、gsettings、orca 誤觸、gnome-shell 記憶體守護與毛玻璃 GPU 實測。
 cover: /img/covers/linux-tools.webp
 ---
 
@@ -140,8 +140,8 @@ wget -O ext.zip "https://extensions.gnome.org/download-extension/UUID.shell-exte
 mkdir -p ~/.local/share/gnome-shell/extensions/UUID
 unzip ext.zip -d ~/.local/share/gnome-shell/extensions/UUID
 
-# 重啟 GNOME Shell（僅 X11 有效，Wayland 需登出重新登入）
-killall -HUP gnome-shell
+# 重啟 GNOME Shell（僅 X11 有效，由 systemd 無損重新啟動；Wayland 需登出重新登入）
+kill -TERM "$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service)"
 
 # 啟用
 gnome-extensions enable UUID
@@ -223,33 +223,191 @@ gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/or
 
 ---
 
-## 七、踩坑經驗
+## 七、踩坑與效能排錯（實測更新）
 
-### 7.1 GNOME Shell 記憶體佔用過高
+這套桌面長期跑在主力開發機（Ubuntu 22.04 LTS / GNOME 42.9 / X11 / RTX 4060 Ti）上，用久了最常見的是桌面操作遲滯、切換視窗卡頓與 GPU 佔用偏高。下面記錄一次真實排錯定位出來的三個主因與對應改法。
+
+### 7.1 桌面莫名卡頓、上下文切換飆高：先查誤開的 `orca` 螢幕閱讀器
+
+GNOME 預設把 `Alt+Super+S` 綁定給螢幕閱讀器 `orca`，平時按組合鍵很容易誤觸開啟。一旦觸發，`gnome-session-binary` 就會每次登入自動啟動 `orca`。它在我的機器上常駐佔了 `768MiB` 記憶體（其中 `624MiB` 在 Swap），還會持續監聽全桌面與終端機的 AT-SPI 無障礙事件，疊加換頁後把整機上下文切換推到了 `43k~66k/s`、硬體中斷推到 `24k~33k/s`。
+
+先檢查狀態，再關閉並清空誤觸快速鍵：
 
 ```bash
-# 檢視記憶體佔用
-ps aux | grep gnome-shell
+# 檢視是否誤開了螢幕閱讀器，以及 orca 是否正在執行
+gsettings get org.gnome.desktop.a11y.applications screen-reader-enabled
+pgrep -af orca
 
-# 擴充功能衝突排查：先全部停用，再逐一啟用
-gnome-extensions list --enabled | while read ext; do gnome-extensions disable "$ext"; done
-# 然後逐一啟用，找出吃記憶體的那個
+# 關閉螢幕閱讀器並清空 Alt+Super+S 快速鍵，避免日後再度誤觸
+gsettings set org.gnome.desktop.a11y.applications screen-reader-enabled false
+gsettings set org.gnome.settings-daemon.plugins.media-keys screenreader "[]"
+
+# 若確認不需要報讀功能，先標記保留 pyatspi（如需無障礙控制項樹）再移除 orca
+sudo apt-mark manual python3-pyatspi
+sudo apt-get remove -y orca
 ```
 
-### 7.2 X11 vs Wayland
+這裡有一個容易順手踩的坑：如果本機還要跑依賴 AT-SPI 控制項樹的桌面自動化或 `pyatspi` 腳本，請保留 `org.gnome.desktop.interface toolkit-accessibility` 為 `true`。執行上面那句 `apt-mark manual python3-pyatspi` 可以防止後續跑 `apt autoremove` 時把 `python3-pyatspi` 一併清掉。
 
-Ubuntu 22.04 預設使用 Wayland，但部分擴充功能（如 Compiz 效果類）在 X11 下相容性更好。登入畫面右下角的齒輪可以切換：
+### 7.2 GNOME Shell（X11 + NVIDIA）記憶體持續上漲：每小時無感自動重載
 
-- **X11**：`killall -HUP gnome-shell` 可重啟 Shell，擴充功能相容性佳
-- **Wayland**：更安全流暢，但部分擴充功能不相容，Shell 崩潰時需重新登入
+Ubuntu 22.04 的 `gnome-shell 42.9 + X11 + NVIDIA` 組合存在慢速記憶體洩漏。連續跑幾天不登出，`gnome-shell` 程序很容易漲到 `3GiB` 以上（我排錯前已經漲到 `3,632MiB`，其中 `2,985MiB` 被擠進 Swap），切換視窗時會頻繁換頁而遲滯。
 
-如果用的是 Compiz 系列擴充功能，建議切換到 X11。
+排錯第一步可以先停用擴充功能，排除單一擴充功能洩漏：
 
-### 7.3 擴充功能安裝後不生效
+```bash
+# 檢視 gnome-shell 的實體記憶體與 Swap 佔用
+pid="$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service)"
+grep -E '^(VmRSS|VmSwap):' "/proc/${pid}/status"
 
-手動安裝的擴充功能需要重啟 GNOME Shell 才能辨識：
-- X11：`killall -HUP gnome-shell`
-- Wayland：登出並重新登入
+# 若懷疑是單一擴充功能洩漏，可先全部停用再逐一排錯
+gnome-extensions list --enabled | while read -r ext; do gnome-extensions disable "$ext"; done
+```
+
+如果停用擴充功能後 `gnome-shell` 本身還在慢速漲記憶體，可以在 X11 下加一個 `systemd --user` 定時守護腳本。它只在 `VmRSS + VmSwap >= 1536MiB`，並且處於鎖定畫面或鍵盤滑鼠閒置滿 5 分鐘時才觸發重載，平時寫程式幾乎無感。
+
+這裡刻意用 `kill -TERM <MainPID>` 而不是常見的 `killall -HUP` 或 `kill -9`：實測 GNOME 42.9 已停用 `org.gnome.Shell.Eval`，也不把 `SIGHUP` 當作重載訊號；而收到 `SIGTERM` 可以正常結束（exit 0），隨即由 `org.gnome.Shell@x11.service`（預設組態 `Restart=always`、`RestartSec=0ms`）無損重新啟動，零 coredump、不會中斷終端機程序，也不會觸發 `OnFailure` 把全部擴充功能停用。
+
+建立 `~/.local/bin/gnome-shell-mem-guard.sh` 並加上執行權限（`chmod +x`）：
+
+```bash
+#!/usr/bin/env bash
+# 僅在 X11 下生效：當 gnome-shell 的 VmRSS+VmSwap 超過門檻值且鎖定畫面／閒置時無損重載
+set -euo pipefail
+
+readonly THRESHOLD_MB="${THRESHOLD_MB:-1536}"
+readonly MIN_IDLE_SEC="${MIN_IDLE_SEC:-300}"
+DRY_RUN=0
+if [[ "${1:-}" == "--dry-run" ]]; then
+  DRY_RUN=1
+fi
+
+log() { printf '[gnome-shell-mem-guard] %s\n' "$*"; }
+
+# Wayland 下自動跳過，避免強制結束工作階段導致視窗全部關閉
+if ! systemctl --user is-active --quiet org.gnome.Shell@x11.service; then
+  log "Skip: org.gnome.Shell@x11.service is not active (non-X11 session)."
+  exit 0
+fi
+
+pid="$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service 2>/dev/null || true)"
+if [[ -z "$pid" || "$pid" == "0" || ! -r "/proc/${pid}/status" ]]; then
+  log "Skip: unable to locate active gnome-shell PID."
+  exit 0
+fi
+
+total_mb="$(awk '/^VmRSS:/{r=$2} /^VmSwap:/{s=$2} END{printf "%d\n", int((r+s)/1024)}' "/proc/${pid}/status")"
+if (( total_mb < THRESHOLD_MB )); then
+  log "OK: gnome-shell (PID=${pid}) total=${total_mb}MiB < threshold=${THRESHOLD_MB}MiB."
+  exit 0
+fi
+
+# D-Bus 查詢失敗時預設按「未鎖定畫面、閒置 0s」保守跳過，絕不中斷工作
+locked=0
+lock_out="$(gdbus call --session --dest org.gnome.ScreenSaver --object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.GetActive 2>/dev/null || true)"
+if [[ "$lock_out" == *"(true,"* ]]; then
+  locked=1
+fi
+
+idle_out="$(gdbus call --session --dest org.gnome.Mutter.IdleMonitor --object-path /org/gnome/Mutter/IdleMonitor/Core --method org.gnome.Mutter.IdleMonitor.GetIdletime 2>/dev/null || true)"
+idle_ms="$(printf '%s' "$idle_out" | sed -En 's/.*uint64 ([0-9]+).*/\1/p')"
+idle_sec=$(( ${idle_ms:-0} / 1000 ))
+
+if (( locked == 0 && idle_sec < MIN_IDLE_SEC )); then
+  log "Defer: total=${total_mb}MiB >= ${THRESHOLD_MB}MiB, user active (idle=${idle_sec}s)."
+  exit 0
+fi
+
+if (( DRY_RUN == 1 )); then
+  log "DRY-RUN: would send SIGTERM to PID=${pid} (total=${total_mb}MiB, locked=${locked}, idle=${idle_sec}s)."
+  exit 0
+fi
+
+log "Reloading gnome-shell PID=${pid} (total=${total_mb}MiB, locked=${locked}, idle=${idle_sec}s)."
+kill -TERM "$pid"
+```
+
+配套寫入 `~/.config/systemd/user/gnome-shell-mem-guard.service` 與 `.timer`：
+
+```ini
+# ~/.config/systemd/user/gnome-shell-mem-guard.service
+[Unit]
+Description=Reload GNOME Shell (X11) when memory exceeds threshold while idle/locked
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+Environment=THRESHOLD_MB=1536
+Environment=MIN_IDLE_SEC=300
+ExecStart=%h/.local/bin/gnome-shell-mem-guard.sh
+```
+
+```ini
+# ~/.config/systemd/user/gnome-shell-mem-guard.timer
+[Unit]
+Description=Hourly GNOME Shell (X11) memory leak guard timer
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=120
+Persistent=false
+
+[Install]
+WantedBy=timers.target
+```
+
+啟用並執行一次 `--dry-run` 驗證：
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now gnome-shell-mem-guard.timer
+~/.local/bin/gnome-shell-mem-guard.sh --dry-run
+# 實際輸出範例：
+# [gnome-shell-mem-guard] OK: gnome-shell (PID=1544621) total=454MiB < threshold=1536MiB.
+
+# 檢視每小時執行紀錄
+journalctl --user -u gnome-shell-mem-guard.service -n 20
+```
+
+這套方案有兩個真實邊界需要注意：一是**僅適用於 X11 工作階段**（Wayland 下對 `gnome-shell` 送出 `SIGTERM` 會直接終止全部 GUI 程序，腳本開頭已強制檢查並跳過）；二是 X11 重載雖不會中斷視窗與終端機程序，但螢幕仍會黑閃 `1~2` 秒，所以必須保留上面的鎖定畫面或閒置 5 分鐘保護，避免螢幕錄影或寫程式時被打斷。
+
+### 7.3 `Blur my Shell` GPU 佔用偏高：`hacks-level=3` 的代價與取捨
+
+如果你裝了 `Blur my Shell`（以下實測基於 GNOME 42.9 下的 v47 版本，GNOME 45+ 新版內部實作有所差異），並且為了霧面終端機開啟了 `hacks-level=3`，可以看一下擴充功能原始碼 `~/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/extension.js` 裡的 `_update_clipped_redraws`。當 `HACKS_LEVEL === 3` 時，擴充功能會呼叫 `Meta.add_clutter_debug_flags(..., DISABLE_CLIPPED_REDRAWS, null)` 停用合成器局部重繪，哪怕螢幕上只閃爍一個游標也會觸發全螢幕重繪。
+
+同一台 RTX 4060 Ti 上單測擴充功能參數：關掉 `hacks-level=3` 並改用靜態頂部列／Dock 模糊後，GPU 佔用從 `37% / 1211MiB` 降到 `17~20% / 979MiB`。想兼顧終端機毛玻璃又想降一半 GPU，最省心的折衷改法是把 `hacks-level` 從 `3` 降到 `1`，同時保持應用程式模糊開啟：
+
+```bash
+dconf write /org/gnome/shell/extensions/blur-my-shell/hacks-level 1
+dconf write /org/gnome/shell/extensions/blur-my-shell/applications/blur true
+```
+
+如果更看重原汁原味的動態霧面效果、顯示卡餘裕也充足，直接保留 `hacks-level=3` 並交給 7.2 的每小時記憶體守護定時處理即可。
+
+### 7.4 最佳化前後 14.5 小時隔夜實測對比
+
+下面是移除 `orca`、開啟 7.2 記憶體守護，同時**保留 `Blur my Shell` 完整動態毛玻璃**後隔夜執行 14.5 小時的整機複測結果（統計口徑為整機常態負載，與 7.3 單獨切換模糊等級的對比不同）：
+
+| 實測指標 | 最佳化前 | 最佳化後實測 |
+| :--- | :--- | :--- |
+| 上下文切換 `cs` | `43k~66k/s` | `23k~26k/s`（降幅過半） |
+| 系統中斷 `in` | `24k~33k/s` | `15k~16.5k/s` |
+| CPU 閒置率 / 15m 負載 | `82%~84%` / `2.37` | `90%~91%` / `1.58` |
+| `gnome-shell` 總記憶體（RSS+Swap） | `3,632MiB` | `451MiB`（隔夜 14.5h） |
+| GPU 佔用 / 溫度（保留毛玻璃） | `40%` / `55°C` | `36%` / `50°C` |
+| `zram0` Swap 使用率 | `98%`（`15.3/15.6GiB`） | `88%`（`13.7/15.6GiB`） |
+
+最後順帶提一句：如果清理完桌面後 `zram0` Swap 依然在 80% 以上，通常就不再是 `gnome-shell` 的問題了。優先用 `ps` 或 `smem` 查一下常駐多開瀏覽器、IDE 與本機容器服務的記憶體佔用。
+
+### 7.5 X11 vs Wayland 與手動重載擴充功能
+
+Ubuntu 22.04 預設使用 Wayland，但部分視覺擴充功能與舊工具在 X11 下相容性更好（登入畫面右下角齒輪可切換）。手動安裝擴充功能或想立即重載桌面時：
+
+- **X11**：優先送出 `SIGTERM` 讓 systemd 無損重新啟動（保留全部已開啟視窗與終端機程序）：
+  ```bash
+  kill -TERM "$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service)"
+  ```
+- **Wayland**：不支援原地重載 Shell，修改底層擴充功能後需要登出並重新登入。
 
 ---
 
@@ -273,7 +431,11 @@ dconf load /org/gnome/ < ~/gnome-dconf.ini
 
 ---
 
-*最後更新：2026-11-30*
+> **延伸閱讀（全鏈路進階專欄）**：如果你想在此基礎上進一步打造從 **GRUB 開機選單、Plymouth、GDM 登入畫面、暗色霧面玻璃桌面、中英等寬字型與 `fcitx5` 輸入法，到終端機 CLI / Qt5 / VS Code & Cursor / Chrome** 的跨版本（Ubuntu 22.04 / 24.04）全鏈路統一方案，並解決雙檔案管理員透明度不一致、`fontconfig` 優先權壓制等深坑，可以繼續閱讀專題連載 👉 [Ubuntu GNOME 暗色毛玻璃全鏈路美化實戰 · 目錄](/zh-tw/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/)。
+
+---
+
+*最後更新：2026-12-17*
 ---
 
 ## 系列導覽

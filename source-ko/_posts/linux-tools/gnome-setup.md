@@ -1,14 +1,14 @@
 ---
 title: Ubuntu 22.04 GNOME 데스크톱 환경 설정 가이드
 date: 2026-04-02 16:00:00
-updated: 2026-11-30 21:35:00
+updated: 2026-12-17 13:20:00
 tags:
   - Linux 환경
 categories:
   - Linux 도구
 series: ubuntu-gnome
 series_index: 1
-description: Ubuntu 22.04 / GNOME 42.9 / X11 기반의 데스크톱 환경 설정 가이드입니다. 추천 GNOME 확장, 테마 및 외관 커스터마이징, 자주 쓰는 gsettings 설정과 실전 시행착오를 정리했습니다.
+description: "Ubuntu 22.04 GNOME 42.9 X11 설정·성능 점검: 확장·gsettings·orca 오작동·gnome-shell 메모리 가드·블러 GPU 실측."
 cover: /img/covers/linux-tools.webp
 ---
 
@@ -140,8 +140,8 @@ wget -O ext.zip "https://extensions.gnome.org/download-extension/UUID.shell-exte
 mkdir -p ~/.local/share/gnome-shell/extensions/UUID
 unzip ext.zip -d ~/.local/share/gnome-shell/extensions/UUID
 
-# GNOME Shell 재시작 (X11에서만 유효, Wayland는 로그아웃 후 재로그인 필요)
-killall -HUP gnome-shell
+# GNOME Shell 재시작 (X11에서만 유효, systemd가 무손실로 자동 재기동; Wayland는 로그아웃 후 재로그인 필요)
+kill -TERM "$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service)"
 
 # 활성화
 gnome-extensions enable UUID
@@ -223,33 +223,191 @@ gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/or
 
 ---
 
-## 7. 시행착오 및 트러블슈팅
+## 7. 시행착오 및 성능 트러블슈팅 (실측 업데이트)
 
-### 7.1 GNOME Shell 메모리 점유율이 과도하게 높을 때
+이 데스크톱 구성을 메인 개발 머신(Ubuntu 22.04 LTS / GNOME 42.9 / X11 / RTX 4060 Ti)에서 장기간 사용하다 보면, 데스크톱 반응이 뻑뻑해지거나 창 전환이 버벅이고 GPU 점유율이 높게 유지되는 증상이 가장 자주 나타납니다. 아래에는 실제 트러블슈팅을 통해 찾아낸 세 가지 핵심 원인과 대응 방법을 정리했습니다.
+
+### 7.1 데스크톱이 이유 없이 버벅이고 컨텍스트 스위칭이 급증할 때: 실수로 켜진 `orca` 스크린 리더부터 확인
+
+GNOME은 기본적으로 `Alt+Super+S` 단축키를 스크린 리더 `orca`에 바인딩해 두기 때문에, 평소 단축키를 누르다 실수로 켜지기 쉽습니다. 한 번 활성화되면 `gnome-session-binary`가 로그인할 때마다 `orca`를 자동으로 띄웁니다. 제 머신에서는 이 프로세스가 상시 `768MiB`의 메모리(이 중 `624MiB`가 Swap)를 점유하고 있었고, 데스크톱 전체와 터미널의 AT-SPI 접근성 이벤트를 계속 감시하면서 페이징까지 겹쳐 시스템 전체 컨텍스트 스위칭을 `43k~66k/s`, 하드웨어 인터럽트를 `24k~33k/s` 수준까지 끌어올리고 있었습니다.
+
+먼저 상태를 확인한 뒤 기능을 끄고 오작동 유발 단축키를 비워 줍니다.
 
 ```bash
-# 메모리 점유량 확인
-ps aux | grep gnome-shell
+# 스크린 리더가 실수로 켜졌는지, orca 프로세스가 실행 중인지 확인
+gsettings get org.gnome.desktop.a11y.applications screen-reader-enabled
+pgrep -af orca
 
-# 확장 충돌 점검: 먼저 모두 비활성화한 뒤 하나씩 활성화
-gnome-extensions list --enabled | while read ext; do gnome-extensions disable "$ext"; done
-# 이후 하나씩 활성화하며 메모리를 많이 점유하는 확장 식별
+# 스크린 리더를 끄고 Alt+Super+S 단축키를 비워 추후 오작동 방지
+gsettings set org.gnome.desktop.a11y.applications screen-reader-enabled false
+gsettings set org.gnome.settings-daemon.plugins.media-keys screenreader "[]"
+
+# 스크린 리더가 필요 없다면 (접근성 위젯 트리가 필요할 경우) pyatspi를 먼저 고정한 뒤 orca 제거
+sudo apt-mark manual python3-pyatspi
+sudo apt-get remove -y orca
 ```
 
-### 7.2 X11 vs Wayland
+여기서 무심코 밟기 쉬운 함정이 하나 있습니다. 로컬 머신에서 AT-SPI 위젯 트리에 의존하는 데스크톱 자동화 도구나 `pyatspi` 스크립트를 계속 써야 한다면 `org.gnome.desktop.interface toolkit-accessibility`는 `true`로 유지해야 합니다. 위의 `apt-mark manual python3-pyatspi`를 미리 실행해 두면 추후 `apt autoremove` 실행 시 `python3-pyatspi`가 함께 삭제되는 일을 막을 수 있습니다.
 
-Ubuntu 22.04는 기본적으로 Wayland를 사용하지만, Compiz 효과 계열 등 일부 확장은 X11 환경에서 호환성이 더 좋습니다. 로그인 화면 우측 하단의 톱니바퀴 아이콘에서 세션을 전환할 수 있습니다.
+### 7.2 GNOME Shell(X11 + NVIDIA) 메모리 지속 증가: 매시간 무중단 자동 리로드
 
-- **X11**: `killall -HUP gnome-shell`로 Shell만 재시작할 수 있으며 확장 호환성이 우수합니다.
-- **Wayland**: 보안성과 부드러운 렌더링이 장점이지만 일부 확장이 호환되지 않으며, Shell이 충돌하면 다시 로그인해야 합니다.
+Ubuntu 22.04의 `gnome-shell 42.9 + X11 + NVIDIA` 조합에는 서서히 누적되는 메모리 누수가 존재합니다. 로그아웃 없이 며칠간 켜 두면 `gnome-shell` 프로세스 메모리가 쉽게 `3GiB`를 넘기며(트러블슈팅 직전에는 `3,632MiB`까지 치솟았고, 이 중 `2,985MiB`가 Swap으로 밀려나 있었습니다), 창을 전환할 때마다 잦은 페이징으로 버벅이게 됩니다.
 
-Compiz 계열 확장을 사용한다면 X11로 전환하는 것을 권장합니다.
+점검의 첫 단계로 우선 확장을 모두 비활성화해 개별 확장의 메모리 누수 여부를 배제할 수 있습니다.
 
-### 7.3 확장을 설치했는데 적용되지 않을 때
+```bash
+# gnome-shell의 물리 메모리(RSS)와 Swap 점유량 확인
+pid="$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service)"
+grep -E '^(VmRSS|VmSwap):' "/proc/${pid}/status"
 
-수동으로 설치한 확장은 GNOME Shell을 재시작해야 정상적으로 인식됩니다.
-- X11: `killall -HUP gnome-shell`
-- Wayland: 로그아웃 후 다시 로그인
+# 특정 확장의 누수가 의심되면 먼저 전부 비활성화한 뒤 하나씩 점검
+gnome-extensions list --enabled | while read -r ext; do gnome-extensions disable "$ext"; done
+```
+
+확장을 끈 상태에서도 `gnome-shell` 자체 메모리가 계속 서서히 늘어난다면, X11 환경에 `systemd --user` 기반 주기적 가드 스크립트를 붙여 두는 것이 좋습니다. `VmRSS + VmSwap >= 1536MiB`이면서 화면이 잠겨 있거나 키보드·마우스 유휴 상태가 5분 이상 이어질 때만 리로드를 실행하므로, 평소 코딩할 때는 거의 체감되지 않습니다.
+
+여기서 흔히 쓰는 `killall -HUP`이나 `kill -9` 대신 의도적으로 `kill -TERM <MainPID>`를 사용했습니다. 실측 결과 GNOME 42.9에서는 `org.gnome.Shell.Eval`이 비활성화되어 있고 `SIGHUP`도 리로드 시그널로 처리하지 않습니다. 반면 `SIGTERM`을 보내면 정상 종료(exit 0)된 직후 `org.gnome.Shell@x11.service`(기본 설정 `Restart=always`, `RestartSec=0ms`)가 무손실로 즉시 재기동해 주며, coredump가 남지 않고 터미널 프로세스도 끊기지 않으며 `OnFailure`가 발동해 전체 확장이 비활성화되는 일도 없습니다.
+
+`~/.local/bin/gnome-shell-mem-guard.sh` 파일을 생성하고 실행 권한(`chmod +x`)을 부여합니다.
+
+```bash
+#!/usr/bin/env bash
+# X11 환경에서만 동작: gnome-shell의 VmRSS+VmSwap이 임계치를 넘고 잠금/유휴 상태일 때 무손실 리로드
+set -euo pipefail
+
+readonly THRESHOLD_MB="${THRESHOLD_MB:-1536}"
+readonly MIN_IDLE_SEC="${MIN_IDLE_SEC:-300}"
+DRY_RUN=0
+if [[ "${1:-}" == "--dry-run" ]]; then
+  DRY_RUN=1
+fi
+
+log() { printf '[gnome-shell-mem-guard] %s\n' "$*"; }
+
+# Wayland에서는 자동 건너뛰기(세션 강제 종료로 모든 창이 닫히는 사고 방지)
+if ! systemctl --user is-active --quiet org.gnome.Shell@x11.service; then
+  log "Skip: org.gnome.Shell@x11.service is not active (non-X11 session)."
+  exit 0
+fi
+
+pid="$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service 2>/dev/null || true)"
+if [[ -z "$pid" || "$pid" == "0" || ! -r "/proc/${pid}/status" ]]; then
+  log "Skip: unable to locate active gnome-shell PID."
+  exit 0
+fi
+
+total_mb="$(awk '/^VmRSS:/{r=$2} /^VmSwap:/{s=$2} END{printf "%d\n", int((r+s)/1024)}' "/proc/${pid}/status")"
+if (( total_mb < THRESHOLD_MB )); then
+  log "OK: gnome-shell (PID=${pid}) total=${total_mb}MiB < threshold=${THRESHOLD_MB}MiB."
+  exit 0
+fi
+
+# D-Bus 조회 실패 시 "잠금 해제, 유휴 0s"로 보수적으로 간주하고 건너뛰어 작업을 방해하지 않음
+locked=0
+lock_out="$(gdbus call --session --dest org.gnome.ScreenSaver --object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.GetActive 2>/dev/null || true)"
+if [[ "$lock_out" == *"(true,"* ]]; then
+  locked=1
+fi
+
+idle_out="$(gdbus call --session --dest org.gnome.Mutter.IdleMonitor --object-path /org/gnome/Mutter/IdleMonitor/Core --method org.gnome.Mutter.IdleMonitor.GetIdletime 2>/dev/null || true)"
+idle_ms="$(printf '%s' "$idle_out" | sed -En 's/.*uint64 ([0-9]+).*/\1/p')"
+idle_sec=$(( ${idle_ms:-0} / 1000 ))
+
+if (( locked == 0 && idle_sec < MIN_IDLE_SEC )); then
+  log "Defer: total=${total_mb}MiB >= ${THRESHOLD_MB}MiB, user active (idle=${idle_sec}s)."
+  exit 0
+fi
+
+if (( DRY_RUN == 1 )); then
+  log "DRY-RUN: would send SIGTERM to PID=${pid} (total=${total_mb}MiB, locked=${locked}, idle=${idle_sec}s)."
+  exit 0
+fi
+
+log "Reloading gnome-shell PID=${pid} (total=${total_mb}MiB, locked=${locked}, idle=${idle_sec}s)."
+kill -TERM "$pid"
+```
+
+함께 동작할 `~/.config/systemd/user/gnome-shell-mem-guard.service`와 `.timer` 유닛 파일을 작성합니다.
+
+```ini
+# ~/.config/systemd/user/gnome-shell-mem-guard.service
+[Unit]
+Description=Reload GNOME Shell (X11) when memory exceeds threshold while idle/locked
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+Environment=THRESHOLD_MB=1536
+Environment=MIN_IDLE_SEC=300
+ExecStart=%h/.local/bin/gnome-shell-mem-guard.sh
+```
+
+```ini
+# ~/.config/systemd/user/gnome-shell-mem-guard.timer
+[Unit]
+Description=Hourly GNOME Shell (X11) memory leak guard timer
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=120
+Persistent=false
+
+[Install]
+WantedBy=timers.target
+```
+
+타이머를 활성화하고 `--dry-run`으로 한 번 동작을 검증합니다.
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now gnome-shell-mem-guard.timer
+~/.local/bin/gnome-shell-mem-guard.sh --dry-run
+# 실제 출력 예시:
+# [gnome-shell-mem-guard] OK: gnome-shell (PID=1544621) total=454MiB < threshold=1536MiB.
+
+# 매시간 실행 로그 확인
+journalctl --user -u gnome-shell-mem-guard.service -n 20
+```
+
+이 방식에는 실제로 주의해야 할 두 가지 경계 조건이 있습니다. 첫째, **X11 세션에서만 적용 가능**합니다(Wayland에서 `gnome-shell`에 `SIGTERM`을 보내면 모든 GUI 프로세스가 즉시 종료되므로 스크립트 도입부에서 강제 검증 후 건너뛰도록 했습니다). 둘째, X11 리로드는 열려 있는 창과 터미널 프로세스를 끊지 않지만 화면이 `1~2`초 정도 깜빡이므로, 화면 녹화나 코딩 중에 방해받지 않도록 위의 잠금 화면 또는 5분 유휴 보호 조건을 반드시 유지해야 합니다.
+
+### 7.3 `Blur my Shell` GPU 점유율 과다: `hacks-level=3`의 비용과 절충안
+
+`Blur my Shell` 확장을 설치하고(아래 실측은 GNOME 42.9 환경의 v47 기준이며, GNOME 45+ 최신 버전은 내부 구현이 다릅니다) 반투명 블러 터미널을 위해 `hacks-level=3`을 켜 두었다면, 확장 소스 코드 `~/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/extension.js`의 `_update_clipped_redraws`를 확인해 볼 필요가 있습니다. `HACKS_LEVEL === 3`일 때 이 확장은 `Meta.add_clutter_debug_flags(..., DISABLE_CLIPPED_REDRAWS, null)`를 호출해 컴포지터의 부분 다시 그리기(clipped redraw)를 비활성화하므로, 화면에서 커서 하나만 깜빡여도 전체 화면을 매번 다시 그리게 됩니다.
+
+동일한 RTX 4060 Ti 환경에서 확장 옵션만 단독 테스트한 결과, `hacks-level=3`을 끄고 정적 상단 바/Dock 블러로 전환하자 GPU 사용률이 `37% / 1211MiB`에서 `17~20% / 979MiB`로 내려갔습니다. 터미널 반투명 블러 효과를 유지하면서도 GPU 부하를 절반 가까이 줄이고 싶다면 `hacks-level`을 `3`에서 `1`로 낮추고 애플리케이션 블러만 켜 두는 절충안이 가장 간편합니다.
+
+```bash
+dconf write /org/gnome/shell/extensions/blur-my-shell/hacks-level 1
+dconf write /org/gnome/shell/extensions/blur-my-shell/applications/blur true
+```
+
+본래의 동적 반투명 블러 효과를 우선시하고 GPU 여유도 충분하다면, `hacks-level=3`을 그대로 유지하면서 7.2절의 매시간 메모리 가드로만 관리해도 무방합니다.
+
+### 7.4 최적화 전후 14.5시간 야간 연속 가동 실측 비교
+
+아래는 `orca`를 제거하고 7.2절의 메모리 가드를 적용한 상태에서 **`Blur my Shell`의 전체 동적 블러 효과는 그대로 유지한 채** 14.5시간 동안 밤새 연속 가동한 시스템 전체 재측정 결과입니다(시스템 평소 상시 부하 기준이며, 7.3절의 블러 단계 단독 전환 테스트와는 측정 기준이 다릅니다).
+
+| 실측 지표 | 최적화 전 | 최적화 후 실측 |
+| :--- | :--- | :--- |
+| 컨텍스트 스위칭 `cs` | `43k~66k/s` | `23k~26k/s` (절반 이하로 감소) |
+| 시스템 인터럽트 `in` | `24k~33k/s` | `15k~16.5k/s` |
+| CPU 유휴율 / 15분 로드 평균 | `82%~84%` / `2.37` | `90%~91%` / `1.58` |
+| `gnome-shell` 총 메모리 (RSS+Swap) | `3,632MiB` | `451MiB` (14.5시간 연속 가동 후) |
+| GPU 점유율 / 온도 (블러 유지) | `40%` / `55°C` | `36%` / `50°C` |
+| `zram0` Swap 사용률 | `98%` (`15.3/15.6GiB`) | `88%` (`13.7/15.6GiB`) |
+
+덧붙여 데스크톱을 정리한 뒤에도 `zram0` Swap 사용률이 여전히 80%를 넘는다면, 대부분 더 이상 `gnome-shell` 때문이 아닙니다. 먼저 `ps`나 `smem`으로 상시 여러 창을 띄워 둔 브라우저, IDE, 로컬 컨테이너 서비스의 메모리 점유율을 점검하는 편이 빠릅니다.
+
+### 7.5 X11 vs Wayland 및 확장 수동 리로드
+
+Ubuntu 22.04는 기본적으로 Wayland를 사용하지만, 일부 시각 효과 확장과 구형 도구는 X11 환경에서 호환성이 더 좋습니다(로그인 화면 우측 하단의 톱니바퀴 아이콘에서 전환 가능). 확장을 수동으로 설치했거나 데스크톱을 즉시 리로드하고 싶을 때는 세션에 따라 다음과 같이 처리합니다.
+
+- **X11**: `SIGTERM`을 보내 systemd가 무손실로 자동 재기동하도록 합니다(열려 있는 모든 창과 터미널 프로세스 유지).
+  ```bash
+  kill -TERM "$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service)"
+  ```
+- **Wayland**: 제자리에서 Shell만 리로드하는 기능을 지원하지 않으므로, 하위 확장을 변경한 뒤에는 로그아웃했다가 다시 로그인해야 합니다.
 
 ---
 
@@ -273,7 +431,11 @@ dconf load /org/gnome/ < ~/gnome-dconf.ini
 
 ---
 
-*최종 업데이트: 2026-11-30*
+> **관련 심화 연재(풀스택 커스터마이징 시리즈)**: 이 구성을 바탕으로 **GRUB 부트 메뉴, Plymouth, GDM 로그인 화면, 다크 반투명 유리 데스크톱, 중·영문 고정폭 폰트와 `fcitx5` 입력기, 터미널 CLI / Qt5 / VS Code & Cursor / Chrome**까지 아우르는 크로스 버전(Ubuntu 22.04 / 24.04) 통합 테마를 구축하고 듀얼 파일 관리자 투명도 불일치, `fontconfig` 우선순위 충돌 같은 깊은 함정까지 해결하고 싶다면 연재 시리즈를 이어서 읽어 보세요 👉 [Ubuntu GNOME 다크 반투명 유리 풀스택 커스터마이징 실전 · 목차](/ko/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/).
+
+---
+
+*최종 업데이트: 2026-12-17*
 ---
 
 ## 시리즈 안내

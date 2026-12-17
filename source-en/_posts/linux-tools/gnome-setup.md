@@ -1,14 +1,14 @@
 ---
 title: "Ubuntu 22.04 GNOME Desktop Configuration Guide"
 date: 2026-04-02 16:00:00
-updated: 2026-11-30 21:35:00
+updated: 2026-12-17 13:20:00
 tags:
   - Linux
 categories:
   - Linux Tools
 series: ubuntu-gnome
 series_index: 1
-description: "A practical GNOME desktop configuration guide for Ubuntu 22.04 (GNOME 42.9 on X11), covering animation tuning, themes, recommended extensions, gsettings tweaks, common pitfalls, and dconf backup/restore."
+description: "Ubuntu 22.04 GNOME 42.9 / X11 desktop setup & lag fixes: extensions, gsettings, orca fix, gnome-shell memory guard, and Blur my Shell GPU benchmarks."
 cover: /img/covers/linux-tools.webp
 ---
 
@@ -140,8 +140,8 @@ wget -O ext.zip "https://extensions.gnome.org/download-extension/UUID.shell-exte
 mkdir -p ~/.local/share/gnome-shell/extensions/UUID
 unzip ext.zip -d ~/.local/share/gnome-shell/extensions/UUID
 
-# Restart GNOME Shell (X11 only; on Wayland, log out and back in)
-killall -HUP gnome-shell
+# Restart GNOME Shell (X11 only, cleanly restarted by systemd; on Wayland, log out and back in)
+kill -TERM "$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service)"
 
 # Enable the extension
 gnome-extensions enable UUID
@@ -223,33 +223,191 @@ gsettings set org.gnome.settings-daemon.plugins.media-keys.custom-keybinding:/or
 
 ---
 
-## 7. Common Pitfalls
+## 7. Pitfalls and Performance Troubleshooting (Benchmarked Update)
 
-### 7.1 High GNOME Shell Memory Usage
+This desktop setup runs on my daily-driver workstation (Ubuntu 22.04 LTS / GNOME 42.9 / X11 / RTX 4060 Ti). Over long uptimes, the three most noticeable issues are sluggish desktop responsiveness, choppy window switching, and elevated GPU usage. Below are the three root causes from an actual debugging session and how to fix each one.
+
+### 7.1 Unexplained Desktop Lag and High Context Switches: Check for an Accidental `orca` Screen Reader
+
+GNOME binds `Alt+Super+S` to the `orca` screen reader by default, which is easy to hit by accident. Once enabled, `gnome-session-binary` starts `orca` automatically on every login. On my machine, it sat resident at `768MiB` of memory (`624MiB` in Swap) while continuously listening to AT-SPI accessibility events across all desktop windows and terminals. Combined with swap paging, that pushed system-wide context switches to `43k~66k/s` and hardware interrupts to `24k~33k/s`.
+
+Check whether it is enabled, then disable it and unbind the shortcut:
 
 ```bash
-# Check memory consumption
-ps aux | grep gnome-shell
+# Check if the screen reader was toggled on and whether orca is running
+gsettings get org.gnome.desktop.a11y.applications screen-reader-enabled
+pgrep -af orca
 
-# Isolate conflicting extensions: disable all, then re-enable one by one
-gnome-extensions list --enabled | while read ext; do gnome-extensions disable "$ext"; done
-# Re-enable extensions one at a time to identify the culprit
+# Disable the screen reader and clear the Alt+Super+S shortcut to prevent accidental triggers
+gsettings set org.gnome.desktop.a11y.applications screen-reader-enabled false
+gsettings set org.gnome.settings-daemon.plugins.media-keys screenreader "[]"
+
+# If you do not need screen reading, mark pyatspi manual (for AT-SPI tree scripts) before removing orca
+sudo apt-mark manual python3-pyatspi
+sudo apt-get remove -y orca
 ```
 
-### 7.2 X11 vs. Wayland
+One gotcha to watch out for: if you run desktop automation or `pyatspi` scripts that depend on the AT-SPI accessibility tree, keep `org.gnome.desktop.interface toolkit-accessibility` set to `true`. Running `apt-mark manual python3-pyatspi` above ensures a later `apt autoremove` will not strip out `python3-pyatspi`.
 
-Ubuntu 22.04 defaults to Wayland, but several extensions (such as the Compiz animation extensions) work more reliably on X11. You can switch sessions using the gear icon at the bottom-right corner of the login screen:
+### 7.2 Steady GNOME Shell Memory Growth (X11 + NVIDIA): Hourly Idle-Safe Auto-Reload
 
-- **X11**: Supports live Shell restarts via `killall -HUP gnome-shell` and offers broader extension compatibility.
-- **Wayland**: Stronger security and smoother rendering, but some extensions are unsupported and a Shell crash requires logging back in.
+The `gnome-shell 42.9 + X11 + NVIDIA` stack on Ubuntu 22.04 suffers from a slow memory leak. After a few days without logging out, `gnome-shell` easily climbs past `3GiB` (on my workstation it hit `3,632MiB`, with `2,985MiB` pushed into Swap), causing heavy paging and stutter whenever you switch windows.
 
-If you rely on Compiz-style extensions, switch to X11.
+Start by inspecting memory usage and disabling extensions to rule out a leaking extension:
 
-### 7.3 Newly Installed Extensions Not Showing Up
+```bash
+# Inspect gnome-shell RSS and Swap usage
+pid="$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service)"
+grep -E '^(VmRSS|VmSwap):' "/proc/${pid}/status"
 
-Manually installed extensions require a GNOME Shell restart before they are detected:
-- **X11**: Run `killall -HUP gnome-shell`.
-- **Wayland**: Log out and log back in.
+# If you suspect a specific extension is leaking, disable all of them and test one by one
+gnome-extensions list --enabled | while read -r ext; do gnome-extensions disable "$ext"; done
+```
+
+If `gnome-shell` still leaks memory with extensions disabled, add a `systemd --user` timer on X11 as a safety net. It only triggers a reload when `VmRSS + VmSwap >= 1536MiB` and the session is either locked or idle for at least 5 minutes, so it stays out of your way while you work.
+
+This script deliberately sends `kill -TERM <MainPID>` instead of `killall -HUP` or `kill -9`. On GNOME 42.9, `org.gnome.Shell.Eval` is disabled and `SIGHUP` does not reload the Shell. By contrast, `SIGTERM` lets `gnome-shell` exit cleanly (exit 0), and `org.gnome.Shell@x11.service` (configured with `Restart=always` and `RestartSec=0ms` by default) restarts it immediately—no coredump, no dropped terminal sessions, and no `OnFailure` trigger that disables all extensions.
+
+Create `~/.local/bin/gnome-shell-mem-guard.sh` and make it executable (`chmod +x`):
+
+```bash
+#!/usr/bin/env bash
+# X11 only: cleanly reload gnome-shell when VmRSS+VmSwap exceeds threshold while locked or idle
+set -euo pipefail
+
+readonly THRESHOLD_MB="${THRESHOLD_MB:-1536}"
+readonly MIN_IDLE_SEC="${MIN_IDLE_SEC:-300}"
+DRY_RUN=0
+if [[ "${1:-}" == "--dry-run" ]]; then
+  DRY_RUN=1
+fi
+
+log() { printf '[gnome-shell-mem-guard] %s\n' "$*"; }
+
+# Skip automatically on Wayland to avoid terminating the session and closing all windows
+if ! systemctl --user is-active --quiet org.gnome.Shell@x11.service; then
+  log "Skip: org.gnome.Shell@x11.service is not active (non-X11 session)."
+  exit 0
+fi
+
+pid="$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service 2>/dev/null || true)"
+if [[ -z "$pid" || "$pid" == "0" || ! -r "/proc/${pid}/status" ]]; then
+  log "Skip: unable to locate active gnome-shell PID."
+  exit 0
+fi
+
+total_mb="$(awk '/^VmRSS:/{r=$2} /^VmSwap:/{s=$2} END{printf "%d\n", int((r+s)/1024)}' "/proc/${pid}/status")"
+if (( total_mb < THRESHOLD_MB )); then
+  log "OK: gnome-shell (PID=${pid}) total=${total_mb}MiB < threshold=${THRESHOLD_MB}MiB."
+  exit 0
+fi
+
+# If D-Bus queries fail, fall back conservatively to unlocked + 0s idle so work is never interrupted
+locked=0
+lock_out="$(gdbus call --session --dest org.gnome.ScreenSaver --object-path /org/gnome/ScreenSaver --method org.gnome.ScreenSaver.GetActive 2>/dev/null || true)"
+if [[ "$lock_out" == *"(true,"* ]]; then
+  locked=1
+fi
+
+idle_out="$(gdbus call --session --dest org.gnome.Mutter.IdleMonitor --object-path /org/gnome/Mutter/IdleMonitor/Core --method org.gnome.Mutter.IdleMonitor.GetIdletime 2>/dev/null || true)"
+idle_ms="$(printf '%s' "$idle_out" | sed -En 's/.*uint64 ([0-9]+).*/\1/p')"
+idle_sec=$(( ${idle_ms:-0} / 1000 ))
+
+if (( locked == 0 && idle_sec < MIN_IDLE_SEC )); then
+  log "Defer: total=${total_mb}MiB >= ${THRESHOLD_MB}MiB, user active (idle=${idle_sec}s)."
+  exit 0
+fi
+
+if (( DRY_RUN == 1 )); then
+  log "DRY-RUN: would send SIGTERM to PID=${pid} (total=${total_mb}MiB, locked=${locked}, idle=${idle_sec}s)."
+  exit 0
+fi
+
+log "Reloading gnome-shell PID=${pid} (total=${total_mb}MiB, locked=${locked}, idle=${idle_sec}s)."
+kill -TERM "$pid"
+```
+
+Pair it with `~/.config/systemd/user/gnome-shell-mem-guard.service` and `.timer`:
+
+```ini
+# ~/.config/systemd/user/gnome-shell-mem-guard.service
+[Unit]
+Description=Reload GNOME Shell (X11) when memory exceeds threshold while idle/locked
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+Environment=THRESHOLD_MB=1536
+Environment=MIN_IDLE_SEC=300
+ExecStart=%h/.local/bin/gnome-shell-mem-guard.sh
+```
+
+```ini
+# ~/.config/systemd/user/gnome-shell-mem-guard.timer
+[Unit]
+Description=Hourly GNOME Shell (X11) memory leak guard timer
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=120
+Persistent=false
+
+[Install]
+WantedBy=timers.target
+```
+
+Enable the timer and run a `--dry-run` check:
+
+```bash
+systemctl --user daemon-reload
+systemctl --user enable --now gnome-shell-mem-guard.timer
+~/.local/bin/gnome-shell-mem-guard.sh --dry-run
+# Sample output:
+# [gnome-shell-mem-guard] OK: gnome-shell (PID=1544621) total=454MiB < threshold=1536MiB.
+
+# Inspect hourly run logs
+journalctl --user -u gnome-shell-mem-guard.service -n 20
+```
+
+Keep two real-world caveats in mind: first, this **only applies to X11 sessions** (sending `SIGTERM` to `gnome-shell` on Wayland kills every GUI app in the session, which is why the script checks and exits early on non-X11 sessions). Second, although an X11 reload preserves open windows and terminal processes, the screen still flashes black for `1~2` seconds—so keep the lock-screen or 5-minute idle guard enabled to avoid interrupting coding or screen recordings.
+
+### 7.3 High GPU Usage in `Blur my Shell`: The Cost and Trade-Off of `hacks-level=3`
+
+If you run `Blur my Shell` (tested on v47 under GNOME 42.9; newer GNOME 45+ releases differ internally) and enabled `hacks-level=3` for frosted-glass terminals, look at `_update_clipped_redraws` in `~/.local/share/gnome-shell/extensions/blur-my-shell@aunetx/extension.js`. When `HACKS_LEVEL === 3`, the extension calls `Meta.add_clutter_debug_flags(..., DISABLE_CLIPPED_REDRAWS, null)`, disabling partial compositor redraws so even a single blinking cursor triggers a full-screen redraw.
+
+In an isolated parameter test on the same RTX 4060 Ti, turning off `hacks-level=3` and switching to static top-bar/dock blur dropped GPU usage from `37% / 1211MiB` to `17~20% / 979MiB`. If you want frosted-glass terminals while cutting GPU load roughly in half, the simplest compromise is lowering `hacks-level` from `3` to `1` while keeping application blur enabled:
+
+```bash
+dconf write /org/gnome/shell/extensions/blur-my-shell/hacks-level 1
+dconf write /org/gnome/shell/extensions/blur-my-shell/applications/blur true
+```
+
+If you prefer full dynamic blur and have plenty of GPU headroom, leave `hacks-level=3` on and rely on the hourly memory guard from Section 7.2.
+
+### 7.4 Before vs. After: 14.5-Hour Overnight Benchmark
+
+Here are the whole-system measurements after removing `orca`, enabling the Section 7.2 memory guard, and **keeping full dynamic `Blur my Shell` enabled** over a 14.5-hour overnight run (measured under normal full-system workload, separate from the isolated blur-level comparison in Section 7.3):
+
+| Metric | Before | After (Measured) |
+| :--- | :--- | :--- |
+| Context switches (`cs`) | `43k~66k/s` | `23k~26k/s` (cut by more than half) |
+| Interrupts (`in`) | `24k~33k/s` | `15k~16.5k/s` |
+| CPU idle / 15m load avg | `82%~84%` / `2.37` | `90%~91%` / `1.58` |
+| `gnome-shell` total memory (RSS+Swap) | `3,632MiB` | `451MiB` (after 14.5h overnight) |
+| GPU usage / temp (with blur kept on) | `40%` / `55°C` | `36%` / `50°C` |
+| `zram0` Swap usage | `98%` (`15.3/15.6GiB`) | `88%` (`13.7/15.6GiB`) |
+
+One final note: if `zram0` Swap stays above 80% after cleaning up the desktop layer, `gnome-shell` is usually no longer the culprit. Check long-running browser windows, IDEs, and local containers with `ps` or `smem`.
+
+### 7.5 X11 vs. Wayland and Manually Reloading Extensions
+
+Ubuntu 22.04 defaults to Wayland, though some visual extensions and older tools behave more reliably on X11 (switchable via the gear icon in the bottom-right corner of the login screen). When you install an extension manually or want to reload the desktop immediately:
+
+- **X11**: Send `SIGTERM` so systemd cleanly restarts the Shell (preserving all open windows and terminal processes):
+  ```bash
+  kill -TERM "$(systemctl --user show -p MainPID --value org.gnome.Shell@x11.service)"
+  ```
+- **Wayland**: In-place Shell reloads are not supported; log out and log back in after modifying low-level extensions.
 
 ---
 
@@ -273,7 +431,7 @@ dconf load /org/gnome/ < ~/gnome-dconf.ini
 
 ---
 
-*Last updated: 2026-11-30*
+*Last updated: 2026-12-17*
 ---
 
 ## Series Navigation
