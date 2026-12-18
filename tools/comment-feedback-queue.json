@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-16T13:47:00.000Z",
+  "updatedAt": "2026-12-18T14:29:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -69,6 +69,18 @@
       "status": "replied",
       "repliedAt": "2026-12-16T13:46:00.000Z",
       "replyUrl": "https://dev.to/hippo0913/comment/3pjfk"
+    },
+    {
+      "platform": "giscus",
+      "commentKey": "giscus:20:DC_kwDORj2Fo84BOQjl",
+      "articleTitle": "Ubuntu 开发工作站搭建实战 · 目录",
+      "commentUrl": "https://github.com/hippo0913/hippo0913.github.io/discussions/20#discussioncomment-20515045",
+      "author": "zmurder",
+      "createdAt": "2026-12-18T12:00:20Z",
+      "body": "我来给你点赞了",
+      "status": "pending",
+      "suggestedReply": "谢谢支持，这套 Ubuntu 配置折腾了挺久，要是照着配的过程里遇到什么环境坑直接留言就行。",
+      "note": "云端 GH_BLOG_DISPATCH_TOKEN 缺少 Discussions Read and write 权限，API 回复报 Resource not accessible by personal access token，已转人工/本机浏览器处理"
     }
   ]
 }
