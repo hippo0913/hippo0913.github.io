@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 23:13 CST",
+  "updatedAt": "2026-12-19 22:46 CST",
   "capturedAt": "2026-12-17T23:13:27+08:00",
   "periodLabel": "2026-11-19 ~ 2026-12-16",
   "overview": {
@@ -15,24 +15,24 @@
       "fr": 87,
       "ru": 87
     },
-    "totalViews": 10386,
+    "totalViews": 11648,
     "breakdownViews": {
       "blog": 551,
-      "zhihu": 4527,
-      "juejin": 4110,
+      "zhihu": 4869,
+      "juejin": 5030,
       "cnblogs": 0,
       "ithome": 1198
     },
-    "totalImpressions": 33531,
+    "totalImpressions": 34219,
     "breakdownImpressions": {
       "gsc": 1121,
-      "juejin": 32410
+      "juejin": 33098
     },
-    "totalInteractions": 240,
+    "totalInteractions": 267,
     "breakdownInteractions": {
-      "likes": 77,
-      "collects": 139,
-      "comments": 23,
+      "likes": 85,
+      "collects": 153,
+      "comments": 28,
       "codeCopies": 1
     },
     "gscIndexed": 669,
@@ -40,8 +40,8 @@
     "gscAvgCtr": 0.8,
     "gscAvgPosition": 17.8,
     "bingHomepageIndexed": true,
-    "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 238,
+    "bingSiteExplorerIndexed": 26,
+    "totalPublishedAcrossPlatforms": 273,
     "activeUsers": 334,
     "sessions": 364,
     "externalSessions": 136,
@@ -54,19 +54,19 @@
   },
   "deltas": {
     "daily": {
-      "baseDate": "2026-12-16",
-      "label": "较 2026-12-16",
+      "baseDate": "2026-12-17",
+      "label": "较 2026-12-17",
       "totalViews": {
-        "diff": 823,
-        "pct": 8.6
+        "diff": 1262,
+        "pct": 12.2
       },
       "blogViews": {
-        "diff": 70,
-        "pct": 14.6
+        "diff": 0,
+        "pct": 0
       },
       "activeUsers": {
-        "diff": 24,
-        "pct": 7.7
+        "diff": 0,
+        "pct": 0
       },
       "gscIndexed": {
         "diff": 0,
@@ -81,24 +81,24 @@
         "pct": 0
       },
       "totalImpressions": {
-        "diff": 456,
-        "pct": 1.4
+        "diff": 688,
+        "pct": 2.1
       },
       "totalInteractions": {
-        "diff": 18,
-        "pct": 8.1
+        "diff": 27,
+        "pct": 11.3
       },
       "totalPublished": {
-        "diff": 20,
-        "pct": 9.2
+        "diff": 35,
+        "pct": 14.7
       }
     },
     "weekly": {
-      "baseDate": "2026-12-10",
-      "label": "较 2026-12-10",
+      "baseDate": "2026-12-11",
+      "label": "较 2026-12-11",
       "totalViews": {
-        "diff": 5198,
-        "pct": 100.2
+        "diff": 6460,
+        "pct": 124.5
       },
       "blogViews": {
         "diff": 453,
@@ -121,19 +121,19 @@
         "pct": 28.6
       },
       "totalImpressions": {
-        "diff": 3303,
-        "pct": 10.9
+        "diff": 3991,
+        "pct": 13.2
       },
       "totalInteractions": {
-        "diff": 124,
-        "pct": 106.9
+        "diff": 151,
+        "pct": 130.2
       },
       "totalPublished": {
-        "diff": 118,
-        "pct": 98.3
+        "diff": 151,
+        "pct": 123.8
       }
     },
-    "historyDays": 9
+    "historyDays": 10
   },
   "history": [
     {
@@ -361,12 +361,38 @@
       "codeCopies": 1,
       "totalPublished": 238,
       "githubStars": 0
+    },
+    {
+      "date": "2026-12-19",
+      "capturedAt": "2026-12-17T23:13:27+08:00",
+      "totalViews": 11648,
+      "blogViews": 551,
+      "zhihuViews": 4869,
+      "juejinViews": 5030,
+      "cnblogsViews": 0,
+      "ithomeViews": 1198,
+      "activeUsers": 334,
+      "sessions": 364,
+      "referralSessions": 79,
+      "gscIndexed": 669,
+      "gscImpressions": 1121,
+      "gscClicks": 9,
+      "gscAvgPosition": 17.8,
+      "totalImpressions": 34219,
+      "juejinImpressions": 33098,
+      "totalInteractions": 267,
+      "collects": 153,
+      "likes": 85,
+      "comments": 28,
+      "codeCopies": 1,
+      "totalPublished": 273,
+      "githubStars": 0
     }
   ],
   "insights": [
-    "全网阅读冠军是《不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器》，累计 1,582 次阅读（知乎 1524 读 / 33 收藏），说明“零侵入工程改造”题材收藏率最高。",
-    "掘金最吃香的是硬核工程实战：《多会话并行控 Chrome 不打架：标签归属隔离、桌面输入互斥与第六色状态灯实战》拿到 5,152 次推荐曝光、335 次阅读，且掘金已率先向主站产生外链回流。",
-    "5 大专栏中「Ubuntu 开发工作站」领跑全网阅读（3,248 读，收藏率 1.9%），篇均表现最优。",
+    "全网阅读冠军是《不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器》，累计 1,607 次阅读（知乎 1545 读 / 33 收藏），说明“零侵入工程改造”题材收藏率最高。",
+    "掘金最吃香的是硬核工程实战：《多会话并行控 Chrome 不打架：标签归属隔离、桌面输入互斥与第六色状态灯实战》拿到 5,183 次推荐曝光、367 次阅读，且掘金已率先向主站产生外链回流。",
+    "5 大专栏中「Ubuntu 开发工作站」领跑全网阅读（3,371 读，收藏率 1.9%），篇均表现最优。",
     "Google 搜索当前最值得优化的是《Antigravity IDE、浏览器扩展与主流编辑器插件指南（agy acp 与 /browser）》（EN）：已有 110 次曝光、平均第 36 位但点击为 0，改写标题与前 80 字摘要最易转化。"
   ],
   "series": [
@@ -376,18 +402,18 @@
       "desc": "暗色毛玻璃美化与全栈工具对齐",
       "postCount": 11,
       "publishedCount": 11,
-      "totalViews": 3248,
-      "zhihuViews": 2650,
-      "juejinViews": 551,
+      "totalViews": 3371,
+      "zhihuViews": 2699,
+      "juejinViews": 625,
       "blogViews": 47,
-      "juejinImpressions": 2066,
+      "juejinImpressions": 2251,
       "gscImpressions": 203,
       "gscClicks": 2,
       "collects": 63,
       "likes": 13,
       "topArticleTitle": "不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器",
-      "topArticleViews": 1582,
-      "avgViewsPerPublished": 295,
+      "topArticleViews": 1607,
+      "avgViewsPerPublished": 306,
       "collectRate": 1.9
     },
     {
@@ -396,18 +422,18 @@
       "desc": "6 篇硬核改造与多会话隔离",
       "postCount": 7,
       "publishedCount": 7,
-      "totalViews": 2062,
-      "zhihuViews": 175,
-      "juejinViews": 1876,
+      "totalViews": 2212,
+      "zhihuViews": 178,
+      "juejinViews": 2023,
       "blogViews": 11,
-      "juejinImpressions": 25040,
+      "juejinImpressions": 25247,
       "gscImpressions": 94,
       "gscClicks": 1,
       "collects": 6,
       "likes": 10,
       "topArticleTitle": "改造 agy 启动体验：agyr 启动器、目录级会话隔离与终端五色通知",
-      "topArticleViews": 418,
-      "avgViewsPerPublished": 295,
+      "topArticleViews": 431,
+      "avgViewsPerPublished": 316,
       "collectRate": 0.3
     },
     {
@@ -416,39 +442,39 @@
       "desc": "15 篇手册 + FAQ + 对比目录",
       "postCount": 18,
       "publishedCount": 18,
-      "totalViews": 1825,
-      "zhihuViews": 942,
-      "juejinViews": 791,
+      "totalViews": 2130,
+      "zhihuViews": 1077,
+      "juejinViews": 961,
       "blogViews": 92,
-      "juejinImpressions": 4708,
+      "juejinImpressions": 4792,
       "gscImpressions": 686,
       "gscClicks": 5,
-      "collects": 23,
+      "collects": 25,
       "likes": 15,
       "topArticleTitle": "模型选择、Thinking Levels 与上下文 Token 管理",
-      "topArticleViews": 257,
-      "avgViewsPerPublished": 101,
-      "collectRate": 1.3
+      "topArticleViews": 296,
+      "avgViewsPerPublished": 118,
+      "collectRate": 1.2
     },
     {
       "id": "claude-code",
       "name": "Claude Code 与 AI 工具",
       "desc": "入门实践、进阶避坑与官方精读",
       "postCount": 47,
-      "publishedCount": 19,
-      "totalViews": 1057,
-      "zhihuViews": 335,
-      "juejinViews": 645,
+      "publishedCount": 29,
+      "totalViews": 1403,
+      "zhihuViews": 439,
+      "juejinViews": 887,
       "blogViews": 77,
-      "juejinImpressions": 407,
+      "juejinImpressions": 477,
       "gscImpressions": 160,
       "gscClicks": 1,
-      "collects": 29,
-      "likes": 12,
-      "topArticleTitle": "Claude Code 从入门到上手 · 目录",
-      "topArticleViews": 123,
-      "avgViewsPerPublished": 56,
-      "collectRate": 2.7
+      "collects": 37,
+      "likes": 15,
+      "topArticleTitle": "如何用好 Claude Code：我的最优实践总结",
+      "topArticleViews": 151,
+      "avgViewsPerPublished": 48,
+      "collectRate": 2.6
     },
     {
       "id": "harness-engineering",
@@ -456,19 +482,19 @@
       "desc": "5 篇搭建、工作流、Evals 与避坑笔记",
       "postCount": 5,
       "publishedCount": 5,
-      "totalViews": 247,
-      "zhihuViews": 70,
-      "juejinViews": 122,
+      "totalViews": 291,
+      "zhihuViews": 75,
+      "juejinViews": 161,
       "blogViews": 55,
-      "juejinImpressions": 102,
+      "juejinImpressions": 127,
       "gscImpressions": 9,
       "gscClicks": 0,
-      "collects": 2,
+      "collects": 3,
       "likes": 0,
       "topArticleTitle": "Agent Harness 搭建手册：规则目录、沙箱与 Hooks 最小闭环",
-      "topArticleViews": 101,
-      "avgViewsPerPublished": 49,
-      "collectRate": 0.8
+      "topArticleViews": 105,
+      "avgViewsPerPublished": 58,
+      "collectRate": 1
     }
   ],
   "ga4": {
@@ -2567,7 +2593,7 @@
       "status": "connected",
       "statusLabel": "已接入站长",
       "homepageIndexed": true,
-      "indexedPages": 0,
+      "indexedPages": 26,
       "sitemapsDiscoveredUrls": 849,
       "indexNowUrls": 701,
       "urlSubmissionCount": 16,
@@ -2794,7 +2820,7 @@
         }
       ],
       "ga4Sessions": 6,
-      "note": "已收录 首页 · 近 28 天 488 曝光",
+      "note": "已收录 26 · 近 28 天 488 曝光",
       "consoleUrl": "https://www.bing.com/webmasters/searchperformance?siteUrl=https%3A%2F%2Fhippo0913.com%2F"
     },
     "baidu": {
@@ -2842,72 +2868,72 @@
       "id": "zhihu",
       "name": "知乎专栏",
       "lang": "中文",
-      "published": 62,
+      "published": 72,
       "total": 88,
-      "views": 4527,
+      "views": 4869,
       "viewsSupported": true,
       "impressions": null,
-      "likes": 52,
-      "collects": 128,
-      "comments": 7,
-      "collectRate": 2.8,
+      "likes": 58,
+      "collects": 142,
+      "comments": 8,
+      "collectRate": 2.9,
       "schedule": "每日 5 篇（09:30 / 12:30 / 15:30 / 18:30 / 21:30）",
-      "latestTitle": "Antigravity 定时任务与 Sidecars 实战：/schedule、/automation 与 sidecar.json 避坑指南",
-      "latestUrl": "https://zhuanlan.zhihu.com/p/2117011591367612398",
-      "highlight": "深度收藏最高（单篇最高 1524 阅读 / 33 收藏）"
+      "latestTitle": "精读官方文档：Claude Code Hooks 全解——26 种事件、exit 2 拦截与防误删实战",
+      "latestUrl": "https://zhuanlan.zhihu.com/p/2117735928269751404",
+      "highlight": "深度收藏最高（单篇最高 1545 阅读 / 33 收藏）"
     },
     {
       "id": "juejin",
       "name": "掘金社区",
       "lang": "中文",
-      "published": 62,
+      "published": 72,
       "total": 88,
-      "views": 4110,
+      "views": 5030,
       "viewsSupported": true,
-      "impressions": 32410,
+      "impressions": 33098,
       "likes": 2,
       "collects": 2,
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 5 篇（与知乎同批发布）",
-      "latestTitle": "Antigravity /schedule 与 sidecar.json：CRON_TZ 与预授权避坑",
-      "latestUrl": "https://juejin.cn/post/7720087762707660835",
-      "highlight": "推荐曝光最高（3.24 万次），已开始向主站回流"
+      "latestTitle": "Claude Code Hooks 全解：26 种事件、exit 2 拦截与配置速查",
+      "latestUrl": "https://juejin.cn/post/7720654631596081187",
+      "highlight": "推荐曝光最高（3.31 万次），已开始向主站回流"
     },
     {
       "id": "devto",
       "name": "Dev.to",
       "lang": "EN / ES / FR",
-      "published": 38,
+      "published": 44,
       "total": 88,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
       "likes": 1,
       "collects": 0,
-      "comments": 9,
+      "comments": 11,
       "collectRate": 0,
-      "schedule": "每日自动同步（EN 31 · ES 4 · FR 3）",
-      "latestTitle": "Preventing Multi-Session Chrome Collisions: Tab Ownership Isolation, Desktop Input Mutex, and the 6th Status Color",
-      "latestUrl": "https://dev.to/hippo0913/preventing-multi-session-chrome-collisions-tab-ownership-isolation-desktop-input-mutex-and-the-1nn1",
-      "highlight": "英/西/法三语种自动同步（EN 31 / ES 4 / FR 3），带 UTM 与 canonical 回链主站"
+      "schedule": "每日自动同步（EN 34 · ES 5 · FR 5）",
+      "latestTitle": "Claude Code Hooks in Practice: Automatic Task Completion Notifications",
+      "latestUrl": "https://dev.to/hippo0913/claude-code-hooks-in-practice-automatic-task-completion-notifications-1lbh",
+      "highlight": "英/西/法三语种自动同步（EN 34 / ES 5 / FR 5），带 UTM 与 canonical 回链主站"
     },
     {
       "id": "qiita",
       "name": "Qiita",
       "lang": "日本語",
-      "published": 29,
+      "published": 32,
       "total": 88,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
-      "likes": 19,
+      "likes": 21,
       "collects": 9,
-      "comments": 5,
+      "comments": 7,
       "collectRate": 0,
       "schedule": "每日 2 篇自动同步",
-      "latestTitle": "Ubuntu GNOME ダーク磨りガラス骨格とファイルマネージャー透明度統一（22.04/24.04）",
-      "latestUrl": "https://qiita.com/ohe009528/items/7d15b0a8e34837c9aa30",
+      "latestTitle": "Agent Harness 最適化：Evals・不正対策",
+      "latestUrl": "https://qiita.com/ohe009528/items/aaa1f8b8644f62054aa4",
       "highlight": "日文技术圈稳定同步中，持续积累日文外链"
     },
     {
@@ -2932,7 +2958,7 @@
       "id": "cnblogs",
       "name": "博客园",
       "lang": "中文",
-      "published": 27,
+      "published": 30,
       "total": 88,
       "views": null,
       "viewsSupported": false,
@@ -2942,15 +2968,15 @@
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 2 篇自动同步",
-      "latestTitle": "Ubuntu 开发软件美化实战：VS Code/Cursor/tmux/Delta/fzf/Typora",
-      "latestUrl": "https://www.cnblogs.com/hippo0913/p/24004501",
+      "latestTitle": "Agent Harness 避坑笔记：大厂复盘里最值钱的几条经验",
+      "latestUrl": "https://www.cnblogs.com/hippo0913/p/24023286",
       "highlight": "中文百度/必应高权重入口，稳步收录中"
     },
     {
       "id": "velog",
       "name": "Velog",
       "lang": "한국어",
-      "published": 14,
+      "published": 17,
       "total": 88,
       "views": null,
       "viewsSupported": false,
@@ -2960,8 +2986,8 @@
       "comments": 2,
       "collectRate": 0,
       "schedule": "每日 2 篇独立队列（云端 GraphQL 实采）",
-      "latestTitle": "Vim 9 + vimplus 트러블슈팅 빠른 참조",
-      "latestUrl": "https://velog.io/@hippo0913/Vim-9-vimplus-%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85-%EB%B9%A0%EB%A5%B8-%EC%B0%B8%EC%A1%B0",
+      "latestTitle": "툴킷 간 이질감 해소: 터미널 CLI 도구, Qt5, VS Code/Cursor 및 Chrome 다크 통합",
+      "latestUrl": "https://velog.io/@hippo0913/%ED%88%B4%ED%82%B7-%EA%B0%84-%EC%9D%B4%EC%A7%88%EA%B0%90-%ED%95%B4%EC%86%8C-%ED%84%B0%EB%AF%B8%EB%84%90-CLI-%EB%8F%84%EA%B5%AC-Qt5-VS-CodeCursor-%EB%B0%8F-Chrome-%EB%8B%A4%ED%81%AC-%ED%86%B5%ED%95%A9",
       "highlight": "韩国主流开发者博客，已建立 Agent Harness 与 Google Antigravity 两大韩语系列"
     },
     {
@@ -3006,20 +3032,20 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-17 23:13 CST",
+    "updatedAt": "2026-12-19 22:46 CST",
     "totals": {
       "repos": 4,
       "kitRepos": 3,
       "stars": 0,
       "forks": 0,
-      "views14d": 38,
-      "uniqueVisitors14d": 20,
-      "kitViews14d": 23,
-      "kitUniqueVisitors14d": 17,
-      "clones14d": 1836,
-      "uniqueCloners14d": 518,
-      "kitClones14d": 141,
-      "kitUniqueCloners14d": 107
+      "views14d": 41,
+      "uniqueVisitors14d": 23,
+      "kitViews14d": 26,
+      "kitUniqueVisitors14d": 20,
+      "clones14d": 1720,
+      "uniqueCloners14d": 497,
+      "kitClones14d": 173,
+      "kitUniqueCloners14d": 128
     },
     "repos": [
       {
@@ -3035,10 +3061,10 @@
         "openIssues": 1,
         "views14d": 15,
         "uniqueVisitors14d": 3,
-        "clones14d": 1695,
-        "uniqueCloners14d": 411,
+        "clones14d": 1547,
+        "uniqueCloners14d": 369,
         "isBlogSite": true,
-        "pushedAt": "2026-12-17",
+        "pushedAt": "2026-12-19",
         "trafficAvailable": true
       },
       {
@@ -3052,10 +3078,10 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 0,
-        "views14d": 8,
-        "uniqueVisitors14d": 7,
-        "clones14d": 57,
-        "uniqueCloners14d": 41,
+        "views14d": 11,
+        "uniqueVisitors14d": 10,
+        "clones14d": 59,
+        "uniqueCloners14d": 43,
         "isBlogSite": false,
         "pushedAt": "2026-12-16",
         "trafficAvailable": true
@@ -3073,8 +3099,8 @@
         "openIssues": 0,
         "views14d": 10,
         "uniqueVisitors14d": 7,
-        "clones14d": 33,
-        "uniqueCloners14d": 26,
+        "clones14d": 60,
+        "uniqueCloners14d": 42,
         "isBlogSite": false,
         "pushedAt": "2026-12-17",
         "trafficAvailable": true
@@ -3092,8 +3118,8 @@
         "openIssues": 0,
         "views14d": 5,
         "uniqueVisitors14d": 3,
-        "clones14d": 51,
-        "uniqueCloners14d": 40,
+        "clones14d": 54,
+        "uniqueCloners14d": 43,
         "isBlogSite": false,
         "pushedAt": "2026-12-16",
         "trafficAvailable": true
@@ -3150,17 +3176,17 @@
     "habrSandboxUrl": "https://habr.com/ru/sandbox/320162/"
   },
   "freshness": {
-    "zhihuCapturedAt": "2026-12-17T22:46:37+08:00",
-    "juejinCapturedAt": "2026-12-17T22:46:37+08:00",
+    "zhihuCapturedAt": "2026-12-19T22:46:36+08:00",
+    "juejinCapturedAt": "2026-12-19T22:46:36+08:00",
     "ithomeCapturedAt": "2026-12-16T10:38:06+08:00",
     "baiduCapturedAt": "2026-12-16T10:38:06+08:00",
     "naverCapturedAt": null,
     "cloudSources": {
-      "cnblogs": "2026-12-17T23:13:27+08:00",
+      "cnblogs": "2026-12-19T22:46:36+08:00",
       "bing": "2026-12-17T23:13:27+08:00",
       "ga4": "2026-12-17T23:13:27+08:00",
       "gsc": "2026-12-17T23:13:27+08:00",
-      "yandex": "2026-12-17T23:13:27+08:00"
+      "yandex": "2026-12-19T22:46:36+08:00"
     }
   },
   "articles": [
@@ -3173,7 +3199,7 @@
       "status": "done",
       "publishedAt": "2026-12-04",
       "zhihu": {
-        "views": 1524,
+        "views": 1545,
         "likes": 4,
         "collects": 33,
         "comments": 5,
@@ -3181,7 +3207,7 @@
       },
       "juejin": {
         "impressions": 22,
-        "views": 49,
+        "views": 53,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -3202,7 +3228,7 @@
           "ja"
         ]
       },
-      "totalViews": 1582,
+      "totalViews": 1607,
       "totalCollects": 33,
       "totalLikes": 4,
       "totalComments": 5,
@@ -3219,15 +3245,15 @@
       "status": "done",
       "publishedAt": "2026-12-04",
       "zhihu": {
-        "views": 281,
+        "views": 285,
         "likes": 2,
         "collects": 9,
         "comments": 0,
         "url": "https://zhuanlan.zhihu.com/p/2112254182111690880"
       },
       "juejin": {
-        "impressions": 1867,
-        "views": 279,
+        "impressions": 2029,
+        "views": 289,
         "likes": 1,
         "collects": 0,
         "comments": 0,
@@ -3247,12 +3273,12 @@
           "zh-TW"
         ]
       },
-      "totalViews": 560,
+      "totalViews": 574,
       "totalCollects": 9,
       "totalLikes": 3,
       "totalComments": 0,
       "totalInteractions": 12,
-      "totalImpressions": 1873,
+      "totalImpressions": 2035,
       "collectRate": 1.6
     },
     {
@@ -3264,15 +3290,15 @@
       "status": "done",
       "publishedAt": "2026-12-04",
       "zhihu": {
-        "views": 113,
+        "views": 116,
         "likes": 3,
         "collects": 3,
         "comments": 2,
         "url": "https://zhuanlan.zhihu.com/p/2112299338105873109"
       },
       "juejin": {
-        "impressions": 1755,
-        "views": 305,
+        "impressions": 1825,
+        "views": 315,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -3293,12 +3319,12 @@
           "zh-TW"
         ]
       },
-      "totalViews": 418,
+      "totalViews": 431,
       "totalCollects": 3,
       "totalLikes": 3,
       "totalComments": 2,
       "totalInteractions": 8,
-      "totalImpressions": 1772,
+      "totalImpressions": 1842,
       "collectRate": 0.7
     },
     {
@@ -3317,8 +3343,8 @@
         "url": "https://zhuanlan.zhihu.com/p/2112660929888495156"
       },
       "juejin": {
-        "impressions": 5152,
-        "views": 335,
+        "impressions": 5183,
+        "views": 367,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -3342,12 +3368,12 @@
           "zh-TW"
         ]
       },
-      "totalViews": 344,
+      "totalViews": 376,
       "totalCollects": 1,
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 1,
-      "totalImpressions": 5170,
+      "totalImpressions": 5201,
       "collectRate": 0.3
     },
     {
@@ -3366,8 +3392,8 @@
         "url": "https://zhuanlan.zhihu.com/p/2112615853942481544"
       },
       "juejin": {
-        "impressions": 4466,
-        "views": 308,
+        "impressions": 4486,
+        "views": 337,
         "likes": 0,
         "collects": 1,
         "comments": 0,
@@ -3390,12 +3416,12 @@
           "zh-TW"
         ]
       },
-      "totalViews": 314,
+      "totalViews": 343,
       "totalCollects": 1,
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 1,
-      "totalImpressions": 4474,
+      "totalImpressions": 4494,
       "collectRate": 0.3
     },
     {
@@ -3414,8 +3440,8 @@
         "url": "https://zhuanlan.zhihu.com/p/2112570484797727697"
       },
       "juejin": {
-        "impressions": 4298,
-        "views": 300,
+        "impressions": 4316,
+        "views": 329,
         "likes": 1,
         "collects": 0,
         "comments": 0,
@@ -3434,57 +3460,12 @@
           "zh-CN"
         ]
       },
-      "totalViews": 313,
+      "totalViews": 342,
       "totalCollects": 0,
       "totalLikes": 2,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 4299,
-      "collectRate": 0
-    },
-    {
-      "slug": "adv-02-mcp-lazy-proxy-and-chrome-tab-group",
-      "title": "MCP 懒加载代理与 Chrome 会话标签组：按需拉起浏览器、容器与标签归组实战",
-      "series": "AGY 进阶工程",
-      "pillarId": "antigravity-advanced",
-      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/",
-      "status": "done",
-      "publishedAt": "2026-12-05",
-      "zhihu": {
-        "views": 9,
-        "likes": 1,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2112479781833004361"
-      },
-      "juejin": {
-        "impressions": 3411,
-        "views": 297,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7715390924097208335"
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 2,
-        "clicks": 1,
-        "bestPosition": 2,
-        "locales": [
-          "zh-TW",
-          "zh-CN"
-        ]
-      },
-      "totalViews": 306,
-      "totalCollects": 0,
-      "totalLikes": 1,
-      "totalComments": 0,
-      "totalInteractions": 1,
-      "totalImpressions": 3413,
+      "totalImpressions": 4317,
       "collectRate": 0
     },
     {
@@ -3503,8 +3484,8 @@
         "url": "https://zhuanlan.zhihu.com/p/2112842366486836176"
       },
       "juejin": {
-        "impressions": 5891,
-        "views": 286,
+        "impressions": 5926,
+        "views": 317,
         "likes": 0,
         "collects": 1,
         "comments": 0,
@@ -3526,61 +3507,58 @@
           "fr"
         ]
       },
-      "totalViews": 297,
+      "totalViews": 328,
       "totalCollects": 1,
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 5899,
+      "totalImpressions": 5934,
       "collectRate": 0.3
     },
     {
-      "slug": "ubuntu-gnome-series-index",
-      "title": "Ubuntu 开发工作站搭建实战 · 目录",
-      "series": "Ubuntu 工作站",
-      "pillarId": "ubuntu-gnome",
-      "blogUrl": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/",
+      "slug": "adv-02-mcp-lazy-proxy-and-chrome-tab-group",
+      "title": "MCP 懒加载代理与 Chrome 会话标签组：按需拉起浏览器、容器与标签归组实战",
+      "series": "AGY 进阶工程",
+      "pillarId": "antigravity-advanced",
+      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/adv-02-mcp-lazy-proxy-and-chrome-tab-group/",
       "status": "done",
-      "publishedAt": "2026-12-04",
+      "publishedAt": "2026-12-05",
       "zhihu": {
-        "views": 217,
-        "likes": 0,
-        "collects": 2,
+        "views": 9,
+        "likes": 1,
+        "collects": 0,
         "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2112162997208604912"
+        "url": "https://zhuanlan.zhihu.com/p/2112479781833004361"
       },
       "juejin": {
-        "impressions": 38,
-        "views": 36,
+        "impressions": 3442,
+        "views": 311,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": "https://juejin.cn/post/7715045210590117903"
+        "url": "https://juejin.cn/post/7715390924097208335"
       },
       "ga4": {
-        "views": 10,
-        "users": 8,
-        "avgDuration": "16秒"
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
       },
       "gsc": {
-        "impressions": 23,
-        "clicks": 0,
-        "bestPosition": 3.7,
+        "impressions": 2,
+        "clicks": 1,
+        "bestPosition": 2,
         "locales": [
-          "zh-CN",
-          "en",
-          "es",
-          "fr",
-          "zh-TW"
+          "zh-TW",
+          "zh-CN"
         ]
       },
-      "totalViews": 263,
-      "totalCollects": 2,
-      "totalLikes": 0,
+      "totalViews": 320,
+      "totalCollects": 0,
+      "totalLikes": 1,
       "totalComments": 0,
-      "totalInteractions": 2,
-      "totalImpressions": 61,
-      "collectRate": 0.8
+      "totalInteractions": 1,
+      "totalImpressions": 3444,
+      "collectRate": 0
     },
     {
       "slug": "03-models-thinking-and-context-budget",
@@ -3591,15 +3569,15 @@
       "status": "done",
       "publishedAt": "2026-12-06",
       "zhihu": {
-        "views": 109,
+        "views": 130,
         "likes": 0,
         "collects": 0,
         "comments": 0,
         "url": "https://zhuanlan.zhihu.com/p/2112978073574496143"
       },
       "juejin": {
-        "impressions": 4049,
-        "views": 145,
+        "impressions": 4058,
+        "views": 163,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -3624,13 +3602,61 @@
           "ko"
         ]
       },
-      "totalViews": 257,
+      "totalViews": 296,
       "totalCollects": 0,
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 0,
-      "totalImpressions": 4066,
+      "totalImpressions": 4075,
       "collectRate": 0
+    },
+    {
+      "slug": "ubuntu-gnome-series-index",
+      "title": "Ubuntu 开发工作站搭建实战 · 目录",
+      "series": "Ubuntu 工作站",
+      "pillarId": "ubuntu-gnome",
+      "blogUrl": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/ubuntu-gnome-series-index/",
+      "status": "done",
+      "publishedAt": "2026-12-04",
+      "zhihu": {
+        "views": 219,
+        "likes": 0,
+        "collects": 1,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2112162997208604912"
+      },
+      "juejin": {
+        "impressions": 40,
+        "views": 42,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7715045210590117903"
+      },
+      "ga4": {
+        "views": 10,
+        "users": 8,
+        "avgDuration": "16秒"
+      },
+      "gsc": {
+        "impressions": 23,
+        "clicks": 0,
+        "bestPosition": 3.7,
+        "locales": [
+          "zh-CN",
+          "en",
+          "es",
+          "fr",
+          "zh-TW"
+        ]
+      },
+      "totalViews": 271,
+      "totalCollects": 1,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 1,
+      "totalImpressions": 63,
+      "collectRate": 0.4
     },
     {
       "slug": "03-terminal-qt5-editors-and-chrome-unification",
@@ -3641,15 +3667,15 @@
       "status": "done",
       "publishedAt": "2026-12-09",
       "zhihu": {
-        "views": 220,
+        "views": 226,
         "likes": 3,
         "collects": 7,
         "comments": 0,
         "url": "https://zhuanlan.zhihu.com/p/2114066199491495385"
       },
       "juejin": {
-        "impressions": 20,
-        "views": 18,
+        "impressions": 26,
+        "views": 22,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -3673,13 +3699,58 @@
           "zh-TW"
         ]
       },
-      "totalViews": 244,
+      "totalViews": 254,
       "totalCollects": 7,
       "totalLikes": 3,
       "totalComments": 0,
       "totalInteractions": 10,
-      "totalImpressions": 49,
-      "collectRate": 2.9
+      "totalImpressions": 55,
+      "collectRate": 2.8
+    },
+    {
+      "slug": "05-rules-agents-md-and-budget",
+      "title": "Rules：AGENTS.md / GEMINI.md 分层发现与上下文预算",
+      "series": "Antigravity 实战",
+      "pillarId": "antigravity",
+      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/05-rules-agents-md-and-budget/",
+      "status": "done",
+      "publishedAt": "2026-12-07",
+      "zhihu": {
+        "views": 151,
+        "likes": 3,
+        "collects": 10,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2113204974121399499"
+      },
+      "juejin": {
+        "impressions": 86,
+        "views": 60,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7715745958068338722"
+      },
+      "ga4": {
+        "views": 6,
+        "users": 5,
+        "avgDuration": "28秒"
+      },
+      "gsc": {
+        "impressions": 5,
+        "clicks": 0,
+        "bestPosition": 4,
+        "locales": [
+          "zh-CN",
+          "ko"
+        ]
+      },
+      "totalViews": 217,
+      "totalCollects": 10,
+      "totalLikes": 3,
+      "totalComments": 0,
+      "totalInteractions": 13,
+      "totalImpressions": 91,
+      "collectRate": 4.6
     },
     {
       "slug": "04-core-workflow-slash-commands",
@@ -3690,7 +3761,7 @@
       "status": "done",
       "publishedAt": "2026-12-06",
       "zhihu": {
-        "views": 170,
+        "views": 175,
         "likes": 1,
         "collects": 3,
         "comments": 0,
@@ -3698,7 +3769,7 @@
       },
       "juejin": {
         "impressions": 22,
-        "views": 34,
+        "views": 35,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -3720,58 +3791,13 @@
           "ko"
         ]
       },
-      "totalViews": 207,
+      "totalViews": 213,
       "totalCollects": 3,
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 4,
       "totalImpressions": 39,
       "collectRate": 1.4
-    },
-    {
-      "slug": "05-rules-agents-md-and-budget",
-      "title": "Rules：AGENTS.md / GEMINI.md 分层发现与上下文预算",
-      "series": "Antigravity 实战",
-      "pillarId": "antigravity",
-      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/05-rules-agents-md-and-budget/",
-      "status": "done",
-      "publishedAt": "2026-12-07",
-      "zhihu": {
-        "views": 145,
-        "likes": 3,
-        "collects": 10,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2113204974121399499"
-      },
-      "juejin": {
-        "impressions": 80,
-        "views": 50,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7715745958068338722"
-      },
-      "ga4": {
-        "views": 6,
-        "users": 5,
-        "avgDuration": "28秒"
-      },
-      "gsc": {
-        "impressions": 5,
-        "clicks": 0,
-        "bestPosition": 4,
-        "locales": [
-          "zh-CN",
-          "ko"
-        ]
-      },
-      "totalViews": 201,
-      "totalCollects": 10,
-      "totalLikes": 3,
-      "totalComments": 0,
-      "totalInteractions": 13,
-      "totalImpressions": 85,
-      "collectRate": 5
     },
     {
       "slug": "antigravity-vs-claude-code-selection-and-coexistence",
@@ -3782,15 +3808,15 @@
       "status": "done",
       "publishedAt": "2026-12-08",
       "zhihu": {
-        "views": 67,
+        "views": 68,
         "likes": 0,
         "collects": 0,
         "comments": 0,
         "url": "https://zhuanlan.zhihu.com/p/2113658126968819799"
       },
       "juejin": {
-        "impressions": 58,
-        "views": 99,
+        "impressions": 68,
+        "views": 138,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -3811,12 +3837,12 @@
           "zh-TW"
         ]
       },
-      "totalViews": 172,
+      "totalViews": 212,
       "totalCollects": 0,
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 0,
-      "totalImpressions": 85,
+      "totalImpressions": 95,
       "collectRate": 0
     },
     {
@@ -3828,7 +3854,7 @@
       "status": "done",
       "publishedAt": "2026-12-06",
       "zhihu": {
-        "views": 27,
+        "views": 29,
         "likes": 0,
         "collects": 1,
         "comments": 0,
@@ -3836,7 +3862,7 @@
       },
       "juejin": {
         "impressions": 31,
-        "views": 114,
+        "views": 126,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -3855,41 +3881,41 @@
           "zh-CN"
         ]
       },
-      "totalViews": 148,
+      "totalViews": 162,
       "totalCollects": 1,
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 1,
       "totalImpressions": 63,
-      "collectRate": 0.7
+      "collectRate": 0.6
     },
     {
-      "slug": "07-vim9-vimplus-troubleshooting-cheatsheet",
-      "title": "Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解",
-      "series": "Ubuntu 工作站",
-      "pillarId": "ubuntu-gnome",
-      "blogUrl": "https://hippo0913.com/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/",
+      "slug": "claude-code-best-practice",
+      "title": "如何用好 Claude Code：我的最优实践总结",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/12/ai-tools/claude-code-best-practice/",
       "status": "done",
-      "publishedAt": "2026-12-09",
+      "publishedAt": "2026-12-15",
       "zhihu": {
-        "views": 111,
+        "views": 91,
         "likes": 1,
-        "collects": 4,
+        "collects": 17,
         "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2114034308977578504"
+        "url": "https://zhuanlan.zhihu.com/p/2116239866933555781"
       },
       "juejin": {
-        "impressions": 22,
-        "views": 22,
+        "impressions": 24,
+        "views": 54,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": "https://juejin.cn/post/7717137027950624768"
+        "url": "https://juejin.cn/post/7719329245604839464"
       },
       "ga4": {
-        "views": 3,
-        "users": 3,
-        "avgDuration": "14秒"
+        "views": 6,
+        "users": 6,
+        "avgDuration": "7分28秒"
       },
       "gsc": {
         "impressions": 0,
@@ -3897,13 +3923,13 @@
         "bestPosition": null,
         "locales": []
       },
-      "totalViews": 136,
-      "totalCollects": 4,
+      "totalViews": 151,
+      "totalCollects": 17,
       "totalLikes": 1,
       "totalComments": 0,
-      "totalInteractions": 5,
-      "totalImpressions": 22,
-      "collectRate": 2.9
+      "totalInteractions": 18,
+      "totalImpressions": 24,
+      "collectRate": 11.3
     },
     {
       "slug": "01-antigravity-overview-and-architecture",
@@ -3921,8 +3947,8 @@
         "url": "https://zhuanlan.zhihu.com/p/2112887692493169908"
       },
       "juejin": {
-        "impressions": 93,
-        "views": 59,
+        "impressions": 103,
+        "views": 71,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -3946,13 +3972,57 @@
           "zh-TW"
         ]
       },
-      "totalViews": 129,
+      "totalViews": 141,
       "totalCollects": 0,
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 0,
-      "totalImpressions": 226,
+      "totalImpressions": 236,
       "collectRate": 0
+    },
+    {
+      "slug": "claude-code-series-index",
+      "title": "Claude Code 从入门到上手 · 目录",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/12/ai-tools/claude-code-series-index/",
+      "status": "done",
+      "publishedAt": "2026-12-04",
+      "zhihu": {
+        "views": 18,
+        "likes": 1,
+        "collects": 1,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2112121950201962590"
+      },
+      "juejin": {
+        "impressions": 62,
+        "views": 106,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7714978879199232034"
+      },
+      "ga4": {
+        "views": 14,
+        "users": 11,
+        "avgDuration": "14秒"
+      },
+      "gsc": {
+        "impressions": 1,
+        "clicks": 0,
+        "bestPosition": 9,
+        "locales": [
+          "fr"
+        ]
+      },
+      "totalViews": 138,
+      "totalCollects": 1,
+      "totalLikes": 1,
+      "totalComments": 0,
+      "totalInteractions": 2,
+      "totalImpressions": 63,
+      "collectRate": 0.7
     },
     {
       "slug": "10-multi-agent-subagents-swarm-and-workflows",
@@ -3963,7 +4033,7 @@
       "status": "done",
       "publishedAt": "2026-12-08",
       "zhihu": {
-        "views": 78,
+        "views": 79,
         "likes": 1,
         "collects": 3,
         "comments": 0,
@@ -3971,7 +4041,7 @@
       },
       "juejin": {
         "impressions": 26,
-        "views": 46,
+        "views": 58,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -3993,183 +4063,41 @@
           "zh-TW"
         ]
       },
-      "totalViews": 124,
+      "totalViews": 137,
       "totalCollects": 3,
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 4,
       "totalImpressions": 38,
-      "collectRate": 2.4
+      "collectRate": 2.2
     },
     {
-      "slug": "antigravity-series-index",
-      "title": "Google Antigravity（AGY）实战笔记 · 目录",
-      "series": "Antigravity 实战",
-      "pillarId": "antigravity",
-      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/antigravity-series-index/",
-      "status": "done",
-      "publishedAt": "2026-12-03",
-      "zhihu": {
-        "views": 62,
-        "likes": 2,
-        "collects": 2,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2111755509388924739"
-      },
-      "juejin": {
-        "impressions": 76,
-        "views": 41,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7714602890698571810"
-      },
-      "ga4": {
-        "views": 20,
-        "users": 12,
-        "avgDuration": "44秒"
-      },
-      "gsc": {
-        "impressions": 73,
-        "clicks": 0,
-        "bestPosition": 6,
-        "locales": [
-          "zh-CN",
-          "en",
-          "es",
-          "fr",
-          "ja",
-          "ko",
-          "zh-TW"
-        ]
-      },
-      "totalViews": 123,
-      "totalCollects": 2,
-      "totalLikes": 2,
-      "totalComments": 0,
-      "totalInteractions": 4,
-      "totalImpressions": 149,
-      "collectRate": 1.6
-    },
-    {
-      "slug": "claude-code-series-index",
-      "title": "Claude Code 从入门到上手 · 目录",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/12/ai-tools/claude-code-series-index/",
-      "status": "done",
-      "publishedAt": "2026-12-04",
-      "zhihu": {
-        "views": 18,
-        "likes": 1,
-        "collects": 1,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2112121950201962590"
-      },
-      "juejin": {
-        "impressions": 56,
-        "views": 91,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7714978879199232034"
-      },
-      "ga4": {
-        "views": 14,
-        "users": 11,
-        "avgDuration": "14秒"
-      },
-      "gsc": {
-        "impressions": 1,
-        "clicks": 0,
-        "bestPosition": 9,
-        "locales": [
-          "fr"
-        ]
-      },
-      "totalViews": 123,
-      "totalCollects": 1,
-      "totalLikes": 1,
-      "totalComments": 0,
-      "totalInteractions": 2,
-      "totalImpressions": 57,
-      "collectRate": 0.8
-    },
-    {
-      "slug": "01-dark-frosted-glass-and-file-manager-blur",
-      "title": "Ubuntu GNOME 暗色磨砂玻璃桌面框架与双文件管理器透明度统一排坑（22.04 / 24.04）",
+      "slug": "07-vim9-vimplus-troubleshooting-cheatsheet",
+      "title": "Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解",
       "series": "Ubuntu 工作站",
       "pillarId": "ubuntu-gnome",
-      "blogUrl": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/",
+      "blogUrl": "https://hippo0913.com/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/",
       "status": "done",
       "publishedAt": "2026-12-09",
       "zhihu": {
-        "views": 80,
+        "views": 111,
         "likes": 1,
-        "collects": 0,
+        "collects": 4,
         "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2113975125062186844"
+        "url": "https://zhuanlan.zhihu.com/p/2114034308977578504"
       },
       "juejin": {
-        "impressions": 19,
-        "views": 31,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7716940570921353251"
-      },
-      "ga4": {
-        "views": 8,
-        "users": 7,
-        "avgDuration": "28秒"
-      },
-      "gsc": {
-        "impressions": 44,
-        "clicks": 2,
-        "bestPosition": 4,
-        "locales": [
-          "zh-CN",
-          "zh-TW",
-          "en",
-          "es",
-          "ko"
-        ]
-      },
-      "totalViews": 119,
-      "totalCollects": 0,
-      "totalLikes": 1,
-      "totalComments": 0,
-      "totalInteractions": 1,
-      "totalImpressions": 63,
-      "collectRate": 0
-    },
-    {
-      "slug": "claude-code-best-practice",
-      "title": "如何用好 Claude Code：我的最优实践总结",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/12/ai-tools/claude-code-best-practice/",
-      "status": "done",
-      "publishedAt": "2026-12-15",
-      "zhihu": {
-        "views": 85,
-        "likes": 1,
-        "collects": 14,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2116239866933555781"
-      },
-      "juejin": {
-        "impressions": 15,
+        "impressions": 24,
         "views": 22,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": "https://juejin.cn/post/7719329245604839464"
+        "url": "https://juejin.cn/post/7717137027950624768"
       },
       "ga4": {
-        "views": 6,
-        "users": 6,
-        "avgDuration": "7分28秒"
+        "views": 3,
+        "users": 3,
+        "avgDuration": "14秒"
       },
       "gsc": {
         "impressions": 0,
@@ -4177,13 +4105,13 @@
         "bestPosition": null,
         "locales": []
       },
-      "totalViews": 113,
-      "totalCollects": 14,
+      "totalViews": 136,
+      "totalCollects": 4,
       "totalLikes": 1,
       "totalComments": 0,
-      "totalInteractions": 15,
-      "totalImpressions": 15,
-      "collectRate": 12.4
+      "totalInteractions": 5,
+      "totalImpressions": 24,
+      "collectRate": 2.9
     },
     {
       "slug": "antigravity-faq-install-fork-browser-troubleshooting",
@@ -4194,15 +4122,15 @@
       "status": "done",
       "publishedAt": "2026-12-08",
       "zhihu": {
-        "views": 57,
+        "views": 63,
         "likes": 1,
         "collects": 1,
         "comments": 0,
         "url": "https://zhuanlan.zhihu.com/p/2113703266668240973"
       },
       "juejin": {
-        "impressions": 125,
-        "views": 48,
+        "impressions": 147,
+        "views": 64,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -4227,60 +4155,156 @@
           "zh-TW"
         ]
       },
-      "totalViews": 112,
+      "totalViews": 134,
       "totalCollects": 1,
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 160,
-      "collectRate": 0.9
+      "totalImpressions": 182,
+      "collectRate": 0.7
     },
     {
-      "slug": "06-skills-progressive-disclosure-and-runbooks",
-      "title": "Skills：SKILL.md 渐进加载与自定义流程包",
-      "series": "Antigravity 实战",
-      "pillarId": "antigravity",
-      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/06-skills-progressive-disclosure-and-runbooks/",
+      "slug": "01-dark-frosted-glass-and-file-manager-blur",
+      "title": "Ubuntu GNOME 暗色磨砂玻璃桌面框架与双文件管理器透明度统一排坑（22.04 / 24.04）",
+      "series": "Ubuntu 工作站",
+      "pillarId": "ubuntu-gnome",
+      "blogUrl": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/01-dark-frosted-glass-and-file-manager-blur/",
       "status": "done",
-      "publishedAt": "2026-12-07",
+      "publishedAt": "2026-12-09",
       "zhihu": {
-        "views": 66,
-        "likes": 2,
-        "collects": 1,
+        "views": 81,
+        "likes": 1,
+        "collects": 0,
         "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2113295318133559434"
+        "url": "https://zhuanlan.zhihu.com/p/2113975125062186844"
       },
       "juejin": {
-        "impressions": 36,
-        "views": 39,
+        "impressions": 20,
+        "views": 42,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": "https://juejin.cn/post/7716422467376480271"
+        "url": "https://juejin.cn/post/7716940570921353251"
       },
       "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
+        "views": 8,
+        "users": 7,
+        "avgDuration": "28秒"
       },
       "gsc": {
-        "impressions": 4,
+        "impressions": 44,
+        "clicks": 2,
+        "bestPosition": 4,
+        "locales": [
+          "zh-CN",
+          "zh-TW",
+          "en",
+          "es",
+          "ko"
+        ]
+      },
+      "totalViews": 131,
+      "totalCollects": 0,
+      "totalLikes": 1,
+      "totalComments": 0,
+      "totalInteractions": 1,
+      "totalImpressions": 64,
+      "collectRate": 0
+    },
+    {
+      "slug": "antigravity-series-index",
+      "title": "Google Antigravity（AGY）实战笔记 · 目录",
+      "series": "Antigravity 实战",
+      "pillarId": "antigravity",
+      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/antigravity-series-index/",
+      "status": "done",
+      "publishedAt": "2026-12-03",
+      "zhihu": {
+        "views": 62,
+        "likes": 2,
+        "collects": 2,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2111755509388924739"
+      },
+      "juejin": {
+        "impressions": 79,
+        "views": 45,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7714602890698571810"
+      },
+      "ga4": {
+        "views": 20,
+        "users": 12,
+        "avgDuration": "44秒"
+      },
+      "gsc": {
+        "impressions": 73,
         "clicks": 0,
         "bestPosition": 6,
         "locales": [
           "zh-CN",
           "en",
+          "es",
           "fr",
+          "ja",
+          "ko",
+          "zh-TW"
+        ]
+      },
+      "totalViews": 127,
+      "totalCollects": 2,
+      "totalLikes": 2,
+      "totalComments": 0,
+      "totalInteractions": 4,
+      "totalImpressions": 152,
+      "collectRate": 1.6
+    },
+    {
+      "slug": "claude-code-harness-engineering",
+      "title": "Claude Code 的超能力引擎：深入理解 Agent Harness",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/31/ai-tools/claude-code-harness-engineering/",
+      "status": "done",
+      "publishedAt": "2026-12-10",
+      "zhihu": {
+        "views": 4,
+        "likes": 1,
+        "collects": 1,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2114427788908303750"
+      },
+      "juejin": {
+        "impressions": 26,
+        "views": 105,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7717510365617192995"
+      },
+      "ga4": {
+        "views": 3,
+        "users": 3,
+        "avgDuration": "4秒"
+      },
+      "gsc": {
+        "impressions": 13,
+        "clicks": 0,
+        "bestPosition": 13.9,
+        "locales": [
+          "es",
           "ko"
         ]
       },
-      "totalViews": 105,
+      "totalViews": 112,
       "totalCollects": 1,
-      "totalLikes": 2,
+      "totalLikes": 1,
       "totalComments": 0,
-      "totalInteractions": 3,
-      "totalImpressions": 40,
-      "collectRate": 1
+      "totalInteractions": 2,
+      "totalImpressions": 39,
+      "collectRate": 0.9
     },
     {
       "slug": "04-grub-plymouth-gdm-and-lockscreen-loop",
@@ -4291,15 +4315,15 @@
       "status": "done",
       "publishedAt": "2026-12-10",
       "zhihu": {
-        "views": 76,
+        "views": 80,
         "likes": 0,
-        "collects": 5,
+        "collects": 6,
         "comments": 0,
         "url": "https://zhuanlan.zhihu.com/p/2114336588046114970"
       },
       "juejin": {
-        "impressions": 21,
-        "views": 28,
+        "impressions": 25,
+        "views": 32,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -4323,13 +4347,60 @@
           "zh-TW"
         ]
       },
-      "totalViews": 104,
-      "totalCollects": 5,
+      "totalViews": 112,
+      "totalCollects": 6,
       "totalLikes": 0,
       "totalComments": 0,
-      "totalInteractions": 5,
-      "totalImpressions": 32,
-      "collectRate": 4.8
+      "totalInteractions": 6,
+      "totalImpressions": 36,
+      "collectRate": 5.4
+    },
+    {
+      "slug": "06-skills-progressive-disclosure-and-runbooks",
+      "title": "Skills：SKILL.md 渐进加载与自定义流程包",
+      "series": "Antigravity 实战",
+      "pillarId": "antigravity",
+      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/06-skills-progressive-disclosure-and-runbooks/",
+      "status": "done",
+      "publishedAt": "2026-12-07",
+      "zhihu": {
+        "views": 66,
+        "likes": 2,
+        "collects": 1,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2113295318133559434"
+      },
+      "juejin": {
+        "impressions": 38,
+        "views": 43,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7716422467376480271"
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 4,
+        "clicks": 0,
+        "bestPosition": 6,
+        "locales": [
+          "zh-CN",
+          "en",
+          "fr",
+          "ko"
+        ]
+      },
+      "totalViews": 109,
+      "totalCollects": 1,
+      "totalLikes": 2,
+      "totalComments": 0,
+      "totalInteractions": 3,
+      "totalImpressions": 42,
+      "collectRate": 0.9
     },
     {
       "slug": "01-harness-architecture-and-setup-handbook",
@@ -4347,8 +4418,8 @@
         "url": "https://zhuanlan.zhihu.com/p/2114455748423989074"
       },
       "juejin": {
-        "impressions": 52,
-        "views": 43,
+        "impressions": 60,
+        "views": 47,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -4367,12 +4438,12 @@
           "es"
         ]
       },
-      "totalViews": 101,
+      "totalViews": 105,
       "totalCollects": 0,
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 0,
-      "totalImpressions": 54,
+      "totalImpressions": 62,
       "collectRate": 0
     },
     {
@@ -4391,8 +4462,8 @@
         "url": "https://zhuanlan.zhihu.com/p/2113748510856291619"
       },
       "juejin": {
-        "impressions": 75,
-        "views": 78,
+        "impressions": 87,
+        "views": 87,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -4411,13 +4482,55 @@
           "es"
         ]
       },
-      "totalViews": 93,
+      "totalViews": 102,
       "totalCollects": 1,
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 76,
-      "collectRate": 1.1
+      "totalImpressions": 88,
+      "collectRate": 1
+    },
+    {
+      "slug": "harness-engineering-series-index",
+      "title": "Agent Harness 工程化笔记 · 目录",
+      "series": "Agent Harness 工程化",
+      "pillarId": "harness-engineering",
+      "blogUrl": "https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/harness-engineering-series-index/",
+      "status": "done",
+      "publishedAt": "2026-12-10",
+      "zhihu": {
+        "views": 19,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2114455329551414739"
+      },
+      "juejin": {
+        "impressions": 45,
+        "views": 69,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7717510365617602595"
+      },
+      "ga4": {
+        "views": 13,
+        "users": 11,
+        "avgDuration": "1分06秒"
+      },
+      "gsc": {
+        "impressions": 0,
+        "clicks": 0,
+        "bestPosition": null,
+        "locales": []
+      },
+      "totalViews": 101,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 45,
+      "collectRate": 0
     },
     {
       "slug": "claude-code-advanced-series-index",
@@ -4435,8 +4548,8 @@
         "url": "https://zhuanlan.zhihu.com/p/2111800395332858887"
       },
       "juejin": {
-        "impressions": 50,
-        "views": 62,
+        "impressions": 53,
+        "views": 70,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -4455,12 +4568,12 @@
           "fr"
         ]
       },
-      "totalViews": 89,
+      "totalViews": 97,
       "totalCollects": 0,
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 1,
-      "totalImpressions": 51,
+      "totalImpressions": 54,
       "collectRate": 0
     },
     {
@@ -4472,15 +4585,15 @@
       "status": "done",
       "publishedAt": "2026-12-10",
       "zhihu": {
-        "views": 56,
+        "views": 58,
         "likes": 0,
         "collects": 0,
         "comments": 0,
         "url": "https://zhuanlan.zhihu.com/p/2114366858988089623"
       },
       "juejin": {
-        "impressions": 21,
-        "views": 28,
+        "impressions": 23,
+        "views": 37,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -4503,103 +4616,13 @@
           "zh-TW"
         ]
       },
-      "totalViews": 86,
+      "totalViews": 97,
       "totalCollects": 0,
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 0,
-      "totalImpressions": 34,
+      "totalImpressions": 36,
       "collectRate": 0
-    },
-    {
-      "slug": "harness-engineering-series-index",
-      "title": "Agent Harness 工程化笔记 · 目录",
-      "series": "Agent Harness 工程化",
-      "pillarId": "harness-engineering",
-      "blogUrl": "https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/harness-engineering-series-index/",
-      "status": "done",
-      "publishedAt": "2026-12-10",
-      "zhihu": {
-        "views": 19,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2114455329551414739"
-      },
-      "juejin": {
-        "impressions": 41,
-        "views": 51,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7717510365617602595"
-      },
-      "ga4": {
-        "views": 13,
-        "users": 11,
-        "avgDuration": "1分06秒"
-      },
-      "gsc": {
-        "impressions": 0,
-        "clicks": 0,
-        "bestPosition": null,
-        "locales": []
-      },
-      "totalViews": 83,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 41,
-      "collectRate": 0
-    },
-    {
-      "slug": "07-hooks-lifecycle-interception-and-overwrite",
-      "title": "Hooks：用 hooks.json 做生命周期拦截与参数改写",
-      "series": "Antigravity 实战",
-      "pillarId": "antigravity",
-      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/",
-      "status": "done",
-      "publishedAt": "2026-12-07",
-      "zhihu": {
-        "views": 46,
-        "likes": 1,
-        "collects": 1,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2113341292994367875"
-      },
-      "juejin": {
-        "impressions": 27,
-        "views": 31,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7716494925198098467"
-      },
-      "ga4": {
-        "views": 2,
-        "users": 2,
-        "avgDuration": "3秒"
-      },
-      "gsc": {
-        "impressions": 12,
-        "clicks": 0,
-        "bestPosition": 4,
-        "locales": [
-          "zh-CN",
-          "en",
-          "es",
-          "ja",
-          "zh-TW"
-        ]
-      },
-      "totalViews": 79,
-      "totalCollects": 1,
-      "totalLikes": 1,
-      "totalComments": 0,
-      "totalInteractions": 2,
-      "totalImpressions": 39,
-      "collectRate": 1.3
     },
     {
       "slug": "claude-code-cli-cheatsheet",
@@ -4617,8 +4640,8 @@
         "url": "https://zhuanlan.zhihu.com/p/2114653917225277023"
       },
       "juejin": {
-        "impressions": 16,
-        "views": 55,
+        "impressions": 19,
+        "views": 70,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -4635,694 +4658,13 @@
         "bestPosition": null,
         "locales": []
       },
-      "totalViews": 78,
+      "totalViews": 93,
       "totalCollects": 2,
       "totalLikes": 2,
       "totalComments": 0,
       "totalInteractions": 4,
-      "totalImpressions": 16,
-      "collectRate": 2.6
-    },
-    {
-      "slug": "dual-agent-ssot-agents-md-skills-mcp-architecture",
-      "title": "一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构",
-      "series": "AI 工具与架构",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/",
-      "status": "done",
-      "publishedAt": "2026-12-09",
-      "zhihu": {
-        "views": 10,
-        "likes": 0,
-        "collects": 1,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2113929711722223020"
-      },
-      "juejin": {
-        "impressions": 44,
-        "views": 55,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7716813283810689024"
-      },
-      "ga4": {
-        "views": 7,
-        "users": 5,
-        "avgDuration": "18秒"
-      },
-      "gsc": {
-        "impressions": 0,
-        "clicks": 0,
-        "bestPosition": null,
-        "locales": []
-      },
-      "totalViews": 72,
-      "totalCollects": 1,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 1,
-      "totalImpressions": 44,
-      "collectRate": 1.4
-    },
-    {
-      "slug": "antigravity-advanced-series-index",
-      "title": "Google Antigravity（AGY）工程化实战 · 目录",
-      "series": "AGY 进阶工程",
-      "pillarId": "antigravity-advanced",
-      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/antigravity-advanced-series-index/",
-      "status": "done",
-      "publishedAt": "2026-12-02",
-      "zhihu": {
-        "views": 20,
-        "likes": 3,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2111399138659193660"
-      },
-      "juejin": {
-        "impressions": 67,
-        "views": 45,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7714536746366304296"
-      },
-      "ga4": {
-        "views": 5,
-        "users": 5,
-        "avgDuration": "15秒"
-      },
-      "gsc": {
-        "impressions": 40,
-        "clicks": 0,
-        "bestPosition": 6,
-        "locales": [
-          "zh-CN",
-          "en",
-          "es",
-          "fr",
-          "ja",
-          "ko",
-          "zh-TW"
-        ]
-      },
-      "totalViews": 70,
-      "totalCollects": 0,
-      "totalLikes": 3,
-      "totalComments": 0,
-      "totalInteractions": 3,
-      "totalImpressions": 107,
-      "collectRate": 0
-    },
-    {
-      "slug": "claude-code-harness-engineering",
-      "title": "Claude Code 的超能力引擎：深入理解 Agent Harness",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/31/ai-tools/claude-code-harness-engineering/",
-      "status": "done",
-      "publishedAt": "2026-12-10",
-      "zhihu": {
-        "views": 4,
-        "likes": 1,
-        "collects": 1,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2114427788908303750"
-      },
-      "juejin": {
-        "impressions": 19,
-        "views": 63,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7717510365617192995"
-      },
-      "ga4": {
-        "views": 3,
-        "users": 3,
-        "avgDuration": "4秒"
-      },
-      "gsc": {
-        "impressions": 13,
-        "clicks": 0,
-        "bestPosition": 13.9,
-        "locales": [
-          "es",
-          "ko"
-        ]
-      },
-      "totalViews": 70,
-      "totalCollects": 1,
-      "totalLikes": 1,
-      "totalComments": 0,
-      "totalInteractions": 2,
-      "totalImpressions": 32,
-      "collectRate": 1.4
-    },
-    {
-      "slug": "claude-code-hooks-practice",
-      "title": "Claude Code Hooks 实战：任务完成自动通知",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/25/ai-tools/claude-code-hooks-practice/",
-      "status": "done",
-      "publishedAt": "2026-12-11",
-      "zhihu": {
-        "views": 18,
-        "likes": 1,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2114699731704231001"
-      },
-      "juejin": {
-        "impressions": 19,
-        "views": 49,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7717572795619672079"
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 3,
-        "clicks": 0,
-        "bestPosition": 46,
-        "locales": [
-          "zh-CN"
-        ]
-      },
-      "totalViews": 67,
-      "totalCollects": 0,
-      "totalLikes": 1,
-      "totalComments": 0,
-      "totalInteractions": 1,
-      "totalImpressions": 22,
-      "collectRate": 0
-    },
-    {
-      "slug": "08-mcp-servers-and-mcp-apps-ui",
-      "title": "Google Antigravity MCP 与 MCP Apps 实战：agy mcp、懒加载与 ui://",
-      "series": "Antigravity 实战",
-      "pillarId": "antigravity",
-      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/",
-      "status": "done",
-      "publishedAt": "2026-12-07",
-      "zhihu": {
-        "views": 15,
-        "likes": 2,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2113386540122625355"
-      },
-      "juejin": {
-        "impressions": 48,
-        "views": 45,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7716496227806576675"
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 10,
-        "clicks": 0,
-        "bestPosition": 4,
-        "locales": [
-          "zh-CN",
-          "es",
-          "ko",
-          "zh-TW"
-        ]
-      },
-      "totalViews": 60,
-      "totalCollects": 0,
-      "totalLikes": 2,
-      "totalComments": 0,
-      "totalInteractions": 2,
-      "totalImpressions": 58,
-      "collectRate": 0
-    },
-    {
-      "slug": "gnome-setup",
-      "title": "Ubuntu 22.04 GNOME 桌面环境配置指南",
-      "series": "Ubuntu 工作站",
-      "pillarId": "ubuntu-gnome",
-      "blogUrl": "https://hippo0913.com/2026/04/02/linux-tools/gnome-setup/",
-      "status": "done",
-      "publishedAt": "2026-12-10",
-      "zhihu": {
-        "views": 37,
-        "likes": 0,
-        "collects": 2,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2114382773695926513"
-      },
-      "juejin": {
-        "impressions": 14,
-        "views": 17,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7717300967260766243"
-      },
-      "ga4": {
-        "views": 3,
-        "users": 3,
-        "avgDuration": "7秒"
-      },
-      "gsc": {
-        "impressions": 28,
-        "clicks": 0,
-        "bestPosition": 2.5,
-        "locales": [
-          "zh-CN",
-          "en",
-          "es",
-          "fr",
-          "ja",
-          "ko",
-          "zh-TW"
-        ]
-      },
-      "totalViews": 57,
-      "totalCollects": 2,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 2,
-      "totalImpressions": 42,
-      "collectRate": 3.5
-    },
-    {
-      "slug": "vimplus-setup",
-      "title": "Ubuntu vimplus 安装配置指南",
-      "series": "Ubuntu 工作站",
-      "pillarId": "ubuntu-gnome",
-      "blogUrl": "https://hippo0913.com/2026/04/01/linux-tools/vimplus-setup/",
-      "status": "done",
-      "publishedAt": "2026-12-10",
-      "zhihu": {
-        "views": 20,
-        "likes": 1,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2114382345813876998"
-      },
-      "juejin": {
-        "impressions": 14,
-        "views": 24,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7717300967260749859"
-      },
-      "ga4": {
-        "views": 6,
-        "users": 6,
-        "avgDuration": "11秒"
-      },
-      "gsc": {
-        "impressions": 11,
-        "clicks": 0,
-        "bestPosition": 5.7,
-        "locales": [
-          "en",
-          "es",
-          "ja"
-        ]
-      },
-      "totalViews": 50,
-      "totalCollects": 0,
-      "totalLikes": 1,
-      "totalComments": 0,
-      "totalInteractions": 1,
-      "totalImpressions": 25,
-      "collectRate": 0
-    },
-    {
-      "slug": "02-harness-daily-workflow-and-usage-tutorial",
-      "title": "Agent Harness 使用教程：从单会话交接到多 Agent 实战",
-      "series": "Agent Harness 工程化",
-      "pillarId": "harness-engineering",
-      "blogUrl": "https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/02-harness-daily-workflow-and-usage-tutorial/",
-      "status": "done",
-      "publishedAt": "2026-12-16",
-      "zhihu": {
-        "views": 16,
-        "likes": 0,
-        "collects": 2,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2116468406560080952"
-      },
-      "juejin": {
-        "impressions": 9,
-        "views": 28,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7719360294460719119"
-      },
-      "ga4": {
-        "views": 6,
-        "users": 6,
-        "avgDuration": "2分54秒"
-      },
-      "gsc": {
-        "impressions": 1,
-        "clicks": 0,
-        "bestPosition": 3,
-        "locales": [
-          "fr"
-        ]
-      },
-      "totalViews": 50,
-      "totalCollects": 2,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 2,
-      "totalImpressions": 10,
-      "collectRate": 4
-    },
-    {
-      "slug": "what-is-rag",
-      "title": "一文搞懂 RAG：让 AI 拥有\"记忆外挂\"的技术原理",
-      "series": "Claude Code 进阶",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/what-is-rag/",
-      "status": "done",
-      "publishedAt": "2026-12-10",
-      "zhihu": {
-        "views": 17,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2114473187228623730"
-      },
-      "juejin": {
-        "impressions": 37,
-        "views": 29,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7717510365617864739"
-      },
-      "ga4": {
-        "views": 2,
-        "users": 2,
-        "avgDuration": "4秒"
-      },
-      "gsc": {
-        "impressions": 27,
-        "clicks": 0,
-        "bestPosition": 13.3,
-        "locales": [
-          "es"
-        ]
-      },
-      "totalViews": 48,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 64,
-      "collectRate": 0
-    },
-    {
-      "slug": "08-fcitx5-chinese-ime-troubleshooting-cheatsheet",
-      "title": "Ubuntu Fcitx5 中文输入法排坑速查：Chrome、VS Code、Qt5 打不出中文全解",
-      "series": "Ubuntu 工作站",
-      "pillarId": "ubuntu-gnome",
-      "blogUrl": "https://hippo0913.com/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/",
-      "status": "done",
-      "publishedAt": "2026-12-15",
-      "zhihu": {
-        "views": 28,
-        "likes": 0,
-        "collects": 1,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2116284759160645400"
-      },
-      "juejin": {
-        "impressions": 8,
-        "views": 19,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7719335441979752488"
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 35,
-        "clicks": 0,
-        "bestPosition": 5.5,
-        "locales": [
-          "zh-CN",
-          "en",
-          "es",
-          "ja",
-          "zh-TW"
-        ]
-      },
-      "totalViews": 47,
-      "totalCollects": 1,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 1,
-      "totalImpressions": 43,
-      "collectRate": 2.1
-    },
-    {
-      "slug": "09-plugins-marketplace-and-team-sharing",
-      "title": "Plugins 与团队共享：plugin.json、Marketplace 与配置继承",
-      "series": "Antigravity 实战",
-      "pillarId": "antigravity",
-      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/09-plugins-marketplace-and-team-sharing/",
-      "status": "done",
-      "publishedAt": "2026-12-08",
-      "zhihu": {
-        "views": 9,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2113566989226726000"
-      },
-      "juejin": {
-        "impressions": 34,
-        "views": 37,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7716511949892993059"
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 16,
-        "clicks": 1,
-        "bestPosition": 4.4,
-        "locales": [
-          "zh-TW",
-          "zh-CN",
-          "es",
-          "fr",
-          "ko"
-        ]
-      },
-      "totalViews": 46,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 50,
-      "collectRate": 0
-    },
-    {
-      "slug": "claude-code-pitfalls-context-management",
-      "title": "上下文爆了怎么办：Claude Code 长任务生存指南",
-      "series": "Claude Code 进阶",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-context-management/",
-      "status": "done",
-      "publishedAt": "2026-12-15",
-      "zhihu": {
-        "views": 15,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2116103671192752229"
-      },
-      "juejin": {
-        "impressions": 6,
-        "views": 24,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7719060235750965248"
-      },
-      "ga4": {
-        "views": 4,
-        "users": 4,
-        "avgDuration": "1秒"
-      },
-      "gsc": {
-        "impressions": 3,
-        "clicks": 0,
-        "bestPosition": 10,
-        "locales": [
-          "en",
-          "es"
-        ]
-      },
-      "totalViews": 43,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 9,
-      "collectRate": 0
-    },
-    {
-      "slug": "claude-code-hooks-guard-workflow",
-      "title": "用 Hooks 保卫你的 Claude Code 工作流",
-      "series": "Claude Code 进阶",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/04/21/ai-tools/claude-code-hooks-guard-workflow/",
-      "status": "done",
-      "publishedAt": "2026-12-14",
-      "zhihu": {
-        "views": 18,
-        "likes": 0,
-        "collects": 2,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2115746495211357627"
-      },
-      "juejin": {
-        "impressions": 11,
-        "views": 17,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7718607495048724515"
-      },
-      "ga4": {
-        "views": 6,
-        "users": 5,
-        "avgDuration": "4秒"
-      },
-      "gsc": {
-        "impressions": 0,
-        "clicks": 0,
-        "bestPosition": null,
-        "locales": []
-      },
-      "totalViews": 41,
-      "totalCollects": 2,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 2,
-      "totalImpressions": 11,
-      "collectRate": 4.9
-    },
-    {
-      "slug": "claude-code-custom-statusline",
-      "title": "打造你的 Claude Code 状态栏：一个 Shell 脚本的诞生",
-      "series": "Claude Code 进阶",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/04/17/ai-tools/claude-code-custom-statusline/",
-      "status": "done",
-      "publishedAt": "2026-12-14",
-      "zhihu": {
-        "views": 21,
-        "likes": 1,
-        "collects": 2,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2115831824144398130"
-      },
-      "juejin": {
-        "impressions": 6,
-        "views": 18,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7718798343502594048"
-      },
-      "ga4": {
-        "views": 2,
-        "users": 2,
-        "avgDuration": "5秒"
-      },
-      "gsc": {
-        "impressions": 0,
-        "clicks": 0,
-        "bestPosition": null,
-        "locales": []
-      },
-      "totalViews": 41,
-      "totalCollects": 2,
-      "totalLikes": 1,
-      "totalComments": 0,
-      "totalInteractions": 3,
-      "totalImpressions": 6,
-      "collectRate": 4.9
-    },
-    {
-      "slug": "claude-code-mindset-daily-sop",
-      "title": "Claude Code 日常 SOP：我的标准操作流程",
-      "series": "Claude Code 进阶",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-mindset-daily-sop/",
-      "status": "done",
-      "publishedAt": "2026-12-15",
-      "zhihu": {
-        "views": 25,
-        "likes": 1,
-        "collects": 2,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2116194302141519582"
-      },
-      "juejin": {
-        "impressions": 9,
-        "views": 13,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7719206523842789411"
-      },
-      "ga4": {
-        "views": 2,
-        "users": 2,
-        "avgDuration": "3秒"
-      },
-      "gsc": {
-        "impressions": 1,
-        "clicks": 0,
-        "bestPosition": 1,
-        "locales": [
-          "zh-TW"
-        ]
-      },
-      "totalViews": 40,
-      "totalCollects": 2,
-      "totalLikes": 1,
-      "totalComments": 0,
-      "totalInteractions": 3,
-      "totalImpressions": 10,
-      "collectRate": 5
+      "totalImpressions": 19,
+      "collectRate": 2.2
     },
     {
       "slug": "12-antigravity-desktop-and-remote-control",
@@ -5333,7 +4675,7 @@
       "status": "done",
       "publishedAt": "2026-12-17",
       "zhihu": {
-        "views": 25,
+        "views": 81,
         "likes": 1,
         "collects": 0,
         "comments": 0,
@@ -5366,7 +4708,7 @@
           "zh-TW"
         ]
       },
-      "totalViews": 35,
+      "totalViews": 91,
       "totalCollects": 0,
       "totalLikes": 1,
       "totalComments": 0,
@@ -5375,69 +4717,75 @@
       "collectRate": 0
     },
     {
-      "slug": "claude-code-subagent-practice",
-      "title": "Claude Code Subagent 实战：并行重写 20 篇博客",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/25/ai-tools/claude-code-subagent-practice/",
+      "slug": "07-hooks-lifecycle-interception-and-overwrite",
+      "title": "Hooks：用 hooks.json 做生命周期拦截与参数改写",
+      "series": "Antigravity 实战",
+      "pillarId": "antigravity",
+      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/07-hooks-lifecycle-interception-and-overwrite/",
       "status": "done",
-      "publishedAt": "2026-12-14",
+      "publishedAt": "2026-12-07",
       "zhihu": {
-        "views": 13,
+        "views": 46,
         "likes": 1,
         "collects": 1,
         "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2115786866356241159"
+        "url": "https://zhuanlan.zhihu.com/p/2113341292994367875"
       },
       "juejin": {
-        "impressions": 10,
-        "views": 20,
+        "impressions": 30,
+        "views": 36,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": "https://juejin.cn/post/7718772103038779426"
+        "url": "https://juejin.cn/post/7716494925198098467"
       },
       "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
+        "views": 2,
+        "users": 2,
+        "avgDuration": "3秒"
       },
       "gsc": {
-        "impressions": 0,
+        "impressions": 12,
         "clicks": 0,
-        "bestPosition": null,
-        "locales": []
+        "bestPosition": 4,
+        "locales": [
+          "zh-CN",
+          "en",
+          "es",
+          "ja",
+          "zh-TW"
+        ]
       },
-      "totalViews": 33,
+      "totalViews": 84,
       "totalCollects": 1,
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 10,
-      "collectRate": 3
+      "totalImpressions": 42,
+      "collectRate": 1.2
     },
     {
-      "slug": "claude-code-pitfalls-common-mistakes",
-      "title": "Claude Code 翻车现场：那些让我抓狂的时刻",
-      "series": "Claude Code 进阶",
+      "slug": "claude-code-hooks-practice",
+      "title": "Claude Code Hooks 实战：任务完成自动通知",
+      "series": "Claude Code 入门",
       "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-common-mistakes/",
+      "blogUrl": "https://hippo0913.com/2026/03/25/ai-tools/claude-code-hooks-practice/",
       "status": "done",
-      "publishedAt": "2026-12-14",
+      "publishedAt": "2026-12-11",
       "zhihu": {
-        "views": 14,
-        "likes": 0,
-        "collects": 2,
+        "views": 18,
+        "likes": 1,
+        "collects": 0,
         "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2115922875945373759"
+        "url": "https://zhuanlan.zhihu.com/p/2114699731704231001"
       },
       "juejin": {
-        "impressions": 9,
-        "views": 18,
+        "impressions": 22,
+        "views": 61,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": "https://juejin.cn/post/7718999476400734208"
+        "url": "https://juejin.cn/post/7717572795619672079"
       },
       "ga4": {
         "views": 0,
@@ -5445,105 +4793,301 @@
         "avgDuration": ""
       },
       "gsc": {
-        "impressions": 0,
+        "impressions": 3,
         "clicks": 0,
-        "bestPosition": null,
-        "locales": []
+        "bestPosition": 46,
+        "locales": [
+          "zh-CN"
+        ]
       },
-      "totalViews": 32,
-      "totalCollects": 2,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 2,
-      "totalImpressions": 9,
-      "collectRate": 6.3
-    },
-    {
-      "slug": "claude-code-real-project-blog-workflow",
-      "title": "Claude Code 写博客的完整工作流：我就是这么管理 30+ 篇文章的",
-      "series": "Claude Code 进阶",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-real-project-blog-workflow/",
-      "status": "done",
-      "publishedAt": "2026-12-14",
-      "zhihu": {
-        "views": 14,
-        "likes": 1,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2115877354019017272"
-      },
-      "juejin": {
-        "impressions": 7,
-        "views": 15,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7718989191179108352"
-      },
-      "ga4": {
-        "views": 3,
-        "users": 3,
-        "avgDuration": "2秒"
-      },
-      "gsc": {
-        "impressions": 0,
-        "clicks": 0,
-        "bestPosition": null,
-        "locales": []
-      },
-      "totalViews": 32,
+      "totalViews": 79,
       "totalCollects": 0,
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 1,
-      "totalImpressions": 7,
+      "totalImpressions": 25,
       "collectRate": 0
     },
     {
-      "slug": "claude-code-pitfalls-claude-md-antipatterns",
-      "title": "写好 CLAUDE.md 的 7 个反模式",
-      "series": "Claude Code 进阶",
+      "slug": "dual-agent-ssot-agents-md-skills-mcp-architecture",
+      "title": "一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构",
+      "series": "AI 工具与架构",
       "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-claude-md-antipatterns/",
+      "blogUrl": "https://hippo0913.com/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/",
       "status": "done",
-      "publishedAt": "2026-12-15",
+      "publishedAt": "2026-12-09",
       "zhihu": {
-        "views": 5,
+        "views": 10,
         "likes": 0,
-        "collects": 0,
+        "collects": 1,
         "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2116158297380345674"
+        "url": "https://zhuanlan.zhihu.com/p/2113929711722223020"
       },
       "juejin": {
-        "impressions": 18,
-        "views": 16,
+        "impressions": 46,
+        "views": 58,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": "https://juejin.cn/post/7719155516651552803"
+        "url": "https://juejin.cn/post/7716813283810689024"
+      },
+      "ga4": {
+        "views": 7,
+        "users": 5,
+        "avgDuration": "18秒"
+      },
+      "gsc": {
+        "impressions": 0,
+        "clicks": 0,
+        "bestPosition": null,
+        "locales": []
+      },
+      "totalViews": 75,
+      "totalCollects": 1,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 1,
+      "totalImpressions": 46,
+      "collectRate": 1.3
+    },
+    {
+      "slug": "antigravity-advanced-series-index",
+      "title": "Google Antigravity（AGY）工程化实战 · 目录",
+      "series": "AGY 进阶工程",
+      "pillarId": "antigravity-advanced",
+      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/antigravity-advanced-series-index/",
+      "status": "done",
+      "publishedAt": "2026-12-02",
+      "zhihu": {
+        "views": 20,
+        "likes": 3,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2111399138659193660"
+      },
+      "juejin": {
+        "impressions": 69,
+        "views": 47,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7714536746366304296"
       },
       "ga4": {
         "views": 5,
         "users": 5,
-        "avgDuration": "2秒"
+        "avgDuration": "15秒"
       },
       "gsc": {
-        "impressions": 7,
+        "impressions": 40,
         "clicks": 0,
-        "bestPosition": 4.8,
+        "bestPosition": 6,
         "locales": [
+          "zh-CN",
           "en",
-          "es"
+          "es",
+          "fr",
+          "ja",
+          "ko",
+          "zh-TW"
         ]
       },
-      "totalViews": 26,
+      "totalViews": 72,
       "totalCollects": 0,
+      "totalLikes": 3,
+      "totalComments": 0,
+      "totalInteractions": 3,
+      "totalImpressions": 109,
+      "collectRate": 0
+    },
+    {
+      "slug": "02-harness-daily-workflow-and-usage-tutorial",
+      "title": "Agent Harness 使用教程：从单会话交接到多 Agent 实战",
+      "series": "Agent Harness 工程化",
+      "pillarId": "harness-engineering",
+      "blogUrl": "https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/02-harness-daily-workflow-and-usage-tutorial/",
+      "status": "done",
+      "publishedAt": "2026-12-16",
+      "zhihu": {
+        "views": 21,
+        "likes": 0,
+        "collects": 3,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2116468406560080952"
+      },
+      "juejin": {
+        "impressions": 22,
+        "views": 45,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7719360294460719119"
+      },
+      "ga4": {
+        "views": 6,
+        "users": 6,
+        "avgDuration": "2分54秒"
+      },
+      "gsc": {
+        "impressions": 1,
+        "clicks": 0,
+        "bestPosition": 3,
+        "locales": [
+          "fr"
+        ]
+      },
+      "totalViews": 72,
+      "totalCollects": 3,
       "totalLikes": 0,
       "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 25,
+      "totalInteractions": 3,
+      "totalImpressions": 23,
+      "collectRate": 4.2
+    },
+    {
+      "slug": "08-mcp-servers-and-mcp-apps-ui",
+      "title": "Google Antigravity MCP 与 MCP Apps 实战：agy mcp、懒加载与 ui://",
+      "series": "Antigravity 实战",
+      "pillarId": "antigravity",
+      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/08-mcp-servers-and-mcp-apps-ui/",
+      "status": "done",
+      "publishedAt": "2026-12-07",
+      "zhihu": {
+        "views": 16,
+        "likes": 2,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2113386540122625355"
+      },
+      "juejin": {
+        "impressions": 50,
+        "views": 53,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7716496227806576675"
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 10,
+        "clicks": 0,
+        "bestPosition": 4,
+        "locales": [
+          "zh-CN",
+          "es",
+          "ko",
+          "zh-TW"
+        ]
+      },
+      "totalViews": 69,
+      "totalCollects": 0,
+      "totalLikes": 2,
+      "totalComments": 0,
+      "totalInteractions": 2,
+      "totalImpressions": 60,
       "collectRate": 0
+    },
+    {
+      "slug": "gnome-setup",
+      "title": "Ubuntu 22.04 GNOME 桌面环境配置指南",
+      "series": "Ubuntu 工作站",
+      "pillarId": "ubuntu-gnome",
+      "blogUrl": "https://hippo0913.com/2026/04/02/linux-tools/gnome-setup/",
+      "status": "done",
+      "publishedAt": "2026-12-10",
+      "zhihu": {
+        "views": 38,
+        "likes": 0,
+        "collects": 2,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2114382773695926513"
+      },
+      "juejin": {
+        "impressions": 15,
+        "views": 27,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7717300967260766243"
+      },
+      "ga4": {
+        "views": 3,
+        "users": 3,
+        "avgDuration": "7秒"
+      },
+      "gsc": {
+        "impressions": 28,
+        "clicks": 0,
+        "bestPosition": 2.5,
+        "locales": [
+          "zh-CN",
+          "en",
+          "es",
+          "fr",
+          "ja",
+          "ko",
+          "zh-TW"
+        ]
+      },
+      "totalViews": 68,
+      "totalCollects": 2,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 2,
+      "totalImpressions": 43,
+      "collectRate": 2.9
+    },
+    {
+      "slug": "08-fcitx5-chinese-ime-troubleshooting-cheatsheet",
+      "title": "Ubuntu Fcitx5 中文输入法排坑速查：Chrome、VS Code、Qt5 打不出中文全解",
+      "series": "Ubuntu 工作站",
+      "pillarId": "ubuntu-gnome",
+      "blogUrl": "https://hippo0913.com/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/",
+      "status": "done",
+      "publishedAt": "2026-12-15",
+      "zhihu": {
+        "views": 36,
+        "likes": 0,
+        "collects": 1,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2116284759160645400"
+      },
+      "juejin": {
+        "impressions": 12,
+        "views": 30,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7719335441979752488"
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 35,
+        "clicks": 0,
+        "bestPosition": 5.5,
+        "locales": [
+          "zh-CN",
+          "en",
+          "es",
+          "ja",
+          "zh-TW"
+        ]
+      },
+      "totalViews": 66,
+      "totalCollects": 1,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 1,
+      "totalImpressions": 47,
+      "collectRate": 1.5
     },
     {
       "slug": "13-ide-editor-extensions-and-browser-automation",
@@ -5554,15 +5098,15 @@
       "status": "done",
       "publishedAt": "2026-12-17",
       "zhihu": {
-        "views": 13,
+        "views": 39,
         "likes": 1,
-        "collects": 1,
+        "collects": 2,
         "comments": 0,
         "url": "https://zhuanlan.zhihu.com/p/2116964648788482032"
       },
       "juejin": {
-        "impressions": 3,
-        "views": 3,
+        "impressions": 12,
+        "views": 18,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -5586,13 +5130,712 @@
           "zh-TW"
         ]
       },
-      "totalViews": 21,
+      "totalViews": 62,
+      "totalCollects": 2,
+      "totalLikes": 1,
+      "totalComments": 0,
+      "totalInteractions": 3,
+      "totalImpressions": 161,
+      "collectRate": 3.2
+    },
+    {
+      "slug": "claude-code-pitfalls-context-management",
+      "title": "上下文爆了怎么办：Claude Code 长任务生存指南",
+      "series": "Claude Code 进阶",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-context-management/",
+      "status": "done",
+      "publishedAt": "2026-12-15",
+      "zhihu": {
+        "views": 18,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2116103671192752229"
+      },
+      "juejin": {
+        "impressions": 8,
+        "views": 37,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7719060235750965248"
+      },
+      "ga4": {
+        "views": 4,
+        "users": 4,
+        "avgDuration": "1秒"
+      },
+      "gsc": {
+        "impressions": 3,
+        "clicks": 0,
+        "bestPosition": 10,
+        "locales": [
+          "en",
+          "es"
+        ]
+      },
+      "totalViews": 59,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 11,
+      "collectRate": 0
+    },
+    {
+      "slug": "what-is-rag",
+      "title": "一文搞懂 RAG：让 AI 拥有\"记忆外挂\"的技术原理",
+      "series": "Claude Code 进阶",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/what-is-rag/",
+      "status": "done",
+      "publishedAt": "2026-12-10",
+      "zhihu": {
+        "views": 17,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2114473187228623730"
+      },
+      "juejin": {
+        "impressions": 38,
+        "views": 36,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7717510365617864739"
+      },
+      "ga4": {
+        "views": 2,
+        "users": 2,
+        "avgDuration": "4秒"
+      },
+      "gsc": {
+        "impressions": 27,
+        "clicks": 0,
+        "bestPosition": 13.3,
+        "locales": [
+          "es"
+        ]
+      },
+      "totalViews": 55,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 65,
+      "collectRate": 0
+    },
+    {
+      "slug": "vimplus-setup",
+      "title": "Ubuntu vimplus 安装配置指南",
+      "series": "Ubuntu 工作站",
+      "pillarId": "ubuntu-gnome",
+      "blogUrl": "https://hippo0913.com/2026/04/01/linux-tools/vimplus-setup/",
+      "status": "done",
+      "publishedAt": "2026-12-10",
+      "zhihu": {
+        "views": 20,
+        "likes": 1,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2114382345813876998"
+      },
+      "juejin": {
+        "impressions": 15,
+        "views": 29,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7717300967260749859"
+      },
+      "ga4": {
+        "views": 6,
+        "users": 6,
+        "avgDuration": "11秒"
+      },
+      "gsc": {
+        "impressions": 11,
+        "clicks": 0,
+        "bestPosition": 5.7,
+        "locales": [
+          "en",
+          "es",
+          "ja"
+        ]
+      },
+      "totalViews": 55,
+      "totalCollects": 0,
+      "totalLikes": 1,
+      "totalComments": 0,
+      "totalInteractions": 1,
+      "totalImpressions": 26,
+      "collectRate": 0
+    },
+    {
+      "slug": "claude-code-hooks-guard-workflow",
+      "title": "用 Hooks 保卫你的 Claude Code 工作流",
+      "series": "Claude Code 进阶",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/04/21/ai-tools/claude-code-hooks-guard-workflow/",
+      "status": "done",
+      "publishedAt": "2026-12-14",
+      "zhihu": {
+        "views": 18,
+        "likes": 0,
+        "collects": 2,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2115746495211357627"
+      },
+      "juejin": {
+        "impressions": 21,
+        "views": 29,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7718607495048724515"
+      },
+      "ga4": {
+        "views": 6,
+        "users": 5,
+        "avgDuration": "4秒"
+      },
+      "gsc": {
+        "impressions": 0,
+        "clicks": 0,
+        "bestPosition": null,
+        "locales": []
+      },
+      "totalViews": 53,
+      "totalCollects": 2,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 2,
+      "totalImpressions": 21,
+      "collectRate": 3.8
+    },
+    {
+      "slug": "09-plugins-marketplace-and-team-sharing",
+      "title": "Plugins 与团队共享：plugin.json、Marketplace 与配置继承",
+      "series": "Antigravity 实战",
+      "pillarId": "antigravity",
+      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/09-plugins-marketplace-and-team-sharing/",
+      "status": "done",
+      "publishedAt": "2026-12-08",
+      "zhihu": {
+        "views": 9,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2113566989226726000"
+      },
+      "juejin": {
+        "impressions": 35,
+        "views": 43,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7716511949892993059"
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 16,
+        "clicks": 1,
+        "bestPosition": 4.4,
+        "locales": [
+          "zh-TW",
+          "zh-CN",
+          "es",
+          "fr",
+          "ko"
+        ]
+      },
+      "totalViews": 52,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 51,
+      "collectRate": 0
+    },
+    {
+      "slug": "claude-code-mindset-daily-sop",
+      "title": "Claude Code 日常 SOP：我的标准操作流程",
+      "series": "Claude Code 进阶",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-mindset-daily-sop/",
+      "status": "done",
+      "publishedAt": "2026-12-15",
+      "zhihu": {
+        "views": 25,
+        "likes": 1,
+        "collects": 2,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2116194302141519582"
+      },
+      "juejin": {
+        "impressions": 11,
+        "views": 24,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7719206523842789411"
+      },
+      "ga4": {
+        "views": 2,
+        "users": 2,
+        "avgDuration": "3秒"
+      },
+      "gsc": {
+        "impressions": 1,
+        "clicks": 0,
+        "bestPosition": 1,
+        "locales": [
+          "zh-TW"
+        ]
+      },
+      "totalViews": 51,
+      "totalCollects": 2,
+      "totalLikes": 1,
+      "totalComments": 0,
+      "totalInteractions": 3,
+      "totalImpressions": 12,
+      "collectRate": 3.9
+    },
+    {
+      "slug": "claude-code-subagent-practice",
+      "title": "Claude Code Subagent 实战：并行重写 20 篇博客",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/25/ai-tools/claude-code-subagent-practice/",
+      "status": "done",
+      "publishedAt": "2026-12-14",
+      "zhihu": {
+        "views": 13,
+        "likes": 1,
+        "collects": 1,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2115786866356241159"
+      },
+      "juejin": {
+        "impressions": 14,
+        "views": 35,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7718772103038779426"
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 0,
+        "clicks": 0,
+        "bestPosition": null,
+        "locales": []
+      },
+      "totalViews": 48,
       "totalCollects": 1,
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 152,
+      "totalImpressions": 14,
+      "collectRate": 2.1
+    },
+    {
+      "slug": "claude-code-custom-statusline",
+      "title": "打造你的 Claude Code 状态栏：一个 Shell 脚本的诞生",
+      "series": "Claude Code 进阶",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/04/17/ai-tools/claude-code-custom-statusline/",
+      "status": "done",
+      "publishedAt": "2026-12-14",
+      "zhihu": {
+        "views": 23,
+        "likes": 1,
+        "collects": 2,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2115831824144398130"
+      },
+      "juejin": {
+        "impressions": 7,
+        "views": 23,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7718798343502594048"
+      },
+      "ga4": {
+        "views": 2,
+        "users": 2,
+        "avgDuration": "5秒"
+      },
+      "gsc": {
+        "impressions": 0,
+        "clicks": 0,
+        "bestPosition": null,
+        "locales": []
+      },
+      "totalViews": 48,
+      "totalCollects": 2,
+      "totalLikes": 1,
+      "totalComments": 0,
+      "totalInteractions": 3,
+      "totalImpressions": 7,
+      "collectRate": 4.2
+    },
+    {
+      "slug": "claude-code-real-project-blog-workflow",
+      "title": "Claude Code 写博客的完整工作流：我就是这么管理 30+ 篇文章的",
+      "series": "Claude Code 进阶",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-real-project-blog-workflow/",
+      "status": "done",
+      "publishedAt": "2026-12-14",
+      "zhihu": {
+        "views": 14,
+        "likes": 1,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2115877354019017272"
+      },
+      "juejin": {
+        "impressions": 7,
+        "views": 29,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7718989191179108352"
+      },
+      "ga4": {
+        "views": 3,
+        "users": 3,
+        "avgDuration": "2秒"
+      },
+      "gsc": {
+        "impressions": 0,
+        "clicks": 0,
+        "bestPosition": null,
+        "locales": []
+      },
+      "totalViews": 46,
+      "totalCollects": 0,
+      "totalLikes": 1,
+      "totalComments": 0,
+      "totalInteractions": 1,
+      "totalImpressions": 7,
+      "collectRate": 0
+    },
+    {
+      "slug": "claude-code-pitfalls-claude-md-antipatterns",
+      "title": "写好 CLAUDE.md 的 7 个反模式",
+      "series": "Claude Code 进阶",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-claude-md-antipatterns/",
+      "status": "done",
+      "publishedAt": "2026-12-15",
+      "zhihu": {
+        "views": 5,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2116158297380345674"
+      },
+      "juejin": {
+        "impressions": 21,
+        "views": 35,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7719155516651552803"
+      },
+      "ga4": {
+        "views": 5,
+        "users": 5,
+        "avgDuration": "2秒"
+      },
+      "gsc": {
+        "impressions": 7,
+        "clicks": 0,
+        "bestPosition": 4.8,
+        "locales": [
+          "en",
+          "es"
+        ]
+      },
+      "totalViews": 45,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 28,
+      "collectRate": 0
+    },
+    {
+      "slug": "claude-code-pitfalls-common-mistakes",
+      "title": "Claude Code 翻车现场：那些让我抓狂的时刻",
+      "series": "Claude Code 进阶",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-pitfalls-common-mistakes/",
+      "status": "done",
+      "publishedAt": "2026-12-14",
+      "zhihu": {
+        "views": 14,
+        "likes": 0,
+        "collects": 2,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2115922875945373759"
+      },
+      "juejin": {
+        "impressions": 11,
+        "views": 28,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7718999476400734208"
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 0,
+        "clicks": 0,
+        "bestPosition": null,
+        "locales": []
+      },
+      "totalViews": 42,
+      "totalCollects": 2,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 2,
+      "totalImpressions": 11,
       "collectRate": 4.8
+    },
+    {
+      "slug": "best-practices",
+      "title": "精读官方文档：Claude Code 最佳实践",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/24/ai-tools/official-docs/best-practices/",
+      "status": "done",
+      "publishedAt": "2026-12-19",
+      "zhihu": {
+        "views": 26,
+        "likes": 1,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2117553506890662239"
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7720476973433356328"
+      },
+      "ga4": {
+        "views": 1,
+        "users": 1,
+        "avgDuration": "1分30秒"
+      },
+      "gsc": {
+        "impressions": 0,
+        "clicks": 0,
+        "bestPosition": null,
+        "locales": []
+      },
+      "totalViews": 27,
+      "totalCollects": 0,
+      "totalLikes": 1,
+      "totalComments": 0,
+      "totalInteractions": 1,
+      "totalImpressions": 0,
+      "collectRate": 0
+    },
+    {
+      "slug": "claude-overview",
+      "title": "精读官方文档：Claude Code 概述",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/29/ai-tools/official-docs/claude-overview/",
+      "status": "done",
+      "publishedAt": "2026-12-18",
+      "zhihu": {
+        "views": 21,
+        "likes": 1,
+        "collects": 1,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2117237386719642889"
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7720188244269531136"
+      },
+      "ga4": {
+        "views": 2,
+        "users": 3,
+        "avgDuration": "1分52秒"
+      },
+      "gsc": {
+        "impressions": 1,
+        "clicks": 0,
+        "bestPosition": 80,
+        "locales": [
+          "zh-TW"
+        ]
+      },
+      "totalViews": 23,
+      "totalCollects": 1,
+      "totalLikes": 1,
+      "totalComments": 0,
+      "totalInteractions": 2,
+      "totalImpressions": 1,
+      "collectRate": 4.3
+    },
+    {
+      "slug": "11-sidecars-schedule-and-automations",
+      "title": "Sidecars 与定时任务：/schedule、/automation 与 sidecar.json",
+      "series": "Antigravity 实战",
+      "pillarId": "antigravity",
+      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/11-sidecars-schedule-and-automations/",
+      "status": "done",
+      "publishedAt": "2026-12-17",
+      "zhihu": {
+        "views": 11,
+        "likes": 0,
+        "collects": 1,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2117011591367612398"
+      },
+      "juejin": {
+        "impressions": 7,
+        "views": 8,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7720087762707660835"
+      },
+      "ga4": {
+        "views": 2,
+        "users": 2,
+        "avgDuration": "7秒"
+      },
+      "gsc": {
+        "impressions": 11,
+        "clicks": 0,
+        "bestPosition": 3,
+        "locales": [
+          "zh-CN",
+          "en",
+          "ja",
+          "zh-TW"
+        ]
+      },
+      "totalViews": 21,
+      "totalCollects": 1,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 1,
+      "totalImpressions": 18,
+      "collectRate": 4.8
+    },
+    {
+      "slug": "how-claude-code-works",
+      "title": "精读官方文档：Claude Code 如何工作",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/25/ai-tools/official-docs/how-claude-code-works/",
+      "status": "done",
+      "publishedAt": "2026-12-18",
+      "zhihu": {
+        "views": 18,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2117372052885841328"
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7720444547286106127"
+      },
+      "ga4": {
+        "views": 3,
+        "users": 3,
+        "avgDuration": "1分43秒"
+      },
+      "gsc": {
+        "impressions": 0,
+        "clicks": 0,
+        "bestPosition": null,
+        "locales": []
+      },
+      "totalViews": 21,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 0,
+      "collectRate": 0
+    },
+    {
+      "slug": "memory",
+      "title": "精读官方文档：Claude 如何记住你的项目",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/22/ai-tools/official-docs/memory/",
+      "status": "done",
+      "publishedAt": "2026-12-19",
+      "zhihu": {
+        "views": 19,
+        "likes": 1,
+        "collects": 1,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2117644418622678238"
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7720565597179904034"
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 0,
+        "clicks": 0,
+        "bestPosition": null,
+        "locales": []
+      },
+      "totalViews": 19,
+      "totalCollects": 1,
+      "totalLikes": 1,
+      "totalComments": 0,
+      "totalInteractions": 2,
+      "totalImpressions": 0,
+      "collectRate": 5.3
     },
     {
       "slug": "04-harness-field-notes-pitfalls-and-lessons",
@@ -5639,6 +5882,97 @@
       "totalInteractions": 0,
       "totalImpressions": 4,
       "collectRate": 0
+    },
+    {
+      "slug": "claude-setup",
+      "title": "精读官方文档：安装和设置 Claude Code",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/27/ai-tools/official-docs/claude-setup/",
+      "status": "done",
+      "publishedAt": "2026-12-18",
+      "zhihu": {
+        "views": 7,
+        "likes": 0,
+        "collects": 2,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2117326931024794537"
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7720476973432078376"
+      },
+      "ga4": {
+        "views": 2,
+        "users": 2,
+        "avgDuration": "1分26秒"
+      },
+      "gsc": {
+        "impressions": 7,
+        "clicks": 0,
+        "bestPosition": 7,
+        "locales": [
+          "zh-CN",
+          "ja",
+          "ko",
+          "zh-TW"
+        ]
+      },
+      "totalViews": 9,
+      "totalCollects": 2,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 2,
+      "totalImpressions": 7,
+      "collectRate": 22.2
+    },
+    {
+      "slug": "claude-code-mindset-trust",
+      "title": "什么时候该信任 Claude Code，什么时候自己来",
+      "series": "Claude Code 进阶",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-mindset-trust/",
+      "status": "done",
+      "publishedAt": "2026-12-18",
+      "zhihu": {
+        "views": 2,
+        "likes": 0,
+        "collects": 1,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2117191031829553893"
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7720135306117726223"
+      },
+      "ga4": {
+        "views": 2,
+        "users": 2,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 2,
+        "clicks": 0,
+        "bestPosition": 11,
+        "locales": [
+          "es"
+        ]
+      },
+      "totalViews": 4,
+      "totalCollects": 1,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 1,
+      "totalImpressions": 2,
+      "collectRate": 25
     },
     {
       "slug": "14-permissions-sandbox-and-enterprise-governance",
@@ -5690,66 +6024,19 @@
       "collectRate": 0
     },
     {
-      "slug": "11-sidecars-schedule-and-automations",
-      "title": "Sidecars 与定时任务：/schedule、/automation 与 sidecar.json",
-      "series": "Antigravity 实战",
-      "pillarId": "antigravity",
-      "blogUrl": "https://hippo0913.com/2026/11/28/antigravity/11-sidecars-schedule-and-automations/",
-      "status": "done",
-      "publishedAt": "2026-12-17",
-      "zhihu": {
-        "views": 1,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2117011591367612398"
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7720087762707660835"
-      },
-      "ga4": {
-        "views": 2,
-        "users": 2,
-        "avgDuration": "7秒"
-      },
-      "gsc": {
-        "impressions": 11,
-        "clicks": 0,
-        "bestPosition": 3,
-        "locales": [
-          "zh-CN",
-          "en",
-          "ja",
-          "zh-TW"
-        ]
-      },
-      "totalViews": 3,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 11,
-      "collectRate": 0
-    },
-    {
       "slug": "claude-quickstart",
       "title": "精读官方文档：快速开始",
       "series": "Claude Code 入门",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/03/28/ai-tools/official-docs/claude-quickstart/",
-      "status": "pending",
-      "publishedAt": "",
+      "status": "done",
+      "publishedAt": "2026-12-18",
       "zhihu": {
         "views": 0,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://zhuanlan.zhihu.com/p/2117281607052685363"
       },
       "juejin": {
         "impressions": 0,
@@ -5757,7 +6044,7 @@
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://juejin.cn/post/7720312377870549026"
       },
       "ga4": {
         "views": 3,
@@ -5782,19 +6069,19 @@
       "collectRate": 0
     },
     {
-      "slug": "how-claude-code-works",
-      "title": "精读官方文档：Claude Code 如何工作",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/25/ai-tools/official-docs/how-claude-code-works/",
-      "status": "pending",
-      "publishedAt": "",
+      "slug": "03-harness-optimization-and-evals-guide",
+      "title": "Agent Harness 优化指南：上下文预算、Evals 与反作弊",
+      "series": "Agent Harness 工程化",
+      "pillarId": "harness-engineering",
+      "blogUrl": "https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/03-harness-optimization-and-evals-guide/",
+      "status": "done",
+      "publishedAt": "2026-12-16",
       "zhihu": {
         "views": 0,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://zhuanlan.zhihu.com/p/2116511527855575510"
       },
       "juejin": {
         "impressions": 0,
@@ -5802,96 +6089,7 @@
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
-      },
-      "ga4": {
-        "views": 3,
-        "users": 3,
-        "avgDuration": "1分43秒"
-      },
-      "gsc": {
-        "impressions": 0,
-        "clicks": 0,
-        "bestPosition": null,
-        "locales": []
-      },
-      "totalViews": 3,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 0,
-      "collectRate": 0
-    },
-    {
-      "slug": "claude-setup",
-      "title": "精读官方文档：安装和设置 Claude Code",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/27/ai-tools/official-docs/claude-setup/",
-      "status": "pending",
-      "publishedAt": "",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "ga4": {
-        "views": 2,
-        "users": 2,
-        "avgDuration": "1分26秒"
-      },
-      "gsc": {
-        "impressions": 7,
-        "clicks": 0,
-        "bestPosition": 7,
-        "locales": [
-          "zh-CN",
-          "ja",
-          "ko",
-          "zh-TW"
-        ]
-      },
-      "totalViews": 2,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 7,
-      "collectRate": 0
-    },
-    {
-      "slug": "claude-code-mindset-trust",
-      "title": "什么时候该信任 Claude Code，什么时候自己来",
-      "series": "Claude Code 进阶",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/04/07/ai-tools/claude-code-mindset-trust/",
-      "status": "pending",
-      "publishedAt": "",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
+        "url": "https://juejin.cn/post/7719467001668272163"
       },
       "ga4": {
         "views": 2,
@@ -5901,9 +6099,9 @@
       "gsc": {
         "impressions": 2,
         "clicks": 0,
-        "bestPosition": 11,
+        "bestPosition": 3.5,
         "locales": [
-          "es"
+          "en"
         ]
       },
       "totalViews": 2,
@@ -5960,94 +6158,6 @@
       "collectRate": 0
     },
     {
-      "slug": "03-harness-optimization-and-evals-guide",
-      "title": "Agent Harness 优化指南：上下文预算、Evals 与反作弊",
-      "series": "Agent Harness 工程化",
-      "pillarId": "harness-engineering",
-      "blogUrl": "https://hippo0913.com/2026/12/10/ai-tools/harness-engineering/03-harness-optimization-and-evals-guide/",
-      "status": "done",
-      "publishedAt": "2026-12-16",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2116511527855575510"
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7719467001668272163"
-      },
-      "ga4": {
-        "views": 2,
-        "users": 2,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 2,
-        "clicks": 0,
-        "bestPosition": 3.5,
-        "locales": [
-          "en"
-        ]
-      },
-      "totalViews": 2,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 2,
-      "collectRate": 0
-    },
-    {
-      "slug": "claude-overview",
-      "title": "精读官方文档：Claude Code 概述",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/29/ai-tools/official-docs/claude-overview/",
-      "status": "pending",
-      "publishedAt": "",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "ga4": {
-        "views": 2,
-        "users": 3,
-        "avgDuration": "1分52秒"
-      },
-      "gsc": {
-        "impressions": 1,
-        "clicks": 0,
-        "bestPosition": 80,
-        "locales": [
-          "zh-TW"
-        ]
-      },
-      "totalViews": 2,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 1,
-      "collectRate": 0
-    },
-    {
       "slug": "settings",
       "title": "精读官方文档：Claude Code 设置",
       "series": "Claude Code 入门",
@@ -6089,48 +6199,6 @@
       "totalComments": 0,
       "totalInteractions": 0,
       "totalImpressions": 1,
-      "collectRate": 0
-    },
-    {
-      "slug": "best-practices",
-      "title": "精读官方文档：Claude Code 最佳实践",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/24/ai-tools/official-docs/best-practices/",
-      "status": "pending",
-      "publishedAt": "",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "ga4": {
-        "views": 1,
-        "users": 1,
-        "avgDuration": "1分30秒"
-      },
-      "gsc": {
-        "impressions": 0,
-        "clicks": 0,
-        "bestPosition": null,
-        "locales": []
-      },
-      "totalViews": 1,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 0,
       "collectRate": 0
     },
     {
@@ -6415,14 +6483,14 @@
       "series": "Claude Code 入门",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/03/27/ai-tools/official-docs/hooks/",
-      "status": "pending",
-      "publishedAt": "",
+      "status": "done",
+      "publishedAt": "2026-12-19",
       "zhihu": {
         "views": 0,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://zhuanlan.zhihu.com/p/2117735928269751404"
       },
       "juejin": {
         "impressions": 0,
@@ -6430,7 +6498,7 @@
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://juejin.cn/post/7720654631596081187"
       },
       "ga4": {
         "views": 0,
@@ -6590,50 +6658,6 @@
       "collectRate": 0
     },
     {
-      "slug": "legal-and-compliance",
-      "title": "精读官方文档：法律和合规",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/02/ai-tools/official-docs/legal-and-compliance/",
-      "status": "pending",
-      "publishedAt": "",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 3,
-        "clicks": 0,
-        "bestPosition": 55,
-        "locales": [
-          "en"
-        ]
-      },
-      "totalViews": 0,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 3,
-      "collectRate": 0
-    },
-    {
       "slug": "troubleshooting",
       "title": "精读官方文档：故障排除",
       "series": "Claude Code 入门",
@@ -6680,6 +6704,94 @@
       "collectRate": 0
     },
     {
+      "slug": "legal-and-compliance",
+      "title": "精读官方文档：法律和合规",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/02/ai-tools/official-docs/legal-and-compliance/",
+      "status": "pending",
+      "publishedAt": "",
+      "zhihu": {
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 3,
+        "clicks": 0,
+        "bestPosition": 55,
+        "locales": [
+          "en"
+        ]
+      },
+      "totalViews": 0,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 3,
+      "collectRate": 0
+    },
+    {
+      "slug": "skills",
+      "title": "精读官方文档：Agent Skills（技能扩展）",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/21/ai-tools/official-docs/skills/",
+      "status": "done",
+      "publishedAt": "2026-12-19",
+      "zhihu": {
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2117690744500758390"
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7720539453065134115"
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 2,
+        "clicks": 0,
+        "bestPosition": 24,
+        "locales": [
+          "zh-CN"
+        ]
+      },
+      "totalViews": 0,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 2,
+      "collectRate": 0
+    },
+    {
       "slug": "remote-control",
       "title": "精读官方文档：Remote Control 远程控制",
       "series": "Claude Code 入门",
@@ -6711,50 +6823,6 @@
         "impressions": 2,
         "clicks": 0,
         "bestPosition": 23,
-        "locales": [
-          "zh-CN"
-        ]
-      },
-      "totalViews": 0,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 2,
-      "collectRate": 0
-    },
-    {
-      "slug": "skills",
-      "title": "精读官方文档：Agent Skills（技能扩展）",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/21/ai-tools/official-docs/skills/",
-      "status": "pending",
-      "publishedAt": "",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 2,
-        "clicks": 0,
-        "bestPosition": 24,
         "locales": [
           "zh-CN"
         ]
@@ -6813,63 +6881,19 @@
       "collectRate": 0
     },
     {
-      "slug": "claude-code-on-the-web",
-      "title": "精读官方文档：Claude Code 网页版",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/11/ai-tools/official-docs/claude-code-on-the-web/",
-      "status": "pending",
-      "publishedAt": "",
-      "zhihu": {
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "juejin": {
-        "impressions": 0,
-        "views": 0,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": ""
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 1,
-        "clicks": 0,
-        "bestPosition": 10,
-        "locales": [
-          "en"
-        ]
-      },
-      "totalViews": 0,
-      "totalCollects": 0,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 0,
-      "totalImpressions": 1,
-      "collectRate": 0
-    },
-    {
       "slug": "common-workflows",
       "title": "精读官方文档：常见工作流程",
       "series": "Claude Code 入门",
       "pillarId": "claude-code",
       "blogUrl": "https://hippo0913.com/2026/03/25/ai-tools/official-docs/common-workflows/",
-      "status": "pending",
-      "publishedAt": "",
+      "status": "done",
+      "publishedAt": "2026-12-19",
       "zhihu": {
         "views": 0,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://zhuanlan.zhihu.com/p/2117600066500289276"
       },
       "juejin": {
         "impressions": 0,
@@ -6877,7 +6901,7 @@
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": ""
+        "url": "https://juejin.cn/post/7720539453064216611"
       },
       "ga4": {
         "views": 0,
@@ -6934,6 +6958,50 @@
         "bestPosition": 8,
         "locales": [
           "ko"
+        ]
+      },
+      "totalViews": 0,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 1,
+      "collectRate": 0
+    },
+    {
+      "slug": "claude-code-on-the-web",
+      "title": "精读官方文档：Claude Code 网页版",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/11/ai-tools/official-docs/claude-code-on-the-web/",
+      "status": "pending",
+      "publishedAt": "",
+      "zhihu": {
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "juejin": {
+        "impressions": 0,
+        "views": 0,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": ""
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 1,
+        "clicks": 0,
+        "bestPosition": 10,
+        "locales": [
+          "en"
         ]
       },
       "totalViews": 0,
