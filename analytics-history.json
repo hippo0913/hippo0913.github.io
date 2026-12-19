@@ -227,16 +227,16 @@
   },
   {
     "date": "2026-12-19",
-    "capturedAt": "2026-12-17T23:13:27+08:00",
-    "totalViews": 11648,
-    "blogViews": 551,
+    "capturedAt": "2026-12-19T23:13:27+08:00",
+    "totalViews": 11747,
+    "blogViews": 650,
     "zhihuViews": 4869,
     "juejinViews": 5030,
     "cnblogsViews": 0,
     "ithomeViews": 1198,
-    "activeUsers": 334,
-    "sessions": 364,
-    "referralSessions": 79,
+    "activeUsers": 375,
+    "sessions": 434,
+    "referralSessions": 121,
     "gscIndexed": 669,
     "gscImpressions": 1121,
     "gscClicks": 9,
@@ -248,7 +248,7 @@
     "likes": 85,
     "comments": 28,
     "codeCopies": 1,
-    "totalPublished": 273,
+    "totalPublished": 274,
     "githubStars": 0
   }
 ]
