@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T03:16:02.000Z",
+  "updatedAt": "2026-12-21T04:38:36.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -90,8 +90,9 @@
       "author": "ayushdhanani369",
       "createdAt": "2026-12-17T14:53:05Z",
       "body": "The soft hint plus hard block split is the part I would steal. A label that says \"owned by another session\" helps the model choose well. The proxy error is what stops it when the model chooses badly anyway. Prompts alone do not hold that line. I build Aladdin, a job agent. A fresh worker reads the actual page and form for each application, while the main agent holds the application. That split only works if workers cannot wander into each other's pages. Your unowned tab exception matters too. A person signing in or passing a check by hand should not need the registry's permission first.",
-      "status": "pending",
-      "suggestedReply": "Aladdin's worker-per-application split maps well to that model. One practical detail that helped once workers started cycling fast was pruning dead owner PIDs via os.kill(pid, 0) on every registry read—otherwise crashed workers leave stale tab locks behind. Keeping unowned tabs open is mainly there so 2FA and CAPTCHA handoffs don't fight the proxy."
+      "status": "replied",
+      "repliedAt": "2026-12-21T04:34:00.000Z",
+      "replyUrl": "https://dev.to/hippo0913/comment/40h1j"
     },
     {
       "platform": "devto",
@@ -101,8 +102,9 @@
       "author": "crisstiank",
       "createdAt": "2026-12-18T23:29:47Z",
       "body": "Thanks! Good point about the \"why\" stopping a fresh session from undoing intentional shortcuts. A small addition that helps on the evaluator side: label each acceptance criterion in the Sprint Contract with an ID (AC-1, AC-2...), so the evaluator's report can mark each one pass/fail/blocked instead of a general summary. That makes a hard reset much easier to pick up from, since the next session can see exactly which criteria are still open.",
-      "status": "pending",
-      "suggestedReply": "Adding explicit IDs like AC-1 and AC-2 with pass/fail/blocked states is a solid upgrade. Free-form evaluator summaries get vague fast across resets, whereas an ID-indexed table lets the next session jump straight to the remaining failed or blocked items without re-reading the whole history."
+      "status": "replied",
+      "repliedAt": "2026-12-21T04:35:00.000Z",
+      "replyUrl": "https://dev.to/hippo0913/comment/40h1l"
     },
     {
       "platform": "devto",
@@ -112,8 +114,9 @@
       "author": "alexmorgan_finwriter",
       "createdAt": "2026-12-19T09:00:51Z",
       "body": "claude spawning a whole subagent to read one file is such a claude thing to do. gating git commit on a clean hexo build is the hook worth keeping, the screenshot one sounds flaky whenever the rebuild runs slow",
-      "status": "pending",
-      "suggestedReply": "Fair call on the screenshot hook. Looking back at screenshot-verify.js, it only checks if localhost:4000 responds and goes straight to page.goto without waiting for Hexo to finish rebuilding, so firing Puppeteer on every Write/Edit is both heavy and prone to race conditions. The pre-commit Hexo build gate held up much better, and for an 8-locale site now a single full build + headless check right before pushing is way more predictable."
+      "status": "replied",
+      "repliedAt": "2026-12-21T04:36:00.000Z",
+      "replyUrl": "https://dev.to/hippo0913/comment/40h1m"
     }
   ]
 }
