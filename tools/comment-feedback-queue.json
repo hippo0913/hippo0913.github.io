@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T00:27:00.000Z",
+  "updatedAt": "2026-12-21T03:16:02.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -78,9 +78,9 @@
       "author": "zmurder",
       "createdAt": "2026-12-18T12:00:20Z",
       "body": "我来给你点赞了",
-      "status": "pending",
-      "suggestedReply": "谢谢支持，这套 Ubuntu 配置折腾了挺久，要是照着配的过程里遇到什么环境坑直接留言就行。",
-      "note": "云端 GH_BLOG_DISPATCH_TOKEN 缺少 Discussions Read and write 权限，API 回复报 Resource not accessible by personal access token，已转人工/本机浏览器处理"
+      "status": "replied",
+      "repliedAt": "2026-12-21T03:16:02Z",
+      "replyUrl": "https://github.com/hippo0913/hippo0913.github.io/discussions/20#discussioncomment-20582649"
     },
     {
       "platform": "devto",
@@ -91,7 +91,7 @@
       "createdAt": "2026-12-17T14:53:05Z",
       "body": "The soft hint plus hard block split is the part I would steal. A label that says \"owned by another session\" helps the model choose well. The proxy error is what stops it when the model chooses badly anyway. Prompts alone do not hold that line. I build Aladdin, a job agent. A fresh worker reads the actual page and form for each application, while the main agent holds the application. That split only works if workers cannot wander into each other's pages. Your unowned tab exception matters too. A person signing in or passing a check by hand should not need the registry's permission first.",
       "status": "pending",
-      "suggestedReply": "Running fresh workers per application while a main agent tracks the pipeline is a clean fit for that split. In practice the prompt label prevents most stray clicks, and the proxy rejection catches the remaining cases when context gets crowded. Keeping unowned tabs open for manual sign-in or human checks also avoids fighting the user when something needs hands-on input."
+      "suggestedReply": "Aladdin's worker-per-application split maps well to that model. One practical detail that helped once workers started cycling fast was pruning dead owner PIDs via os.kill(pid, 0) on every registry read—otherwise crashed workers leave stale tab locks behind. Keeping unowned tabs open is mainly there so 2FA and CAPTCHA handoffs don't fight the proxy."
     },
     {
       "platform": "devto",
@@ -113,7 +113,7 @@
       "createdAt": "2026-12-19T09:00:51Z",
       "body": "claude spawning a whole subagent to read one file is such a claude thing to do. gating git commit on a clean hexo build is the hook worth keeping, the screenshot one sounds flaky whenever the rebuild runs slow",
       "status": "pending",
-      "suggestedReply": "Fair call on the screenshot hook. Once the site grew and Hexo rebuilds slowed down, firing Puppeteer on every Write/Edit call either dragged out the loop or caught stale pages before the server finished reloading. The pre-commit Hexo build gate is the one that held up best, and visual checks work much better as a single pass right before pushing."
+      "suggestedReply": "Fair call on the screenshot hook. Looking back at screenshot-verify.js, it only checks if localhost:4000 responds and goes straight to page.goto without waiting for Hexo to finish rebuilding, so firing Puppeteer on every Write/Edit is both heavy and prone to race conditions. The pre-commit Hexo build gate held up much better, and for an 8-locale site now a single full build + headless check right before pushing is way more predictable."
     }
   ]
 }

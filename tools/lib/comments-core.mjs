@@ -36,8 +36,10 @@ export function makeCommentKey(platform, threadId, commentId) {
   return `${String(platform || '').toLowerCase()}:${String(threadId || '')}:${String(commentId || '')}`;
 }
 
-export function makeThreadKey(platform, threadId) {
-  return `${String(platform || '').toLowerCase()}:${String(threadId || '')}`;
+export function makeThreadKey(platform, threadId, author = '') {
+  const base = `${String(platform || '').toLowerCase()}:${String(threadId || '')}`;
+  const cleanAuthor = String(author || '').trim().toLowerCase();
+  return cleanAuthor ? `${base}:${cleanAuthor}` : base;
 }
 
 export function isSelfOrBotAuthor(platform, author) {

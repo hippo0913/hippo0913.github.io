@@ -122,7 +122,6 @@ async function scanQiita(fileEnv, state, errors) {
         return acc;
       }, 0);
 
-      const threadKey = makeThreadKey('qiita', item.id);
       for (const c of sorted) {
         const author = c.user?.id || '';
         if (isSelfOrBotAuthor('qiita', author)) continue;
@@ -131,6 +130,7 @@ async function scanQiita(fileEnv, state, errors) {
         if (state.seen?.[commentKey]) continue;
         // Already answered by us later in the same thread
         if (lastSelfTime > createdMs) continue;
+        const threadKey = makeThreadKey('qiita', item.id, author);
         if (hasReachedThreadCap(state, threadKey)) continue;
 
         found.push({
@@ -211,8 +211,6 @@ async function scanGiscus(ghToken, state, errors) {
     }
     const discussions = res?.data?.repository?.discussions?.nodes || [];
     for (const d of discussions) {
-      const threadKey = makeThreadKey('giscus', d.id);
-      if (hasReachedThreadCap(state, threadKey)) continue;
       const topComments = d.comments?.nodes || [];
 
       for (const c of topComments) {
@@ -234,6 +232,8 @@ async function scanGiscus(ghToken, state, errors) {
           const commentKey = makeCommentKey('giscus', d.number, msg.id);
           if (state.seen?.[commentKey]) continue;
           if (lastSelfTime > createdMs) continue;
+          const threadKey = makeThreadKey('giscus', d.id, author);
+          if (hasReachedThreadCap(state, threadKey)) continue;
 
           found.push({
             platform: 'giscus',
@@ -278,9 +278,6 @@ async function scanGithubOssRepos(ghToken, state, errors) {
       if (!Array.isArray(issues)) continue;
 
       for (const issue of issues) {
-        const threadKey = makeThreadKey('github', `${repo}#${issue.number}`);
-        if (hasReachedThreadCap(state, threadKey)) continue;
-
         const comments = issue.comments > 0
           ? await fetchJson(
               `https://api.github.com/repos/${GITHUB_OWNER}/${repo}/issues/${issue.number}/comments?per_page=50`,
@@ -317,6 +314,8 @@ async function scanGithubOssRepos(ghToken, state, errors) {
           const commentKey = makeCommentKey('github', `${repo}#${issue.number}`, msg.id);
           if (state.seen?.[commentKey]) continue;
           if (lastSelfTime > createdMs) continue;
+          const threadKey = makeThreadKey('github', `${repo}#${issue.number}`, msg.author);
+          if (hasReachedThreadCap(state, threadKey)) continue;
 
           found.push({
             platform: 'github',
@@ -383,9 +382,6 @@ async function scanDevto(fileEnv, state, errors) {
         return acc;
       }, 0);
 
-      const threadKey = makeThreadKey('devto', art.id);
-      if (hasReachedThreadCap(state, threadKey)) continue;
-
       for (const c of flat) {
         const author = c.user?.username || '';
         if (isSelfOrBotAuthor('devto', author)) continue;
@@ -393,6 +389,8 @@ async function scanDevto(fileEnv, state, errors) {
         const commentKey = makeCommentKey('devto', art.id, c.id_code);
         if (state.seen?.[commentKey]) continue;
         if (lastSelfTime > createdMs) continue;
+        const threadKey = makeThreadKey('devto', art.id, author);
+        if (hasReachedThreadCap(state, threadKey)) continue;
 
         const plainBody = String(c.body_html || '')
           .replace(/<[^>]+>/g, ' ')

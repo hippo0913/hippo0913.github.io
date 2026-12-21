@@ -45,17 +45,23 @@ test('comments-core: filters self/bot authors and enforces per-thread reply cap'
   assert.equal(isSelfOrBotAuthor('qiita', 'hc_terashima'), false);
 
   const state = { seen: {}, threadReplies: {} };
-  const threadKey = makeThreadKey('qiita', 'item-1');
-  const t0 = Date.parse('2026-12-16T00:00:00Z');
-  assert.equal(hasReachedThreadCap(state, threadKey, { maxPerWindow: 2, windowDays: 7, nowMs: t0 }), false);
+  const threadKeyA = makeThreadKey('qiita', 'item-1', 'Alice');
+  const threadKeyB = makeThreadKey('qiita', 'item-1', 'Bob');
+  assert.equal(threadKeyA, 'qiita:item-1:alice');
+  assert.equal(makeThreadKey('qiita', 'item-1'), 'qiita:item-1');
 
-  recordThreadReply(state, threadKey, makeCommentKey('qiita', 'item-1', 'c1'), '2026-12-15T01:00:00Z');
-  recordThreadReply(state, threadKey, makeCommentKey('qiita', 'item-1', 'c2'), '2026-12-15T02:00:00Z');
-  assert.equal(hasReachedThreadCap(state, threadKey, { maxPerWindow: 2, windowDays: 7, nowMs: t0 }), true);
+  const t0 = Date.parse('2026-12-16T00:00:00Z');
+  assert.equal(hasReachedThreadCap(state, threadKeyA, { maxPerWindow: 2, windowDays: 7, nowMs: t0 }), false);
+
+  recordThreadReply(state, threadKeyA, makeCommentKey('qiita', 'item-1', 'c1'), '2026-12-15T01:00:00Z');
+  recordThreadReply(state, threadKeyA, makeCommentKey('qiita', 'item-1', 'c2'), '2026-12-15T02:00:00Z');
+  assert.equal(hasReachedThreadCap(state, threadKeyA, { maxPerWindow: 2, windowDays: 7, nowMs: t0 }), true);
+  // A different reader on the same article must NOT be blocked by Alice's cap
+  assert.equal(hasReachedThreadCap(state, threadKeyB, { maxPerWindow: 2, windowDays: 7, nowMs: t0 }), false);
 
   // After 8 days, window expires
   const tLater = Date.parse('2026-12-24T00:00:00Z');
-  assert.equal(hasReachedThreadCap(state, threadKey, { maxPerWindow: 2, windowDays: 7, nowMs: tLater }), false);
+  assert.equal(hasReachedThreadCap(state, threadKeyA, { maxPerWindow: 2, windowDays: 7, nowMs: tLater }), false);
 });
 
 test('comments-core: getPostCooldownInfo blocks ZH source when any locale of same slug is observing', () => {
