@@ -229,3 +229,4 @@ if __name__ == "__main__":
 ---
 
 元記事：[Hippo's Tech Blog](https://hippo0913.com/ja/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/?utm_source=zenn&utm_medium=syndication)（7 言語アーカイブ：[hippo0913.com/ja/](https://hippo0913.com/ja/?utm_source=zenn&utm_medium=syndication)）
+<!-- zenn-retry: 2026-12-21T02:43:25.720Z -->
