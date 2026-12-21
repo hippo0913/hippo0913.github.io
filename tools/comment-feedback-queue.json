@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T04:38:36.000Z",
+  "updatedAt": "2026-12-21T08:27:30.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -117,6 +117,16 @@
       "status": "replied",
       "repliedAt": "2026-12-21T04:36:00.000Z",
       "replyUrl": "https://dev.to/hippo0913/comment/40h1m"
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5310548:40hj2",
+      "articleTitle": "Guarding Your Claude Code Workflow with Hooks",
+      "commentUrl": "https://dev.to/hippo0913/guarding-your-claude-code-workflow-with-hooks-3ggb#comment-40hj2",
+      "author": "alexmorgan_finwriter",
+      "createdAt": "2026-12-21T07:06:02Z",
+      "body": "one full build + headless check before push for 8 locales makes way more sense than puppeteer on every edit. race conditions in a hook are the worst kind of flaky, they pass right up until the demo",
+      "status": "pending"
     }
   ]
 }
