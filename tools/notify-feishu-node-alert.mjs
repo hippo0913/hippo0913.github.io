@@ -25,6 +25,10 @@ import { loadSecretFromEnvOrFile } from './lib/post-adapter.mjs';
 
 const STATE_DIR = path.join(os.homedir(), '.local', 'state', 'hippo-blog');
 const COOLDOWN_FILE = path.join(STATE_DIR, 'node-alert-cooldown.json');
+const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DEFAULT_TASK_LOG_DIR = path.join(REPO_ROOT, 'republish', 'automation', 'logs');
+const SAME_ERROR_COOLDOWN_MS = 6 * 60 * 60 * 1000;
+const UNIT_COOLDOWN_MS = 15 * 60 * 1000;
 const DISK_WARN_PCT = 85;
 const REQUIRED_ACTIVE_UNITS = [
   'hippo-blog-feishu-bot.service',
@@ -130,6 +134,52 @@ function getRootDiskUsedPct() {
   }
 }
 
+export function readTaskLogTail(unit, logDir = DEFAULT_TASK_LOG_DIR, lines = 20, maxAgeMs = 30 * 60 * 1000, nowMs = Date.now()) {
+  const m = String(unit || '').match(/^hippo-blog-([a-z0-9-]+)\.service$/i);
+  if (!m) return null;
+  const task = m[1];
+  try {
+    if (!fs.existsSync(logDir)) return null;
+    const prefix = `${task}-`;
+    const candidates = fs
+      .readdirSync(logDir)
+      .filter((name) => name.startsWith(prefix) && name.endsWith('.log'))
+      .map((name) => {
+        const full = path.join(logDir, name);
+        const st = fs.statSync(full);
+        return { name, full, mtimeMs: st.mtimeMs };
+      })
+      .filter((item) => !maxAgeMs || nowMs - item.mtimeMs <= maxAgeMs)
+      .sort((a, b) => b.mtimeMs - a.mtimeMs);
+    if (candidates.length === 0) return null;
+    const latest = candidates[0];
+    const content = fs.readFileSync(latest.full, 'utf8').trim();
+    if (!content) return null;
+    const tail = content.split(/\r?\n/).slice(-lines).join('\n').slice(-1500);
+    return { file: latest.name, tail };
+  } catch {
+    return null;
+  }
+}
+
+export function hasRecentSelfReportedFeishuAlert(tailText) {
+  const text = String(tailText || '');
+  return (
+    /"mode"\s*:\s*"failure"/.test(text) &&
+    /"feishu"\s*:\s*\{[\s\S]*?"ok"\s*:\s*true/.test(text)
+  );
+}
+
+export function buildFailureSignature(unit, tailText) {
+  const normalized = String(tailText || '')
+    .replace(/\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:?\d{2})?/g, '<TS>')
+    .replace(/\b[0-9a-f]{7,40}\b/gi, '<HEX>')
+    .replace(/\[\d+\]/g, '[<PID>]')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return crypto.createHash('sha256').update(`${unit}\n${normalized}`).digest('hex').slice(0, 12);
+}
+
 function readJournalTail(unit, lines = 12) {
   try {
     const out = execFileSync('journalctl', ['--user', '-u', unit, '-n', String(lines), '--no-pager', '-o', 'short-iso'], {
@@ -206,9 +256,24 @@ async function deliverFeishuCard(card, dryRun) {
 }
 
 async function runUnitFailureMode(unit, dryRun, role = 'cloud') {
+  const taskLog = readTaskLogTail(unit);
+  if (!dryRun && taskLog && hasRecentSelfReportedFeishuAlert(taskLog.tail)) {
+    console.log(
+      `[node-alert] ${unit} already delivered a Feishu failure card in ${taskLog.file}; skipping duplicate OnFailure alert.`
+    );
+    return;
+  }
+  const tail = taskLog ? taskLog.tail : readJournalTail(unit, 12);
+  const logLabel = taskLog ? `**任务日志片段（\`${taskLog.file}\`）**` : '**最近日志片段**';
+
   const cooldownMap = readCooldownMap();
-  const key = `unit:${role}:${unit}`;
-  if (!dryRun && shouldSuppressAlert(cooldownMap, key, 15 * 60 * 1000)) {
+  const unitKey = `unit:${role}:${unit}`;
+  const sigKey = `sig:${role}:${unit}:${buildFailureSignature(unit, tail)}`;
+  if (
+    !dryRun &&
+    (shouldSuppressAlert(cooldownMap, sigKey, SAME_ERROR_COOLDOWN_MS) ||
+      shouldSuppressAlert(cooldownMap, unitKey, UNIT_COOLDOWN_MS))
+  ) {
     console.log(`[node-alert] Cooldown active for ${unit}; skipping duplicate alert.`);
     return;
   }
@@ -216,13 +281,12 @@ async function runUnitFailureMode(unit, dryRun, role = 'cloud') {
   const host = os.hostname();
   const roleLabel = role === 'workstation' ? '本机工作站' : '云端节点';
   const titlePrefix = role === 'workstation' ? '🚨 本机博客服务异常' : '🚨 云端博客服务异常';
-  const tail = readJournalTail(unit, 12);
   const body = [
     `**告警时间**：${nowCst()}`,
     `**${roleLabel}**：\`${host}\``,
     `**失败服务**：\`${unit}\``,
     '',
-    '**最近日志片段**：',
+    `${logLabel}：`,
     '```',
     tail || '(empty)',
     '```',
@@ -231,7 +295,9 @@ async function runUnitFailureMode(unit, dryRun, role = 'cloud') {
   const card = buildAlertCard(`${titlePrefix} · ${unit}`, body);
   await deliverFeishuCard(card, dryRun);
   if (!dryRun) {
-    cooldownMap[key] = Date.now();
+    const now = Date.now();
+    cooldownMap[unitKey] = now;
+    cooldownMap[sigKey] = now;
     writeCooldownMap(cooldownMap);
   }
 }

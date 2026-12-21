@@ -355,7 +355,7 @@ function isPublishedZennFile(filePath) {
   }
 }
 
-function touchBacklogTrigger(targetDir, backlogSlugs) {
+export function inspectBacklogState(targetDir, backlogSlugs, nowMs = Date.now()) {
   const readmePath = path.join(targetDir, 'README.md');
   const prevRaw = fs.existsSync(readmePath) ? fs.readFileSync(readmePath, 'utf8').replace(/\r\n/g, '\n') : '';
   const prevLines = prevRaw ? prevRaw.split('\n') : [];
@@ -363,7 +363,7 @@ function touchBacklogTrigger(targetDir, backlogSlugs) {
   const prevSinceLine = prevLines.find((l) => l.startsWith('Backlog stuck since:'));
 
   const signature = backlogSlugs.join(',');
-  const nowIso = new Date().toISOString();
+  const nowIso = new Date(nowMs).toISOString();
   let stuckSinceIso = nowIso;
   if (prevKeyLine && prevKeyLine.slice('Backlog signature:'.length).trim() === signature && prevSinceLine) {
     const parsedSince = prevSinceLine.slice('Backlog stuck since:'.length).trim();
@@ -371,6 +371,13 @@ function touchBacklogTrigger(targetDir, backlogSlugs) {
       stuckSinceIso = parsedSince;
     }
   }
+  const stuckHours = Math.max(0, (nowMs - Date.parse(stuckSinceIso)) / 3_600_000);
+  return { readmePath, prevRaw, prevLines, signature, nowIso, stuckSinceIso, stuckHours };
+}
+
+function touchBacklogTrigger(targetDir, backlogSlugs, nowMs = Date.now()) {
+  const { readmePath, prevRaw, prevLines, signature, nowIso, stuckSinceIso, stuckHours } =
+    inspectBacklogState(targetDir, backlogSlugs, nowMs);
 
   const baseLines = prevRaw
     ? prevLines.filter(
@@ -408,7 +415,6 @@ function touchBacklogTrigger(targetDir, backlogSlugs) {
     }
   }
 
-  const stuckHours = (Date.now() - Date.parse(stuckSinceIso)) / 3_600_000;
   return { stuckSinceIso, stuckHours, touchedArticle };
 }
 
@@ -465,11 +471,23 @@ async function main() {
       const backlog = [...existingPublishedFiles].filter((s) => !liveSlugs.has(s)).sort();
       console.log(`Zenn live articles: ${liveSlugs.size} | Rate-limit backlog in branch: ${backlog.length}`);
       if (backlog.length > 0) {
-        console.log(`Backlog slugs awaiting Zenn rate-limit cooldown: ${backlog.join(', ')}`);
-        let retryMeta = { stuckSinceIso: new Date().toISOString(), stuckHours: 0, touchedArticle: null };
-        if (!opts.dryRun) {
+        console.log(`Backlog slugs awaiting Zenn rate-limit/manual confirmation: ${backlog.join(', ')}`);
+        const preState = inspectBacklogState(opts.targetDir, backlog);
+        const pausedAutoRetry = preState.stuckHours >= 48;
+        let retryMeta = {
+          stuckSinceIso: preState.stuckSinceIso,
+          stuckHours: preState.stuckHours,
+          touchedArticle: null,
+        };
+        if (pausedAutoRetry) {
+          console.log(
+            `Skipped touching zenn branch (stuck ${preState.stuckHours.toFixed(1)}h >= 48h) to avoid aggravating Zenn anti-bot checks.`
+          );
+        } else if (!opts.dryRun) {
           retryMeta = touchBacklogTrigger(opts.targetDir, backlog);
-          console.log(`Skipped adding new articles; touched ${retryMeta.touchedArticle || 'README.md'} to trigger Zenn deploy retry (stuck ${retryMeta.stuckHours.toFixed(1)}h).`);
+          console.log(
+            `Skipped adding new articles; touched ${retryMeta.touchedArticle || 'README.md'} to trigger Zenn deploy retry (stuck ${retryMeta.stuckHours.toFixed(1)}h).`
+          );
         } else {
           console.log('[DRY-RUN] Would skip adding new articles and touch oldest backlog article to trigger retry.');
         }
@@ -477,11 +495,17 @@ async function main() {
           '### Zenn Sync Summary (Backlog Cooldown Guard)',
           `- Live on Zenn: **${liveSlugs.size}** | Published in \`zenn\` branch: **${existingPublishedFiles.size}** | Backlog: **${backlog.length}**`,
           `- Backlog slugs: ${backlog.map((s) => `\`${s}\``).join(', ')}`,
-          `- Retried file: ${retryMeta.touchedArticle ? `\`${retryMeta.touchedArticle}\`` : 'dry-run'} (stuck ${retryMeta.stuckHours.toFixed(1)}h since ${retryMeta.stuckSinceIso})`,
+          `- Action: ${
+            pausedAutoRetry
+              ? `Paused auto-retry commits (stuck ${retryMeta.stuckHours.toFixed(1)}h since ${retryMeta.stuckSinceIso}); open https://zenn.dev/dashboard/deploys and click「確認して公開する」if manual confirmation is pending.`
+              : retryMeta.touchedArticle
+                ? `Retried \`${retryMeta.touchedArticle}\` (stuck ${retryMeta.stuckHours.toFixed(1)}h since ${retryMeta.stuckSinceIso})`
+                : 'dry-run'
+          }`,
         ]);
-        if (!opts.dryRun && retryMeta.stuckHours >= 48) {
+        if (!opts.dryRun && pausedAutoRetry) {
           throw new Error(
-            `Zenn backlog has remained unchanged for ${retryMeta.stuckHours.toFixed(1)}h (${backlog.length} articles: ${backlog.join(', ')}). Check Zenn GitHub deploy dashboard.`
+            `Zenn backlog has remained unchanged for ${retryMeta.stuckHours.toFixed(1)}h (${backlog.length} articles: ${backlog.join(', ')}). Open https://zenn.dev/dashboard/deploys and click "確認して公開する" if Zenn requires human confirmation.`
           );
         }
         return;

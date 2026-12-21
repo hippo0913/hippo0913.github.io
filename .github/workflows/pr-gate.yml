@@ -13,7 +13,7 @@ concurrency:
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     permissions:
       contents: write
       pull-requests: write
@@ -27,6 +27,9 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
 
       - name: Syntax Check Tool Scripts
         run: |
@@ -51,6 +54,12 @@ jobs:
           node tools/sync-qiita.mjs --validate-all
           node tools/sync-zenn.mjs --validate-all
           node tools/sync-cnblogs.mjs --validate-all
+
+      - name: Build 8-Locale Site & Audit (Gate 4)
+        run: npm run build
+
+      - name: Headless Chromium Local Smoke Test (Gate 5)
+        run: node tools/verify-live-site.mjs --local
 
       - name: Auto-merge verified translation PRs (never auto-merge optimize PRs)
         if: >-
@@ -92,7 +101,7 @@ jobs:
                 tag: "markdown",
                 content: [
                   `**标题**：${process.env.PR_TITLE}`,
-                  `**状态**：${ok ? "全部单测、内容门禁、8 语种校验与 4 平台静态校验通过" : "CI 门禁未通过，已拦截合入 master"}`,
+                  `**状态**：${ok ? "全部单测、内容门禁、8 语种校验、4 平台静态校验与无头 Chrome 自检通过" : "CI 门禁未通过，已拦截合入 master"}`,
                   `**入口**：[点击查看 PR #${process.env.PR_NUMBER}](${process.env.PR_URL})`,
                 ].join("\n"),
               }],

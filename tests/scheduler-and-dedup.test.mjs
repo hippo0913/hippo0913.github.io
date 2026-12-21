@@ -21,7 +21,10 @@ import {
 import { CLOUD_WORKFLOW_SCHEDULES, getHealthWorkflowConfigs, resolveRepoLockPath } from '../tools/lib/schedules.mjs';
 import { loadSecret, parseEnvText } from '../tools/lib/secrets.mjs';
 import {
+  buildFailureSignature,
   evaluateNodeHealth,
+  hasRecentSelfReportedFeishuAlert,
+  readTaskLogTail,
   shouldSuppressAlert,
 } from '../tools/notify-feishu-node-alert.mjs';
 
@@ -131,6 +134,55 @@ test('notify-feishu-node-alert: evaluates node health and enforces alert cooldow
   const now = 1_700_000_000_000;
   assert.equal(shouldSuppressAlert({ 'unit:a': now - 60_000 }, 'unit:a', 15 * 60_000, now), true);
   assert.equal(shouldSuppressAlert({ 'unit:a': now - 20 * 60_000 }, 'unit:a', 15 * 60_000, now), false);
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hippo-alert-log-'));
+  try {
+    fs.writeFileSync(
+      path.join(tmpDir, 'translate-2026-12-19-16.log'),
+      '[2026-12-19T16:01:02+08:00] ERROR: You must verify your email address.\n',
+      'utf8'
+    );
+    const tail = readTaskLogTail('hippo-blog-translate.service', tmpDir, 10, 60 * 60 * 1000, Date.now());
+    assert.equal(tail?.file, 'translate-2026-12-19-16.log');
+    assert.ok(tail?.tail.includes('ERROR: You must verify your email address.'));
+    assert.equal(readTaskLogTail('other-unit.service', tmpDir), null);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+
+  const sig1 = buildFailureSignature(
+    'hippo-blog-translate.service',
+    '[2026-12-19T15:02:02+08:00] ERROR: You must verify your email address. 66a4559d'
+  );
+  const sig2 = buildFailureSignature(
+    'hippo-blog-translate.service',
+    '[2026-12-19T16:01:02+08:00] ERROR: You must verify your email address. e1fd0e0a'
+  );
+  const sig3 = buildFailureSignature(
+    'hippo-blog-translate.service',
+    '[2026-12-19T16:01:02+08:00] fatal: unable to access https://github.com/'
+  );
+  assert.equal(sig1, sig2);
+  assert.notEqual(sig1, sig3);
+
+  const selfReportedTail = [
+    '[2026-12-20T23:21:50+08:00] [optimize] Sending FAILURE alert instead of stale weekly report: PR推送失败(exit=1)',
+    '{',
+    '  "mode": "failure",',
+    '  "results": {',
+    '    "feishu": {',
+    '      "ok": true,',
+    '      "messageId": "om_123"',
+    '    }',
+    '  }',
+    '}',
+  ].join('\n');
+  assert.equal(hasRecentSelfReportedFeishuAlert(selfReportedTail), true);
+  assert.equal(
+    hasRecentSelfReportedFeishuAlert('{"mode": "failure", "results": {"feishu": {"ok": false}}}'),
+    false
+  );
+  assert.equal(hasRecentSelfReportedFeishuAlert('plain error without alert'), false);
 });
 
 test('schedules SSOT: covers all sync-*.yml workflows and resolves unified repo lock path', () => {

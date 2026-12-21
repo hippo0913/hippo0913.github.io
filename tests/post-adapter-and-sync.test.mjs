@@ -30,7 +30,7 @@ import {
   validatePost as validateDevtoPost,
 } from '../tools/sync-devto.mjs';
 import { buildQiitaTags, convertBodyForQiita } from '../tools/sync-qiita.mjs';
-import { buildZennMarkdown, buildZennSlug, buildZennTopics, trimZennTitle } from '../tools/sync-zenn.mjs';
+import { buildZennMarkdown, buildZennSlug, buildZennTopics, inspectBacklogState, trimZennTitle } from '../tools/sync-zenn.mjs';
 import { computeCanonicalUrl, convertMarkdownForCnblogs } from '../tools/sync-cnblogs.mjs';
 
 test('locales single source of truth exposes all 8 locales and Chinese-only exclusions', () => {
@@ -228,4 +228,29 @@ test('post-adapter: UTM builder, Value-Ladder companion kit mapping, and flagshi
   assert.ok(zennMd.includes('8 言語アーカイブ'));
   assert.ok(zennMd.includes('utm_source=zenn&utm_medium=syndication&utm_campaign=01-harness'));
   assert.ok(zennMd.includes('https://github.com/hippo0913/agent-harness-starter?utm_source=zenn&utm_medium=syndication&utm_campaign=01-harness'));
+});
+
+test('sync-zenn: inspectBacklogState computes stuck duration without mutating files', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hippo-zenn-backlog-'));
+  try {
+    const readme = [
+      '# Zenn',
+      'Backlog signature: slug-a,slug-b',
+      'Backlog stuck since: 2026-12-16T00:00:00.000Z',
+      '',
+    ].join('\n');
+    const readmePath = path.join(tmpDir, 'README.md');
+    fs.writeFileSync(readmePath, readme, 'utf8');
+
+    const nowMs = Date.parse('2026-12-18T12:00:00.000Z');
+    const state = inspectBacklogState(tmpDir, ['slug-a', 'slug-b'], nowMs);
+    assert.equal(state.stuckSinceIso, '2026-12-16T00:00:00.000Z');
+    assert.equal(state.stuckHours, 60);
+    assert.equal(fs.readFileSync(readmePath, 'utf8'), readme);
+
+    const changed = inspectBacklogState(tmpDir, ['slug-b'], nowMs);
+    assert.equal(changed.stuckHours, 0);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
