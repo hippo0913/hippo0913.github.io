@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-19T00:27:00.000Z",
+  "updatedAt": "2026-12-21T00:27:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -103,6 +103,17 @@
       "body": "Thanks! Good point about the \"why\" stopping a fresh session from undoing intentional shortcuts. A small addition that helps on the evaluator side: label each acceptance criterion in the Sprint Contract with an ID (AC-1, AC-2...), so the evaluator's report can mark each one pass/fail/blocked instead of a general summary. That makes a hard reset much easier to pick up from, since the next session can see exactly which criteria are still open.",
       "status": "pending",
       "suggestedReply": "Adding explicit IDs like AC-1 and AC-2 with pass/fail/blocked states is a solid upgrade. Free-form evaluator summaries get vague fast across resets, whereas an ID-indexed table lets the next session jump straight to the remaining failed or blocked items without re-reading the whole history."
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5310548:40823",
+      "articleTitle": "Guarding Your Claude Code Workflow with Hooks",
+      "commentUrl": "https://dev.to/hippo0913/guarding-your-claude-code-workflow-with-hooks-3ggb#comment-40823",
+      "author": "alexmorgan_finwriter",
+      "createdAt": "2026-12-19T09:00:51Z",
+      "body": "claude spawning a whole subagent to read one file is such a claude thing to do. gating git commit on a clean hexo build is the hook worth keeping, the screenshot one sounds flaky whenever the rebuild runs slow",
+      "status": "pending",
+      "suggestedReply": "Fair call on the screenshot hook. Once the site grew and Hexo rebuilds slowed down, firing Puppeteer on every Write/Edit call either dragged out the loop or caught stale pages before the server finished reloading. The pre-commit Hexo build gate is the one that held up best, and visual checks work much better as a single pass right before pushing."
     }
   ]
 }
