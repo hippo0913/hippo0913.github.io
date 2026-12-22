@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T04:48:37.000Z",
+  "updatedAt": "2026-12-22T14:27:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -141,6 +141,16 @@
       "status": "replied",
       "repliedAt": "2026-12-22T04:48:37.000Z",
       "replyUrl": "https://dev.to/hippo0913/comment/40nak"
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5294393:410cc",
+      "articleTitle": "Preventing Multi-Session Chrome Collisions: Tab Ownership Isolation, Desktop Input Mutex, and the 6th Status Color",
+      "commentUrl": "https://dev.to/hippo0913/preventing-multi-session-chrome-collisions-tab-ownership-isolation-desktop-input-mutex-and-the-1nn1#comment-410cc",
+      "author": "ayushdhanani369",
+      "createdAt": "2026-12-22T14:17:00Z",
+      "body": "That is the cleaner split. A blocked stdin.readline() should not turn a clean stop into a stale lock. Let release_all_mine() run on the way out. Keep the os.kill(pid, 0) prune for the hard crash case. I would keep the handler small, though. It should release what this process owns and nothing else.",
+      "status": "pending"
     }
   ]
 }
