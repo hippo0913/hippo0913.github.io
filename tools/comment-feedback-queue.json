@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T18:27:00.000Z",
+  "updatedAt": "2026-12-22T04:48:37.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -138,7 +138,9 @@
       "author": "ayushdhanani369",
       "createdAt": "2026-12-21T14:15:51Z",
       "body": "Pruning dead owner PIDs on every registry read is a good guard. A crashed worker should not leave a tab locked forever. I build Aladdin, a job agent. The unowned tab point matters too. A 2FA or CAPTCHA handoff needs a place to sit without looking like a stray tab.",
-      "status": "pending"
+      "status": "replied",
+      "repliedAt": "2026-12-22T04:48:37.000Z",
+      "replyUrl": "https://dev.to/hippo0913/comment/40nak"
     }
   ]
 }
