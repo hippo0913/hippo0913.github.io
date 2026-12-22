@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-21T13:38:00.000Z",
+  "updatedAt": "2026-12-21T18:27:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -129,6 +129,16 @@
       "status": "replied",
       "repliedAt": "2026-12-21T13:38:00.000Z",
       "replyUrl": "https://dev.to/hippo0913/comment/40jp9"
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5294393:40k4k",
+      "articleTitle": "Preventing Multi-Session Chrome Collisions: Tab Ownership Isolation, Desktop Input Mutex, and the 6th Status Color",
+      "commentUrl": "https://dev.to/hippo0913/preventing-multi-session-chrome-collisions-tab-ownership-isolation-desktop-input-mutex-and-the-1nn1#comment-40k4k",
+      "author": "ayushdhanani369",
+      "createdAt": "2026-12-21T14:15:51Z",
+      "body": "Pruning dead owner PIDs on every registry read is a good guard. A crashed worker should not leave a tab locked forever. I build Aladdin, a job agent. The unowned tab point matters too. A 2FA or CAPTCHA handoff needs a place to sit without looking like a stray tab.",
+      "status": "pending"
     }
   ]
 }
