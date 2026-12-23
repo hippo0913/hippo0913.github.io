@@ -22,8 +22,14 @@ import { CLOUD_WORKFLOW_SCHEDULES, getHealthWorkflowConfigs, resolveRepoLockPath
 import { loadSecret, parseEnvText } from '../tools/lib/secrets.mjs';
 import {
   buildFailureSignature,
+  buildUnitRecoveryCard,
+  buildWatchdogRecoveryCard,
+  clearActiveAlert,
   evaluateNodeHealth,
+  extractFailureSummary,
+  formatDuration,
   hasRecentSelfReportedFeishuAlert,
+  markActiveAlert,
   readTaskLogTail,
   shouldSuppressAlert,
 } from '../tools/notify-feishu-node-alert.mjs';
@@ -183,6 +189,74 @@ test('notify-feishu-node-alert: evaluates node health and enforces alert cooldow
     false
   );
   assert.equal(hasRecentSelfReportedFeishuAlert('plain error without alert'), false);
+});
+
+test('notify-feishu-node-alert: tracks active alerts, builds green recovery cards, and clears stale cooldowns', () => {
+  assert.equal(formatDuration(20_000), '不足 1 分钟');
+  assert.equal(formatDuration(42 * 60_000), '约 42 分钟');
+  assert.equal(formatDuration((7 * 60 + 5) * 60_000), '约 7 小时 5 分钟');
+  assert.equal(formatDuration((26 * 60 + 10) * 60_000), '约 1 天 2 小时');
+
+  const summary = extractFailureSummary(
+    'From github.com:hippo0913/hippo0913.github.io\nERROR: You must verify your email address.\nSee https://github.com/settings/emails.\n'
+  );
+  assert.equal(summary, 'ERROR: You must verify your email address.');
+
+  const t1 = Date.parse('2026-12-22T03:02:00+08:00');
+  const t2 = Date.parse('2026-12-22T06:02:00+08:00');
+  const tRecover = Date.parse('2026-12-22T10:02:00+08:00');
+  const state = {
+    'unit:cloud:hippo-blog-translate.service': t1,
+    'sig:cloud:hippo-blog-translate.service:bf92e10ccd94': t1,
+    'unit:cloud:other.service': t1,
+  };
+  markActiveAlert(state, 'unit:cloud:hippo-blog-translate.service', { role: 'cloud', unit: 'hippo-blog-translate.service', summary }, t1);
+  markActiveAlert(state, 'unit:cloud:hippo-blog-translate.service', { role: 'cloud', unit: 'hippo-blog-translate.service', summary }, t2);
+  assert.equal(state.activeAlerts['unit:cloud:hippo-blog-translate.service'].firstAlertAt, t1);
+  assert.equal(state.activeAlerts['unit:cloud:hippo-blog-translate.service'].lastAlertAt, t2);
+  assert.equal(state.activeAlerts['unit:cloud:hippo-blog-translate.service'].alertCount, 2);
+
+  const unitCard = buildUnitRecoveryCard({
+    unit: 'hippo-blog-translate.service',
+    role: 'cloud',
+    host: 'hippo-stock-tick',
+    activeAlert: state.activeAlerts['unit:cloud:hippo-blog-translate.service'],
+    nowMs: tRecover,
+  });
+  assert.equal(unitCard.header.template, 'green');
+  assert.equal(unitCard.header.title.content, '✅ 云端博客服务已恢复 · hippo-blog-translate.service');
+  assert.ok(unitCard.elements[0].content.includes('约 7 小时'));
+  assert.ok(unitCard.elements[0].content.includes('ERROR: You must verify your email address.'));
+
+  const wsCard = buildUnitRecoveryCard({
+    unit: 'hippo-blog-stats.service',
+    role: 'workstation',
+    host: 'hippo-OMEN-ubuntu',
+    activeAlert: { firstAlertAt: t1, summary },
+    nowMs: tRecover,
+  });
+  assert.equal(wsCard.header.template, 'green');
+  assert.equal(wsCard.header.title.content, '✅ 本机博客服务已恢复 · hippo-blog-stats.service');
+
+  const cleared = clearActiveAlert(state, 'unit:cloud:hippo-blog-translate.service', [
+    'unit:cloud:hippo-blog-translate.service',
+    'sig:cloud:hippo-blog-translate.service:',
+  ]);
+  assert.equal(cleared?.firstAlertAt, t1);
+  assert.equal(state.activeAlerts['unit:cloud:hippo-blog-translate.service'], undefined);
+  assert.equal(state['unit:cloud:hippo-blog-translate.service'], undefined);
+  assert.equal(state['sig:cloud:hippo-blog-translate.service:bf92e10ccd94'], undefined);
+  assert.equal(state['unit:cloud:other.service'], t1);
+
+  const wdCard = buildWatchdogRecoveryCard({
+    host: 'hippo-stock-tick',
+    diskUsedPct: 45,
+    activeAlert: { firstAlertAt: t1, issues: ['代理异常：`127.0.0.1:7890` 不可连接'] },
+    nowMs: tRecover,
+  });
+  assert.equal(wdCard.header.template, 'green');
+  assert.equal(wdCard.header.title.content, '✅ 云端节点健康巡检已恢复 · hippo-stock-tick');
+  assert.ok(wdCard.elements[0].content.includes('代理异常'));
 });
 
 test('schedules SSOT: covers all sync-*.yml workflows and resolves unified repo lock path', () => {
