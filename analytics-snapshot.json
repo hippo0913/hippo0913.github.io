@@ -4199,6 +4199,79 @@
   },
   "zhihu": [
     {
+      "title": "Claude Code CLI 命令全解：16 个核心命令、40+ 参数标志与 CI/CD 自动化实战速查",
+      "url": "https://zhuanlan.zhihu.com/p/2119138696616334605",
+      "views": 14,
+      "likes": 0,
+      "collects": 1,
+      "comments": 0
+    },
+    {
+      "title": "Claude Code 故障排除实战：/doctor 诊断、403 认证、ripgrep 搜索失效与 WSL 排坑速查",
+      "url": "https://zhuanlan.zhihu.com/p/2119093216490344962",
+      "views": 1,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "title": "Claude Code 企业部署实战：Bedrock / Vertex AI / Foundry 与代理网关选型排坑",
+      "url": "https://zhuanlan.zhihu.com/p/2119048765617329083",
+      "views": 1,
+      "likes": 1,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "title": "Claude Code in Slack 实战指南：@Claude 自动改代码建 PR、双端协作与排坑速查",
+      "url": "https://zhuanlan.zhihu.com/p/2119002983237263642",
+      "views": 6,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "title": "Claude Code GitLab CI/CD 实战指南：@claude 自动开 MR、OIDC 免密钥接入与排坑速查",
+      "url": "https://zhuanlan.zhihu.com/p/2118821642323469322",
+      "views": 3,
+      "likes": 0,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "slug": "github-actions",
+      "title": "Claude Code GitHub Actions v1 实战指南：@claude 自动写代码、参数迁移与 CI 踩坑速查",
+      "url": "https://zhuanlan.zhihu.com/p/2118776407232980039",
+      "views": 11,
+      "likes": 1,
+      "collects": 2,
+      "comments": 0
+    },
+    {
+      "title": "Claude Code Remote Control 实战指南：手机/浏览器遥控本地会话与环境变量排坑速查",
+      "url": "https://zhuanlan.zhihu.com/p/2118731998059614557",
+      "views": 2,
+      "likes": 1,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "title": "Claude Code 网页版实战指南：--remote 云端并行、/teleport 回传终端与云环境避坑速查",
+      "url": "https://zhuanlan.zhihu.com/p/2118685751026231287",
+      "views": 2,
+      "likes": 1,
+      "collects": 0,
+      "comments": 0
+    },
+    {
+      "title": "在 JetBrains IDE 中使用 Claude Code：Diff 预览、ESC 冲突与远程开发排坑速查",
+      "url": "https://zhuanlan.zhihu.com/p/2118640090230566932",
+      "views": 20,
+      "likes": 1,
+      "collects": 0,
+      "comments": 0
+    },
+    {
       "slug": "browser-control",
       "title": "在 Chrome 中使用 Claude Code：共享登录态、控制台调试与 6 类连接报错速查",
       "url": "https://zhuanlan.zhihu.com/p/2118278242499142935",
@@ -4210,7 +4283,7 @@
     {
       "title": "在 VS Code 中使用 Claude Code：内联 Diff、@-Mentions、13 项配置与排坑速查",
       "url": "https://zhuanlan.zhihu.com/p/2118098044600304668",
-      "views": 16,
+      "views": 24,
       "likes": 0,
       "collects": 2,
       "comments": 0
@@ -4218,7 +4291,7 @@
     {
       "title": "Claude Code Desktop 快速开始：可视化 Diff、嵌入式预览、PR 自动修复与 Worktree 并行实战",
       "url": "https://zhuanlan.zhihu.com/p/2118051838692016556",
-      "views": 23,
+      "views": 26,
       "likes": 1,
       "collects": 3,
       "comments": 0
@@ -4227,7 +4300,7 @@
       "slug": "settings",
       "title": "精读官方文档：Claude Code 设置——5 层作用域、权限沙箱与企业策略全解",
       "url": "https://zhuanlan.zhihu.com/p/2118006532898149587",
-      "views": 10,
+      "views": 11,
       "likes": 0,
       "collects": 1,
       "comments": 0
@@ -4244,7 +4317,7 @@
     {
       "title": "精读官方文档：Claude Code Subagents 全解——独立上下文、工具权限与多代理编排实战",
       "url": "https://zhuanlan.zhihu.com/p/2117915745816410029",
-      "views": 25,
+      "views": 27,
       "likes": 1,
       "collects": 5,
       "comments": 0
@@ -4260,9 +4333,9 @@
     {
       "title": "精读官方文档：Claude Code Agent Skills 全解——SKILL.md、动态注入与 context:fork 实战",
       "url": "https://zhuanlan.zhihu.com/p/2117690744500758390",
-      "views": 46,
-      "likes": 2,
-      "collects": 6,
+      "views": 57,
+      "likes": 3,
+      "collects": 8,
       "comments": 0
     },
     {
@@ -4295,7 +4368,7 @@
       "slug": "how-claude-code-works",
       "title": "精读官方文档：Claude Code 如何工作——代理循环、上下文压缩、Checkpoints 与权限模式全解",
       "url": "https://zhuanlan.zhihu.com/p/2117372052885841328",
-      "views": 18,
+      "views": 20,
       "likes": 0,
       "collects": 0,
       "comments": 0
@@ -4304,7 +4377,7 @@
       "slug": "claude-setup",
       "title": "精读官方文档：安装和设置 Claude Code——原生安装、npm 迁移、stable 渠道与版本回滚速查",
       "url": "https://zhuanlan.zhihu.com/p/2117326931024794537",
-      "views": 8,
+      "views": 9,
       "likes": 0,
       "collects": 2,
       "comments": 0
@@ -4312,7 +4385,7 @@
     {
       "title": "精读官方文档：Claude Code 快速开始——3 种安装方式、核心命令速查与国内安装避坑",
       "url": "https://zhuanlan.zhihu.com/p/2117281607052685363",
-      "views": 11,
+      "views": 20,
       "likes": 1,
       "collects": 0,
       "comments": 0
@@ -4321,7 +4394,7 @@
       "slug": "claude-overview",
       "title": "精读官方文档：Claude Code 概述——5 大运行环境选型、安装避坑与权限模板",
       "url": "https://zhuanlan.zhihu.com/p/2117237386719642889",
-      "views": 21,
+      "views": 24,
       "likes": 1,
       "collects": 1,
       "comments": 0
@@ -4339,7 +4412,7 @@
       "slug": "11-sidecars-schedule-and-automations",
       "title": "Antigravity 定时任务与 Sidecars 实战：/schedule、/automation 与 sidecar.json 避坑指南",
       "url": "https://zhuanlan.zhihu.com/p/2117011591367612398",
-      "views": 12,
+      "views": 14,
       "likes": 0,
       "collects": 1,
       "comments": 0
@@ -4348,7 +4421,7 @@
       "slug": "13-ide-editor-extensions-and-browser-automation",
       "title": "Antigravity IDE、浏览器扩展与主流编辑器插件指南（agy acp 与 /browser）",
       "url": "https://zhuanlan.zhihu.com/p/2116964648788482032",
-      "views": 47,
+      "views": 48,
       "likes": 2,
       "collects": 4,
       "comments": 0
@@ -4357,7 +4430,7 @@
       "slug": "12-antigravity-desktop-and-remote-control",
       "title": "Google Antigravity 2.0 桌面端与 agy Remote Control 远程控制实战",
       "url": "https://zhuanlan.zhihu.com/p/2116919298719494485",
-      "views": 84,
+      "views": 87,
       "likes": 2,
       "collects": 0,
       "comments": 0
@@ -4383,7 +4456,7 @@
       "slug": "antigravity-series-index",
       "title": "Google Antigravity（AGY）权限引擎、OS 终端沙盒 5 大报错排坑与企业策略治理全解",
       "url": "https://zhuanlan.zhihu.com/p/2116647282879762678",
-      "views": 18,
+      "views": 19,
       "likes": 0,
       "collects": 0,
       "comments": 0
@@ -4407,7 +4480,7 @@
     {
       "title": "不换模型如何把 Agent 通过率拉高 13.7%？上下文预算、MCP 减负、pass^k 评测与防奖励作弊指南",
       "url": "https://zhuanlan.zhihu.com/p/2116511527855575510",
-      "views": 22,
+      "views": 24,
       "likes": 2,
       "collects": 1,
       "comments": 1
@@ -4416,7 +4489,7 @@
       "slug": "02-harness-daily-workflow-and-usage-tutorial",
       "title": "Coding Agent 长任务与多分支并行教程：6 步交接、Worktree 隔离与 Claude/Codex/Cursor 配置速查",
       "url": "https://zhuanlan.zhihu.com/p/2116468406560080952",
-      "views": 26,
+      "views": 34,
       "likes": 0,
       "collects": 3,
       "comments": 0
@@ -4434,7 +4507,7 @@
       "slug": "claude-code-best-practice",
       "title": "如何用好 Claude Code：CLAUDE.md、Skills、Hooks 与 6 大工具决策树实战总结",
       "url": "https://zhuanlan.zhihu.com/p/2116239866933555781",
-      "views": 96,
+      "views": 97,
       "likes": 1,
       "collects": 18,
       "comments": 0
@@ -4461,7 +4534,7 @@
       "slug": "claude-code-pitfalls-context-management",
       "title": "上下文爆了怎么办：Claude Code 长任务生存指南（预警信号、断点恢复与 Subagent 隔离）",
       "url": "https://zhuanlan.zhihu.com/p/2116103671192752229",
-      "views": 22,
+      "views": 25,
       "likes": 1,
       "collects": 1,
       "comments": 0
@@ -4497,7 +4570,7 @@
       "slug": "claude-code-subagent-practice",
       "title": "Claude Code Subagent 并行重写 20 篇博客实战：完整配置、429 限流与 Stop Hook 排坑",
       "url": "https://zhuanlan.zhihu.com/p/2115786866356241159",
-      "views": 13,
+      "views": 14,
       "likes": 1,
       "collects": 1,
       "comments": 0
@@ -4569,7 +4642,7 @@
       "slug": "gnome-setup",
       "title": "Ubuntu 22.04 GNOME 桌面环境配置指南：动画加速、14 款高频扩展、gsettings 与 dconf 一键备份还原",
       "url": "https://zhuanlan.zhihu.com/p/2114382773695926513",
-      "views": 39,
+      "views": 40,
       "likes": 0,
       "collects": 2,
       "comments": 0
@@ -4605,7 +4678,7 @@
       "slug": "03-terminal-qt5-editors-and-chrome-unification",
       "title": "告别跨框架割裂：Ubuntu 终端 CLI 套件、Qt5、VS Code/Cursor 与 Chrome 暗色一体化",
       "url": "https://zhuanlan.zhihu.com/p/2114066199491495385",
-      "views": 229,
+      "views": 230,
       "likes": 3,
       "collects": 10,
       "comments": 0
@@ -4623,7 +4696,7 @@
       "slug": "ubuntu-dev-workstation-kit-oss",
       "title": "Ubuntu 22.04/24.04 暗色毛玻璃桌面与经典 Vim 9 (vimplus) 全链路美化：模块化开源套件与一键回滚",
       "url": "https://zhuanlan.zhihu.com/p/2114033605081155140",
-      "views": 150,
+      "views": 151,
       "likes": 1,
       "collects": 3,
       "comments": 0
@@ -4632,7 +4705,7 @@
       "slug": "agy-multi-session-kit-oss",
       "title": "多终端并行用 Google Antigravity（agy CLI）怎么防串会话、抢 Chrome？开源一套纯 Python 标准库工程化套件",
       "url": "https://zhuanlan.zhihu.com/p/2114016019094230996",
-      "views": 84,
+      "views": 87,
       "likes": 2,
       "collects": 2,
       "comments": 0
@@ -4668,7 +4741,7 @@
       "slug": "antigravity-faq-install-fork-browser-troubleshooting",
       "title": "Google Antigravity（AGY）实战 FAQ：安装、/fork 与浏览器扩展避坑速查",
       "url": "https://zhuanlan.zhihu.com/p/2113703266668240973",
-      "views": 68,
+      "views": 77,
       "likes": 1,
       "collects": 1,
       "comments": 0
@@ -4677,7 +4750,7 @@
       "slug": "antigravity-vs-claude-code-selection-and-coexistence",
       "title": "Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南",
       "url": "https://zhuanlan.zhihu.com/p/2113658126968819799",
-      "views": 68,
+      "views": 69,
       "likes": 0,
       "collects": 0,
       "comments": 0
@@ -4686,7 +4759,7 @@
       "slug": "10-multi-agent-subagents-swarm-and-workflows",
       "title": "Google Antigravity 多 Agent 编排实战：Subagents、/swarm 与 Python Workflows",
       "url": "https://zhuanlan.zhihu.com/p/2113612627058479705",
-      "views": 83,
+      "views": 88,
       "likes": 1,
       "collects": 3,
       "comments": 0
@@ -4722,7 +4795,7 @@
       "slug": "06-skills-progressive-disclosure-and-runbooks",
       "title": "Google Antigravity Skills：SKILL.md 渐进加载与自定义流程包",
       "url": "https://zhuanlan.zhihu.com/p/2113295318133559434",
-      "views": 66,
+      "views": 67,
       "likes": 2,
       "collects": 1,
       "comments": 0
@@ -4731,7 +4804,7 @@
       "slug": "05-rules-agents-md-and-budget",
       "title": "AGY Rules：AGENTS.md / GEMINI.md 分层发现与上下文预算",
       "url": "https://zhuanlan.zhihu.com/p/2113204974121399499",
-      "views": 155,
+      "views": 161,
       "likes": 3,
       "collects": 10,
       "comments": 0
@@ -4740,7 +4813,7 @@
       "slug": "04-core-workflow-slash-commands",
       "title": "AGY 核心工作流命令：/plan、/learn、/goal、/grill-me 与 /boost",
       "url": "https://zhuanlan.zhihu.com/p/2113023596545193399",
-      "views": 180,
+      "views": 182,
       "likes": 1,
       "collects": 3,
       "comments": 0
@@ -4749,7 +4822,7 @@
       "slug": "03-models-thinking-and-context-budget",
       "title": "Antigravity 模型选择、Thinking Levels 与上下文 Token 管理",
       "url": "https://zhuanlan.zhihu.com/p/2112978073574496143",
-      "views": 145,
+      "views": 169,
       "likes": 0,
       "collects": 0,
       "comments": 0
@@ -4839,7 +4912,7 @@
       "slug": "05-vim9-vimplus-frosted-glass-and-performance",
       "title": "不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器",
       "url": "https://zhuanlan.zhihu.com/p/2112208403359609009",
-      "views": 1551,
+      "views": 1557,
       "likes": 4,
       "collects": 33,
       "comments": 5
@@ -4848,7 +4921,7 @@
       "slug": "ubuntu-gnome-series-index",
       "title": "Ubuntu 22.04/24.04 开发工作站搭建实战（8篇目录）：暗色毛玻璃全链路美化与全栈工具对齐",
       "url": "https://zhuanlan.zhihu.com/p/2112162997208604912",
-      "views": 220,
+      "views": 221,
       "likes": 0,
       "collects": 1,
       "comments": 0
@@ -4857,7 +4930,7 @@
       "slug": "claude-code-series-index",
       "title": "系统学完 Claude Code：我整理了 32 篇入门与官方文档精读目录（附实战进阶路线）",
       "url": "https://zhuanlan.zhihu.com/p/2112121950201962590",
-      "views": 18,
+      "views": 19,
       "likes": 1,
       "collects": 1,
       "comments": 0
@@ -4892,11 +4965,104 @@
   ],
   "juejin": [
     {
+      "title": "Claude Code CLI 速查：16 命令与 40+ 参数（含 -p/--bare CI 模板）",
+      "url": "https://juejin.cn/post/7722313311786729487",
+      "date": "2026-12-23 18:39",
+      "impressions": 1,
+      "views": 3,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "title": "Claude Code 403/搜不到/WSL 排坑：/doctor 与 ripgrep 速查",
+      "url": "https://juejin.cn/post/7722145083005026319",
+      "date": "2026-12-23 15:39",
+      "impressions": 3,
+      "views": 7,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "title": "Claude Code 接 Bedrock/Vertex/Foundry 企业部署与代理网关排坑",
+      "url": "https://juejin.cn/post/7722037581018660879",
+      "date": "2026-12-23 12:42",
+      "impressions": 5,
+      "views": 7,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "title": "Claude Code in Slack 实战：@Claude 自动改代码建 PR 与排坑清单",
+      "url": "https://juejin.cn/post/7722023331121594408",
+      "date": "2026-12-23 09:40",
+      "impressions": 8,
+      "views": 8,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "gitlab-ci-cd",
+      "title": "Claude Code GitLab CI/CD：@claude 自动开 MR 与 OIDC 避坑模板",
+      "url": "https://juejin.cn/post/7721953936287449128",
+      "date": "2026-12-22 21:42",
+      "impressions": 7,
+      "views": 11,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "github-actions",
+      "title": "Claude Code GitHub Actions v1：@claude 自动修 Bug 与避坑模板",
+      "url": "https://juejin.cn/post/7721953936287006760",
+      "date": "2026-12-22 18:40",
+      "impressions": 13,
+      "views": 18,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "title": "Claude Code Remote Control 实战：--rc 手机遥控本地与排坑速查",
+      "url": "https://juejin.cn/post/7721911418715045903",
+      "date": "2026-12-22 15:47",
+      "impressions": 12,
+      "views": 11,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "title": "Claude Code 网页版实战：--remote 云端并行、/teleport 回传与脚本避坑速查",
+      "url": "https://juejin.cn/post/7721681018358202402",
+      "date": "2026-12-22 12:42",
+      "impressions": 5,
+      "views": 13,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "title": "Claude Code 接入 JetBrains：Diff 预览、ESC 冲突与远程开发排坑速查",
+      "url": "https://juejin.cn/post/7721611660503515170",
+      "date": "2026-12-22 09:40",
+      "impressions": 1,
+      "views": 16,
+      "likes": 0,
+      "comments": 0,
+      "collects": 0
+    },
+    {
+      "slug": "browser-control",
       "title": "Claude Code Chrome 扩展实战：--chrome 启动、登录态复用与 6 类报错速查",
       "url": "https://juejin.cn/post/7721019134923161615",
       "date": "2026-12-21 09:43",
       "impressions": 4,
-      "views": 13,
+      "views": 28,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -4905,8 +5071,8 @@
       "title": "Claude Code VS Code 扩展实战：内联 Diff、@引用与 13 项配置速查",
       "url": "https://juejin.cn/post/7720933354451910696",
       "date": "2026-12-20 21:44",
-      "impressions": 15,
-      "views": 24,
+      "impressions": 17,
+      "views": 41,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -4915,8 +5081,8 @@
       "title": "Claude Code Desktop 实战：可视化 Diff、Preview 与并行会话速查",
       "url": "https://juejin.cn/post/7720906105161744384",
       "date": "2026-12-20 18:43",
-      "impressions": 12,
-      "views": 17,
+      "impressions": 21,
+      "views": 24,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -4926,8 +5092,8 @@
       "title": "Claude Code settings.json 全解：5 层作用域、权限沙箱与企业策略速查",
       "url": "https://juejin.cn/post/7720842651529166882",
       "date": "2026-12-20 15:40",
-      "impressions": 18,
-      "views": 20,
+      "impressions": 24,
+      "views": 25,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -4936,8 +5102,8 @@
       "title": "Claude Code MCP 实战全解：HTTP/Stdio 传输、.mcp.json 与工具搜索速查",
       "url": "https://juejin.cn/post/7720699515729346594",
       "date": "2026-12-20 12:43",
-      "impressions": 14,
-      "views": 12,
+      "impressions": 16,
+      "views": 21,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -4946,8 +5112,8 @@
       "title": "Claude Code Subagents 全解：独立上下文、memory 记忆与工具权限配置速查",
       "url": "https://juejin.cn/post/7720813617649696803",
       "date": "2026-12-20 09:41",
-      "impressions": 8,
-      "views": 28,
+      "impressions": 10,
+      "views": 47,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -4956,8 +5122,8 @@
       "title": "Claude Code Hooks 全解：26 种事件、exit 2 拦截与配置速查",
       "url": "https://juejin.cn/post/7720654631596081187",
       "date": "2026-12-19 21:45",
-      "impressions": 5,
-      "views": 47,
+      "impressions": 8,
+      "views": 60,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -4966,8 +5132,8 @@
       "title": "Claude Code Skills 全解：SKILL.md、动态注入与 context:fork 速查",
       "url": "https://juejin.cn/post/7720539453065134115",
       "date": "2026-12-19 18:46",
-      "impressions": 12,
-      "views": 34,
+      "impressions": 17,
+      "views": 48,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -4976,8 +5142,8 @@
       "title": "Claude Code 记忆系统全解：CLAUDE.md 200 行上限、rules 拆分与排坑速查",
       "url": "https://juejin.cn/post/7720565597179904034",
       "date": "2026-12-19 15:44",
-      "impressions": 12,
-      "views": 35,
+      "impressions": 16,
+      "views": 49,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -4986,8 +5152,8 @@
       "title": "Claude Code Plan Mode + Worktree 实战：17 种高频工作流与 CI 管道速查",
       "url": "https://juejin.cn/post/7720539453064216611",
       "date": "2026-12-19 12:47",
-      "impressions": 10,
-      "views": 35,
+      "impressions": 14,
+      "views": 55,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -4996,8 +5162,8 @@
       "title": "Claude Code /clear 防失忆：CLAUDE.md、Skills 与 5 大避坑速查",
       "url": "https://juejin.cn/post/7720476973433356328",
       "date": "2026-12-19 09:40",
-      "impressions": 20,
-      "views": 32,
+      "impressions": 31,
+      "views": 41,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5006,8 +5172,8 @@
       "title": "Claude Code /compact 防 thrashing 报错：代理循环、会话分叉与权限速查",
       "url": "https://juejin.cn/post/7720444547286106127",
       "date": "2026-12-18 21:41",
-      "impressions": 13,
-      "views": 32,
+      "impressions": 18,
+      "views": 43,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5017,8 +5183,8 @@
       "title": "Claude Code 弃用 npm 迁移：原生安装快 2-3 倍、stable 渠道与回滚速查",
       "url": "https://juejin.cn/post/7720476973432078376",
       "date": "2026-12-18 18:44",
-      "impressions": 17,
-      "views": 66,
+      "impressions": 19,
+      "views": 83,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5027,8 +5193,8 @@
       "title": "Claude Code 快速开始：3 种安装、6 个高频命令与 Connection refused 避坑",
       "url": "https://juejin.cn/post/7720312377870549026",
       "date": "2026-12-18 15:41",
-      "impressions": 17,
-      "views": 36,
+      "impressions": 24,
+      "views": 42,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5038,8 +5204,8 @@
       "title": "Claude Code 官方概述精读：5 大环境选型、安装避坑与权限模板",
       "url": "https://juejin.cn/post/7720188244269531136",
       "date": "2026-12-18 12:47",
-      "impressions": 16,
-      "views": 52,
+      "impressions": 23,
+      "views": 69,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5048,8 +5214,8 @@
       "title": "Claude Code 改代码能直接合吗？60/30/10 红黄绿灯分级与 CLAUDE.md 模板",
       "url": "https://juejin.cn/post/7720135306117726223",
       "date": "2026-12-18 09:40",
-      "impressions": 7,
-      "views": 23,
+      "impressions": 9,
+      "views": 31,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5059,8 +5225,8 @@
       "title": "Antigravity /schedule 与 sidecar.json：CRON_TZ 与预授权避坑",
       "url": "https://juejin.cn/post/7720087762707660835",
       "date": "2026-12-17 21:49",
-      "impressions": 12,
-      "views": 14,
+      "impressions": 13,
+      "views": 25,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5070,8 +5236,8 @@
       "title": "agy acp 与 Antigravity IDE 实战：VS Code 接入与 /browser 验收",
       "url": "https://juejin.cn/post/7720093764677189632",
       "date": "2026-12-17 18:45",
-      "impressions": 18,
-      "views": 32,
+      "impressions": 20,
+      "views": 43,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5080,8 +5246,8 @@
       "title": "Antigravity 2.0 与 agy 远程控制实战：5 项权限覆盖与 systemd 排错",
       "url": "https://juejin.cn/post/7719865531159953443",
       "date": "2026-12-17 15:47",
-      "impressions": 24,
-      "views": 86,
+      "impressions": 33,
+      "views": 106,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5090,8 +5256,8 @@
       "title": "Claude Code 搭 Go+Gin 后端：1 小时跑通 CRUD 与 JWT（提效 76% 避坑清单）",
       "url": "https://juejin.cn/post/7719830686186258447",
       "date": "2026-12-17 12:43",
-      "impressions": 11,
-      "views": 32,
+      "impressions": 14,
+      "views": 37,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5101,8 +5267,8 @@
       "title": "Antigravity Python SDK 实战：流式审计与 Claude Code 零残留迁移",
       "url": "https://juejin.cn/post/7719779943512997928",
       "date": "2026-12-17 09:41",
-      "impressions": 25,
-      "views": 26,
+      "impressions": 30,
+      "views": 45,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5112,8 +5278,8 @@
       "title": "Antigravity 终端沙盒 5 大报错排坑：Deny>Ask>Allow 权限引擎与企业治理",
       "url": "https://juejin.cn/post/7719776017950244898",
       "date": "2026-12-16 21:41",
-      "impressions": 12,
-      "views": 29,
+      "impressions": 14,
+      "views": 36,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5123,7 +5289,7 @@
       "url": "https://juejin.cn/post/7719715292876554274",
       "date": "2026-12-16 18:39",
       "impressions": 9,
-      "views": 49,
+      "views": 59,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5132,8 +5298,8 @@
       "title": "AGENTS.md 越写越慢？OpenAI/Anthropic/Vercel 避坑与成本实录",
       "url": "https://juejin.cn/post/7719706771900071936",
       "date": "2026-12-16 15:38",
-      "impressions": 22,
-      "views": 47,
+      "impressions": 27,
+      "views": 59,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5143,7 +5309,7 @@
       "url": "https://juejin.cn/post/7719467001668272163",
       "date": "2026-12-16 12:42",
       "impressions": 6,
-      "views": 26,
+      "views": 31,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5153,8 +5319,8 @@
       "title": "Claude Code/Codex/Cursor 并行实战：Worktree 隔离、6 步交接与 SDK 速查",
       "url": "https://juejin.cn/post/7719360294460719119",
       "date": "2026-12-16 09:47",
-      "impressions": 27,
-      "views": 54,
+      "impressions": 29,
+      "views": 70,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5164,8 +5330,8 @@
       "title": "Ubuntu Fcitx5 中文输入法排坑速查：Chrome、VS Code、Qt5 打不出中文全解",
       "url": "https://juejin.cn/post/7719335441979752488",
       "date": "2026-12-15 21:38",
-      "impressions": 15,
-      "views": 48,
+      "impressions": 19,
+      "views": 58,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5175,8 +5341,8 @@
       "title": "Claude Code 200 行 CLAUDE.md、Hooks 拦截与 6 大工具决策树实战",
       "url": "https://juejin.cn/post/7719329245604839464",
       "date": "2026-12-15 18:39",
-      "impressions": 29,
-      "views": 80,
+      "impressions": 36,
+      "views": 97,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5186,8 +5352,8 @@
       "title": "Claude Code 日常 SOP：3 步开工、检查点 git diff 与 L1-L4 Hook 拦截",
       "url": "https://juejin.cn/post/7719206523842789411",
       "date": "2026-12-15 15:37",
-      "impressions": 16,
-      "views": 35,
+      "impressions": 18,
+      "views": 38,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5198,7 +5364,7 @@
       "url": "https://juejin.cn/post/7719155516651552803",
       "date": "2026-12-15 13:15",
       "impressions": 24,
-      "views": 59,
+      "views": 73,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5209,7 +5375,7 @@
       "url": "https://juejin.cn/post/7719060235750965248",
       "date": "2026-12-15 09:38",
       "impressions": 10,
-      "views": 54,
+      "views": 65,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5219,8 +5385,8 @@
       "title": "Claude Code 6 类高频翻车避坑：rm -rf 拦截 Hook、防 429 与救急速查表",
       "url": "https://juejin.cn/post/7718999476400734208",
       "date": "2026-12-14 21:39",
-      "impressions": 12,
-      "views": 48,
+      "impressions": 15,
+      "views": 57,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5230,8 +5396,8 @@
       "title": "Claude Code 写博客实战：15分钟上线，Hooks防404+Subagent重写27篇",
       "url": "https://juejin.cn/post/7718989191179108352",
       "date": "2026-12-14 18:38",
-      "impressions": 10,
-      "views": 55,
+      "impressions": 15,
+      "views": 63,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5242,7 +5408,7 @@
       "url": "https://juejin.cn/post/7718798343502594048",
       "date": "2026-12-14 15:38",
       "impressions": 9,
-      "views": 23,
+      "views": 25,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5252,8 +5418,8 @@
       "title": "Claude Code Subagent 并行重写 20 篇博客：避开 429 限流提效 4 倍实战",
       "url": "https://juejin.cn/post/7718772103038779426",
       "date": "2026-12-14 12:38",
-      "impressions": 17,
-      "views": 44,
+      "impressions": 19,
+      "views": 53,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5263,8 +5429,8 @@
       "title": "Claude Code Hooks 4脚本实战：拦截 Agent 滥用、自动格式化与构建门禁",
       "url": "https://juejin.cn/post/7718607495048724515",
       "date": "2026-12-14 09:58",
-      "impressions": 25,
-      "views": 37,
+      "impressions": 30,
+      "views": 41,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5274,8 +5440,8 @@
       "title": "Claude Code Hooks 实战：Stop 事件自动发桌面/飞书通知脚本与 5 大避坑",
       "url": "https://juejin.cn/post/7717572795619672079",
       "date": "2026-12-11 12:40",
-      "impressions": 23,
-      "views": 69,
+      "impressions": 26,
+      "views": 73,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5285,8 +5451,8 @@
       "title": "Claude Code CLI 8 大场景速查：-p 脚本、CI/CD 兜底与 Worktree 并行模板",
       "url": "https://juejin.cn/post/7717591823287894051",
       "date": "2026-12-11 09:37",
-      "impressions": 21,
-      "views": 86,
+      "impressions": 22,
+      "views": 95,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5297,7 +5463,7 @@
       "url": "https://juejin.cn/post/7717510365617864739",
       "date": "2026-12-10 21:42",
       "impressions": 38,
-      "views": 39,
+      "views": 43,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5307,8 +5473,8 @@
       "title": "Claude Code/Codex 最小护栏搭建：AGENTS.md、bwrap 沙箱与 Hooks 实战",
       "url": "https://juejin.cn/post/7717557579811586082",
       "date": "2026-12-10 20:23",
-      "impressions": 63,
-      "views": 53,
+      "impressions": 67,
+      "views": 59,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5318,8 +5484,8 @@
       "title": "Claude Code/Codex 实战目录：Agent Harness 搭建、并行、Evals 与避坑全指南",
       "url": "https://juejin.cn/post/7717510365617602595",
       "date": "2026-12-10 20:22",
-      "impressions": 45,
-      "views": 106,
+      "impressions": 50,
+      "views": 144,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5329,8 +5495,8 @@
       "title": "Claude Code 跑通 6 小时编码任务：Agent Harness 六大组件与避坑清单",
       "url": "https://juejin.cn/post/7717510365617192995",
       "date": "2026-12-10 18:41",
-      "impressions": 35,
-      "views": 127,
+      "impressions": 44,
+      "views": 145,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5340,8 +5506,8 @@
       "title": "Ubuntu 22.04 GNOME 桌面环境实战配置：动画加速、14 款高频扩展、gsettings 与一键备份还原",
       "url": "https://juejin.cn/post/7717300967260766243",
       "date": "2026-12-10 15:40",
-      "impressions": 16,
-      "views": 34,
+      "impressions": 17,
+      "views": 36,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5352,7 +5518,7 @@
       "url": "https://juejin.cn/post/7717300967260749859",
       "date": "2026-12-10 15:38",
       "impressions": 15,
-      "views": 33,
+      "views": 36,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5362,8 +5528,8 @@
       "title": "Ubuntu GRUB 黑屏排坑与 GDM 无损美化：Plymouth/锁屏闭环与回滚",
       "url": "https://juejin.cn/post/7717231439486648335",
       "date": "2026-12-10 12:38",
-      "impressions": 26,
-      "views": 46,
+      "impressions": 29,
+      "views": 49,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5373,7 +5539,7 @@
       "title": "Ubuntu 免 sudo 配置 eza/bat/btop、qt5ct 与 Chrome 暗色统一实战",
       "url": "https://juejin.cn/post/7717159951819440143",
       "date": "2026-12-09 18:42",
-      "impressions": 26,
+      "impressions": 27,
       "views": 25,
       "likes": 0,
       "comments": 0,
@@ -5385,7 +5551,7 @@
       "url": "https://juejin.cn/post/7717137027950624768",
       "date": "2026-12-09 16:27",
       "impressions": 25,
-      "views": 29,
+      "views": 31,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5396,7 +5562,7 @@
       "url": "https://juejin.cn/post/7717137027950575616",
       "date": "2026-12-09 16:25",
       "impressions": 28,
-      "views": 36,
+      "views": 41,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5406,8 +5572,8 @@
       "title": "Ubuntu fontconfig 失效与 fcitx5 排坑：三字体与 Chrome Ctrl+C 修复",
       "url": "https://juejin.cn/post/7717112526924054563",
       "date": "2026-12-09 15:42",
-      "impressions": 23,
-      "views": 49,
+      "impressions": 24,
+      "views": 54,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5417,8 +5583,8 @@
       "title": "多终端并行跑 Google Antigravity（agy CLI）总撞车？我把零依赖防冲突套件开源了",
       "url": "https://juejin.cn/post/7717120431111176192",
       "date": "2026-12-09 15:16",
-      "impressions": 38,
-      "views": 54,
+      "impressions": 40,
+      "views": 55,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5429,7 +5595,7 @@
       "url": "https://juejin.cn/post/7716940570921353251",
       "date": "2026-12-09 12:40",
       "impressions": 20,
-      "views": 48,
+      "views": 50,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5439,8 +5605,8 @@
       "title": "一套规范驱动双工具：AGENTS.md、Skills 与 MCP 跨工具复用架构",
       "url": "https://juejin.cn/post/7716813283810689024",
       "date": "2026-12-09 09:42",
-      "impressions": 50,
-      "views": 65,
+      "impressions": 52,
+      "views": 96,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5450,8 +5616,8 @@
       "title": "Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查",
       "url": "https://juejin.cn/post/7716732354774056975",
       "date": "2026-12-08 21:41",
-      "impressions": 98,
-      "views": 92,
+      "impressions": 103,
+      "views": 103,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5461,8 +5627,8 @@
       "title": "Google Antigravity（AGY）实战 FAQ：安装、/fork 与浏览器扩展避坑速查",
       "url": "https://juejin.cn/post/7716855622969016335",
       "date": "2026-12-08 18:40",
-      "impressions": 162,
-      "views": 74,
+      "impressions": 182,
+      "views": 79,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5472,8 +5638,8 @@
       "title": "Google Antigravity（AGY）vs Claude Code 实战选型与双工具协作指南",
       "url": "https://juejin.cn/post/7716736054165930018",
       "date": "2026-12-08 15:43",
-      "impressions": 73,
-      "views": 170,
+      "impressions": 81,
+      "views": 188,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5483,8 +5649,8 @@
       "title": "Antigravity 多 Agent 编排：Subagents、/swarm 与 Workflows",
       "url": "https://juejin.cn/post/7716488543509938216",
       "date": "2026-12-08 12:40",
-      "impressions": 27,
-      "views": 86,
+      "impressions": 28,
+      "views": 121,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5494,8 +5660,8 @@
       "title": "Antigravity 插件实战：plugin.json、Marketplace 与团队共享",
       "url": "https://juejin.cn/post/7716511949892993059",
       "date": "2026-12-08 09:40",
-      "impressions": 35,
-      "views": 45,
+      "impressions": 36,
+      "views": 48,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5505,8 +5671,8 @@
       "title": "Google Antigravity MCP 与 MCP Apps：工具接入、懒加载与 ui:// 界面",
       "url": "https://juejin.cn/post/7716496227806576675",
       "date": "2026-12-07 21:50",
-      "impressions": 56,
-      "views": 59,
+      "impressions": 60,
+      "views": 60,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5517,7 +5683,7 @@
       "url": "https://juejin.cn/post/7716494925198098467",
       "date": "2026-12-07 18:45",
       "impressions": 31,
-      "views": 48,
+      "views": 63,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5527,8 +5693,8 @@
       "title": "Google Antigravity Skills：SKILL.md 渐进加载与自定义流程包",
       "url": "https://juejin.cn/post/7716422467376480271",
       "date": "2026-12-07 15:43",
-      "impressions": 40,
-      "views": 50,
+      "impressions": 41,
+      "views": 55,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5538,8 +5704,8 @@
       "title": "AGY Rules：AGENTS.md / GEMINI.md 分层发现与上下文预算",
       "url": "https://juejin.cn/post/7715745958068338722",
       "date": "2026-12-07 09:41",
-      "impressions": 97,
-      "views": 63,
+      "impressions": 103,
+      "views": 68,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5549,8 +5715,8 @@
       "title": "AGY 核心工作流命令：/plan、/learn、/goal、/grill-me 与 /boost",
       "url": "https://juejin.cn/post/7715764755037798400",
       "date": "2026-12-06 21:44",
-      "impressions": 26,
-      "views": 44,
+      "impressions": 36,
+      "views": 45,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5560,8 +5726,8 @@
       "title": "Antigravity 模型选择、Thinking Levels 与上下文 Token 管理",
       "url": "https://juejin.cn/post/7715514055365525539",
       "date": "2026-12-06 18:43",
-      "impressions": 4066,
-      "views": 173,
+      "impressions": 4075,
+      "views": 182,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5572,7 +5738,7 @@
       "url": "https://juejin.cn/post/7715492239976529955",
       "date": "2026-12-06 15:42",
       "impressions": 31,
-      "views": 141,
+      "views": 153,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5582,8 +5748,8 @@
       "title": "上手 Google Antigravity（AGY）：四个入口、目录结构与核心机制",
       "url": "https://juejin.cn/post/7715617015919263779",
       "date": "2026-12-06 12:45",
-      "impressions": 109,
-      "views": 79,
+      "impressions": 122,
+      "views": 89,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5593,8 +5759,8 @@
       "title": "从单机配置到跨机工程化：项目级极速门禁、三插件拆分与按需启停实战",
       "url": "https://juejin.cn/post/7715514055364149283",
       "date": "2026-12-06 09:42",
-      "impressions": 5956,
-      "views": 335,
+      "impressions": 5998,
+      "views": 338,
       "likes": 0,
       "comments": 0,
       "collects": 1
@@ -5604,8 +5770,8 @@
       "title": "多会话并行控 Chrome 不打架：标签归属隔离、桌面输入互斥与第六色状态灯实战",
       "url": "https://juejin.cn/post/7715391159489839104",
       "date": "2026-12-05 21:40",
-      "impressions": 5218,
-      "views": 377,
+      "impressions": 5293,
+      "views": 382,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5615,8 +5781,8 @@
       "title": "本机 AGY 环境备份、跨平台改造与新机一键初始化实战",
       "url": "https://juejin.cn/post/7715391159489478656",
       "date": "2026-12-05 18:39",
-      "impressions": 4514,
-      "views": 344,
+      "impressions": 4548,
+      "views": 347,
       "likes": 0,
       "comments": 0,
       "collects": 1
@@ -5626,8 +5792,8 @@
       "title": "项目级 .agent/ 隔离、双协议 Hooks 与只读 DB/Redis 插件实战",
       "url": "https://juejin.cn/post/7715394391153885224",
       "date": "2026-12-05 15:40",
-      "impressions": 4354,
-      "views": 332,
+      "impressions": 4384,
+      "views": 334,
       "likes": 1,
       "comments": 0,
       "collects": 0
@@ -5637,8 +5803,8 @@
       "title": "MCP 懒加载代理与 Chrome 会话标签组：按需拉起浏览器、容器与标签归组实战",
       "url": "https://juejin.cn/post/7715390924097208335",
       "date": "2026-12-05 09:40",
-      "impressions": 3469,
-      "views": 316,
+      "impressions": 3495,
+      "views": 319,
       "likes": 1,
       "comments": 0,
       "collects": 0
@@ -5648,8 +5814,8 @@
       "title": "改造 agy 启动体验：agyr 启动器、目录级会话隔离与终端五色通知",
       "url": "https://juejin.cn/post/7715391200488505344",
       "date": "2026-12-04 21:48",
-      "impressions": 1852,
-      "views": 316,
+      "impressions": 1885,
+      "views": 319,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5659,8 +5825,8 @@
       "title": "Ubuntu 开发软件全链路美化：VS Code/Cursor/tmux/delta/fzf 实战",
       "url": "https://juejin.cn/post/7715390951086522403",
       "date": "2026-12-04 18:43",
-      "impressions": 2155,
-      "views": 291,
+      "impressions": 2349,
+      "views": 299,
       "likes": 1,
       "comments": 0,
       "collects": 0
@@ -5671,7 +5837,7 @@
       "url": "https://juejin.cn/post/7715005714276794383",
       "date": "2026-12-04 15:45",
       "impressions": 22,
-      "views": 56,
+      "views": 57,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5681,8 +5847,8 @@
       "title": "Ubuntu 22.04/24.04 开发工作站搭建实战目录：暗色毛玻璃美化与全栈工具对齐（8篇）",
       "url": "https://juejin.cn/post/7715045210590117903",
       "date": "2026-12-04 12:42",
-      "impressions": 40,
-      "views": 44,
+      "impressions": 42,
+      "views": 47,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5692,8 +5858,8 @@
       "title": "Claude Code 从入门到上手（32篇完结目录）：核心实践 + 4篇实战 + 27篇官方文档精读",
       "url": "https://juejin.cn/post/7714978879199232034",
       "date": "2026-12-04 09:56",
-      "impressions": 74,
-      "views": 118,
+      "impressions": 82,
+      "views": 126,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5703,8 +5869,8 @@
       "title": "Claude Code 10 篇实战进阶目录：避坑、CLAUDE.md、状态栏与 Hooks",
       "url": "https://juejin.cn/post/7714711609306578978",
       "date": "2026-12-03 12:41",
-      "impressions": 53,
-      "views": 79,
+      "impressions": 55,
+      "views": 86,
       "likes": 0,
       "comments": 0,
       "collects": 0
@@ -5714,7 +5880,7 @@
       "title": "Google Antigravity（AGY）15 篇实战目录：CLI/Hooks/MCP 与迁移",
       "url": "https://juejin.cn/post/7714602890698571810",
       "date": "2026-12-03 09:42",
-      "impressions": 83,
+      "impressions": 91,
       "views": 49,
       "likes": 0,
       "comments": 0,
@@ -5725,7 +5891,7 @@
       "title": "Google Antigravity 工程化实战（6 篇）：MCP 懒加载、Chrome 隔离与极速门禁",
       "url": "https://juejin.cn/post/7714536746366304296",
       "date": "2026-12-02 21:55",
-      "impressions": 70,
+      "impressions": 71,
       "views": 54,
       "likes": 0,
       "comments": 0,
@@ -5733,6 +5899,38 @@
     }
   ],
   "cnblogs": [
+    {
+      "slug": "claude-code-hooks-guard-workflow",
+      "title": "用 Hooks 保卫你的 Claude Code 工作流",
+      "url": "https://www.cnblogs.com/hippo0913/p/24058560",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "adv-06-stop-hook-quality-gate-and-three-plugin-architecture",
+      "title": "从单机配置到跨机工程化：项目级极速门禁、三插件拆分与按需启停实战",
+      "url": "https://www.cnblogs.com/hippo0913/p/24051768",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "adv-05-multi-session-chrome-guard-and-orange-ui-state",
+      "title": "多会话并行控 Chrome 不打架：标签归属隔离、桌面输入互斥与第六色状态灯实战",
+      "url": "https://www.cnblogs.com/hippo0913/p/24048407",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "adv-03-project-agent-isolation-hooks-and-readonly-mcp",
+      "title": "项目级 .agent/ 隔离、双协议 Hooks 与只读 DB/Redis 插件实战",
+      "url": "https://www.cnblogs.com/hippo0913/p/24043145",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
     {
       "slug": "adv-02-mcp-lazy-proxy-and-chrome-tab-group",
       "title": "MCP 懒加载代理与 Chrome 会话标签组：按需拉起浏览器、容器与标签归组实战",
@@ -5999,11 +6197,11 @@
     }
   ],
   "cloudSources": {
-    "cnblogs": "2026-12-22T09:34:26+08:00",
+    "cnblogs": "2026-12-23T23:08:42+08:00",
     "bing": "2026-12-19T23:13:27+08:00",
     "ga4": "2026-12-19T23:13:27+08:00",
     "gsc": "2026-12-19T23:13:27+08:00",
-    "yandex": "2026-12-22T09:34:26+08:00"
+    "yandex": "2026-12-23T23:08:42+08:00"
   },
   "naver": {
     "connected": true,
@@ -6023,16 +6221,11 @@
     "apiConnected": true,
     "hostLoaded": true,
     "hostId": "https:hippo0913.com:443",
-    "updatedAt": "2026-12-22T09:34:31+08:00",
+    "updatedAt": "2026-12-23T23:08:49+08:00",
     "excludedPages": 0,
     "sqi": 0,
     "avgPosition": null,
     "dates": [
-      {
-        "date": "2026-11-24",
-        "impressions": 0,
-        "clicks": 0
-      },
       {
         "date": "2026-11-25",
         "impressions": 0,
@@ -6167,6 +6360,11 @@
         "date": "2026-12-21",
         "impressions": 0,
         "clicks": 0
+      },
+      {
+        "date": "2026-12-22",
+        "impressions": 0,
+        "clicks": 0
       }
     ]
   },
@@ -6221,8 +6419,8 @@
     ]
   },
   "localSources": {
-    "zhihu": "2026-12-22T09:34:26+08:00",
-    "juejin": "2026-12-22T09:34:26+08:00",
+    "zhihu": "2026-12-23T23:08:42+08:00",
+    "juejin": "2026-12-23T23:08:42+08:00",
     "ithome": "2026-12-16T10:38:06+08:00",
     "baidu": "2026-12-16T10:38:06+08:00",
     "naver": null
