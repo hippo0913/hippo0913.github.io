@@ -43,6 +43,6 @@
     "hexo-wordcount": "^6.0.1"
   },
   "devDependencies": {
-    "@larksuiteoapi/node-sdk": "^1.77.0"
+    "@larksuiteoapi/node-sdk": "^1.78.0"
   }
 }
