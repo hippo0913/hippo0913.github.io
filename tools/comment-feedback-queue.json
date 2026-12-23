@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T14:27:00.000Z",
+  "updatedAt": "2026-12-23T04:35:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -150,7 +150,9 @@
       "author": "ayushdhanani369",
       "createdAt": "2026-12-22T14:17:00Z",
       "body": "That is the cleaner split. A blocked stdin.readline() should not turn a clean stop into a stale lock. Let release_all_mine() run on the way out. Keep the os.kill(pid, 0) prune for the hard crash case. I would keep the handler small, though. It should release what this process owns and nothing else.",
-      "status": "pending"
+      "status": "skipped",
+      "skippedAt": "2026-12-23T04:35:00.000Z",
+      "skipReason": "thread_cap_reached: 同一篇文章 (devto:5294393) 下已与 ayushdhanani369 来回追评 2 次 (40h1j, 40nak)，且本条为收尾赞同、无新问题或 Bug，按红线停止追评"
     }
   ]
 }
