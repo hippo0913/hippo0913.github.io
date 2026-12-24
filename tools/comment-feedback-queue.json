@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T04:35:00.000Z",
+  "updatedAt": "2026-12-24T02:28:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -153,6 +153,26 @@
       "status": "skipped",
       "skippedAt": "2026-12-23T04:35:00.000Z",
       "skipReason": "thread_cap_reached: 同一篇文章 (devto:5294393) 下已与 ayushdhanani369 来回追评 2 次 (40h1j, 40nak)，且本条为收尾赞同、无新问题或 Bug，按红线停止追评"
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5329104:418d3",
+      "articleTitle": "Google Antigravity (AGY) Guide: agy CLI, Rules & MCP",
+      "commentUrl": "https://dev.to/hippo0913/google-antigravity-agy-guide-agy-cli-rules-mcp-2m62#comment-418d3",
+      "author": "boymep",
+      "createdAt": "2026-12-23T23:11:35Z",
+      "body": "If you run agy inside VS Code and get tired of editing MCP configs by hand, I made an unofficial VS Code extension \"Agy Code\" with a built-in /mcp panel, multi-tab chat, and session history",
+      "status": "pending"
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5335822:418d6",
+      "articleTitle": "Model Selection, Thinking Levels & Context Token Management",
+      "commentUrl": "https://dev.to/hippo0913/model-selection-thinking-levels-context-token-management-2f41#comment-418d6",
+      "author": "boymep",
+      "createdAt": "2026-12-23T23:12:13Z",
+      "body": "Nice breakdown. If you use agy in VS Code, I built a small extension \"Agy Code\" with a quick /models picker for model and thinking level plus a /usage panel and sidebar bar for 5h/weekly quota",
+      "status": "pending"
     }
   ]
 }
