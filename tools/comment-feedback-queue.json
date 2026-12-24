@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T02:28:00.000Z",
+  "updatedAt": "2026-12-24T13:36:49.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -162,7 +162,9 @@
       "author": "boymep",
       "createdAt": "2026-12-23T23:11:35Z",
       "body": "If you run agy inside VS Code and get tired of editing MCP configs by hand, I made an unofficial VS Code extension \"Agy Code\" with a built-in /mcp panel, multi-tab chat, and session history",
-      "status": "pending"
+      "status": "skipped",
+      "skippedAt": "2026-12-24T13:36:49.000Z",
+      "skipReason": "duplicate_self_promo: 同一作者 boymep 在 38 秒内跨两篇 AGY 文章连续推广同一款非官方 VS Code 扩展 Agy Code，已在 418d6 简短回应，本条不重复回复"
     },
     {
       "platform": "devto",
@@ -172,7 +174,9 @@
       "author": "boymep",
       "createdAt": "2026-12-23T23:12:13Z",
       "body": "Nice breakdown. If you use agy in VS Code, I built a small extension \"Agy Code\" with a quick /models picker for model and thinking level plus a /usage panel and sidebar bar for 5h/weekly quota",
-      "status": "pending"
+      "status": "replied",
+      "repliedAt": "2026-12-24T13:36:49.000Z",
+      "replyUrl": "https://dev.to/hippo0913/comment/41bk7"
     }
   ]
 }
