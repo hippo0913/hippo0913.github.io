@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T14:28:30.000Z",
+  "updatedAt": "2026-12-24T20:28:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -186,6 +186,16 @@
       "author": "boymep",
       "createdAt": "2026-12-24T13:49:03Z",
       "body": "It wraps agy acp --stdio under the hood so each tab runs an independent ACP session, and reads local state for the sidebar and passive 5h/7d quota bars without burning a prompt. Makes staying in regular VS Code feel way smoother than the desktop app imo",
+      "status": "pending"
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5349225:41dcd",
+      "articleTitle": "Skills: SKILL.md Progressive Disclosure & Custom Runbooks",
+      "commentUrl": "https://dev.to/hippo0913/skills-skillmd-progressive-disclosure-custom-runbooks-10pd#comment-41dcd",
+      "author": "nark3d",
+      "createdAt": "2026-12-24T20:25:15Z",
+      "body": "Splitting the SOPs out of AGENTS.md makes sense, but the \"when NOT to use\" clause in the description feels like the part people will skip and regret.",
       "status": "pending"
     }
   ]
