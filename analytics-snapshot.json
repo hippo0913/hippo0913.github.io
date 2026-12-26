@@ -1,11 +1,11 @@
 {
-  "capturedAt": "2026-12-25T23:13:27+08:00",
-  "periodLabel": "2026-11-27 ~ 2026-12-24",
+  "capturedAt": "2026-12-26T23:13:28+08:00",
+  "periodLabel": "2026-11-28 ~ 2026-12-25",
   "gsc": {
-    "period": "2026-11-26 ~ 2026-12-23",
+    "period": "2026-11-27 ~ 2026-12-24",
     "indexedPages": 669,
     "totalClicks": 9,
-    "totalImpressions": 1145,
+    "totalImpressions": 1146,
     "avgCtr": 0.8,
     "avgPosition": 17.5,
     "queries": [
@@ -1372,9 +1372,9 @@
       {
         "url": "https://hippo0913.com/en/2026/12/10/linux-tools/ubuntu-gnome/08-fcitx5-chinese-ime-troubleshooting-cheatsheet/",
         "clicks": 0,
-        "impressions": 20,
+        "impressions": 21,
         "ctr": 0,
-        "position": 5.6
+        "position": 6.1
       },
       {
         "url": "https://hippo0913.com/en/about/",
@@ -2648,7 +2648,7 @@
       {
         "country": "美国",
         "clicks": 1,
-        "impressions": 240,
+        "impressions": 241,
         "ctr": 0.4,
         "position": 11.2
       },
@@ -2958,7 +2958,7 @@
       {
         "device": "桌面",
         "clicks": 8,
-        "impressions": 773,
+        "impressions": 774,
         "ctr": 1,
         "position": 11.5
       },
@@ -3145,6 +3145,13 @@
         "impressions": 1,
         "ctr": 0,
         "position": 9
+      },
+      {
+        "date": "2026-12-24",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 16
       }
     ]
   },
@@ -3158,16 +3165,28 @@
     "sitemapsDiscoveredUrls": 849,
     "indexNowUrls": 701,
     "urlSubmissionCount": 16,
-    "impressions": 768,
+    "impressions": 803,
     "clicks": 5,
-    "avgCtr": 0.7,
-    "avgPosition": 7,
+    "avgCtr": 0.6,
+    "avgPosition": 7.4,
     "queries": [
       {
         "query": "antigravity 2.0",
         "clicks": 0,
         "impressions": 38,
         "avgPosition": 7.8
+      },
+      {
+        "query": "antigravity 2.0 desktop app",
+        "clicks": 0,
+        "impressions": 7,
+        "avgPosition": 6.7
+      },
+      {
+        "query": "agy 远程",
+        "clicks": 0,
+        "impressions": 6,
+        "avgPosition": 8.7
       },
       {
         "query": "agy antigravity",
@@ -3188,10 +3207,22 @@
         "avgPosition": 6
       },
       {
-        "query": "antigravity 2.0 desktop app",
+        "query": "curl -fssl https://antigravity.google/cli/install.sh | bash",
         "clicks": 0,
-        "impressions": 3,
-        "avgPosition": 5
+        "impressions": 4,
+        "avgPosition": 7
+      },
+      {
+        "query": "antigravity 2.0 桌面端",
+        "clicks": 0,
+        "impressions": 4,
+        "avgPosition": 8.8
+      },
+      {
+        "query": "agy 的模型使用等级",
+        "clicks": 0,
+        "impressions": 4,
+        "avgPosition": 7
       },
       {
         "query": "what is rag anthropic research",
@@ -3212,34 +3243,10 @@
         "avgPosition": 6.7
       },
       {
-        "query": "agy antigravity.us com",
-        "clicks": 0,
-        "impressions": 3,
-        "avgPosition": 8
-      },
-      {
-        "query": "agy install",
-        "clicks": 0,
-        "impressions": 3,
-        "avgPosition": 6
-      },
-      {
-        "query": "antigravity 2.0 桌面端",
-        "clicks": 0,
-        "impressions": 3,
-        "avgPosition": 9
-      },
-      {
         "query": "google antigravity 2.0 desktop",
         "clicks": 0,
         "impressions": 3,
         "avgPosition": 9
-      },
-      {
-        "query": "curl -fssl https://antigravity.google/cli/install.sh | bash",
-        "clicks": 0,
-        "impressions": 3,
-        "avgPosition": 7
       },
       {
         "query": "agy remote control",
@@ -3248,14 +3255,32 @@
         "avgPosition": 9
       },
       {
-        "query": "antigravity remote desktop control ?",
-        "clicks": 1,
-        "impressions": 2,
-        "avgPosition": 4
+        "query": "agy install",
+        "clicks": 0,
+        "impressions": 3,
+        "avgPosition": 6
       },
       {
-        "query": "google agy sup",
+        "query": "agy antigravity.us com",
         "clicks": 0,
+        "impressions": 3,
+        "avgPosition": 8
+      },
+      {
+        "query": "what is fork in antigravity",
+        "clicks": 0,
+        "impressions": 3,
+        "avgPosition": 9
+      },
+      {
+        "query": "antigravity 定时任务",
+        "clicks": 0,
+        "impressions": 3,
+        "avgPosition": 10
+      },
+      {
+        "query": "antigravity remote desktop control ?",
+        "clicks": 1,
         "impressions": 2,
         "avgPosition": 4
       },
@@ -3264,6 +3289,12 @@
         "clicks": 0,
         "impressions": 2,
         "avgPosition": 10
+      },
+      {
+        "query": "google agy sup",
+        "clicks": 0,
+        "impressions": 2,
+        "avgPosition": 4
       },
       {
         "query": "\"antigravity.google/\" background mcp \"always\" runastask agy _meta background config",
@@ -3278,16 +3309,10 @@
         "avgPosition": 3
       },
       {
-        "query": "model \"xxx\" isn't recognized · context assumed to be 1m tokens · update claude code, or see https://code.claude.com/docs/en/model-config",
+        "query": "agy linux remote",
         "clicks": 0,
         "impressions": 2,
-        "avgPosition": 7
-      },
-      {
-        "query": "google antigravity vs cluade desktop",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 7
+        "avgPosition": 10
       },
       {
         "query": "natuals glass theme file manger for ubuntu 24 lts",
@@ -3296,10 +3321,16 @@
         "avgPosition": 1
       },
       {
-        "query": "claude or google antigravity and why",
+        "query": "what does fork do on antigrav",
         "clicks": 0,
         "impressions": 2,
-        "avgPosition": 4
+        "avgPosition": 5
+      },
+      {
+        "query": "gnome-remote-desktop 50.2 粘贴中文变\\u",
+        "clicks": 0,
+        "impressions": 2,
+        "avgPosition": 10
       },
       {
         "query": "labaradas rag",
@@ -3308,40 +3339,16 @@
         "avgPosition": 5
       },
       {
-        "query": "q es rag en ia",
+        "query": "agy 禁用browser",
         "clicks": 0,
         "impressions": 2,
         "avgPosition": 8
       },
       {
-        "query": "mdharness",
+        "query": "antigravity remote for windows",
         "clicks": 0,
         "impressions": 2,
-        "avgPosition": 7
-      },
-      {
-        "query": "neovim へ移行せずに実現：定番 vim 9 + vimplus を非侵襲でモダンなダークすりガラス調エディタに改造する",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 4
-      },
-      {
-        "query": "vimblaze",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 7
-      },
-      {
-        "query": "remote antigravguty",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 10
-      },
-      {
-        "query": "agy cli",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 8
+        "avgPosition": 9
       }
     ],
     "dates": [
@@ -3414,33 +3421,38 @@
         "date": "2026-12-23",
         "clicks": 0,
         "impressions": 33
+      },
+      {
+        "date": "2026-12-24",
+        "clicks": 0,
+        "impressions": 35
       }
     ]
   },
   "ga4": {
-    "period": "过去 28 天（截止 2026-12-24）",
-    "activeUsers": 501,
-    "pageViews": 884,
-    "events": 2985,
-    "sessions": 616,
+    "period": "过去 28 天（截止 2026-12-25）",
+    "activeUsers": 514,
+    "pageViews": 903,
+    "events": 3042,
+    "sessions": 632,
     "sources": [
       {
         "channel": "直接访问 / 书签",
         "sourceMedium": "(direct) / (none)",
-        "sessions": 350,
-        "engagedSessions": 102,
-        "engagementRate": 29.14,
-        "avgDuration": "54秒",
-        "events": 1530
+        "sessions": 358,
+        "engagedSessions": 104,
+        "engagementRate": 29.05,
+        "avgDuration": "53秒",
+        "events": 1559
       },
       {
         "channel": "iT邦幫忙引流",
         "sourceMedium": "ithelp.ithome.com.tw / referral",
-        "sessions": 60,
+        "sessions": 62,
         "engagedSessions": 43,
-        "engagementRate": 71.67,
-        "avgDuration": "6分41秒",
-        "events": 348
+        "engagementRate": 69.35,
+        "avgDuration": "6分28秒",
+        "events": 353
       },
       {
         "channel": "百度搜索",
@@ -3454,20 +3466,20 @@
       {
         "channel": "博客园引流",
         "sourceMedium": "cnblogs / syndication",
-        "sessions": 34,
+        "sessions": 36,
         "engagedSessions": 2,
-        "engagementRate": 5.88,
+        "engagementRate": 5.56,
         "avgDuration": "6秒",
-        "events": 136
+        "events": 143
       },
       {
         "channel": "知乎引流",
         "sourceMedium": "link.zhihu.com / referral",
-        "sessions": 26,
-        "engagedSessions": 15,
-        "engagementRate": 57.69,
-        "avgDuration": "6分27秒",
-        "events": 169
+        "sessions": 27,
+        "engagedSessions": 16,
+        "engagementRate": 59.26,
+        "avgDuration": "6分16秒",
+        "events": 176
       },
       {
         "channel": "掘金引流",
@@ -3490,11 +3502,11 @@
       {
         "channel": "Qiita 引流",
         "sourceMedium": "qiita.com / referral",
-        "sessions": 10,
+        "sessions": 11,
         "engagedSessions": 9,
-        "engagementRate": 90,
-        "avgDuration": "6分23秒",
-        "events": 73
+        "engagementRate": 81.82,
+        "avgDuration": "5分49秒",
+        "events": 78
       },
       {
         "channel": "知乎引流",
@@ -3524,6 +3536,15 @@
         "events": 20
       },
       {
+        "channel": "Qiita 引流",
+        "sourceMedium": "qiita / syndication",
+        "sessions": 6,
+        "engagedSessions": 5,
+        "engagementRate": 83.33,
+        "avgDuration": "3分06秒",
+        "events": 57
+      },
+      {
         "channel": "(not set)",
         "sourceMedium": "(not set)",
         "sessions": 5,
@@ -3531,15 +3552,6 @@
         "engagementRate": 0,
         "avgDuration": "50秒",
         "events": 14
-      },
-      {
-        "channel": "Qiita 引流",
-        "sourceMedium": "qiita / syndication",
-        "sessions": 5,
-        "engagedSessions": 4,
-        "engagementRate": 80,
-        "avgDuration": "3分28秒",
-        "events": 53
       },
       {
         "channel": "DuckDuckGo 搜索",
@@ -3608,17 +3620,17 @@
     "pages": [
       {
         "path": "/",
-        "views": 78,
-        "users": 69,
+        "views": 81,
+        "users": 72,
         "avgDuration": "4秒",
-        "events": 273
+        "events": 284
       },
       {
         "path": "/en/",
-        "views": 47,
-        "users": 46,
+        "views": 51,
+        "users": 50,
         "avgDuration": "3秒",
-        "events": 102
+        "events": 113
       },
       {
         "path": "/2026/11/28/antigravity/antigravity-series-index/",
@@ -3628,18 +3640,18 @@
         "events": 81
       },
       {
+        "path": "/zh-tw/2026/12/10/ai-tools/harness-engineering/01-harness-architecture-and-setup-handbook/",
+        "views": 19,
+        "users": 8,
+        "avgDuration": "1分52秒",
+        "events": 63
+      },
+      {
         "path": "/zh-tw/",
         "views": 18,
         "users": 8,
         "avgDuration": "2分36秒",
         "events": 37
-      },
-      {
-        "path": "/zh-tw/2026/12/10/ai-tools/harness-engineering/01-harness-architecture-and-setup-handbook/",
-        "views": 18,
-        "users": 7,
-        "avgDuration": "2分07秒",
-        "events": 60
       },
       {
         "path": "/zh-tw/2026/12/10/ai-tools/harness-engineering/02-harness-daily-workflow-and-usage-tutorial/",
@@ -3677,18 +3689,18 @@
         "events": 50
       },
       {
+        "path": "/zh-tw/2026/03/12/ai-tools/claude-code-series-index/",
+        "views": 11,
+        "users": 5,
+        "avgDuration": "32秒",
+        "events": 34
+      },
+      {
         "path": "/2026/03/12/ai-tools/claude-code-best-practice/",
         "views": 10,
         "users": 9,
         "avgDuration": "7分06秒",
         "events": 34
-      },
-      {
-        "path": "/zh-tw/2026/03/12/ai-tools/claude-code-series-index/",
-        "views": 10,
-        "users": 5,
-        "avgDuration": "32秒",
-        "events": 32
       },
       {
         "path": "/zh-tw/2026/12/10/ai-tools/harness-engineering/04-harness-field-notes-pitfalls-and-lessons/",
@@ -3716,7 +3728,7 @@
         "views": 7,
         "users": 6,
         "avgDuration": "5分07秒",
-        "events": 21
+        "events": 23
       },
       {
         "path": "/2026/04/07/ai-tools/claude-code-advanced-series-index/",
@@ -3824,6 +3836,13 @@
         "events": 18
       },
       {
+        "path": "/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/",
+        "views": 5,
+        "users": 3,
+        "avgDuration": "1分06秒",
+        "events": 20
+      },
+      {
         "path": "/en/2026/11/28/antigravity/antigravity-advanced-series-index/",
         "views": 5,
         "users": 5,
@@ -3850,6 +3869,13 @@
         "users": 5,
         "avgDuration": "4秒",
         "events": 18
+      },
+      {
+        "path": "/ja/2026/11/28/antigravity/antigravity-series-index/",
+        "views": 5,
+        "users": 4,
+        "avgDuration": "15秒",
+        "events": 17
       },
       {
         "path": "/zh-tw/2026/04/07/ai-tools/claude-code-advanced-series-index/",
@@ -3971,13 +3997,6 @@
         "events": 11
       },
       {
-        "path": "/2026/12/08/antigravity/antigravity-vs-claude-code-selection-and-coexistence/",
-        "views": 4,
-        "users": 3,
-        "avgDuration": "1分06秒",
-        "events": 16
-      },
-      {
         "path": "/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/",
         "views": 4,
         "users": 4,
@@ -4034,6 +4053,13 @@
         "events": 12
       },
       {
+        "path": "/en/2026/12/10/ai-tools/harness-engineering/02-harness-daily-workflow-and-usage-tutorial/",
+        "views": 4,
+        "users": 4,
+        "avgDuration": "0秒",
+        "events": 11
+      },
+      {
         "path": "/en/2026/12/10/ai-tools/harness-engineering/03-harness-optimization-and-evals-guide/",
         "views": 4,
         "users": 3,
@@ -4053,13 +4079,6 @@
         "users": 2,
         "avgDuration": "1分23秒",
         "events": 18
-      },
-      {
-        "path": "/ja/2026/11/28/antigravity/antigravity-series-index/",
-        "views": 4,
-        "users": 3,
-        "avgDuration": "17秒",
-        "events": 12
       },
       {
         "path": "/tags/Claude-Code/",
@@ -4150,6 +4169,13 @@
         "views": 3,
         "users": 2,
         "avgDuration": "28秒",
+        "events": 9
+      },
+      {
+        "path": "/2026/12/10/ai-tools/harness-engineering/02-harness-daily-workflow-and-usage-tutorial/",
+        "views": 3,
+        "users": 3,
+        "avgDuration": "3秒",
         "events": 9
       },
       {
@@ -4291,25 +4317,11 @@
         "users": 2,
         "avgDuration": "6分29秒",
         "events": 9
-      },
-      {
-        "path": "/2026/03/17/ai-tools/official-docs/settings/",
-        "views": 2,
-        "users": 2,
-        "avgDuration": "29秒",
-        "events": 6
-      },
-      {
-        "path": "/2026/03/27/ai-tools/official-docs/hooks/",
-        "views": 2,
-        "users": 2,
-        "avgDuration": "13秒",
-        "events": 7
       }
     ],
     "customEvents": {
       "code_copy": 1,
-      "read_depth": 452,
+      "read_depth": 457,
       "read_depth_50": 0,
       "read_depth_90": 0,
       "site_search": 0
@@ -6018,6 +6030,22 @@
   ],
   "cnblogs": [
     {
+      "slug": "02-agy-cli-daily-workflow",
+      "title": "Google Antigravity agy CLI 实战：高频命令、/fork 与 -p 无头模式",
+      "url": "https://www.cnblogs.com/hippo0913/p/24085656",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "01-antigravity-overview-and-architecture",
+      "title": "Google Antigravity（AGY）是什么？四入口选型、目录架构与上手指南",
+      "url": "https://www.cnblogs.com/hippo0913/p/24082074",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
       "slug": "15-python-sdk-and-claude-code-migration",
       "title": "Python SDK 二次开发与 Claude Code 完整迁移对照",
       "url": "https://www.cnblogs.com/hippo0913/p/24079108",
@@ -6347,11 +6375,11 @@
     }
   ],
   "cloudSources": {
-    "cnblogs": "2026-12-25T23:13:27+08:00",
-    "bing": "2026-12-25T23:13:27+08:00",
-    "ga4": "2026-12-25T23:13:27+08:00",
-    "gsc": "2026-12-25T23:13:27+08:00",
-    "yandex": "2026-12-25T23:13:27+08:00"
+    "cnblogs": "2026-12-26T23:13:28+08:00",
+    "bing": "2026-12-26T23:13:28+08:00",
+    "ga4": "2026-12-26T23:13:28+08:00",
+    "gsc": "2026-12-26T23:13:28+08:00",
+    "yandex": "2026-12-26T23:13:28+08:00"
   },
   "naver": {
     "connected": true,
@@ -6371,16 +6399,11 @@
     "apiConnected": true,
     "hostLoaded": true,
     "hostId": "https:hippo0913.com:443",
-    "updatedAt": "2026-12-25T23:13:34+08:00",
+    "updatedAt": "2026-12-26T23:13:34+08:00",
     "excludedPages": 0,
     "sqi": 0,
     "avgPosition": 8.5,
     "dates": [
-      {
-        "date": "2026-11-27",
-        "impressions": 0,
-        "clicks": 0
-      },
       {
         "date": "2026-11-28",
         "impressions": 0,
@@ -6513,6 +6536,11 @@
       },
       {
         "date": "2026-12-24",
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-25",
         "impressions": 0,
         "clicks": 0
       }
