@@ -310,3 +310,4 @@ print("SSOT drift check PASSED.")
 ---
 
 元記事：[Hippo's Tech Blog](https://hippo0913.com/ja/2026/12/08/ai-tools/dual-agent-ssot-agents-md-skills-mcp-architecture/?utm_source=zenn&utm_medium=syndication)（7 言語アーカイブ：[hippo0913.com/ja/](https://hippo0913.com/ja/?utm_source=zenn&utm_medium=syndication)）
+<!-- zenn-retry: 2026-12-26T02:43:23.723Z -->
