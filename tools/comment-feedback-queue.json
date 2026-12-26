@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-24T20:28:00.000Z",
+  "updatedAt": "2026-12-26T22:27:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -196,6 +196,26 @@
       "author": "nark3d",
       "createdAt": "2026-12-24T20:25:15Z",
       "body": "Splitting the SOPs out of AGENTS.md makes sense, but the \"when NOT to use\" clause in the description feels like the part people will skip and regret.",
+      "status": "pending"
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5371249:41j2m",
+      "articleTitle": "Agent Harness: errores comunes y lecciones reales",
+      "commentUrl": "https://dev.to/hippo0913/agent-harness-errores-comunes-y-lecciones-reales-2k77#comment-41j2m",
+      "author": "inkandchoice",
+      "createdAt": "2026-12-25T20:51:10Z",
+      "body": "El patrón que describes — restricciones clave ignoradas mientras el consumo de tokens sube — tiene una explicación más incómoda que «demasiadas reglas»: una regla en AGENTS.md es una instrucción, no una garantía, y las dos no se parecen en nada cuando se mide. En un experimento propio con agentes bajo reglas explícitas, la tasa de cumplimiento no dependía de cuánto énfasis tenía la regla en el documento, sino de si existía un verificador externo cuya evidencia no pasaba por la salida del propio agente. Las reglas que nadie podía contradecir desde fuera se ignoraban con independencia de su prominencia; las que sí tenían un canal de verificación independiente se cumplían incluso sin énfasis. Esto cambia la receta práctica: no es solo «menos reglas», sino «cada regla o es verificable mecánicamente o es decoración». El test que uso: para cada línea del AGENTS.md, preguntar qué herramienta del entorno podría producir evidencia de su violación sin que el agente pueda influir en esa evidencia. Si ninguna puede, la línea no cuesta nada ignorarla — y lo que no cuesta nada, no se puede medir ni exigir. Las reglas supervivientes son pocas, pero son las únicas que existen de verdad. Sobre el estudio de ETH Zurich: ¿el arXiv 2602.11988 mide cumplimiento por comportamiento observado o por autoinforme del agente? La distinción importa porque el autoinforme mide otra cosa distinta de lo que uno cree — y en algunos casos mide exactamente lo contrario.",
+      "status": "pending"
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5378816:41ohh",
+      "articleTitle": "Le moteur de super-pouvoirs de Claude Code : comprendre l'Agent Harness en profondeur",
+      "commentUrl": "https://dev.to/hippo0913/le-moteur-de-super-pouvoirs-de-claude-code-comprendre-lagent-harness-en-profondeur-5c9o#comment-41ohh",
+      "author": "inkandchoice",
+      "createdAt": "2026-12-26T17:50:55Z",
+      "body": "The harness-as-competitive-advantage consensus is right, and it has a measurement consequence the industry has not caught up with yet: once the harness is doing the work, evaluating the agent means evaluating the harness, and almost none of the evaluation tooling was built for that. A benchmark score tells you what the model did inside one fixed harness; it says nothing about whether the harness is the thing helping or hurting, because the harness is held constant and therefore invisible — exactly the way a constant variable disappears from any experiment. The concrete version I keep running into: the same model, the same task, two harnesses that differ only in how tool results are re-presented to the context, produce different failure profiles — not different frequencies of the same failures, different kinds . One harness loses constraints during compression; another keeps the constraint text verbatim but drops the decision atoms that depended on it. You cannot see either effect from inside a single harness, because each one censors the evidence of its own failure mode. The audit instrument has to be part of the harness too — logging that survives compression, opportunity counts next to violation rates — or the harness is optimizing against a metric it is simultaneously corrupting. Which suggests the next step after harness engineering becomes a discipline: harness measurement becoming one, where the harness ships with its own audit trail the way databases ship with write-ahead logs. The teams that get there first will know things about their agents that everyone else is guessing.",
       "status": "pending"
     }
   ]
