@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T22:27:00.000Z",
+  "updatedAt": "2026-12-27T13:50:37.506Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -23,6 +23,25 @@
       "followupReplyId": "cadf3eb44c4414fc6a5d",
       "createdAt": "2026-12-12T02:49:48.000Z",
       "updatedAt": "2026-12-16T07:23:19.000Z"
+    },
+    {
+      "id": "fb-velog-cbf86049-4b17ec22",
+      "platform": "velog",
+      "commentKey": "velog:cbf86049-83aa-41b4-97dc-bcb810dda3e0:4b17ec22-f47b-4746-8049-49ff7e53f417",
+      "commentUrl": "https://velog.io/@hippo0913/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8B%A8%EC%9C%84-.agent-%EA%B2%A9%EB%A6%AC-%EB%93%80%EC%96%BC-%ED%94%84%EB%A1%9C%ED%86%A0%EC%BD%9C-Hooks-%EB%B0%8F-%EC%9D%BD%EA%B8%B0-%EC%A0%84%EC%9A%A9-DBRedis-%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8-%EC%8B%A4%EC%A0%84",
+      "articleTitle": "项目级 .agent/ 隔离、双协议 Hooks 与只读 DB/Redis 插件实战",
+      "targetType": "blog_post",
+      "targetFile": "source/_posts/antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp.md",
+      "author": "NyxSynth",
+      "summaryZh": "python_commands() 中 ast.Assign 与执行 sink 参数求值共用 except (ValueError, TypeError, KeyError, StopIteration): continue，导致 f-string (ast.JoinedStr) 或动态变量传入 subprocess.run() 时静默 fail-open 绕过",
+      "verificationStatus": "verified_bug",
+      "verificationEvidence": "python3 实测复现：concat_list ['doc'+'ker', 'ps'] 被 segment() 捕获，但 f'{a} ps'、['docker', f'{a}'] 与 [os.environ.get('C','docker'), 'ps'] 均触发 ValueError 被 except continue 静默放行，未调用 inspect()/segment()",
+      "status": "open",
+      "unlockDate": null,
+      "replySentAt": "2026-12-27T13:50:37.506Z",
+      "replyId": "5225fd8e-68cd-4d5b-9c07-c20a5a4ff236",
+      "createdAt": "2026-12-27T13:50:37.506Z",
+      "updatedAt": "2026-12-27T13:50:37.506Z"
     }
   ],
   "pendingBrowserReplies": [
