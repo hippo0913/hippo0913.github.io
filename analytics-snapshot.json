@@ -5900,6 +5900,70 @@
   ],
   "cnblogs": [
     {
+      "slug": "03-terminal-qt5-editors-and-chrome-unification",
+      "title": "告别跨框架割裂：终端 CLI 套件、Qt5、VS Code/Cursor 与 Chrome 暗色一体化",
+      "url": "https://www.cnblogs.com/hippo0913/p/24091752",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "02-fonts-fontconfig-fcitx5-and-shortcuts",
+      "title": "Ubuntu 字体渲染、fontconfig 强绑定、fcitx5 美化与快捷键排坑实录",
+      "url": "https://www.cnblogs.com/hippo0913/p/24088691",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "02-agy-cli-daily-workflow",
+      "title": "Google Antigravity agy CLI 实战：高频命令、/fork 与 -p 无头模式",
+      "url": "https://www.cnblogs.com/hippo0913/p/24085656",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "01-antigravity-overview-and-architecture",
+      "title": "Google Antigravity（AGY）是什么？四入口选型、目录架构与上手指南",
+      "url": "https://www.cnblogs.com/hippo0913/p/24082074",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "15-python-sdk-and-claude-code-migration",
+      "title": "Python SDK 二次开发与 Claude Code 完整迁移对照",
+      "url": "https://www.cnblogs.com/hippo0913/p/24079108",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "antigravity-faq-install-fork-browser-troubleshooting",
+      "title": "Google Antigravity（AGY）实战 FAQ：安装、/fork 与浏览器扩展避坑速查",
+      "url": "https://www.cnblogs.com/hippo0913/p/24072367",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "claude-code-faq-troubleshooting-cheatsheet",
+      "title": "Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查",
+      "url": "https://www.cnblogs.com/hippo0913/p/24069111",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "slug": "claude-code-hooks-practice",
+      "title": "Claude Code Hooks 实战：任务完成自动通知",
+      "url": "https://www.cnblogs.com/hippo0913/p/24062053",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
       "slug": "claude-code-hooks-guard-workflow",
       "title": "用 Hooks 保卫你的 Claude Code 工作流",
       "url": "https://www.cnblogs.com/hippo0913/p/24058560",
@@ -6197,11 +6261,11 @@
     }
   ],
   "cloudSources": {
-    "cnblogs": "2026-12-23T23:08:42+08:00",
+    "cnblogs": "2026-12-27T22:46:58+08:00",
     "bing": "2026-12-19T23:13:27+08:00",
     "ga4": "2026-12-19T23:13:27+08:00",
     "gsc": "2026-12-19T23:13:27+08:00",
-    "yandex": "2026-12-23T23:08:42+08:00"
+    "yandex": "2026-12-27T22:46:58+08:00"
   },
   "naver": {
     "connected": true,
@@ -6215,37 +6279,17 @@
     "connected": true,
     "verifiedAt": "2026-12-14",
     "sitemapsViaRobots": true,
-    "indexedPages": 317,
-    "impressions": 0,
+    "indexedPages": 157,
+    "impressions": 8,
     "clicks": 0,
     "apiConnected": true,
     "hostLoaded": true,
     "hostId": "https:hippo0913.com:443",
-    "updatedAt": "2026-12-23T23:08:49+08:00",
+    "updatedAt": "2026-12-27T22:47:04+08:00",
     "excludedPages": 0,
     "sqi": 0,
-    "avgPosition": null,
+    "avgPosition": 8.3,
     "dates": [
-      {
-        "date": "2026-11-25",
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "date": "2026-11-26",
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "date": "2026-11-27",
-        "impressions": 0,
-        "clicks": 0
-      },
-      {
-        "date": "2026-11-28",
-        "impressions": 0,
-        "clicks": 0
-      },
       {
         "date": "2026-11-29",
         "impressions": 0,
@@ -6358,11 +6402,31 @@
       },
       {
         "date": "2026-12-21",
-        "impressions": 0,
+        "impressions": 3,
         "clicks": 0
       },
       {
         "date": "2026-12-22",
+        "impressions": 1,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-23",
+        "impressions": 4,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-24",
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-25",
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-26",
         "impressions": 0,
         "clicks": 0
       }

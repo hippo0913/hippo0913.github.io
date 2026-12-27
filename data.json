@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27 21:42 CST",
+  "updatedAt": "2026-12-27 22:47 CST",
   "capturedAt": "2026-12-19T23:13:27+08:00",
   "periodLabel": "2026-11-21 ~ 2026-12-18",
   "overview": {
@@ -28,11 +28,11 @@
       "gsc": 1121,
       "juejin": 34484
     },
-    "totalInteractions": 350,
+    "totalInteractions": 370,
     "breakdownInteractions": {
-      "likes": 110,
-      "collects": 192,
-      "comments": 47,
+      "likes": 115,
+      "collects": 193,
+      "comments": 61,
       "codeCopies": 1
     },
     "gscIndexed": 669,
@@ -41,7 +41,7 @@
     "gscAvgPosition": 17.8,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 26,
-    "totalPublishedAcrossPlatforms": 335,
+    "totalPublishedAcrossPlatforms": 369,
     "activeUsers": 375,
     "sessions": 434,
     "externalSessions": 181,
@@ -85,12 +85,12 @@
         "pct": 0
       },
       "totalInteractions": {
-        "diff": 0,
-        "pct": 0
+        "diff": 20,
+        "pct": 5.7
       },
       "totalPublished": {
-        "diff": 2,
-        "pct": 0.6
+        "diff": 36,
+        "pct": 10.8
       }
     },
     "weekly": {
@@ -125,12 +125,12 @@
         "pct": 3.7
       },
       "totalInteractions": {
-        "diff": 42,
-        "pct": 13.6
+        "diff": 62,
+        "pct": 20.1
       },
       "totalPublished": {
-        "diff": 45,
-        "pct": 15.5
+        "diff": 79,
+        "pct": 27.2
       }
     },
     "historyDays": 14
@@ -484,12 +484,12 @@
       "gscAvgPosition": 17.8,
       "totalImpressions": 35605,
       "juejinImpressions": 34484,
-      "totalInteractions": 350,
-      "collects": 192,
-      "likes": 110,
-      "comments": 47,
+      "totalInteractions": 370,
+      "collects": 193,
+      "likes": 115,
+      "comments": 61,
       "codeCopies": 1,
-      "totalPublished": 335,
+      "totalPublished": 369,
       "githubStars": 0
     }
   ],
@@ -3002,14 +3002,14 @@
       "name": "Yandex",
       "status": "connected",
       "statusLabel": "已接入站长",
-      "indexedPages": 317,
+      "indexedPages": 157,
       "excludedPages": 0,
       "sqi": 0,
-      "impressions": 0,
+      "impressions": 8,
       "clicks": 0,
-      "avgPosition": null,
+      "avgPosition": 8.3,
       "ga4Sessions": 0,
-      "note": "API 实采：已索引 317 页 · 近 28 天 0 曝光 / 0 点击 · SQI 0",
+      "note": "API 实采：已索引 157 页 · 近 28 天 8 曝光 / 0 点击 · SQI 0",
       "consoleUrl": "https://webmaster.yandex.com/site/https:hippo0913.com:443/dashboard/"
     }
   },
@@ -3054,43 +3054,43 @@
       "id": "devto",
       "name": "Dev.to",
       "lang": "EN / ES / FR",
-      "published": 57,
+      "published": 73,
       "total": 88,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
       "likes": 2,
       "collects": 0,
-      "comments": 19,
+      "comments": 28,
       "collectRate": 0,
-      "schedule": "每日自动同步（EN 42 · ES 8 · FR 7）",
-      "latestTitle": "Skills: SKILL.md Progressive Disclosure & Custom Runbooks",
-      "latestUrl": "https://dev.to/hippo0913/skills-skillmd-progressive-disclosure-custom-runbooks-10pd",
-      "highlight": "英/西/法三语种自动同步（EN 42 / ES 8 / FR 7），带 UTM 与 canonical 回链主站"
+      "schedule": "每日自动同步（EN 50 · ES 12 · FR 11）",
+      "latestTitle": "Claude Code Meltdowns: Moments That Drove Me Crazy",
+      "latestUrl": "https://dev.to/hippo0913/claude-code-meltdowns-moments-that-drove-me-crazy-1492",
+      "highlight": "英/西/法三语种自动同步（EN 50 / ES 12 / FR 11），带 UTM 与 canonical 回链主站"
     },
     {
       "id": "qiita",
       "name": "Qiita",
       "lang": "日本語",
-      "published": 38,
+      "published": 46,
       "total": 88,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
-      "likes": 28,
-      "collects": 11,
-      "comments": 18,
+      "likes": 33,
+      "collects": 12,
+      "comments": 23,
       "collectRate": 0,
       "schedule": "每日 2 篇自动同步",
-      "latestTitle": "マルチセッション並行 Chrome 操作の衝突防止：タブ所有権の分離、デスクトップ入力の排他ロックと第6の状態色実践",
-      "latestUrl": "https://qiita.com/ohe009528/items/5cfc0a2d0d91357556d5",
+      "latestTitle": "フレームワーク間の分断に別れを告げる：ターミナル CLI 群、Qt5、VS Code／Cursor・Chrome のダーク一体化",
+      "latestUrl": "https://qiita.com/ohe009528/items/b86b944f0dfacf224ae8",
       "highlight": "日文技术圈稳定同步中，持续积累日文外链"
     },
     {
       "id": "zenn",
       "name": "Zenn",
       "lang": "日本語",
-      "published": 5,
+      "published": 7,
       "total": 88,
       "views": null,
       "viewsSupported": false,
@@ -3100,15 +3100,15 @@
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步（Git 分支联动）",
-      "latestTitle": "Google Antigravity (AGY) vs Claude Code 実践選定とデュアルツール併用ガイド",
-      "latestUrl": "https://zenn.dev/hippo0913/articles/antigravity-vs-claude-code-selection-and-co-072aaa",
+      "latestTitle": "単一規約で両ツールを駆動：AGENTS.md・Skills・MCP 共通化アーキテクチャ",
+      "latestUrl": "https://zenn.dev/hippo0913/articles/dual-agent-ssot-agents-md-skills-mcp-architecture",
       "highlight": "日文深度阅读阵地，与主站日文版双向联动"
     },
     {
       "id": "cnblogs",
       "name": "博客园",
       "lang": "中文",
-      "published": 37,
+      "published": 45,
       "total": 88,
       "views": null,
       "viewsSupported": false,
@@ -3118,8 +3118,8 @@
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 2 篇自动同步",
-      "latestTitle": "用 Hooks 保卫你的 Claude Code 工作流",
-      "latestUrl": "https://www.cnblogs.com/hippo0913/p/24058560",
+      "latestTitle": "告别跨框架割裂：终端 CLI 套件、Qt5、VS Code/Cursor 与 Chrome 暗色一体化",
+      "latestUrl": "https://www.cnblogs.com/hippo0913/p/24091752",
       "highlight": "中文百度/必应高权重入口，稳步收录中"
     },
     {
@@ -3182,20 +3182,20 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-27 21:42 CST",
+    "updatedAt": "2026-12-27 22:47 CST",
     "totals": {
       "repos": 4,
       "kitRepos": 3,
       "stars": 0,
       "forks": 0,
-      "views14d": 38,
-      "uniqueVisitors14d": 26,
-      "kitViews14d": 34,
-      "kitUniqueVisitors14d": 25,
-      "clones14d": 1636,
-      "uniqueCloners14d": 453,
-      "kitClones14d": 185,
-      "kitUniqueCloners14d": 140
+      "views14d": 29,
+      "uniqueVisitors14d": 21,
+      "kitViews14d": 29,
+      "kitUniqueVisitors14d": 21,
+      "clones14d": 1256,
+      "uniqueCloners14d": 353,
+      "kitClones14d": 142,
+      "kitUniqueCloners14d": 105
     },
     "repos": [
       {
@@ -3209,12 +3209,12 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 1,
-        "views14d": 4,
-        "uniqueVisitors14d": 1,
-        "clones14d": 1451,
-        "uniqueCloners14d": 313,
+        "views14d": 0,
+        "uniqueVisitors14d": 0,
+        "clones14d": 1114,
+        "uniqueCloners14d": 248,
         "isBlogSite": true,
-        "pushedAt": "2026-12-23",
+        "pushedAt": "2026-12-27",
         "trafficAvailable": true
       },
       {
@@ -3229,9 +3229,9 @@
         "forks": 0,
         "openIssues": 0,
         "views14d": 13,
-        "uniqueVisitors14d": 12,
-        "clones14d": 64,
-        "uniqueCloners14d": 48,
+        "uniqueVisitors14d": 10,
+        "clones14d": 34,
+        "uniqueCloners14d": 29,
         "isBlogSite": false,
         "pushedAt": "2026-12-16",
         "trafficAvailable": true
@@ -3247,10 +3247,10 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 0,
-        "views14d": 11,
-        "uniqueVisitors14d": 8,
-        "clones14d": 63,
-        "uniqueCloners14d": 45,
+        "views14d": 6,
+        "uniqueVisitors14d": 6,
+        "clones14d": 49,
+        "uniqueCloners14d": 35,
         "isBlogSite": false,
         "pushedAt": "2026-12-17",
         "trafficAvailable": true
@@ -3268,8 +3268,8 @@
         "openIssues": 0,
         "views14d": 10,
         "uniqueVisitors14d": 5,
-        "clones14d": 58,
-        "uniqueCloners14d": 47,
+        "clones14d": 59,
+        "uniqueCloners14d": 41,
         "isBlogSite": false,
         "pushedAt": "2026-12-23",
         "trafficAvailable": true
@@ -3332,11 +3332,11 @@
     "baiduCapturedAt": "2026-12-16T10:38:06+08:00",
     "naverCapturedAt": null,
     "cloudSources": {
-      "cnblogs": "2026-12-23T23:08:42+08:00",
+      "cnblogs": "2026-12-27T22:46:58+08:00",
       "bing": "2026-12-19T23:13:27+08:00",
       "ga4": "2026-12-19T23:13:27+08:00",
       "gsc": "2026-12-19T23:13:27+08:00",
-      "yandex": "2026-12-23T23:08:42+08:00"
+      "yandex": "2026-12-27T22:46:58+08:00"
     }
   },
   "articles": [
