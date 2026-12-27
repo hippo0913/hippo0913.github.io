@@ -436,6 +436,11 @@
       "source_sha256": "d1d2a709973641efae522c5536908452ee2794314a0062af43f8e702c3699563",
       "target_sha256": "35558cc277b386c2d42be0263d8cfa2432c6c7a0f8b5dd8e41ba22c2076ebf75",
       "synced_at": "2026-12-10T11:36:02Z"
+    },
+    "ai-tools/mcp-inspector-v2-cli-ci-testing-guide.md": {
+      "source_sha256": "704c52e72ad11c264bfe04f94c76d09d08d68b18137363beacb23673e52e6558",
+      "target_sha256": "76c8c6cfcd5272b97a5ee43619305f38d2a4c5f32fc46d8322b8c140c6dc49e0",
+      "synced_at": "2026-12-27T15:37:10Z"
     }
   }
 }

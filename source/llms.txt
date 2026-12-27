@@ -1,6 +1,6 @@
 # Hippo's Tech Blog (hippo0913.com)
 
-> Practical engineering notes on Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, multi-agent orchestration, and Ubuntu/Linux developer workstations. Published across 8 languages (zh-CN, en, ja, ko, zh-TW, es, fr, ru) with 88 original technical articles (698 localized article pages total).
+> Practical engineering notes on Google Antigravity (AGY), Claude Code, MCP, Hooks, Skills, multi-agent orchestration, and Ubuntu/Linux developer workstations. Published across 8 languages (zh-CN, en, ja, ko, zh-TW, es, fr, ru) with 89 original technical articles (706 localized article pages total).
 
 ## Languages
 - Simplified Chinese (default): https://hippo0913.com/
