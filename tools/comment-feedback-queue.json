@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T07:53:00.000Z",
+  "updatedAt": "2026-12-29T08:33:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -36,12 +36,16 @@
       "summaryZh": "python_commands() 中 ast.Assign 与执行 sink 参数求值共用 except (ValueError, TypeError, KeyError, StopIteration): continue，导致 f-string (ast.JoinedStr) 或动态变量传入 subprocess.run() 时静默 fail-open 绕过",
       "verificationStatus": "verified_bug",
       "verificationEvidence": "python3 实测复现：concat_list ['doc'+'ker', 'ps'] 被 segment() 捕获，但 f'{a} ps'、['docker', f'{a}'] 与 [os.environ.get('C','docker'), 'ps'] 均触发 ValueError 被 except continue 静默放行，未调用 inspect()/segment()",
-      "status": "open",
+      "status": "fixed_pending_followup",
       "unlockDate": null,
       "replySentAt": "2026-12-27T13:50:37.506Z",
       "replyId": "5225fd8e-68cd-4d5b-9c07-c20a5a4ff236",
+      "fixedCommit": "6bcf8ca",
+      "fixedAt": "2026-12-29T08:33:00.000Z",
+      "fixSummary": "拆分 ast.Assign 与执行 sink 异常处理，支持 ast.JoinedStr 静态 f-string 解析，并对不可解析动态参数及 *args/**kwargs 改为 raise ValueError fail-closed，同步修复 8 语种并通过 4 道门禁",
+      "followupNote": "来源平台为 Velog，待本机浏览器任务同步更新 Velog 原文并发回访评论后关闭",
       "createdAt": "2026-12-27T13:50:37.506Z",
-      "updatedAt": "2026-12-27T13:50:37.506Z"
+      "updatedAt": "2026-12-29T08:33:00.000Z"
     }
   ],
   "pendingBrowserReplies": [
@@ -244,6 +248,16 @@
       "status": "replied",
       "repliedAt": "2026-12-29T07:52:00.000Z",
       "replyUrl": "https://dev.to/hippo0913/comment/42fpa"
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5395094:42b76",
+      "articleTitle": "When Context Overflows: A Survival Guide for Long Claude Code Tasks",
+      "commentUrl": "https://dev.to/hippo0913/when-context-overflows-a-survival-guide-for-long-claude-code-tasks-5adb#comment-42b76",
+      "author": "speedrunjaen",
+      "createdAt": "2026-12-28T14:25:42Z",
+      "body": "i'd set the 70% line in tokens. on a 1M window that's 700k, and our agents were only auto compacting at 900k or more. there's an autoCompactWindow setting in claude code's settings.json that moves it, so we put ours at 400000 and sessions compact there without anyone watching /context",
+      "status": "pending"
     }
   ]
 }
