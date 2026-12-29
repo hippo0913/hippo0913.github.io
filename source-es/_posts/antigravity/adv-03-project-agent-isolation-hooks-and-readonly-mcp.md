@@ -1,5 +1,5 @@
 ---
-title: "Aislamiento de .agent/ a nivel de proyecto, Hooks de doble protocolo y plugins de solo lectura para DB/Redis"
+title: "Aislamiento .agent/, Hooks duales y DB/Redis solo lectura"
 date: 2026-11-28 17:45:00
 updated: 2026-11-28 17:45:00
 tags:
@@ -10,17 +10,17 @@ categories:
   - Guía Práctica de Antigravity
 series: antigravity-advanced
 series_index: 3
-description: "Implementación de ingeniería para repositorios reales con múltiples herramientas de IA: reglas en .agent/ con cero dependencias cruzadas, Hooks anti-escape de doble protocolo con análisis léxico estático, heredoc y AST de Python, y un plugin MCP local de solo lectura para PostgreSQL/Redis en K3s que mantiene las credenciales fuera de Git, ps aux y stderr."
+description: "Repositorios multi-IA: aislamiento .agent/, Hooks duales anti-escape (léxico/AST) y plugin MCP K3s solo lectura para PG/Redis sin exponer credenciales."
 cover: /img/antigravity/adv-03-cover.webp
 ---
 
 Los dos artículos anteriores se centraron en la experiencia de usuario en el equipo local, sin tocar ningún repositorio de negocio. Sin embargo, en cuanto llevas `agy` a un repositorio compartido por varios desarrolladores, los problemas cambian por completo de naturaleza:
 
 1. **La coexistencia de múltiples herramientas provoca contaminación cruzada**: en un mismo repositorio, unos compañeros usan Cursor, otros Codex, otros Claude Code y yo uso AGY. Si por comodidad dejo que `.agent/` invoque scripts de `.codex/` o `.claude/`, el día que un compañero reestructure sus directorios AGY fallará sin previo aviso; y a la inversa, yo tampoco debería tocar directorios mantenidos por otros.
-2. **Las reglas escritas en documentación no bastan para contener al agente**: aunque `AGENTS.md` indique con total claridad «prohibido ejecutar `go test` / `pnpm dev` en el host, todo debe correr dentro de los Pods de K3s locales» y «prohibido usar Docker fuera de tareas de documentación», en cuanto la ventana de contexto crece, el modelo acaba lanzando `go test ./...` o envolviendo el comando en `bash -c` o `python -c` para sortear comprobaciones ingenuas.
-3. **Consultar bases de datos locales exige comodidad sin arriesgar borrados ni filtraciones de contraseñas**: permitir que el agente consulte directamente PostgreSQL y Redis en el K3s local ahorra muchísimo tiempo al depurar, pero incrustar cadenas de conexión con contraseñas en parámetros de CLI o archivos de configuración no solo impide subirlo a Git, sino que expone las credenciales en `ps aux` y en los registros (logs) de `stderr`.
+2. **Las reglas escritas en documentación no bastan para contener al agente**: `AGENTS.md` indica con total claridad «prohibido ejecutar `go test` / `pnpm dev` en el host, todo debe correr dentro de los Pods de K3s locales» y «prohibido usar Docker fuera de tareas de documentación». Sin embargo, en cuanto el contexto crece, el modelo acaba ejecutando `go test ./...` o envolviendo el comando en `bash -c` o `python -c` para esquivarlo.
+3. **Consultar bases de datos locales exige comodidad sin arriesgar borrados ni filtraciones de contraseñas**: permitir que el agente consulte directamente PostgreSQL y Redis en el K3s local ahorra muchísimo tiempo al depurar. Pero incrustar cadenas de conexión con contraseñas en parámetros de CLI o archivos de configuración no solo impide subirlo a Git, sino que expone las credenciales en `ps aux` y en los registros (logs) de `stderr`.
 
-A partir de una configuración real en producción sobre un repositorio de microservicios Go + Vue + K3s (con el nombre del repositorio y el prefijo de variables de entorno saneados como `app-cloud` y `APP_*`), en este artículo desgloso tres piezas clave: **aislamiento de directorios**, **Hooks anti-escape de doble protocolo** y **plugin MCP local de solo lectura para DB/Redis**.
+Este artículo parte de una configuración real implantada en un repositorio de microservicios Go + Vue + K3s (con el nombre del repositorio y el prefijo de variables de entorno saneados como `app-cloud` y `APP_*`). A continuación desgloso tres piezas clave: **aislamiento de directorios**, **Hooks anti-escape de doble protocolo** y **plugin MCP local de solo lectura para DB/Redis**.
 
 <!-- more -->
 
@@ -195,7 +195,7 @@ Incluso si alguien intenta escribir:
 python3 -c 'cmd = ["doc" + "ker", "ps"]; import subprocess; subprocess.run(cmd)'
 ```
 
-Sin ejecutar ni una sola línea de Python, `literal()` evalúa estáticamente asignaciones de variables, concatenaciones de cadenas y f-strings estáticos antes de pasar el resultado a `inspect()` o `segment()`. Si un sink de ejecución recibe argumentos dinámicos que no pueden resolverse estáticamente (como variables de entorno o `*args`/`**kwargs`), lanza `ValueError` (fail-closed) en lugar de compartir `except: continue` con `ast.Assign`. Mientras tanto, un `cat <<'EOF' > doc.md` normal que mencione `docker` sigue descartándose con `strip_heredocs()` sin falsos positivos.
+Sin ejecutar ni una sola línea de Python, `literal()` evalúa estáticamente asignaciones de variables, concatenaciones de cadenas y f-strings estáticos antes de pasar el resultado a `inspect()` o `segment()` para bloquearlo. Si una función de ejecución recibe argumentos dinámicos que no pueden resolverse estáticamente (como variables de entorno o `*args`/`**kwargs`), lanza `ValueError` (fail-closed) para denegar el comando en lugar de compartir `except: continue` con `ast.Assign`. Mientras tanto, un `cat <<'EOF' > doc.md` normal que mencione `docker` sigue descartándose con `strip_heredocs()` sin falsos positivos.
 
 ### 2. Reutilizar un mismo script a nivel de proyecto con doble protocolo (`--protocol codex | agy`)
 
