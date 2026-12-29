@@ -118,6 +118,9 @@ flowchart TD
 이 스크립트는 359줄 분량으로, "문서 용도 외의 Docker/Compose 실행을 전역으로 차단하고, 고정된 `docs-dev` 문서 컨테이너 화이트리스트 작업만 허용"하는 역할을 맡습니다. 그중 가장 재사용 가치가 높은 부분은 **Python AST 정적 관통 분석**과 **멀티라인 따옴표를 인식하는 heredoc 스캔**입니다.
 
 ```python
+EXEC_SINKS = {"run", "Popen", "call", "check_call", "check_output", "system", "popen", "execv", "execvp"}
+
+
 def python_commands(source):
     """Recognize common literal subprocess/os calls without running Python code."""
     try:
@@ -133,29 +136,57 @@ def python_commands(source):
             return [literal(item) for item in node.elts]
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
             return literal(node.left) + literal(node.right)
+        if isinstance(node, ast.JoinedStr):
+            parts = []
+            for part in node.values:
+                if isinstance(part, ast.Constant) and isinstance(part.value, str):
+                    parts.append(part.value)
+                elif isinstance(part, ast.FormattedValue) and part.conversion == -1 and part.format_spec is None:
+                    val = literal(part.value)
+                    if not isinstance(val, str):
+                        raise ValueError("Non-string f-string value in command")
+                    parts.append(val)
+                else:
+                    raise ValueError("Unsupported f-string expression in command")
+            return "".join(parts)
         return ast.literal_eval(node)
 
     for node in ast.walk(tree):
-        try:
-            if isinstance(node, ast.Assign):
+        if isinstance(node, ast.Assign):
+            try:
+                assigned = literal(node.value)
+            except (ValueError, TypeError, KeyError):
                 for target in node.targets:
                     if isinstance(target, ast.Name):
-                        values[target.id] = literal(node.value)
-            if not isinstance(node, ast.Call):
+                        values.pop(target.id, None)
                 continue
-            name = node.func.attr if isinstance(node.func, ast.Attribute) else ""
-            if name not in {"run", "Popen", "call", "check_call", "check_output", "system", "popen", "execv", "execvp"}:
-                continue
-            argument = node.args[0] if node.args else next(
-                keyword.value for keyword in node.keywords if keyword.arg in {"args", "command", "cmd"}
-            )
-            command = literal(argument)
-        except (ValueError, TypeError, KeyError, StopIteration):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    values[target.id] = assigned
             continue
+        if not isinstance(node, ast.Call):
+            continue
+        name = node.func.attr if isinstance(node.func, ast.Attribute) else ""
+        if name not in EXEC_SINKS:
+            continue
+        if any(kw.arg is None for kw in node.keywords):
+            raise ValueError(f"Unresolvable **kwargs passed to {name}()")
+        argument = node.args[0] if node.args else next(
+            (kw.value for kw in node.keywords if kw.arg in {"args", "command", "cmd"}),
+            None,
+        )
+        if argument is None:
+            continue
+        try:
+            command = literal(argument)
+        except (ValueError, TypeError, KeyError) as exc:
+            raise ValueError(f"Unresolvable dynamic command argument in {name}()") from exc
         if isinstance(command, str):
             inspect(command)
         elif isinstance(command, list) and all(isinstance(value, str) for value in command):
             segment(command)
+        else:
+            raise ValueError(f"Unsupported command argument type in {name}()")
 ```
 
 심지어 누군가 아래와 같이 우회 코드를 작성하더라도:
@@ -164,7 +195,7 @@ def python_commands(source):
 python3 -c 'cmd = ["doc" + "ker", "ps"]; import subprocess; subprocess.run(cmd)'
 ```
 
-Python 코드를 단 한 줄도 실행하지 않고 `literal()`이 변수 할당과 문자열 덧셈을 정적으로 평가해 `segment(["docker", "ps"])`로 넘겨 정확히 차단합니다. 반면 평범한 `cat <<'EOF' > doc.md` 본문에 `docker`가 등장하는 경우에는 `strip_heredocs()`가 본문을 깔끔하게 걷어내므로 오탐이 전혀 발생하지 않습니다.
+Python 코드를 한 줄도 실행하지 않고 `literal()`이 변수 할당, 문자열 덧셈, 정적 f-string을 평가해 `inspect()` 또는 `segment()`로 넘깁니다. 환경 변수나 `*args`/`**kwargs`처럼 정적으로 해석할 수 없는 동적 인자가 실행 sink에 들어오면 `ast.Assign`과 `except: continue`를 공유하지 않고 별도로 `ValueError`를 발생시켜(fail-closed) 차단합니다. 일반 `cat <<'EOF' > doc.md` 본문에 등장하는 `docker`는 여전히 `strip_heredocs()`가 걷어내므로 오탐은 생기지 않습니다.
 
 ### 2. 프로젝트 단위 단일 스크립트 듀얼 프로토콜 재사용 (`--protocol codex | agy`)
 

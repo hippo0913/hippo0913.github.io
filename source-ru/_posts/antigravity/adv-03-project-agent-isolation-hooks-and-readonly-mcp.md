@@ -118,6 +118,9 @@ flowchart TD
 Скрипт на 359 строк глобально запрещает Docker/Compose вне задач документации, оставляя узкий белый список операций для контейнера `docs-dev`. Самые ценные для переиспользования куски — **статический разбор Python AST** и **многострочный сканер heredoc с учётом кавычек**:
 
 ```python
+EXEC_SINKS = {"run", "Popen", "call", "check_call", "check_output", "system", "popen", "execv", "execvp"}
+
+
 def python_commands(source):
     """Recognize common literal subprocess/os calls without running Python code."""
     try:
@@ -133,29 +136,57 @@ def python_commands(source):
             return [literal(item) for item in node.elts]
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
             return literal(node.left) + literal(node.right)
+        if isinstance(node, ast.JoinedStr):
+            parts = []
+            for part in node.values:
+                if isinstance(part, ast.Constant) and isinstance(part.value, str):
+                    parts.append(part.value)
+                elif isinstance(part, ast.FormattedValue) and part.conversion == -1 and part.format_spec is None:
+                    val = literal(part.value)
+                    if not isinstance(val, str):
+                        raise ValueError("Non-string f-string value in command")
+                    parts.append(val)
+                else:
+                    raise ValueError("Unsupported f-string expression in command")
+            return "".join(parts)
         return ast.literal_eval(node)
 
     for node in ast.walk(tree):
-        try:
-            if isinstance(node, ast.Assign):
+        if isinstance(node, ast.Assign):
+            try:
+                assigned = literal(node.value)
+            except (ValueError, TypeError, KeyError):
                 for target in node.targets:
                     if isinstance(target, ast.Name):
-                        values[target.id] = literal(node.value)
-            if not isinstance(node, ast.Call):
+                        values.pop(target.id, None)
                 continue
-            name = node.func.attr if isinstance(node.func, ast.Attribute) else ""
-            if name not in {"run", "Popen", "call", "check_call", "check_output", "system", "popen", "execv", "execvp"}:
-                continue
-            argument = node.args[0] if node.args else next(
-                keyword.value for keyword in node.keywords if keyword.arg in {"args", "command", "cmd"}
-            )
-            command = literal(argument)
-        except (ValueError, TypeError, KeyError, StopIteration):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    values[target.id] = assigned
             continue
+        if not isinstance(node, ast.Call):
+            continue
+        name = node.func.attr if isinstance(node.func, ast.Attribute) else ""
+        if name not in EXEC_SINKS:
+            continue
+        if any(kw.arg is None for kw in node.keywords):
+            raise ValueError(f"Unresolvable **kwargs passed to {name}()")
+        argument = node.args[0] if node.args else next(
+            (kw.value for kw in node.keywords if kw.arg in {"args", "command", "cmd"}),
+            None,
+        )
+        if argument is None:
+            continue
+        try:
+            command = literal(argument)
+        except (ValueError, TypeError, KeyError) as exc:
+            raise ValueError(f"Unresolvable dynamic command argument in {name}()") from exc
         if isinstance(command, str):
             inspect(command)
         elif isinstance(command, list) and all(isinstance(value, str) for value in command):
             segment(command)
+        else:
+            raise ValueError(f"Unsupported command argument type in {name}()")
 ```
 
 Даже если кто-то попытается схитрить так:
@@ -164,7 +195,7 @@ def python_commands(source):
 python3 -c 'cmd = ["doc" + "ker", "ps"]; import subprocess; subprocess.run(cmd)'
 ```
 
-Без выполнения единой строчки Python функция `literal()` статически вычислит присваивание переменной и конкатенацию строк, передаст `["docker", "ps"]` в `segment()` и точно заблокирует вызов. При этом слово `docker` внутри обычного `cat <<'EOF' > doc.md` чисто отбрасывается функцией `strip_heredocs()` без ложных срабатываний.
+Без выполнения единой строчки Python функция `literal()` статически вычисляет присваивания переменных, конкатенацию строк и статические f-строки, передавая результат в `inspect()` или `segment()`. Если в точку выполнения попадают динамические аргументы, которые нельзя разрешить статически (переменные окружения, `*args`/`**kwargs`), она выбрасывает `ValueError` (fail-closed), а не делит `except: continue` с `ast.Assign`. Слово `docker` внутри обычного `cat <<'EOF' > doc.md` по-прежнему отбрасывается функцией `strip_heredocs()` без ложных срабатываний.
 
 ### 2. Один проектный скрипт на два протокола (`--protocol codex | agy`)
 

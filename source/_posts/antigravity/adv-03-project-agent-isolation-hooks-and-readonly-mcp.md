@@ -118,6 +118,9 @@ flowchart TD
 这个脚本 359 行，职责是“全局禁止非文档用途的 Docker/Compose，仅放行固定的 `docs-dev` 文档容器白名单操作”。其中最值得复用的是 **Python AST 静态穿透** 和 **跨行引号感知的 heredoc 扫描**：
 
 ```python
+EXEC_SINKS = {"run", "Popen", "call", "check_call", "check_output", "system", "popen", "execv", "execvp"}
+
+
 def python_commands(source):
     """Recognize common literal subprocess/os calls without running Python code."""
     try:
@@ -133,29 +136,57 @@ def python_commands(source):
             return [literal(item) for item in node.elts]
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
             return literal(node.left) + literal(node.right)
+        if isinstance(node, ast.JoinedStr):
+            parts = []
+            for part in node.values:
+                if isinstance(part, ast.Constant) and isinstance(part.value, str):
+                    parts.append(part.value)
+                elif isinstance(part, ast.FormattedValue) and part.conversion == -1 and part.format_spec is None:
+                    val = literal(part.value)
+                    if not isinstance(val, str):
+                        raise ValueError("Non-string f-string value in command")
+                    parts.append(val)
+                else:
+                    raise ValueError("Unsupported f-string expression in command")
+            return "".join(parts)
         return ast.literal_eval(node)
 
     for node in ast.walk(tree):
-        try:
-            if isinstance(node, ast.Assign):
+        if isinstance(node, ast.Assign):
+            try:
+                assigned = literal(node.value)
+            except (ValueError, TypeError, KeyError):
                 for target in node.targets:
                     if isinstance(target, ast.Name):
-                        values[target.id] = literal(node.value)
-            if not isinstance(node, ast.Call):
+                        values.pop(target.id, None)
                 continue
-            name = node.func.attr if isinstance(node.func, ast.Attribute) else ""
-            if name not in {"run", "Popen", "call", "check_call", "check_output", "system", "popen", "execv", "execvp"}:
-                continue
-            argument = node.args[0] if node.args else next(
-                keyword.value for keyword in node.keywords if keyword.arg in {"args", "command", "cmd"}
-            )
-            command = literal(argument)
-        except (ValueError, TypeError, KeyError, StopIteration):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    values[target.id] = assigned
             continue
+        if not isinstance(node, ast.Call):
+            continue
+        name = node.func.attr if isinstance(node.func, ast.Attribute) else ""
+        if name not in EXEC_SINKS:
+            continue
+        if any(kw.arg is None for kw in node.keywords):
+            raise ValueError(f"Unresolvable **kwargs passed to {name}()")
+        argument = node.args[0] if node.args else next(
+            (kw.value for kw in node.keywords if kw.arg in {"args", "command", "cmd"}),
+            None,
+        )
+        if argument is None:
+            continue
+        try:
+            command = literal(argument)
+        except (ValueError, TypeError, KeyError) as exc:
+            raise ValueError(f"Unresolvable dynamic command argument in {name}()") from exc
         if isinstance(command, str):
             inspect(command)
         elif isinstance(command, list) and all(isinstance(value, str) for value in command):
             segment(command)
+        else:
+            raise ValueError(f"Unsupported command argument type in {name}()")
 ```
 
 哪怕有人写成：
@@ -164,7 +195,7 @@ def python_commands(source):
 python3 -c 'cmd = ["doc" + "ker", "ps"]; import subprocess; subprocess.run(cmd)'
 ```
 
-不需要跑一行 Python 代码，`literal()` 就能把变量赋值和字符串加法静态求值出来，交给 `segment(["docker", "ps"])` 精准拦下；同时普通 `cat <<'EOF' > doc.md` 里提到 `docker` 又会被 `strip_heredocs()` 干净剥离，完全不误杀。
+不需要跑一行 Python 代码，`literal()` 就能把变量赋值、字符串拼接和静态 f-string 求值出来，交给 `inspect()` 或 `segment()` 拦截；遇到环境变量、`*args`/`**kwargs` 等无法静态解析的动态参数时，执行入口单独 `raise ValueError`（fail-closed）拒绝放行，不再与 `ast.Assign` 共用 `except: continue`。普通 `cat <<'EOF' > doc.md` 里提到 `docker` 仍会被 `strip_heredocs()` 剥离，不会误杀。
 
 ### 2. 项目级一套脚本双协议复用（`--protocol codex | agy`）
 

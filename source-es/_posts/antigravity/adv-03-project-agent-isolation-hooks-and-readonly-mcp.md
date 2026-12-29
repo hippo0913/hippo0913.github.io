@@ -118,6 +118,9 @@ flowchart TD
 Este script de 359 líneas tiene una misión clara: «prohibir globalmente Docker/Compose fuera de tareas de documentación y permitir únicamente la lista blanca mínima del contenedor de documentación `docs-dev`». Los dos mecanismos más reutilizables son la **inspección estática por AST de Python** y el **escaneo de heredoc consciente de comillas multilínea**:
 
 ```python
+EXEC_SINKS = {"run", "Popen", "call", "check_call", "check_output", "system", "popen", "execv", "execvp"}
+
+
 def python_commands(source):
     """Recognize common literal subprocess/os calls without running Python code."""
     try:
@@ -133,29 +136,57 @@ def python_commands(source):
             return [literal(item) for item in node.elts]
         if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Add):
             return literal(node.left) + literal(node.right)
+        if isinstance(node, ast.JoinedStr):
+            parts = []
+            for part in node.values:
+                if isinstance(part, ast.Constant) and isinstance(part.value, str):
+                    parts.append(part.value)
+                elif isinstance(part, ast.FormattedValue) and part.conversion == -1 and part.format_spec is None:
+                    val = literal(part.value)
+                    if not isinstance(val, str):
+                        raise ValueError("Non-string f-string value in command")
+                    parts.append(val)
+                else:
+                    raise ValueError("Unsupported f-string expression in command")
+            return "".join(parts)
         return ast.literal_eval(node)
 
     for node in ast.walk(tree):
-        try:
-            if isinstance(node, ast.Assign):
+        if isinstance(node, ast.Assign):
+            try:
+                assigned = literal(node.value)
+            except (ValueError, TypeError, KeyError):
                 for target in node.targets:
                     if isinstance(target, ast.Name):
-                        values[target.id] = literal(node.value)
-            if not isinstance(node, ast.Call):
+                        values.pop(target.id, None)
                 continue
-            name = node.func.attr if isinstance(node.func, ast.Attribute) else ""
-            if name not in {"run", "Popen", "call", "check_call", "check_output", "system", "popen", "execv", "execvp"}:
-                continue
-            argument = node.args[0] if node.args else next(
-                keyword.value for keyword in node.keywords if keyword.arg in {"args", "command", "cmd"}
-            )
-            command = literal(argument)
-        except (ValueError, TypeError, KeyError, StopIteration):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    values[target.id] = assigned
             continue
+        if not isinstance(node, ast.Call):
+            continue
+        name = node.func.attr if isinstance(node.func, ast.Attribute) else ""
+        if name not in EXEC_SINKS:
+            continue
+        if any(kw.arg is None for kw in node.keywords):
+            raise ValueError(f"Unresolvable **kwargs passed to {name}()")
+        argument = node.args[0] if node.args else next(
+            (kw.value for kw in node.keywords if kw.arg in {"args", "command", "cmd"}),
+            None,
+        )
+        if argument is None:
+            continue
+        try:
+            command = literal(argument)
+        except (ValueError, TypeError, KeyError) as exc:
+            raise ValueError(f"Unresolvable dynamic command argument in {name}()") from exc
         if isinstance(command, str):
             inspect(command)
         elif isinstance(command, list) and all(isinstance(value, str) for value in command):
             segment(command)
+        else:
+            raise ValueError(f"Unsupported command argument type in {name}()")
 ```
 
 Incluso si alguien intenta escribir:
@@ -164,7 +195,7 @@ Incluso si alguien intenta escribir:
 python3 -c 'cmd = ["doc" + "ker", "ps"]; import subprocess; subprocess.run(cmd)'
 ```
 
-sin ejecutar ni una sola línea de Python, `literal()` evalúa estáticamente la asignación de variable y la concatenación de cadenas, y entrega `segment(["docker", "ps"])` para bloquearlo con precisión; mientras tanto, un `cat <<'EOF' > doc.md` normal que mencione `docker` queda descartado limpiamente por `strip_heredocs()`, sin falsos positivos.
+Sin ejecutar ni una sola línea de Python, `literal()` evalúa estáticamente asignaciones de variables, concatenaciones de cadenas y f-strings estáticos antes de pasar el resultado a `inspect()` o `segment()`. Si un sink de ejecución recibe argumentos dinámicos que no pueden resolverse estáticamente (como variables de entorno o `*args`/`**kwargs`), lanza `ValueError` (fail-closed) en lugar de compartir `except: continue` con `ast.Assign`. Mientras tanto, un `cat <<'EOF' > doc.md` normal que mencione `docker` sigue descartándose con `strip_heredocs()` sin falsos positivos.
 
 ### 2. Reutilizar un mismo script a nivel de proyecto con doble protocolo (`--protocol codex | agy`)
 
