@@ -303,3 +303,4 @@ cd ubuntu-dev-workstation-kit
 元記事（最新版・設定早見表）：[Hippo's Tech Blog](https://hippo0913.com/ja/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/?utm_source=zenn&utm_medium=syndication&utm_campaign=07-vim9-vimplus-troubleshooting-cheatsheet)（8 言語アーカイブ：[hippo0913.com/ja/](https://hippo0913.com/ja/?utm_source=zenn&utm_medium=syndication&utm_campaign=07-vim9-vimplus-troubleshooting-cheatsheet)）
 
 関連オープンソースキット（`--dry-run` / `--restore` 対応の Ubuntu GNOME・Vim 9 設定スクリプト）: [hippo0913/ubuntu-dev-workstation-kit](https://github.com/hippo0913/ubuntu-dev-workstation-kit?utm_source=zenn&utm_medium=syndication&utm_campaign=07-vim9-vimplus-troubleshooting-cheatsheet)
+<!-- zenn-retry: 2026-12-29T02:43:26.711Z -->
