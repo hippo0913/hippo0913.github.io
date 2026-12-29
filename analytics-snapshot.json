@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-29T08:17:55+08:00",
+  "capturedAt": "2026-12-29T23:13:28+08:00",
   "periodLabel": "2026-12-01 ~ 2026-12-28",
   "gsc": {
     "period": "2026-11-30 ~ 2026-12-27",
@@ -3193,9 +3193,9 @@
     "sitemapsDiscoveredUrls": 849,
     "indexNowUrls": 701,
     "urlSubmissionCount": 16,
-    "impressions": 844,
-    "clicks": 5,
-    "avgCtr": 0.6,
+    "impressions": 862,
+    "clicks": 6,
+    "avgCtr": 0.7,
     "avgPosition": 7.6,
     "queries": [
       {
@@ -3271,18 +3271,6 @@
         "avgPosition": 7.7
       },
       {
-        "query": "google antigravity 2.0 desktop",
-        "clicks": 0,
-        "impressions": 3,
-        "avgPosition": 9
-      },
-      {
-        "query": "agy remote control",
-        "clicks": 0,
-        "impressions": 3,
-        "avgPosition": 9
-      },
-      {
         "query": "agy antigravity.us com",
         "clicks": 0,
         "impressions": 3,
@@ -3293,6 +3281,18 @@
         "clicks": 0,
         "impressions": 3,
         "avgPosition": 6
+      },
+      {
+        "query": "google antigravity 2.0 desktop",
+        "clicks": 0,
+        "impressions": 3,
+        "avgPosition": 9
+      },
+      {
+        "query": "agy remote control",
+        "clicks": 0,
+        "impressions": 3,
+        "avgPosition": 9
       },
       {
         "query": "what is fork in antigravity",
@@ -3313,22 +3313,16 @@
         "avgPosition": 4
       },
       {
-        "query": "agy.exe agy.exe.old.d9d299d9",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 10
-      },
-      {
         "query": "google agy sup",
         "clicks": 0,
         "impressions": 2,
         "avgPosition": 4
       },
       {
-        "query": "what does fork do on antigrav",
+        "query": "agy.exe agy.exe.old.d9d299d9",
         "clicks": 0,
         "impressions": 2,
-        "avgPosition": 5
+        "avgPosition": 10
       },
       {
         "query": "model \"xxx\" isn't recognized · context assumed to be 1m tokens · update claude code, or see https://code.claude.com/docs/en/model-config",
@@ -3343,22 +3337,16 @@
         "avgPosition": 7
       },
       {
-        "query": "antigravity remote for windows",
+        "query": "q es rag en ia",
         "clicks": 0,
         "impressions": 2,
-        "avgPosition": 9
+        "avgPosition": 8
       },
       {
-        "query": "neovim へ移行せずに実現：定番 vim 9 + vimplus を非侵襲でモダンなダークすりガラス調エディタに改造する",
+        "query": "mdharness",
         "clicks": 0,
         "impressions": 2,
-        "avgPosition": 4
-      },
-      {
-        "query": "antigravity navigateur",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 9
+        "avgPosition": 7
       },
       {
         "query": "antigravity 2.0 desktop",
@@ -3367,16 +3355,28 @@
         "avgPosition": 5
       },
       {
+        "query": "agy 禁用browser",
+        "clicks": 0,
+        "impressions": 2,
+        "avgPosition": 8
+      },
+      {
         "query": "agy linux remote",
         "clicks": 0,
         "impressions": 2,
         "avgPosition": 10
       },
       {
-        "query": "antigravity app desktop",
+        "query": "gnome-remote-desktop 50.2 粘贴中文变\\u",
         "clicks": 0,
         "impressions": 2,
-        "avgPosition": 9
+        "avgPosition": 10
+      },
+      {
+        "query": "labaradas rag",
+        "clicks": 0,
+        "impressions": 2,
+        "avgPosition": 5
       }
     ],
     "dates": [
@@ -3464,6 +3464,11 @@
         "date": "2026-12-26",
         "clicks": 0,
         "impressions": 16
+      },
+      {
+        "date": "2026-12-27",
+        "clicks": 1,
+        "impressions": 18
       }
     ]
   },
@@ -3478,10 +3483,10 @@
         "channel": "直接访问 / 书签",
         "sourceMedium": "(direct) / (none)",
         "sessions": 387,
-        "engagedSessions": 114,
-        "engagementRate": 29.46,
-        "avgDuration": "51秒",
-        "events": 1676
+        "engagedSessions": 115,
+        "engagementRate": 29.72,
+        "avgDuration": "55秒",
+        "events": 1683
       },
       {
         "channel": "iT邦幫忙引流",
@@ -3489,8 +3494,8 @@
         "sessions": 82,
         "engagedSessions": 54,
         "engagementRate": 65.85,
-        "avgDuration": "5分54秒",
-        "events": 465
+        "avgDuration": "7分41秒",
+        "events": 497
       },
       {
         "channel": "百度搜索",
@@ -3538,15 +3543,6 @@
         "events": 103
       },
       {
-        "channel": "(not set)",
-        "sourceMedium": "(not set)",
-        "sessions": 12,
-        "engagedSessions": 0,
-        "engagementRate": 0,
-        "avgDuration": "5分43秒",
-        "events": 54
-      },
-      {
         "channel": "Qiita 引流",
         "sourceMedium": "qiita.com / referral",
         "sessions": 11,
@@ -3592,6 +3588,15 @@
         "events": 57
       },
       {
+        "channel": "(not set)",
+        "sourceMedium": "(not set)",
+        "sessions": 5,
+        "engagedSessions": 0,
+        "engagementRate": 0,
+        "avgDuration": "50秒",
+        "events": 14
+      },
+      {
         "channel": "DuckDuckGo 搜索",
         "sourceMedium": "duckduckgo / organic",
         "sessions": 3,
@@ -3613,10 +3618,10 @@
         "channel": "cn.bing.com 外链引流",
         "sourceMedium": "cn.bing.com / referral",
         "sessions": 2,
-        "engagedSessions": 1,
-        "engagementRate": 50,
-        "avgDuration": "1分12秒",
-        "events": 17
+        "engagedSessions": 2,
+        "engagementRate": 100,
+        "avgDuration": "10分57秒",
+        "events": 18
       },
       {
         "channel": "GitHub 引流",
@@ -6077,6 +6082,14 @@
   ],
   "cnblogs": [
     {
+      "slug": "04-core-workflow-slash-commands",
+      "title": "Google Antigravity 工作流命令：/plan、/grill-me、/goal 与 /learn",
+      "url": "https://www.cnblogs.com/hippo0913/p/24112755",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
       "slug": "adv-04-backup-cross-platform-and-bootstrap",
       "title": "本机 AGY 环境备份、跨平台改造与新机一键初始化实战",
       "url": "https://www.cnblogs.com/hippo0913/p/24104705",
@@ -6462,11 +6475,11 @@
     }
   ],
   "cloudSources": {
-    "cnblogs": "2026-12-29T08:17:55+08:00",
-    "bing": "2026-12-29T08:17:55+08:00",
-    "ga4": "2026-12-29T08:17:55+08:00",
-    "gsc": "2026-12-29T08:17:55+08:00",
-    "yandex": "2026-12-29T08:17:55+08:00"
+    "cnblogs": "2026-12-29T23:13:28+08:00",
+    "bing": "2026-12-29T23:13:28+08:00",
+    "ga4": "2026-12-29T23:13:28+08:00",
+    "gsc": "2026-12-29T23:13:28+08:00",
+    "yandex": "2026-12-29T23:13:28+08:00"
   },
   "naver": {
     "connected": true,
@@ -6486,7 +6499,7 @@
     "apiConnected": true,
     "hostLoaded": true,
     "hostId": "https:hippo0913.com:443",
-    "updatedAt": "2026-12-29T08:18:02+08:00",
+    "updatedAt": "2026-12-29T23:13:37+08:00",
     "excludedPages": 0,
     "sqi": 0,
     "avgPosition": 10.2,

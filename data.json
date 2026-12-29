@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29 08:18 CST",
-  "capturedAt": "2026-12-29T08:17:55+08:00",
+  "updatedAt": "2026-12-29 23:13 CST",
+  "capturedAt": "2026-12-29T23:13:28+08:00",
   "periodLabel": "2026-12-01 ~ 2026-12-28",
   "overview": {
     "basePosts": 88,
@@ -28,11 +28,11 @@
       "gsc": 1149,
       "juejin": 34484
     },
-    "totalInteractions": 373,
+    "totalInteractions": 379,
     "breakdownInteractions": {
-      "likes": 117,
-      "collects": 193,
-      "comments": 62,
+      "likes": 119,
+      "collects": 195,
+      "comments": 64,
       "codeCopies": 1
     },
     "gscIndexed": 669,
@@ -41,7 +41,7 @@
     "gscAvgPosition": 17.5,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 0,
-    "totalPublishedAcrossPlatforms": 382,
+    "totalPublishedAcrossPlatforms": 385,
     "activeUsers": 553,
     "sessions": 689,
     "externalSessions": 298,
@@ -85,12 +85,12 @@
         "pct": 0
       },
       "totalInteractions": {
-        "diff": 1,
-        "pct": 0.3
+        "diff": 7,
+        "pct": 1.9
       },
       "totalPublished": {
-        "diff": 6,
-        "pct": 1.6
+        "diff": 9,
+        "pct": 2.4
       }
     },
     "weekly": {
@@ -125,12 +125,12 @@
         "pct": 2.2
       },
       "totalInteractions": {
-        "diff": 41,
-        "pct": 12.3
+        "diff": 47,
+        "pct": 14.2
       },
       "totalPublished": {
-        "diff": 81,
-        "pct": 26.9
+        "diff": 84,
+        "pct": 27.9
       }
     },
     "historyDays": 16
@@ -520,7 +520,7 @@
     },
     {
       "date": "2026-12-29",
-      "capturedAt": "2026-12-29T08:17:55+08:00",
+      "capturedAt": "2026-12-29T23:13:28+08:00",
       "totalViews": 14446,
       "blogViews": 1004,
       "zhihuViews": 5319,
@@ -536,12 +536,12 @@
       "gscAvgPosition": 17.5,
       "totalImpressions": 35633,
       "juejinImpressions": 34484,
-      "totalInteractions": 373,
-      "collects": 193,
-      "likes": 117,
-      "comments": 62,
+      "totalInteractions": 379,
+      "collects": 195,
+      "likes": 119,
+      "comments": 64,
       "codeCopies": 1,
-      "totalPublished": 382,
+      "totalPublished": 385,
       "githubStars": 0
     }
   ],
@@ -662,10 +662,10 @@
         "category": "direct",
         "platform": "direct",
         "sessions": 387,
-        "engagedSessions": 114,
-        "engagementRate": "29.46%",
-        "avgDuration": "51秒",
-        "events": 1676
+        "engagedSessions": 115,
+        "engagementRate": "29.72%",
+        "avgDuration": "55秒",
+        "events": 1683
       },
       {
         "source": "ithelp.ithome.com.tw / referral",
@@ -675,8 +675,8 @@
         "sessions": 82,
         "engagedSessions": 54,
         "engagementRate": "65.85%",
-        "avgDuration": "5分54秒",
-        "events": 465
+        "avgDuration": "7分41秒",
+        "events": 497
       },
       {
         "source": "baidu / organic",
@@ -734,17 +734,6 @@
         "events": 103
       },
       {
-        "source": "(not set)",
-        "channel": "(not set)",
-        "category": "other",
-        "platform": "other",
-        "sessions": 12,
-        "engagedSessions": 0,
-        "engagementRate": "0%",
-        "avgDuration": "5分43秒",
-        "events": 54
-      },
-      {
         "source": "qiita.com / referral",
         "channel": "Qiita 引流",
         "category": "referral",
@@ -800,6 +789,17 @@
         "events": 57
       },
       {
+        "source": "(not set)",
+        "channel": "(not set)",
+        "category": "other",
+        "platform": "other",
+        "sessions": 5,
+        "engagedSessions": 0,
+        "engagementRate": "0%",
+        "avgDuration": "50秒",
+        "events": 14
+      },
+      {
         "source": "duckduckgo / organic",
         "channel": "DuckDuckGo 搜索",
         "category": "organic",
@@ -827,10 +827,10 @@
         "category": "referral",
         "platform": "other",
         "sessions": 2,
-        "engagedSessions": 1,
-        "engagementRate": "50%",
-        "avgDuration": "1分12秒",
-        "events": 17
+        "engagedSessions": 2,
+        "engagementRate": "100%",
+        "avgDuration": "10分57秒",
+        "events": 18
       },
       {
         "source": "github.com / referral",
@@ -2896,9 +2896,9 @@
         "https://hippo0913.com/sitemap_index.xml",
         "https://hippo0913.com/sitemap.xml"
       ],
-      "impressions": 844,
-      "clicks": 5,
-      "avgCtr": 0.6,
+      "impressions": 862,
+      "clicks": 6,
+      "avgCtr": 0.7,
       "avgPosition": 7.6,
       "queries": [
         {
@@ -2974,18 +2974,6 @@
           "avgPosition": 7.7
         },
         {
-          "query": "google antigravity 2.0 desktop",
-          "clicks": 0,
-          "impressions": 3,
-          "avgPosition": 9
-        },
-        {
-          "query": "agy remote control",
-          "clicks": 0,
-          "impressions": 3,
-          "avgPosition": 9
-        },
-        {
           "query": "agy antigravity.us com",
           "clicks": 0,
           "impressions": 3,
@@ -2996,6 +2984,18 @@
           "clicks": 0,
           "impressions": 3,
           "avgPosition": 6
+        },
+        {
+          "query": "google antigravity 2.0 desktop",
+          "clicks": 0,
+          "impressions": 3,
+          "avgPosition": 9
+        },
+        {
+          "query": "agy remote control",
+          "clicks": 0,
+          "impressions": 3,
+          "avgPosition": 9
         },
         {
           "query": "what is fork in antigravity",
@@ -3016,22 +3016,16 @@
           "avgPosition": 4
         },
         {
-          "query": "agy.exe agy.exe.old.d9d299d9",
-          "clicks": 0,
-          "impressions": 2,
-          "avgPosition": 10
-        },
-        {
           "query": "google agy sup",
           "clicks": 0,
           "impressions": 2,
           "avgPosition": 4
         },
         {
-          "query": "what does fork do on antigrav",
+          "query": "agy.exe agy.exe.old.d9d299d9",
           "clicks": 0,
           "impressions": 2,
-          "avgPosition": 5
+          "avgPosition": 10
         },
         {
           "query": "model \"xxx\" isn't recognized · context assumed to be 1m tokens · update claude code, or see https://code.claude.com/docs/en/model-config",
@@ -3046,22 +3040,16 @@
           "avgPosition": 7
         },
         {
-          "query": "antigravity remote for windows",
+          "query": "q es rag en ia",
           "clicks": 0,
           "impressions": 2,
-          "avgPosition": 9
+          "avgPosition": 8
         },
         {
-          "query": "neovim へ移行せずに実現：定番 vim 9 + vimplus を非侵襲でモダンなダークすりガラス調エディタに改造する",
+          "query": "mdharness",
           "clicks": 0,
           "impressions": 2,
-          "avgPosition": 4
-        },
-        {
-          "query": "antigravity navigateur",
-          "clicks": 0,
-          "impressions": 2,
-          "avgPosition": 9
+          "avgPosition": 7
         },
         {
           "query": "antigravity 2.0 desktop",
@@ -3070,16 +3058,28 @@
           "avgPosition": 5
         },
         {
+          "query": "agy 禁用browser",
+          "clicks": 0,
+          "impressions": 2,
+          "avgPosition": 8
+        },
+        {
           "query": "agy linux remote",
           "clicks": 0,
           "impressions": 2,
           "avgPosition": 10
         },
         {
-          "query": "antigravity app desktop",
+          "query": "gnome-remote-desktop 50.2 粘贴中文变\\u",
           "clicks": 0,
           "impressions": 2,
-          "avgPosition": 9
+          "avgPosition": 10
+        },
+        {
+          "query": "labaradas rag",
+          "clicks": 0,
+          "impressions": 2,
+          "avgPosition": 5
         }
       ],
       "dates": [
@@ -3167,10 +3167,15 @@
           "date": "2026-12-26",
           "clicks": 0,
           "impressions": 16
+        },
+        {
+          "date": "2026-12-27",
+          "clicks": 1,
+          "impressions": 18
         }
       ],
       "ga4Sessions": 7,
-      "note": "已收录 首页 · 近 28 天 844 曝光",
+      "note": "已收录 首页 · 近 28 天 862 曝光",
       "consoleUrl": "https://www.bing.com/webmasters/searchperformance?siteUrl=https%3A%2F%2Fhippo0913.com%2F"
     },
     "baidu": {
@@ -3261,7 +3266,7 @@
       "impressions": null,
       "likes": 3,
       "collects": 0,
-      "comments": 29,
+      "comments": 31,
       "collectRate": 0,
       "schedule": "每日自动同步（EN 53 · ES 14 · FR 13）",
       "latestTitle": "Google Antigravity vs Claude Code: comparativa y uso dual",
@@ -3272,25 +3277,25 @@
       "id": "qiita",
       "name": "Qiita",
       "lang": "日本語",
-      "published": 49,
+      "published": 50,
       "total": 88,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
-      "likes": 34,
-      "collects": 12,
+      "likes": 36,
+      "collects": 14,
       "comments": 23,
       "collectRate": 0,
       "schedule": "每日 2 篇自动同步",
-      "latestTitle": "ローカル AGY 環境のバックアップ、クロスプラットフォーム対応と新規マシンへのワンクリック構築実践",
-      "latestUrl": "https://qiita.com/ohe009528/items/de07ba9c175e2b61c720",
+      "latestTitle": "Antigravityコマンド：/plan・/goal他",
+      "latestUrl": "https://qiita.com/ohe009528/items/936e72a73bc9d48e5303",
       "highlight": "日文技术圈稳定同步中，持续积累日文外链"
     },
     {
       "id": "zenn",
       "name": "Zenn",
       "lang": "日本語",
-      "published": 7,
+      "published": 8,
       "total": 88,
       "views": null,
       "viewsSupported": false,
@@ -3300,15 +3305,15 @@
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 1 篇自动同步（Git 分支联动）",
-      "latestTitle": "単一規約で両ツールを駆動：AGENTS.md・Skills・MCP 共通化アーキテクチャ",
-      "latestUrl": "https://zenn.dev/hippo0913/articles/dual-agent-ssot-agents-md-skills-mcp-architecture",
+      "latestTitle": "Vim 9 + vimplus 頻出トラブル解決早見表",
+      "latestUrl": "https://zenn.dev/hippo0913/articles/07-vim9-vimplus-troubleshooting-cheatsheet",
       "highlight": "日文深度阅读阵地，与主站日文版双向联动"
     },
     {
       "id": "cnblogs",
       "name": "博客园",
       "lang": "中文",
-      "published": 48,
+      "published": 49,
       "total": 88,
       "views": null,
       "viewsSupported": false,
@@ -3318,8 +3323,8 @@
       "comments": 0,
       "collectRate": 0,
       "schedule": "每日 2 篇自动同步",
-      "latestTitle": "本机 AGY 环境备份、跨平台改造与新机一键初始化实战",
-      "latestUrl": "https://www.cnblogs.com/hippo0913/p/24104705",
+      "latestTitle": "Google Antigravity 工作流命令：/plan、/grill-me、/goal 与 /learn",
+      "latestUrl": "https://www.cnblogs.com/hippo0913/p/24112755",
       "highlight": "中文百度/必应高权重入口，稳步收录中"
     },
     {
@@ -3382,20 +3387,20 @@
     }
   ],
   "github": {
-    "updatedAt": "2026-12-29 08:18 CST",
+    "updatedAt": "2026-12-29 23:13 CST",
     "totals": {
       "repos": 4,
       "kitRepos": 3,
       "stars": 0,
       "forks": 0,
-      "views14d": 27,
-      "uniqueVisitors14d": 19,
-      "kitViews14d": 27,
-      "kitUniqueVisitors14d": 19,
-      "clones14d": 1276,
-      "uniqueCloners14d": 351,
-      "kitClones14d": 136,
-      "kitUniqueCloners14d": 98
+      "views14d": 33,
+      "uniqueVisitors14d": 20,
+      "kitViews14d": 33,
+      "kitUniqueVisitors14d": 20,
+      "clones14d": 1173,
+      "uniqueCloners14d": 339,
+      "kitClones14d": 138,
+      "kitUniqueCloners14d": 100
     },
     "repos": [
       {
@@ -3411,10 +3416,10 @@
         "openIssues": 2,
         "views14d": 0,
         "uniqueVisitors14d": 0,
-        "clones14d": 1140,
-        "uniqueCloners14d": 253,
+        "clones14d": 1035,
+        "uniqueCloners14d": 239,
         "isBlogSite": true,
-        "pushedAt": "2026-12-28",
+        "pushedAt": "2026-12-29",
         "trafficAvailable": true
       },
       {
@@ -3428,10 +3433,10 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 0,
-        "views14d": 13,
-        "uniqueVisitors14d": 10,
-        "clones14d": 31,
-        "uniqueCloners14d": 26,
+        "views14d": 18,
+        "uniqueVisitors14d": 12,
+        "clones14d": 32,
+        "uniqueCloners14d": 27,
         "isBlogSite": false,
         "pushedAt": "2026-12-16",
         "trafficAvailable": true
@@ -3448,9 +3453,9 @@
         "forks": 0,
         "openIssues": 0,
         "views14d": 4,
-        "uniqueVisitors14d": 4,
-        "clones14d": 47,
-        "uniqueCloners14d": 33,
+        "uniqueVisitors14d": 3,
+        "clones14d": 48,
+        "uniqueCloners14d": 34,
         "isBlogSite": false,
         "pushedAt": "2026-12-17",
         "trafficAvailable": true
@@ -3466,7 +3471,7 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 0,
-        "views14d": 10,
+        "views14d": 11,
         "uniqueVisitors14d": 5,
         "clones14d": 58,
         "uniqueCloners14d": 39,
@@ -3532,11 +3537,11 @@
     "baiduCapturedAt": "2026-12-16T10:38:06+08:00",
     "naverCapturedAt": null,
     "cloudSources": {
-      "cnblogs": "2026-12-29T08:17:55+08:00",
-      "bing": "2026-12-29T08:17:55+08:00",
-      "ga4": "2026-12-29T08:17:55+08:00",
-      "gsc": "2026-12-29T08:17:55+08:00",
-      "yandex": "2026-12-29T08:17:55+08:00"
+      "cnblogs": "2026-12-29T23:13:28+08:00",
+      "bing": "2026-12-29T23:13:28+08:00",
+      "ga4": "2026-12-29T23:13:28+08:00",
+      "gsc": "2026-12-29T23:13:28+08:00",
+      "yandex": "2026-12-29T23:13:28+08:00"
     }
   },
   "articles": [
