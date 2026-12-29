@@ -1,5 +1,5 @@
 ---
-title: "Project-Level .agent/ Isolation, Dual-Protocol Hooks & Read-Only DB/Redis Plugins"
+title: ".agent/ Isolation, Dual-Protocol Hooks & Read-Only DB MCP"
 date: 2026-11-28 17:45:00
 updated: 2026-11-28 17:45:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity
 series: antigravity-advanced
 series_index: 3
-description: "Production engineering setup for multi-AI-tool repositories: isolate .agent/ with zero cross-tool dependencies, write escape-proof dual-protocol Hooks using static lexing, heredoc parsing, and Python AST, and build a local K3s read-only PostgreSQL/Redis MCP plugin that keeps credentials out of Git, ps aux, and stderr."
+description: "Multi-AI repo setup: .agent/ isolation, static lexical/AST escape-proof dual-protocol Hooks, and a redacted local K3s read-only PG/Redis MCP plugin."
 cover: /img/antigravity/adv-03-cover.webp
 ---
 
@@ -82,7 +82,7 @@ description: Project-level Antigravity (AGY) isolation boundaries and local runt
 
 ### 2. Run Serial Lint Immediately After Edits (`auto-lint-after-edit.md`)
 
-Another high-leverage rule is `.agent/rules/auto-lint-after-edit.md` (also `trigger: always_on`). Previously, the fastest way an agent could peg CPU and memory on a devbox was spawning parallel `golangci-lint` processes—or running frontend linters with `--fix` and reformatting unrelated files. Hardcoding serial flags and banning `--fix` directly in the rule eliminates both:
+Another practical rule is `.agent/rules/auto-lint-after-edit.md` (also `trigger: always_on`). Previously, the fastest way an agent could peg CPU and memory on a devbox was spawning parallel `golangci-lint` processes—or running frontend linters with `--fix` and reformatting unrelated files. Hardcoding serial flags and banning `--fix` directly in the rule eliminates both:
 
 - **Go backend**: `python3 scripts/dev-runtime.py exec api-service-dev env GOMAXPROCS=1 GOFLAGS=-p=1 golangci-lint run --concurrency=1 <affected-package-paths>`
 - **Frontend (Vue / TS / CSS)**: `python3 scripts/dev-runtime.py exec web-dev sh -ec 'npx oxlint <files...> && npx eslint <files...> && npx stylelint <style-or-vue-files...>'` (`--fix` explicitly prohibited)

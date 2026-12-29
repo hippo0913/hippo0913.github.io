@@ -33,9 +33,9 @@
       "synced_at": "2026-12-08T04:14:02Z"
     },
     "antigravity/adv-03-project-agent-isolation-hooks-and-readonly-mcp.md": {
-      "source_sha256": "659e9aa4c458625ebab6f62b90ac7331e23492031070635afe37696f6e8e323c",
-      "target_sha256": "8ae8ec6143d8cd477fa9e150d23ea9db28569d6b996a107fcab3db245124656a",
-      "synced_at": "2026-12-08T06:54:48Z"
+      "source_sha256": "eea5dee0bd1ae1c62a2e520e6ff397f8aa60f25f3c26195a39eaa34160b36bb4",
+      "target_sha256": "f9ea9b1bc86122a485d730c4b4f82ea92a1c18336d2b35f42bfe1c4c140c7080",
+      "synced_at": "2026-12-29T09:04:43Z"
     },
     "antigravity/adv-04-backup-cross-platform-and-bootstrap.md": {
       "source_sha256": "9a298c755299a86c2863299288985f60ca2ec5222b60026db63dfe14a9a3c528",

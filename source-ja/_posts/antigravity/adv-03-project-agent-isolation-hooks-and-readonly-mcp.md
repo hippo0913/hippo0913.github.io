@@ -1,5 +1,5 @@
 ---
-title: "プロジェクト単位の .agent/ 分離、デュアルプロトコル Hooks と読み取り専用 DB/Redis プラグイン実践"
+title: ".agent/ 分離・Hooks・読取専用 MCP 実践"
 date: 2026-11-28 17:45:00
 updated: 2026-11-28 17:45:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity 実践
 series: antigravity-advanced
 series_index: 3
-description: "複数の AI コーディングツールが共存する実務リポジトリ向けのエンジニアリング実践：.agent/ ルールでクロスツール依存をゼロにし、静的字句解析・heredoc・Python AST でエスケープ防止のデュアルプロトコル Hooks を実装。さらに認証情報を Git・ps aux・stderr のいずれにも残さないローカル K3s 読み取り専用 PostgreSQL/Redis MCP プラグインを構築します。"
+description: "複数 AI ツール共存の実践：.agent/ 分離、字句/AST 迂回防止のデュアルプロトコル Hooks、認証情報非露出のローカル K3s 読取専用 PG/Redis MCP プラグイン。"
 cover: /img/antigravity/adv-03-cover.webp
 ---
 
@@ -18,9 +18,9 @@ cover: /img/antigravity/adv-03-cover.webp
 
 1. **マルチツール共存による相互汚染**：同じリポジトリの中で、ある同僚は Cursor、別の同僚は Codex、また別の同僚は Claude Code を使い、自分は AGY を使います。手間を省いて `.agent/` から `.codex/` や `.claude/` のスクリプトを直接参照してしまうと、ある日同僚がディレクトリ構成を変えた瞬間に AGY 側だけ謎のエラーで壊れます。逆に、他人が管理しているディレクトリをこちらから勝手に触るわけにもいきません。
 2. **ドキュメントにルールを書いても、Agent はつい破ってしまう**：`AGENTS.md` に「ホスト側で `go test` / `pnpm dev` を実行せず、必ずローカル K3s Pod 内で実行すること」「ドキュメント用途以外で Docker を起動しないこと」と明記しても、コンテキストが長くなるとモデルは平気で `go test ./...` を叩いたり、`bash -c` や `python -c` を一層かませてすり抜けたりします。
-3. **ローカル DB を手軽に調べたいが、データ破壊やパスワード漏洩は防ぎたい**：結合デバッグ時に Agent からローカル K3s 内の PostgreSQL や Redis を直接参照できると大幅な時短になりますが、パスワード入りの接続文字列をコマンド引数や設定ファイルへ直書きすれば Git に入れられないだけでなく、`ps aux` や `stderr` からも平文パスワードが露出してしまいます。
+3. **ローカル DB を手軽に調べたいが、データ破壊やパスワード漏洩は防ぎたい**：結合デバッグ時に Agent からローカル K3s 内の PostgreSQL や Redis を直接参照できると大幅な時短になります。しかし、パスワード入りの接続文字列をコマンド引数や設定ファイルへ直書きすれば Git に入れられないだけでなく、`ps aux` や `stderr` からも平文パスワードが露出してしまいます。
 
-本記事では、Go + Vue + K3s 構成のマイクロサービスリポジトリで実際に運用している仕組み（リポジトリ名と環境変数プレフィックスは `app-cloud` / `APP_*` にマスク済み）をもとに、**ディレクトリ分離、エスケープ防止のデュアルプロトコル Hooks、ローカル読み取り専用 DB/Redis プラグイン**の 3 本柱を順番に解説します。
+本記事は、Go + Vue + K3s 構成のマイクロサービスリポジトリで実際に運用している設定（リポジトリ名と環境変数プレフィックスは `app-cloud` / `APP_*` にマスク済み）をもとにしています。以下では、**ディレクトリ分離、エスケープ防止のデュアルプロトコル Hooks、ローカル読み取り専用 DB/Redis プラグイン**の 3 本柱を順番に解説します。
 
 <!-- more -->
 
@@ -196,7 +196,7 @@ def python_commands(source):
 python3 -c 'cmd = ["doc" + "ker", "ps"]; import subprocess; subprocess.run(cmd)'
 ```
 
-Python コードを 1 行も実行することなく、`literal()` が変数代入・文字列連結・静的な f-string を評価して `inspect()` や `segment()` に渡します。環境変数や `*args`/`**kwargs` のように静的解決できない動的引数が実行 sink に渡された場合は、`ast.Assign` と `except: continue` を共有せず個別に `ValueError` を送出（fail-closed）して遮断します。通常の `cat <<'EOF' > doc.md` 本文に含まれる `docker` は引き続き `strip_heredocs()` で除外されるため誤ブロックは起きません。
+Python コードを 1 行も実行することなく、`literal()` が変数代入・文字列連結・静的な f-string を評価して `inspect()` や `segment()` に渡します。環境変数や `*args`/`**kwargs` のように静的解決できない動的引数が実行エントリに渡された場合は、`ast.Assign` と `except: continue` を共有せず個別に `ValueError` を送出（fail-closed）して遮断します。通常の `cat <<'EOF' > doc.md` 本文に含まれる `docker` は引き続き `strip_heredocs()` で除外されるため誤ブロックは起きません。
 
 ### 2. プロジェクト単位で 1 本のスクリプトをデュアルプロトコル再利用（`--protocol codex | agy`）
 
@@ -556,7 +556,7 @@ if __name__ == "__main__":
 | ファイル | スコープ | 解決する課題 |
 | :--- | :---: | :--- |
 | `~/.gemini/config/hooks/deny-docker-agy.py` | ユーザー単位 | 字句解析＋heredoc＋Python AST でドキュメント用途以外の Docker を静的遮断し、`docs-dev` の最小ホワイトリストのみ許可 |
-| `.agent/rules/agy-workspace.md` | プロジェクト単位 | マルチツールのディレクトリ分離、Skill ルーティング優先順位、サンドボックス承認を再利用しやすい固定リテラルプレフィックス |
+| `.agent/rules/agy-workspace.md` | プロジェクト単位 | マルチツールのディレクトリ分離、スキルルーティング優先順位、サンドボックス承認を再利用しやすい固定リテラルプレフィックス |
 | `.agent/rules/auto-lint-after-edit.md` | プロジェクト単位 | コード編集直後に K3s Pod 内で直列 lint を実行（並列過負荷とフロントエンドの `--fix` を禁止） |
 | `.agent/hooks.json` + `scripts/hook-command-policy.py` | デュアルプロトコル共用 | 同一の静的パーサーで `--protocol codex|agy` の双方に対応し、ホスト側でのビルド・サーバー起動を遮断 |
 | `scripts/hook-docs-sidebar.py` | デュアルプロトコル共用 | `docs/**/*.md` のパス集合 SHA-256 フィンガープリント＋`flock` でサイドバーを増分同期し、本文編集時のオーバーヘッドをゼロ化 |

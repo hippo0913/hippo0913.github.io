@@ -1,5 +1,5 @@
 ---
-title: "Isolation projet .agent/, Hooks double protocole et plugins DB/Redis en lecture seule"
+title: "Isolation .agent/, Hooks double protocole et MCP DB/Redis"
 date: 2026-11-28 17:45:00
 updated: 2026-11-28 17:45:00
 tags:
@@ -10,15 +10,15 @@ categories:
   - Guide Pratique Antigravity
 series: antigravity-advanced
 series_index: 3
-description: "Mise en œuvre en ingénierie dans un vrai dépôt métier où cohabitent plusieurs outils de programmation IA : règles .agent/ sans aucune dépendance inter-outils, Hooks double protocole anti-contournement par analyse lexicale/heredoc/AST Python, et plugin MCP local K3s PostgreSQL/Redis en lecture seule dont les identifiants n'entrent ni dans Git, ni dans ps aux, ni dans stderr."
+description: "Dépôt multi-outils IA : isolation .agent/, Hooks double protocole (shlex/AST) et plugin MCP K3s PG/Redis en lecture seule, sans fuite d'identifiants."
 cover: /img/antigravity/adv-03-cover.webp
 ---
 
 Les deux articles précédents portaient uniquement sur l'expérience utilisateur de votre poste local, sans toucher aux dépôts métier. Mais dès que l'on introduit `agy` dans un vrai dépôt d'équipe, les problèmes changent immédiatement de nature :
 
 1. **La cohabitation multi-outils crée vite des contaminations croisées** : dans un même dépôt, certains collègues utilisent Cursor, d'autres Codex, d'autres Claude Code, et moi AGY. Si, par facilité, je fais pointer `.agent/` vers des scripts dans `.codex/` ou `.claude/`, le jour où un collègue réorganise son arborescence, AGY casse sans prévenir ; inversement, je ne dois pas modifier les répertoires maintenus par les autres.
-2. **Des contraintes purement documentaires finissent toujours par être enfreintes par l'Agent** : `AGENTS.md` a beau stipuler noir sur blanc « interdiction de lancer `go test` / `pnpm dev` sur l'hôte, tout passe par le Pod K3s local » et « interdiction d'utiliser Docker hors documentation », dès que le contexte s'allonge, le modèle retape mécaniquement `go test ./...` ou passe par un `bash -c` ou un `python -c` pour contourner la règle.
-3. **Interroger les bases locales doit rester pratique sans risquer ni suppression de données ni fuite de mot de passe dans les logs** : lors d'un débogage d'intégration, laisser l'Agent consulter directement le PostgreSQL et le Redis du cluster K3s local fait gagner un temps précieux ; mais glisser une chaîne de connexion contenant un mot de passe dans des arguments CLI ou un fichier de configuration empêche non seulement de versionner dans Git, mais expose aussi le secret dans `ps aux` et `stderr`.
+2. **Des contraintes purement documentaires finissent toujours par être enfreintes par l'Agent** : `AGENTS.md` a beau stipuler noir sur blanc « interdiction de lancer `go test` / `pnpm dev` sur l'hôte, tout passe par le Pod K3s local » et « interdiction d'utiliser Docker hors documentation ». Pourtant, dès que le contexte s'allonge, le modèle retape mécaniquement `go test ./...` ou passe par un `bash -c` ou un `python -c` pour contourner la règle.
+3. **Interroger les bases locales doit rester pratique sans risquer ni suppression de données ni fuite de mot de passe dans les logs** : lors d'un débogage d'intégration, laisser l'Agent consulter directement le PostgreSQL et le Redis du cluster K3s local fait gagner un temps précieux. Mais glisser une chaîne de connexion contenant un mot de passe dans des arguments CLI ou un fichier de configuration empêche non seulement de versionner dans Git, mais expose aussi le secret dans `ps aux` et `stderr`.
 
 En m'appuyant sur la configuration réellement déployée dans un dépôt microservices Go + Vue + K3s (dont le nom du dépôt et le préfixe des variables d'environnement ont été anonymisés en `app-cloud` / `APP_*`), cet article détaille trois briques clés : **l'isolation des répertoires, les Hooks double protocole anti-contournement et le plugin local DB/Redis en lecture seule**.
 
@@ -43,7 +43,7 @@ app-cloud/
 ├── .agent/                         # Dédié à AGY, aucune dépendance envers .codex / .claude
 │   ├── hooks.json                  # Monte les scripts racine scripts/hook-*.py --protocol agy
 │   ├── rules/
-│   │   ├── agy-workspace.md        # trigger: always_on, frontières d'isolation et routage des skills
+│   │   ├── agy-workspace.md        # trigger: always_on, frontières d'isolation et routage des Skills
 │   │   └── auto-lint-after-edit.md # trigger: always_on, porte lint séquentielle après édition
 │   ├── skills/                     # Skills spécifiques au projet (proj-review / proj-jira, etc.)
 │   └── plugins/
@@ -66,14 +66,14 @@ description: Frontières d'isolation dédiées à Antigravity (AGY) et contraint
 # Règles d'isolation et d'exécution AGY du projet
 
 1. **Aucune dépendance envers Codex / Claude** :
-   - Les règles, skills, Hooks et plugins propres à AGY sont centralisés dans `.agent/`, et les scripts d'ingénierie communs appellent `scripts/`.
-   - Interdiction de lire, référencer ou dépendre d'un quelconque script, Hook, skill ou artefact issu de `.codex/` ou `.claude/`.
+   - Les règles, Skills, Hooks et plugins propres à AGY sont centralisés dans `.agent/`, et les scripts d'ingénierie communs appellent `scripts/`.
+   - Interdiction de lire, référencer ou dépendre d'un quelconque script, Hook, Skill ou artefact issu de `.codex/` ou `.claude/`.
    - Ne jamais modifier `.codex/`, `.claude/` ou `.cursor/` maintenus par les collègues.
 2. **Environnement d'exécution local (K3s prioritaire, exception Docker pour la doc)** :
    - Les builds, lints et tests métier s'exécutent dans les Pods K3s via `python3 scripts/dev-runtime.py exec <service> ...` ; Docker/Compose est interdit hors documentation.
-3. **Priorité du routage des skills projet sur les skills globaux** :
-   - Utiliser en priorité le skill projet `proj-review` pour la revue de code (avant le skill global `code-review`).
-   - Utiliser en priorité le skill projet `proj-jira` pour les commits et MR métier (avant le skill global `git-commit`), en respectant le format imposé.
+3. **Priorité du routage des Skills projet sur les Skills globaux** :
+   - Utiliser en priorité le Skill projet `proj-review` pour la revue de code (avant le Skill global `code-review`).
+   - Utiliser en priorité le Skill projet `proj-jira` pour les commits et MR métier (avant le Skill global `git-commit`), en respectant le format imposé.
 4. **Périmètre d'usage du MCP projet (`local-k3s-mcp`)** :
    - `local-k3s-mcp_db` est strictement en lecture seule et limité à 100 lignes ; `local-k3s-mcp_redis` n'exécute par défaut que des lectures (`get`, `list`).
 5. **Forme des commandes en sandbox** :
@@ -195,7 +195,7 @@ Même si quelqu'un écrit :
 python3 -c 'cmd = ["doc" + "ker", "ps"]; import subprocess; subprocess.run(cmd)'
 ```
 
-Sans exécuter la moindre ligne de Python, `literal()` évalue statiquement les affectations de variables, les concaténations de chaînes et les f-strings statiques avant de transmettre le résultat à `inspect()` ou `segment()`. Si un point d'exécution reçoit des arguments dynamiques impossibles à résoudre statiquement (variables d'environnement, `*args`/`**kwargs`), il lève `ValueError` (fail-closed) au lieu de partager `except: continue` avec `ast.Assign`. Un simple `cat <<'EOF' > doc.md` mentionnant `docker` reste écarté par `strip_heredocs()` sans faux positif.
+Sans exécuter la moindre ligne de Python, `literal()` évalue statiquement les affectations de variables, les concaténations de chaînes et les f-strings statiques avant de transmettre le résultat à `inspect()` ou `segment()`. Si un point d'exécution reçoit des arguments dynamiques impossibles à résoudre statiquement (variables d'environnement, `*args`/`**kwargs`), il lève `ValueError` (fail-closed) et refuse l'exécution, au lieu de partager `except: continue` avec `ast.Assign`. Un simple `cat <<'EOF' > doc.md` mentionnant `docker` reste écarté par `strip_heredocs()` sans faux positif.
 
 ### 2. Réutiliser un seul script projet en double protocole (`--protocol codex | agy`)
 

@@ -1,5 +1,5 @@
 ---
-title: 專案級 .agent/ 隔離、雙協定 Hooks 與唯讀 DB/Redis 外掛實戰
+title: .agent/ 隔離、雙協定 Hooks 與唯讀 MCP
 date: 2026-11-28 17:45:00
 updated: 2026-11-28 17:45:00
 tags:
@@ -10,17 +10,17 @@ categories:
   - Antigravity 實戰
 series: antigravity-advanced
 series_index: 3
-description: 多 AI 程式開發工具共存的真實業務儲存庫工程化落地實戰：透過 .agent/ 規則達成零跨工具依賴，以靜態詞法／heredoc／Python AST 實作防逃逸雙協定 Hooks，並打造一套憑證不入 Git、不進 ps aux、不漏 stderr 的本機 K3s 唯讀 PostgreSQL／Redis MCP 外掛。
+description: 多 AI 工具共存儲存庫的工程化實踐：.agent/ 隔離、詞法/AST 防逃逸雙協定 Hooks，以及憑證遮罩的本機 K3s 唯讀 PG/Redis MCP 外掛。
 cover: /img/antigravity/adv-03-cover.webp
 ---
 
 前兩篇改的都是自己電腦上的使用者層級體驗，完全不侵入業務儲存庫。但只要把 `agy` 帶進真實的多人協作業務儲存庫，問題馬上就變成另一回事：
 
 1. **多工具共存容易互相污染**：同一個儲存庫裡，有的同事用 Cursor，有的用 Codex，有的用 Claude Code，我自己用 AGY。如果圖省事讓 `.agent/` 去引用 `.codex/` 或 `.claude/` 的腳本，哪天同事調整了目錄結構，AGY 這邊就莫名其妙掛掉；反過來我也不應該去動別人維護的目錄。
-2. **光靠文件約束，Agent 還是會順手破戒**：`AGENTS.md` 裡白紙黑字寫著「禁止在宿主機執行 `go test` / `pnpm dev`，一律進本機 K3s Pod」「非文件用途禁止執行 Docker」，但上下文一長，模型照樣順手敲出 `go test ./...`，甚至多套一層 `bash -c`、`python -c` 繞過去。
-3. **查本機資料庫既想要方便，又怕 Agent 誤刪資料或把密碼印進日誌**：串接除錯時讓 Agent 直接查一下本機 K3s 裡的 PostgreSQL 和 Redis 非常省時間，但如果直接把帶密碼的連線字串塞進命令列參數或組態裡，不只無法提交進 Git，連 `ps aux` 和 `stderr` 都可能把密碼吐出來。
+2. **光靠文件約束，Agent 還是會順手破戒**：`AGENTS.md` 裡白紙黑字寫著「禁止在宿主機執行 `go test` / `pnpm dev`，一律進本機 K3s Pod」「非文件用途禁止執行 Docker」。但上下文一長，模型照樣順手敲出 `go test ./...`，或者套一層 `bash -c`、`python -c` 繞過去。
+3. **查本機資料庫既想要方便，又怕 Agent 誤刪資料或把密碼印進日誌**：串接除錯時讓 Agent 直接查一下本機 K3s 裡的 PostgreSQL 和 Redis 非常省時間。但如果直接把帶密碼的連線字串塞進命令列參數或組態裡，不只無法提交進 Git，連 `ps aux` 和 `stderr` 都可能把密碼吐出來。
 
-這篇結合我在一個 Go + Vue + K3s 微服務儲存庫裡的實際落地組態（儲存庫名稱與環境變數前綴皆已去識別化為 `app-cloud` / `APP_*`），把**目錄隔離、防逃逸雙協定 Hooks、本機唯讀 DB/Redis 外掛**這三個部分逐一拆解說明。
+這篇結合我在一個 Go + Vue + K3s 微服務儲存庫裡的實際落地組態（儲存庫名稱與環境變數前綴皆已去識別化為 `app-cloud` / `APP_*`）。下面把**目錄隔離、防逃逸雙協定 Hooks、本機唯讀 DB/Redis 外掛**這三個部分逐一拆解說明。
 
 <!-- more -->
 
@@ -30,7 +30,7 @@ cover: /img/antigravity/adv-03-cover.webp
 
 ## 一、多工具共存：把 `.agent/` 與共用 `scripts/` 劃清界線
 
-儲存庫根目錄同時掛著多個 AI 工具目錄時，最穩的分層原則只有一條：**工具私有組態各自管理，真正執行任務的工程腳本全部下沉到儲存庫根目錄的 `scripts/`**。
+儲存庫根目錄同時掛著多個 AI 工具目錄時，最穩的分層原則只有一條。**工具私有組態各自管理，真正執行任務的工程腳本全部下沉到儲存庫根目錄的 `scripts/`**。
 
 ```text
 app-cloud/
@@ -38,13 +38,13 @@ app-cloud/
 ├── scripts/                        # 所有工具共用的確定性工程腳本
 │   ├── dev-runtime.py              # 統一進本機 K3s Pod 執行編譯／lint／測試
 │   ├── k8s-local-host.py           # 解析本機實體網路卡 LAN IP
-│   ├── hook-command-policy.py      # 雙協定（--protocol codex|agy）禁主機編譯
+│   ├── hook-command-policy.py      # 雙協定（--protocol codex|agy）禁宿主機編譯
 │   └── hook-docs-sidebar.py        # 雙協定依路徑指紋增量同步文件側邊欄
 ├── .agent/                         # AGY 專屬，完全不依賴 .codex / .claude
 │   ├── hooks.json                  # 掛載根目錄 scripts/hook-*.py --protocol agy
 │   ├── rules/
 │   │   ├── agy-workspace.md        # trigger: always_on，隔離邊界與技能路由
-│   │   └── auto-lint-after-edit.md # trigger: always_on，改完程式碼序列 lint 閘門
+│   │   └── auto-lint-after-edit.md # trigger: always_on，改完程式碼循序 lint 閘門
 │   ├── skills/                     # 專案專屬技能（proj-review / proj-jira 等）
 │   └── plugins/
 │       └── local-k3s-mcp/          # 專案層級唯讀 PG / Redis MCP 外掛
@@ -77,7 +77,7 @@ description: 專案下 Antigravity (AGY) 專屬隔離邊界與本機執行約束
 4. **專案層級 MCP（`local-k3s-mcp`）使用邊界**：
    - `local-k3s-mcp_db` 已強制唯讀且限 100 列；`local-k3s-mcp_redis` 預設僅執行唯讀查詢（`get`、`list`）。
 5. **沙盒指令形態**：
-   - 保持固定字面前綴（如 `python3 scripts/dev-runtime.py exec ...`），避免不必要的 `$()`、變數展開或包裝器，方便沙盒授權前綴複用、減少重複確認。
+   - 保持固定字面前綴（如 `python3 scripts/dev-runtime.py exec ...`），避免不必要的 `$()`、變數展開或包裝器，方便沙盒授權前綴重複使用、減少重複確認。
 ```
 
 ### 2. 改完程式碼立刻循序執行 Lint（`auto-lint-after-edit.md`）
@@ -285,7 +285,7 @@ def run_protocol(protocol):
 
 ### 3. `PostToolUse` 依路徑指紋增量同步文件側邊欄（`hook-docs-sidebar.py`）
 
-文件網站使用 VitePress，新增、刪除或重新命名 `docs/**/*.md` 後必須重跑側邊欄產生器，但**單純修改某篇 Markdown 的內文時根本不需要重新產生**——如果每次編輯文件都跑一次容器裡的 `gen-sidebar.ts`，寫一篇文章會被卡到懷疑人生。
+文件網站使用 VitePress，新增、刪除或重新命名 `docs/**/*.md` 後必須重跑側邊欄產生器，但**單純修改某篇 Markdown 的內文時根本不需要重新產生**。如果每次編輯文件都跑一次容器裡的 `gen-sidebar.ts`，寫一篇文章會被卡到懷疑人生。
 
 `scripts/hook-docs-sidebar.py` 透過四層過濾把這項開銷壓到幾乎無感：
 
@@ -532,7 +532,7 @@ def main():
         if args.check:
             print(f"{args.server}: K3s MCP 啟動設定就緒（憑證已遮罩，未外洩至參數）")
             return 0
-        # 上游服務端可能在 stderr 印出連線字串，啟動前重新導向避免外洩憑證。
+        # 上游伺服器端可能在 stderr 印出連線字串，啟動前重新導向避免外洩憑證。
         with open(os.devnull, "w", encoding="utf-8") as sink:
             os.dup2(sink.fileno(), 2)
         os.execvpe(command[0], command, env)

@@ -1,5 +1,5 @@
 ---
-title: "프로젝트 단위 .agent/ 격리, 듀얼 프로토콜 Hooks 및 읽기 전용 DB/Redis 플러그인 실전"
+title: ".agent/ 격리·Hooks·읽기 전용 MCP"
 date: 2026-11-28 17:45:00
 updated: 2026-11-28 17:45:00
 tags:
@@ -10,7 +10,7 @@ categories:
   - Antigravity 실전
 series: antigravity-advanced
 series_index: 3
-description: "여러 AI 코딩 도구가 공존하는 실제 서비스 저장소의 엔지니어링 실전 해법: .agent/ 규칙으로 도구 간 의존성을 완전히 제거하고, 정적 어휘 분석·heredoc·Python AST 기반 우회 방지 듀얼 프로토콜 Hooks를 구현하며, Git·ps aux·stderr 어디에도 자격 증명을 노출하지 않는 로컬 K3s 읽기 전용 PostgreSQL/Redis MCP 플러그인을 구축합니다."
+description: "멀티 AI 도구 공존 저장소 실전: .agent/ 격리, 어휘·AST 우회 방지 듀얼 Hooks, 자격 증명 비노출 K3s 읽기 전용 PG/Redis MCP 플러그인."
 cover: /img/antigravity/adv-03-cover.webp
 ---
 
@@ -39,7 +39,7 @@ app-cloud/
 │   ├── dev-runtime.py              # 로컬 K3s Pod 내부에서 빌드/lint/테스트 일괄 실행
 │   ├── k8s-local-host.py           # 호스트 물리 NIC LAN IP 해석
 │   ├── hook-command-policy.py      # 듀얼 프로토콜(--protocol codex|agy) 호스트 직접 빌드 차단
-│   └── hook-docs-sidebar.py        # 듀얼 프로토콜 경로 지문 기반 문서 사이드바 증분 동기화
+│   └── hook-docs-sidebar.py        # 듀얼 프로토콜 경로 핑거프린트 기반 문서 사이드바 증분 동기화
 ├── .agent/                         # AGY 전용, .codex / .claude에 완전히 비의존
 │   ├── hooks.json                  # 루트 scripts/hook-*.py --protocol agy 연결
 │   ├── rules/
@@ -195,7 +195,7 @@ def python_commands(source):
 python3 -c 'cmd = ["doc" + "ker", "ps"]; import subprocess; subprocess.run(cmd)'
 ```
 
-Python 코드를 한 줄도 실행하지 않고 `literal()`이 변수 할당, 문자열 덧셈, 정적 f-string을 평가해 `inspect()` 또는 `segment()`로 넘깁니다. 환경 변수나 `*args`/`**kwargs`처럼 정적으로 해석할 수 없는 동적 인자가 실행 sink에 들어오면 `ast.Assign`과 `except: continue`를 공유하지 않고 별도로 `ValueError`를 발생시켜(fail-closed) 차단합니다. 일반 `cat <<'EOF' > doc.md` 본문에 등장하는 `docker`는 여전히 `strip_heredocs()`가 걷어내므로 오탐은 생기지 않습니다.
+Python 코드를 한 줄도 실행하지 않고 `literal()`이 변수 할당, 문자열 연결, 정적 f-string을 평가해 `inspect()` 또는 `segment()`로 넘겨 차단합니다. 환경 변수나 `*args`/`**kwargs`처럼 정적으로 해석할 수 없는 동적 인자가 실행 진입점에 들어오면 `ast.Assign`과 `except: continue`를 공유하지 않고 별도로 `raise ValueError`(fail-closed)로 실행을 거부합니다. 일반 `cat <<'EOF' > doc.md` 본문에 등장하는 `docker`는 여전히 `strip_heredocs()`가 걷어내므로 오탐은 생기지 않습니다.
 
 ### 2. 프로젝트 단위 단일 스크립트 듀얼 프로토콜 재사용 (`--protocol codex | agy`)
 
