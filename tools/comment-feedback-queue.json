@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-29T08:33:00.000Z",
+  "updatedAt": "2026-12-30T01:22:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -257,7 +257,9 @@
       "author": "speedrunjaen",
       "createdAt": "2026-12-28T14:25:42Z",
       "body": "i'd set the 70% line in tokens. on a 1M window that's 700k, and our agents were only auto compacting at 900k or more. there's an autoCompactWindow setting in claude code's settings.json that moves it, so we put ours at 400000 and sessions compact there without anyone watching /context",
-      "status": "pending"
+      "status": "replied",
+      "repliedAt": "2026-12-30T01:22:00.000Z",
+      "replyUrl": "https://dev.to/hippo0913/comment/42l52"
     }
   ]
 }
