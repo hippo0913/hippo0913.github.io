@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T01:22:00.000Z",
+  "updatedAt": "2026-12-30T20:28:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -260,6 +260,16 @@
       "status": "replied",
       "repliedAt": "2026-12-30T01:22:00.000Z",
       "replyUrl": "https://dev.to/hippo0913/comment/42l52"
+    },
+    {
+      "platform": "devto",
+      "commentKey": "devto:5335822:431an",
+      "articleTitle": "Model Selection, Thinking Levels & Context Token Management",
+      "commentUrl": "https://dev.to/hippo0913/model-selection-thinking-levels-context-token-management-2f41#comment-431an",
+      "author": "boymep",
+      "createdAt": "2026-12-30T19:03:20Z",
+      "body": "Good point on --sandbox! Keeping it off by default only because some Windows setups hit quirks with it, but adding a clean sandbox toggle in extension settings makes total sense.",
+      "status": "pending"
     }
   ]
 }
