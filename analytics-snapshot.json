@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-31T07:14:39+08:00",
+  "capturedAt": "2026-12-31T23:13:26+08:00",
   "periodLabel": "2026-12-03 ~ 2026-12-30",
   "gsc": {
     "period": "2026-12-02 ~ 2026-12-29",
@@ -3193,10 +3193,10 @@
     "sitemapsDiscoveredUrls": 849,
     "indexNowUrls": 701,
     "urlSubmissionCount": 16,
-    "impressions": 874,
+    "impressions": 900,
     "clicks": 6,
     "avgCtr": 0.7,
-    "avgPosition": 7.5,
+    "avgPosition": 7.2,
     "queries": [
       {
         "query": "antigravity 2.0",
@@ -3235,16 +3235,16 @@
         "avgPosition": 6
       },
       {
-        "query": "curl -fssl https://antigravity.google/cli/install.sh | bash",
-        "clicks": 0,
-        "impressions": 4,
-        "avgPosition": 7
-      },
-      {
         "query": "antigravity 2.0 桌面端",
         "clicks": 0,
         "impressions": 4,
         "avgPosition": 8.8
+      },
+      {
+        "query": "curl -fssl https://antigravity.google/cli/install.sh | bash",
+        "clicks": 0,
+        "impressions": 4,
+        "avgPosition": 7
       },
       {
         "query": "agy 的模型使用等级",
@@ -3271,7 +3271,13 @@
         "avgPosition": 7.7
       },
       {
-        "query": "agy remote control",
+        "query": "agy antigravity.us com",
+        "clicks": 0,
+        "impressions": 3,
+        "avgPosition": 8
+      },
+      {
+        "query": "google antigravity 2.0 desktop",
         "clicks": 0,
         "impressions": 3,
         "avgPosition": 9
@@ -3283,28 +3289,22 @@
         "avgPosition": 6
       },
       {
-        "query": "google antigravity 2.0 desktop",
+        "query": "agy remote control",
         "clicks": 0,
         "impressions": 3,
         "avgPosition": 9
-      },
-      {
-        "query": "agy antigravity.us com",
-        "clicks": 0,
-        "impressions": 3,
-        "avgPosition": 8
-      },
-      {
-        "query": "antigravity 定时任务",
-        "clicks": 0,
-        "impressions": 3,
-        "avgPosition": 10
       },
       {
         "query": "what is fork in antigravity",
         "clicks": 0,
         "impressions": 3,
         "avgPosition": 9
+      },
+      {
+        "query": "antigravity 定时任务",
+        "clicks": 0,
+        "impressions": 3,
+        "avgPosition": 10
       },
       {
         "query": "antigravity remote desktop control ?",
@@ -3325,58 +3325,58 @@
         "avgPosition": 10
       },
       {
-        "query": "antigravity app desktop",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 9
-      },
-      {
-        "query": "neovim へ移行せずに実現：定番 vim 9 + vimplus を非侵襲でモダンなダークすりガラス調エディタに改造する",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 4
-      },
-      {
-        "query": "antigravity navigateur",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 9
-      },
-      {
-        "query": "remote antigravguty",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 10
-      },
-      {
-        "query": "agy cli",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 8
-      },
-      {
-        "query": "antigravity remote",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 9
-      },
-      {
-        "query": "substitutorio rag",
+        "query": "\"antigravity.google/\" background mcp \"always\" runastask agy _meta background config",
         "clicks": 0,
         "impressions": 2,
         "avgPosition": 3
-      },
-      {
-        "query": "vimblaze",
-        "clicks": 0,
-        "impressions": 2,
-        "avgPosition": 7
       },
       {
         "query": "claude or google antigravity and why",
         "clicks": 0,
         "impressions": 2,
         "avgPosition": 4
+      },
+      {
+        "query": "agy fork一下",
+        "clicks": 0,
+        "impressions": 2,
+        "avgPosition": 3
+      },
+      {
+        "query": "natuals glass theme file manger for ubuntu 24 lts",
+        "clicks": 0,
+        "impressions": 2,
+        "avgPosition": 1
+      },
+      {
+        "query": "antigravity remote for windows",
+        "clicks": 0,
+        "impressions": 2,
+        "avgPosition": 9
+      },
+      {
+        "query": "model \"xxx\" isn't recognized · context assumed to be 1m tokens · update claude code, or see https://code.claude.com/docs/en/model-config",
+        "clicks": 0,
+        "impressions": 2,
+        "avgPosition": 7
+      },
+      {
+        "query": "google antigravity vs cluade desktop",
+        "clicks": 0,
+        "impressions": 2,
+        "avgPosition": 7
+      },
+      {
+        "query": "antigravity 2.0 desktop",
+        "clicks": 0,
+        "impressions": 2,
+        "avgPosition": 5
+      },
+      {
+        "query": "labaradas rag",
+        "clicks": 0,
+        "impressions": 2,
+        "avgPosition": 5
       }
     ],
     "dates": [
@@ -3474,6 +3474,11 @@
         "date": "2026-12-28",
         "clicks": 0,
         "impressions": 12
+      },
+      {
+        "date": "2026-12-29",
+        "clicks": 0,
+        "impressions": 26
       }
     ]
   },
@@ -3490,8 +3495,8 @@
         "sessions": 405,
         "engagedSessions": 123,
         "engagementRate": 30.37,
-        "avgDuration": "53秒",
-        "events": 1747
+        "avgDuration": "54秒",
+        "events": 1749
       },
       {
         "channel": "iT邦幫忙引流",
@@ -3499,8 +3504,8 @@
         "sessions": 100,
         "engagedSessions": 60,
         "engagementRate": 60,
-        "avgDuration": "6分43秒",
-        "events": 585
+        "avgDuration": "7分09秒",
+        "events": 589
       },
       {
         "channel": "百度搜索",
@@ -3566,15 +3571,6 @@
         "events": 78
       },
       {
-        "channel": "(not set)",
-        "sourceMedium": "(not set)",
-        "sessions": 8,
-        "engagedSessions": 0,
-        "engagementRate": 0,
-        "avgDuration": "1分16秒",
-        "events": 20
-      },
-      {
         "channel": "Bing 自然搜索",
         "sourceMedium": "bing / organic",
         "sessions": 7,
@@ -3600,6 +3596,15 @@
         "engagementRate": 50,
         "avgDuration": "30秒",
         "events": 20
+      },
+      {
+        "channel": "(not set)",
+        "sourceMedium": "(not set)",
+        "sessions": 5,
+        "engagedSessions": 0,
+        "engagementRate": 0,
+        "avgDuration": "50秒",
+        "events": 14
       },
       {
         "channel": "DuckDuckGo 搜索",
@@ -6142,6 +6147,14 @@
   ],
   "cnblogs": [
     {
+      "slug": "claude-code-advanced-series-index",
+      "title": "Claude Code 实战进阶 · 目录",
+      "url": "https://www.cnblogs.com/hippo0913/p/24133628",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
       "slug": "10-multi-agent-subagents-swarm-and-workflows",
       "title": "多 Agent 编排：Subagents、/swarm 与 Python Workflows",
       "url": "https://www.cnblogs.com/hippo0913/p/24126918",
@@ -6559,11 +6572,11 @@
     }
   ],
   "cloudSources": {
-    "cnblogs": "2026-12-31T07:14:39+08:00",
-    "bing": "2026-12-31T07:14:39+08:00",
-    "ga4": "2026-12-31T07:14:39+08:00",
-    "gsc": "2026-12-31T07:14:39+08:00",
-    "yandex": "2026-12-31T07:14:39+08:00"
+    "cnblogs": "2026-12-31T23:13:26+08:00",
+    "bing": "2026-12-31T23:13:26+08:00",
+    "ga4": "2026-12-31T23:13:26+08:00",
+    "gsc": "2026-12-31T23:13:26+08:00",
+    "yandex": "2026-12-31T23:13:26+08:00"
   },
   "naver": {
     "connected": true,
@@ -6583,7 +6596,7 @@
     "apiConnected": true,
     "hostLoaded": true,
     "hostId": "https:hippo0913.com:443",
-    "updatedAt": "2026-12-31T07:14:45+08:00",
+    "updatedAt": "2026-12-31T23:13:32+08:00",
     "excludedPages": 0,
     "sqi": 0,
     "avgPosition": 10.2,

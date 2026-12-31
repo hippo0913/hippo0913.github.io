@@ -435,7 +435,7 @@
   },
   {
     "date": "2026-12-31",
-    "capturedAt": "2026-12-31T07:14:39+08:00",
+    "capturedAt": "2026-12-31T23:13:26+08:00",
     "totalViews": 18016,
     "blogViews": 1068,
     "zhihuViews": 5711,
@@ -451,12 +451,12 @@
     "gscAvgPosition": 17.6,
     "totalImpressions": 38221,
     "juejinImpressions": 37081,
-    "totalInteractions": 401,
-    "collects": 200,
-    "likes": 125,
+    "totalInteractions": 403,
+    "collects": 201,
+    "likes": 126,
     "comments": 75,
     "codeCopies": 1,
-    "totalPublished": 401,
+    "totalPublished": 406,
     "githubStars": 0
   }
 ]
