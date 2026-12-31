@@ -493,3 +493,4 @@ cd ~/dotfiles
 元記事（最新版・設定早見表）：[Hippo's Tech Blog](https://hippo0913.com/ja/2026/12/04/linux-tools/ubuntu-gnome/06-dev-tools-unification-vscode-tmux-delta-fzf-typora/?utm_source=zenn&utm_medium=syndication&utm_campaign=06-dev-tools-unification-vscode-tmux-delta-fzf-typora)（8 言語アーカイブ：[hippo0913.com/ja/](https://hippo0913.com/ja/?utm_source=zenn&utm_medium=syndication&utm_campaign=06-dev-tools-unification-vscode-tmux-delta-fzf-typora)）
 
 関連オープンソースキット（`--dry-run` / `--restore` 対応の Ubuntu GNOME・Vim 9 設定スクリプト）: [hippo0913/ubuntu-dev-workstation-kit](https://github.com/hippo0913/ubuntu-dev-workstation-kit?utm_source=zenn&utm_medium=syndication&utm_campaign=06-dev-tools-unification-vscode-tmux-delta-fzf-typora)
+<!-- zenn-retry: 2026-12-31T02:43:40.188Z -->
