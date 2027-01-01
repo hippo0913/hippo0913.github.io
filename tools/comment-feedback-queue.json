@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T20:28:00.000Z",
+  "updatedAt": "2027-01-01T04:35:00.000Z",
   "items": [
     {
       "id": "fb-qiita-39911b5f2d3c871e92e4-e2169accb128516d157e",
@@ -269,7 +269,9 @@
       "author": "boymep",
       "createdAt": "2026-12-30T19:03:20Z",
       "body": "Good point on --sandbox! Keeping it off by default only because some Windows setups hit quirks with it, but adding a clean sandbox toggle in extension settings makes total sense.",
-      "status": "pending"
+      "status": "skipped",
+      "skippedAt": "2027-01-01T04:35:00.000Z",
+      "skipReason": "thread_cap_reached: 同一篇文章 (devto:5335822) 下已与 boymep 来回追评 2 次 (41bk7, 42fp3)，且本条为收尾赞同、无新问题或 Bug，按红线停止追评"
     }
   ]
 }
