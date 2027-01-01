@@ -7,7 +7,7 @@ default_branch: "master"
 # release_branch: "master"
 
 # 1. 客观物理验证命令（在纯离线 bwrap+cgroup 沙盒中执行，非 0 退出即判失败）
-verify_cmd: "npm test"
+verify_cmd: "npm test && npm run lint:content"
 # 可选：运行态实证采集命令（冷启动/UI 截图，输出放到环境变量 $EVOLVE_EVIDENCE_DIR）
 evidence_cmd: ""
 # 可选：合入后健康检查命令（执行通过后才会推送远端；非 0 则自动 revert + 插队 P0 自修）
@@ -92,7 +92,13 @@ auto_release_on_drain:
 max_gens_per_run: 0
 max_parallel_worktrees: 2
 # 可选敏感路径审批闸门（Plan-before-Act）：任务触及这些路径/glob 时先产出改动计划并暂停在「待你处理」，人工批准后再编码合入
-approval_paths: []
+approval_paths:
+  - "source/_posts/**"
+  - "source-*/_posts/**"
+  - ".github/workflows/**"
+  - "package.json"
+  - "package-lock.json"
+  - "_config*.yml"
 gen_timeout_sec: 1800
 max_rework_rounds: 2
 max_climb_rounds: 2
