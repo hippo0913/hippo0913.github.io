@@ -21,3 +21,13 @@ tmp/
 source/stats/data.json
 tools/analytics-snapshot.json
 tools/analytics-history.json
+
+# hippo-evolve ephemeral cold logs, roles, outer artifacts, runtime ledgers & stop flag
+.evolve/runs/
+.evolve/.evolve_stop
+.evolve/roles/
+.evolve/patrol/
+.evolve/outer/
+.evolve/backlog.json
+.evolve/scorecard.json
+.evolve/state_summary.md

@@ -1,0 +1,190 @@
+# hippo-evolve 项目适配契约（项目无关通用模板）
+engine_version: "1.0"
+project_name: "hippo0913.github.io"
+default_branch: "master"
+# 推荐双分支模式：取消下方注释后，高频自主演进仅合入 develop，批次收口后一键汇总发版进 master
+# integration_branch: "develop"
+# release_branch: "master"
+
+# 1. 客观物理验证命令（在纯离线 bwrap+cgroup 沙盒中执行，非 0 退出即判失败）
+verify_cmd: "npm test"
+# 可选：运行态实证采集命令（冷启动/UI 截图，输出放到环境变量 $EVOLVE_EVIDENCE_DIR）
+evidence_cmd: ""
+# 可选：合入后健康检查命令（执行通过后才会推送远端；非 0 则自动 revert + 插队 P0 自修）
+post_merge_check_cmd: ""
+post_merge_check_allow_network: false
+
+# 2. 业务交付与时间窗策略
+auto_merge_main: true
+auto_push_remote: false
+# 可选交付模式：auto（默认，沿用 auto_merge_main）| direct（直合主干）| branch（仅本地停泊）| pr（自动推送分支并创建 PR + 结构化进化战报）
+delivery_mode: "auto"
+# 当 delivery_mode: "pr" 时生效（Token 严禁明文写入配置，仅通过 GITHUB_TOKEN / GITLAB_TOKEN 等环境变量注入）
+# pr:
+#   remote: "origin"
+#   base_branch: ""          # 留空默认使用 default_branch
+#   branch_prefix: "evolve/pr"
+#   provider: "auto"         # auto | github | gitlab
+#   method: "auto"           # auto（优先 gh/glab CLI，失败自动回退纯标准库 REST API）| cli | api
+#   draft: false
+#   labels: []
+#   reviewers: []
+#   assignees: []
+#   visual_asset_base_url: "" # 可选：视觉对比图外链前缀，用于在 PR 页面内嵌渲染改动前后截图
+# 可选静默保护窗（例如 ["09:00-18:00"]），留空表示全天候允许推送
+protected_windows: []
+timezone: "Asia/Shanghai"
+
+# 可选 CI/CD 自动推送、发布与部署闭环（默认关闭，按项目开启；所有 Token / Webhook 密钥仅通过环境变量注入）
+# cicd:
+#   enabled: false
+#   remote: "origin"
+#   branch: ""                        # 留空默认使用 default_branch
+#   push: null                        # null 表示自动沿用 auto_push_remote 或 ci.enabled；可显式设 true/false
+#   respect_protected_windows: true   # 复用 protected_windows，保护窗内暂缓远端推送与部署
+#   min_score: 0                      # 可选最低红队得分门禁（0 表示仅要求 KEEP）
+#   path_rules:                       # 按变更路径分类决定是否触发全量部署
+#     deploy_patterns: []             # 留空表示除 ignore_patterns 外均触发全量部署
+#     ignore_patterns: ["docs/**", "*.md", ".evolve/**", ".gitignore", ".editorconfig"]
+#     skip_push_on_ignore: false
+#   ci:                               # 轮询远端 CI 状态（可选）
+#     enabled: false
+#     provider: "auto"                # auto | github | gitlab | cmd
+#     method: "auto"                  # auto（优先 gh/glab CLI，失败回退纯标准库 REST API）| cli | api | cmd
+#     token_env: ""
+#     status_cmd: ""                  # provider/method=cmd 时自定义查询命令
+#     poll_interval_sec: 15
+#     timeout_sec: 600
+#     required_checks: []
+#   deploy:                           # 触发部署命令或 Webhook（Docker / systemd / 云发布）
+#     mode: "auto"                    # auto | cmd | webhook | none
+#     cmd: ""
+#     timeout_sec: 300
+#     webhook_url_env: ""             # 推荐通过环境变量注入 Webhook URL
+#     webhook_token_env: ""           # 可选 Bearer Token 环境变量名
+#   health_check:                     # 部署后健康检查（支持 HTTP 探活或命令，留空可复用 post_merge_check_cmd）
+#     enabled: true
+#     url: ""
+#     expected_status: 200
+#     expected_body_contains: ""
+#     cmd: ""
+#     use_post_merge_check_cmd: true
+#     retries: 3
+#     retry_interval_sec: 5
+#     timeout_sec: 60
+#   rollback:                         # 远端 CI / 部署 / 健康检查异常时自动回滚并转 P0 修复
+#     auto_revert_git: true
+#     cmd: ""
+#     webhook_url_env: ""
+#     webhook_token_env: ""
+#     create_p0_task: true
+
+# 可选：队列清空自动推送发布与远端 CI 失败自愈闭环（默认关闭，不耦合跨节点/oem，适用于任意接入项目）
+auto_release_on_drain:
+  enabled: false
+  strategy: "squash_main_push"      # squash_main_push | release_pr | push_develop_only
+  block_on_stuck: true              # 存在卡死/阻断任务时阻断发版并发送 NEED_ATTENTION 通知
+  require_approval: false           # 默认不设审批闸门，过门禁直接自动执行
+  auto_heal_on_ci_failure: true     # 远端 CI 或部署健康检查失败时先自动回滚，再插队 P0 自动修复并重发
+  max_auto_heal_retries: 2          # 自动修复重发硬上限（超过后熔断停机并通知人工防死循环）
+
+# 3. 并发执行与安全保护（默认不设单轮任务总数上限，按同步并行数持续滑补直至清空待办）
+max_gens_per_run: 0
+max_parallel_worktrees: 2
+# 可选敏感路径审批闸门（Plan-before-Act）：任务触及这些路径/glob 时先产出改动计划并暂停在「待你处理」，人工批准后再编码合入
+approval_paths: []
+gen_timeout_sec: 1800
+max_rework_rounds: 2
+max_climb_rounds: 2
+climb_min_delta: 5
+climb_target_score: 90
+max_consecutive_failures: 3
+max_task_attempts: 2
+min_free_disk_mb: 1024
+
+# Token 预算红线与自动熔断闸门（0 表示不设上限；达 80% 自动推送预警，触达 100% 停止派发新任务，不中断正在合入的任务）
+budget:
+  per_task_tokens: 0
+  daily_project_tokens: 0
+  warn_ratio: 0.8
+
+# 4. 常规推进待办清空后优雅停机（无人值守巡检请使用低频定时巡检调度器，受每日配额与静默窗管控）
+auto_scout_when_empty: false
+
+# 5. 插件化 Runner 配置（当前默认全 agy；支持按角色配置 fallback_runners 自动降级链路）
+runners:
+  builder:
+    driver: "agy"
+    model: ""
+    effort: "high"
+    sandbox_mode: "agy-sandbox"
+    # 可选：遇到连续限流 / 配额故障时按顺序自动切换备用模型或降级 effort
+    # fallback_trigger_failures: 1
+    # fallback_cooldown_sec: 300
+    # fallback_runners:
+    #   - model: "gemini-2.5-flash"
+    #     effort: "medium"
+    #   - effort: "low"
+  breaker:
+    driver: "agy"
+    model: ""
+    effort: "high"
+    # fallback_runners: []
+  scout:
+    driver: "agy"
+    model: ""
+    effort: "medium"
+    # fallback_runners: []
+  outer:
+    driver: "agy"
+    model: ""
+    effort: "high"
+    sandbox_mode: "agy-sandbox"
+    # fallback_runners: []
+
+# 6. 外环两档自动化边界（物理校验 git diff）
+outer:
+  auto_trigger_events:
+    - "post_self_heal"
+    - "poison_pill"
+  regression_test_dirs:
+    - "tests/"
+    - ".evolve/canary_bugs/"
+  protected_paths:
+    - ".evolve/north_star.md"
+    - ".evolve/project.yaml"
+    - ".evolve/breaker_rubric.md"
+    - ".evolve/agy_settings.json"
+    - ".evolve/agy_readonly_settings.json"
+    - ".evolve/schemas/"
+    - ".evolve/prompts/"
+    - ".evolve/canary_bugs/"
+    - ".evolve/scorecard.json"
+    - ".evolve/backlog.json"
+
+# 7. 热知识硬上限与冷产物自动 GC（O(1) 零膨胀）
+gc:
+  ephemeral_session_immediate_delete: true
+  cold_runs_ttl_days: 7
+  cold_runs_max_mb: 500
+  max_lessons: 50
+  max_rubric_items: 30
+  max_scorecard_history: 30
+
+# 8. 仅异常通知渠道（Webhook URL 建议通过环境变量 EVOLVE_NOTIFY_WEBHOOK 注入，严禁明文入库）
+notify:
+  webhook_env: "EVOLVE_NOTIFY_WEBHOOK"
+  notify_on_info: true
+
+# 9. 仓库级契约自动联动（默认开启，自动读取 WORKFLOW.md / AGENTS.md 中的测试命令、禁改路径与编码底线）
+# repo_contract:
+#   enabled: true
+#   files: ["WORKFLOW.md", "AGENTS.md"]
+#   verify_cmd_precedence: "project_yaml"   # project_yaml（默认，verify_cmd 留空或设为 auto 时自动联动）| contract（始终以仓库契约优先）
+
+# 10. 可编排生命周期钩子（默认空不影响既有行为；所有脚本/cwd 均受仓库安全相对路径与 1~600s 超时约束）
+# hooks:
+#   timeout_sec: 120
+#   post_worktree_create: []                # 新建任务工作树后执行一次（强制离线，可填命令字符串或 {name, cmd|script, cwd, timeout_sec}）
+#   pre_verify: []                          # 每次执行 verify_cmd 前运行（强制离线，失败按返工/预检拦截）
+#   post_merge: []                          # 成功合入主干后在锁外独立工作树异步收尾（默认离线，可显式设 allow_network: true）
