@@ -458,5 +458,31 @@
     "codeCopies": 1,
     "totalPublished": 414,
     "githubStars": 0
+  },
+  {
+    "date": "2027-01-02",
+    "capturedAt": "2027-01-01T23:13:43+08:00",
+    "totalViews": 19044,
+    "blogViews": 1092,
+    "zhihuViews": 5826,
+    "juejinViews": 10928,
+    "cnblogsViews": 0,
+    "ithomeViews": 1198,
+    "activeUsers": 591,
+    "sessions": 757,
+    "referralSessions": 259,
+    "gscIndexed": 669,
+    "gscImpressions": 1109,
+    "gscClicks": 9,
+    "gscAvgPosition": 17.7,
+    "totalImpressions": 39008,
+    "juejinImpressions": 37899,
+    "totalInteractions": 411,
+    "collects": 204,
+    "likes": 129,
+    "comments": 77,
+    "codeCopies": 1,
+    "totalPublished": 419,
+    "githubStars": 0
   }
 ]
