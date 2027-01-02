@@ -4,7 +4,14 @@ const fs = require('fs')
 const path = require('path')
 const { SITE_ORIGIN, LOCALES, getLocaleByLanguage, buildLocalizedHref } = require('./i18n-locales')
 
-const REPO_ROOT = process.cwd()
+const REPO_ROOT = fs.existsSync(path.join(process.cwd(), 'source', 'img'))
+  ? process.cwd()
+  : path.resolve(__dirname, '..')
+const DEFAULT_AVATAR_IMG = '/img/xx.webp'
+const DEFAULT_BRAND_OG_IMG = '/img/covers/claude-workflow.webp'
+const DEFAULT_BRAND_OG_URL = `${SITE_ORIGIN}${DEFAULT_BRAND_OG_IMG}`
+const DEFAULT_BRAND_OG_DIMS = { width: 1376, height: 768 }
+const POST_PATH_RE = /^(?:(?:en|ja|ko|zh-tw|es|fr|ru)\/)?\d{4}\/\d{2}\/\d{2}\/.+/
 const OG_LOCALE_BY_CODE = {
   'zh-CN': 'zh_CN',
   en: 'en_US',
@@ -37,6 +44,50 @@ function escapeAttr(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;')
+}
+
+function getTagAttr(tag, attrName) {
+  const re = new RegExp(`\\b${attrName}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s/>]+))`, 'i')
+  const m = tag.match(re)
+  if (!m) return null
+  return (m[1] ?? m[2] ?? m[3] ?? '').trim()
+}
+
+function setMetaContent(tag, newContent) {
+  const safeVal = escapeAttr(newContent)
+  if (/\bcontent\s*=/i.test(tag)) {
+    return tag.replace(
+      /(\bcontent\s*=\s*)(?:"[^"]*"|'[^']*'|[^\s/>]+)/i,
+      `$1"${safeVal}"`
+    )
+  }
+  return tag.replace(/\s*\/?>$/, m => ` content="${safeVal}"${m}`)
+}
+
+function normalizeLocalImgPath(rawUrl) {
+  return String(rawUrl || '')
+    .trim()
+    .replace(/^https?:\/\/hippo0913\.com/i, '')
+    .replace(/^\/(?:en|ja|ko|zh-tw|es|fr|ru)\/img\//i, '/img/')
+    .split(/[?#]/)[0]
+}
+
+function isPostHtmlPage(rawPath, headHtml, fullHtml, data) {
+  if (data && data.layout === 'post') return true
+  if (POST_PATH_RE.test(rawPath)) return true
+  for (const m of fullHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const type = (getTagAttr(`<script ${m[1] || ''}>`, 'type') || '').toLowerCase().split(';')[0].trim()
+    if (type === 'application/ld+json' && /"@type"\s*:\s*"(?:BlogPosting|Article|TechArticle)"/i.test(m[2] || '')) {
+      return true
+    }
+  }
+  for (const m of headHtml.matchAll(/<meta\b[^>]*>/gi)) {
+    const prop = (getTagAttr(m[0], 'property') || '').toLowerCase()
+    if (prop === 'og:type' && (getTagAttr(m[0], 'content') || '').toLowerCase() === 'article') {
+      return true
+    }
+  }
+  return false
 }
 
 function stripHtmlText(str) {
@@ -495,44 +546,116 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
     )
   }
 
-  // 4b. 补齐 OG 图像尺寸、多语种 og:locale:alternate、Twitter 标题摘要、LCP 预加载与 sitemap_index 声明
-  if (html.includes('</head>')) {
+  // 4b. 升级非文章页默认头像社交分享图为宽屏品牌卡，补齐 OG 图像尺寸、多语种 og:locale:alternate、Twitter 标题摘要、LCP 预加载与 sitemap_index 声明
+  const headEndMatch = html.match(/<\/head>/i)
+  if (headEndMatch) {
+    let headHtml = html.slice(0, headEndMatch.index)
+    const restHtml = html.slice(headEndMatch.index)
     const metaAdditions = [
       '<link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap_index.xml">'
     ]
     if (lcpCoverHref) {
       metaAdditions.unshift(`<link rel="preload" as="image" href="${escapeAttr(lcpCoverHref)}" fetchpriority="high">`)
     }
-    const ogTitleM = html.match(/<meta\s+property="og:title"\s+content="([^"]*)"/i)
-    const ogDescM = html.match(/<meta\s+property="og:description"\s+content="([^"]*)"/i)
-    const ogImgM = html.match(/<meta\s+property="og:image"\s+content="([^"]*)"/i)
 
-    if (ogImgM) {
-      const ogImgPath = ogImgM[1]
-        .replace(/^https:\/\/hippo0913\.com/, '')
-        .replace(/^\/(?:en|ja|ko|zh-tw|es|fr|ru)\/img\//, '/img/')
-        .split(/[?#]/)[0]
-      const dims = imgDims.get(ogImgPath)
-      if (dims && !html.includes('property="og:image:width"')) {
-        metaAdditions.push(`<meta property="og:image:width" content="${dims.width}">`)
-        metaAdditions.push(`<meta property="og:image:height" content="${dims.height}">`)
+    const isPost = isPostHtmlPage(rawPath, headHtml, html, data)
+    let ogUsesAvatar = false
+    let twitterUsesAvatar = false
+    let hasOgImage = false
+    let hasTwitterImage = false
+
+    for (const m of headHtml.matchAll(/<meta\b[^>]*>/gi)) {
+      const tag = m[0]
+      const prop = (getTagAttr(tag, 'property') || '').toLowerCase()
+      const name = (getTagAttr(tag, 'name') || '').toLowerCase()
+      const content = getTagAttr(tag, 'content') || ''
+      if (prop === 'og:image') {
+        hasOgImage = true
+        if (normalizeLocalImgPath(content) === DEFAULT_AVATAR_IMG) ogUsesAvatar = true
       }
-      if (ogTitleM && !html.includes('property="og:image:alt"')) {
-        metaAdditions.push(`<meta property="og:image:alt" content="${ogTitleM[1]}">`)
+      if (name === 'twitter:image' || prop === 'twitter:image') {
+        hasTwitterImage = true
+        if (normalizeLocalImgPath(content) === DEFAULT_AVATAR_IMG) twitterUsesAvatar = true
       }
     }
-    if (ogTitleM && !html.includes('name="twitter:title"')) {
-      metaAdditions.push(`<meta name="twitter:title" content="${ogTitleM[1]}">`)
+
+    let effectiveOgImgUrl = null
+    if (!isPost && (ogUsesAvatar || twitterUsesAvatar)) {
+      const brandDims = imgDims.get(DEFAULT_BRAND_OG_IMG) || DEFAULT_BRAND_OG_DIMS
+      const shouldSyncOg = ogUsesAvatar || !hasOgImage
+      headHtml = headHtml.replace(/<meta\b[^>]*>/gi, tag => {
+        const prop = (getTagAttr(tag, 'property') || '').toLowerCase()
+        const name = (getTagAttr(tag, 'name') || '').toLowerCase()
+        const content = getTagAttr(tag, 'content') || ''
+        if (prop === 'og:image' && normalizeLocalImgPath(content) === DEFAULT_AVATAR_IMG) {
+          return setMetaContent(tag, DEFAULT_BRAND_OG_URL)
+        }
+        if ((name === 'twitter:image' || prop === 'twitter:image') && (ogUsesAvatar || normalizeLocalImgPath(content) === DEFAULT_AVATAR_IMG)) {
+          return setMetaContent(tag, DEFAULT_BRAND_OG_URL)
+        }
+        if (prop === 'og:image:width' && shouldSyncOg) {
+          return setMetaContent(tag, String(brandDims.width))
+        }
+        if (prop === 'og:image:height' && shouldSyncOg) {
+          return setMetaContent(tag, String(brandDims.height))
+        }
+        return tag
+      })
+      if (ogUsesAvatar && !hasTwitterImage) {
+        metaAdditions.push(`<meta name="twitter:image" content="${DEFAULT_BRAND_OG_URL}">`)
+      }
+      if (twitterUsesAvatar && !hasOgImage) {
+        metaAdditions.push(`<meta property="og:image" content="${DEFAULT_BRAND_OG_URL}">`)
+        effectiveOgImgUrl = DEFAULT_BRAND_OG_URL
+      }
     }
-    if (ogDescM && !html.includes('name="twitter:description"')) {
-      metaAdditions.push(`<meta name="twitter:description" content="${ogDescM[1]}">`)
+
+    let ogTitleVal = null
+    let ogDescVal = null
+    let hasOgWidth = false
+    let hasOgHeight = false
+    let hasOgAlt = false
+    let hasTwitterTitle = false
+    let hasTwitterDesc = false
+
+    for (const m of headHtml.matchAll(/<meta\b[^>]*>/gi)) {
+      const tag = m[0]
+      const prop = (getTagAttr(tag, 'property') || '').toLowerCase()
+      const name = (getTagAttr(tag, 'name') || '').toLowerCase()
+      const content = getTagAttr(tag, 'content')
+      if (prop === 'og:title' && content !== null && ogTitleVal === null) ogTitleVal = content
+      if (prop === 'og:description' && content !== null && ogDescVal === null) ogDescVal = content
+      if (prop === 'og:image' && content !== null && effectiveOgImgUrl === null) effectiveOgImgUrl = content
+      if (prop === 'og:image:width') hasOgWidth = true
+      if (prop === 'og:image:height') hasOgHeight = true
+      if (prop === 'og:image:alt') hasOgAlt = true
+      if (name === 'twitter:title') hasTwitterTitle = true
+      if (name === 'twitter:description') hasTwitterDesc = true
+    }
+
+    if (effectiveOgImgUrl) {
+      const ogImgPath = normalizeLocalImgPath(effectiveOgImgUrl)
+      const dims = imgDims.get(ogImgPath) || (ogImgPath === DEFAULT_BRAND_OG_IMG ? DEFAULT_BRAND_OG_DIMS : null)
+      if (dims) {
+        if (!hasOgWidth) metaAdditions.push(`<meta property="og:image:width" content="${dims.width}">`)
+        if (!hasOgHeight) metaAdditions.push(`<meta property="og:image:height" content="${dims.height}">`)
+      }
+      if (ogTitleVal !== null && !hasOgAlt) {
+        metaAdditions.push(`<meta property="og:image:alt" content="${escapeAttr(decodeEntities(ogTitleVal))}">`)
+      }
+    }
+    if (ogTitleVal !== null && !hasTwitterTitle) {
+      metaAdditions.push(`<meta name="twitter:title" content="${escapeAttr(decodeEntities(ogTitleVal))}">`)
+    }
+    if (ogDescVal !== null && !hasTwitterDesc) {
+      metaAdditions.push(`<meta name="twitter:description" content="${escapeAttr(decodeEntities(ogDescVal))}">`)
     }
     if (faFontBase) {
       metaAdditions.push(
         `<style>@font-face{font-family:"Font Awesome 7 Brands";font-style:normal;font-weight:400;font-display:swap;src:url(${faFontBase}/webfonts/fa-brands-400.woff2) format("woff2")}@font-face{font-family:"Font Awesome 7 Free";font-style:normal;font-weight:400;font-display:swap;src:url(${faFontBase}/webfonts/fa-regular-400.woff2) format("woff2")}@font-face{font-family:"Font Awesome 7 Free";font-style:normal;font-weight:900;font-display:swap;src:url(${faFontBase}/webfonts/fa-solid-900.woff2) format("woff2")}</style>`
       )
     }
-    html = html.replace('</head>', `${metaAdditions.join('\n')}\n</head>`)
+    html = `${headHtml}${metaAdditions.join('\n')}\n${restHtml}`
   }
 
   // 5. 分页页（/page/N/）与年月归档页（/archives/YYYY/）注入 noindex, follow + 分页标题去重
