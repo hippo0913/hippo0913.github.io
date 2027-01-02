@@ -1328,3 +1328,388 @@ test('stats dashboard security: sanitizes linkCheck XSS, blocks unsafe URLs/path
   assert.ok(summaryOnlyBody.includes('data-link-state="broken-empty"'));
   assert.ok(stripTags(summaryOnlyBody).includes('检测到 1 条真实死链'));
 });
+
+test('stats dashboard template: defines Awesome ecosystem watch & PR tracking subsection inside GitHub card with responsive rules', () => {
+  const html = readStatsHtml();
+  assert.doesNotThrow(() => validateInlineScripts(html, 'source/stats/index.html'));
+
+  const ghCardMatch = html.match(
+    /<div class="card section-gap" id="github-ecosystem-card">([\s\S]*?)<div class="card section-gap" id="channels-roi-card">/i
+  );
+  assert.ok(ghCardMatch, 'expected #github-ecosystem-card before #channels-roi-card');
+  const ghCardHtml = ghCardMatch[1];
+  assert.ok(ghCardHtml.includes('id="gh-grid"'), 'GitHub card must retain #gh-grid');
+  assert.ok(ghCardHtml.includes('生态榜单投稿巡检'), 'GitHub card must include「生态榜单投稿巡检」subsection heading');
+
+  for (const id of [
+    'awesome-eco-section',
+    'awesome-eco-badge',
+    'awesome-watch-group',
+    'awesome-watch-count',
+    'awesome-watch-list',
+    'awesome-prs-group',
+    'awesome-prs-count',
+    'awesome-prs-list',
+  ]) {
+    assert.ok(ghCardHtml.includes(`id="${id}"`), `missing Awesome ecosystem container id="${id}" inside GitHub card`);
+  }
+
+  // Responsive layout hooks for narrow screens
+  assert.ok(html.includes('.awesome-pr-grid'), 'missing .awesome-pr-grid layout style');
+  assert.ok(html.includes('.awesome-watch-row.is-open'), 'missing .awesome-watch-row.is-open highlight style');
+  assert.ok(
+    /@media \(max-width: 720px\)[\s\S]*?\.awesome-pr-grid\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\);/i.test(html),
+    'missing mobile single-column rule for .awesome-pr-grid'
+  );
+  assert.ok(
+    /@media \(max-width: 640px\)[\s\S]*?\.awesome-watch-row\s*\{[^}]*flex-direction:\s*column/i.test(html),
+    'missing mobile stack rule for .awesome-watch-row'
+  );
+});
+
+test('stats dashboard runtime: renders ecosystem.awesomeWatchLists (open/restricted/unknown/empty) and ecosystem.awesomePrs (4 states + ai-boost#1063)', async () => {
+  // 1. Open watch list + all 4 PR states including ai-boost#1063
+  const fullEcoSnap = createBaseSnapshot({
+    ecosystem: {
+      awesomeWatchLists: [
+        {
+          id: 'hesreallyhim/awesome-claude-code',
+          owner: 'hesreallyhim',
+          repo: 'awesome-claude-code',
+          kit: 'agent-harness-starter',
+          listLabel: 'awesome-claude-code',
+          url: 'https://github.com/hesreallyhim/awesome-claude-code',
+          submitUrl: 'https://github.com/hesreallyhim/awesome-claude-code/issues/new/choose',
+          status: 'open',
+          limit: 'NO_LIMIT',
+          origin: 'REPOSITORY',
+          expiresAt: null,
+          source: 'graphql',
+          checkedAt: '2027-01-02T10:30:00Z',
+        },
+        {
+          id: 'demo/restricted-with-expiry',
+          owner: 'demo',
+          repo: 'restricted-with-expiry',
+          kit: 'ubuntu-dev-workstation-kit',
+          url: 'https://github.com/demo/restricted-with-expiry',
+          submitUrl: 'https://github.com/demo/restricted-with-expiry/issues/new/choose',
+          status: 'restricted',
+          limit: 'COLLABORATORS_ONLY',
+          expiresAt: '2027-01-07T00:20:05Z',
+          source: 'graphql',
+        },
+        {
+          id: 'demo/restricted-no-expiry',
+          owner: 'demo',
+          repo: 'restricted-no-expiry',
+          kit: 'agy-multi-session-kit',
+          url: 'https://github.com/demo/restricted-no-expiry',
+          status: 'restricted',
+          expiresAt: null,
+          source: 'rest',
+        },
+        {
+          id: 'demo/unknown-list',
+          owner: 'demo',
+          repo: 'unknown-list',
+          kit: 'agent-harness-starter',
+          url: 'https://github.com/demo/unknown-list',
+          status: 'unknown',
+          expiresAt: null,
+          source: 'offline',
+        },
+      ],
+      awesomePrs: [
+        {
+          id: 'ai-boost#1063',
+          kit: 'agent-harness-starter',
+          listLabel: 'awesome-harness-engineering',
+          number: 1063,
+          url: 'https://github.com/ai-boost/awesome-harness-engineering/pull/1063',
+          state: 'open',
+          merged: false,
+          comments: 0,
+          reviewComments: 0,
+          totalDiscussion: 0,
+          updatedAt: '2027-01-02',
+          mergedAt: null,
+        },
+        {
+          id: 'biTQ-m#116',
+          kit: 'agy-multi-session-kit',
+          listLabel: 'awesome-antigravity-plugins',
+          number: 116,
+          url: 'https://github.com/biTQ-m/awesome-antigravity-plugins/pull/116',
+          state: 'merged',
+          merged: true,
+          comments: 1,
+          reviewComments: 0,
+          totalDiscussion: 1,
+          updatedAt: '2027-01-01',
+          mergedAt: '2027-01-01',
+        },
+        {
+          id: 'webpro#111',
+          kit: 'ubuntu-dev-workstation-kit',
+          listLabel: 'awesome-dotfiles',
+          number: 111,
+          url: 'https://github.com/webpro/awesome-dotfiles/pull/111',
+          state: 'open',
+          merged: false,
+          comments: 2,
+          reviewComments: 1,
+          totalDiscussion: 3,
+          updatedAt: '2026-12-30',
+          mergedAt: null,
+        },
+        {
+          id: 'slavakurilyak#1328',
+          kit: 'agent-harness-starter',
+          listLabel: 'awesome-ai-agents',
+          number: 1328,
+          url: 'https://github.com/slavakurilyak/awesome-ai-agents/pull/1328',
+          state: 'closed',
+          merged: false,
+          comments: 2,
+          reviewComments: 0,
+          totalDiscussion: 2,
+          updatedAt: '2026-12-28',
+          mergedAt: null,
+        },
+      ],
+    },
+  });
+
+  const run = await runDashboardInSandbox(fullEcoSnap);
+  const badgeEl = run.elementsById.get('awesome-eco-badge');
+  const watchHtml = run.elementsById.get('awesome-watch-list').innerHTML;
+  const prsHtml = run.elementsById.get('awesome-prs-list').innerHTML;
+
+  // Top badge highlights open watch list
+  assert.ok(badgeEl.className.includes('green'));
+  assert.ok(stripTags(badgeEl.innerHTML).includes('1 个榜单已开放投稿'));
+
+  // Watch list: open state shows green badge + direct submit button
+  const openWatchMatch = watchHtml.match(
+    /<div class="awesome-watch-row is-open" data-watch-id="hesreallyhim\/awesome-claude-code" data-watch-status="open">([\s\S]*?)(?=<div class="awesome-watch-row|$)/
+  );
+  assert.ok(openWatchMatch, 'expected open watch row with is-open highlight');
+  const openRowHtml = openWatchMatch[1];
+  assert.ok(openRowHtml.includes('hesreallyhim/awesome-claude-code'));
+  assert.ok(openRowHtml.includes('agent-harness-starter'));
+  assert.ok(openRowHtml.includes('tag green') && openRowHtml.includes('已开放投稿'));
+  assert.ok(
+    openRowHtml.includes('href="https://github.com/hesreallyhim/awesome-claude-code/issues/new/choose"'),
+    'open watch row must provide direct submit form button'
+  );
+
+  // Watch list: restricted with expiresAt displays CST expiry without submit button
+  const restrictedExpMatch = watchHtml.match(
+    /<div class="awesome-watch-row " data-watch-id="demo\/restricted-with-expiry" data-watch-status="restricted">([\s\S]*?)(?=<div class="awesome-watch-row|$)/
+  );
+  assert.ok(restrictedExpMatch, 'expected restricted-with-expiry watch row');
+  const restrictedExpHtml = restrictedExpMatch[1];
+  assert.ok(restrictedExpHtml.includes('协作者限流中'));
+  assert.ok(restrictedExpHtml.includes('2027-01-07 08:20 CST'));
+  assert.ok(!restrictedExpHtml.includes('一键提交投稿'), 'restricted watch row must not show submit button');
+
+  // Watch list: restricted without expiresAt displays honest ongoing notice
+  const restrictedNoExpMatch = watchHtml.match(
+    /<div class="awesome-watch-row " data-watch-id="demo\/restricted-no-expiry" data-watch-status="restricted">([\s\S]*?)(?=<div class="awesome-watch-row|$)/
+  );
+  assert.ok(restrictedNoExpMatch, 'expected restricted-no-expiry watch row');
+  assert.ok(restrictedNoExpMatch[1].includes('协作者限流中'));
+  assert.ok(restrictedNoExpMatch[1].includes('持续巡检中'));
+  assert.ok(!restrictedNoExpMatch[1].includes('Invalid Date'));
+
+  // Watch list: unknown displays honest 待巡检 without fabricating open/restricted
+  const unknownWatchMatch = watchHtml.match(
+    /<div class="awesome-watch-row " data-watch-id="demo\/unknown-list" data-watch-status="unknown">([\s\S]*?)(?=<div class="awesome-watch-row|$)/
+  );
+  assert.ok(unknownWatchMatch, 'expected unknown watch row');
+  assert.ok(unknownWatchMatch[1].includes('待巡检'));
+  assert.ok(!unknownWatchMatch[1].includes('已开放投稿'));
+  assert.ok(!unknownWatchMatch[1].includes('协作者限流中'));
+
+  // PRs: verify all 4 status badges, ai-boost#1063 details, updated dates, and direct links
+  const prCard = (id) => {
+    const escId = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const m = prsHtml.match(
+      new RegExp(`<div class="awesome-pr-card" data-pr-id="${escId}" data-pr-status="([^"]+)">([\\s\\S]*?)(?=<div class="awesome-pr-card"|$)`)
+    );
+    assert.ok(m, `missing rendered PR card for ${id}`);
+    return { status: m[1], html: m[2] };
+  };
+
+  const aiBoost = prCard('ai-boost#1063');
+  assert.equal(aiBoost.status, 'pending');
+  assert.ok(aiBoost.html.includes('awesome-harness-engineering'));
+  assert.ok(aiBoost.html.includes('agent-harness-starter'));
+  assert.ok(aiBoost.html.includes('待审'));
+  assert.ok(aiBoost.html.includes('更新 2027-01-02'));
+  assert.ok(aiBoost.html.includes('href="https://github.com/ai-boost/awesome-harness-engineering/pull/1063"'));
+
+  const mergedPr = prCard('biTQ-m#116');
+  assert.equal(mergedPr.status, 'merged');
+  assert.ok(mergedPr.html.includes('awesome-antigravity-plugins'));
+  assert.ok(mergedPr.html.includes('tag green') && mergedPr.html.includes('已合并'));
+  assert.ok(mergedPr.html.includes('更新 2027-01-01'));
+
+  const commentedPr = prCard('webpro#111');
+  assert.equal(commentedPr.status, 'commented');
+  assert.ok(commentedPr.html.includes('awesome-dotfiles'));
+  assert.ok(commentedPr.html.includes('tag amber') && commentedPr.html.includes('有评论 (3)'));
+  assert.ok(commentedPr.html.includes('更新 2026-12-30'));
+
+  const closedPr = prCard('slavakurilyak#1328');
+  assert.equal(closedPr.status, 'closed');
+  assert.ok(closedPr.html.includes('awesome-ai-agents'));
+  assert.ok(closedPr.html.includes('tag rose') && closedPr.html.includes('已关闭'));
+  assert.ok(closedPr.html.includes('2 条讨论'));
+  assert.ok(closedPr.html.includes('更新 2026-12-28'));
+
+  // Zero internal field / engineering jargon leakage in visible text
+  const visibleEcoText = `${stripTags(badgeEl.innerHTML)} ${stripTags(watchHtml)} ${stripTags(prsHtml)}`;
+  for (const leak of [
+    'awesomeWatchLists',
+    'awesomePrs',
+    'COLLABORATORS_ONLY',
+    'NO_LIMIT',
+    'interactionAbility',
+    'graphql',
+    'totalDiscussion',
+    'expiresAt',
+    'submitUrl',
+    'data.json',
+  ]) {
+    assert.ok(!visibleEcoText.includes(leak), `internal key "${leak}" leaked into visible Awesome ecosystem UI`);
+  }
+
+  // 2. Empty / missing ecosystem snapshot -> honest 待巡检 and empty notice without fabricating items
+  const emptyRun = await runDashboardInSandbox(createBaseSnapshot());
+  assert.equal(emptyRun.elementsById.get('awesome-eco-badge').textContent, '待巡检');
+  assert.ok(emptyRun.elementsById.get('awesome-watch-list').innerHTML.includes('data-awesome-watch-state="empty"'));
+  assert.ok(emptyRun.elementsById.get('awesome-watch-list').innerHTML.includes('待巡检'));
+  assert.ok(emptyRun.elementsById.get('awesome-prs-list').innerHTML.includes('data-awesome-prs-state="empty"'));
+  assert.ok(!emptyRun.elementsById.get('awesome-watch-list').innerHTML.includes('hesreallyhim'));
+  assert.ok(!emptyRun.elementsById.get('awesome-prs-list').innerHTML.includes('ai-boost#1063'));
+});
+
+test('stats dashboard security: escapes Awesome ecosystem XSS, enforces http/https URL allowlist, and blocks prototype pollution', async () => {
+  // 1. Prototype-inherited ecosystem / awesomeWatchLists / awesomePrs must be ignored
+  const protoEco = Object.create({
+    awesomeWatchLists: [
+      {
+        id: 'proto/list',
+        status: 'open',
+        url: 'https://github.com/proto/list',
+        submitUrl: 'https://github.com/proto/list/issues/new/choose',
+      },
+    ],
+    awesomePrs: [
+      {
+        id: 'proto#1',
+        listLabel: 'proto-list',
+        state: 'merged',
+        merged: true,
+        url: 'https://github.com/proto/list/pull/1',
+      },
+    ],
+  });
+  const protoRun = await runDashboardInSandbox(createBaseSnapshot({ ecosystem: protoEco }));
+  assert.equal(protoRun.elementsById.get('awesome-eco-badge').textContent, '待巡检');
+  assert.ok(protoRun.elementsById.get('awesome-watch-list').innerHTML.includes('data-awesome-watch-state="empty"'));
+  assert.ok(protoRun.elementsById.get('awesome-prs-list').innerHTML.includes('data-awesome-prs-state="empty"'));
+
+  // 2. Malicious XSS payloads, non-http(s) URLs, invalid dates, and negative discussion counts
+  const evilEcoSnap = createBaseSnapshot({
+    ecosystem: {
+      awesomeWatchLists: [
+        {
+          id: '<img src=x onerror=alert(1)>',
+          owner: 'evil',
+          repo: 'repo',
+          kit: '"><script>alert(2)</script>',
+          url: 'javascript:alert(3)',
+          submitUrl: 'javascript:alert(4)',
+          status: 'open',
+          checkedAt: 'not-a-date',
+        },
+        {
+          id: 'safe-http/list',
+          kit: 'kit-a',
+          url: 'http://example.com/list',
+          submitUrl: 'data:text/html,<script>alert(5)</script>',
+          status: 'restricted',
+          expiresAt: 'invalid-expiry',
+        },
+      ],
+      awesomePrs: [
+        {
+          id: 'evil#"><script>alert(6)</script>',
+          listLabel: '<svg onload=alert(7)>',
+          kit: '<b>kit</b>',
+          url: 'javascript:alert(8)',
+          state: 'open',
+          merged: false,
+          totalDiscussion: -9,
+          updatedAt: 'not-a-valid-date',
+        },
+        {
+          id: 'relative#2',
+          listLabel: 'relative-list',
+          kit: 'kit-b',
+          url: '/relative/path/not-allowed',
+          state: 'open',
+          merged: false,
+          comments: 1,
+          reviewComments: 1,
+          updatedAt: '2027-01-02T03:04:05Z',
+        },
+        {
+          id: 'http-ok#3',
+          listLabel: 'http-list',
+          kit: 'kit-c',
+          url: 'http://example.org/pull/3',
+          state: 'open',
+          merged: false,
+          totalDiscussion: 0,
+          updatedAt: '2027-01-01',
+        },
+      ],
+    },
+  });
+
+  const evilRun = await runDashboardInSandbox(evilEcoSnap);
+  const watchHtml = evilRun.elementsById.get('awesome-watch-list').innerHTML;
+  const prsHtml = evilRun.elementsById.get('awesome-prs-list').innerHTML;
+
+  // XSS must be strictly escaped
+  assert.ok(!watchHtml.includes('<img '), 'raw <img> must be escaped in watch list');
+  assert.ok(!watchHtml.includes('<script>'), 'raw <script> must be escaped in watch list');
+  assert.ok(watchHtml.includes('&lt;img src=x onerror=alert(1)&gt;'));
+  assert.ok(watchHtml.includes('&quot;&gt;&lt;script&gt;alert(2)&lt;/script&gt;'));
+
+  assert.ok(!prsHtml.includes('<svg '), 'raw <svg> must be escaped in PR list');
+  assert.ok(!prsHtml.includes('<script>'), 'raw <script> must be escaped in PR list');
+  assert.ok(!prsHtml.includes('<b>kit</b>'), 'raw <b> must be escaped in PR list');
+  assert.ok(prsHtml.includes('&lt;svg onload=alert(7)&gt;'));
+
+  // Non-http(s) URLs must be blocked; explicit unsafe submitUrl must NOT fall back to owner/repo submit button
+  assert.ok(!watchHtml.includes('href="javascript:'), 'javascript: URL must not render in watch list');
+  assert.ok(!watchHtml.includes('href="data:'), 'data: URL must not render in watch list');
+  assert.ok(!watchHtml.includes('一键提交投稿'), 'malicious submitUrl must suppress submit button instead of falling back');
+  assert.ok(watchHtml.includes('href="http://example.com/list"'), 'valid http:// URL should be allowed');
+
+  assert.ok(!prsHtml.includes('href="javascript:'), 'javascript: URL must not render in PR list');
+  assert.ok(!prsHtml.includes('href="/relative/'), 'relative URL must not be allowed in external PR link');
+  assert.ok(prsHtml.includes('href="http://example.org/pull/3"'), 'valid http:// PR URL should be allowed');
+
+  // Invalid dates and negative counts degrade cleanly without NaN / Invalid Date
+  assert.ok(!watchHtml.includes('Invalid Date') && !watchHtml.includes('NaN'));
+  assert.ok(!prsHtml.includes('Invalid Date') && !prsHtml.includes('NaN'));
+  assert.ok(prsHtml.includes('更新日期 --'), 'invalid PR updatedAt must degrade to --');
+  assert.ok(prsHtml.includes('更新 2027-01-02'), 'ISO updatedAt should normalize to YYYY-MM-DD');
+  assert.ok(prsHtml.includes('有评论 (2)'), 'comments + reviewComments fallback should sum to 2');
+});

@@ -506,6 +506,149 @@
   }
   .broken-source-link.plain { color: var(--muted); }
 
+  /* Awesome Ecosystem Watch & PR Tracking */
+  .awesome-eco-section {
+    margin-top: 16px;
+    padding: 15px 16px;
+    border-radius: 12px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+  }
+  .awesome-eco-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .awesome-eco-title { font-size: 14px; font-weight: 650; color: var(--text-strong); }
+  .awesome-eco-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .awesome-eco-group + .awesome-eco-group {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--divider);
+  }
+  .awesome-eco-label {
+    font-size: 12px;
+    font-weight: 650;
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .awesome-watch-list { display: flex; flex-direction: column; gap: 8px; }
+  .awesome-watch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    min-width: 0;
+    transition: border-color 0.15s;
+  }
+  .awesome-watch-row:hover { border-color: var(--border-strong); }
+  .awesome-watch-row.is-open {
+    border-color: var(--green-border);
+    background: linear-gradient(180deg, var(--green-soft), var(--surface));
+  }
+  .awesome-watch-main { min-width: 0; flex: 1; }
+  .awesome-watch-name {
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--text-strong);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  a.awesome-watch-name:hover { color: var(--sky); text-decoration: underline; }
+  .awesome-watch-meta {
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+  }
+  .awesome-watch-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .awesome-pr-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .awesome-pr-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0;
+    transition: border-color 0.15s;
+  }
+  .awesome-pr-card:hover { border-color: var(--border-strong); }
+  .awesome-pr-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .awesome-pr-list {
+    font-size: 13px;
+    font-weight: 650;
+    color: var(--text-strong);
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+  a.awesome-pr-list:hover { color: var(--sky); text-decoration: underline; }
+  .awesome-pr-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .awesome-pr-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 7px;
+    border-top: 1px solid var(--divider);
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+  .awesome-pr-foot a { color: var(--sky); font-weight: 550; }
+  .awesome-pr-foot a:hover { text-decoration: underline; }
+  .awesome-empty {
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
   /* Social Snippets Draft Box */
   .snippet-toolbar {
     display: flex; align-items: center; justify-content: space-between;
@@ -665,6 +808,7 @@
     .roi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .roi-ch { grid-column: 1 / -1; }
     .roi-metric { align-items: flex-start; }
+    .awesome-pr-grid { grid-template-columns: minmax(0, 1fr); }
     .snippet-toolbar { flex-direction: column; align-items: stretch; }
     .snippet-select-wrap { min-width: 0; }
     .snippet-select { max-width: none; }
@@ -676,8 +820,10 @@
     .tabs { width: 100%; }
     .tab-btn { flex: 1; justify-content: center; padding: 7px 6px; font-size: 12px; }
     .card { padding: 16px 15px; }
-    .link-check-section { padding: 13px 12px; }
+    .link-check-section, .awesome-eco-section { padding: 13px 12px; }
     .broken-link-row { padding: 11px 12px; }
+    .awesome-watch-row { flex-direction: column; align-items: flex-start; padding: 11px 12px; }
+    .awesome-watch-actions { width: 100%; justify-content: space-between; }
     .health-row { flex-direction: column; align-items: flex-start; }
     .health-row-title { white-space: normal; }
     .health-row-actions { width: 100%; justify-content: space-between; }
@@ -853,7 +999,7 @@
         </div>
       </div>
 
-      <div class="card section-gap">
+      <div class="card section-gap" id="github-ecosystem-card">
         <div class="card-head">
           <div>
             <div class="card-title">GitHub 开源仓库热度</div>
@@ -862,6 +1008,29 @@
           <div id="gh-badges" style="display:flex;gap:6px;flex-wrap:wrap"></div>
         </div>
         <div class="grid-2" id="gh-grid"></div>
+        <div class="awesome-eco-section" id="awesome-eco-section">
+          <div class="awesome-eco-head">
+            <div>
+              <div class="awesome-eco-title">生态榜单投稿巡检</div>
+              <div class="awesome-eco-sub">追踪目标 Awesome 榜单的投稿开放状态与已提交 PR 评审进展</div>
+            </div>
+            <span class="tag neutral num" id="awesome-eco-badge">待巡检</span>
+          </div>
+          <div class="awesome-eco-group" id="awesome-watch-group">
+            <div class="awesome-eco-label">
+              <span>目标榜单投稿门禁</span>
+              <span class="num" id="awesome-watch-count"></span>
+            </div>
+            <div class="awesome-watch-list" id="awesome-watch-list"></div>
+          </div>
+          <div class="awesome-eco-group" id="awesome-prs-group">
+            <div class="awesome-eco-label">
+              <span>已提交榜单 PR 追踪</span>
+              <span class="num" id="awesome-prs-count"></span>
+            </div>
+            <div id="awesome-prs-list"></div>
+          </div>
+        </div>
       </div>
 
       <div class="card section-gap" id="channels-roi-card">
@@ -1154,6 +1323,139 @@
     const h = String(cst.getUTCHours()).padStart(2, '0');
     const mi = String(cst.getUTCMinutes()).padStart(2, '0');
     return `${y}-${mo}-${d} ${h}:${mi} CST`;
+  }
+  function formatDateYmd(raw) {
+    if (typeof raw !== 'string') return '';
+    const trimmed = raw.trim();
+    if (!trimmed) return '';
+    const ymd = trimmed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (ymd) {
+      const checkMs = Date.parse(`${ymd[1]}-${ymd[2]}-${ymd[3]}T00:00:00Z`);
+      return Number.isFinite(checkMs) ? `${ymd[1]}-${ymd[2]}-${ymd[3]}` : '';
+    }
+    const norm = trimmed.replace(' CST', '+08:00');
+    const ms = Date.parse(norm);
+    if (!Number.isFinite(ms)) return '';
+    const cst = new Date(ms + 8 * 3600 * 1000);
+    const y = cst.getUTCFullYear();
+    const mo = String(cst.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(cst.getUTCDate()).padStart(2, '0');
+    return `${y}-${mo}-${d}`;
+  }
+  function isSafeGithubSegment(seg) {
+    return typeof seg === 'string' && /^[A-Za-z0-9._-]+$/.test(seg) && seg !== '.' && seg !== '..';
+  }
+  function normalizeAwesomeWatchLists(rawEco) {
+    if (!rawEco || typeof rawEco !== 'object' || Array.isArray(rawEco)) return [];
+    const list = hasOwn(rawEco, 'awesomeWatchLists') && Array.isArray(rawEco.awesomeWatchLists)
+      ? rawEco.awesomeWatchLists
+      : [];
+    const normalized = [];
+    for (const item of list) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+      const owner = hasOwn(item, 'owner') && typeof item.owner === 'string' ? item.owner.trim() : '';
+      const repo = hasOwn(item, 'repo') && typeof item.repo === 'string' ? item.repo.trim() : '';
+      const rawId = hasOwn(item, 'id') && typeof item.id === 'string' ? item.id.trim() : '';
+      const listLabel = hasOwn(item, 'listLabel') && typeof item.listLabel === 'string' ? item.listLabel.trim() : '';
+      const name = rawId || (owner && repo ? `${owner}/${repo}` : '') || listLabel;
+      if (!name) continue;
+      const kit = hasOwn(item, 'kit') && typeof item.kit === 'string' ? item.kit.trim() : '';
+      const rawStatus = hasOwn(item, 'status') && typeof item.status === 'string' ? item.status.trim().toLowerCase() : '';
+      const status = rawStatus === 'open' || rawStatus === 'restricted' ? rawStatus : 'unknown';
+
+      const hasExplicitUrl = hasOwn(item, 'url') && item.url !== null && item.url !== undefined && String(item.url).trim() !== '';
+      const repoUrl = hasExplicitUrl
+        ? safeExternalHref(item.url)
+        : (isSafeGithubSegment(owner) && isSafeGithubSegment(repo) ? `https://github.com/${owner}/${repo}` : '');
+
+      const hasExplicitSubmit = hasOwn(item, 'submitUrl') && item.submitUrl !== null && item.submitUrl !== undefined && String(item.submitUrl).trim() !== '';
+      const submitUrl = hasExplicitSubmit
+        ? safeExternalHref(item.submitUrl)
+        : (isSafeGithubSegment(owner) && isSafeGithubSegment(repo)
+          ? `https://github.com/${owner}/${repo}/issues/new/choose`
+          : repoUrl);
+
+      const expiresAtLabel = hasOwn(item, 'expiresAt') ? formatCheckTimestamp(item.expiresAt) : '';
+      const checkedAtLabel = hasOwn(item, 'checkedAt') ? formatCheckTimestamp(item.checkedAt) : '';
+
+      normalized.push({
+        id: name,
+        name,
+        kit,
+        status,
+        repoUrl,
+        submitUrl,
+        expiresAtLabel,
+        checkedAtLabel,
+      });
+    }
+    return normalized;
+  }
+  function normalizeAwesomePrs(rawEco) {
+    if (!rawEco || typeof rawEco !== 'object' || Array.isArray(rawEco)) return [];
+    const list = hasOwn(rawEco, 'awesomePrs') && Array.isArray(rawEco.awesomePrs)
+      ? rawEco.awesomePrs
+      : [];
+    const normalized = [];
+    for (const item of list) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+      const rawId = hasOwn(item, 'id') && typeof item.id === 'string' ? item.id.trim() : '';
+      const listLabel = hasOwn(item, 'listLabel') && typeof item.listLabel === 'string' ? item.listLabel.trim() : '';
+      const number = readNonNegInt(item, 'number');
+      const id = rawId || (listLabel && number ? `${listLabel}#${number}` : listLabel);
+      if (!id && !listLabel) continue;
+
+      const kit = hasOwn(item, 'kit') && typeof item.kit === 'string' ? item.kit.trim() : '';
+      const url = hasOwn(item, 'url') ? safeExternalHref(item.url) : '';
+      const rawState = hasOwn(item, 'state') && typeof item.state === 'string' ? item.state.trim().toLowerCase() : '';
+      const isMerged = (hasOwn(item, 'merged') && item.merged === true) || rawState === 'merged';
+
+      const totalDiscRaw = readNonNegInt(item, 'totalDiscussion');
+      const commentsRaw = readNonNegInt(item, 'comments');
+      const reviewRaw = readNonNegInt(item, 'reviewComments');
+      const discussionCount = totalDiscRaw !== null
+        ? totalDiscRaw
+        : ((commentsRaw !== null || reviewRaw !== null) ? (commentsRaw || 0) + (reviewRaw || 0) : 0);
+
+      let statusKey = 'unknown';
+      let statusLabel = '待巡检';
+      let tagCls = 'neutral';
+      if (isMerged) {
+        statusKey = 'merged';
+        statusLabel = '已合并';
+        tagCls = 'green';
+      } else if (rawState === 'closed') {
+        statusKey = 'closed';
+        statusLabel = '已关闭';
+        tagCls = 'rose';
+      } else if (rawState === 'open') {
+        if (discussionCount > 0) {
+          statusKey = 'commented';
+          statusLabel = `有评论 (${fmt(discussionCount)})`;
+          tagCls = 'amber';
+        } else {
+          statusKey = 'pending';
+          statusLabel = '待审';
+          tagCls = 'teal';
+        }
+      }
+
+      const updatedDate = (hasOwn(item, 'updatedAt') ? formatDateYmd(item.updatedAt) : '')
+        || (isMerged && hasOwn(item, 'mergedAt') ? formatDateYmd(item.mergedAt) : '');
+
+      normalized.push({
+        id: id || listLabel,
+        listName: listLabel || id,
+        kit,
+        url,
+        statusKey,
+        statusLabel,
+        tagCls,
+        discussionCount,
+        updatedDate,
+      });
+    }
+    return normalized;
   }
   function isSafeRepoPostPath(filePath) {
     if (!filePath || /[\u0000-\u001f\u007f]/.test(filePath)) return false;
@@ -2078,6 +2380,7 @@
       </div>`;
     }).join('');
 
+    renderAwesomeEcosystem();
     renderSocialSnippets();
     renderMergedChannelsRoi();
 
@@ -2110,6 +2413,144 @@
         </div>
         <div class="bar-right num"><div class="bar-val">${fmt(p.views)} 浏览</div></div>
       </div>`).join('') || '<div style="color:var(--dim);text-align:center;padding:24px">暂无落地页数据</div>';
+  }
+
+  function renderAwesomeEcosystem() {
+    const badgeEl = document.getElementById('awesome-eco-badge');
+    const watchCountEl = document.getElementById('awesome-watch-count');
+    const watchListEl = document.getElementById('awesome-watch-list');
+    const prsCountEl = document.getElementById('awesome-prs-count');
+    const prsListEl = document.getElementById('awesome-prs-list');
+    if (!watchListEl || !prsListEl) return;
+
+    const rawEco = DATA && hasOwn(DATA, 'ecosystem') && DATA.ecosystem && typeof DATA.ecosystem === 'object'
+      ? DATA.ecosystem
+      : null;
+    const watchLists = normalizeAwesomeWatchLists(rawEco);
+    const prs = normalizeAwesomePrs(rawEco);
+
+    const openWatchCount = watchLists.filter(w => w.status === 'open').length;
+    const mergedPrCount = prs.filter(p => p.statusKey === 'merged').length;
+    const commentedPrCount = prs.filter(p => p.statusKey === 'commented').length;
+
+    if (badgeEl) {
+      if (openWatchCount > 0) {
+        badgeEl.className = 'tag green num';
+        badgeEl.innerHTML = `<span class="dot" style="background:var(--green)"></span>${fmt(openWatchCount)} 个榜单已开放投稿`;
+      } else if (mergedPrCount > 0) {
+        badgeEl.className = 'tag green num';
+        badgeEl.textContent = `已合并 ${fmt(mergedPrCount)} 篇 · 共追踪 ${fmt(prs.length)} 个 PR`;
+      } else if (commentedPrCount > 0) {
+        badgeEl.className = 'tag amber num';
+        badgeEl.textContent = `${fmt(commentedPrCount)} 个 PR 有评审评论`;
+      } else if (watchLists.length > 0 || prs.length > 0) {
+        badgeEl.className = 'tag teal num';
+        badgeEl.textContent = `${fmt(watchLists.length)} 榜单巡检 · ${fmt(prs.length)} PR 追踪`;
+      } else {
+        badgeEl.className = 'tag neutral num';
+        badgeEl.textContent = '待巡检';
+      }
+    }
+
+    if (watchCountEl) {
+      watchCountEl.textContent = watchLists.length > 0 ? `${fmt(watchLists.length)} 个目标榜单` : '';
+    }
+
+    if (!watchLists.length) {
+      watchListEl.innerHTML = `
+        <div class="awesome-empty" data-awesome-watch-state="empty">
+          <span>暂无榜单投稿巡检记录，待下一次巡检同步后自动更新。</span>
+          <span class="tag neutral">待巡检</span>
+        </div>`;
+    } else {
+      watchListEl.innerHTML = watchLists.map(wl => {
+        const nameHtml = wl.repoUrl
+          ? `<a class="awesome-watch-name" href="${esc(wl.repoUrl)}" target="_blank" rel="noopener noreferrer">${esc(wl.name)} ↗</a>`
+          : `<span class="awesome-watch-name">${esc(wl.name)}</span>`;
+        const kitHtml = wl.kit
+          ? `<span class="tag neutral" style="padding:0 6px;font-size:10.5px">${esc(wl.kit)}</span>`
+          : '';
+
+        let statusTagHtml = '<span class="tag neutral">待巡检</span>';
+        let detailText = '暂未获取到实时状态，待下次巡检更新';
+        let actionBtnHtml = '';
+
+        if (wl.status === 'open') {
+          statusTagHtml = '<span class="tag green"><span class="dot" style="background:var(--green)"></span>已开放投稿</span>';
+          detailText = wl.checkedAtLabel ? `最近巡检 ${wl.checkedAtLabel} · 可直接提交工具收录` : '已解除提交限制，可直接提交工具收录';
+          if (wl.submitUrl) {
+            actionBtnHtml = `<a class="btn ok" href="${esc(wl.submitUrl)}" target="_blank" rel="noopener noreferrer">一键提交投稿 ↗</a>`;
+          }
+        } else if (wl.status === 'restricted') {
+          statusTagHtml = '<span class="tag amber">协作者限流中</span>';
+          detailText = wl.expiresAtLabel
+            ? `预计解封：${wl.expiresAtLabel}`
+            : '持续巡检中，暂未公布预计解封时间';
+        }
+
+        return `
+          <div class="awesome-watch-row ${wl.status === 'open' ? 'is-open' : ''}" data-watch-id="${esc(wl.id)}" data-watch-status="${esc(wl.status)}">
+            <div class="awesome-watch-main">
+              <div>${nameHtml}</div>
+              <div class="awesome-watch-meta num">
+                ${kitHtml}
+                <span>${esc(detailText)}</span>
+              </div>
+            </div>
+            <div class="awesome-watch-actions">
+              ${statusTagHtml}
+              ${actionBtnHtml}
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    if (prsCountEl) {
+      prsCountEl.textContent = prs.length > 0 ? `共 ${fmt(prs.length)} 条` : '';
+    }
+
+    if (!prs.length) {
+      prsListEl.innerHTML = `
+        <div class="awesome-empty" data-awesome-prs-state="empty">
+          <span>当前暂无追踪中的生态榜单 PR，提交后将自动同步评审状态。</span>
+        </div>`;
+    } else {
+      prsListEl.innerHTML = `<div class="awesome-pr-grid">${prs.map(pr => {
+        const listHtml = pr.url
+          ? `<a class="awesome-pr-list" href="${esc(pr.url)}" target="_blank" rel="noopener noreferrer">${esc(pr.listName)}</a>`
+          : `<span class="awesome-pr-list">${esc(pr.listName)}</span>`;
+        const idBadge = pr.id && pr.id !== pr.listName
+          ? `<span class="tag neutral num" style="padding:0 6px;font-size:10.5px">${esc(pr.id)}</span>`
+          : '';
+        const kitBadge = pr.kit
+          ? `<span class="tag neutral" style="padding:0 6px;font-size:10.5px">${esc(pr.kit)}</span>`
+          : '';
+        const dateText = pr.updatedDate ? `更新 ${pr.updatedDate}` : '更新日期 --';
+        const discHint = pr.statusKey === 'closed' && pr.discussionCount > 0
+          ? ` · ${fmt(pr.discussionCount)} 条讨论`
+          : '';
+        const linkHtml = pr.url
+          ? `<a href="${esc(pr.url)}" target="_blank" rel="noopener noreferrer">查看 PR ↗</a>`
+          : '<span>暂无直达链接</span>';
+        return `
+          <div class="awesome-pr-card" data-pr-id="${esc(pr.id)}" data-pr-status="${esc(pr.statusKey)}">
+            <div>
+              <div class="awesome-pr-top">
+                ${listHtml}
+                <span class="tag ${esc(pr.tagCls)} num" style="font-size:10.5px;padding:1px 7px">${esc(pr.statusLabel)}</span>
+              </div>
+              <div class="awesome-pr-meta" style="margin-top:6px">
+                ${idBadge}
+                ${kitBadge}
+              </div>
+            </div>
+            <div class="awesome-pr-foot num">
+              <span>${esc(dateText)}${esc(discHint)}</span>
+              ${linkHtml}
+            </div>
+          </div>`;
+      }).join('')}</div>`;
+    }
   }
 
   function renderMergedChannelsRoi() {
