@@ -81,7 +81,7 @@ timezone: "Asia/Shanghai"
 
 # 可选：队列清空自动推送发布与远端 CI 失败自愈闭环（默认关闭，不耦合跨节点/oem，适用于任意接入项目）
 auto_release_on_drain:
-  enabled: false
+  enabled: true
   strategy: "squash_main_push"      # squash_main_push | release_pr | push_develop_only
   block_on_stuck: true              # 存在卡死/阻断任务时阻断发版并发送 NEED_ATTENTION 通知
   require_approval: false           # 默认不设审批闸门，过门禁直接自动执行
