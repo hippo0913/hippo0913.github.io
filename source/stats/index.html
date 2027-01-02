@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">
 <title>hippo0913.com · 博客增长与运营看板</title>
 <style>
   :root {
@@ -374,6 +375,83 @@
   .btn.primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
   .btn.primary:hover { background: var(--btn-primary-hover); color: var(--btn-primary-text); }
   .btn.ok { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+
+  /* Content Health & Outbound Links Card */
+  .health-kpis {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    margin-bottom: 14px;
+  }
+  .health-kpi {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 12px 14px; min-width: 0;
+  }
+  .health-kpi-k { font-size: 11.5px; color: var(--muted); }
+  .health-kpi-v { font-size: 20px; font-weight: 750; color: var(--text-strong); margin-top: 3px; line-height: 1.25; }
+  .health-kpi-s { font-size: 11px; color: var(--dim); margin-top: 2px; line-height: 1.45; }
+  .health-list { display: flex; flex-direction: column; gap: 8px; }
+  .health-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 11px 14px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--border);
+    transition: border-color 0.15s; min-width: 0;
+  }
+  .health-row:hover { border-color: var(--border-strong); }
+  .health-row-main { min-width: 0; flex: 1; }
+  .health-row-title {
+    font-size: 13.5px; font-weight: 600; color: var(--text-strong);
+    display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .health-row-title:hover { color: var(--sky); }
+  .health-row-meta {
+    margin-top: 4px; font-size: 11.5px; color: var(--muted);
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  }
+  .health-row-actions {
+    display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap;
+  }
+  .health-foot {
+    margin-top: 10px; font-size: 12px; color: var(--muted); text-align: right;
+  }
+
+  /* Social Snippets Draft Box */
+  .snippet-toolbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .snippet-select-wrap {
+    display: flex; align-items: center; gap: 8px; flex: 1; min-width: 240px;
+  }
+  .snippet-select {
+    width: 100%; max-width: 480px; cursor: pointer;
+    background: var(--surface); color: var(--text);
+  }
+  .snippet-meta-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap;
+    padding: 10px 14px; margin-bottom: 10px;
+    border-radius: 10px; background: var(--surface); border: 1px solid var(--border);
+  }
+  .snippet-meta-info {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+    font-size: 12px; color: var(--muted); min-width: 0;
+  }
+  .snippet-meta-actions {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
+  }
+  .snippet-preview {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 15px 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "PingFang SC", monospace;
+    font-size: 13px; line-height: 1.7; color: var(--text);
+    white-space: pre-wrap; word-break: break-word;
+    max-height: 420px; overflow-y: auto; margin: 0;
+  }
+  .snippet-empty {
+    text-align: center; padding: 26px 16px; border-radius: 11px;
+    background: var(--surface-subtle); border: 1px dashed var(--border);
+    color: var(--muted); font-size: 12.5px;
+  }
 
   /* Segmented Control */
   .seg-group {
@@ -489,18 +567,27 @@
   @media (max-width: 980px) {
     .hero-checkup, .grid-2 { grid-template-columns: minmax(0, 1fr); }
     .funnel-grid, .grid-4, .roi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .actions-grid, .grid-3, .grid-5, .conv-stages, .conv-summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .actions-grid, .grid-3, .grid-5, .conv-stages, .conv-summary-strip, .health-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 720px) {
     .roi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
     .roi-ch { grid-column: 1 / -1; }
     .roi-metric { align-items: flex-start; }
+    .snippet-toolbar { flex-direction: column; align-items: stretch; }
+    .snippet-select-wrap { min-width: 0; }
+    .snippet-select { max-width: none; }
+    #snippet-platform-tabs { width: 100%; justify-content: space-between; }
+    #snippet-platform-tabs .seg-btn { flex: 1; text-align: center; padding: 6px 6px; }
   }
   @media (max-width: 640px) {
-    .hero-stats, .funnel-grid, .actions-grid, .grid-3, .grid-4, .grid-5, .exp-diff, .conv-stages, .conv-summary-strip, .roi-kpis { grid-template-columns: minmax(0, 1fr); }
+    .hero-stats, .funnel-grid, .actions-grid, .grid-3, .grid-4, .grid-5, .exp-diff, .conv-stages, .conv-summary-strip, .roi-kpis, .health-kpis { grid-template-columns: minmax(0, 1fr); }
     .tabs { width: 100%; }
     .tab-btn { flex: 1; justify-content: center; padding: 7px 6px; font-size: 12px; }
     .card { padding: 16px 15px; }
+    .health-row { flex-direction: column; align-items: flex-start; }
+    .health-row-title { white-space: normal; }
+    .health-row-actions { width: 100%; justify-content: space-between; }
+    .snippet-preview { padding: 12px 13px; font-size: 12.5px; }
   }
 </style>
 </head>
@@ -640,6 +727,38 @@
         <div class="grid-3" id="plat-grid"></div>
       </div>
 
+      <div class="card section-gap" id="social-snippets-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">破圈分发草稿箱</div>
+            <div class="card-sub" id="social-snippets-sub">精选热门与最新文章，已按各平台阅读习惯整理成可直接复制发布的短内容草稿</div>
+          </div>
+          <span class="tag teal num" id="social-snippets-badge">加载中</span>
+        </div>
+        <div class="snippet-toolbar" id="snippet-toolbar">
+          <div class="snippet-select-wrap">
+            <select id="snippet-article-select" class="input-dark snippet-select" aria-label="选择精选文章"></select>
+          </div>
+          <div class="seg-group" id="snippet-platform-tabs" role="tablist" aria-label="选择分发平台">
+            <button type="button" class="seg-btn active" role="tab" aria-selected="true" data-splatform="xiaohongshu">小红书</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-splatform="xThread">X / Twitter</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-splatform="reddit">Reddit</button>
+            <button type="button" class="seg-btn" role="tab" aria-selected="false" data-splatform="zhihu">知乎问答</button>
+          </div>
+        </div>
+        <div class="snippet-meta-bar" id="snippet-meta-bar" style="display:none">
+          <div class="snippet-meta-info num" id="snippet-meta-info"></div>
+          <div class="snippet-meta-actions">
+            <a class="btn" id="snippet-origin-link" href="#" target="_blank" rel="noopener" style="display:none">查看原文 ↗</a>
+            <button type="button" class="btn primary" id="snippet-copy-btn">一键复制草稿</button>
+          </div>
+        </div>
+        <div id="snippet-preview-box">
+          <pre class="snippet-preview" id="snippet-preview" style="display:none"></pre>
+          <div class="snippet-empty" id="snippet-empty" style="display:none"></div>
+        </div>
+      </div>
+
       <div class="card section-gap">
         <div class="card-head">
           <div>
@@ -704,7 +823,7 @@
         <div class="grid-5" id="series-strip"></div>
       </div>
 
-      <div class="card">
+      <div class="card section-gap">
         <div class="card-head">
           <div>
             <div class="card-title" id="posts-view-title">高表现标杆文章</div>
@@ -720,6 +839,19 @@
           </div>
         </div>
         <div id="posts-view-body"></div>
+      </div>
+
+      <div class="card" id="content-health-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">内容保鲜与外链健康</div>
+            <div class="card-sub" id="content-health-sub">定期复核含命令行、版本号或配置片段的高时效文章，保持教程与外部链接长期有效</div>
+          </div>
+          <span class="tag neutral num" id="content-health-badge">加载中</span>
+        </div>
+        <div class="health-kpis num" id="content-health-kpis"></div>
+        <div class="health-list" id="content-health-list"></div>
+        <div class="health-foot num" id="content-health-foot" style="display:none"></div>
       </div>
     </section>
 
@@ -803,6 +935,22 @@
   let selectedSeries = 'all';
   let postQuery = '';
   let opsMode = 'exp';
+  let snippetSlug = '';
+  let snippetPlatform = 'xiaohongshu';
+  let currentSnippetText = '';
+  let snippetCopyTimer = null;
+
+  const SNIPPET_PLATFORMS = {
+    xiaohongshu: { label: '小红书', tip: '图文卡片结构，不含外链，适合配图直接发布' },
+    xThread: { label: 'X / Twitter', tip: '5 条串推结构，已按单条字数上限分段' },
+    reddit: { label: 'Reddit', tip: '纯技术讨论风格，无推广外链，适合发往技术社区' },
+    zhihu: { label: '知乎问答', tip: '结论先行结构，附带高匹配提问建议' },
+  };
+  const HEALTH_SIGNAL_LABELS = {
+    cli: '含命令行',
+    version: '含版本号',
+    config: '含配置片段',
+  };
 
   const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const fmt = n => Number(n || 0).toLocaleString('zh-CN');
@@ -873,6 +1021,148 @@
     if (category === 'direct') return { label: '直接访问', cls: 'neutral' };
     return { label: '其他来源', cls: 'neutral' };
   }
+  function safeHref(rawUrl) {
+    const s = String(rawUrl || '').trim();
+    if (!s) return '';
+    if (/^https?:\/\//i.test(s)) return s;
+    if (s.startsWith('/') && !s.startsWith('//')) return s;
+    return '';
+  }
+  function classifyGa4SourceFallback(sourceStr) {
+    const raw = String(sourceStr || '').trim();
+    const s = raw.toLowerCase();
+    if (s.includes('juejin')) return { channel: '掘金引流', category: 'referral', platform: 'juejin' };
+    if (s.includes('zhihu')) return { channel: '知乎引流', category: 'referral', platform: 'zhihu' };
+    if (s.includes('dev.to') || s.includes('devto')) return { channel: 'Dev.to 引流', category: 'referral', platform: 'devto' };
+    if (s.includes('qiita')) return { channel: 'Qiita 引流', category: 'referral', platform: 'qiita' };
+    if (s.includes('zenn')) return { channel: 'Zenn 引流', category: 'referral', platform: 'zenn' };
+    if (s.includes('cnblogs')) return { channel: '博客园引流', category: 'referral', platform: 'cnblogs' };
+    if (s.includes('velog')) return { channel: 'Velog 引流', category: 'referral', platform: 'velog' };
+    if (s.includes('habr')) return { channel: 'Habr 引流', category: 'referral', platform: 'habr' };
+    if (s.includes('ithome') || s.includes('ithelp')) return { channel: 'iT邦幫忙引流', category: 'referral', platform: 'ithome' };
+    if (s.includes('github')) return { channel: 'GitHub 引流', category: 'referral', platform: 'github' };
+    if (s.includes('google') && s.includes('organic')) return { channel: 'Google 自然搜索', category: 'organic', platform: 'google' };
+    if (s.includes('bing') && s.includes('organic')) return { channel: 'Bing 自然搜索', category: 'organic', platform: 'bing' };
+    if (s.includes('baidu')) return { channel: '百度搜索', category: 'organic', platform: 'baidu' };
+    if (s.includes('naver')) return { channel: 'Naver 搜索', category: 'organic', platform: 'naver' };
+    if (s.includes('yandex')) return { channel: 'Yandex 搜索', category: 'organic', platform: 'yandex' };
+    if (s.includes('duckduckgo')) return { channel: 'DuckDuckGo 搜索', category: 'organic', platform: 'duckduckgo' };
+    if (s.includes('yahoo')) return { channel: 'Yahoo 搜索', category: 'organic', platform: 'yahoo' };
+    if (/(chatgpt|openai|perplexity|claude\.ai|anthropic|kimi|moonshot|metaso|doubao|deepseek)/.test(s)) {
+      return { channel: raw.replace(/\s*\/\s*referral/i, ' AI 搜索'), category: 'ai', platform: 'ai' };
+    }
+    if (s.includes('organic')) return { channel: '搜索引擎自然流量', category: 'organic', platform: 'search' };
+    if (s.includes('syndication') || s.includes('referral')) {
+      return { channel: raw.replace(/\s*\/\s*(?:referral|syndication)/i, ' 外链引流'), category: 'referral', platform: 'other' };
+    }
+    if (s.includes('(direct)')) return { channel: '直接访问 / 书签', category: 'direct', platform: 'direct' };
+    return { channel: raw || '其他来源', category: 'other', platform: 'other' };
+  }
+  function mergeGa4SourcesFallback(sources) {
+    if (!Array.isArray(sources) || !sources.length) return [];
+    const groups = new Map();
+    for (const row of sources) {
+      if (!row || typeof row !== 'object') continue;
+      const rawSource = hasOwn(row, 'source') && typeof row.source === 'string'
+        ? row.source.trim()
+        : (hasOwn(row, 'sourceMedium') && typeof row.sourceMedium === 'string' ? row.sourceMedium.trim() : '');
+      const rawChannel = hasOwn(row, 'channel') && typeof row.channel === 'string' ? row.channel.trim() : '';
+      const cls = classifyGa4SourceFallback(rawSource || rawChannel);
+      const platform = hasOwn(row, 'platform') && typeof row.platform === 'string' && row.platform.trim()
+        ? row.platform.trim()
+        : cls.platform;
+      const channel = rawChannel || cls.channel;
+      const category = hasOwn(row, 'category') && typeof row.category === 'string' && row.category.trim()
+        ? row.category.trim()
+        : cls.category;
+
+      const groupKey = (platform === 'other' || platform === 'ai' || platform === 'search')
+        ? `${platform}:${String(channel || rawSource).toLowerCase()}`
+        : `platform:${platform}`;
+
+      const sessions = readNonNegInt(row, 'sessions');
+      const sVal = sessions ?? 0;
+      const engagedRaw = readNonNegInt(row, 'engagedSessions');
+      const ratePct = parseRatePct(row);
+      const durSec = parseDurationSec(row);
+
+      let acc = groups.get(groupKey);
+      if (!acc) {
+        acc = {
+          platform,
+          channel,
+          category,
+          sessions: 0,
+          hasValidSessions: false,
+          sessionsForRate: 0,
+          weightedEngaged: 0,
+          sessionsForDur: 0,
+          weightedDurSum: 0,
+          fallbackRatePct: null,
+          fallbackDurSec: null,
+          sources: [],
+        };
+        groups.set(groupKey, acc);
+      }
+
+      if (sessions !== null) {
+        acc.sessions += sVal;
+        acc.hasValidSessions = true;
+      }
+      if (sVal > 0) {
+        if (engagedRaw !== null && (engagedRaw > 0 || ratePct === 0 || ratePct === null)) {
+          acc.weightedEngaged += Math.min(sVal, engagedRaw);
+          acc.sessionsForRate += sVal;
+        } else if (ratePct !== null) {
+          acc.weightedEngaged += (sVal * ratePct) / 100;
+          acc.sessionsForRate += sVal;
+        }
+        if (durSec !== null) {
+          acc.weightedDurSum += durSec * sVal;
+          acc.sessionsForDur += sVal;
+        }
+      } else {
+        if (acc.fallbackRatePct === null && ratePct !== null) acc.fallbackRatePct = ratePct;
+        if (acc.fallbackDurSec === null && durSec !== null) acc.fallbackDurSec = durSec;
+      }
+
+      const sourceToken = rawSource || rawChannel;
+      if (sourceToken && !acc.sources.includes(sourceToken)) {
+        acc.sources.push(sourceToken);
+      }
+    }
+
+    return Array.from(groups.values())
+      .map(g => {
+        const sessions = g.hasValidSessions ? g.sessions : null;
+        const engagementRatePct = g.sessionsForRate > 0
+          ? Number(clampPct((g.weightedEngaged / g.sessionsForRate) * 100).toFixed(1))
+          : g.fallbackRatePct;
+        const avgDurationSec = g.sessionsForDur > 0
+          ? Math.round(g.weightedDurSum / g.sessionsForDur)
+          : g.fallbackDurSec;
+        const engagedSessions = g.sessionsForRate > 0 ? Math.round(g.weightedEngaged) : null;
+        return {
+          platform: g.platform,
+          channel: g.channel,
+          category: g.category,
+          sessions,
+          engagedSessions,
+          engagementRatePct,
+          engagementRate: engagementRatePct !== null ? `${engagementRatePct}%` : '',
+          avgDurationSec,
+          avgDuration: avgDurationSec !== null ? formatDurationSec(avgDurationSec) : '',
+          sources: g.sources,
+          sourceCount: g.sources.length,
+        };
+      })
+      .sort((a, b) => (
+        (b.sessions ?? -1) - (a.sessions ?? -1) ||
+        (b.engagementRatePct ?? -1) - (a.engagementRatePct ?? -1) ||
+        (b.avgDurationSec ?? -1) - (a.avgDurationSec ?? -1) ||
+        a.channel.localeCompare(b.channel)
+      ));
+  }
   const shortDate = raw => { const m = String(raw || '').match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/); return m ? `${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}` : String(raw || '').slice(-5); };
   const rankPage = pos => {
     const p = Number(pos || 0);
@@ -900,7 +1190,7 @@
   }
   document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
   document.addEventListener('keydown', (e) => {
-    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'TEXTAREA')) return;
     const map = { '1': 'today', '2': 'search', '3': 'channels', '4': 'posts', '5': 'ops' };
     if (map[e.key]) switchTab(map[e.key]);
   });
@@ -1497,6 +1787,7 @@
       </div>`;
     }).join('');
 
+    renderSocialSnippets();
     renderMergedChannelsRoi();
 
     document.getElementById('sources-sub').textContent = `统计周期：${DATA.ga4?.period || DATA.periodLabel}`;
@@ -1504,13 +1795,14 @@
     const srcs = (DATA.ga4?.sources || []).slice(0, 8);
     const maxS = Math.max(...srcs.map(s => Number(s.sessions || 0)), 1);
     document.getElementById('sources-human').innerHTML = srcs.map(s => {
-      const cat = ga4CategoryMeta(s.category);
+      const cls = classifyGa4SourceFallback(s.source || s.sourceMedium || s.channel);
+      const cat = ga4CategoryMeta(s.category || cls.category);
       const fillCls = cat.cls === 'neutral' ? '' : cat.cls;
       return `<div class="bar-row">
         <div class="bar-fill ${fillCls}" style="width:${Math.max(8, clampPct((Number(s.sessions || 0) / maxS) * 100)).toFixed(1)}%"></div>
         <div class="bar-left">
-          <div class="bar-title">${esc(s.channel)}</div>
-          <div class="bar-meta num"><span class="tag ${cat.cls}" style="padding:0 6px;font-size:10.5px">${esc(cat.label)}</span><span>均停 ${esc(s.avgDuration)}</span><span>互动率 ${esc(s.engagementRate)}</span></div>
+          <div class="bar-title">${esc(s.channel || cls.channel)}</div>
+          <div class="bar-meta num"><span class="tag ${cat.cls}" style="padding:0 6px;font-size:10.5px">${esc(cat.label)}</span><span>均停 ${esc(s.avgDuration || '--')}</span><span>互动率 ${esc(s.engagementRate || '--')}</span></div>
         </div>
         <div class="bar-right num"><div class="bar-val">${fmt(s.sessions)} 会话</div></div>
       </div>`;
@@ -1538,9 +1830,12 @@
     const periodTxt = DATA?.ga4?.period || DATA?.periodLabel || '近 28 天';
     if (subEl) subEl.textContent = `统计周期：${periodTxt} · 合并同平台自然外链与分发回流，按总会话、加权参与率与平均停留时长评估引流质量`;
 
-    const rawList = Array.isArray(DATA?.ga4?.channelsMerged)
+    const preMerged = Array.isArray(DATA?.ga4?.channelsMerged)
       ? DATA.ga4.channelsMerged.filter(item => item && typeof item === 'object')
       : [];
+    const rawList = preMerged.length > 0
+      ? preMerged
+      : mergeGa4SourcesFallback(DATA?.ga4?.sources);
 
     const filtered = rawList.filter(ch => {
       if (roiFilter === 'external') return ch.category !== 'direct' && ch.platform !== 'direct';
@@ -1550,7 +1845,7 @@
 
     if (!filtered.length) {
       const emptyMsg = rawList.length === 0
-        ? '当前快照暂无同平台合并渠道数据，等待新快照同步后自动呈现。'
+        ? '当前周期暂无渠道回流数据，待下一次数据同步后自动更新。'
         : '当前筛选条件下暂无匹配渠道，可切换至“全部渠道”查看。';
       kpiEl.innerHTML = `
         <div class="roi-kpi"><div class="roi-kpi-k">合并渠道数</div><div class="roi-kpi-v">--</div><div class="roi-kpi-s">按平台归并</div></div>
@@ -1692,6 +1987,184 @@
     renderMergedChannelsRoi();
   }));
 
+  function getNormalizedSnippets() {
+    const raw = Array.isArray(DATA?.socialSnippets) ? DATA.socialSnippets : [];
+    return raw
+      .filter(item => item && typeof item === 'object')
+      .map((item, idx) => {
+        const slug = hasOwn(item, 'slug') && typeof item.slug === 'string' && item.slug.trim()
+          ? item.slug.trim()
+          : `article-${idx + 1}`;
+        const title = hasOwn(item, 'title') && typeof item.title === 'string' && item.title.trim()
+          ? item.title.trim()
+          : slug;
+        const url = safeHref(hasOwn(item, 'url') ? item.url : '');
+        const date = hasOwn(item, 'date') && typeof item.date === 'string' ? item.date.trim() : '';
+        const reason = hasOwn(item, 'reason') && typeof item.reason === 'string' ? item.reason.trim() : '';
+        return {
+          slug,
+          title,
+          url,
+          date,
+          reason,
+          xiaohongshu: hasOwn(item, 'xiaohongshu') && typeof item.xiaohongshu === 'string' ? item.xiaohongshu.trim() : '',
+          xThread: hasOwn(item, 'xThread') && typeof item.xThread === 'string' ? item.xThread.trim() : '',
+          reddit: hasOwn(item, 'reddit') && typeof item.reddit === 'string' ? item.reddit.trim() : '',
+          zhihu: hasOwn(item, 'zhihu') && typeof item.zhihu === 'string' ? item.zhihu.trim() : '',
+        };
+      });
+  }
+
+  function renderSocialSnippetPreview(items) {
+    const metaBar = document.getElementById('snippet-meta-bar');
+    const metaInfo = document.getElementById('snippet-meta-info');
+    const originLink = document.getElementById('snippet-origin-link');
+    const copyBtn = document.getElementById('snippet-copy-btn');
+    const previewEl = document.getElementById('snippet-preview');
+    const emptyEl = document.getElementById('snippet-empty');
+    if (!previewEl || !emptyEl) return;
+
+    if (snippetCopyTimer) {
+      clearTimeout(snippetCopyTimer);
+      snippetCopyTimer = null;
+    }
+
+    const selected = items.find(it => it.slug === snippetSlug) || items[0] || null;
+    if (!selected) {
+      currentSnippetText = '';
+      if (metaBar) metaBar.style.display = 'none';
+      previewEl.style.display = 'none';
+      previewEl.textContent = '';
+      emptyEl.textContent = '当前暂无可预览的破圈分发草稿，待下一次数据同步后自动生成。';
+      emptyEl.style.display = 'block';
+      if (copyBtn) copyBtn.disabled = true;
+      return;
+    }
+
+    snippetSlug = selected.slug;
+    const platKey = hasOwn(SNIPPET_PLATFORMS, snippetPlatform) ? snippetPlatform : 'xiaohongshu';
+    const platMeta = SNIPPET_PLATFORMS[platKey];
+    const draftText = selected[platKey] || '';
+    currentSnippetText = draftText;
+
+    if (metaBar) metaBar.style.display = 'flex';
+    const reasonTag = selected.reason === 'popular'
+      ? '<span class="tag green">热门精选</span>'
+      : (selected.reason === 'latest' ? '<span class="tag teal">最新文章</span>' : '');
+    const dateSpan = selected.date ? `<span>发布于 ${esc(selected.date)}</span>` : '';
+    const countSpan = draftText ? `<span>共 ${fmt([...draftText].length)} 字</span>` : '<span>当前平台暂缺草稿</span>';
+    if (metaInfo) {
+      metaInfo.innerHTML = `${reasonTag}${dateSpan}${countSpan}<span>· ${esc(platMeta.tip)}</span>`;
+    }
+
+    if (originLink) {
+      if (selected.url) {
+        originLink.href = selected.url;
+        originLink.style.display = 'inline-flex';
+      } else {
+        originLink.style.display = 'none';
+      }
+    }
+
+    if (draftText) {
+      previewEl.textContent = draftText;
+      previewEl.style.display = 'block';
+      emptyEl.style.display = 'none';
+      if (copyBtn) {
+        copyBtn.disabled = false;
+        copyBtn.textContent = '一键复制草稿';
+        copyBtn.classList.remove('ok');
+      }
+    } else {
+      previewEl.textContent = '';
+      previewEl.style.display = 'none';
+      emptyEl.textContent = `该文章暂未生成「${platMeta.label}」草稿，可切换其他平台查看。`;
+      emptyEl.style.display = 'block';
+      if (copyBtn) {
+        copyBtn.disabled = true;
+        copyBtn.textContent = '一键复制草稿';
+        copyBtn.classList.remove('ok');
+      }
+    }
+  }
+
+  function renderSocialSnippets() {
+    const badgeEl = document.getElementById('social-snippets-badge');
+    const toolbarEl = document.getElementById('snippet-toolbar');
+    const selectEl = document.getElementById('snippet-article-select');
+    if (!selectEl) return;
+
+    const items = getNormalizedSnippets();
+    if (!items.length) {
+      if (badgeEl) {
+        badgeEl.className = 'tag neutral num';
+        badgeEl.textContent = '暂无可用草稿';
+      }
+      if (toolbarEl) toolbarEl.style.display = 'none';
+      selectEl.innerHTML = '';
+      renderSocialSnippetPreview([]);
+      return;
+    }
+
+    if (badgeEl) {
+      badgeEl.className = 'tag teal num';
+      badgeEl.textContent = `共 ${fmt(items.length)} 篇精选`;
+    }
+    if (toolbarEl) toolbarEl.style.display = 'flex';
+
+    if (!items.some(it => it.slug === snippetSlug)) {
+      snippetSlug = items[0].slug;
+    }
+
+    selectEl.innerHTML = items.map(it => {
+      const prefix = it.reason === 'popular' ? '热门' : (it.reason === 'latest' ? '最新' : '精选');
+      return `<option value="${esc(it.slug)}">[${prefix}] ${esc(it.title)}</option>`;
+    }).join('');
+    selectEl.value = snippetSlug;
+
+    document.querySelectorAll('#snippet-platform-tabs .seg-btn').forEach(btn => {
+      const active = btn.dataset.splatform === snippetPlatform;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    renderSocialSnippetPreview(items);
+  }
+
+  const snippetSelectEl = document.getElementById('snippet-article-select');
+  if (snippetSelectEl) {
+    snippetSelectEl.addEventListener('change', (e) => {
+      snippetSlug = e.target.value || '';
+      renderSocialSnippetPreview(getNormalizedSnippets());
+    });
+  }
+  document.querySelectorAll('#snippet-platform-tabs .seg-btn').forEach(b => b.addEventListener('click', () => {
+    const nextPlat = b.dataset.splatform;
+    if (!nextPlat || !hasOwn(SNIPPET_PLATFORMS, nextPlat)) return;
+    snippetPlatform = nextPlat;
+    document.querySelectorAll('#snippet-platform-tabs .seg-btn').forEach(x => {
+      const active = x === b;
+      x.classList.toggle('active', active);
+      x.setAttribute('aria-selected', String(active));
+    });
+    renderSocialSnippetPreview(getNormalizedSnippets());
+  }));
+  const snippetCopyBtn = document.getElementById('snippet-copy-btn');
+  if (snippetCopyBtn) {
+    snippetCopyBtn.addEventListener('click', async () => {
+      if (!currentSnippetText) return;
+      const ok = await copyText(currentSnippetText);
+      if (snippetCopyTimer) clearTimeout(snippetCopyTimer);
+      snippetCopyBtn.textContent = ok ? '✓ 已复制草稿' : '复制失败，请手动选中';
+      snippetCopyBtn.classList.toggle('ok', ok);
+      snippetCopyTimer = setTimeout(() => {
+        snippetCopyBtn.textContent = '一键复制草稿';
+        snippetCopyBtn.classList.remove('ok');
+        snippetCopyTimer = null;
+      }, 1800);
+    });
+  }
+
   /* ===== TAB 4: 内容与专栏 ===== */
   function syncPostModeUI() {
     document.querySelectorAll('#posts-mode-switch .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.pmode === postMode));
@@ -1805,6 +2278,150 @@
   document.querySelectorAll('#posts-mode-switch .seg-btn').forEach(b => b.addEventListener('click', () => { postMode = b.dataset.pmode; syncPostModeUI(); }));
   document.getElementById('post-search').addEventListener('input', e => { postQuery = e.target.value.trim(); renderPostsView(); });
 
+  function renderContentHealth() {
+    const subEl = document.getElementById('content-health-sub');
+    const badgeEl = document.getElementById('content-health-badge');
+    const kpiEl = document.getElementById('content-health-kpis');
+    const listEl = document.getElementById('content-health-list');
+    const footEl = document.getElementById('content-health-foot');
+    if (!kpiEl || !listEl) return;
+
+    const raw = DATA?.contentHealth && typeof DATA.contentHealth === 'object' ? DATA.contentHealth : null;
+    if (!raw) {
+      if (subEl) subEl.textContent = '定期复核含命令行、版本号或配置片段的高时效文章，保持教程与外部链接长期有效';
+      if (badgeEl) {
+        badgeEl.className = 'tag neutral num';
+        badgeEl.textContent = '暂无巡检记录';
+      }
+      kpiEl.innerHTML = `
+        <div class="health-kpi" data-health-kpi="staleCount"><div class="health-kpi-k">超 90 天待刷新</div><div class="health-kpi-v">--</div><div class="health-kpi-s">等待下一次巡检同步</div></div>
+        <div class="health-kpi" data-health-kpi="uniqueExternalUrls"><div class="health-kpi-k">去重外部链接</div><div class="health-kpi-v">--</div><div class="health-kpi-s">已排除站内与示例占位链接</div></div>
+        <div class="health-kpi" data-health-kpi="freshRate"><div class="health-kpi-k">内容保鲜率</div><div class="health-kpi-v">--</div><div class="health-kpi-s">高时效文章新鲜度</div></div>`;
+      listEl.innerHTML = '<div class="roi-empty">当前暂无内容保鲜巡检记录，待下一次数据同步后自动展示。</div>';
+      if (footEl) footEl.style.display = 'none';
+      return;
+    }
+
+    const staleDays = readNonNegInt(raw, 'staleDays') || 90;
+    const totalPosts = readNonNegInt(raw, 'totalPosts');
+    const staleCount = readNonNegInt(raw, 'staleCount');
+    const uniqueExternalUrls = readNonNegInt(raw, 'uniqueExternalUrls');
+    const rawPosts = Array.isArray(raw.stalePosts)
+      ? raw.stalePosts.filter(item => item && typeof item === 'object')
+      : [];
+
+    if (subEl) {
+      subEl.textContent = `针对含命令行、版本号或配置片段的高时效文章，超 ${fmt(staleDays)} 天未更新将按滞后时长优先列入刷新清单`;
+    }
+
+    if (badgeEl) {
+      if (staleCount === null) {
+        badgeEl.className = 'tag neutral num';
+        badgeEl.textContent = '巡检中';
+      } else if (staleCount === 0) {
+        badgeEl.className = 'tag green num';
+        badgeEl.textContent = '全部保持新鲜';
+      } else {
+        badgeEl.className = 'tag amber num';
+        badgeEl.textContent = `待刷新 ${fmt(staleCount)} 篇`;
+      }
+    }
+
+    const freshRatePct = totalPosts !== null && totalPosts > 0 && staleCount !== null
+      ? Number(clampPct(((totalPosts - Math.min(totalPosts, staleCount)) / totalPosts) * 100).toFixed(1))
+      : null;
+
+    const normalizedPosts = rawPosts.map(p => {
+      const slug = hasOwn(p, 'slug') && typeof p.slug === 'string' ? p.slug.trim() : '';
+      const title = hasOwn(p, 'title') && typeof p.title === 'string' && p.title.trim()
+        ? p.title.trim()
+        : (slug || '未命名文章');
+      const url = safeHref(hasOwn(p, 'url') ? p.url : '');
+      const effectiveDate = hasOwn(p, 'effectiveDate') && typeof p.effectiveDate === 'string'
+        ? p.effectiveDate.trim()
+        : '';
+      const ageDays = readNonNegInt(p, 'ageDays');
+      const rawSignals = Array.isArray(p.signals) ? p.signals : [];
+      const signalLabels = [];
+      for (const sig of rawSignals) {
+        const key = String(sig || '').trim().toLowerCase();
+        const label = HEALTH_SIGNAL_LABELS[key] || (key ? '高时效内容' : '');
+        if (label && !signalLabels.includes(label)) signalLabels.push(label);
+      }
+      return { slug, title, url, effectiveDate, ageDays, signalLabels };
+    });
+
+    const maxAgeDays = normalizedPosts.reduce((mx, item) => (
+      item.ageDays !== null && item.ageDays > mx ? item.ageDays : mx
+    ), 0);
+
+    const staleSubTxt = totalPosts !== null
+      ? (staleCount === 0 ? `共巡检 ${fmt(totalPosts)} 篇原创，全部新鲜` : `共巡检 ${fmt(totalPosts)} 篇原创文章`)
+      : '高时效实操文章待复核';
+    const freshSubTxt = maxAgeDays > 0
+      ? `最长已过 ${fmt(maxAgeDays)} 天未更新`
+      : (staleCount === 0 ? `所有高时效文章均在 ${fmt(staleDays)} 天内` : '等待明细刷新');
+
+    kpiEl.innerHTML = `
+      <div class="health-kpi" data-health-kpi="staleCount">
+        <div class="health-kpi-k">超 ${fmt(staleDays)} 天待刷新</div>
+        <div class="health-kpi-v">${fmtOrDash(staleCount)}</div>
+        <div class="health-kpi-s">${esc(staleSubTxt)}</div>
+      </div>
+      <div class="health-kpi" data-health-kpi="uniqueExternalUrls">
+        <div class="health-kpi-k">去重外部链接</div>
+        <div class="health-kpi-v">${fmtOrDash(uniqueExternalUrls)}</div>
+        <div class="health-kpi-s">已排除站内与示例占位链接</div>
+      </div>
+      <div class="health-kpi" data-health-kpi="freshRate">
+        <div class="health-kpi-k">内容保鲜率</div>
+        <div class="health-kpi-v">${freshRatePct !== null ? `${freshRatePct}%` : '--'}</div>
+        <div class="health-kpi-s">${esc(freshSubTxt)}</div>
+      </div>`;
+
+    if (!normalizedPosts.length) {
+      const emptyTxt = staleCount === 0
+        ? `所有高时效文章均在 ${fmt(staleDays)} 天保鲜期内，暂无需刷新。`
+        : (staleCount !== null && staleCount > 0
+          ? `检测到 ${fmt(staleCount)} 篇待刷新文章，明细清单暂缺。`
+          : '暂无待刷新文章清单。');
+      listEl.innerHTML = `<div class="roi-empty">${esc(emptyTxt)}</div>`;
+      if (footEl) footEl.style.display = 'none';
+      return;
+    }
+
+    listEl.innerHTML = normalizedPosts.map((item, idx) => {
+      const titleHtml = item.url
+        ? `<a class="health-row-title" href="${esc(item.url)}" target="_blank" rel="noopener">${idx + 1}. ${esc(item.title)}</a>`
+        : `<span class="health-row-title">${idx + 1}. ${esc(item.title)}</span>`;
+      const sigHtml = item.signalLabels.map(lbl => `<span class="tag neutral" style="padding:0 6px;font-size:10.5px">${esc(lbl)}</span>`).join('');
+      const dateHtml = item.effectiveDate ? `<span>最近更新 ${esc(item.effectiveDate)}</span>` : '';
+      const ageBadge = item.ageDays !== null
+        ? `<span class="tag amber num">已过 ${fmt(item.ageDays)} 天</span>`
+        : '';
+      const linkBtn = item.url
+        ? `<a class="btn" href="${esc(item.url)}" target="_blank" rel="noopener">查看原文 ↗</a>`
+        : '';
+      return `
+        <div class="health-row" data-slug="${esc(item.slug)}">
+          <div class="health-row-main">
+            ${titleHtml}
+            <div class="health-row-meta num">${dateHtml}${sigHtml}</div>
+          </div>
+          <div class="health-row-actions">${ageBadge}${linkBtn}</div>
+        </div>`;
+    }).join('');
+
+    if (footEl) {
+      if (staleCount !== null && staleCount > normalizedPosts.length) {
+        footEl.textContent = `当前优先展示最久未更新的 Top ${normalizedPosts.length} 篇（总计 ${fmt(staleCount)} 篇待刷新）`;
+        footEl.style.display = 'block';
+      } else {
+        footEl.style.display = 'none';
+      }
+    }
+  }
+
   /* ===== TAB 5: 运营台账 ===== */
   function renderOps() {
     const ops = DATA.ops || { experiments: [], autoPosts: [], weeklyRuns: [] };
@@ -1899,6 +2516,7 @@
     renderChannels();
     renderSeriesStrip();
     renderPostsView();
+    renderContentHealth();
     renderOps();
   }
 

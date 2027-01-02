@@ -72,6 +72,16 @@ function extractRoiRow(listHtml, platform) {
   return m ? m[0] : null;
 }
 
+function extractHealthKpiValue(kpiHtml, kpiKey) {
+  const re = new RegExp(
+    `data-health-kpi="${kpiKey}"[\\s\\S]*?<div class="health-kpi-v">([\\s\\S]*?)<\\/div>`,
+    'i'
+  );
+  const m = String(kpiHtml || '').match(re);
+  assert.ok(m, `missing rendered health-kpi "${kpiKey}"`);
+  return m[1].trim();
+}
+
 function createBaseSnapshot(overrides = {}) {
   return {
     updatedAt: '2027-01-02 18:30 CST',
@@ -214,6 +224,8 @@ function makeMockElement(id, extraDataset = {}) {
     textContent: '',
     title: '',
     value: '',
+    href: '',
+    disabled: false,
     className: '',
     style: {},
     dataset: { ...extraDataset },
@@ -238,8 +250,11 @@ function makeMockElement(id, extraDataset = {}) {
       if (!listeners.has(type)) listeners.set(type, []);
       listeners.get(type).push(fn);
     },
+    dispatchEvent(type, extra = {}) {
+      for (const fn of listeners.get(type) || []) fn({ target: this, ...extra });
+    },
     click() {
-      for (const fn of listeners.get('click') || []) fn({ target: this });
+      this.dispatchEvent('click');
     },
     scrollIntoView() {},
     querySelector() { return null; },
@@ -247,7 +262,10 @@ function makeMockElement(id, extraDataset = {}) {
   };
 }
 
-async function runDashboardInSandbox(snapshot, { initialThemePref = null, prefersLight = false } = {}) {
+async function runDashboardInSandbox(
+  snapshot,
+  { initialThemePref = null, prefersLight = false, clipboardFail = false } = {}
+) {
   const html = readStatsHtml();
   const scriptSrc = extractInlineScript(html);
 
@@ -266,6 +284,14 @@ async function runDashboardInSandbox(snapshot, { initialThemePref = null, prefer
   ];
   roiFilterBtns[0].classList.add('active');
 
+  const snippetPlatformBtns = [
+    makeMockElement('plat-btn-xhs', { splatform: 'xiaohongshu' }),
+    makeMockElement('plat-btn-x', { splatform: 'xThread' }),
+    makeMockElement('plat-btn-reddit', { splatform: 'reddit' }),
+    makeMockElement('plat-btn-zhihu', { splatform: 'zhihu' }),
+  ];
+  snippetPlatformBtns[0].classList.add('active');
+
   const tabBtns = ['today', 'search', 'channels', 'posts', 'ops'].map(t => {
     const btn = makeMockElement(`tab-${t}`, { tab: t });
     if (t === 'today') btn.classList.add('active');
@@ -280,6 +306,7 @@ async function runDashboardInSandbox(snapshot, { initialThemePref = null, prefer
 
   const storage = new Map();
   if (initialThemePref) storage.set('hippo_stats_theme', initialThemePref);
+  const copiedTexts = [];
 
   const documentElement = { dataset: {} };
   const docListeners = new Map();
@@ -292,6 +319,7 @@ async function runDashboardInSandbox(snapshot, { initialThemePref = null, prefer
     },
     querySelectorAll(selector) {
       if (selector === '#roi-filter-switch .seg-btn') return roiFilterBtns;
+      if (selector === '#snippet-platform-tabs .seg-btn') return snippetPlatformBtns;
       if (selector === '.tab-btn') return tabBtns;
       if (selector === '.panel') return panels;
       return [];
@@ -320,6 +348,28 @@ async function runDashboardInSandbox(snapshot, { initialThemePref = null, prefer
     setItem: (k, v) => { storage.set(k, String(v)); },
   };
 
+  const navigatorObj = clipboardFail
+    ? {
+        clipboard: {
+          async writeText() {
+            throw new Error('clipboard denied');
+          },
+        },
+      }
+    : {
+        clipboard: {
+          async writeText(text) {
+            copiedTexts.push(String(text));
+          },
+        },
+      };
+
+  const safeSetTimeout = (fn, ms) => {
+    const t = setTimeout(fn, ms);
+    if (t && typeof t.unref === 'function') t.unref();
+    return t;
+  };
+
   const fetchMock = async () => ({
     ok: true,
     status: 200,
@@ -330,10 +380,10 @@ async function runDashboardInSandbox(snapshot, { initialThemePref = null, prefer
     window: windowObj,
     document: documentObj,
     localStorage: localStorageObj,
-    navigator: {},
+    navigator: navigatorObj,
     fetch: fetchMock,
     AbortController,
-    setTimeout,
+    setTimeout: safeSetTimeout,
     clearTimeout,
     Date,
     Math,
@@ -358,9 +408,11 @@ async function runDashboardInSandbox(snapshot, { initialThemePref = null, prefer
   return {
     elementsById,
     roiFilterBtns,
+    snippetPlatformBtns,
     tabBtns,
     documentElement,
     storage,
+    copiedTexts,
   };
 }
 
@@ -627,4 +679,338 @@ test('stats dashboard security & theme: escapes untrusted payloads, blocks proto
   themeBtn.click();
   assert.equal(documentElement.dataset.theme, 'dark');
   assert.equal(storage.get('hippo_stats_theme'), 'dark');
+});
+
+test('stats dashboard template: declares SVG favicon and defines content health & social snippets cards', () => {
+  const html = readStatsHtml();
+  const headMatch = html.match(/<head\b[^>]*>([\s\S]*?)<\/head>/i);
+  assert.ok(headMatch, 'missing <head> block in source/stats/index.html');
+  assert.ok(
+    headMatch[1].includes('<link rel="icon" type="image/svg+xml" href="/img/favicon.svg">'),
+    'missing SVG favicon link tag in <head> to prevent /favicon.ico 404'
+  );
+  assert.ok(
+    fs.existsSync(path.join(REPO_ROOT, 'source', 'img', 'favicon.svg')),
+    'referenced /img/favicon.svg asset must exist under source/img/'
+  );
+
+  for (const id of [
+    'content-health-card',
+    'content-health-kpis',
+    'content-health-list',
+    'social-snippets-card',
+    'snippet-article-select',
+    'snippet-platform-tabs',
+    'snippet-preview',
+    'snippet-copy-btn',
+  ]) {
+    assert.ok(html.includes(`id="${id}"`), `missing new card container id="${id}"`);
+  }
+
+  for (const platformKey of ['xiaohongshu', 'xThread', 'reddit', 'zhihu']) {
+    assert.ok(
+      html.includes(`data-splatform="${platformKey}"`),
+      `missing social platform tab data-splatform="${platformKey}"`
+    );
+  }
+});
+
+test('stats dashboard runtime: renders contentHealth card, handles all-fresh and missing states, and blocks unsafe URLs/XSS', async () => {
+  const fullSnap = createBaseSnapshot({
+    contentHealth: {
+      totalPosts: 80,
+      staleDays: 90,
+      staleCount: 16,
+      uniqueExternalUrls: 215,
+      stalePosts: [
+        {
+          slug: 'stale-alpha',
+          title: 'Ubuntu 终端配置实战',
+          url: 'https://hippo0913.com/2026/05/01/ubuntu-gnome/stale-alpha/',
+          effectiveDate: '2026-05-01',
+          ageDays: 246,
+          signals: ['cli', 'version', 'config'],
+        },
+        {
+          slug: 'stale-beta',
+          title: 'Claude Code 规则配置',
+          url: 'https://hippo0913.com/2026/08/10/ai-tools/stale-beta/',
+          effectiveDate: '2026-08-10',
+          ageDays: 145,
+          signals: ['config'],
+        },
+      ],
+    },
+  });
+
+  const fullRun = await runDashboardInSandbox(fullSnap);
+  const kpiHtml = fullRun.elementsById.get('content-health-kpis').innerHTML;
+  const listHtml = fullRun.elementsById.get('content-health-list').innerHTML;
+  const footEl = fullRun.elementsById.get('content-health-foot');
+
+  assert.equal(extractHealthKpiValue(kpiHtml, 'staleCount'), '16');
+  assert.equal(extractHealthKpiValue(kpiHtml, 'uniqueExternalUrls'), '215');
+  assert.equal(extractHealthKpiValue(kpiHtml, 'freshRate'), '80%');
+
+  const visibleText = `${stripTags(kpiHtml)} ${stripTags(listHtml)}`;
+  assert.ok(visibleText.includes('Ubuntu 终端配置实战'));
+  assert.ok(visibleText.includes('含命令行'));
+  assert.ok(visibleText.includes('含版本号'));
+  assert.ok(visibleText.includes('含配置片段'));
+  assert.ok(visibleText.includes('已过 246 天'));
+  assert.ok(listHtml.includes('href="https://hippo0913.com/2026/05/01/ubuntu-gnome/stale-alpha/"'));
+  assert.equal(footEl.style.display, 'block');
+  assert.ok(footEl.textContent.includes('Top 2'));
+
+  // No raw engineering field names or raw signal keys in visible text
+  for (const leak of ['contentHealth', 'uniqueExternalUrls', 'stalePosts', 'cli', 'version', 'config']) {
+    assert.ok(!visibleText.includes(leak), `internal key "${leak}" leaked into visible content health copy`);
+  }
+
+  // All-fresh state: honest 0 count + real external link count
+  const freshSnap = createBaseSnapshot({
+    contentHealth: {
+      totalPosts: 80,
+      staleDays: 90,
+      staleCount: 0,
+      uniqueExternalUrls: 198,
+      stalePosts: [],
+    },
+  });
+  const freshRun = await runDashboardInSandbox(freshSnap);
+  assert.equal(extractHealthKpiValue(freshRun.elementsById.get('content-health-kpis').innerHTML, 'staleCount'), '0');
+  assert.equal(extractHealthKpiValue(freshRun.elementsById.get('content-health-kpis').innerHTML, 'uniqueExternalUrls'), '198');
+  assert.equal(extractHealthKpiValue(freshRun.elementsById.get('content-health-kpis').innerHTML, 'freshRate'), '100%');
+  assert.ok(freshRun.elementsById.get('content-health-list').innerHTML.includes('暂无需刷新'));
+
+  // Legacy snapshot without contentHealth -> honest -- and empty notice
+  const legacyRun = await runDashboardInSandbox(createBaseSnapshot());
+  assert.equal(extractHealthKpiValue(legacyRun.elementsById.get('content-health-kpis').innerHTML, 'staleCount'), '--');
+  assert.equal(extractHealthKpiValue(legacyRun.elementsById.get('content-health-kpis').innerHTML, 'uniqueExternalUrls'), '--');
+  assert.ok(legacyRun.elementsById.get('content-health-list').innerHTML.includes('roi-empty'));
+
+  // Unsafe URL (javascript:) and XSS payload in title must be neutralized
+  const evilHealthSnap = createBaseSnapshot({
+    contentHealth: {
+      totalPosts: 10,
+      staleDays: 90,
+      staleCount: 1,
+      uniqueExternalUrls: 12,
+      stalePosts: [
+        {
+          slug: 'evil-post',
+          title: '<img src=x onerror=alert(1)>',
+          url: 'javascript:alert(1)',
+          effectiveDate: '2026-01-01',
+          ageDays: 365,
+          signals: ['cli'],
+        },
+      ],
+    },
+  });
+  const evilRun = await runDashboardInSandbox(evilHealthSnap);
+  const evilListHtml = evilRun.elementsById.get('content-health-list').innerHTML;
+  assert.ok(!evilListHtml.includes('<img '), 'raw <img> must be escaped in health list');
+  assert.ok(!evilListHtml.includes('javascript:'), 'javascript: href must be blocked in health list');
+  assert.ok(evilListHtml.includes('&lt;img src=x onerror=alert(1)&gt;'));
+});
+
+test('stats dashboard runtime: social snippets box switches articles & 4 platform tabs, copies draft, and handles empty/XSS safely', async () => {
+  const snippets = [
+    {
+      slug: 'post-popular-1',
+      title: 'Agent Harness 工程化指南',
+      url: 'https://hippo0913.com/2026/12/01/harness-engineering/post-popular-1/',
+      date: '2026-12-01',
+      reason: 'popular',
+      xiaohongshu: '### 图 1｜Agent Harness 核心结论\n本地实测对比',
+      xThread: '1/5 Why Agent Harness beats ad-hoc prompts\n\n5/5 Read more',
+      reddit: '## Context & Problem\nWe tested harness guards offline.',
+      zhihu: '## 建议匹配的问题\n如何避免 Agent 改坏测试？\n\n先说结论：加物理护栏。',
+    },
+    {
+      slug: 'post-latest-2',
+      title: 'MCP 懒加载代理实测',
+      url: 'https://hippo0913.com/2026/12/28/ai-tools/post-latest-2/',
+      date: '2026-12-28',
+      reason: 'latest',
+      xiaohongshu: '### 图 1｜MCP 懒加载省上下文\n实测省 70% token',
+      xThread: '1/5 MCP lazy loading cut prompt bloat\n\n5/5 Full benchmarks',
+      reddit: '',
+      zhihu: '## 建议匹配的问题\nMCP 工具太多上下文爆炸怎么办？\n\n先说结论：按需懒加载。',
+    },
+  ];
+
+  const run = await runDashboardInSandbox(createBaseSnapshot({ socialSnippets: snippets }));
+  const selectEl = run.elementsById.get('snippet-article-select');
+  const previewEl = run.elementsById.get('snippet-preview');
+  const emptyEl = run.elementsById.get('snippet-empty');
+  const copyBtn = run.elementsById.get('snippet-copy-btn');
+  const metaInfo = run.elementsById.get('snippet-meta-info');
+  const originLink = run.elementsById.get('snippet-origin-link');
+
+  // Initial state: first article + xiaohongshu tab
+  assert.equal(selectEl.value, 'post-popular-1');
+  assert.ok(selectEl.innerHTML.includes('[热门] Agent Harness 工程化指南'));
+  assert.ok(selectEl.innerHTML.includes('[最新] MCP 懒加载代理实测'));
+  assert.equal(previewEl.textContent, snippets[0].xiaohongshu);
+  assert.equal(previewEl.style.display, 'block');
+  assert.equal(originLink.href, snippets[0].url);
+  assert.equal(copyBtn.disabled, false);
+
+  // Visible metadata does not leak raw internal keys
+  const metaText = stripTags(metaInfo.innerHTML);
+  assert.ok(metaText.includes('热门精选'));
+  for (const leak of ['socialSnippets', 'xThread', 'popular', 'latest']) {
+    assert.ok(!metaText.includes(leak), `internal key "${leak}" leaked into snippet meta copy`);
+  }
+
+  // Switch across all 4 platform tabs
+  run.snippetPlatformBtns[1].click(); // X / Twitter
+  assert.equal(previewEl.textContent, snippets[0].xThread);
+  assert.equal(run.snippetPlatformBtns[1].classList.contains('active'), true);
+  assert.equal(run.snippetPlatformBtns[0].classList.contains('active'), false);
+
+  run.snippetPlatformBtns[2].click(); // Reddit
+  assert.equal(previewEl.textContent, snippets[0].reddit);
+
+  run.snippetPlatformBtns[3].click(); // Zhihu
+  assert.equal(previewEl.textContent, snippets[0].zhihu);
+
+  // Copy active draft to clipboard
+  copyBtn.click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(run.copiedTexts, [snippets[0].zhihu]);
+  assert.ok(copyBtn.textContent.includes('已复制'));
+
+  // Switch dropdown to second article (keeps zhihu tab)
+  selectEl.value = 'post-latest-2';
+  selectEl.dispatchEvent('change');
+  assert.equal(previewEl.textContent, snippets[1].zhihu);
+  assert.equal(originLink.href, snippets[1].url);
+
+  // Switch to Reddit on second article where draft is empty -> honest empty state + disabled copy
+  run.snippetPlatformBtns[2].click();
+  assert.equal(previewEl.style.display, 'none');
+  assert.equal(emptyEl.style.display, 'block');
+  assert.ok(emptyEl.textContent.includes('Reddit'));
+  assert.equal(copyBtn.disabled, true);
+
+  // Missing socialSnippets -> honest empty state without fabricating drafts
+  const emptyRun = await runDashboardInSandbox(createBaseSnapshot());
+  assert.equal(emptyRun.elementsById.get('snippet-toolbar').style.display, 'none');
+  assert.equal(emptyRun.elementsById.get('snippet-empty').style.display, 'block');
+  assert.equal(emptyRun.elementsById.get('snippet-copy-btn').disabled, true);
+
+  // Untrusted HTML in snippet title and draft body stays escaped / textContent-only
+  const xssRun = await runDashboardInSandbox(
+    createBaseSnapshot({
+      socialSnippets: [
+        {
+          slug: 'xss-slug',
+          title: '<script>alert(1)</script>',
+          url: 'javascript:alert(2)',
+          reason: 'popular',
+          xiaohongshu: '正文 </pre><img src=x onerror=alert(3)>',
+        },
+      ],
+    })
+  );
+  assert.ok(!xssRun.elementsById.get('snippet-article-select').innerHTML.includes('<script>'));
+  assert.equal(xssRun.elementsById.get('snippet-origin-link').style.display, 'none');
+  assert.equal(xssRun.elementsById.get('snippet-preview').innerHTML, '');
+  assert.equal(
+    xssRun.elementsById.get('snippet-preview').textContent,
+    '正文 </pre><img src=x onerror=alert(3)>'
+  );
+});
+
+test('stats dashboard runtime: falls back to merging ga4.sources by platform when ga4.channelsMerged is absent or empty', async () => {
+  const legacySources = [
+    {
+      source: 'zhihu.com / referral',
+      channel: '知乎引流',
+      category: 'referral',
+      platform: 'zhihu',
+      sessions: 30,
+      engagementRate: '80%',
+      avgDuration: '2分00秒',
+    },
+    {
+      source: 'zhihu / syndication',
+      sessions: 10,
+      engagementRate: '60%',
+      avgDuration: '1分00秒',
+    },
+    {
+      source: 'juejin.cn / referral',
+      sessions: 20,
+      engagementRate: '70%',
+      avgDuration: '1分30秒',
+    },
+    {
+      source: '(direct) / (none)',
+      sessions: 40,
+      engagementRate: '50%',
+      avgDuration: '1分00秒',
+    },
+  ];
+
+  // Case 1: channelsMerged completely missing on old snapshot, but sources populated
+  const missingMergedSnap = createBaseSnapshot({
+    ga4: {
+      period: '旧快照近 28 天',
+      sources: legacySources,
+      pagesHuman: [],
+    },
+  });
+  const run1 = await runDashboardInSandbox(missingMergedSnap);
+  const kpi1 = run1.elementsById.get('roi-kpi-strip').innerHTML;
+  const list1 = run1.elementsById.get('channels-merged-roi').innerHTML;
+
+  assert.ok(!list1.includes('roi-empty'), 'ROI card must not show empty state when ga4.sources has data');
+  assert.equal(extractRoiKpiValue(kpi1, 'channels'), '3');
+  assert.equal(extractRoiKpiValue(kpi1, 'sessions'), '100');
+  // Weighted rate: (30*0.8 + 10*0.6 + 20*0.7 + 40*0.5) / 100 = (24+6+14+20)/100 = 64%
+  assert.equal(extractRoiKpiValue(kpi1, 'engagementRate'), '64%');
+  // Weighted duration: (40*105 + 20*90 + 40*60)/100 = (4200+1800+2400)/100 = 84s = 1分24秒
+  assert.equal(extractRoiKpiValue(kpi1, 'avgDuration'), '1分24秒');
+
+  const zhihuRow = extractRoiRow(list1, 'zhihu');
+  assert.ok(zhihuRow, 'expected zhihu sources merged into single zhihu platform row');
+  const zhihuText = stripTags(zhihuRow);
+  assert.ok(zhihuText.includes('知乎引流'));
+  assert.ok(zhihuText.includes('合并 2 路'));
+  assert.ok(zhihuText.includes('40'));
+  assert.ok(zhihuText.includes('75%'));
+  assert.ok(zhihuText.includes('1分45秒'));
+
+  // External filter excludes direct and recalculates cleanly
+  run1.roiFilterBtns[1].click();
+  const extKpi1 = run1.elementsById.get('roi-kpi-strip').innerHTML;
+  const extList1 = run1.elementsById.get('channels-merged-roi').innerHTML;
+  assert.equal(extractRoiKpiValue(extKpi1, 'channels'), '2');
+  assert.equal(extractRoiKpiValue(extKpi1, 'sessions'), '60');
+  assert.equal(extractRoiRow(extList1, 'direct'), null);
+
+  // Case 2: channelsMerged is empty array [] while sources is non-empty -> still merges fallback
+  const emptyMergedSnap = createBaseSnapshot({
+    ga4: {
+      period: '旧快照空数组',
+      channelsMerged: [],
+      sources: [
+        { source: 'juejin.cn / referral', sessions: 15, engagementRate: '60%', avgDuration: '1分20秒' },
+        { source: 'juejin / syndication', sessions: 5, engagementRate: '100%', avgDuration: '2分00秒' },
+      ],
+      pagesHuman: [],
+    },
+  });
+  const run2 = await runDashboardInSandbox(emptyMergedSnap);
+  const kpi2 = run2.elementsById.get('roi-kpi-strip').innerHTML;
+  const list2 = run2.elementsById.get('channels-merged-roi').innerHTML;
+  assert.equal(extractRoiKpiValue(kpi2, 'channels'), '1');
+  assert.equal(extractRoiKpiValue(kpi2, 'sessions'), '20');
+  assert.equal(extractRoiKpiValue(kpi2, 'engagementRate'), '70%');
+  assert.equal(extractRoiKpiValue(kpi2, 'avgDuration'), '1分30秒');
+  assert.ok(stripTags(extractRoiRow(list2, 'juejin')).includes('合并 2 路'));
 });
