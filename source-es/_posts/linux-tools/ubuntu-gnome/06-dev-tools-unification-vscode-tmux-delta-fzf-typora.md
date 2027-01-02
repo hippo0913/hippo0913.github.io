@@ -321,7 +321,7 @@ Por último, alineamos también las tres utilidades de escritorio que abrimos de
 
 ### 1. Typora: Catppuccin Mocha + sobrescritura con las tres fuentes del sistema
 
-1. Descarga `catppuccin-mocha.css` y `catppuccin/{catppuccin-base,mocha}.css` del repositorio oficial [catppuccin/typora](https://github.com/catppuccin/typora) y colócalos en `~/.config/Typora/themes/`;
+1. Descarga `catppuccin-mocha.css` y `catppuccin/{catppuccin-base,mocha}.css` del port comunitario [stephanlamoureux/typora-catppuccin](https://github.com/stephanlamoureux/typora-catppuccin) y colócalos en `~/.config/Typora/themes/`;
 2. Añade al final de `~/.config/Typora/themes/catppuccin-mocha.css` la sobrescritura tipográfica para alinear tanto el cuerpo de texto como los bloques de código con las tres fuentes del escritorio:
 
 ```css

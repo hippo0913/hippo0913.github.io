@@ -321,7 +321,7 @@ git diff
 
 ### 1. Typora: Catppuccin Mocha + системные шрифты
 
-1. Скачайте `catppuccin-mocha.css` и `catppuccin/{catppuccin-base,mocha}.css` из [catppuccin/typora](https://github.com/catppuccin/typora) в `~/.config/Typora/themes/`;
+1. Скачайте `catppuccin-mocha.css` и `catppuccin/{catppuccin-base,mocha}.css` из [stephanlamoureux/typora-catppuccin](https://github.com/stephanlamoureux/typora-catppuccin) в `~/.config/Typora/themes/`;
 2. Допишите в конец `~/.config/Typora/themes/catppuccin-mocha.css` переопределение системных шрифтов:
 
 ```css

@@ -321,7 +321,7 @@ Terminons par les 3 logiciels graphiques légers que l'on ouvre ponctuellement a
 
 ### 1. Typora : Catppuccin Mocha + surcharge des trois polices système
 
-1. Téléchargez `catppuccin-mocha.css` ainsi que `catppuccin/{catppuccin-base,mocha}.css` depuis le dépôt officiel [catppuccin/typora](https://github.com/catppuccin/typora) dans `~/.config/Typora/themes/` ;
+1. Téléchargez `catppuccin-mocha.css` ainsi que `catppuccin/{catppuccin-base,mocha}.css` depuis le portage communautaire [stephanlamoureux/typora-catppuccin](https://github.com/stephanlamoureux/typora-catppuccin) dans `~/.config/Typora/themes/` ;
 2. Ajoutez en fin de `~/.config/Typora/themes/catppuccin-mocha.css` la surcharge des polices afin que le corps de texte et les blocs de code s'alignent sur les trois polices du bureau :
 
 ```css

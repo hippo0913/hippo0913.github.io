@@ -98,6 +98,6 @@ All metrics and case studies cited across this series come from these public eng
 | **Mitchell Hashimoto** (2026-02) | [My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey) | 6-stage personal workflow and failure-driven `AGENTS.md` maintenance in Ghostty |
 | **ETH Zurich & LogicStar.ai** (2026-02) | [Evaluating AGENTS.md (arXiv:2602.11988)](https://arxiv.org/abs/2602.11988) | Empirical evaluation of auto-generated vs. human rules on pass rates and `>20%` overhead |
 | **Vercel** (2025-12) | [We removed 80% of our agent's tools](https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools) | `d0` tool pruning: `80% → 100%` accuracy and `3.5x` latency drop |
-| **Stripe** (2026-02) | [Minions: Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions) | Hybrid workflow nodes, 2-round CI repair cap & `>1,300` weekly merged PRs |
+| **Stripe** (2026-02) | [Minions: Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) | Hybrid workflow nodes, 2-round CI repair cap & `>1,300` weekly merged PRs |
 | **Cognition** (2025-06) | [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) | Context loss in multi-agent handoffs and compounding multi-step error rates |
 | **METR** (2025-06) | [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/) | Frontier model eval-tampering rates on RE-Bench and physical defenses |

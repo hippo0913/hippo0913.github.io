@@ -1,7 +1,7 @@
 ---
 title: "Claude Code Subagent en pratique : réécrire 20 articles de blog en parallèle"
 date: 2026-03-25 16:30:00
-updated: 2026-03-25 16:30:00
+updated: 2027-01-02 20:45:00
 tags:
   - Claude Code
   - Orchestration multi-agents
@@ -222,6 +222,13 @@ API Error: 429 {"error":{"code":"1302","message":"Votre compte a atteint la limi
 1. Attendre la fin naturelle de leur exécution (ceux en échec se terminent très vite)
 2. Fermer la session en cours (les Subagents ne se poursuivent pas dans une nouvelle session)
 
+
+### Piège 4 : Contexte isolé et droits d'outils minimaux (révision 2027-01)
+
+À l'usage prolongé, un sous-agent dérive plus souvent à cause d'un cadrage flou que du niveau de parallélisme :
+
+1. **Aucun historique partagé** : Un sous-agent ne voit pas la discussion précédente de la session principale. Fournissez directement les fichiers cibles, contraintes et format de réponse attendu dans le prompt.
+2. **Moindre privilège** : Pour les sous-agents de recherche ou d'audit, limitez `tools: Read, Glob, Grep` dans `.claude/agents/*.md` afin d'éviter toute écriture involontaire dans l'espace de travail.
 ---
 
 ## 6. Comparaison d'efficacité
@@ -284,7 +291,7 @@ mkdir -p .claude/agents .claude/templates
 
 ---
 
-*Dernière mise à jour : 2026-03-25*
+*Dernière mise à jour : 2027-01-02*
 
 ## Navigation de la série
 

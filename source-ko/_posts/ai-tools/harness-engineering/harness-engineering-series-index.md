@@ -98,6 +98,6 @@ flowchart LR
 | **Mitchell Hashimoto** (2026-02) | [My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey) | 6단계 개인 활용기, Ghostty 시행착오 기반 `AGENTS.md` 유지보수 |
 | **ETH Zurich & LogicStar.ai** (2026-02) | [Evaluating AGENTS.md (arXiv:2602.11988)](https://arxiv.org/abs/2602.11988) | 자동 생성 vs 수동 규칙의 성공률 및 `>20%` 추론 오버헤드 실측 |
 | **Vercel** (2025-12) | [We removed 80% of our agent's tools](https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools) | `d0` 도구 삭제 후 정확도 `80% → 100%`, 지연 시간 `3.5x` 단축 |
-| **Stripe** (2026-02) | [Minions: Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions) | 하이브리드 워크플로우 노드, 최대 2회 CI 수정 및 주간 `>1,300` PR 병합 |
+| **Stripe** (2026-02) | [Minions: Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) | 하이브리드 워크플로우 노드, 최대 2회 CI 수정 및 주간 `>1,300` PR 병합 |
 | **Cognition** (2025-06) | [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) | 멀티 Agent 인계 시 컨텍스트 손실과 다단계 오류율 누적 |
 | **METR** (2025-06) | [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/) | RE-Bench에서 프런티어 모델의 평가 조작 비율과 방어 전략 |

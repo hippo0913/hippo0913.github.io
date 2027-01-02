@@ -321,7 +321,7 @@ git diff
 
 ### 1. Typora: Catppuccin Mocha + 시스템 3종 폰트 오버라이드
 
-1. 공식 [catppuccin/typora](https://github.com/catppuccin/typora) 저장소에서 `catppuccin-mocha.css`와 `catppuccin/{catppuccin-base,mocha}.css`를 받아 `~/.config/Typora/themes/`에 배치합니다.
+1. 커뮤니티 포트 [stephanlamoureux/typora-catppuccin](https://github.com/stephanlamoureux/typora-catppuccin) 저장소에서 `catppuccin-mocha.css`와 `catppuccin/{catppuccin-base,mocha}.css`를 받아 `~/.config/Typora/themes/`에 배치합니다.
 2. `~/.config/Typora/themes/catppuccin-mocha.css` 끝에 시스템 폰트 오버라이드를 추가해 본문과 코드 블록을 데스크톱 3종 폰트와 완전히 일치시킵니다.
 
 ```css

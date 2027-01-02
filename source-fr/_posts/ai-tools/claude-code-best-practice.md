@@ -1,7 +1,7 @@
 ---
 title: "Bien utiliser Claude Code : synthèse de mes meilleures pratiques"
 date: 2026-03-12 19:50:00
-updated: 2026-03-12 19:48:00
+updated: 2027-01-02 20:45:00
 tags:
   - Claude Code
   - Workflow et prise en main
@@ -160,6 +160,8 @@ Publication : git push (déclenche GitHub Actions, me prévenir avant exécution
 - Charte rédactionnelle : .claude/docs/writing-style.md (à lire lors de la rédaction)
 - Conventions Hexo : .claude/docs/hexo-conventions.md (à lire lors des modifs de config)
 ```
+
+> **Note de révision 2027-01 (règles ciblées `.claude/rules/`)** : Lorsque plusieurs sous-répertoires ont des conventions propres (styles frontend, migrations SQL, scripts d'automatisation), répartissez-les dans `.claude/rules/*.md` avec un frontmatter filtré par chemin plutôt que de tout empiler dans le `CLAUDE.md` racine, afin de rester sous le budget des 200 lignes.
 
 ### Rester concis : moins de 200 lignes
 
@@ -806,7 +808,7 @@ racine-du-projet/
 ---
 
 *Cet article est régulièrement mis à jour au fil de mes nouvelles découvertes en situation réelle.*
-*Dernière mise à jour : 2026-03-12*
+*Dernière mise à jour : 2027-01-02*
 
 ## Navigation de la série
 

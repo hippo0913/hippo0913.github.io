@@ -1,7 +1,7 @@
 ---
 title: 如何用好 Claude Code：我的最优实践总结
 date: 2026-03-12 19:50:00
-updated: 2026-03-12 19:48:00
+updated: 2027-01-02 20:45:00
 tags:
   - Claude Code
   - 工作流与入门
@@ -159,6 +159,8 @@ Hexo 博客，Butterfly 主题，部署在 GitHub Pages。
 - 写作规范：.claude/docs/writing-style.md（写文章时读取）
 - Hexo 约定：.claude/docs/hexo-conventions.md（改配置时读取）
 ```
+
+> **2027-01 复核补充（路径级规则 `.claude/rules/`）**：如果团队仓库里不同子目录有各自独立的规范（例如前端样式、数据库迁移、自动化脚本），不必再把所有细则塞进根 `CLAUDE.md`，直接拆到 `.claude/rules/*.md` 并通过 Front Matter 指定作用路径，让规则按命中文件按需加载，更容易把根 `CLAUDE.md` 稳定控制在 200 行以内。
 
 ### 保持简短：200 行以内
 
@@ -804,8 +806,8 @@ logs/
 
 ---
 
-*本文持续更新，记录我在实际使用中的新发现。*
-*最后更新：2026-03-12*
+*本文持续更新，记录我在实际使用中的新发现。配套零依赖护栏模板已开源在 [hippo0913/agent-harness-starter](https://github.com/hippo0913/agent-harness-starter)。*
+*最后更新：2027-01-02*
 
 ## 系列导航
 

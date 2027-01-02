@@ -321,7 +321,7 @@ git diff
 
 ### 1. Typora：Catppuccin Mocha + システム 3 フォント上書き
 
-1. 公式の [catppuccin/typora](https://github.com/catppuccin/typora) から `catppuccin-mocha.css` と `catppuccin/{catppuccin-base,mocha}.css` を取得し、`~/.config/Typora/themes/` に配置します。
+1. コミュニティ移植版の [stephanlamoureux/typora-catppuccin](https://github.com/stephanlamoureux/typora-catppuccin) から `catppuccin-mocha.css` と `catppuccin/{catppuccin-base,mocha}.css` を取得し、`~/.config/Typora/themes/` に配置します。
 2. `~/.config/Typora/themes/catppuccin-mocha.css` の末尾にシステムフォント上書きを追記し、本文とコードブロックをデスクトップの 3 フォント体系に完全一致させます。
 
 ```css

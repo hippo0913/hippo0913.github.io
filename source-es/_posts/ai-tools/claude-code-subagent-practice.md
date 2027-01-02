@@ -1,7 +1,7 @@
 ---
 title: "Claude Code Subagent en práctica: reescribiendo 20 artículos de blog en paralelo"
 date: 2026-03-25 16:30:00
-updated: 2026-03-25 16:30:00
+updated: 2027-01-02 20:45:00
 tags:
   - Claude Code
   - Orquestación multiagente
@@ -222,6 +222,13 @@ API Error: 429 {"error":{"code":"1302","message":"Tu cuenta ha alcanzado el lím
 1. Esperar a que finalicen de forma natural (los que fallan terminan rápido)
 2. Cerrar la sesión actual (los Subagents no continúan en una nueva sesión)
 
+
+### Trampa 4: Contexto aislado y permisos mínimos de herramientas (revisión 2027-01)
+
+En el uso diario prolongado, los subagentes suelen desviarse más por límites difusos que por la concurrencia:
+
+1. **Sin historial compartido**: Un subagente no ve la conversación previa del hilo principal. Evita frases como "sigue lo acordado antes" y entrega archivos objetivo, restricciones y formato de salida exacto en el propio prompt.
+2. **Principio de mínimo privilegio**: Para subagentes de exploración o auditoría, restringe `tools: Read, Glob, Grep` en `.claude/agents/*.md` para impedir modificaciones accidentales del árbol de trabajo.
 ---
 
 ## 6. Comparativa de eficiencia
@@ -284,7 +291,7 @@ mkdir -p .claude/agents .claude/templates
 
 ---
 
-*Última actualización: 2026-03-25*
+*Última actualización: 2027-01-02*
 
 ## Navegación de la serie
 

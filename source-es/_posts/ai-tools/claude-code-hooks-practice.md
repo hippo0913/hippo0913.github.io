@@ -1,7 +1,7 @@
 ---
 title: "Claude Code Hooks en práctica: notificaciones automáticas al finalizar tareas"
 date: 2026-03-25 15:30:00
-updated: 2026-03-25 15:30:00
+updated: 2027-01-02 20:45:00
 tags:
   - Claude Code
   - Hooks y Automatización
@@ -277,6 +277,13 @@ Se trata de un mecanismo de seguridad oficial:
 
 **Enfoque correcto**: tras modificar la configuración de Hooks, reinicia la sesión o ejecuta `/hooks` para confirmarlo.
 
+
+### Trampa 6: Semántica de códigos de salida y guardia `stop_hook_active` (revisión 2027-01)
+
+Al pasar `Stop` y `PreToolUse` de simples avisos a puertas de control estrictas, conviene fijar dos detalles en el script:
+
+1. **Códigos de salida**: `exit 0` permite continuar; `exit 2` **bloquea la acción y devuelve `stderr` a Claude** para que corrija el fallo; cualquier otro código distinto de cero se trata como error no bloqueante.
+2. **Evitar bucles en `Stop`**: Si un hook `Stop` devuelve `exit 2` cuando fallan las pruebas, comprueba `stop_hook_active` en el JSON de entrada; cuando ya sea `true`, sal con `exit 0` para evitar un bucle infinito de reintentos.
 ---
 
 ## 5. Consejos de depuración
@@ -319,7 +326,7 @@ Tras esta experiencia práctica, me quedan tres aprendizajes clave:
 
 ---
 
-*Última actualización: 2026-03-25*
+*Última actualización: 2027-01-02*
 
 ## Navegación de la serie
 

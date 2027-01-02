@@ -80,6 +80,31 @@ jobs:
           CLOUD_SUMMARY_PATH: /tmp/cloud-sync-summary.json
         run: node tools/fetch-cloud-analytics.mjs
 
+      - name: Refresh outbound link check snapshot (weekly or when missing)
+        id: link_check
+        if: ${{ steps.dedup.outputs.skip != 'true' }}
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          NEED_CHECK="$(node -e '
+            const fs = require("fs");
+            const p = "tools/content-freshness-snapshot.json";
+            if (!fs.existsSync(p)) { console.log("true"); process.exit(0); }
+            try {
+              const d = JSON.parse(fs.readFileSync(p, "utf8"));
+              const ts = Date.parse(d.checkedAt || "");
+              const ageDays = Number.isFinite(ts) ? (Date.now() - ts) / 86400000 : 999;
+              console.log(ageDays >= 7 ? "true" : "false");
+            } catch {
+              console.log("true");
+            }
+          ')"
+          if [ "$NEED_CHECK" = "true" ]; then
+            node tools/check-content-freshness.mjs --check-links --write-snapshot
+          else
+            echo "[link-check] Snapshot is fresher than 7 days; skipping live crawl."
+          fi
+
       - name: Aggregate dashboard data (Dev.to / Qiita / Zenn / GitHub / Snapshot)
         id: aggregate
         if: ${{ steps.dedup.outputs.skip != 'true' }}

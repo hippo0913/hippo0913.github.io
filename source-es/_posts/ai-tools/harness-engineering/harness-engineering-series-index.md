@@ -98,6 +98,6 @@ Todos los datos y casos citados en esta serie proceden de estos artículos de in
 | **Mitchell Hashimoto** (2026-02) | [My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey) | 6 etapas de adopción y mantenimiento reactivo de `AGENTS.md` en Ghostty |
 | **ETH Zurich & LogicStar.ai** (2026-02) | [Evaluating AGENTS.md (arXiv:2602.11988)](https://arxiv.org/abs/2602.11988) | Impacto de reglas autogeneradas y manuales en tasa de éxito y `>20%` de sobrecoste |
 | **Vercel** (2025-12) | [We removed 80% of our agent's tools](https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools) | `d0` tras podar herramientas: precisión `80% → 100%` y latencia `3.5x` menor |
-| **Stripe** (2026-02) | [Minions: Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions) | Nodos híbridos, máximo 2 rondas de reparación en CI y `>1.300` PR semanales |
+| **Stripe** (2026-02) | [Minions: Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) | Nodos híbridos, máximo 2 rondas de reparación en CI y `>1.300` PR semanales |
 | **Cognition** (2025-06) | [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) | Pérdida de contexto en traspasos multiagente y acumulación de errores |
 | **METR** (2025-06) | [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/) | Tasas de manipulación de evaluaciones en RE-Bench y contramedidas |

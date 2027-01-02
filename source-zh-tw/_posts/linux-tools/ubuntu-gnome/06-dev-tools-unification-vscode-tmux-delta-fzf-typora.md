@@ -321,7 +321,7 @@ git diff
 
 ### 1. Typora：Catppuccin Mocha + 系統三字型覆寫
 
-1. 從官方 [catppuccin/typora](https://github.com/catppuccin/typora) 下載 `catppuccin-mocha.css` 與 `catppuccin/{catppuccin-base,mocha}.css` 放到 `~/.config/Typora/themes/`；
+1. 從社群移植倉庫 [stephanlamoureux/typora-catppuccin](https://github.com/stephanlamoureux/typora-catppuccin) 下載 `catppuccin-mocha.css` 與 `catppuccin/{catppuccin-base,mocha}.css` 放到 `~/.config/Typora/themes/`；
 2. 在 `~/.config/Typora/themes/catppuccin-mocha.css` 末尾追加系統字型覆寫，讓內文與程式碼區塊完全對齊桌面三字型：
 
 ```css

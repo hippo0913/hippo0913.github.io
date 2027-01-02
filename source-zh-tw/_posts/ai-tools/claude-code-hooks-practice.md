@@ -1,7 +1,7 @@
 ---
 title: Claude Code Hooks 實戰：任務完成自動通知
 date: 2026-03-25 15:30:00
-updated: 2026-03-25 15:30:00
+updated: 2027-01-02 20:45:00
 tags:
   - Claude Code
   - Hooks 與自動化
@@ -277,6 +277,13 @@ grep '"type":"user"' "$TRANSCRIPT_PATH" | \
 
 **正確做法**：修改 Hook 設定後，重啟會話或執行 `/hooks` 確認。
 
+
+### 坑 6：退出碼語義與 `stop_hook_active` 防死迴圈（2027-01 複核補充）
+
+後來把 `Stop` 和 `PreToolUse` 從純通知升級成硬門禁時，有兩個細節必須寫進腳本模板：
+
+1. **退出碼分工**：`exit 0` 表示放行；`exit 2` 表示**阻斷目前操作並將 `stderr` 輸出回傳給 Claude 讓它修正**；其他非零退出碼只作為非阻斷報錯記錄，不會真正攔住執行。
+2. **`Stop` 攔截防死迴圈**：如果 `Stop` Hook 會依據測試結果返回 `exit 2` 要求 Claude 繼續修程式碼，腳本開頭必須判斷輸入 JSON 裡的 `stop_hook_active`——當它已經是 `true` 時直接 `exit 0` 放行，避免連續攔截造成死迴圈。
 ---
 
 ## 五、除錯技巧
@@ -319,7 +326,7 @@ curl -X POST "$FEISHU_WEBHOOK_URL" \
 
 ---
 
-*最後更新：2026-03-25*
+*最後更新：2027-01-02*
 
 ## 系列導覽
 

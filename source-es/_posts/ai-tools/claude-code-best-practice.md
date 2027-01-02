@@ -1,7 +1,7 @@
 ---
 title: "Cómo aprovechar Claude Code al máximo: mis mejores prácticas"
 date: 2026-03-12 19:50:00
-updated: 2026-03-12 19:48:00
+updated: 2027-01-02 20:45:00
 tags:
   - Claude Code
   - Flujo de Trabajo e Introducción
@@ -159,6 +159,8 @@ Publicación: git push (dispara GitHub Actions; avísame siempre antes de ejecut
 - Guía de estilo: .claude/docs/writing-style.md (leer al redactar artículos)
 - Convenciones de Hexo: .claude/docs/hexo-conventions.md (leer al editar configuraciones)
 ```
+
+> **Nota de revisión 2027-01 (reglas por ruta `.claude/rules/`)**: Cuando distintos subdirectorios de un repositorio tienen convenciones propias (estilos frontend, migraciones de BD, scripts de automatización), sepáralas en `.claude/rules/*.md` con frontmatter acotado por ruta en lugar de sobrecargar el `CLAUDE.md` raíz; así es mucho más fácil mantenerlo por debajo de 200 líneas.
 
 ### Mantenlo breve: menos de 200 líneas
 
@@ -789,7 +791,7 @@ Esa es precisamente la razón detrás de diseñar `TASKS.md` + `state/`:
 ---
 
 *Este artículo se actualiza de forma continua con nuevos hallazgos de mi uso diario.*
-*Última actualización: 2026-03-12*
+*Última actualización: 2027-01-02*
 
 ## Navegación de la serie
 

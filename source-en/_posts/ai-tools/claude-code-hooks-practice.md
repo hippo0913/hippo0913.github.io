@@ -1,7 +1,7 @@
 ---
 title: "Claude Code Hooks in Practice: Automatic Task Completion Notifications"
 date: 2026-03-25 15:30:00
-updated: 2026-03-25 15:30:00
+updated: 2027-01-02 20:45:00
 tags:
   - Claude Code
   - Hooks
@@ -277,6 +277,13 @@ This is an intentional security mechanism in Claude Code:
 
 **The fix**: Restart your session after modifying Hook config, or run `/hooks` to verify the active setup.
 
+
+### Pitfall 6: Exit-Code Semantics and `stop_hook_active` Loop Guard (2027-01 Review)
+
+When upgrading `Stop` and `PreToolUse` from plain notifications to hard gates, two contract details matter:
+
+1. **Exit codes**: `exit 0` allows the action; `exit 2` **blocks execution and feeds `stderr` back to Claude** so it can fix the issue; any other non-zero exit is logged as a non-blocking error.
+2. **Preventing `Stop` loops**: If a `Stop` hook returns `exit 2` when tests fail, check `stop_hook_active` in the stdin JSON first—when it is already `true`, exit `0` immediately so the hook does not trap Claude in an infinite retry loop.
 ---
 
 ## 5. Debugging Tips
@@ -319,7 +326,7 @@ Three lessons stood out from building this:
 
 ---
 
-*Last updated: 2026-03-25*
+*Last updated: 2027-01-02*
 
 ## Series Navigation
 

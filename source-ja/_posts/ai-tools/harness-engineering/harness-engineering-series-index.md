@@ -98,6 +98,6 @@ flowchart LR
 | **Mitchell Hashimoto** (2026-02) | [My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey) | 6 段階の個人導入ステップ、Ghostty での失敗駆動による `AGENTS.md` 運用 |
 | **ETH Zurich & LogicStar.ai** (2026-02) | [Evaluating AGENTS.md (arXiv:2602.11988)](https://arxiv.org/abs/2602.11988) | 自動生成 vs 手動規約の成功率差と `>20%` の推論オーバーヘッド実測 |
 | **Vercel** (2025-12) | [We removed 80% of our agent's tools](https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools) | `d0` ツール削減後の正答率 `80% → 100%`、レイテンシ `3.5x` 短縮 |
-| **Stripe** (2026-02) | [Minions: Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions) | ハイブリッドフロー、CI 自動修正最大 2 ラウンド、週次 `>1,300` PR マージ |
+| **Stripe** (2026-02) | [Minions: Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) | ハイブリッドフロー、CI 自動修正最大 2 ラウンド、週次 `>1,300` PR マージ |
 | **Cognition** (2025-06) | [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) | マルチ Agent 引継ぎ時の文脈欠落と多段階エラー率の累積 |
 | **METR** (2025-06) | [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/) | RE-Bench における最先端モデルの評価改ざん率と防御アプローチ |

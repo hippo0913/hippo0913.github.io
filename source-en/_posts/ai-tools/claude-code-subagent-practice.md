@@ -1,7 +1,7 @@
 ---
 title: "Claude Code Subagents in Practice: Rewriting 20 Blog Posts in Parallel"
 date: 2026-03-25 16:30:00
-updated: 2026-03-25 16:30:00
+updated: 2027-01-02 20:45:00
 tags:
   - Claude Code
   - Multi-Agent
@@ -222,6 +222,13 @@ API Error: 429 {"error":{"code":"1302","message":"Your account has reached the r
 1. Wait for them to finish naturally (rate-limited ones fail fast)
 2. Close the current session (background Subagents do not carry over into a new session)
 
+
+### Pitfall 4: Isolated Context and Minimal Tool Permissions (2027-01 Review)
+
+In long-term daily usage, two boundary mistakes cause subagents to drift more often than concurrency limits:
+
+1. **No shared chat history**: A subagent cannot see prior discussion in the main session. Never write "follow what we just agreed"—state the target files, constraints, and exact return format (such as a fixed-column Markdown table) upfront.
+2. **Least-privilege toolsets**: For research or audit subagents, explicitly restrict `tools: Read, Glob, Grep` in `.claude/agents/*.md` so exploration never mutates the working tree.
 ---
 
 ## 6. Efficiency Comparison
@@ -284,7 +291,7 @@ mkdir -p .claude/agents .claude/templates
 
 ---
 
-*Last updated: 2026-03-25*
+*Last updated: 2027-01-02*
 
 ## Series Navigation
 

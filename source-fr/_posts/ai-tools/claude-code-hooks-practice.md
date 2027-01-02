@@ -1,7 +1,7 @@
 ---
 title: "Claude Code Hooks en pratique : notifications automatiques de fin de tâche"
 date: 2026-03-25 15:30:00
-updated: 2026-03-25 15:30:00
+updated: 2027-01-02 20:45:00
 tags:
   - Claude Code
   - Hooks et automatisation
@@ -277,6 +277,13 @@ Il s'agit d'un mécanisme de sécurité officiel :
 
 **La bonne approche** : après avoir modifié la configuration d'un Hook, redémarrez la session ou exécutez `/hooks` pour confirmer la prise en compte.
 
+
+### Piège 6 : Codes de sortie et garde-fou `stop_hook_active` (révision 2027-01)
+
+Lorsque `Stop` et `PreToolUse` passent d'une simple notification à un véritable verrou qualité, deux règles de contrat sont essentielles :
+
+1. **Rôle des codes de sortie** : `exit 0` autorise l'exécution ; `exit 2` **bloque l'action et renvoie `stderr` à Claude** afin qu'il corrige le problème ; tout autre code non nul reste non bloquant.
+2. **Éviter les boucles `Stop`** : Si un hook `Stop` retourne `exit 2` en cas d'échec des tests, vérifiez d'abord `stop_hook_active` dans le JSON reçu sur stdin et quittez avec `exit 0` dès qu'il vaut `true`.
 ---
 
 ## 5. Astuces de débogage
@@ -319,7 +326,7 @@ Cette mise en pratique m'a permis de retenir trois enseignements majeurs :
 
 ---
 
-*Dernière mise à jour : 2026-03-25*
+*Dernière mise à jour : 2027-01-02*
 
 ## Navigation de la série
 

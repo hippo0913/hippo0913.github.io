@@ -1,7 +1,7 @@
 ---
 title: 如何用好 Claude Code：我的最佳實踐總結
 date: 2026-03-12 19:50:00
-updated: 2026-03-12 19:48:00
+updated: 2027-01-02 20:45:00
 tags:
   - Claude Code
   - 工作流與入門
@@ -159,6 +159,8 @@ Hexo 部落格，Butterfly 主題，部署在 GitHub Pages。
 - 寫作規範：.claude/docs/writing-style.md（寫文章時讀取）
 - Hexo 約定：.claude/docs/hexo-conventions.md（改設定時讀取）
 ```
+
+> **2027-01 複核補充（路徑級規則 `.claude/rules/`）**：如果團隊倉庫中不同子目錄有各自獨立的規範（例如前端樣式、資料庫遷移、自動化腳本），不必再把所有細則塞進根 `CLAUDE.md`，直接拆到 `.claude/rules/*.md` 並透過 Front Matter 指定作用路徑，讓規則按命中檔案按需載入，更容易將根 `CLAUDE.md` 穩定控制在 200 行以內。
 
 ### 保持簡短：200 行以內
 
@@ -805,7 +807,7 @@ logs/
 ---
 
 *本文持續更新，記錄我在實際使用中的新發現。*
-*最後更新：2026-03-12*
+*最後更新：2027-01-02*
 
 ## 系列導覽
 

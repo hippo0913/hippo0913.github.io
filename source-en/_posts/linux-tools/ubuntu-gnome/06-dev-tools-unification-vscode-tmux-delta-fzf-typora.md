@@ -321,7 +321,7 @@ Finally, pull the last three desktop utilities you open occasionally into the ex
 
 ### 1. Typora: Catppuccin Mocha + System 3-Font Override
 
-1. Download `catppuccin-mocha.css` and `catppuccin/{catppuccin-base,mocha}.css` from the official [catppuccin/typora](https://github.com/catppuccin/typora) repo into `~/.config/Typora/themes/`.
+1. Download `catppuccin-mocha.css` and `catppuccin/{catppuccin-base,mocha}.css` from the community port [stephanlamoureux/typora-catppuccin](https://github.com/stephanlamoureux/typora-catppuccin) repo into `~/.config/Typora/themes/`.
 2. Append system font overrides to `~/.config/Typora/themes/catppuccin-mocha.css` so body copy and code fences match your desktop font stack:
 
 ```css

@@ -98,6 +98,6 @@ flowchart LR
 | **Mitchell Hashimoto** (2026-02) | [My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey) | 6 этапов внедрения ИИ и ведение `AGENTS.md` в Ghostty по факту сбоев |
 | **ETH Zurich & LogicStar.ai** (2026-02) | [Evaluating AGENTS.md (arXiv:2602.11988)](https://arxiv.org/abs/2602.11988) | Замеры автогенерируемых и ручных правил: влияние на успешность и `>20%` роста затрат |
 | **Vercel** (2025-12) | [We removed 80% of our agent's tools](https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools) | Опыт `d0`: рост точности `80% → 100%` и ускорение в `3.5x` после удаления инструментов |
-| **Stripe** (2026-02) | [Minions: Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions) | Гибридный пайплайн, потолок в 2 раунда CI-фиксов и `>1,300` PR в неделю |
+| **Stripe** (2026-02) | [Minions: Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) | Гибридный пайплайн, потолок в 2 раунда CI-фиксов и `>1,300` PR в неделю |
 | **Cognition** (2025-06) | [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) | Потеря контекста между агентами и накопление вероятности ошибок |
 | **METR** (2025-06) | [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/) | Статистика подгонки тестов на RE-Bench и меры защиты |

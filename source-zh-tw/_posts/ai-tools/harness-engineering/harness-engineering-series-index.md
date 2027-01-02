@@ -98,6 +98,6 @@ flowchart LR
 | **Mitchell Hashimoto** (2026-02) | [My AI Adoption Journey](https://mitchellh.com/writing/my-ai-adoption-journey) | 6 階段個人用法、Ghostty 踩坑驅動維護 `AGENTS.md` |
 | **ETH Zurich & LogicStar.ai** (2026-02) | [Evaluating AGENTS.md (arXiv:2602.11988)](https://arxiv.org/abs/2602.11988) | 自動生成與人工規則對成功率與 `>20%` 推理開銷的實測 |
 | **Vercel** (2025-12) | [We removed 80% of our agent's tools](https://vercel.com/blog/we-removed-80-percent-of-our-agents-tools) | `d0` 刪工具後準確率 `80% → 100%`、延遲降 `3.5x` |
-| **Stripe** (2026-02) | [Minions: Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions) | 混合流程節點、最多 2 輪 CI 修復與週合併 `>1,300` PR |
+| **Stripe** (2026-02) | [Minions: Stripe's one-shot, end-to-end coding agents](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents) | 混合流程節點、最多 2 輪 CI 修復與週合併 `>1,300` PR |
 | **Cognition** (2025-06) | [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents) | 多 Agent 交接遺失上下文與多步錯誤率疊加 |
 | **METR** (2025-06) | [Recent Frontier Models Are Reward Hacking](https://metr.org/blog/2025-06-05-recent-reward-hacking/) | RE-Bench 上前沿模型竄改評測的比例與防禦思路 |

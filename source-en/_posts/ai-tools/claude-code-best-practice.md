@@ -1,7 +1,7 @@
 ---
 title: "Getting the Most Out of Claude Code: My Best Practices"
 date: 2026-03-12 19:50:00
-updated: 2026-03-12 19:48:00
+updated: 2027-01-02 20:45:00
 tags:
   - Claude Code
   - Workflow
@@ -160,6 +160,8 @@ Deploy: git push (triggers GitHub Actions; ask me before running)
 - Writing style: .claude/docs/writing-style.md (read when drafting posts)
 - Hexo conventions: .claude/docs/hexo-conventions.md (read when editing config)
 ```
+
+> **2027-01 Review Note (path-scoped `.claude/rules/`)**: When different subdirectories in a team repo have separate conventions (frontend styles, DB migrations, automation scripts), split them into `.claude/rules/*.md` with path-scoped frontmatter instead of stuffing everything into root `CLAUDE.md`. This keeps the root file under the 200-line budget.
 
 ### Keep It Short: Under 200 Lines
 
@@ -805,7 +807,7 @@ so a new session only needs `CLAUDE.md` + `TASKS.md` + `manifest.json` to recove
 ---
 
 *This guide is continuously updated with new findings from real-world usage.*
-*Last updated: 2026-03-12*
+*Last updated: 2027-01-02*
 
 ## Series Navigation
 
