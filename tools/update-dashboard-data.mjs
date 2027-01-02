@@ -46,6 +46,8 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const QUEUE_PATH = path.join(REPO_ROOT, 'republish', 'publish-queue.json');
+const ITHOME_QUEUE_PATH = path.join(REPO_ROOT, 'republish', 'ithome-queue.json');
+const DEFAULT_ITHOME_PROFILE_URL = 'https://ithelp.ithome.com.tw/users/20185431/articles';
 const SNAPSHOT_PATH = path.join(REPO_ROOT, 'tools', 'analytics-snapshot.json');
 const HISTORY_PATH = path.join(REPO_ROOT, 'tools', 'analytics-history.json');
 const LOGS_DIR = path.join(REPO_ROOT, 'republish', 'automation', 'logs');
@@ -173,6 +175,122 @@ function loadQueueItems(prevOutput, snapshot) {
   return { items, fromQueueFile: false };
 }
 
+export function loadIthomeQueueDoneItems(queuePath = ITHOME_QUEUE_PATH) {
+  if (!queuePath || !fs.existsSync(queuePath)) return [];
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(queuePath, 'utf8'));
+  } catch (_) {
+    return [];
+  }
+  const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+  return items
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item }) => item && item.status === 'done')
+    .map(({ item, idx }) => ({
+      title: String(item.title || '').trim(),
+      url: String(item.post_url || item.url || item.ithome_url || '').trim(),
+      publishedAt: String(item.published_at || item.publishedAt || '').trim(),
+      seq: Number(item.seq || 0),
+      slug: String(item.slug || '').trim(),
+      _idx: idx,
+    }))
+    .sort((a, b) => {
+      if (b.publishedAt !== a.publishedAt) return b.publishedAt > a.publishedAt ? 1 : -1;
+      if (b.seq !== a.seq) return b.seq - a.seq;
+      return b._idx - a._idx;
+    })
+    .map(({ _idx, ...rest }) => rest);
+}
+
+export function resolveIthomePlatform({
+  livePosts = null,
+  snapshotIthome = null,
+  queuePath = ITHOME_QUEUE_PATH,
+  totalPosts = 0,
+} = {}) {
+  const snapshotPosts = Array.isArray(snapshotIthome?.posts) ? snapshotIthome.posts : [];
+  const profileUrl = snapshotIthome?.profileUrl || DEFAULT_ITHOME_PROFILE_URL;
+  let ithomeSource = 'snapshot';
+  let ithomeList = snapshotPosts;
+
+  if (Array.isArray(livePosts) && livePosts.length > 0) {
+    const snapById = new Map(snapshotPosts.map(p => [String(p.id || p.url), p]));
+    ithomeList = livePosts.map(p => {
+      const old = snapById.get(String(p.id)) || snapById.get(String(p.url)) || {};
+      return {
+        ...old,
+        ...p,
+        views: p.views > 0 ? p.views : Number(old.views || 0),
+        likes: p.likes > 0 ? p.likes : Number(old.likes || 0),
+        publishedAt: p.publishedAt || old.publishedAt || '',
+      };
+    });
+    ithomeSource = 'public';
+  }
+
+  const views = ithomeList.reduce((s, x) => s + Number(x.views || 0), 0);
+  const likes = ithomeList.reduce((s, x) => s + Number(x.likes || 0), 0);
+  let published = ithomeList.length;
+  let latestTitle = ithomeList[0]?.title || '';
+  let latestUrl = ithomeList[0]?.url || profileUrl;
+
+  if (ithomeSource !== 'public') {
+    const queueDone = loadIthomeQueueDoneItems(queuePath);
+    if (queueDone.length > 0) {
+      const queueLatest = queueDone.find(x => x.url) || queueDone[0];
+      const snapLatestDate = String(snapshotPosts[0]?.publishedAt || '').trim();
+      const useQueueLatest =
+        snapshotPosts.length === 0 ||
+        queueDone.length > snapshotPosts.length ||
+        Boolean(queueLatest.publishedAt && (!snapLatestDate || queueLatest.publishedAt > snapLatestDate));
+
+      if (queueDone.length > published) {
+        published = queueDone.length;
+      }
+      if (useQueueLatest) {
+        if (queueLatest.title) latestTitle = queueLatest.title;
+        if (queueLatest.url) latestUrl = queueLatest.url;
+        ithomeSource = 'queue';
+      }
+    }
+  }
+
+  const platform = {
+    id: 'ithome',
+    name: 'iT邦幫忙',
+    lang: '繁體中文',
+    published,
+    total: totalPosts,
+    views: views > 0 ? views : null,
+    viewsSupported: views > 0,
+    impressions: null,
+    likes,
+    collects: 0,
+    comments: 0,
+    collectRate: 0,
+    schedule: published > 0
+      ? (ithomeSource === 'public'
+        ? '每日 2 篇独立队列（公开页实采）'
+        : ithomeSource === 'queue'
+          ? '每日 2 篇独立队列（本地队列兜底）'
+          : '每日 2 篇独立队列（自动同步实采）')
+      : '待完成 3 项新手任务解锁發文',
+    statusNote: published === 0 ? (snapshotIthome?.statusNote || '首两篇繁中草稿已就绪，完成新手任务即可发布') : '',
+    latestTitle,
+    latestUrl,
+    latestLabel: published > 0 ? '最新文章 ↗' : '个人主页 ↗',
+    highlight: published > 0 ? '台湾技术社区繁中外链入口' : '账号 hippo0913 已激活，待完成新手任务后一键发表',
+  };
+
+  return {
+    source: ithomeSource,
+    views,
+    likes,
+    platform,
+  };
+}
+
 async function main() {
   const offline = process.argv.includes('--offline');
   const noHistory = process.argv.includes('--no-history');
@@ -196,8 +314,7 @@ async function main() {
   let zennLive = null;
   let velogLive = null;
   let habrLive = null;
-  let ithomeLive = [];
-  let ithomeSource = 'snapshot';
+  let ithomeRawLive = null;
   if (!offline) {
     const devtoKey = loadSecretFromEnvOrFile('DEVTO_API_KEY');
     const devtoReq = devtoKey
@@ -252,22 +369,7 @@ async function main() {
     }
     velogLive = Array.isArray(v) ? v : (Array.isArray(snapshot.velog) ? snapshot.velog : null);
     habrLive = Array.isArray(h) ? h : (Array.isArray(snapshot.habr?.posts) ? snapshot.habr.posts : null);
-    if (Array.isArray(it) && it.length > 0) {
-      const snapById = new Map((snapshot.ithome?.posts || []).map(p => [String(p.id || p.url), p]));
-      ithomeLive = it.map(p => {
-        const old = snapById.get(String(p.id)) || snapById.get(String(p.url)) || {};
-        return {
-          ...old,
-          ...p,
-          views: p.views > 0 ? p.views : Number(old.views || 0),
-          likes: p.likes > 0 ? p.likes : Number(old.likes || 0),
-          publishedAt: p.publishedAt || old.publishedAt || '',
-        };
-      });
-      ithomeSource = 'public';
-    } else {
-      ithomeLive = Array.isArray(snapshot.ithome?.posts) ? snapshot.ithome.posts : [];
-    }
+    ithomeRawLive = Array.isArray(it) && it.length > 0 ? it : null;
   } else {
     // Fallback to snapshot cached lists if present, otherwise null triggers prevOutput.platforms preservation
     devtoLive = Array.isArray(snapshot.devto) ? snapshot.devto : null;
@@ -275,7 +377,6 @@ async function main() {
     zennLive = Array.isArray(snapshot.zenn) ? snapshot.zenn : null;
     velogLive = Array.isArray(snapshot.velog) ? snapshot.velog : null;
     habrLive = Array.isArray(snapshot.habr?.posts) ? snapshot.habr.posts : null;
-    ithomeLive = Array.isArray(snapshot.ithome?.posts) ? snapshot.ithome.posts : [];
   }
 
 function normalizeJuejinUrl(url) {
@@ -595,16 +696,22 @@ function normalizeJuejinUrl(url) {
   const habrPublished = habrLive ? habrLive.length : Number(prevHabr?.published || 0);
   const cnblogsComments = cnblogsList.reduce((s, x) => s + Number(x.comments || 0), 0);
 
-  const ithomeList = ithomeLive;
-  const ithomeViews = ithomeList.reduce((s, x) => s + Number(x.views || 0), 0);
-  const ithomeLikes = ithomeList.reduce((s, x) => s + Number(x.likes || 0), 0);
+  const totalPosts = queueItems.length;
+  const ithomeResolved = resolveIthomePlatform({
+    livePosts: ithomeRawLive,
+    snapshotIthome: snapshot.ithome,
+    queuePath: ITHOME_QUEUE_PATH,
+    totalPosts,
+  });
+  const ithomeSource = ithomeResolved.source;
+  const ithomeViews = ithomeResolved.views;
+  const ithomeLikes = ithomeResolved.likes;
 
   const ga4Views = Number(snapshot.ga4?.pageViews || 0);
   const gscImpressions = Number(snapshot.gsc?.totalImpressions || 0);
   const gscClicks = Number(snapshot.gsc?.totalClicks || 0);
   const gscIndexed = snapshot.gsc?.indexedPages ?? idxLog?.gscIndexed ?? prevOutput?.overview?.gscIndexed ?? 0;
 
-  const totalPosts = queueItems.length;
   const zhihuDone = queueItems.filter(i => i.status === 'done' || Boolean(i.zhihu_url)).length;
   const juejinDone = queueItems.filter(i => i.status === 'done' || Boolean(i.juejin_url)).length;
   const prevZhihuPublished = Number((prevOutput.platforms || []).find(p => p.id === 'zhihu')?.published || 0);
@@ -764,28 +871,7 @@ function normalizeJuejinUrl(url) {
       latestLabel: habrPublished > 0 ? '最新文章 ↗' : '审核进度 ↗',
       highlight: habrPublished > 0 ? '俄语核心技术社区已获正式作者权限' : '100% 原创俄语教程已提交 Habr Sandbox #320162 审核',
     },
-    {
-      id: 'ithome',
-      name: 'iT邦幫忙',
-      lang: '繁體中文',
-      published: ithomeList.length,
-      total: totalPosts,
-      views: ithomeViews > 0 ? ithomeViews : null,
-      viewsSupported: ithomeViews > 0,
-      impressions: null,
-      likes: ithomeLikes,
-      collects: 0,
-      comments: 0,
-      collectRate: 0,
-      schedule: ithomeList.length > 0
-        ? (ithomeSource === 'public' ? '每日 2 篇独立队列（公开页实采）' : '每日 2 篇独立队列（自动同步实采）')
-        : '待完成 3 项新手任务解锁發文',
-      statusNote: ithomeList.length === 0 ? (snapshot.ithome?.statusNote || '首两篇繁中草稿已就绪，完成新手任务即可发布') : '',
-      latestTitle: ithomeList[0]?.title || '',
-      latestUrl: ithomeList[0]?.url || 'https://ithelp.ithome.com.tw/users/20185431/articles',
-      latestLabel: ithomeList.length > 0 ? '最新文章 ↗' : '个人主页 ↗',
-      highlight: ithomeList.length > 0 ? '台湾技术社区繁中外链入口' : '账号 hippo0913 已激活，待完成新手任务后一键发表',
-    },
+    ithomeResolved.platform,
   ];
 
   const totalPublishedAcrossPlatforms = platforms.reduce((s, p) => s + p.published, 0);
@@ -1128,7 +1214,10 @@ function countLocalizedMarkdownPages() {
   console.log(`[stats] Generated ${path.relative(REPO_ROOT, OUT_PATH)} — views=${totalAllViews}, impressions=${totalAllImpressions}, interactions=${totalAllInteractions}, rankedArticles=${output.articles.length}, platformsSynced=${totalPublishedAcrossPlatforms}, githubStars=${githubStats.totals.stars}, githubViews14d=${githubStats.totals.views14d}, historyDays=${history.length}`);
 }
 
-main().catch(err => {
-  console.error('[stats] Error:', err);
-  process.exit(1);
-});
+const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (IS_MAIN) {
+  main().catch(err => {
+    console.error('[stats] Error:', err);
+    process.exit(1);
+  });
+}

@@ -238,16 +238,17 @@ export function parseIthomeArticlesHtml(html) {
   return items.length > 0 ? items : null;
 }
 
-export async function fetchVelogPostsSafe(username) {
+export async function fetchVelogPostsSafe(username, fetchImpl = fetch) {
   const all = [];
+  const seenIds = new Set();
   let cursor = null;
   try {
-    for (let page = 0; page < 10; page += 1) {
+    for (let page = 0; page < 50; page += 1) {
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 9000);
       let posts;
       try {
-        const res = await fetch('https://v2.velog.io/graphql', {
+        const res = await fetchImpl('https://v2.velog.io/graphql', {
           method: 'POST',
           signal: controller.signal,
           headers: {
@@ -266,7 +267,20 @@ export async function fetchVelogPostsSafe(username) {
         clearTimeout(timer);
       }
       if (!Array.isArray(posts)) return page > 0 ? all : null;
+      if (posts.length === 0) break;
+
+      const lastId = posts[posts.length - 1]?.id != null ? String(posts[posts.length - 1].id).trim() : '';
+      let sawDuplicateId = false;
+      let added = 0;
       for (const a of posts) {
+        const id = a?.id != null ? String(a.id).trim() : '';
+        if (id) {
+          if (seenIds.has(id)) {
+            sawDuplicateId = true;
+            continue;
+          }
+          seenIds.add(id);
+        }
         all.push({
           title: String(a.title || '').trim(),
           url: `https://velog.io/@${username}/${encodeURIComponent(a.url_slug || '')}`,
@@ -274,9 +288,10 @@ export async function fetchVelogPostsSafe(username) {
           likes: Number(a.likes || 0),
           comments: Number(a.comments_count || 0),
         });
+        added += 1;
       }
-      if (posts.length < 100 || !posts[posts.length - 1]?.id) break;
-      cursor = posts[posts.length - 1].id;
+      if (added === 0 || sawDuplicateId || !lastId || lastId === cursor) break;
+      cursor = lastId;
     }
     return all;
   } catch (_) {
