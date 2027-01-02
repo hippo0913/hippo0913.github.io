@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02 17:06 CST",
+  "updatedAt": "2027-01-02 19:32 CST",
   "capturedAt": "2027-01-01T23:13:43+08:00",
   "periodLabel": "2026-12-04 ~ 2026-12-31",
   "overview": {
@@ -975,6 +975,285 @@
         "engagementRate": "100%",
         "avgDuration": "2分39秒",
         "events": 9
+      }
+    ],
+    "channelsMerged": [
+      {
+        "platform": "direct",
+        "channel": "直接访问 / 书签",
+        "category": "direct",
+        "sessions": 419,
+        "engagedSessions": 124,
+        "engagementRatePct": 29.6,
+        "engagementRate": "29.6%",
+        "avgDurationSec": 52,
+        "avgDuration": "52秒",
+        "events": 1797,
+        "sources": [
+          "(direct) / (none)"
+        ],
+        "sourceCount": 1
+      },
+      {
+        "platform": "ithome",
+        "channel": "iT邦幫忙引流",
+        "category": "referral",
+        "sessions": 120,
+        "engagedSessions": 71,
+        "engagementRatePct": 59.2,
+        "engagementRate": "59.2%",
+        "avgDurationSec": 400,
+        "avgDuration": "6分40秒",
+        "events": 700,
+        "sources": [
+          "ithelp.ithome.com.tw / referral",
+          "ithome / syndication"
+        ],
+        "sourceCount": 2
+      },
+      {
+        "platform": "baidu",
+        "channel": "百度搜索",
+        "category": "organic",
+        "sessions": 58,
+        "engagedSessions": 4,
+        "engagementRatePct": 6.9,
+        "engagementRate": "6.9%",
+        "avgDurationSec": 6,
+        "avgDuration": "6秒",
+        "events": 234,
+        "sources": [
+          "baidu / organic"
+        ],
+        "sourceCount": 1
+      },
+      {
+        "platform": "cnblogs",
+        "channel": "博客园引流",
+        "category": "referral",
+        "sessions": 47,
+        "engagedSessions": 2,
+        "engagementRatePct": 4.3,
+        "engagementRate": "4.3%",
+        "avgDurationSec": 6,
+        "avgDuration": "6秒",
+        "events": 187,
+        "sources": [
+          "cnblogs / syndication"
+        ],
+        "sourceCount": 1
+      },
+      {
+        "platform": "zhihu",
+        "channel": "知乎引流",
+        "category": "referral",
+        "sessions": 41,
+        "engagedSessions": 24,
+        "engagementRatePct": 58.5,
+        "engagementRate": "58.5%",
+        "avgDurationSec": 333,
+        "avgDuration": "5分33秒",
+        "events": 259,
+        "sources": [
+          "link.zhihu.com / referral",
+          "zhihu / syndication",
+          "zhihu.com / referral"
+        ],
+        "sourceCount": 3
+      },
+      {
+        "platform": "juejin",
+        "channel": "掘金引流",
+        "category": "referral",
+        "sessions": 24,
+        "engagedSessions": 14,
+        "engagementRatePct": 58.3,
+        "engagementRate": "58.3%",
+        "avgDurationSec": 292,
+        "avgDuration": "4分52秒",
+        "events": 174,
+        "sources": [
+          "link.juejin.cn / referral",
+          "juejin / syndication"
+        ],
+        "sourceCount": 2
+      },
+      {
+        "platform": "qiita",
+        "channel": "Qiita 引流",
+        "category": "referral",
+        "sessions": 19,
+        "engagedSessions": 14,
+        "engagementRatePct": 73.7,
+        "engagementRate": "73.7%",
+        "avgDurationSec": 261,
+        "avgDuration": "4分21秒",
+        "events": 141,
+        "sources": [
+          "qiita.com / referral",
+          "qiita / syndication"
+        ],
+        "sourceCount": 2
+      },
+      {
+        "platform": "bing",
+        "channel": "Bing 自然搜索",
+        "category": "organic",
+        "sessions": 7,
+        "engagedSessions": 4,
+        "engagementRatePct": 57.1,
+        "engagementRate": "57.1%",
+        "avgDurationSec": 1612,
+        "avgDuration": "26分52秒",
+        "events": 30,
+        "sources": [
+          "bing / organic"
+        ],
+        "sourceCount": 1
+      },
+      {
+        "platform": "google",
+        "channel": "Google 自然搜索",
+        "category": "organic",
+        "sessions": 6,
+        "engagedSessions": 3,
+        "engagementRatePct": 50,
+        "engagementRate": "50%",
+        "avgDurationSec": 30,
+        "avgDuration": "30秒",
+        "events": 20,
+        "sources": [
+          "google / organic"
+        ],
+        "sourceCount": 1
+      },
+      {
+        "platform": "other",
+        "channel": "(not set)",
+        "category": "other",
+        "sessions": 5,
+        "engagedSessions": 0,
+        "engagementRatePct": 0,
+        "engagementRate": "0%",
+        "avgDurationSec": 50,
+        "avgDuration": "50秒",
+        "events": 14,
+        "sources": [
+          "(not set)"
+        ],
+        "sourceCount": 1
+      },
+      {
+        "platform": "duckduckgo",
+        "channel": "DuckDuckGo 搜索",
+        "category": "organic",
+        "sessions": 4,
+        "engagedSessions": 1,
+        "engagementRatePct": 25,
+        "engagementRate": "25%",
+        "avgDurationSec": 41,
+        "avgDuration": "41秒",
+        "events": 16,
+        "sources": [
+          "duckduckgo / organic"
+        ],
+        "sourceCount": 1
+      },
+      {
+        "platform": "other",
+        "channel": "cn.bing.com 外链引流",
+        "category": "referral",
+        "sessions": 2,
+        "engagedSessions": 2,
+        "engagementRatePct": 100,
+        "engagementRate": "100%",
+        "avgDurationSec": 657,
+        "avgDuration": "10分57秒",
+        "events": 18,
+        "sources": [
+          "cn.bing.com / referral"
+        ],
+        "sourceCount": 1
+      },
+      {
+        "platform": "github",
+        "channel": "GitHub 引流",
+        "category": "referral",
+        "sessions": 2,
+        "engagedSessions": 0,
+        "engagementRatePct": 0,
+        "engagementRate": "0%",
+        "avgDurationSec": 4,
+        "avgDuration": "4秒",
+        "events": 11,
+        "sources": [
+          "github.com / referral"
+        ],
+        "sourceCount": 1
+      },
+      {
+        "platform": "other",
+        "channel": "l.meta.ai 外链引流",
+        "category": "referral",
+        "sessions": 1,
+        "engagedSessions": 1,
+        "engagementRatePct": 100,
+        "engagementRate": "100%",
+        "avgDurationSec": 298,
+        "avgDuration": "4分58秒",
+        "events": 7,
+        "sources": [
+          "l.meta.ai / referral"
+        ],
+        "sourceCount": 1
+      },
+      {
+        "platform": "devto",
+        "channel": "Dev.to 引流",
+        "category": "referral",
+        "sessions": 1,
+        "engagedSessions": 1,
+        "engagementRatePct": 100,
+        "engagementRate": "100%",
+        "avgDurationSec": 297,
+        "avgDuration": "4分57秒",
+        "events": 9,
+        "sources": [
+          "devto / syndication"
+        ],
+        "sourceCount": 1
+      },
+      {
+        "platform": "other",
+        "channel": "n.dingtalk.com 外链引流",
+        "category": "referral",
+        "sessions": 1,
+        "engagedSessions": 1,
+        "engagementRatePct": 100,
+        "engagementRate": "100%",
+        "avgDurationSec": 135,
+        "avgDuration": "2分15秒",
+        "events": 9,
+        "sources": [
+          "n.dingtalk.com / referral"
+        ],
+        "sourceCount": 1
+      },
+      {
+        "platform": "other",
+        "channel": "aocr.org 外链引流",
+        "category": "referral",
+        "sessions": 1,
+        "engagedSessions": 0,
+        "engagementRatePct": 0,
+        "engagementRate": "0%",
+        "avgDurationSec": 0,
+        "avgDuration": "0秒",
+        "events": 3,
+        "sources": [
+          "aocr.org / referral"
+        ],
+        "sourceCount": 1
       }
     ],
     "pagesHuman": [
@@ -2180,6 +2459,9 @@
       }
     ],
     "events": {
+      "github_cta_click": 0,
+      "rss_click": 0,
+      "newsletter_subscribe": 0,
       "code_copy": 1,
       "read_depth": 554,
       "read_depth_50": 0,
@@ -2956,6 +3238,40 @@
       }
     ]
   },
+  "gscAnomaly": {
+    "detected": true,
+    "severity": "critical",
+    "triggers": [
+      "low_streak"
+    ],
+    "recentDays": 3,
+    "baselineDays": 14,
+    "recentRange": "2026-12-28 ~ 2026-12-30",
+    "baselineRange": "2026-12-14 ~ 2026-12-27",
+    "recentAvgImpressions": 0,
+    "baselineAvgImpressions": 2.1,
+    "recentTotalImpressions": 0,
+    "baselineTotalImpressions": 30,
+    "dropPct": 100,
+    "recentDailyImpressions": [
+      {
+        "date": "2026-12-28",
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-29",
+        "impressions": 0,
+        "clicks": 0
+      },
+      {
+        "date": "2026-12-30",
+        "impressions": 0,
+        "clicks": 0
+      }
+    ],
+    "summary": "近 3 天（2026-12-28 至 2026-12-30）曝光连续 ≤ 5（日均 0，前 14 天日均 2.1）"
+  },
   "searchEngines": {
     "google": {
       "id": "google",
@@ -2963,6 +3279,9 @@
       "status": "connected",
       "statusLabel": "已接入站长",
       "indexedPages": 669,
+      "indexedPagesUpdatedAt": null,
+      "indexedPagesReused": false,
+      "indexedPagesSource": "sitemaps_api",
       "impressions": 1109,
       "clicks": 9,
       "ctr": 0.8,
@@ -3491,20 +3810,20 @@
     }
   ],
   "github": {
-    "updatedAt": "2027-01-02 17:06 CST",
+    "updatedAt": "2027-01-02 19:32 CST",
     "totals": {
       "repos": 4,
       "kitRepos": 3,
       "stars": 0,
       "forks": 0,
-      "views14d": 30,
+      "views14d": 33,
       "uniqueVisitors14d": 16,
-      "kitViews14d": 30,
+      "kitViews14d": 33,
       "kitUniqueVisitors14d": 16,
-      "clones14d": 793,
-      "uniqueCloners14d": 227,
-      "kitClones14d": 83,
-      "kitUniqueCloners14d": 66
+      "clones14d": 844,
+      "uniqueCloners14d": 234,
+      "kitClones14d": 80,
+      "kitUniqueCloners14d": 64
     },
     "repos": [
       {
@@ -3520,8 +3839,8 @@
         "openIssues": 0,
         "views14d": 0,
         "uniqueVisitors14d": 0,
-        "clones14d": 710,
-        "uniqueCloners14d": 161,
+        "clones14d": 764,
+        "uniqueCloners14d": 170,
         "isBlogSite": true,
         "pushedAt": "2027-01-02",
         "trafficAvailable": true
@@ -3558,8 +3877,8 @@
         "openIssues": 0,
         "views14d": 6,
         "uniqueVisitors14d": 4,
-        "clones14d": 13,
-        "uniqueCloners14d": 12,
+        "clones14d": 11,
+        "uniqueCloners14d": 11,
         "isBlogSite": false,
         "pushedAt": "2026-12-17",
         "trafficAvailable": true
@@ -3575,10 +3894,10 @@
         "stars": 0,
         "forks": 0,
         "openIssues": 0,
-        "views14d": 11,
+        "views14d": 14,
         "uniqueVisitors14d": 5,
-        "clones14d": 49,
-        "uniqueCloners14d": 34,
+        "clones14d": 48,
+        "uniqueCloners14d": 33,
         "isBlogSite": false,
         "pushedAt": "2026-12-23",
         "trafficAvailable": true
@@ -3640,6 +3959,8 @@
     "ithomeCapturedAt": "2026-12-16T10:38:06+08:00",
     "baiduCapturedAt": "2026-12-16T10:38:06+08:00",
     "naverCapturedAt": null,
+    "gscIndexedPagesUpdatedAt": null,
+    "gscIndexedPagesReused": false,
     "cloudSources": {
       "cnblogs": "2027-01-02T13:29:24+08:00",
       "bing": "2027-01-01T23:13:43+08:00",
