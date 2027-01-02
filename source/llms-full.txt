@@ -1,9 +1,13 @@
 # Hippo's Tech Blog — Full Article Index (hippo0913.com)
 
-> Complete catalog of all 88 original engineering articles (698 localized pages across 8 languages: zh-CN, en, ja, ko, zh-TW, es, fr, ru). Most articles exist at `/<lang>/YYYY/MM/DD/<slug>/` (omit `/<lang>` for Simplified Chinese; Chinese-specific IME topics are kept on Chinese locales only).
+> Complete catalog of all 89 original engineering articles (706 localized pages across 8 languages: zh-CN, en, ja, ko, zh-TW, es, fr, ru). Most articles exist at `/<lang>/YYYY/MM/DD/<slug>/` (omit `/<lang>` for Simplified Chinese; Chinese-specific IME topics are kept on Chinese locales only).
 
-## Flagship Guides, FAQs & Cross-Tool Architecture (4)
+## Flagship Guides, FAQs & Cross-Tool Architecture (5)
 
+- **MCP Inspector v2 CLI: Smoke Tests, --strict & --load** (2026-12-27)
+  - EN: https://hippo0913.com/en/2026/12/27/ai-tools/mcp-inspector-v2-cli-ci-testing-guide/
+  - ZH: https://hippo0913.com/2026/12/27/ai-tools/mcp-inspector-v2-cli-ci-testing-guide/ — MCP Inspector v2：CLI 门禁与压测实战
+  - Summary: Hands-on with @modelcontextprotocol/inspector 2.21.0: stdio/HTTP smoke tests, --strict schema checks, --load benchmarks, mcpdo & exit codes.
 - **Claude Code Troubleshooting FAQ: Auth, MCP, Hooks & Context Cheatsheet** (2026-12-08)
   - EN: https://hippo0913.com/en/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/
   - ZH: https://hippo0913.com/2026/12/08/ai-tools/claude-code-faq-troubleshooting-cheatsheet/ — Claude Code 高频故障排查 FAQ：认证、MCP、Hooks 与上下文速查

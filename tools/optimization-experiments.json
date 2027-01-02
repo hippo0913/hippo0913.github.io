@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14T14:15:00+08:00",
+  "updatedAt": "2026-12-27T23:35:00+08:00",
   "schedule": {
     "cron": "每周日 23:10",
     "cooldownDays": 21,
@@ -8,6 +8,20 @@
     "maxNewPostsPerWeek": 1
   },
   "weeklyRuns": [
+    {
+      "id": "run-2026-12-27",
+      "date": "2026-12-27",
+      "label": "12 月第 4 周（冷静期巡检 + 轨道 B 实测新文 8 语种）",
+      "status": "ok",
+      "gatesPassed": true,
+      "optimizedIds": [],
+      "reviewedIds": [],
+      "newPostIds": [
+        "post-20261227-mcp-inspector-v2"
+      ],
+      "newPostNote": "轨道 A：16 篇历史实验仍在 21 天观察期内（最早 2026-12-30 解封 11 篇），按宁缺毋滥规则跳过存量精调；轨道 B：围绕 2026-12-26 发布的 @modelcontextprotocol/inspector@2.21.0（v1 将于 2027-01-01 EOL）完成本机双传输与压测实测，独立审稿 96/100（0 blocker）放行并补齐 8 语种译文。",
+      "issues": []
+    },
     {
       "id": "run-2026-12-14-w4",
       "date": "2026-12-14",
@@ -578,6 +592,19 @@
     }
   ],
   "autoPosts": [
+    {
+      "id": "post-20261227-mcp-inspector-v2",
+      "slug": "mcp-inspector-v2-cli-ci-testing-guide",
+      "title": "MCP Inspector v2：CLI 门禁与压测实战",
+      "url": "https://hippo0913.com/2026/12/27/ai-tools/mcp-inspector-v2-cli-ci-testing-guide/",
+      "date": "2026-12-27",
+      "publishedAt": "2026-12-27T23:25:00+08:00",
+      "topic": "MCP Inspector v2.21.0 CLI 冒烟、--strict 契约门禁、--load 并发压测与 mcpdo 连接复用",
+      "localesSynced": 8,
+      "reviewScore": 96,
+      "humanSummary": "基于 Ubuntu + Node v22.24.0 本机实测 @modelcontextprotocol/inspector@2.21.0（v1 将于 2027-01-01 EOL），覆盖 stdio/Streamable HTTP 冒烟、--strict Schema 可移植性门禁、--load 延迟压测与回归基线、CI 退出码速查及 mcpdo 守护进程 4 项实测边界，并同步完成全 8 语种译文",
+      "humanReason": "紧扣 2026-12-26 刚发布的 MCP Inspector v2.21.0 与 v1 停服窗口，填补站内 MCP 服务端自动化测试与压测空白，全篇命令、退出码与延迟指标均由本机实测核验。"
+    },
     {
       "id": "post-20261209-vim9-faq",
       "date": "2026-12-09",
