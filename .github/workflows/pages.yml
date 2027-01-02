@@ -6,7 +6,12 @@ on:
       - master
     paths-ignore:
       - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'PROGRESS.md'
       - 'README*.md'
+      - '.gitignore'
+      - '.evolve/**'
+      - 'republish/**'
       - 'tests/**'
       - '.githooks/**'
       - '.github/workflows/sync-*.yml'
@@ -30,6 +35,7 @@ on:
       - 'tools/pre-commit-check.mjs'
       - 'tools/sync-*.mjs'
       - 'tools/lib/**'
+      - 'tools/comment-feedback-queue.json'
       - 'tools/optimization-experiments.json'
       - 'tools/analytics-snapshot.json'
       - 'tools/analytics-history.json'
