@@ -22,8 +22,21 @@ import { fileURLToPath } from 'url';
 import {
   LOCALE_META,
   SERIES_PILLARS,
+  SITE_ORIGIN,
 } from './lib/locales.mjs';
 import { loadSecretFromEnvOrFile } from './lib/post-adapter.mjs';
+import {
+  DEFAULT_STALE_DAYS,
+  parsePostDate,
+  parsePostMarkdown,
+  scanPostsDirectory,
+  walkMarkdownSafe,
+} from './lib/content-freshness.mjs';
+import {
+  deriveCanonicalUrl,
+  generateSocialSnippets,
+  normalizePostRelPath,
+} from './lib/social-snippets.mjs';
 import {
   buildDeltaBlock,
   buildOpportunityAdvice,
@@ -57,7 +70,10 @@ const DEFAULT_ITHOME_PROFILE_URL = 'https://ithelp.ithome.com.tw/users/20185431/
 const SNAPSHOT_PATH = path.join(REPO_ROOT, 'tools', 'analytics-snapshot.json');
 const HISTORY_PATH = path.join(REPO_ROOT, 'tools', 'analytics-history.json');
 const LOGS_DIR = path.join(REPO_ROOT, 'republish', 'automation', 'logs');
+const POSTS_DIR = path.join(REPO_ROOT, 'source', '_posts');
 const OUT_PATH = path.join(REPO_ROOT, 'source', 'stats', 'data.json');
+export const CONTENT_HEALTH_TOP_LIMIT = 15;
+export const SOCIAL_SNIPPETS_LIMIT = 8;
 
 function readLatestIndexingLog() {
   if (!fs.existsSync(LOGS_DIR)) return null;
@@ -554,14 +570,311 @@ export function resolveVelogPlatform({
   };
 }
 
+function extractYmd(rawDate) {
+  const m = String(rawDate || '').trim().match(/^(\d{4}-\d{2}-\d{2})/);
+  return m ? m[1] : '';
+}
+
+function resolvePostCanonicalUrl({
+  relPath,
+  slug,
+  absPath,
+  fallbackDate,
+  articleMap,
+  siteOrigin = SITE_ORIGIN,
+}) {
+  const rec = articleMap?.get?.(slug);
+  if (rec?.blogUrl && /^https?:\/\//i.test(rec.blogUrl)) {
+    return rec.blogUrl;
+  }
+  if (absPath) {
+    try {
+      const raw = fs.readFileSync(absPath, 'utf8');
+      const { fm } = parsePostMarkdown(raw);
+      const fromPublished = deriveCanonicalUrl(fm?.date, relPath, siteOrigin);
+      if (fromPublished) return fromPublished;
+    } catch (_) {
+      // Fall through to fallbackDate
+    }
+  }
+  const fromFallback = deriveCanonicalUrl(fallbackDate, relPath, siteOrigin);
+  if (fromFallback) return fromFallback;
+  const origin = String(siteOrigin || SITE_ORIGIN).replace(/\/+$/, '');
+  const cleanRel = normalizePostRelPath(relPath).replace(/\.md$/i, '');
+  return cleanRel ? `${origin}/${cleanRel}/` : `${origin}/`;
+}
+
+/**
+ * Offline 90-day high-volatility content health scan for source/stats/data.json.
+ * Zero network I/O; outputs compact metrics + Top N stale posts without raw body or full URL lists.
+ */
+export function buildContentHealth({
+  postsDir = POSTS_DIR,
+  repoRoot = REPO_ROOT,
+  staleDays = DEFAULT_STALE_DAYS,
+  topLimit = CONTENT_HEALTH_TOP_LIMIT,
+  now = new Date(),
+  articleMap = null,
+  siteOrigin = SITE_ORIGIN,
+  logger = console,
+} = {}) {
+  const safeStaleDays =
+    Number.isFinite(Number(staleDays)) && Number(staleDays) > 0
+      ? Math.floor(Number(staleDays))
+      : DEFAULT_STALE_DAYS;
+  const safeTopLimit =
+    Number.isFinite(Number(topLimit)) && Number(topLimit) >= 0
+      ? Math.floor(Number(topLimit))
+      : CONTENT_HEALTH_TOP_LIMIT;
+
+  try {
+    const scan = scanPostsDirectory(postsDir, {
+      staleDays: safeStaleDays,
+      now,
+      repoRoot,
+    });
+
+    const sortedStale = [...(scan.stalePosts || [])].sort((a, b) => {
+      if (b.ageDays !== a.ageDays) return b.ageDays - a.ageDays;
+      const sigDiff = (b.signals?.length || 0) - (a.signals?.length || 0);
+      if (sigDiff !== 0) return sigDiff;
+      return String(a.file || '').localeCompare(String(b.file || ''));
+    });
+
+    const realPostsDir = fs.realpathSync(path.resolve(postsDir));
+    const realRepoRoot =
+      repoRoot && fs.existsSync(path.resolve(repoRoot))
+        ? fs.realpathSync(path.resolve(repoRoot))
+        : null;
+    const postsDirRelPrefix =
+      realRepoRoot && realPostsDir.startsWith(realRepoRoot + path.sep)
+        ? `${path.relative(realRepoRoot, realPostsDir).replace(/\\/g, '/')}/`
+        : '';
+
+    const topStale = sortedStale.slice(0, safeTopLimit).map(post => {
+      const rawFile = String(post.file || '').replace(/\\/g, '/');
+      const strippedFile =
+        postsDirRelPrefix && rawFile.startsWith(postsDirRelPrefix)
+          ? rawFile.slice(postsDirRelPrefix.length)
+          : rawFile;
+      const relPath = normalizePostRelPath(strippedFile);
+      const slug = path.posix.basename(relPath, '.md');
+      const absPath = relPath ? path.join(realPostsDir, relPath) : '';
+      const url = resolvePostCanonicalUrl({
+        relPath,
+        slug,
+        absPath,
+        fallbackDate: post.effectiveDate,
+        articleMap,
+        siteOrigin,
+      });
+      return {
+        slug,
+        title: String(post.title || slug),
+        url,
+        effectiveDate: post.effectiveDate || '',
+        ageDays: Number(post.ageDays || 0),
+        signals: Array.isArray(post.signals) ? [...post.signals] : [],
+      };
+    });
+
+    return {
+      totalPosts: Number(scan.summary?.totalPosts || 0),
+      staleDays: Number(scan.staleDays || safeStaleDays),
+      staleCount: Number(scan.summary?.staleHighVolatilityPosts ?? sortedStale.length),
+      uniqueExternalUrls: Number(scan.summary?.uniqueExternalUrls || 0),
+      stalePosts: topStale,
+    };
+  } catch (err) {
+    logger?.warn?.(`[stats] contentHealth offline scan failed: ${err?.message || err}`);
+    return {
+      totalPosts: 0,
+      staleDays: safeStaleDays,
+      staleCount: 0,
+      uniqueExternalUrls: 0,
+      stalePosts: [],
+    };
+  }
+}
+
+/**
+ * Offline pre-generation of 4-platform copyable social snippets for Top N popular/latest ZH posts.
+ * Zero network I/O; omits raw post body & extracted intermediates to keep data.json compact.
+ */
+export function buildSocialSnippets({
+  postsDir = POSTS_DIR,
+  rankedArticles = [],
+  articleMap = null,
+  limit = SOCIAL_SNIPPETS_LIMIT,
+  hotQuota = null,
+  siteOrigin = SITE_ORIGIN,
+  logger = console,
+} = {}) {
+  const safeLimit =
+    Number.isFinite(Number(limit)) && Number(limit) >= 0
+      ? Math.floor(Number(limit))
+      : SOCIAL_SNIPPETS_LIMIT;
+  if (safeLimit === 0) return [];
+
+  const defaultHotQuota = Math.ceil(safeLimit / 2);
+  const safeHotQuota = Math.max(
+    0,
+    Math.min(
+      safeLimit,
+      hotQuota !== null && Number.isFinite(Number(hotQuota))
+        ? Math.floor(Number(hotQuota))
+        : defaultHotQuota
+    )
+  );
+
+  try {
+    const resolvedDir = path.resolve(postsDir);
+    if (!fs.existsSync(resolvedDir) || !fs.statSync(resolvedDir).isDirectory()) {
+      logger?.warn?.(`[stats] socialSnippets skipped: posts directory not found (${postsDir})`);
+      return [];
+    }
+
+    const realRoot = fs.realpathSync(resolvedDir);
+    const files = walkMarkdownSafe(realRoot);
+    const postIndexBySlug = new Map();
+    const allIndexed = [];
+
+    for (const absPath of files) {
+      const relPath = path.relative(realRoot, absPath).replace(/\\/g, '/');
+      const slug = path.posix.basename(relPath, '.md');
+      if (!slug || postIndexBySlug.has(slug)) continue;
+
+      let fm = {};
+      try {
+        const raw = fs.readFileSync(absPath, 'utf8');
+        fm = parsePostMarkdown(raw).fm || {};
+      } catch (err) {
+        logger?.warn?.(`[stats] socialSnippets skipped unreadable post ${relPath}: ${err?.message || err}`);
+        continue;
+      }
+
+      const published = parsePostDate(fm.date);
+      const updated = parsePostDate(fm.updated);
+      const sortTs = published ? published.getTime() : (updated ? updated.getTime() : 0);
+      const entry = {
+        slug,
+        relPath,
+        absPath,
+        dateYmd: extractYmd(fm.date) || extractYmd(fm.updated),
+        sortTs,
+      };
+      postIndexBySlug.set(slug, entry);
+      allIndexed.push(entry);
+    }
+
+    const hotCandidates = [];
+    const seenHot = new Set();
+    for (const article of Array.isArray(rankedArticles) ? rankedArticles : []) {
+      const slug = String(article?.slug || '').trim();
+      if (!slug || seenHot.has(slug)) continue;
+      const entry = postIndexBySlug.get(slug);
+      if (!entry) continue;
+      seenHot.add(slug);
+      hotCandidates.push(entry);
+    }
+
+    const latestCandidates = [...allIndexed].sort((a, b) => {
+      if (b.sortTs !== a.sortTs) return b.sortTs - a.sortTs;
+      return a.relPath.localeCompare(b.relPath);
+    });
+
+    const attempted = new Set();
+    const results = [];
+    const origin = String(siteOrigin || SITE_ORIGIN).replace(/\/+$/, '');
+
+    const tryGenerate = (entry, reason) => {
+      attempted.add(entry.slug);
+      try {
+        const raw = fs.readFileSync(entry.absPath, 'utf8');
+        const bundle = generateSocialSnippets(raw, { relPath: entry.relPath, siteOrigin });
+        if (!bundle?.validation?.ok) {
+          logger?.warn?.(
+            `[stats] socialSnippets validation failed for ${entry.relPath}: ${(bundle?.validation?.errors || []).join('; ')}`
+          );
+          return null;
+        }
+        const url =
+          bundle.meta.canonicalUrl ||
+          articleMap?.get?.(entry.slug)?.blogUrl ||
+          `${origin}/${entry.relPath.replace(/\.md$/i, '')}/`;
+        return {
+          slug: bundle.meta.slug,
+          title: bundle.meta.title,
+          url,
+          date: entry.dateYmd || '',
+          reason,
+          xiaohongshu: bundle.drafts.xiaohongshu.markdown.trim(),
+          xThread: bundle.drafts.x.markdown.trim(),
+          reddit: bundle.drafts.reddit.markdown.trim(),
+          zhihu: bundle.drafts.zhihu.markdown.trim(),
+        };
+      } catch (err) {
+        logger?.warn?.(`[stats] socialSnippets generation failed for ${entry.relPath}: ${err?.message || err}`);
+        return null;
+      }
+    };
+
+    // Phase 1: Popular articles (up to safeHotQuota)
+    let popularCount = 0;
+    for (const entry of hotCandidates) {
+      if (popularCount >= safeHotQuota || results.length >= safeLimit) break;
+      if (attempted.has(entry.slug)) continue;
+      const snippet = tryGenerate(entry, 'popular');
+      if (snippet) {
+        results.push(snippet);
+        popularCount += 1;
+      }
+    }
+
+    // Phase 2: Fill remaining slots with newest ZH posts (deduplicated)
+    for (const entry of latestCandidates) {
+      if (results.length >= safeLimit) break;
+      if (attempted.has(entry.slug)) continue;
+      const snippet = tryGenerate(entry, 'latest');
+      if (snippet) {
+        results.push(snippet);
+      }
+    }
+
+    return results;
+  } catch (err) {
+    logger?.warn?.(`[stats] socialSnippets offline generation failed: ${err?.message || err}`);
+    return [];
+  }
+}
+
+function resolveOutPathFromArgv(argv = process.argv.slice(2)) {
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === '--out') {
+      const val = argv[i + 1];
+      if (!val || val.startsWith('-')) {
+        throw new Error('Missing value for --out');
+      }
+      return path.resolve(val);
+    }
+    if (argv[i].startsWith('--out=')) {
+      const val = argv[i].slice('--out='.length);
+      if (!val) throw new Error('Missing value for --out=');
+      return path.resolve(val);
+    }
+  }
+  return OUT_PATH;
+}
+
 async function main() {
   const offline = process.argv.includes('--offline');
   const noHistory = process.argv.includes('--no-history');
+  const outPath = resolveOutPathFromArgv(process.argv.slice(2));
   const snapshot = fs.existsSync(SNAPSHOT_PATH)
     ? JSON.parse(fs.readFileSync(SNAPSHOT_PATH, 'utf8'))
     : {};
-  const prevOutput = fs.existsSync(OUT_PATH)
-    ? (() => { try { return JSON.parse(fs.readFileSync(OUT_PATH, 'utf8')); } catch (_) { return {}; } })()
+  const prevOutput = fs.existsSync(outPath)
+    ? (() => { try { return JSON.parse(fs.readFileSync(outPath, 'utf8')); } catch (_) { return {}; } })()
     : {};
   const { items: queueItems, fromQueueFile } = loadQueueItems(prevOutput, snapshot);
   const idxLog = readLatestIndexingLog();
@@ -1395,6 +1708,22 @@ function countLocalizedMarkdownPages() {
     cloudSources: snapshot.cloudSources || {},
   };
 
+  const contentHealth = buildContentHealth({
+    postsDir: POSTS_DIR,
+    repoRoot: REPO_ROOT,
+    staleDays: DEFAULT_STALE_DAYS,
+    topLimit: CONTENT_HEALTH_TOP_LIMIT,
+    now,
+    articleMap,
+  });
+
+  const socialSnippets = buildSocialSnippets({
+    postsDir: POSTS_DIR,
+    rankedArticles,
+    articleMap,
+    limit: SOCIAL_SNIPPETS_LIMIT,
+  });
+
   const output = {
     updatedAt: nowCst,
     capturedAt: snapshot.capturedAt || nowCst,
@@ -1474,13 +1803,15 @@ function countLocalizedMarkdownPages() {
       habrSandboxUrl: snapshot.habr?.sandboxUrl || 'https://habr.com/ru/sandbox/320162/',
     },
     freshness,
+    contentHealth,
+    socialSnippets,
     articles: rankedArticles,
     ops: opsLedger,
   };
 
-  fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
-  fs.writeFileSync(OUT_PATH, JSON.stringify(output, null, 2) + '\n', 'utf8');
-  console.log(`[stats] Generated ${path.relative(REPO_ROOT, OUT_PATH)} — views=${totalAllViews}, impressions=${totalAllImpressions}, interactions=${totalAllInteractions}, rankedArticles=${output.articles.length}, platformsSynced=${totalPublishedAcrossPlatforms}, githubStars=${githubStats.totals.stars}, githubViews14d=${githubStats.totals.views14d}, historyDays=${history.length}`);
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, JSON.stringify(output, null, 2) + '\n', 'utf8');
+  console.log(`[stats] Generated ${path.relative(REPO_ROOT, outPath)} — views=${totalAllViews}, impressions=${totalAllImpressions}, interactions=${totalAllInteractions}, rankedArticles=${output.articles.length}, platformsSynced=${totalPublishedAcrossPlatforms}, githubStars=${githubStats.totals.stars}, githubViews14d=${githubStats.totals.views14d}, historyDays=${history.length}, stalePosts=${contentHealth.staleCount}/${contentHealth.totalPosts}, socialSnippets=${socialSnippets.length}`);
 }
 
 const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
