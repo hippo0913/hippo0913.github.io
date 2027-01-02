@@ -8,6 +8,7 @@ import {
   isNonFastForwardPushError,
   pullStatsFromBranch,
   pushStatsToBranch,
+  STATS_FILES,
   validateStatsPayloads,
 } from '../tools/lib/stats-branch.mjs';
 
@@ -329,5 +330,91 @@ test('pushStatsToBranch skips redundant commit when re-fetch after conflict sees
     assert.equal(Number(fs.readFileSync(counterFile, 'utf8').trim()), 1);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('stats-branch syncs optional tools/content-freshness-snapshot.json when present without altering master or failing when absent', () => {
+  const entry = STATS_FILES.find((f) => f.localRelPath === 'tools/content-freshness-snapshot.json');
+  assert.ok(entry, 'expected tools/content-freshness-snapshot.json in STATS_FILES');
+  assert.equal(entry.branchPath, 'content-freshness-snapshot.json');
+  assert.equal(entry.required, false);
+
+  const { root, bare, work } = makeTempGitPair();
+  try {
+    const masterBefore = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: work, encoding: 'utf8' }).trim();
+    writeSampleStats(work, 3100);
+
+    // 1. Without optional snapshot: pushes 3 required files cleanly
+    const pushWithout = pushStatsToBranch(work, { message: 'without freshness snapshot' });
+    assert.equal(pushWithout.pushed, true);
+    assert.equal(pushWithout.files.length, 3);
+    assert.equal(pushWithout.files.includes('content-freshness-snapshot.json'), false);
+
+    // 2. With valid optional snapshot: pushes all 4 files without touching master
+    const freshnessSnapPath = path.join(work, 'tools/content-freshness-snapshot.json');
+    const sampleFreshnessSnap = {
+      checkedAt: '2027-01-02T04:00:00.000Z',
+      summary: { total: 12, ok: 10, broken: 1, blocked: 1, warn: 0 },
+      broken: [
+        {
+          url: 'https://dead.real-domain.org/404',
+          status: 404,
+          error: 'http_404',
+          sources: ['source/_posts/demo.md:8'],
+        },
+      ],
+    };
+    fs.writeFileSync(freshnessSnapPath, JSON.stringify(sampleFreshnessSnap, null, 2) + '\n', 'utf8');
+
+    const pushWith = pushStatsToBranch(work, { message: 'with freshness snapshot' });
+    assert.equal(pushWith.pushed, true);
+    assert.equal(pushWith.files.length, 4);
+    assert.equal(pushWith.files.includes('content-freshness-snapshot.json'), true);
+    assert.equal(execFileSync('git', ['rev-parse', 'HEAD'], { cwd: work, encoding: 'utf8' }).trim(), masterBefore);
+
+    // Verify master branch on bare remote does not contain content-freshness-snapshot.json
+    const masterTree = execFileSync('git', ['ls-tree', '-r', '--name-only', 'refs/heads/master'], {
+      cwd: bare,
+      encoding: 'utf8',
+    });
+    assert.equal(masterTree.includes('content-freshness-snapshot.json'), false);
+
+    // 3. Fresh clone pulls all 4 files including tools/content-freshness-snapshot.json
+    const work2 = path.join(root, 'work2');
+    execFileSync('git', ['clone', bare, work2], { stdio: 'ignore' });
+    const pulled = pullStatsFromBranch(work2);
+    assert.equal(pulled.pulled, true);
+    assert.equal(pulled.files.length, 4);
+    assert.equal(pulled.files.includes('tools/content-freshness-snapshot.json'), true);
+    const pulledSnap = JSON.parse(
+      fs.readFileSync(path.join(work2, 'tools/content-freshness-snapshot.json'), 'utf8'),
+    );
+    assert.deepEqual(pulledSnap, sampleFreshnessSnap);
+
+    // 4. Malformed optional snapshot is rejected by validateStatsPayloads before push
+    fs.writeFileSync(freshnessSnapPath, JSON.stringify({ checkedAt: 'bad' }) + '\n', 'utf8');
+    assert.throws(() => validateStatsPayloads(work), /Invalid content-freshness-snapshot\.json/);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('all STATS_FILES localRelPaths are ignored by repository .gitignore so master is never dirtied', () => {
+  const repoRoot = path.resolve(import.meta.dirname, '..');
+  const gitignorePath = path.join(repoRoot, '.gitignore');
+  const ignoredEntries = new Set(
+    fs
+      .readFileSync(gitignorePath, 'utf8')
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('#')),
+  );
+
+  for (const entry of STATS_FILES) {
+    assert.equal(
+      ignoredEntries.has(entry.localRelPath),
+      true,
+      `Expected ${entry.localRelPath} to be listed in .gitignore`,
+    );
   }
 });

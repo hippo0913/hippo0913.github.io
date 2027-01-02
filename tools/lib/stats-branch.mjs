@@ -1,6 +1,10 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import {
+  DEFAULT_FRESHNESS_SNAPSHOT_REL_PATH,
+  validateLinkCheckSnapshot,
+} from './content-freshness.mjs';
 
 export const DEFAULT_STATS_BRANCH = 'stats-data';
 export const DEFAULT_REMOTE = 'origin';
@@ -10,6 +14,11 @@ export const STATS_FILES = [
   { branchPath: 'data.json', localRelPath: 'source/stats/data.json', required: true },
   { branchPath: 'analytics-snapshot.json', localRelPath: 'tools/analytics-snapshot.json', required: true },
   { branchPath: 'analytics-history.json', localRelPath: 'tools/analytics-history.json', required: true },
+  {
+    branchPath: 'content-freshness-snapshot.json',
+    localRelPath: DEFAULT_FRESHNESS_SNAPSHOT_REL_PATH,
+    required: false,
+  },
 ];
 
 export const STATS_BRANCH_RAW_URL =
@@ -70,6 +79,12 @@ export function validateStatsPayloads(repoRoot, files = STATS_FILES) {
       }
       if (!parsed?.overview || typeof parsed.overview.totalViews !== 'number' || parsed.overview.totalViews <= 0) {
         throw new Error('Invalid overview.totalViews in source/stats/data.json');
+      }
+    }
+    if (entry.branchPath === 'content-freshness-snapshot.json') {
+      const check = validateLinkCheckSnapshot(parsed);
+      if (!check.ok) {
+        throw new Error(`Invalid content-freshness-snapshot.json in ${entry.localRelPath}: ${check.error}`);
       }
     }
     checked.push({ ...entry, absPath, raw, parsed });

@@ -10,6 +10,7 @@ import {
   buildContentHealth,
   buildSocialSnippets,
   CONTENT_HEALTH_TOP_LIMIT,
+  loadLinkCheckSnapshot,
   SOCIAL_SNIPPETS_LIMIT,
 } from '../tools/update-dashboard-data.mjs';
 
@@ -352,13 +353,18 @@ test('offline fault tolerance: missing directory, malformed posts, and symlink e
 
   // 1. Missing postsDir returns honest empty structures without throwing
   const missingDir = path.join(os.tmpdir(), `hippo-nonexistent-${Date.now()}`);
-  const emptyHealth = buildContentHealth({ postsDir: missingDir, logger });
+  const emptyHealth = buildContentHealth({
+    postsDir: missingDir,
+    repoRoot: missingDir,
+    logger,
+  });
   assert.deepEqual(emptyHealth, {
     totalPosts: 0,
     staleDays: 90,
     staleCount: 0,
     uniqueExternalUrls: 0,
     stalePosts: [],
+    linkCheck: null,
   });
   const emptySnippets = buildSocialSnippets({ postsDir: missingDir, logger });
   assert.deepEqual(emptySnippets, []);
@@ -434,6 +440,15 @@ test('update-dashboard-data CLI (--offline --no-history --out): generates data.j
     assert.ok(Array.isArray(data.contentHealth.stalePosts));
     assert.ok(data.contentHealth.stalePosts.length <= CONTENT_HEALTH_TOP_LIMIT);
     assert.ok(data.contentHealth.staleCount >= data.contentHealth.stalePosts.length);
+    assert.equal('linkCheck' in data.contentHealth, true);
+    const repoLinkSnapPath = path.join(REPO_ROOT, 'tools', 'content-freshness-snapshot.json');
+    if (!fs.existsSync(repoLinkSnapPath)) {
+      assert.equal(data.contentHealth.linkCheck, null);
+    } else if (data.contentHealth.linkCheck !== null) {
+      assert.equal(typeof data.contentHealth.linkCheck.checkedAt, 'string');
+      assert.equal(typeof data.contentHealth.linkCheck.summary.total, 'number');
+      assert.ok(Array.isArray(data.contentHealth.linkCheck.broken));
+    }
 
     for (const post of data.contentHealth.stalePosts) {
       assert.ok(post.title && typeof post.title === 'string');
@@ -469,6 +484,120 @@ test('update-dashboard-data CLI (--offline --no-history --out): generates data.j
     assert.ok(contentHealthBytes < 16 * 1024, `contentHealth too large: ${contentHealthBytes} bytes`);
     assert.ok(socialSnippetsBytes < 160 * 1024, `socialSnippets too large: ${socialSnippetsBytes} bytes`);
     assert.ok(!raw.includes('/spost/'), 'no unnormalized /spost/ URLs allowed');
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('buildContentHealth & loadLinkCheckSnapshot merge valid linkCheck snapshot and degrade safely to null with warn on bad files', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hippo-link-check-merge-'));
+  const postsDir = path.join(tmpDir, 'source', '_posts');
+  const snapPath = path.join(tmpDir, 'tools', 'content-freshness-snapshot.json');
+  fs.mkdirSync(postsDir, { recursive: true });
+  fs.writeFileSync(
+    path.join(postsDir, 'demo.md'),
+    makeRichPost({
+      title: '外链巡检合并测试',
+      date: '2026-12-20 10:00:00',
+      cli: true,
+      externalUrls: ['https://docs.anthropic.com/en/docs'],
+    }),
+    'utf8'
+  );
+
+  try {
+    // 1. Missing snapshot -> linkCheck === null without emitting a warning
+    const missingWarnings = [];
+    const noSnapHealth = buildContentHealth({
+      postsDir,
+      repoRoot: tmpDir,
+      now: new Date('2027-01-02T12:00:00+08:00'),
+      logger: { warn: (msg) => missingWarnings.push(String(msg)) },
+    });
+    assert.equal(noSnapHealth.linkCheck, null);
+    assert.equal(missingWarnings.length, 0);
+
+    // 2. Valid snapshot (including extra redundant `ok` array that must be stripped & secret query param to redact)
+    fs.mkdirSync(path.dirname(snapPath), { recursive: true });
+    fs.writeFileSync(
+      snapPath,
+      JSON.stringify(
+        {
+          checkedAt: '2027-01-02T04:00:00.000Z',
+          summary: { total: 20, ok: 17, broken: 1, blocked: 1, warn: 1 },
+          broken: [
+            {
+              url: 'https://dead.real-domain.org/404?token=leakme',
+              status: 404,
+              error: 'http_404',
+              sources: ['source/_posts/demo.md:10', 'source/_posts/demo.md:10'],
+            },
+          ],
+          ok: ['https://should-be-stripped.example.org/'],
+        },
+        null,
+        2
+      ) + '\n',
+      'utf8'
+    );
+
+    const validWarnings = [];
+    const validHealth = buildContentHealth({
+      postsDir,
+      repoRoot: tmpDir,
+      now: new Date('2027-01-02T12:00:00+08:00'),
+      logger: { warn: (msg) => validWarnings.push(String(msg)) },
+    });
+    assert.equal(validWarnings.length, 0);
+    assert.deepEqual(validHealth.linkCheck, {
+      checkedAt: '2027-01-02T04:00:00.000Z',
+      summary: { total: 20, ok: 17, broken: 1, blocked: 1, warn: 1 },
+      broken: [
+        {
+          url: 'https://dead.real-domain.org/404?token=%3Credacted%3E',
+          status: 404,
+          error: 'http_404',
+          sources: ['source/_posts/demo.md:10'],
+        },
+      ],
+    });
+    assert.equal('ok' in validHealth.linkCheck, false);
+
+    // 3. Invalid JSON -> linkCheck === null AND emits warn
+    fs.writeFileSync(snapPath, '{ broken json', 'utf8');
+    const parseWarnings = [];
+    const badJsonHealth = buildContentHealth({
+      postsDir,
+      repoRoot: tmpDir,
+      logger: { warn: (msg) => parseWarnings.push(String(msg)) },
+    });
+    assert.equal(badJsonHealth.linkCheck, null);
+    assert.ok(parseWarnings.some((w) => w.includes('Failed to parse link-check snapshot JSON')));
+
+    // 4. Schema-invalid snapshots -> null AND warn
+    const badPayloads = [
+      JSON.stringify([]),
+      JSON.stringify({ checkedAt: 'not-a-date', summary: { total: 0, ok: 0, broken: 0, blocked: 0, warn: 0 }, broken: [] }),
+      JSON.stringify({ checkedAt: '2027-01-02T04:00:00.000Z', summary: { total: -1, ok: 0, broken: 0, blocked: 0, warn: 0 }, broken: [] }),
+      JSON.stringify({ checkedAt: '2027-01-02T04:00:00.000Z', summary: { total: 1, ok: 0, broken: 1, blocked: 0, warn: 0 }, broken: 'not-array' }),
+      JSON.stringify({
+        checkedAt: '2027-01-02T04:00:00.000Z',
+        summary: { total: 1, ok: 0, broken: 1, blocked: 0, warn: 0 },
+        broken: [{ url: 'javascript:alert(1)', status: 404, error: 'xss', sources: [] }],
+      }),
+    ];
+    for (const payload of badPayloads) {
+      fs.writeFileSync(snapPath, payload, 'utf8');
+      const schemaWarnings = [];
+      const loaded = loadLinkCheckSnapshot(snapPath, {
+        logger: { warn: (msg) => schemaWarnings.push(String(msg)) },
+      });
+      assert.equal(loaded, null, `expected null for invalid payload: ${payload}`);
+      assert.ok(
+        schemaWarnings.some((w) => w.includes('Invalid link-check snapshot format')),
+        `expected warn for invalid payload: ${payload}`
+      );
+    }
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }

@@ -21,6 +21,7 @@ tmp/
 source/stats/data.json
 tools/analytics-snapshot.json
 tools/analytics-history.json
+tools/content-freshness-snapshot.json
 
 # hippo-evolve ephemeral cold logs, roles, outer artifacts, runtime ledgers & stop flag
 .evolve/runs/

@@ -14,15 +14,17 @@
  * Usage:
  *   node tools/check-content-freshness.mjs [--stale-days 90] [--check-links] [--concurrency 6]
  *                                          [--timeout-ms 10000] [--dir source/_posts]
- *                                          [--json] [--feishu] [--dry-run]
+ *                                          [--write-snapshot [path]] [--json] [--feishu] [--dry-run]
  */
 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   buildFeishuFreshnessCard,
+  buildLinkCheckSnapshot,
   checkLinksConcurrently,
   DEFAULT_CONCURRENCY,
+  DEFAULT_FRESHNESS_SNAPSHOT_REL_PATH,
   DEFAULT_STALE_DAYS,
   DEFAULT_TIMEOUT_MS,
   MAX_CONCURRENCY,
@@ -30,11 +32,13 @@ import {
   MIN_TIMEOUT_MS,
   sanitizeUrlForDisplay,
   scanPostsDirectory,
+  writeLinkCheckSnapshot,
 } from './lib/content-freshness.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const DEFAULT_POSTS_DIR = path.join(REPO_ROOT, 'source', '_posts');
+export const DEFAULT_SNAPSHOT_PATH = path.join(REPO_ROOT, DEFAULT_FRESHNESS_SNAPSHOT_REL_PATH);
 
 function parsePositiveInt(raw, flagName, min, max) {
   const s = String(raw ?? '').trim();
@@ -55,6 +59,7 @@ export function parseArgs(argv = process.argv.slice(2)) {
     concurrency: DEFAULT_CONCURRENCY,
     timeoutMs: DEFAULT_TIMEOUT_MS,
     dir: DEFAULT_POSTS_DIR,
+    writeSnapshot: null,
     json: false,
     feishu: false,
     dryRun: false,
@@ -73,6 +78,23 @@ export function parseArgs(argv = process.argv.slice(2)) {
       opts.feishu = true;
     } else if (arg === '--dry-run') {
       opts.dryRun = true;
+    } else if (arg === '--write-snapshot') {
+      const next = argv[i + 1];
+      if (next !== undefined && !next.startsWith('-')) {
+        if (!next || next.includes('\0')) {
+          throw new Error('Invalid --write-snapshot value: path must be non-empty and contain no NUL bytes');
+        }
+        opts.writeSnapshot = path.resolve(next);
+        i++;
+      } else {
+        opts.writeSnapshot = DEFAULT_SNAPSHOT_PATH;
+      }
+    } else if (arg.startsWith('--write-snapshot=')) {
+      const val = arg.slice('--write-snapshot='.length);
+      if (!val || val.includes('\0')) {
+        throw new Error('Invalid --write-snapshot value: path must be non-empty and contain no NUL bytes');
+      }
+      opts.writeSnapshot = path.resolve(val);
     } else if (arg === '--stale-days' || arg.startsWith('--stale-days=')) {
       const val = arg === '--stale-days' ? argv[++i] : arg.slice('--stale-days='.length);
       opts.staleDays = parsePositiveInt(val, '--stale-days', 1, 3650);
@@ -105,8 +127,9 @@ export function formatUsage() {
     '  --check-links       Actively probe external outbound URLs (HEAD -> GET fallback)',
     `  --concurrency <n>   Max concurrent link probes, 1-${MAX_CONCURRENCY} (default: ${DEFAULT_CONCURRENCY})`,
     `  --timeout-ms <n>    Per-request timeout in ms, ${MIN_TIMEOUT_MS}-${MAX_TIMEOUT_MS} (default: ${DEFAULT_TIMEOUT_MS})`,
-    '  --dir <path>        Directory of Markdown posts to scan (default: source/_posts)',
-    '  --json              Output structured JSON report',
+    '  --dir <path>             Directory of Markdown posts to scan (default: source/_posts)',
+    `  --write-snapshot [path]  With --check-links, write lightweight JSON snapshot (default: ${DEFAULT_FRESHNESS_SNAPSHOT_REL_PATH})`,
+    '  --json                   Output structured JSON report',
     '  --feishu            Send summary card via tools/feishu-common.mjs',
     '  --dry-run           With --feishu, preview card without sending network request',
     '  -h, --help          Show this help message',
@@ -253,6 +276,28 @@ export async function runFreshnessCheck(options = {}) {
     linkCheck,
   };
 
+  const snapshotTarget =
+    options.writeSnapshot === true
+      ? path.join(repoRoot, DEFAULT_FRESHNESS_SNAPSHOT_REL_PATH)
+      : typeof options.writeSnapshot === 'string' && options.writeSnapshot.trim()
+        ? path.resolve(options.writeSnapshot)
+        : null;
+
+  let snapshot = null;
+  let snapshotPath = null;
+  if (snapshotTarget) {
+    if (options.checkLinks) {
+      snapshot = buildLinkCheckSnapshot(linkCheck, {
+        checkedAt: scan.scannedAt,
+      });
+      snapshotPath = writeLinkCheckSnapshot(snapshot, snapshotTarget);
+    } else {
+      options.logger?.warn?.(
+        '[check-content-freshness] Skipped --write-snapshot because --check-links was not enabled.'
+      );
+    }
+  }
+
   let feishu = null;
   if (options.feishu) {
     feishu = await sendReportToFeishu(report, {
@@ -261,7 +306,7 @@ export async function runFreshnessCheck(options = {}) {
     });
   }
 
-  return { report, feishu };
+  return { report, feishu, snapshot, snapshotPath };
 }
 
 async function main() {
@@ -271,13 +316,22 @@ async function main() {
     return;
   }
 
-  const { report, feishu } = await runFreshnessCheck(opts);
+  const { report, feishu, snapshotPath } = await runFreshnessCheck({
+    ...opts,
+    logger: { warn: (msg) => console.error(msg) },
+  });
 
   if (opts.json) {
     const output = feishu ? { ...report, feishu } : report;
     console.log(JSON.stringify(output, null, 2));
   } else {
     console.log(formatHumanReport(report));
+    if (snapshotPath) {
+      const displayPath = snapshotPath.startsWith(REPO_ROOT + path.sep)
+        ? path.relative(REPO_ROOT, snapshotPath)
+        : snapshotPath;
+      console.log(`\n[check-content-freshness] Wrote link-check snapshot to ${displayPath}.`);
+    }
     if (feishu?.dryRun) {
       console.log('\n--- Feishu Card Preview (--dry-run) ---');
       console.log(JSON.stringify(feishu.card, null, 2));

@@ -26,7 +26,9 @@ import {
 } from './lib/locales.mjs';
 import { loadSecretFromEnvOrFile } from './lib/post-adapter.mjs';
 import {
+  DEFAULT_FRESHNESS_SNAPSHOT_REL_PATH,
   DEFAULT_STALE_DAYS,
+  loadLinkCheckSnapshot,
   parsePostDate,
   parsePostMarkdown,
   scanPostsDirectory,
@@ -58,7 +60,7 @@ import {
   seriesLabel,
 } from './lib/dashboard-fetchers.mjs';
 
-export { mergeGa4Channels, normalizeGa4Events };
+export { loadLinkCheckSnapshot, mergeGa4Channels, normalizeGa4Events };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -68,6 +70,7 @@ const DEFAULT_VELOG_PROFILE_URL = 'https://velog.io/@hippo0913/posts';
 const ITHOME_QUEUE_PATH = path.join(REPO_ROOT, 'republish', 'ithome-queue.json');
 const DEFAULT_ITHOME_PROFILE_URL = 'https://ithelp.ithome.com.tw/users/20185431/articles';
 const SNAPSHOT_PATH = path.join(REPO_ROOT, 'tools', 'analytics-snapshot.json');
+const FRESHNESS_SNAPSHOT_PATH = path.join(REPO_ROOT, DEFAULT_FRESHNESS_SNAPSHOT_REL_PATH);
 const HISTORY_PATH = path.join(REPO_ROOT, 'tools', 'analytics-history.json');
 const LOGS_DIR = path.join(REPO_ROOT, 'republish', 'automation', 'logs');
 const POSTS_DIR = path.join(REPO_ROOT, 'source', '_posts');
@@ -616,6 +619,7 @@ export function buildContentHealth({
   now = new Date(),
   articleMap = null,
   siteOrigin = SITE_ORIGIN,
+  linkCheckSnapshotPath = undefined,
   logger = console,
 } = {}) {
   const safeStaleDays =
@@ -626,6 +630,11 @@ export function buildContentHealth({
     Number.isFinite(Number(topLimit)) && Number(topLimit) >= 0
       ? Math.floor(Number(topLimit))
       : CONTENT_HEALTH_TOP_LIMIT;
+  const resolvedSnapshotPath =
+    linkCheckSnapshotPath !== undefined
+      ? linkCheckSnapshotPath
+      : (repoRoot ? path.join(repoRoot, DEFAULT_FRESHNESS_SNAPSHOT_REL_PATH) : FRESHNESS_SNAPSHOT_PATH);
+  const linkCheck = loadLinkCheckSnapshot(resolvedSnapshotPath, { logger });
 
   try {
     const scan = scanPostsDirectory(postsDir, {
@@ -684,6 +693,7 @@ export function buildContentHealth({
       staleCount: Number(scan.summary?.staleHighVolatilityPosts ?? sortedStale.length),
       uniqueExternalUrls: Number(scan.summary?.uniqueExternalUrls || 0),
       stalePosts: topStale,
+      linkCheck,
     };
   } catch (err) {
     logger?.warn?.(`[stats] contentHealth offline scan failed: ${err?.message || err}`);
@@ -693,6 +703,7 @@ export function buildContentHealth({
       staleCount: 0,
       uniqueExternalUrls: 0,
       stalePosts: [],
+      linkCheck,
     };
   }
 }
@@ -1715,6 +1726,7 @@ function countLocalizedMarkdownPages() {
     topLimit: CONTENT_HEALTH_TOP_LIMIT,
     now,
     articleMap,
+    linkCheckSnapshotPath: FRESHNESS_SNAPSHOT_PATH,
   });
 
   const socialSnippets = buildSocialSnippets({

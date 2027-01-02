@@ -16,6 +16,8 @@ export const MAX_CONCURRENCY = 20;
 export const MAX_REDIRECTS = 5;
 export const MIN_TIMEOUT_MS = 500;
 export const MAX_TIMEOUT_MS = 60_000;
+export const DEFAULT_FRESHNESS_SNAPSHOT_REL_PATH = 'tools/content-freshness-snapshot.json';
+export const MAX_SNAPSHOT_SOURCES_PER_URL = 20;
 export const DEFAULT_USER_AGENT =
   'Mozilla/5.0 (compatible; HippoBlogFreshnessBot/1.0; +https://hippo0913.com)';
 
@@ -1305,4 +1307,250 @@ export function buildFeishuFreshnessCard(report) {
     },
     elements,
   };
+}
+
+function isPlainObject(val) {
+  return Boolean(val) && typeof val === 'object' && !Array.isArray(val);
+}
+
+function isNonNegativeSafeInt(val) {
+  return typeof val === 'number' && Number.isSafeInteger(val) && val >= 0;
+}
+
+/**
+ * Build a lightweight JSON snapshot from an active --check-links result.
+ * Intentionally excludes the redundant `ok` URL list and redacts sensitive URL query parameters.
+ */
+export function buildLinkCheckSnapshot(linkCheck, options = {}) {
+  if (!linkCheck || linkCheck.checked !== true) {
+    throw new Error('Cannot build link-check snapshot without active link probe results (--check-links)');
+  }
+
+  const rawCheckedAt = options.checkedAt ?? new Date();
+  const checkedDate = rawCheckedAt instanceof Date ? rawCheckedAt : new Date(rawCheckedAt);
+  if (Number.isNaN(checkedDate.getTime())) {
+    throw new Error(`Invalid checkedAt timestamp: ${options.checkedAt}`);
+  }
+
+  const maxSourcesRaw = options.maxSourcesPerUrl ?? MAX_SNAPSHOT_SOURCES_PER_URL;
+  const maxSources =
+    Number.isSafeInteger(Number(maxSourcesRaw)) && Number(maxSourcesRaw) > 0
+      ? Number(maxSourcesRaw)
+      : MAX_SNAPSHOT_SOURCES_PER_URL;
+
+  const counts = linkCheck.counts || {};
+  const ok = Math.max(0, Math.floor(Number(counts.ok || 0)));
+  const brokenCount = Math.max(0, Math.floor(Number(counts.broken || 0)));
+  const blocked = Math.max(0, Math.floor(Number(counts.blocked || 0)));
+  const warn =
+    Math.max(0, Math.floor(Number(counts.warn || 0))) +
+    Math.max(0, Math.floor(Number(counts.timeout || 0)));
+  const total = Math.max(
+    0,
+    Math.floor(Number(counts.total ?? ok + brokenCount + blocked + warn))
+  );
+
+  const brokenList = Array.isArray(linkCheck.broken) ? linkCheck.broken : [];
+  const broken = brokenList.map((item) => {
+    const httpStatus =
+      Number.isSafeInteger(item?.httpStatus) && item.httpStatus > 0 ? item.httpStatus : null;
+    const reason = String(item?.reason || '').trim();
+    const detail = String(item?.detail || '').trim();
+    const error =
+      detail && reason && !reason.includes(detail)
+        ? `${reason}: ${detail}`
+        : reason || detail || (httpStatus ? `http_${httpStatus}` : 'broken');
+
+    const rawOccurrences = Array.isArray(item?.occurrences) ? item.occurrences : [];
+    const seen = new Set();
+    const sources = [];
+    for (const occ of rawOccurrences) {
+      const file = String(occ?.file || '').replace(/\\/g, '/').trim();
+      if (!file) continue;
+      const line = Number.isSafeInteger(occ?.line) && occ.line > 0 ? occ.line : null;
+      const ref = line ? `${file}:${line}` : file;
+      if (seen.has(ref)) continue;
+      seen.add(ref);
+      sources.push(ref);
+      if (sources.length >= maxSources) break;
+    }
+
+    return {
+      url: sanitizeUrlForDisplay(String(item?.url || '').trim()),
+      status: httpStatus,
+      error,
+      sources,
+    };
+  });
+
+  return {
+    checkedAt: checkedDate.toISOString(),
+    summary: {
+      total,
+      ok,
+      broken: brokenCount,
+      blocked,
+      warn,
+    },
+    broken,
+  };
+}
+
+/**
+ * Validate and normalize a link-check snapshot object.
+ * Strips any unexpected/redundant keys (such as an `ok` list) and rejects malformed shapes.
+ */
+export function validateLinkCheckSnapshot(raw) {
+  if (!isPlainObject(raw)) {
+    return { ok: false, error: 'snapshot root must be a JSON object' };
+  }
+
+  if (typeof raw.checkedAt !== 'string' || !raw.checkedAt.trim() || !Number.isFinite(Date.parse(raw.checkedAt))) {
+    return { ok: false, error: 'checkedAt must be a valid ISO timestamp string' };
+  }
+
+  if (!isPlainObject(raw.summary)) {
+    return { ok: false, error: 'summary must be an object' };
+  }
+
+  const summaryKeys = ['total', 'ok', 'broken', 'blocked', 'warn'];
+  const summary = {};
+  for (const key of summaryKeys) {
+    const val = raw.summary[key];
+    if (!isNonNegativeSafeInt(val)) {
+      return { ok: false, error: `summary.${key} must be a non-negative integer` };
+    }
+    summary[key] = val;
+  }
+
+  if (!Array.isArray(raw.broken)) {
+    return { ok: false, error: 'broken must be an array' };
+  }
+
+  const broken = [];
+  for (let idx = 0; idx < raw.broken.length; idx++) {
+    const item = raw.broken[idx];
+    if (!isPlainObject(item)) {
+      return { ok: false, error: `broken[${idx}] must be an object` };
+    }
+    const rawUrl = typeof item.url === 'string' ? item.url.trim() : '';
+    if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) {
+      return { ok: false, error: `broken[${idx}].url must be a valid http(s) URL string` };
+    }
+    let status = null;
+    if (item.status !== null && item.status !== undefined) {
+      if (typeof item.status !== 'number' || !Number.isSafeInteger(item.status) || item.status <= 0) {
+        return { ok: false, error: `broken[${idx}].status must be a positive integer or null` };
+      }
+      status = item.status;
+    }
+    let error = null;
+    if (item.error !== null && item.error !== undefined) {
+      if (typeof item.error !== 'string') {
+        return { ok: false, error: `broken[${idx}].error must be a string or null` };
+      }
+      error = item.error.trim();
+    }
+    if (!Array.isArray(item.sources)) {
+      return { ok: false, error: `broken[${idx}].sources must be an array of strings` };
+    }
+    const seenSources = new Set();
+    const sources = [];
+    for (let sIdx = 0; sIdx < item.sources.length; sIdx++) {
+      const s = item.sources[sIdx];
+      if (typeof s !== 'string' || !s.trim()) {
+        return { ok: false, error: `broken[${idx}].sources[${sIdx}] must be a non-empty string` };
+      }
+      const clean = s.trim();
+      if (!seenSources.has(clean)) {
+        seenSources.add(clean);
+        sources.push(clean);
+      }
+    }
+    broken.push({
+      url: sanitizeUrlForDisplay(rawUrl),
+      status,
+      error,
+      sources,
+    });
+  }
+
+  return {
+    ok: true,
+    value: {
+      checkedAt: raw.checkedAt.trim(),
+      summary,
+      broken,
+    },
+  };
+}
+
+export function normalizeLinkCheckSnapshot(raw) {
+  const res = validateLinkCheckSnapshot(raw);
+  return res.ok ? res.value : null;
+}
+
+/**
+ * Atomically write a validated link-check snapshot to disk (temp file + rename).
+ */
+export function writeLinkCheckSnapshot(snapshot, snapshotPath) {
+  if (typeof snapshotPath !== 'string' || !snapshotPath.trim() || snapshotPath.includes('\0')) {
+    throw new Error('Invalid snapshot output path: must be non-empty and contain no NUL bytes');
+  }
+  const validated = validateLinkCheckSnapshot(snapshot);
+  if (!validated.ok) {
+    throw new Error(`Invalid link-check snapshot payload: ${validated.error}`);
+  }
+  const resolved = path.resolve(snapshotPath);
+  fs.mkdirSync(path.dirname(resolved), { recursive: true });
+  const tmpPath = `${resolved}.${process.pid}.${Date.now()}.${Math.random().toString(16).slice(2, 8)}.tmp`;
+  try {
+    fs.writeFileSync(tmpPath, JSON.stringify(validated.value, null, 2) + '\n', 'utf8');
+    fs.renameSync(tmpPath, resolved);
+  } catch (err) {
+    try {
+      fs.rmSync(tmpPath, { force: true });
+    } catch {
+      // Ignore temp cleanup failure
+    }
+    throw err;
+  }
+  return resolved;
+}
+
+/**
+ * Read and validate a persisted link-check snapshot from disk.
+ * Returns null silently when the file does not exist; logs a warning and returns null on read/parse/schema errors.
+ */
+export function loadLinkCheckSnapshot(snapshotPath, { logger = console } = {}) {
+  if (typeof snapshotPath !== 'string' || !snapshotPath.trim()) {
+    return null;
+  }
+  if (!fs.existsSync(snapshotPath)) {
+    return null;
+  }
+
+  let rawText;
+  try {
+    rawText = fs.readFileSync(snapshotPath, 'utf8');
+  } catch (err) {
+    logger?.warn?.(`[stats] Failed to read link-check snapshot (${snapshotPath}): ${err?.message || err}`);
+    return null;
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch (err) {
+    logger?.warn?.(`[stats] Failed to parse link-check snapshot JSON (${snapshotPath}): ${err?.message || err}`);
+    return null;
+  }
+
+  const validated = validateLinkCheckSnapshot(parsed);
+  if (!validated.ok) {
+    logger?.warn?.(`[stats] Invalid link-check snapshot format (${snapshotPath}): ${validated.error}`);
+    return null;
+  }
+
+  return validated.value;
 }

@@ -7,6 +7,7 @@ import path from 'node:path';
 import {
   analyzePostContent,
   buildFeishuFreshnessCard,
+  buildLinkCheckSnapshot,
   checkLinksConcurrently,
   classifyHttpStatus,
   classifyNetworkError,
@@ -14,13 +15,18 @@ import {
   detectVolatileSignals,
   extractOutboundUrls,
   isPlaceholderOrInternalUrl,
+  loadLinkCheckSnapshot,
   probeUrl,
   sanitizeUrlForDisplay,
   scanPostsDirectory,
+  validateLinkCheckSnapshot,
   walkMarkdownSafe,
+  writeLinkCheckSnapshot,
 } from '../tools/lib/content-freshness.mjs';
 import {
+  DEFAULT_SNAPSHOT_PATH,
   formatHumanReport,
+  formatUsage,
   parseArgs,
   runFreshnessCheck,
 } from '../tools/check-content-freshness.mjs';
@@ -519,6 +525,167 @@ test('parseArgs validates flags strictly and CLI runs cleanly offline with --jso
     });
     assert.equal(badRun.status, 1);
     assert.match(badRun.stderr, /Invalid --stale-days/);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
+
+test('--write-snapshot CLI flag parsing supports default path, custom path, equals syntax, and strict validation', () => {
+  assert.equal(parseArgs(['--check-links']).writeSnapshot, null);
+  assert.equal(parseArgs(['--check-links', '--write-snapshot']).writeSnapshot, DEFAULT_SNAPSHOT_PATH);
+  assert.equal(parseArgs(['--write-snapshot', '--check-links']).writeSnapshot, DEFAULT_SNAPSHOT_PATH);
+  assert.equal(parseArgs(['--write-snapshot', '--check-links']).checkLinks, true);
+  assert.equal(
+    parseArgs(['--check-links', '--write-snapshot', 'tmp/custom-snap.json']).writeSnapshot,
+    path.resolve('tmp/custom-snap.json')
+  );
+  assert.equal(
+    parseArgs(['--write-snapshot=tmp/eq-snap.json', '--check-links']).writeSnapshot,
+    path.resolve('tmp/eq-snap.json')
+  );
+
+  assert.throws(() => parseArgs(['--write-snapshot=']), /Invalid --write-snapshot/);
+  assert.throws(() => parseArgs(['--write-snapshot', '']), /Invalid --write-snapshot/);
+  assert.throws(() => parseArgs(['--write-snapshot', 'bad\0path']), /Invalid --write-snapshot/);
+  assert.match(formatUsage(), /--write-snapshot \[path\]/);
+});
+
+test('buildLinkCheckSnapshot & runFreshnessCheck write lightweight snapshot on --check-links and skip without --check-links', async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'freshness-snap-'));
+  try {
+    const postsDir = path.join(tmp, 'source', '_posts');
+    writePost(
+      postsDir,
+      'ai-tools/post-a.md',
+      [
+        '---',
+        'title: Post A',
+        'date: 2026-08-01 10:00:00',
+        '---',
+        'Links: [Dead404](https://dead.real-domain.org/404?api_key=secret123) [DeadDNS](https://nx.nonexistent-real-domain.xyz/x) [Blocked](https://cf.real-domain.org/b) [Slow](https://slow.real-domain.org/s) [Warn500](https://err.real-domain.org/500) [Ok](https://ok.real-domain.org/good)',
+      ].join('\n')
+    );
+    writePost(
+      postsDir,
+      'ai-tools/post-b.md',
+      [
+        '---',
+        'title: Post B',
+        'date: 2026-12-20 10:00:00',
+        '---',
+        'Same broken link: [Dead404](https://dead.real-domain.org/404?api_key=secret123)',
+      ].join('\n')
+    );
+
+    const customSnapPath = path.join(tmp, 'out', 'custom-snapshot.json');
+    const mockFetch = async (url, init) => {
+      if (url.includes('dead.real-domain.org')) return { status: 404, headers: new Headers() };
+      if (url.includes('nx.nonexistent-real-domain.xyz')) {
+        const err = new TypeError('fetch failed');
+        err.cause = { code: 'ENOTFOUND' };
+        throw err;
+      }
+      if (url.includes('cf.real-domain.org')) return { status: 403, headers: new Headers() };
+      if (url.includes('err.real-domain.org')) return { status: 503, headers: new Headers() };
+      if (url.includes('slow.real-domain.org')) {
+        return new Promise((_resolve, reject) => {
+          init.signal.addEventListener('abort', () => reject(init.signal.reason));
+        });
+      }
+      return { status: 200, headers: new Headers() };
+    };
+
+    const now = new Date('2027-01-02T12:00:00+08:00');
+    const { snapshot, snapshotPath } = await runFreshnessCheck({
+      dir: postsDir,
+      repoRoot: tmp,
+      now,
+      checkLinks: true,
+      timeoutMs: 30,
+      concurrency: 3,
+      writeSnapshot: customSnapPath,
+      fetchImpl: mockFetch,
+    });
+
+    assert.equal(snapshotPath, customSnapPath);
+    assert.ok(fs.existsSync(customSnapPath), 'expected snapshot file to be written');
+
+    const persisted = JSON.parse(fs.readFileSync(customSnapPath, 'utf8'));
+    assert.deepEqual(persisted, snapshot);
+    assert.deepEqual(Object.keys(persisted).sort(), ['broken', 'checkedAt', 'summary']);
+    assert.equal(persisted.checkedAt, now.toISOString());
+    assert.deepEqual(persisted.summary, {
+      total: 6,
+      ok: 1,
+      broken: 2,
+      blocked: 1,
+      warn: 2, // 1 timeout + 1 http_503
+    });
+    assert.equal('ok' in persisted, false, 'must not contain redundant top-level ok URL list');
+    assert.equal('results' in persisted, false);
+    assert.equal(persisted.broken.length, 2);
+
+    const broken404 = persisted.broken.find((b) => b.status === 404);
+    assert.ok(broken404, 'expected 404 broken entry');
+    assert.doesNotMatch(broken404.url, /secret123/);
+    assert.match(broken404.url, /api_key=%3Credacted%3E/);
+    assert.equal(broken404.error, 'http_404');
+    assert.deepEqual(broken404.sources, [
+      'source/_posts/ai-tools/post-a.md:5',
+      'source/_posts/ai-tools/post-b.md:5',
+    ]);
+
+    const brokenDns = persisted.broken.find((b) => b.status === null);
+    assert.ok(brokenDns, 'expected DNS broken entry');
+    assert.equal(brokenDns.url, 'https://nx.nonexistent-real-domain.xyz/x');
+    assert.equal(brokenDns.error, 'dns_error: ENOTFOUND');
+    assert.deepEqual(brokenDns.sources, ['source/_posts/ai-tools/post-a.md:5']);
+
+    // Default snapshot target resolves under repoRoot when writeSnapshot: true
+    const defaultRes = await runFreshnessCheck({
+      dir: postsDir,
+      repoRoot: tmp,
+      now,
+      checkLinks: true,
+      timeoutMs: 30,
+      writeSnapshot: true,
+      fetchImpl: async () => ({ status: 200, headers: new Headers() }),
+    });
+    const expectedDefault = path.join(tmp, 'tools', 'content-freshness-snapshot.json');
+    assert.equal(defaultRes.snapshotPath, expectedDefault);
+    assert.ok(fs.existsSync(expectedDefault));
+
+    // Without --check-links, --write-snapshot MUST NOT overwrite existing snapshot and must warn
+    const warnings = [];
+    const beforeContent = fs.readFileSync(customSnapPath, 'utf8');
+    const skippedRes = await runFreshnessCheck({
+      dir: postsDir,
+      repoRoot: tmp,
+      checkLinks: false,
+      writeSnapshot: customSnapPath,
+      logger: { warn: (msg) => warnings.push(String(msg)) },
+    });
+    assert.equal(skippedRes.snapshot, null);
+    assert.equal(skippedRes.snapshotPath, null);
+    assert.equal(fs.readFileSync(customSnapPath, 'utf8'), beforeContent);
+    assert.ok(warnings.some((w) => w.includes('--check-links')));
+
+    // CLI subprocess: --write-snapshot without --check-links keeps --json stdout pure and warns on stderr
+    const cliSkipped = spawnSync(
+      process.execPath,
+      [CLI_PATH, '--dir', postsDir, '--write-snapshot', customSnapPath, '--json'],
+      { encoding: 'utf8' }
+    );
+    assert.equal(cliSkipped.status, 0, cliSkipped.stderr);
+    assert.doesNotThrow(() => JSON.parse(cliSkipped.stdout));
+    assert.match(cliSkipped.stderr, /Skipped --write-snapshot/);
+    assert.equal(fs.readFileSync(customSnapPath, 'utf8'), beforeContent);
+
+    // Direct helper guardrails
+    assert.throws(() => buildLinkCheckSnapshot({ checked: false }), /--check-links/);
+    assert.equal(validateLinkCheckSnapshot({ checkedAt: 'bad', summary: {}, broken: [] }).ok, false);
+    assert.throws(() => writeLinkCheckSnapshot({}, customSnapPath), /Invalid link-check snapshot/);
+    assert.equal(loadLinkCheckSnapshot(path.join(tmp, 'nonexistent.json')), null);
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
