@@ -413,9 +413,9 @@
       "synced_at": "2026-12-09T07:37:44Z"
     },
     "ai-tools/harness-engineering/harness-engineering-series-index.md": {
-      "source_sha256": "14f9305cef0f94ee887bec6ce552a9e5f159289a6315dd4e781ad7025ce6d1ff",
-      "target_sha256": "55620d7cc433fa9a01922a3fe7b2e12566a2030c48b7e8218480ecc7b82fef21",
-      "synced_at": "2026-12-10T12:20:47Z"
+      "source_sha256": "959961864d593e8bba2f9d7fec58e77903f6efdeed7dc55a590d4fb6f96349bf",
+      "target_sha256": "ae17b80d044c2c53cdf6539524082fea6ef4a108b2ccdc5a60246ab3043ea465",
+      "synced_at": "2027-01-02T13:04:03Z"
     },
     "ai-tools/harness-engineering/01-harness-architecture-and-setup-handbook.md": {
       "source_sha256": "0a9a3ee37490b55b1d020da3eec0797c5d4120203ddc2d094b384ce5c6fdc998",
