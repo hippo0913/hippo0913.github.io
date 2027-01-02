@@ -177,6 +177,132 @@ function loadQueueItems(prevOutput, snapshot) {
   return { items, fromQueueFile: false };
 }
 
+function parseGscPeriod(period) {
+  const m = String(period || '').match(/(\d{4}-\d{2}-\d{2})\s*[~～至]\s*(\d{4}-\d{2}-\d{2})/);
+  if (!m) return { startDate: null, endDate: null };
+  return { startDate: m[1], endDate: m[2] };
+}
+
+function iterateUtcDateRange(startDate, endDate) {
+  const startMs = Date.parse(`${startDate}T00:00:00Z`);
+  const endMs = Date.parse(`${endDate}T00:00:00Z`);
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || startMs > endMs) {
+    return [];
+  }
+  const dayMs = 86400 * 1000;
+  const spanDays = Math.round((endMs - startMs) / dayMs);
+  if (spanDays > 366) return [];
+  const days = [];
+  for (let i = 0; i <= spanDays; i++) {
+    days.push(new Date(startMs + i * dayMs).toISOString().slice(0, 10));
+  }
+  return days;
+}
+
+export function detectGscAnomaly(dates, options = {}) {
+  if (!Array.isArray(dates) || dates.length === 0) return null;
+
+  const byDate = new Map();
+  for (const row of dates) {
+    const date = String(row?.date || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    const impressions = Number(row?.impressions);
+    if (!Number.isFinite(impressions) || impressions < 0) continue;
+    const clicksRaw = Number(row?.clicks || 0);
+    byDate.set(date, {
+      date,
+      impressions,
+      clicks: Number.isFinite(clicksRaw) && clicksRaw >= 0 ? clicksRaw : 0,
+    });
+  }
+
+  const rawSorted = Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+  if (rawSorted.length === 0) return null;
+
+  const parsedPeriod = parseGscPeriod(options.period);
+  const endDateOpt = /^\d{4}-\d{2}-\d{2}$/.test(String(options.endDate || ''))
+    ? String(options.endDate)
+    : parsedPeriod.endDate;
+
+  const minDate = rawSorted[0].date;
+  const maxDate = rawSorted[rawSorted.length - 1].date;
+  const rangeEnd = endDateOpt && endDateOpt > maxDate ? endDateOpt : maxDate;
+
+  let sorted = rawSorted;
+  const calendarDays = iterateUtcDateRange(minDate, rangeEnd);
+  if (calendarDays.length > 0) {
+    sorted = calendarDays.map(date => byDate.get(date) || { date, impressions: 0, clicks: 0 });
+  }
+
+  if (sorted.length < 4) return null;
+
+  const recentWindow = sorted.slice(-3);
+  const priorAll = sorted.slice(0, -3);
+  const baselineWindow = priorAll.slice(-14);
+
+  const recentTotal = recentWindow.reduce((sum, d) => sum + d.impressions, 0);
+  const baselineTotal = baselineWindow.reduce((sum, d) => sum + d.impressions, 0);
+  const priorTotal = priorAll.reduce((sum, d) => sum + d.impressions, 0);
+
+  const recentAvgRaw = recentTotal / recentWindow.length;
+  const baselineAvgRaw = baselineTotal / baselineWindow.length;
+  const dropPctRaw = baselineAvgRaw > 0
+    ? ((baselineAvgRaw - recentAvgRaw) / baselineAvgRaw) * 100
+    : null;
+
+  const sharpDrop = baselineAvgRaw >= 20 - 1e-9 && dropPctRaw !== null && dropPctRaw >= 70 - 1e-9;
+  const lowStreak = recentWindow.every(d => d.impressions <= 5) && priorTotal > 0;
+
+  if (!sharpDrop && !lowStreak) return null;
+
+  const recentAvgImpressions = Number(recentAvgRaw.toFixed(1));
+  const baselineAvgImpressions = Number(baselineAvgRaw.toFixed(1));
+  const dropPct = dropPctRaw !== null ? Number(dropPctRaw.toFixed(1)) : null;
+  const recentRange = `${recentWindow[0].date} ~ ${recentWindow[recentWindow.length - 1].date}`;
+  const baselineRange = `${baselineWindow[0].date} ~ ${baselineWindow[baselineWindow.length - 1].date}`;
+  const recentRangeZh = `${recentWindow[0].date} 至 ${recentWindow[recentWindow.length - 1].date}`;
+
+  const triggers = [];
+  if (sharpDrop) triggers.push('sharp_drop');
+  if (lowStreak) triggers.push('low_streak');
+
+  const severity = (sharpDrop && lowStreak) || (dropPct !== null && dropPct >= 85) || recentAvgRaw === 0
+    ? 'critical'
+    : 'warning';
+
+  let summary;
+  if (sharpDrop && lowStreak) {
+    summary = `近 3 天（${recentRangeZh}）日均曝光 ${recentAvgImpressions}，较前 ${baselineWindow.length} 天日均 ${baselineAvgImpressions} 下跌 ${dropPct}%，且已连续 3 天 ≤ 5`;
+  } else if (sharpDrop) {
+    summary = `近 3 天（${recentRangeZh}）日均曝光 ${recentAvgImpressions}，较前 ${baselineWindow.length} 天日均 ${baselineAvgImpressions} 下跌 ${dropPct}%`;
+  } else if (baselineAvgRaw > 0) {
+    summary = `近 3 天（${recentRangeZh}）曝光连续 ≤ 5（日均 ${recentAvgImpressions}，前 ${baselineWindow.length} 天日均 ${baselineAvgImpressions}）`;
+  } else {
+    summary = `近 3 天（${recentRangeZh}）曝光连续 ≤ 5（日均 ${recentAvgImpressions}，此前曾有曝光）`;
+  }
+
+  return {
+    detected: true,
+    severity,
+    triggers,
+    recentDays: recentWindow.length,
+    baselineDays: baselineWindow.length,
+    recentRange,
+    baselineRange,
+    recentAvgImpressions,
+    baselineAvgImpressions,
+    recentTotalImpressions: recentTotal,
+    baselineTotalImpressions: baselineTotal,
+    dropPct,
+    recentDailyImpressions: recentWindow.map(d => ({
+      date: d.date,
+      impressions: d.impressions,
+      clicks: d.clicks,
+    })),
+    summary,
+  };
+}
+
 export function loadIthomeQueueDoneItems(queuePath = ITHOME_QUEUE_PATH) {
   if (!queuePath || !fs.existsSync(queuePath)) return [];
   let parsed;
@@ -848,7 +974,20 @@ function normalizeJuejinUrl(url) {
   const ga4Views = Number(snapshot.ga4?.pageViews || 0);
   const gscImpressions = Number(snapshot.gsc?.totalImpressions || 0);
   const gscClicks = Number(snapshot.gsc?.totalClicks || 0);
+  const hasSnapshotGscIndexed = snapshot.gsc?.indexedPages != null;
   const gscIndexed = snapshot.gsc?.indexedPages ?? idxLog?.gscIndexed ?? prevOutput?.overview?.gscIndexed ?? 0;
+  const gscIndexedReused = hasSnapshotGscIndexed
+    ? Boolean(snapshot.gsc?.indexedPagesReused)
+    : (idxLog?.gscIndexed == null && prevOutput?.overview?.gscIndexed != null);
+  const gscIndexedUpdatedAt = hasSnapshotGscIndexed
+    ? (snapshot.gsc?.indexedPagesUpdatedAt || null)
+    : (idxLog?.gscIndexed != null ? null : (prevOutput?.searchEngines?.google?.indexedPagesUpdatedAt || null));
+  const gscIndexedSource = hasSnapshotGscIndexed
+    ? (snapshot.gsc?.indexedPagesSource || (gscIndexedReused ? 'previous_snapshot' : (gscIndexed > 0 ? 'sitemaps_api' : 'unavailable')))
+    : (idxLog?.gscIndexed != null ? 'indexing_log' : (prevOutput?.overview?.gscIndexed != null ? 'previous_output' : 'unavailable'));
+  const gscAnomaly = detectGscAnomaly(snapshot.gsc?.dates || [], {
+    period: snapshot.gsc?.period,
+  });
 
   const zhihuDone = queueItems.filter(i => i.status === 'done' || Boolean(i.zhihu_url)).length;
   const juejinDone = queueItems.filter(i => i.status === 'done' || Boolean(i.juejin_url)).length;
@@ -1151,6 +1290,9 @@ function countLocalizedMarkdownPages() {
       status: 'connected',
       statusLabel: '已接入站长',
       indexedPages: gscIndexed,
+      indexedPagesUpdatedAt: gscIndexedUpdatedAt,
+      indexedPagesReused: gscIndexedReused,
+      indexedPagesSource: gscIndexedSource,
       impressions: gscImpressions,
       clicks: gscClicks,
       ctr: Number(snapshot.gsc?.avgCtr || 0),
@@ -1246,6 +1388,8 @@ function countLocalizedMarkdownPages() {
     ithomeCapturedAt: ithomeSource === 'public' ? nowCst : (localSources.ithome || snapshot.ithome?.updatedAt || null),
     baiduCapturedAt: localSources.baidu || snapshot.baidu?.updatedAt || null,
     naverCapturedAt: localSources.naver || snapshot.naver?.updatedAt || null,
+    gscIndexedPagesUpdatedAt: gscIndexedUpdatedAt,
+    gscIndexedPagesReused: gscIndexedReused,
     cloudSources: snapshot.cloudSources || {},
   };
 
@@ -1313,6 +1457,7 @@ function countLocalizedMarkdownPages() {
       queries: (snapshot.gsc?.queries || []).slice(0, 30),
       opportunities: opportunities.slice(0, 15),
     },
+    gscAnomaly,
     searchEngines,
     platforms,
     github: {

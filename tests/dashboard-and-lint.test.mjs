@@ -21,9 +21,18 @@ import {
 } from '../tools/lib/dashboard-fetchers.mjs';
 import { lintZhPost } from '../tools/lint-content.mjs';
 import {
+  detectGscAnomaly,
   resolveIthomePlatform,
   resolveVelogPlatform,
 } from '../tools/update-dashboard-data.mjs';
+import {
+  collectGsc,
+  fillMissingGscDates,
+  resolveGscIndexedPages,
+} from '../tools/fetch-cloud-analytics.mjs';
+import {
+  buildCard,
+} from '../tools/notify-feishu-stats.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -569,4 +578,364 @@ test('update-dashboard-data: resolveVelogPlatform supplements truncated RSS and 
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+function makeDailySeries(impressionsList, startDate = '2026-12-01') {
+  const startMs = Date.parse(`${startDate}T00:00:00Z`);
+  return impressionsList.map((impressions, i) => {
+    const d = new Date(startMs + i * 86400 * 1000).toISOString().slice(0, 10);
+    return { date: d, impressions, clicks: impressions > 0 ? 1 : 0, ctr: 0, position: 12 };
+  });
+}
+
+test('update-dashboard-data: detectGscAnomaly detects >=70% sharp drop (baseline>=20) and 3-day <=5 streak accurately', () => {
+  // 1. Healthy steady traffic -> null
+  const healthy = makeDailySeries([
+    ...Array(14).fill(50),
+    42, 48, 39,
+  ]);
+  assert.equal(detectGscAnomaly(healthy), null);
+
+  // 2. Exact boundary sharp drop: baseline avg 20, recent 3 avg 6 -> 70.0% drop triggers sharp_drop
+  const exactDrop = makeDailySeries([
+    ...Array(14).fill(20),
+    6, 6, 6,
+  ]);
+  const exactRes = detectGscAnomaly(exactDrop);
+  assert.ok(exactRes);
+  assert.equal(exactRes.detected, true);
+  assert.deepEqual(exactRes.triggers, ['sharp_drop']);
+  assert.equal(exactRes.severity, 'warning');
+  assert.equal(exactRes.baselineAvgImpressions, 20);
+  assert.equal(exactRes.recentAvgImpressions, 6);
+  assert.equal(exactRes.dropPct, 70);
+  assert.equal(exactRes.recentDays, 3);
+  assert.equal(exactRes.baselineDays, 14);
+  assert.equal(exactRes.recentDailyImpressions.length, 3);
+
+  // 3. Just below 70% drop (68.3%) and recent > 5 -> null
+  const belowDrop = makeDailySeries([
+    ...Array(14).fill(20),
+    7, 6, 6,
+  ]);
+  assert.equal(detectGscAnomaly(belowDrop), null);
+
+  // 4. >=70% drop but baseline avg < 20 (19) and not all recent <= 5 -> null
+  const lowBaselineDrop = makeDailySeries([
+    ...Array(14).fill(19),
+    6, 5, 6,
+  ]);
+  assert.equal(detectGscAnomaly(lowBaselineDrop), null);
+
+  // 5. Low streak only: baseline avg 10 (<20) with prior impressions, recent 3 days all <= 5 -> triggers low_streak
+  const lowStreakOnly = makeDailySeries([
+    ...Array(14).fill(10),
+    5, 4, 3,
+  ]);
+  const lowStreakRes = detectGscAnomaly(lowStreakOnly);
+  assert.ok(lowStreakRes);
+  assert.deepEqual(lowStreakRes.triggers, ['low_streak']);
+  assert.equal(lowStreakRes.severity, 'warning');
+  assert.equal(lowStreakRes.recentAvgImpressions, 4);
+  assert.equal(lowStreakRes.baselineAvgImpressions, 10);
+
+  // 6. One day > 5 breaks low streak when drop < 70% -> null
+  const brokenStreak = makeDailySeries([
+    ...Array(14).fill(10),
+    6, 4, 3,
+  ]);
+  assert.equal(detectGscAnomaly(brokenStreak), null);
+
+  // 7. Combined cliff: baseline 60 -> recent [5, 2, 0] -> both triggers & critical severity, unsorted input supported
+  const cliff = makeDailySeries([
+    ...Array(14).fill(60),
+    5, 2, 0,
+  ]);
+  const shuffledCliff = [...cliff].reverse();
+  const cliffRes = detectGscAnomaly(shuffledCliff);
+  assert.ok(cliffRes);
+  assert.deepEqual(cliffRes.triggers, ['sharp_drop', 'low_streak']);
+  assert.equal(cliffRes.severity, 'critical');
+  assert.equal(cliffRes.recentRange, '2026-12-15 ~ 2026-12-17');
+  assert.equal(cliffRes.baselineRange, '2026-12-01 ~ 2026-12-14');
+  assert.equal(cliffRes.recentAvgImpressions, 2.3);
+  assert.equal(cliffRes.baselineAvgImpressions, 60);
+  assert.equal(cliffRes.dropPct, 96.1);
+  assert.ok(cliffRes.summary.includes('下跌 96.1%'));
+
+  // 8. Cold start / all-zero prior history / too few days -> null (no false alarm)
+  assert.equal(detectGscAnomaly([]), null);
+  assert.equal(detectGscAnomaly(null), null);
+  assert.equal(detectGscAnomaly(makeDailySeries([0, 0, 0])), null);
+  assert.equal(detectGscAnomaly(makeDailySeries(Array(17).fill(0))), null);
+  assert.equal(detectGscAnomaly([], { period: '2026-12-01 ~ 2026-12-17' }), null);
+
+  // 9. Omitted trailing 0-impression dates (GSC API omits 0-impression days) caught via period endDate
+  const trailingOmitted = makeDailySeries(Array(14).fill(50), '2026-12-01');
+  const trailingRes = detectGscAnomaly(trailingOmitted, { period: '2026-12-01 ~ 2026-12-17' });
+  assert.ok(trailingRes);
+  assert.deepEqual(trailingRes.triggers, ['sharp_drop', 'low_streak']);
+  assert.equal(trailingRes.severity, 'critical');
+  assert.equal(trailingRes.recentRange, '2026-12-15 ~ 2026-12-17');
+  assert.equal(trailingRes.baselineRange, '2026-12-01 ~ 2026-12-14');
+  assert.equal(trailingRes.recentAvgImpressions, 0);
+  assert.equal(trailingRes.baselineAvgImpressions, 50);
+  assert.equal(trailingRes.dropPct, 100);
+  assert.deepEqual(
+    trailingRes.recentDailyImpressions.map(d => [d.date, d.impressions]),
+    [['2026-12-15', 0], ['2026-12-16', 0], ['2026-12-17', 0]]
+  );
+
+  // 10. Omitted internal 0-impression dates within recent 3-day window caught even without period option
+  const internalGap = [
+    ...makeDailySeries(Array(14).fill(50), '2026-12-01'),
+    // 2026-12-15 and 2026-12-16 omitted by GSC API (0 impressions)
+    { date: '2026-12-17', impressions: 2, clicks: 0, ctr: 0, position: 15 },
+  ];
+  const internalGapRes = detectGscAnomaly(internalGap);
+  assert.ok(internalGapRes);
+  assert.deepEqual(internalGapRes.triggers, ['sharp_drop', 'low_streak']);
+  assert.equal(internalGapRes.severity, 'critical');
+  assert.equal(internalGapRes.recentRange, '2026-12-15 ~ 2026-12-17');
+  assert.equal(internalGapRes.recentAvgImpressions, 0.7);
+  assert.deepEqual(
+    internalGapRes.recentDailyImpressions.map(d => [d.date, d.impressions]),
+    [['2026-12-15', 0], ['2026-12-16', 0], ['2026-12-17', 2]]
+  );
+});
+
+test('fetch-cloud-analytics: resolveGscIndexedPages and collectGsc track indexedPagesUpdatedAt and reuse flag honestly', async () => {
+  const stamp = '2027-01-02T18:00:00+08:00';
+  const prevStamp = '2026-12-20T08:00:00+08:00';
+
+  // 1. Fresh value from sitemaps API -> picks max, updates timestamp, reused=false
+  const fresh = resolveGscIndexedPages(
+    {
+      sitemap: [
+        { contents: [{ type: 'web', submitted: '300', indexed: '210' }] },
+        { contents: [{ type: 'web', submitted: '700', indexed: '615' }] },
+      ],
+    },
+    { indexedPages: 589, indexedPagesUpdatedAt: prevStamp },
+    stamp
+  );
+  assert.deepEqual(fresh, {
+    indexedPages: 615,
+    indexedPagesUpdatedAt: stamp,
+    indexedPagesReused: false,
+    indexedPagesSource: 'sitemaps_api',
+  });
+
+  // 2. Sitemaps API missing/0 + previous positive value -> reuses old value & keeps original timestamp
+  const reused = resolveGscIndexedPages(
+    { sitemap: [{ contents: [{ type: 'web', submitted: '700', indexed: '0' }] }] },
+    { indexedPages: 589, indexedPagesUpdatedAt: prevStamp },
+    stamp
+  );
+  assert.deepEqual(reused, {
+    indexedPages: 589,
+    indexedPagesUpdatedAt: prevStamp,
+    indexedPagesReused: true,
+    indexedPagesSource: 'previous_snapshot',
+  });
+
+  // 3. Legacy prevGsc without indexedPagesUpdatedAt -> reuses value with honest null timestamp
+  const reusedLegacy = resolveGscIndexedPages(
+    null,
+    { indexedPages: 589 },
+    stamp
+  );
+  assert.deepEqual(reusedLegacy, {
+    indexedPages: 589,
+    indexedPagesUpdatedAt: null,
+    indexedPagesReused: true,
+    indexedPagesSource: 'previous_snapshot',
+  });
+
+  // 4. Cold start (no sitemap data, no previous value) -> 0, reused=false, unavailable
+  const coldStart = resolveGscIndexedPages(null, null, stamp);
+  assert.deepEqual(coldStart, {
+    indexedPages: 0,
+    indexedPagesUpdatedAt: null,
+    indexedPagesReused: false,
+    indexedPagesSource: 'unavailable',
+  });
+
+  // 5. Full collectGsc integration with mocked fetch (sitemaps failure -> reuses previous indexedPages)
+  const origFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async (url) => {
+      if (String(url).includes('/sitemaps')) {
+        return { ok: false, status: 500, statusText: 'Internal Server Error', text: async () => 'fail' };
+      }
+      return {
+        ok: true,
+        status: 200,
+        statusText: 'OK',
+        text: async () => JSON.stringify({
+          rows: [{ keys: ['2026-12-30'], clicks: 2, impressions: 40, ctr: 0.05, position: 10.2 }],
+        }),
+      };
+    };
+
+    const gscFallback = await collectGsc(
+      'fake-token',
+      'sc-domain:hippo0913.com',
+      { indexedPages: 589, indexedPagesUpdatedAt: prevStamp },
+      { nowStamp: stamp }
+    );
+    assert.equal(gscFallback.indexedPages, 589);
+    assert.equal(gscFallback.indexedPagesUpdatedAt, prevStamp);
+    assert.equal(gscFallback.indexedPagesReused, true);
+    assert.equal(gscFallback.indexedPagesSource, 'previous_snapshot');
+
+    // Now sitemaps endpoint succeeds -> updates indexedPages and timestamp
+    globalThis.fetch = async (url) => {
+      if (String(url).includes('/sitemaps')) {
+        return {
+          ok: true,
+          status: 200,
+          statusText: 'OK',
+          text: async () => JSON.stringify({
+            sitemap: [{ contents: [{ type: 'web', submitted: '720', indexed: '640' }] }],
+          }),
+        };
+      }
+      return {
+        ok: true,
+        status: 200,
+        statusText: 'OK',
+        text: async () => JSON.stringify({ rows: [] }),
+      };
+    };
+
+    const gscFresh = await collectGsc(
+      'fake-token',
+      'sc-domain:hippo0913.com',
+      { indexedPages: 589, indexedPagesUpdatedAt: prevStamp },
+      { nowStamp: stamp, startDate: '2026-12-28', endDate: '2027-01-01' }
+    );
+    assert.equal(gscFresh.indexedPages, 640);
+    assert.equal(gscFresh.indexedPagesUpdatedAt, stamp);
+    assert.equal(gscFresh.indexedPagesReused, false);
+    assert.equal(gscFresh.indexedPagesSource, 'sitemaps_api');
+    // collectGsc fills missing 0-impression calendar days across startDate..endDate
+    assert.equal(gscFresh.period, '2026-12-28 ~ 2027-01-01');
+    assert.deepEqual(
+      gscFresh.dates.map(d => [d.date, d.impressions]),
+      [
+        ['2026-12-28', 0],
+        ['2026-12-29', 0],
+        ['2026-12-30', 0],
+        ['2026-12-31', 0],
+        ['2027-01-01', 0],
+      ]
+    );
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+
+  // 6. fillMissingGscDates preserves existing days and zero-fills omitted gaps across year boundary
+  const filled = fillMissingGscDates(
+    [
+      { date: '2026-12-30', clicks: 2, impressions: 40, ctr: 5, position: 8.5 },
+      { date: '2027-01-01', clicks: 0, impressions: 3, ctr: 0, position: 12 },
+    ],
+    '2026-12-29',
+    '2027-01-02'
+  );
+  assert.deepEqual(
+    filled.map(d => [d.date, d.impressions, d.clicks]),
+    [
+      ['2026-12-29', 0, 0],
+      ['2026-12-30', 40, 2],
+      ['2026-12-31', 0, 0],
+      ['2027-01-01', 3, 0],
+      ['2027-01-02', 0, 0],
+    ]
+  );
+});
+
+test('notify-feishu-stats: buildCard highlights Google exposure cliff alert at top when gscAnomaly is present and omits it when healthy', () => {
+  const freshTs = new Date().toISOString();
+  const baseData = {
+    updatedAt: '2027-01-02 18:00 CST',
+    periodLabel: '2026-12-05 ~ 2027-01-01',
+    overview: {
+      basePosts: 89,
+      localizedPages: 700,
+      totalViews: 10000,
+      totalImpressions: 50000,
+      activeUsers: 300,
+      totalInteractions: 200,
+      totalPublishedAcrossPlatforms: 240,
+      gscIndexed: 589,
+      gscClicks: 18,
+      gscAvgPosition: 14.2,
+      breakdownViews: { blog: 600, zhihu: 5000, juejin: 4400 },
+      breakdownImpressions: { gsc: 1200, juejin: 48800 },
+      breakdownInteractions: { likes: 100, collects: 80, comments: 20 },
+    },
+    deltas: { daily: {}, weekly: {} },
+    searchEngines: {
+      google: {
+        indexedPages: 589,
+        indexedPagesUpdatedAt: '2026-12-20T08:00:00+08:00',
+        indexedPagesReused: true,
+      },
+      bing: { impressions: 200, clicks: 10, sitemapsDiscoveredUrls: 700, avgPosition: 9.5, queries: [] },
+    },
+    freshness: {
+      zhihuCapturedAt: freshTs,
+      juejinCapturedAt: freshTs,
+    },
+    platforms: [],
+    articles: [],
+  };
+
+  // 1. Healthy card (no gscAnomaly)
+  const healthyCard = buildCard({ ...baseData, gscAnomaly: null }, null);
+  assert.equal(healthyCard.header.template, 'blue');
+  assert.ok(!healthyCard.header.title.content.includes('曝光断崖'));
+  assert.ok(!String(healthyCard.elements[0]?.content || '').includes('Google 搜索曝光断崖告警'));
+  // Google search line surfaces reused freshness hint without exposing internal field names
+  const healthySearchBlock = healthyCard.elements.find(
+    e => e.tag === 'markdown' && String(e.content || '').includes('搜索与仓库动态')
+  );
+  assert.ok(healthySearchBlock?.content.includes('收录 589 页（沿用 2026-12-20）'));
+
+  // 2. Anomaly card (with gscAnomaly generated by detectGscAnomaly)
+  const anomaly = detectGscAnomaly(makeDailySeries([...Array(14).fill(60), 5, 2, 0]));
+  const alertCard = buildCard({ ...baseData, gscAnomaly: anomaly }, null);
+  assert.equal(alertCard.header.template, 'red');
+  assert.ok(alertCard.header.title.content.includes('Google 曝光断崖告警'));
+  assert.equal(alertCard.elements[0].tag, 'markdown');
+  const topBanner = alertCard.elements[0].content;
+  assert.ok(topBanner.includes('Google 搜索曝光断崖告警'));
+  assert.ok(topBanner.includes('下跌 96.1%'));
+  assert.ok(topBanner.includes('12-15: 5'));
+  assert.ok(topBanner.includes('12-17: 0'));
+  assert.equal(alertCard.elements[1].tag, 'hr');
+  // Ensure no internal engineering field names leak into user-facing card copy
+  const serializedCard = JSON.stringify(alertCard);
+  assert.ok(!serializedCard.includes('gscAnomaly'));
+  assert.ok(!serializedCard.includes('sharp_drop'));
+  assert.ok(!serializedCard.includes('low_streak'));
+  assert.ok(!serializedCard.includes('indexedPagesReused'));
+
+  // 3. Fresh indexedPages (reused=false) omits reuse tag cleanly
+  const freshIdxCard = buildCard({
+    ...baseData,
+    gscAnomaly: null,
+    searchEngines: {
+      ...baseData.searchEngines,
+      google: { indexedPages: 640, indexedPagesUpdatedAt: '2027-01-02T18:00:00+08:00', indexedPagesReused: false },
+    },
+    overview: { ...baseData.overview, gscIndexed: 640 },
+  }, null);
+  const freshSearchBlock = freshIdxCard.elements.find(
+    e => e.tag === 'markdown' && String(e.content || '').includes('搜索与仓库动态')
+  );
+  assert.ok(freshSearchBlock?.content.includes('收录 640 页 ｜'));
+  assert.ok(!freshSearchBlock?.content.includes('沿用'));
 });

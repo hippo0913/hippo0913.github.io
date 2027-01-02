@@ -119,7 +119,35 @@ function buildActionsUrl() {
   return DEFAULT_ACTIONS_URL;
 }
 
-function buildCard(data, cloudSummary) {
+function buildGscAnomalyBanner(anomaly) {
+  const summary = anomaly.summary || (() => {
+    const recentRange = anomaly.recentRange
+      ? `（${String(anomaly.recentRange).replace(/\s*~\s*/g, ' 至 ')}）`
+      : '';
+    const recentAvg = anomaly.recentAvgImpressions ?? '-';
+    const baseDays = anomaly.baselineDays || 14;
+    const baseAvg = anomaly.baselineAvgImpressions ?? '-';
+    const dropPart = typeof anomaly.dropPct === 'number'
+      ? `下跌 ${anomaly.dropPct}%`
+      : '出现异常下滑';
+    return `近 ${anomaly.recentDays || 3} 天${recentRange}日均曝光 ${recentAvg}，较前 ${baseDays} 天日均 ${baseAvg} ${dropPart}`;
+  })();
+
+  const lines = [
+    '🚨 **Google 搜索曝光断崖告警**',
+    `• **异常概况**：${escapeMd(summary)}`,
+  ];
+  if (Array.isArray(anomaly.recentDailyImpressions) && anomaly.recentDailyImpressions.length > 0) {
+    const detail = anomaly.recentDailyImpressions
+      .map(d => `${String(d.date || '').slice(5) || d.date}: ${fmtNum(Number(d.impressions || 0))}`)
+      .join(' ｜ ');
+    lines.push(`• **近 ${anomaly.recentDailyImpressions.length} 日曝光**：${detail}`);
+  }
+  lines.push('• **建议优先排查**：核查 Google Search Console 索引覆盖、手动操作与站点地图状态');
+  return lines.join('\n');
+}
+
+export function buildCard(data, cloudSummary) {
   const ov = data?.overview || {};
   const daily = data?.deltas?.daily || {};
   const weekly = data?.deltas?.weekly || {};
@@ -178,6 +206,8 @@ function buildCard(data, cloudSummary) {
     staleAlerts.push(`${names}本机数据已超过 ${oldest.days >= 2 ? `${oldest.days} 天` : `${oldest.hours} 小时`}未更新（上次 ${oldest.date || '-'}），请检查桌面解锁与 Chrome 登录态`);
   }
 
+  const gscAnomaly = data?.gscAnomaly || data?.gsc?.anomaly || null;
+  const hasGscAnomaly = Boolean(gscAnomaly && gscAnomaly.detected !== false);
   const hasWarning = cloudFailed.length > 0 || staleAlerts.length > 0;
   const isDryRun = process.env.DRY_RUN === 'true';
 
@@ -189,12 +219,23 @@ function buildCard(data, cloudSummary) {
   if (workflowFailed) {
     template = 'red';
     title = `${prefix}小河马博客采集异常 · ${dateStr}`;
+  } else if (hasGscAnomaly) {
+    template = 'red';
+    title = `${prefix}小河马博客数据日报（Google 曝光断崖告警）· ${dateStr}`;
   } else if (hasWarning) {
     template = 'orange';
     title = `${prefix}小河马博客数据日报（需留意告警）· ${dateStr}`;
   }
 
   const elements = [];
+
+  if (hasGscAnomaly) {
+    elements.push({
+      tag: 'markdown',
+      content: buildGscAnomalyBanner(gscAnomaly),
+    });
+    elements.push({ tag: 'hr' });
+  }
 
   // Subtitle / window info
   elements.push({
@@ -268,10 +309,16 @@ function buildCard(data, cloudSummary) {
   // Search engines & GitHub & channel breakdown
   const gscImpDelta = fmtDelta(daily.gscImpressions, true);
   const gscClkDelta = fmtDelta(daily.gscClicks, true);
+  const googleSe = data?.searchEngines?.google || {};
+  const gscIdxReused = Boolean(googleSe.indexedPagesReused ?? data?.freshness?.gscIndexedPagesReused);
+  const gscIdxDate = String(googleSe.indexedPagesUpdatedAt || data?.freshness?.gscIndexedPagesUpdatedAt || '').slice(0, 10);
+  const gscIdxNote = gscIdxReused
+    ? (gscIdxDate ? `（沿用 ${gscIdxDate}）` : '（沿用历史值）')
+    : '';
   const yandex = data?.searchEngines?.yandex || {};
   const searchLines = [
     `**搜索与仓库动态**`,
-    `• **Google**：曝光 ${fmtNum(ov.breakdownImpressions?.gsc)}${gscImpDelta ? `（${gscImpDelta}）` : ''} ｜ 点击 ${fmtNum(ov.gscClicks)}${gscClkDelta ? `（${gscClkDelta}）` : ''} ｜ 收录 ${fmtNum(ov.gscIndexed)} 页 ｜ 均排 ${ov.gscAvgPosition ?? '-'}`,
+    `• **Google**：曝光 ${fmtNum(ov.breakdownImpressions?.gsc)}${gscImpDelta ? `（${gscImpDelta}）` : ''} ｜ 点击 ${fmtNum(ov.gscClicks)}${gscClkDelta ? `（${gscClkDelta}）` : ''} ｜ 收录 ${fmtNum(ov.gscIndexed)} 页${gscIdxNote} ｜ 均排 ${ov.gscAvgPosition ?? '-'}`,
     `• **Bing**：曝光 ${fmtNum(bing.impressions)} ｜ 点击 ${fmtNum(bing.clicks)} ｜ Sitemap 发现 ${fmtNum(bing.sitemapsDiscoveredUrls)} URL ｜ 均排 ${bing.avgPosition ?? '-'}`,
   ];
   if (yandex.indexedPages != null || yandex.impressions != null) {
@@ -552,7 +599,10 @@ async function main() {
   console.log(`[feishu-notify] Sent Feishu daily stats card successfully (signed=${Boolean(webhookSecret)}, title="${card.header.title.content}")`);
 }
 
-main().catch(err => {
-  console.error(`[feishu-notify] Fatal: ${err.message}`);
-  process.exit(1);
-});
+const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (IS_MAIN) {
+  main().catch(err => {
+    console.error(`[feishu-notify] Fatal: ${err.message}`);
+    process.exit(1);
+  });
+}

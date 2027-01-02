@@ -267,9 +267,93 @@ async function getGoogleAccessToken(sa, scopes) {
   return data.access_token;
 }
 
-async function collectGsc(accessToken, siteUrl, prevGsc) {
-  const endDate = cstDateOffset(-2);
-  const startDate = cstDateOffset(-29);
+export function resolveGscIndexedPages(sitemapsRes, prevGsc, nowStamp = nowCstIso()) {
+  let indexedFromSitemaps = 0;
+  for (const sm of (sitemapsRes?.sitemap || [])) {
+    for (const c of (sm?.contents || [])) {
+      const idx = Number(c?.indexed || 0);
+      if (Number.isFinite(idx) && idx > indexedFromSitemaps) {
+        indexedFromSitemaps = idx;
+      }
+    }
+  }
+
+  if (indexedFromSitemaps > 0) {
+    return {
+      indexedPages: indexedFromSitemaps,
+      indexedPagesUpdatedAt: nowStamp,
+      indexedPagesReused: false,
+      indexedPagesSource: 'sitemaps_api',
+    };
+  }
+
+  const prevIndexedRaw = Number(prevGsc?.indexedPages || 0);
+  const prevIndexed = Number.isFinite(prevIndexedRaw) && prevIndexedRaw > 0 ? prevIndexedRaw : 0;
+  if (prevIndexed > 0) {
+    return {
+      indexedPages: prevIndexed,
+      indexedPagesUpdatedAt: prevGsc?.indexedPagesUpdatedAt ? String(prevGsc.indexedPagesUpdatedAt) : null,
+      indexedPagesReused: true,
+      indexedPagesSource: 'previous_snapshot',
+    };
+  }
+
+  return {
+    indexedPages: 0,
+    indexedPagesUpdatedAt: null,
+    indexedPagesReused: false,
+    indexedPagesSource: 'unavailable',
+  };
+}
+
+function iterateUtcDateRange(startDate, endDate) {
+  const startMs = Date.parse(`${startDate}T00:00:00Z`);
+  const endMs = Date.parse(`${endDate}T00:00:00Z`);
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || startMs > endMs) {
+    return [];
+  }
+  const dayMs = 86400 * 1000;
+  const spanDays = Math.round((endMs - startMs) / dayMs);
+  if (spanDays > 366) return [];
+  const days = [];
+  for (let i = 0; i <= spanDays; i++) {
+    days.push(new Date(startMs + i * dayMs).toISOString().slice(0, 10));
+  }
+  return days;
+}
+
+export function fillMissingGscDates(rows, startDate, endDate) {
+  const byDate = new Map();
+  for (const r of (Array.isArray(rows) ? rows : [])) {
+    const date = String(r?.date || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    byDate.set(date, {
+      date,
+      clicks: Number(r.clicks || 0),
+      impressions: Number(r.impressions || 0),
+      ctr: Number(r.ctr || 0),
+      position: Number(r.position || 0),
+    });
+  }
+
+  const calendarDays = iterateUtcDateRange(startDate, endDate);
+  if (calendarDays.length === 0) {
+    return Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date));
+  }
+
+  return calendarDays.map(date => byDate.get(date) || {
+    date,
+    clicks: 0,
+    impressions: 0,
+    ctr: 0,
+    position: 0,
+  });
+}
+
+export async function collectGsc(accessToken, siteUrl, prevGsc, options = {}) {
+  const nowStamp = options.nowStamp || nowCstIso();
+  const endDate = options.endDate || cstDateOffset(-2);
+  const startDate = options.startDate || cstDateOffset(-29);
   const encodedSite = encodeURIComponent(siteUrl);
   const queryUrl = `https://www.googleapis.com/webmasters/v3/sites/${encodedSite}/searchAnalytics/query`;
   const sitemapsUrl = `https://www.googleapis.com/webmasters/v3/sites/${encodedSite}/sitemaps`;
@@ -305,17 +389,7 @@ async function collectGsc(accessToken, siteUrl, prevGsc) {
   const toPos = (v) => Number(Number(v || 0).toFixed(1));
 
   const tRow = (totalsRes?.rows || [])[0] || { clicks: 0, impressions: 0, ctr: 0, position: 0 };
-
-  let indexedFromSitemaps = 0;
-  for (const sm of (sitemapsRes?.sitemap || [])) {
-    for (const c of (sm.contents || [])) {
-      const idx = Number(c.indexed || 0);
-      if (idx > indexedFromSitemaps) indexedFromSitemaps = idx;
-    }
-  }
-  const indexedPages = indexedFromSitemaps > 0
-    ? indexedFromSitemaps
-    : Number(prevGsc?.indexedPages || 0);
+  const indexedMeta = resolveGscIndexedPages(sitemapsRes, prevGsc, nowStamp);
 
   const queries = (queriesRes?.rows || []).map(r => ({
     query: r.keys[0],
@@ -355,19 +429,22 @@ async function collectGsc(accessToken, siteUrl, prevGsc) {
     };
   });
 
-  const dates = (datesRes?.rows || [])
+  const rawDates = (datesRes?.rows || [])
     .map(r => ({
       date: r.keys[0],
       clicks: Number(r.clicks || 0),
       impressions: Number(r.impressions || 0),
       ctr: toPct(r.ctr),
       position: toPos(r.position),
-    }))
-    .sort((a, b) => a.date.localeCompare(b.date));
+    }));
+  const dates = fillMissingGscDates(rawDates, startDate, endDate);
 
   return {
     period: `${startDate} ~ ${endDate}`,
-    indexedPages,
+    indexedPages: indexedMeta.indexedPages,
+    indexedPagesUpdatedAt: indexedMeta.indexedPagesUpdatedAt,
+    indexedPagesReused: indexedMeta.indexedPagesReused,
+    indexedPagesSource: indexedMeta.indexedPagesSource,
     totalClicks: Number(tRow.clicks || 0),
     totalImpressions: Number(tRow.impressions || 0),
     avgCtr: toPct(tRow.ctr),
@@ -874,7 +951,7 @@ async function main() {
       try {
         let gsc;
         try {
-          gsc = await collectGsc(token, gscSiteUrl, snapshot.gsc);
+          gsc = await collectGsc(token, gscSiteUrl, snapshot.gsc, { nowStamp: stamp });
         } catch (firstErr) {
           if (sa && /HTTP 403\b/.test(firstErr.message)) {
             const writeToken = await getGoogleAccessToken(sa, ['https://www.googleapis.com/auth/webmasters']);
@@ -883,14 +960,14 @@ async function main() {
               { method: 'PUT', headers: { Authorization: `Bearer ${writeToken}` } }
             );
             console.log(`[cloud-stats] Registered verified GSC property for service account: ${gscSiteUrl}`);
-            gsc = await collectGsc(token, gscSiteUrl, snapshot.gsc);
+            gsc = await collectGsc(token, gscSiteUrl, snapshot.gsc, { nowStamp: stamp });
           } else {
             throw firstErr;
           }
         }
         snapshot.gsc = gsc;
         cloudSources.gsc = stamp;
-        summary.updated.push(`gsc(imp=${gsc.totalImpressions},clk=${gsc.totalClicks},idx=${gsc.indexedPages})`);
+        summary.updated.push(`gsc(imp=${gsc.totalImpressions},clk=${gsc.totalClicks},idx=${gsc.indexedPages}${gsc.indexedPagesReused ? '(reused)' : ''})`);
       } catch (err) {
         console.error(`[cloud-stats] FAIL gsc: ${err.message}`);
         summary.failed.push(`gsc: ${err.message}`);
@@ -988,7 +1065,10 @@ async function main() {
   }
 }
 
-main().catch(err => {
-  console.error('[cloud-stats] Fatal error:', err);
-  process.exit(1);
-});
+const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (IS_MAIN) {
+  main().catch(err => {
+    console.error('[cloud-stats] Fatal error:', err);
+    process.exit(1);
+  });
+}
