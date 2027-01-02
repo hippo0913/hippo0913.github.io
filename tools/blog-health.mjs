@@ -29,6 +29,10 @@ const AS_JSON = process.argv.includes('--json');
 const OFFLINE = process.argv.includes('--offline');
 
 const CLOUD_WORKFLOWS = getHealthWorkflowConfigs();
+const REPO_SLUG_RE = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/;
+const WORKFLOW_FILE_RE = /^[A-Za-z0-9_.-]+\.ya?ml$/;
+const GH_UNAVAILABLE_RE = /\bENOENT\b|not found|not logged into|gh auth login|authentication/i;
+const SECRET_TOKEN_RE = /(?:Bearer\s+[A-Za-z0-9._-]+|gh[pousr]_[A-Za-z0-9_]+|github_pat_[A-Za-z0-9_]+)/gi;
 
 const SYSTEMD_TIMERS = [
   { unit: 'hippo-blog-republish.timer', lastRunFile: '.last-run-republish.txt' },
@@ -52,7 +56,7 @@ const LOCAL_QUEUES = [
   { key: 'ithome', label: 'iT邦幫忙 (zh-TW)', file: 'republish/ithome-queue.json' },
 ];
 
-function getCstParts(date = new Date()) {
+export function getCstParts(date = new Date()) {
   const fmt = new Intl.DateTimeFormat('en-CA', {
     timeZone: TZ,
     year: 'numeric',
@@ -212,57 +216,193 @@ function checkLocalTimers() {
   return { systemdAvailable, timers, cloudHosted: CLOUD_HOSTED_UNITS };
 }
 
-function checkCloudSync(now) {
-  if (OFFLINE) {
+function sanitizeErrorMessage(raw) {
+  const firstLine = String(raw || '')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find(Boolean);
+  if (!firstLine) return 'unknown error';
+  return firstLine.replace(SECRET_TOKEN_RE, '[REDACTED]');
+}
+
+function isGhUnavailableError(errText) {
+  return GH_UNAVAILABLE_RE.test(String(errText || ''));
+}
+
+export function normalizeWorkflowRuns(rawRuns) {
+  if (!Array.isArray(rawRuns)) return [];
+  return rawRuns
+    .map((r) => ({
+      id: r?.databaseId ?? r?.id ?? null,
+      status: r?.status || null,
+      conclusion: r?.conclusion ?? null,
+      createdAt: r?.createdAt || r?.created_at || null,
+      event: r?.event || null,
+    }))
+    .filter((r) => r.createdAt && Number.isFinite(Date.parse(r.createdAt)))
+    .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
+}
+
+function summarizeWorkflowRuns(wf, runs, now, source) {
+  const expectedToday = wf.deadlinesCst.filter((h) => now.hourFloat >= h).length;
+  const totalSuccess = runs.filter((r) => r.conclusion === 'success').length;
+  const todayActive = runs.filter((r) => {
+    const d = getCstParts(new Date(r.createdAt)).dateStr;
+    return d === now.dateStr && (r.conclusion === 'success' || r.status === 'in_progress' || r.status === 'queued');
+  });
+  const latest = runs[0] || null;
+  return {
+    label: wf.label,
+    workflow: wf.file,
+    source,
+    todayCount: todayActive.length,
+    expectedToday,
+    okToday: todayActive.length >= expectedToday,
+    recentSuccessSample: totalSuccess,
+    latestRunAt: latest ? getCstParts(new Date(latest.createdAt)).isoLike : null,
+    latestConclusion: latest ? latest.conclusion || latest.status : null,
+  };
+}
+
+function isValidRepoSlug(repoSlug) {
+  const value = String(repoSlug || '');
+  if (!REPO_SLUG_RE.test(value)) return false;
+  const [owner, repo] = value.split('/');
+  return owner !== '.' && owner !== '..' && repo !== '.' && repo !== '..';
+}
+
+function isValidWorkflowFile(wfFile) {
+  const value = String(wfFile || '');
+  return WORKFLOW_FILE_RE.test(value) && value !== '.yml' && value !== '.yaml' && !value.includes('..');
+}
+
+export function fetchWorkflowRunsViaGh(wfFile, { repoSlug = REPO_SLUG, execFn = tryExec } = {}) {
+  if (!isValidRepoSlug(repoSlug) || !isValidWorkflowFile(wfFile)) {
+    return { ok: false, error: 'invalid repo or workflow identifier' };
+  }
+  const res = execFn('gh', [
+    'run',
+    'list',
+    '--repo',
+    repoSlug,
+    '--workflow',
+    wfFile,
+    '--limit',
+    '20',
+    '--json',
+    'databaseId,status,conclusion,createdAt,event',
+  ]);
+  if (!res || !res.ok) {
+    return { ok: false, error: sanitizeErrorMessage(res?.error) };
+  }
+  try {
+    const parsed = JSON.parse(res.stdout);
+    if (!Array.isArray(parsed)) {
+      return { ok: false, error: 'invalid JSON array from gh CLI' };
+    }
+    return { ok: true, runs: normalizeWorkflowRuns(parsed) };
+  } catch (err) {
+    return { ok: false, error: `invalid JSON from gh CLI (${sanitizeErrorMessage(err?.message)})` };
+  }
+}
+
+export async function fetchWorkflowRunsViaRest(
+  wfFile,
+  { repoSlug = REPO_SLUG, fetchFn = globalThis.fetch, env = process.env, timeoutMs = 15_000 } = {},
+) {
+  if (!isValidRepoSlug(repoSlug) || !isValidWorkflowFile(wfFile)) {
+    return { ok: false, error: 'invalid repo or workflow identifier' };
+  }
+  if (typeof fetchFn !== 'function') {
+    return { ok: false, error: 'fetch unavailable' };
+  }
+  const [owner, repo] = String(repoSlug).split('/');
+  const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/workflows/${encodeURIComponent(wfFile)}/runs?per_page=20`;
+  const baseHeaders = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'hippo0913-blog-health',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+  const token = String(env?.GH_TOKEN || env?.GITHUB_TOKEN || '').trim();
+
+  try {
+    let res = await fetchFn(url, {
+      headers: token ? { ...baseHeaders, Authorization: `Bearer ${token}` } : baseHeaders,
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (token && res?.status === 401) {
+      res = await fetchFn(url, {
+        headers: baseHeaders,
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+    }
+    if (!res?.ok) {
+      const remaining = typeof res?.headers?.get === 'function' ? res.headers.get('x-ratelimit-remaining') : null;
+      const suffix = remaining === '0' ? ' (rate limited)' : '';
+      return { ok: false, error: `HTTP ${res?.status ?? 'unknown'}${suffix}` };
+    }
+    const payload = await res.json();
+    if (!Array.isArray(payload?.workflow_runs)) {
+      return { ok: false, error: 'invalid REST API payload' };
+    }
+    return { ok: true, runs: normalizeWorkflowRuns(payload.workflow_runs) };
+  } catch (err) {
+    return { ok: false, error: sanitizeErrorMessage(err?.message || err) };
+  }
+}
+
+export async function checkCloudSync(
+  now,
+  {
+    offline = OFFLINE,
+    workflows = CLOUD_WORKFLOWS,
+    repoSlug = REPO_SLUG,
+    execFn = tryExec,
+    fetchFn = globalThis.fetch,
+    env = process.env,
+    timeoutMs = 15_000,
+  } = {},
+) {
+  if (offline) {
     return { mode: 'offline', workflows: [] };
   }
   const results = [];
-  let ghReachable = true;
+  let ghSkipReason = null;
+  let usedRest = false;
+  let hasUnavailable = false;
 
-  for (const wf of CLOUD_WORKFLOWS) {
-    const expectedToday = wf.deadlinesCst.filter((h) => now.hourFloat >= h).length;
-    const res = tryExec('gh', [
-      'run',
-      'list',
-      '--repo',
-      REPO_SLUG,
-      '--workflow',
-      wf.file,
-      '--limit',
-      '20',
-      '--json',
-      'databaseId,status,conclusion,createdAt,event',
-    ]);
-    if (!res.ok) {
-      ghReachable = false;
-      results.push({
-        label: wf.label,
-        workflow: wf.file,
-        status: 'unavailable',
-        error: res.error.split('\n')[0],
-      });
+  for (const wf of workflows) {
+    let ghErr = ghSkipReason;
+    if (!ghSkipReason) {
+      const ghRes = fetchWorkflowRunsViaGh(wf.file, { repoSlug, execFn });
+      if (ghRes.ok) {
+        results.push(summarizeWorkflowRuns(wf, ghRes.runs, now, 'gh'));
+        continue;
+      }
+      ghErr = ghRes.error;
+      if (isGhUnavailableError(ghErr)) {
+        ghSkipReason = ghErr;
+      }
+    }
+
+    const restRes = await fetchWorkflowRunsViaRest(wf.file, { repoSlug, fetchFn, env, timeoutMs });
+    if (restRes.ok) {
+      usedRest = true;
+      results.push(summarizeWorkflowRuns(wf, restRes.runs, now, 'rest'));
       continue;
     }
-    const runs = JSON.parse(res.stdout);
-    const totalSuccess = runs.filter((r) => r.conclusion === 'success').length;
-    const todayActive = runs.filter((r) => {
-      const d = getCstParts(new Date(r.createdAt)).dateStr;
-      return d === now.dateStr && (r.conclusion === 'success' || r.status === 'in_progress' || r.status === 'queued');
-    });
-    const latest = runs[0] || null;
+
+    hasUnavailable = true;
     results.push({
       label: wf.label,
       workflow: wf.file,
-      todayCount: todayActive.length,
-      expectedToday,
-      okToday: todayActive.length >= expectedToday,
-      recentSuccessSample: totalSuccess,
-      latestRunAt: latest ? getCstParts(new Date(latest.createdAt)).isoLike : null,
-      latestConclusion: latest ? latest.conclusion || latest.status : null,
+      status: 'unavailable',
+      error: `gh: ${ghErr}; rest: ${restRes.error}`,
     });
   }
 
-  return { mode: ghReachable ? 'live' : 'offline-fallback', workflows: results };
+  const mode = hasUnavailable ? 'offline-fallback' : usedRest ? 'rest-fallback' : 'live';
+  return { mode, workflows: results };
 }
 
 function checkLatestIndexingLog() {
@@ -336,7 +476,7 @@ function printHuman(report) {
   }
 }
 
-function main() {
+async function main() {
   const now = getCstParts();
   const localQueues = checkLocalQueues(now.dateStr);
   const report = {
@@ -345,7 +485,7 @@ function main() {
     localQueues,
     republishQueue: localQueues.zhihuJuejin,
     localTimers: checkLocalTimers(),
-    cloudSync: checkCloudSync(now),
+    cloudSync: await checkCloudSync(now),
     indexing: checkLatestIndexingLog(),
   };
 
@@ -356,4 +496,10 @@ function main() {
   }
 }
 
-main();
+const IS_MAIN = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+if (IS_MAIN) {
+  main().catch((err) => {
+    console.error(sanitizeErrorMessage(err?.message || err));
+    process.exitCode = 1;
+  });
+}
