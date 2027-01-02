@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-02 19:58 CST",
+  "updatedAt": "2027-01-02 20:46 CST",
   "capturedAt": "2027-01-01T23:13:43+08:00",
   "periodLabel": "2026-12-04 ~ 2026-12-31",
   "overview": {
@@ -3810,7 +3810,7 @@
     }
   ],
   "github": {
-    "updatedAt": "2027-01-02 19:58 CST",
+    "updatedAt": "2027-01-02 20:46 CST",
     "totals": {
       "repos": 4,
       "kitRepos": 3,
@@ -3972,41 +3972,9 @@
   "contentHealth": {
     "totalPosts": 89,
     "staleDays": 90,
-    "staleCount": 40,
+    "staleCount": 37,
     "uniqueExternalUrls": 57,
     "stalePosts": [
-      {
-        "slug": "claude-code-best-practice",
-        "title": "如何用好 Claude Code：我的最优实践总结",
-        "url": "https://hippo0913.com/2026/03/12/ai-tools/claude-code-best-practice/",
-        "effectiveDate": "2026-03-12",
-        "ageDays": 296,
-        "signals": [
-          "cli",
-          "config"
-        ]
-      },
-      {
-        "slug": "claude-code-hooks-practice",
-        "title": "Claude Code Hooks 实战：任务完成自动通知",
-        "url": "https://hippo0913.com/2026/03/25/ai-tools/claude-code-hooks-practice/",
-        "effectiveDate": "2026-03-25",
-        "ageDays": 283,
-        "signals": [
-          "cli",
-          "config"
-        ]
-      },
-      {
-        "slug": "claude-code-subagent-practice",
-        "title": "Claude Code Subagent 实战：并行重写 20 篇博客",
-        "url": "https://hippo0913.com/2026/03/25/ai-tools/claude-code-subagent-practice/",
-        "effectiveDate": "2026-03-25",
-        "ageDays": 283,
-        "signals": [
-          "config"
-        ]
-      },
       {
         "slug": "desktop-quickstart",
         "title": "精读官方文档：Desktop 快速开始",
@@ -4138,8 +4106,49 @@
         "signals": [
           "cli"
         ]
+      },
+      {
+        "slug": "claude-quickstart",
+        "title": "精读官方文档：快速开始",
+        "url": "https://hippo0913.com/2026/03/28/ai-tools/official-docs/claude-quickstart/",
+        "effectiveDate": "2026-03-31",
+        "ageDays": 277,
+        "signals": [
+          "cli"
+        ]
+      },
+      {
+        "slug": "features-overview",
+        "title": "精读官方文档：扩展 Claude Code",
+        "url": "https://hippo0913.com/2026/03/03/ai-tools/official-docs/features-overview/",
+        "effectiveDate": "2026-03-31",
+        "ageDays": 277,
+        "signals": [
+          "config"
+        ]
+      },
+      {
+        "slug": "jetbrains",
+        "title": "精读官方文档：JetBrains IDEs",
+        "url": "https://hippo0913.com/2026/03/12/ai-tools/official-docs/jetbrains/",
+        "effectiveDate": "2026-03-31",
+        "ageDays": 277,
+        "signals": [
+          "cli"
+        ]
       }
-    ]
+    ],
+    "linkCheck": {
+      "checkedAt": "2027-01-02T12:41:20.753Z",
+      "summary": {
+        "total": 57,
+        "ok": 56,
+        "broken": 0,
+        "blocked": 1,
+        "warn": 0
+      },
+      "broken": []
+    }
   },
   "socialSnippets": [
     {

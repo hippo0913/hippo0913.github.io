@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2027-01-02T12:41:20.753Z",
+  "summary": {
+    "total": 57,
+    "ok": 56,
+    "broken": 0,
+    "blocked": 1,
+    "warn": 0
+  },
+  "broken": []
+}
