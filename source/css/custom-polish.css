@@ -2226,6 +2226,162 @@ body.read-mode .hippo-post-cta {
   }
 }
 
+/* ==========================================================================
+   顶部轻量多语种建议条（不强制跳转，爬虫与真人体验一致）
+   ========================================================================== */
+.hippo-lang-banner {
+  position: fixed;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  z-index: 85;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: rgba(248, 250, 252, 0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border-color, #e2e8f0);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
+  color: var(--font-color, #1e293b);
+}
+
+[data-theme="dark"] .hippo-lang-banner {
+  background: rgba(22, 27, 34, 0.96);
+  border-color: var(--card-border-color, #30363d);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+  color: var(--font-color, #e6edf3);
+}
+
+.hippo-lang-banner-inner {
+  padding: 8px 10px 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.hippo-lang-banner-msg {
+  color: var(--font-color, #1e293b);
+  font-weight: 500;
+}
+
+.hippo-lang-banner-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.hippo-lang-banner-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff !important;
+  background: #2563eb;
+  border: 1px solid #2563eb;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.hippo-lang-banner-link:hover,
+.hippo-lang-banner-link:focus-visible {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff !important;
+  outline: 2px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .hippo-lang-banner-link {
+  background: #2563eb;
+  border-color: #3b82f6;
+}
+
+[data-theme="dark"] .hippo-lang-banner-link:hover,
+[data-theme="dark"] .hippo-lang-banner-link:focus-visible {
+  background: #1d4ed8;
+  border-color: #60a5fa;
+  outline-color: rgba(96, 165, 250, 0.45);
+}
+
+.hippo-lang-banner-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.hippo-lang-banner-close:hover,
+.hippo-lang-banner-close:focus-visible {
+  color: var(--font-color, #0f172a);
+  background: rgba(148, 163, 184, 0.16);
+  border-color: var(--card-border-color, #cbd5e1);
+  outline: none;
+}
+
+[data-theme="dark"] .hippo-lang-banner-close {
+  color: #9ca3af;
+}
+
+[data-theme="dark"] .hippo-lang-banner-close:hover,
+[data-theme="dark"] .hippo-lang-banner-close:focus-visible {
+  color: #f0f6fc;
+  background: rgba(148, 163, 184, 0.2);
+  border-color: #484f58;
+}
+
+body.read-mode .hippo-lang-banner {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  .hippo-lang-banner {
+    top: 66px;
+    width: calc(100% - 20px);
+    max-width: calc(100% - 20px);
+  }
+
+  .hippo-lang-banner-inner {
+    padding: 8px 10px 8px 12px;
+    justify-content: space-between;
+    gap: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .hippo-lang-banner-msg {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .hippo-lang-banner-close {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media print {
+  .hippo-lang-banner {
+    display: none !important;
+  }
+}
+
 /* 遵循系统减少动效偏好 */
 @media (prefers-reduced-motion: reduce) {
   *,

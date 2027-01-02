@@ -608,12 +608,107 @@ hexo.extend.filter.register('before_generate', () => {
   }
 }, 20)
 
+const LANG_BANNER_COPY = {
+  en: { msg: 'Read this page in English?', btn: 'Switch to English', close: 'Dismiss language suggestion' },
+  ja: { msg: 'このページを日本語で読みますか？', btn: '日本語に切り替え', close: '言語の提案を閉じる' },
+  ko: { msg: '이 페이지를 한국어로 읽으시겠습니까?', btn: '한국어로 전환', close: '언어 제안 닫기' },
+  'zh-TW': { msg: '要以繁體中文閱讀此頁面嗎？', btn: '切換至繁體中文', close: '關閉語言建議' },
+  es: { msg: '¿Prefieres leer esta página en español?', btn: 'Cambiar a Español', close: 'Cerrar sugerencia de idioma' },
+  fr: { msg: 'Lire cette page en français ?', btn: 'Passer en Français', close: 'Fermer la suggestion de langue' },
+  ru: { msg: 'Читать эту страницу на русском?', btn: 'Перейти на русский', close: 'Закрыть предложение языка' }
+}
+
+function matchSuggestedLocale(languages, targetMap) {
+  if (!targetMap || typeof targetMap !== 'object') return null
+  const list = Array.isArray(languages) ? languages : [languages || '']
+  let nonZh = false
+  let code = ''
+  for (let i = 0; i < list.length; i++) {
+    const l = String(list[i] || '').trim().toLowerCase().replace(/_/g, '-')
+    if (!l) continue
+    if (/^zh-(?:tw|hk|mo|hant)(?:-|$)|^zh-[a-z]+-hant(?:-|$)/.test(l)) {
+      if (targetMap['zh-TW']) code = 'zh-TW'
+      break
+    }
+    if (/^zh(?:-|$)/.test(l)) {
+      nonZh = false
+      break
+    }
+    nonZh = true
+    const primary = l.split('-')[0]
+    if (targetMap[primary]) {
+      code = primary
+      break
+    }
+  }
+  if (!code && nonZh && targetMap.en) code = 'en'
+  return code || null
+}
+
+function buildLangBridgeScript(hrefMap, enableBanner) {
+  const shouldEnable = typeof enableBanner === 'boolean'
+    ? enableBanner
+    : Boolean(hrefMap && Object.keys(hrefMap).length > 0)
+  let bannerBlock = ''
+  if (shouldEnable) {
+    const safeHrefMap = JSON.stringify(hrefMap || {}).replace(/<\//g, '<\\/')
+    const safeCopyMap = JSON.stringify(LANG_BANNER_COPY).replace(/<\//g, '<\\/')
+    bannerBlock =
+      `var M0=${safeHrefMap},C=${safeCopyMap};` +
+      `var rmBar=function(){var b=document.getElementById('hippo-lang-banner');if(b&&b.parentNode)b.parentNode.removeChild(b);};` +
+      `var syncBanner=function(fromPjax){` +
+      `var curPref=null;try{curPref=localStorage.getItem(k);}catch(_){}` +
+      `if(dismissed||curPref){rmBar();return;}` +
+      `if(!document.body)return;` +
+      `var M=fromPjax?{}:M0,el=document.getElementById('hippo-lang-targets');` +
+      `if(el){try{M=JSON.parse(el.textContent||'{}')||{};}catch(_){M={};}}` +
+      `var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''],nonZh=false,code='';` +
+      `for(var i=0;i<ls.length;i++){var l=String(ls[i]||'').trim().toLowerCase().replace(/_/g,'-');if(!l)continue;` +
+      `if(/^zh-(?:tw|hk|mo|hant)(?:-|$)|^zh-[a-z]+-hant(?:-|$)/.test(l)){if(M['zh-TW']){code='zh-TW';}break;}` +
+      `if(/^zh(?:-|$)/.test(l)){nonZh=false;break;}` +
+      `nonZh=true;` +
+      `var p=l.split('-')[0];` +
+      `if(M[p]){code=p;break;}` +
+      `}` +
+      `if(!code&&nonZh&&M.en){code='en';}` +
+      `var href=code?M[code]:'';` +
+      `if(!href){rmBar();return;}` +
+      `var copy=C[code]||C.en,fullHref=href+(location.search||'')+(location.hash||'');` +
+      `var bar=document.getElementById('hippo-lang-banner');` +
+      `if(bar){` +
+      `bar.setAttribute('aria-label',copy.msg);bar.setAttribute('lang',code);` +
+      `var mEl=bar.querySelector('.hippo-lang-banner-msg'),lEl=bar.querySelector('a[data-lang-switch]'),cEl=bar.querySelector('button[data-lang-banner-close]');` +
+      `if(mEl)mEl.textContent=copy.msg;` +
+      `if(lEl){lEl.setAttribute('data-lang-switch',code);lEl.setAttribute('href',fullHref);lEl.textContent=copy.btn;}` +
+      `if(cEl)cEl.setAttribute('aria-label',copy.close);` +
+      `return;` +
+      `}` +
+      `bar=document.createElement('div');bar.id='hippo-lang-banner';bar.className='hippo-lang-banner';bar.setAttribute('role','region');bar.setAttribute('aria-label',copy.msg);bar.setAttribute('lang',code);` +
+      `var inner=document.createElement('div');inner.className='hippo-lang-banner-inner';` +
+      `var msg=document.createElement('span');msg.className='hippo-lang-banner-msg';msg.textContent=copy.msg;` +
+      `var actions=document.createElement('div');actions.className='hippo-lang-banner-actions';` +
+      `var link=document.createElement('a');link.className='hippo-lang-banner-link';link.setAttribute('data-lang-switch',code);link.setAttribute('href',fullHref);link.textContent=copy.btn;` +
+      `var closeBtn=document.createElement('button');closeBtn.type='button';closeBtn.className='hippo-lang-banner-close';closeBtn.setAttribute('data-lang-banner-close','1');closeBtn.setAttribute('aria-label',copy.close);closeBtn.textContent='\\u00d7';` +
+      `closeBtn.addEventListener('click',function(){dismissed=true;try{localStorage.setItem(k,'zh-CN');}catch(_){}rmBar();});` +
+      `actions.appendChild(link);actions.appendChild(closeBtn);inner.appendChild(msg);inner.appendChild(actions);bar.appendChild(inner);document.body.appendChild(bar);` +
+      `};` +
+      `if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',function(){syncBanner(false);},{once:true});}else{syncBanner(false);}` +
+      `document.addEventListener('pjax:complete',function(){syncBanner(true);});`
+  }
+
+  return (
+    `<script>(function(){try{var k='hippo_lang_pref',dismissed=false;${bannerBlock}` +
+    `document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-lang-switch]');if(!a)return;dismissed=true;try{localStorage.setItem(k,a.getAttribute('data-lang-switch'));}catch(_){}var bar=document.getElementById('hippo-lang-banner');if(bar&&bar.parentNode)bar.parentNode.removeChild(bar);if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0&&a.href){e.preventDefault();e.stopImmediatePropagation();location.assign(a.href);}},true);` +
+    `}catch(_){}})();</script>`
+  )
+}
+
 /**
- * 7 语种桥接过滤器（/ <-> /en/ /ja/ /ko/ /zh-tw/ /es/ /fr/）：
+ * 8 语种桥接过滤器（/ <-> /en/ /ja/ /ko/ /zh-tw/ /es/ /fr/ /ru/）：
  * 1. 非默认语种共享主站 /img/ 静态资源，且同语种尚未翻译的站内文章链接自动降级为纯文本（零 404、零跨语种串跳）；
  * 2. 下拉语言菜单直达对应语种同篇文章（未翻译时自动回退目标语种首页），并标注 data-lang-switch；
  * 3. 为已翻译成对页面输出完整 N 向 hreflang 互指矩阵与 x-default；
- * 4. 在默认中文主站注入首次访问浏览器语言自动分流（母语优先 -> 非中文英语兜底 -> 手动偏好永久记忆，跳过爬虫）。
+ * 4. 在默认中文主站首次访问且无偏好时，为非中文浏览器渲染可关闭的顶部轻量语言建议条（不按 UA 强制重定向，点击切换或关闭均记住偏好）。
  */
 hexo.extend.filter.register('after_render:html', function (html, data) {
   if (typeof html !== 'string' || !html) return html
@@ -720,36 +815,23 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
       headParts.push(`<link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}${buildLocalizedHref(xDefaultLoc, relRoute)}">`)
     }
 
-    let autoRedirectBlock = ''
+    const hrefMap = {}
     if (curLoc.isDefault) {
-      const targetMap = {}
       for (const loc of availLocales) {
         if (!loc.isDefault) {
-          targetMap[loc.code] = buildLocalizedHref(loc, relRoute)
+          hrefMap[loc.code] = buildLocalizedHref(loc, relRoute)
         }
       }
-      if (Object.keys(targetMap).length > 0) {
-        const safeTargetMap = JSON.stringify(targetMap).replace(/<\//g, '<\\/')
-        autoRedirectBlock =
-          `if(!pref&&!/bot|crawl|spider|slurp|bingpreview|lighthouse|headless|facebookexternalhit|twitterbot|whatsapp|telegrambot|slackbot|duckduckbot|yandex|baiduspider|sogou|bytespider|gptbot|claudebot|google-inspectiontool|yeti|daum|line|kakao|micromessenger|wechat|pinterest|discordbot|embedly|oai-searchbot|perplexitybot|amazonbot/i.test(navigator.userAgent||'')){` +
-          `var M=${safeTargetMap},ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||''],nonZh=false,dst='';` +
-          `for(var i=0;i<ls.length;i++){var l=String(ls[i]||'').toLowerCase();if(!l)continue;` +
-          `if(/^zh-(tw|hk|mo|hant)/.test(l)){if(M['zh-TW']){dst=M['zh-TW'];}break;}` +
-          `if(/^zh\\b|^zh-/.test(l)){nonZh=false;break;}` +
-          `nonZh=true;` +
-          `var p=l.split('-')[0];` +
-          `if(M[p]){dst=M[p];break;}` +
-          `}` +
-          `if(!dst&&nonZh&&M.en){dst=M.en;}` +
-          `if(dst){location.replace(dst+location.search+location.hash);return;}` +
-          `}`
+      const targetsTag = `<script id="hippo-lang-targets" type="application/json">${JSON.stringify(hrefMap).replace(/<\//g, '<\\/')}</script>`
+      if (/<div\b[^>]*\bid="body-wrap"[^>]*>/i.test(html)) {
+        html = html.replace(/(<div\b[^>]*\bid="body-wrap"[^>]*>)/i, `$1${targetsTag}`)
+      } else if (html.includes('</body>')) {
+        html = html.replace('</body>', `${targetsTag}\n</body>`)
       }
     }
 
     // 跨语种切换必须绕过 PJAX 强制整页跳转，确保 <html lang>、#local-search、#sidebar 与 GLOBAL_CONFIG 完整切换
-    headParts.push(
-      `<script>(function(){try{var k='hippo_lang_pref',pref=localStorage.getItem(k);${autoRedirectBlock}document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[data-lang-switch]');if(!a)return;try{localStorage.setItem(k,a.getAttribute('data-lang-switch'));}catch(_){}if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0&&a.href){e.preventDefault();e.stopImmediatePropagation();location.assign(a.href);}},true);}catch(_){}})();</script>`
-    )
+    headParts.push(buildLangBridgeScript(curLoc.isDefault ? hrefMap : null, curLoc.isDefault))
 
     // 4. 根目录 404.html 多语种 SEO 修正 + 按访问路径前缀客户端本地化
     if (curLoc.isDefault && relRoute === '/404.html') {
@@ -784,3 +866,9 @@ hexo.extend.filter.register('after_render:html', function (html, data) {
 
   return html
 }, 25)
+
+module.exports = {
+  LANG_BANNER_COPY,
+  matchSuggestedLocale,
+  buildLangBridgeScript
+}
