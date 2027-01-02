@@ -38,18 +38,24 @@ const LOCAL_STALE_THRESHOLD_HOURS = 48;
 
 const MILESTONE_GATES = [
   {
-    id: 'awesome-claude-code-14d',
-    date: '2026-12-24',
-    title: 'agent-harness-starter 满 14 天，补一次实质提交后去 hesreallyhim/awesome-claude-code (60k★) 提 Issue Form',
-    url: 'https://github.com/hesreallyhim/awesome-claude-code/issues/new/choose',
-  },
-  {
     id: 'geeknews-ko-30d',
     date: '2027-01-13',
     title: 'GeekNews 注册满 30 天，手动发布韩语首篇（republish/01-harness-architecture-and-setup-handbook/geeknews-ko.md）',
     url: 'https://news.hada.io/write',
   },
 ];
+
+function isSafeHttpUrl(url) {
+  return typeof url === 'string' && /^https?:\/\//i.test(url.trim());
+}
+
+function formatWatchExpiresAt(iso) {
+  if (!iso) return '';
+  const ms = Date.parse(String(iso));
+  if (!Number.isFinite(ms)) return String(iso).trim();
+  const cst = new Date(ms + 8 * 3600 * 1000);
+  return `${cst.toISOString().slice(0, 16).replace('T', ' ')} CST`;
+}
 
 function parseIsoMs(ts) {
   if (!ts) return null;
@@ -487,6 +493,40 @@ export function buildCard(data, cloudSummary) {
     }
     if (quietOpen.length > 0) {
       todoLines.push(`• **Awesome PR 待审**：${quietOpen.join(' · ')}（暂无新评论）`);
+    }
+  }
+
+  // Awesome list submission gate watch (e.g. hesreallyhim/awesome-claude-code)
+  const watchLists = Array.isArray(eco.awesomeWatchLists) ? eco.awesomeWatchLists : [];
+  if (watchLists.length > 0) {
+    const restrictedItems = [];
+    const unknownItems = [];
+    for (const wl of watchLists) {
+      if (!wl || typeof wl !== 'object') continue;
+      const label = String(wl.id || wl.listLabel || (wl.owner && wl.repo ? `${wl.owner}/${wl.repo}` : '')).trim();
+      if (!label) continue;
+      const safeRepoUrl = isSafeHttpUrl(wl.url) ? wl.url.trim() : '';
+      const rawSubmitUrl = wl.submitUrl || (wl.owner && wl.repo ? `https://github.com/${wl.owner}/${wl.repo}/issues/new/choose` : safeRepoUrl);
+      const safeSubmitUrl = isSafeHttpUrl(rawSubmitUrl) ? rawSubmitUrl.trim() : '';
+      const repoLabel = safeRepoUrl ? `[${escapeMd(label)}](${safeRepoUrl})` : escapeMd(label);
+
+      if (wl.status === 'open') {
+        const kitHint = wl.kit ? `（可提交 ${escapeMd(wl.kit)}）` : '';
+        const actionPart = safeSubmitUrl ? ` → [立即投稿](${safeSubmitUrl})` : '';
+        todoLines.push(`• 🎉 **Awesome 投稿已解封**：${escapeMd(label)} 已开放外部提交${kitHint}${actionPart}`);
+      } else if (wl.status === 'restricted') {
+        const expStr = formatWatchExpiresAt(wl.expiresAt);
+        const expHint = expStr ? `暂限协作者（预计 ${escapeMd(expStr)} 解封）` : '暂限协作者（持续巡检中）';
+        restrictedItems.push(`${repoLabel} ${expHint}`);
+      } else {
+        unknownItems.push(`${repoLabel} 状态暂不可用（待下次巡检）`);
+      }
+    }
+    if (restrictedItems.length > 0) {
+      todoLines.push(`• 🔒 **Awesome 投稿门禁**：${restrictedItems.join(' ｜ ')}`);
+    }
+    if (unknownItems.length > 0) {
+      todoLines.push(`• ⏳ **Awesome 投稿门禁**：${unknownItems.join(' ｜ ')}`);
     }
   }
 

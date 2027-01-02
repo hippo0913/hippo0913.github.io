@@ -37,6 +37,27 @@ export const AWESOME_TRACKED_PRS = [
     kit: 'agent-harness-starter',
     listLabel: 'awesome-ai-agents',
   },
+  {
+    id: 'ai-boost#1063',
+    owner: 'ai-boost',
+    repo: 'awesome-harness-engineering',
+    number: 1063,
+    kit: 'agent-harness-starter',
+    listLabel: 'awesome-harness-engineering',
+  },
+];
+
+export const AWESOME_WATCH_LISTS = [
+  {
+    id: 'hesreallyhim/awesome-claude-code',
+    owner: 'hesreallyhim',
+    repo: 'awesome-claude-code',
+    kit: 'agent-harness-starter',
+    listLabel: 'awesome-claude-code',
+    submitUrl: 'https://github.com/hesreallyhim/awesome-claude-code/issues/new/choose',
+    baselineIssueNumber: 4247,
+    baselineCreatedAt: '2026-12-31T00:20:05Z',
+  },
 ];
 
 export const STATIC_PAGE_TITLES = {
@@ -706,6 +727,201 @@ export async function fetchAwesomePrsStatus(offline, prevPrs) {
         totalDiscussion: 0,
         updatedAt: '',
         mergedAt: null,
+      });
+    }
+  }
+  return results;
+}
+
+const AWESOME_WATCH_GRAPHQL_QUERY =
+  'query($owner:String!, $name:String!){ repository(owner:$owner, name:$name){ interactionAbility { limit origin expiresAt } } }';
+
+async function fetchGithubGraphqlInteractionAbility(owner, repo, token, fetchFn, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetchFn('https://api.github.com/graphql', {
+      method: 'POST',
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'hippo0913-dashboard/2.0',
+        'Content-Type': 'application/json',
+        Accept: 'application/vnd.github+json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        query: AWESOME_WATCH_GRAPHQL_QUERY,
+        variables: { owner, name: repo },
+      }),
+    });
+    if (!res.ok) return null;
+    const json = await res.json();
+    if (!json || typeof json !== 'object') return null;
+    if (Array.isArray(json.errors) && json.errors.length > 0) return null;
+    const repoObj = json.data?.repository;
+    if (!repoObj || typeof repoObj !== 'object' || !('interactionAbility' in repoObj)) {
+      return null;
+    }
+    const ia = repoObj.interactionAbility;
+    if (ia !== null && typeof ia !== 'object') return null;
+    const limit = ia && typeof ia.limit === 'string' && ia.limit.trim()
+      ? ia.limit.trim()
+      : 'NO_LIMIT';
+    return {
+      status: limit === 'COLLABORATORS_ONLY' ? 'restricted' : 'open',
+      limit,
+      origin: ia?.origin || null,
+      expiresAt: ia?.expiresAt || null,
+    };
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function fetchGithubPublicIssuesSafe(owner, repo, fetchFn, timeoutMs) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetchFn(
+      `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/issues?state=all&per_page=10`,
+      {
+        signal: controller.signal,
+        headers: {
+          'User-Agent': 'hippo0913-dashboard/2.0',
+          Accept: 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+        },
+      }
+    );
+    if (!res.ok) return null;
+    const json = await res.json();
+    return Array.isArray(json) ? json : null;
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function findExternalIssueAfterBaseline(issues, baselineIssueNumber, baselineCreatedAt) {
+  const baseNum = Number(baselineIssueNumber || 0);
+  const baseMs = Date.parse(String(baselineCreatedAt || ''));
+  if (!Number.isFinite(baseNum) || !Number.isFinite(baseMs)) return null;
+
+  let matched = null;
+  for (const issue of issues) {
+    if (!issue || typeof issue !== 'object') continue;
+    if (issue.pull_request) continue;
+    if (issue.author_association !== 'NONE') continue;
+    const num = Number(issue.number);
+    if (!Number.isFinite(num) || num <= baseNum) continue;
+    const createdMs = Date.parse(String(issue.created_at || ''));
+    if (!Number.isFinite(createdMs) || createdMs <= baseMs) continue;
+    if (!matched || num > Number(matched.number)) {
+      matched = issue;
+    }
+  }
+  return matched;
+}
+
+export async function fetchAwesomeWatchListsStatus(offline, prevWatchLists, options = {}) {
+  const opts = options && typeof options === 'object' ? options : {};
+  const prevById = new Map(
+    (Array.isArray(prevWatchLists) ? prevWatchLists : [])
+      .filter((item) => item && typeof item === 'object' && item.id)
+      .map((item) => [item.id, item])
+  );
+  const fetchFn = typeof opts.fetchImpl === 'function' ? opts.fetchImpl : globalThis.fetch;
+  const lists = Array.isArray(opts.lists) ? opts.lists : AWESOME_WATCH_LISTS;
+  const timeoutMs =
+    Number.isFinite(Number(opts.timeoutMs)) && Number(opts.timeoutMs) > 0
+      ? Number(opts.timeoutMs)
+      : 9000;
+  const nowDate = opts.now instanceof Date ? opts.now : (opts.now ? new Date(opts.now) : new Date());
+  const checkedAt = Number.isFinite(nowDate.getTime()) ? nowDate.toISOString() : new Date().toISOString();
+  const token = offline
+    ? ''
+    : (opts.token !== undefined ? String(opts.token || '').trim() : resolveGithubToken());
+
+  const results = [];
+  for (const cfg of lists) {
+    const prev = prevById.get(cfg.id) || null;
+    const url = `https://github.com/${cfg.owner}/${cfg.repo}`;
+    const submitUrl = cfg.submitUrl || `${url}/issues/new/choose`;
+    const baseFields = {
+      id: cfg.id,
+      owner: cfg.owner,
+      repo: cfg.repo,
+      kit: cfg.kit,
+      listLabel: cfg.listLabel,
+      url,
+      submitUrl,
+    };
+
+    let resolved = null;
+    if (!offline && typeof fetchFn === 'function') {
+      if (token) {
+        const gql = await fetchGithubGraphqlInteractionAbility(cfg.owner, cfg.repo, token, fetchFn, timeoutMs);
+        if (gql) {
+          resolved = {
+            ...baseFields,
+            status: gql.status,
+            limit: gql.limit,
+            origin: gql.origin,
+            expiresAt: gql.expiresAt,
+            source: 'graphql',
+            checkedAt,
+            evidenceIssue: null,
+          };
+        }
+      }
+      if (!resolved) {
+        const issues = await fetchGithubPublicIssuesSafe(cfg.owner, cfg.repo, fetchFn, timeoutMs);
+        if (Array.isArray(issues)) {
+          const hit = findExternalIssueAfterBaseline(
+            issues,
+            cfg.baselineIssueNumber,
+            cfg.baselineCreatedAt
+          );
+          resolved = {
+            ...baseFields,
+            status: hit ? 'open' : 'restricted',
+            limit: null,
+            origin: null,
+            expiresAt: null,
+            source: 'rest',
+            checkedAt,
+            evidenceIssue: hit
+              ? {
+                  number: Number(hit.number),
+                  createdAt: String(hit.created_at || ''),
+                  url: hit.html_url || `${url}/issues/${hit.number}`,
+                }
+              : null,
+          };
+        }
+      }
+    }
+
+    if (resolved) {
+      results.push(resolved);
+    } else if (prev) {
+      results.push({
+        ...baseFields,
+        ...prev,
+      });
+    } else {
+      results.push({
+        ...baseFields,
+        status: 'unknown',
+        limit: null,
+        origin: null,
+        expiresAt: null,
+        source: offline ? 'offline' : 'unavailable',
+        checkedAt: '',
+        evidenceIssue: null,
       });
     }
   }

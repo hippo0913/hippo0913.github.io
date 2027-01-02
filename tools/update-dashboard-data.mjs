@@ -46,6 +46,7 @@ import {
   detectLocale,
   extractSlugFromUrl,
   fetchAwesomePrsStatus,
+  fetchAwesomeWatchListsStatus,
   fetchGithubReposStats,
   fetchHabrRssSafe,
   fetchIthomePublicSafe,
@@ -889,9 +890,10 @@ async function main() {
     : {};
   const { items: queueItems, fromQueueFile } = loadQueueItems(prevOutput, snapshot);
   const idxLog = readLatestIndexingLog();
-  const [githubStats, awesomePrs] = await Promise.all([
+  const [githubStats, awesomePrs, awesomeWatchLists] = await Promise.all([
     fetchGithubReposStats(offline, prevOutput.github),
     fetchAwesomePrsStatus(offline, prevOutput.ecosystem?.awesomePrs),
+    fetchAwesomeWatchListsStatus(offline, prevOutput.ecosystem?.awesomeWatchLists),
   ]);
 
   // Fetch live public stats from Dev.to / Qiita / Zenn / Velog / Habr / iT邦幫忙 when online
@@ -1810,6 +1812,7 @@ function countLocalizedMarkdownPages() {
     },
     ecosystem: {
       awesomePrs,
+      awesomeWatchLists,
       habrApproved: habrPublished > 0,
       habrPublishedCount: habrPublished,
       habrSandboxUrl: snapshot.habr?.sandboxUrl || 'https://habr.com/ru/sandbox/320162/',
