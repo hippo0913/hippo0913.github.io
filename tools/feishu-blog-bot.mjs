@@ -11,16 +11,6 @@ import path from 'node:path';
 import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
-import * as Lark from '@larksuiteoapi/node-sdk';
-import {
-  getFeishuConfig,
-  getEffectiveOwnerOpenId,
-  readOwnerState,
-  writeOwnerState,
-  createFeishuClient,
-  replyFeishuText,
-  addFeishuReaction,
-} from './feishu-common.mjs';
 import { collectWorkflowStatus } from './cloud-scheduler.mjs';
 import { resolveRepoLockPath } from './lib/schedules.mjs';
 import { STATS_BRANCH_CDN_URL, STATS_BRANCH_RAW_URL } from './lib/stats-branch.mjs';
@@ -47,7 +37,7 @@ const AGY_BIN = process.env.AGY_BIN || path.join(os.homedir(), '.local/bin/agy')
 const AGY_PROXY_URL = (process.env.AGY_PROXY_URL || '').trim();
 const REPO_LOCK_FILE = resolveRepoLockPath();
 const ALLOW_TOFU_BIND = process.env.FEISHU_ALLOW_TOFU_BIND === '1';
-const SEEN_MSG_MAX = 500;
+export const SEEN_MSG_MAX = 500;
 const MAX_HISTORY_TURNS = 6;
 const AGY_TIMEOUT_MS = 18 * 60 * 1000;
 
@@ -55,40 +45,137 @@ const seenMessageIds = new Set();
 const chatHistory = [];
 let activeQueue = Promise.resolve();
 let pendingCount = 0;
+let feishuCommonPromise = null;
+
+function loadFeishuCommon() {
+  if (!feishuCommonPromise) {
+    feishuCommonPromise = import('./feishu-common.mjs');
+  }
+  return feishuCommonPromise;
+}
 
 function log(level, msg, extra = '') {
   const ts = new Date().toISOString();
   console.log(`[${ts}] [${level}] ${msg}${extra ? ' ' + extra : ''}`);
 }
 
-function rememberMessage(id) {
-  if (!id) return false;
-  if (seenMessageIds.has(id)) return true;
-  seenMessageIds.add(id);
-  if (seenMessageIds.size > SEEN_MSG_MAX) {
-    const first = seenMessageIds.values().next().value;
-    seenMessageIds.delete(first);
+export function rememberMessage(id, store = seenMessageIds, maxSize = SEEN_MSG_MAX) {
+  if (!id || typeof id !== 'string') return false;
+  if (store.has(id)) return true;
+  if (maxSize <= 0) return false;
+  store.add(id);
+  while (store.size > maxSize) {
+    const first = store.values().next().value;
+    store.delete(first);
   }
   return false;
 }
 
-function extractTextContent(message) {
-  if (!message?.content) return '';
+export function resetSeenMessages() {
+  seenMessageIds.clear();
+}
+
+export function extractTextContent(message) {
+  if (!message?.content || typeof message.content !== 'string') return '';
   try {
     const parsed = JSON.parse(message.content);
     let text = '';
-    if (message.message_type === 'text' && typeof parsed.text === 'string') {
+    if (message.message_type === 'text' && typeof parsed?.text === 'string') {
       text = parsed.text;
-    } else if (message.message_type === 'post' && parsed.content) {
+    } else if (message.message_type === 'post' && Array.isArray(parsed?.content)) {
       text = parsed.content
         .flat()
-        .map((node) => node.text || '')
+        .map((node) => (node && typeof node.text === 'string' ? node.text : ''))
         .join(' ');
     }
     return text.replace(/@_user_\d+/g, '').trim();
   } catch {
     return '';
   }
+}
+
+export function parseBotCommand(text) {
+  const normalized = typeof text === 'string' ? text.trim() : '';
+  if (!normalized) return null;
+  if (/^(帮助|help|\?|？|菜单|指令)$/i.test(normalized)) return 'help';
+  if (/^(绑定|我是谁)$/i.test(normalized)) return 'whoami';
+  if (/^(数据|统计|概览|看板|今天数据|最新数据)$/i.test(normalized)) return 'stats';
+  if (/^(实验|台账|周报|优化进度)$/i.test(normalized)) return 'experiments';
+  if (/^(状态|定时任务|服务状态)$/i.test(normalized)) return 'status';
+  if (/^(\/?ops|运维|巡检|健康|运维巡检)$/i.test(normalized)) return 'ops';
+  return null;
+}
+
+export function isTofuGreeting(text) {
+  const normalized = typeof text === 'string' ? text.trim() : '';
+  return /^(绑定|你好|hi|hello|start|在吗)$/i.test(normalized);
+}
+
+export function evaluateSenderAuthorization({
+  openId = '',
+  chatId = '',
+  chatType = 'p2p',
+  ownerOpenId = '',
+  allowTofuBind = false,
+  text = '',
+  currentOwnerState = null,
+} = {}) {
+  const normalizedOpenId = typeof openId === 'string' ? openId.trim() : '';
+  const normalizedOwnerId = typeof ownerOpenId === 'string' ? ownerOpenId.trim() : '';
+  const normalizedChatId = typeof chatId === 'string' ? chatId : '';
+  const normalizedChatType = chatType || 'p2p';
+
+  if (!normalizedOwnerId) {
+    if (!allowTofuBind) {
+      return {
+        allowed: false,
+        action: 'reject_unconfigured',
+        reply: '机器人尚未配置主人身份（FEISHU_BLOG_OWNER_OPEN_ID），请联系管理员在服务端显式配置后再使用。',
+      };
+    }
+    if (!normalizedOpenId) {
+      return {
+        allowed: false,
+        action: 'reject_missing_open_id',
+        reply: '抱歉，无法识别发送者身份，我只响应博客主人的指令。',
+      };
+    }
+    if (normalizedChatType !== 'p2p') {
+      return {
+        allowed: false,
+        action: 'reject_group_tofu',
+        reply: '请先私聊我发一句「绑定」，锁定你的主人身份后再在群里使用。',
+      };
+    }
+    return {
+      allowed: true,
+      action: isTofuGreeting(text) ? 'bind_and_greet' : 'bind_and_continue',
+      ownerOpenId: normalizedOpenId,
+      shouldWriteOwnerState: true,
+      nextOwnerState: { openId: normalizedOpenId, chatId: normalizedChatId },
+    };
+  }
+
+  if (!normalizedOpenId || normalizedOpenId !== normalizedOwnerId) {
+    return {
+      allowed: false,
+      action: normalizedOpenId ? 'reject_unauthorized' : 'reject_missing_open_id',
+      reply: '抱歉，我只响应博客主人的指令。',
+    };
+  }
+
+  const shouldRefreshChat =
+    normalizedChatType === 'p2p' &&
+    (!currentOwnerState || currentOwnerState.chatId !== normalizedChatId);
+  return {
+    allowed: true,
+    action: 'authorized',
+    ownerOpenId: normalizedOwnerId,
+    shouldWriteOwnerState: shouldRefreshChat,
+    nextOwnerState: shouldRefreshChat
+      ? { openId: normalizedOpenId, chatId: normalizedChatId, boundAt: currentOwnerState?.boundAt }
+      : null,
+  };
 }
 
 function readJsonSafe(filePath) {
@@ -118,8 +205,8 @@ async function fetchLatestStatsJson() {
   return pickNewestStatsPayload(candidates);
 }
 
-async function formatStatsSummary() {
-  const data = await fetchLatestStatsJson();
+export async function formatStatsSummary(statsData) {
+  const data = statsData === undefined ? await fetchLatestStatsJson() : statsData;
   if (!data?.overview) {
     return '还没读到最新的统计数据文件，可以先等今晚 23:13 自动刷新。';
   }
@@ -141,8 +228,8 @@ async function formatStatsSummary() {
   return lines.join('\n');
 }
 
-function formatExperimentsSummary() {
-  const ledger = readJsonSafe(EXP_JSON);
+export function formatExperimentsSummary(ledgerData) {
+  const ledger = ledgerData === undefined ? readJsonSafe(EXP_JSON) : ledgerData;
   if (!ledger) {
     return '实验台账还没初始化，等首期优化跑完这里就会有完整记录。';
   }
@@ -296,7 +383,7 @@ async function formatOpsHealth() {
   });
 }
 
-function formatHelp() {
+export function formatHelp() {
   return [
     '👋 你好，我是小河马博客运营官，随时可以在这里跟我聊博客的事：',
     '',
@@ -422,14 +509,16 @@ function runAgyPrompt(userMessage) {
   });
 }
 
-async function handleIncomingMessage(client, data) {
+export async function handleIncomingMessage(client, data, deps = {}) {
   const message = data?.message;
   const sender = data?.sender;
   if (!message || !sender) return;
   if (sender.sender_type && sender.sender_type !== 'user') return;
 
+  const seenStore = deps.seenStore ?? seenMessageIds;
+  const seenMaxSize = deps.seenMaxSize ?? SEEN_MSG_MAX;
   const messageId = message.message_id;
-  if (rememberMessage(messageId)) return;
+  if (rememberMessage(messageId, seenStore, seenMaxSize)) return;
 
   const openId = sender.sender_id?.open_id || '';
   const chatId = message.chat_id || '';
@@ -437,81 +526,105 @@ async function handleIncomingMessage(client, data) {
   const text = extractTextContent(message);
 
   if (!text) return;
-  log('INFO', `Received ${chatType} msg from ${openId.slice(0, 12)}...: ${text.slice(0, 80)}`);
+  const logFn = deps.log ?? log;
+  logFn('INFO', `Received ${chatType} msg from ${openId.slice(0, 12)}...: ${text.slice(0, 80)}`);
+
+  const needsCommon =
+    !deps.getEffectiveOwnerOpenId ||
+    !deps.readOwnerState ||
+    !deps.writeOwnerState ||
+    !deps.replyFeishuText ||
+    !deps.addFeishuReaction;
+  const common = needsCommon ? await loadFeishuCommon() : null;
+
+  const getOwnerOpenId = deps.getEffectiveOwnerOpenId ?? common.getEffectiveOwnerOpenId;
+  const readOwner = deps.readOwnerState ?? common.readOwnerState;
+  const writeOwner = deps.writeOwnerState ?? common.writeOwnerState;
+  const replyText = deps.replyFeishuText ?? common.replyFeishuText;
+  const addReaction = deps.addFeishuReaction ?? common.addFeishuReaction;
+  const allowTofuBind = deps.allowTofuBind ?? ALLOW_TOFU_BIND;
 
   // Owner binding & strict authorization check (TOFU disabled by default in production)
-  let ownerOpenId = getEffectiveOwnerOpenId();
-  if (!ownerOpenId) {
-    if (!ALLOW_TOFU_BIND) {
-      log(
+  const existingOwnerOpenId = getOwnerOpenId();
+  const currentOwnerState = existingOwnerOpenId && openId === existingOwnerOpenId ? readOwner() : null;
+  const auth = evaluateSenderAuthorization({
+    openId,
+    chatId,
+    chatType,
+    ownerOpenId: existingOwnerOpenId,
+    allowTofuBind,
+    text,
+    currentOwnerState,
+  });
+
+  if (!auth.allowed) {
+    if (auth.action === 'reject_unconfigured') {
+      logFn(
         'WARN',
         `Rejected sender ${openId} because FEISHU_BLOG_OWNER_OPEN_ID is not configured and FEISHU_ALLOW_TOFU_BIND!=1`
       );
-      await replyFeishuText(
-        client,
-        messageId,
-        '机器人尚未配置主人身份（FEISHU_BLOG_OWNER_OPEN_ID），请联系管理员在服务端显式配置后再使用。'
-      );
-      return;
+    } else if (auth.action === 'reject_unauthorized' || auth.action === 'reject_missing_open_id') {
+      logFn('WARN', `Rejected unauthorized sender ${openId}`);
     }
-    if (chatType !== 'p2p') {
-      await replyFeishuText(client, messageId, '请先私聊我发一句「绑定」，锁定你的主人身份后再在群里使用。');
-      return;
-    }
-    writeOwnerState({ openId, chatId });
-    ownerOpenId = openId;
-    log('INFO', `Bound owner open_id=${openId}`);
-    if (/^(绑定|你好|hi|hello|start|在吗)$/i.test(text)) {
-      await addFeishuReaction(client, messageId, 'OK');
-      await replyFeishuText(
-        client,
-        messageId,
-        '✅ 已锁定你为唯一主人！以后我会每周主动把博客运营周报发到这里，平时你也可以直接在这里问我数据或让我改文章。\n\n' + formatHelp()
-      );
-      return;
-    }
-  } else if (openId !== ownerOpenId) {
-    log('WARN', `Rejected unauthorized sender ${openId}`);
-    await replyFeishuText(client, messageId, '抱歉，我只响应博客主人的指令。');
+    await replyText(client, messageId, auth.reply);
     return;
-  } else {
-    // Keep latest p2p chatId refreshed if missing
-    const cur = readOwnerState();
-    if (chatType === 'p2p' && (!cur || cur.chatId !== chatId)) {
-      writeOwnerState({ openId, chatId, boundAt: cur?.boundAt });
+  }
+
+  const ownerOpenId = auth.ownerOpenId;
+  if (auth.shouldWriteOwnerState && auth.nextOwnerState) {
+    writeOwner(auth.nextOwnerState);
+    if (auth.action === 'bind_and_greet' || auth.action === 'bind_and_continue') {
+      logFn('INFO', `Bound owner open_id=${openId}`);
     }
   }
 
-  await addFeishuReaction(client, messageId, 'OK');
+  if (auth.action === 'bind_and_greet') {
+    await addReaction(client, messageId, 'OK');
+    await replyText(
+      client,
+      messageId,
+      '✅ 已锁定你为唯一主人！以后我会每周主动把博客运营周报发到这里，平时你也可以直接在这里问我数据或让我改文章。\n\n' +
+        (deps.formatHelp ?? formatHelp)()
+    );
+    return;
+  }
+
+  await addReaction(client, messageId, 'OK');
 
   // Fast local commands
-  if (/^(帮助|help|\?|？|菜单|指令)$/i.test(text)) {
-    await replyFeishuText(client, messageId, formatHelp());
+  const command = parseBotCommand(text);
+  if (command === 'help') {
+    await replyText(client, messageId, (deps.formatHelp ?? formatHelp)());
     return;
   }
-  if (/^(绑定|我是谁)$/i.test(text)) {
-    await replyFeishuText(client, messageId, `✅ 你已绑定为唯一主人（${ownerOpenId.slice(0, 10)}...），每周周报会直接推到这个窗口。`);
+  if (command === 'whoami') {
+    await replyText(
+      client,
+      messageId,
+      `✅ 你已绑定为唯一主人（${ownerOpenId.slice(0, 10)}...），每周周报会直接推到这个窗口。`
+    );
     return;
   }
-  if (/^(数据|统计|概览|看板|今天数据|最新数据)$/i.test(text)) {
-    await replyFeishuText(client, messageId, await formatStatsSummary());
+  if (command === 'stats') {
+    await replyText(client, messageId, await (deps.formatStatsSummary ?? formatStatsSummary)());
     return;
   }
-  if (/^(实验|台账|周报|优化进度)$/i.test(text)) {
-    await replyFeishuText(client, messageId, formatExperimentsSummary());
+  if (command === 'experiments') {
+    await replyText(client, messageId, (deps.formatExperimentsSummary ?? formatExperimentsSummary)());
     return;
   }
-  if (/^(状态|定时任务|服务状态)$/i.test(text)) {
-    await replyFeishuText(client, messageId, await formatTimerStatus());
+  if (command === 'status') {
+    await replyText(client, messageId, await (deps.formatTimerStatus ?? formatTimerStatus)());
     return;
   }
-  if (/^(\/?ops|运维|巡检|健康|运维巡检)$/i.test(text)) {
-    await replyFeishuText(client, messageId, await formatOpsHealth());
+  if (command === 'ops') {
+    await replyText(client, messageId, await (deps.formatOpsHealth ?? formatOpsHealth)());
     return;
   }
 
-  if (!fs.existsSync(AGY_BIN)) {
-    await replyFeishuText(
+  const hasAgyBin = deps.agyBinExists ? deps.agyBinExists() : fs.existsSync(AGY_BIN);
+  if (!hasAgyBin) {
+    await replyText(
       client,
       messageId,
       '当前云端机器人尚未安装 agy CLI，暂只支持秒回快捷指令（发「数据 / 实验 / 状态 / 帮助」）。等后续在云服务器装好 agy 后即可直接对话改文。'
@@ -525,35 +638,40 @@ async function handleIncomingMessage(client, data) {
     pendingCount > 1
       ? `收到，前面还有 ${pendingCount - 1} 条任务在跑，排到你立刻处理…`
       : '收到，我去翻一下博客最新数据和仓库，马上回你…';
-  await replyFeishuText(client, messageId, waitHint);
+  await replyText(client, messageId, waitHint);
 
+  const runPrompt = deps.runAgyPrompt ?? runAgyPrompt;
   activeQueue = activeQueue
     .then(async () => {
       try {
-        const reply = await runAgyPrompt(text);
+        const reply = await runPrompt(text);
         chatHistory.push({ role: 'user', text });
         chatHistory.push({ role: 'assistant', text: reply.slice(0, 1200) });
         while (chatHistory.length > MAX_HISTORY_TURNS * 2) chatHistory.shift();
 
         const safeReply = reply.length > 3500 ? reply.slice(0, 3450) + '\n\n（内容较长已截断，完整记录可在终端或看板查看）' : reply;
-        await replyFeishuText(client, messageId, safeReply);
+        await replyText(client, messageId, safeReply);
       } catch (err) {
-        log('ERROR', 'agy task failed:', err.message);
+        logFn('ERROR', 'agy task failed:', err.message);
         try {
-          await replyFeishuText(client, messageId, `这次没处理成功：${err.message}`);
+          await replyText(client, messageId, `这次没处理成功：${err.message}`);
         } catch (replyErr) {
-          log('ERROR', 'failed to reply error message:', replyErr.message);
+          logFn('ERROR', 'failed to reply error message:', replyErr.message);
         }
       } finally {
         pendingCount = Math.max(0, pendingCount - 1);
       }
     })
     .catch((err) => {
-      log('ERROR', 'queue error:', err.message);
+      logFn('ERROR', 'queue error:', err.message);
     });
 }
 
 async function main() {
+  const [Lark, { getFeishuConfig, createFeishuClient }] = await Promise.all([
+    import('@larksuiteoapi/node-sdk'),
+    loadFeishuCommon(),
+  ]);
   const { appId, appSecret } = getFeishuConfig();
   if (!appId || !appSecret) {
     console.error('Missing FEISHU_BLOG_APP_ID / FEISHU_BLOG_APP_SECRET in ~/.env.secrets');
@@ -585,19 +703,24 @@ async function main() {
   log('INFO', 'Feishu WSClient connected and listening for im.message.receive_v1');
 }
 
-if (process.argv.includes('--print-ops')) {
-  formatOpsHealth()
-    .then((report) => {
-      console.log(report);
-      process.exit(0);
-    })
-    .catch((err) => {
-      console.error('Failed to generate /ops report:', err?.stack || err?.message || err);
+const IS_MAIN =
+  Boolean(process.argv[1]) && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (IS_MAIN) {
+  if (process.argv.includes('--print-ops')) {
+    formatOpsHealth()
+      .then((report) => {
+        console.log(report);
+        process.exit(0);
+      })
+      .catch((err) => {
+        console.error('Failed to generate /ops report:', err?.stack || err?.message || err);
+        process.exit(1);
+      });
+  } else {
+    main().catch((err) => {
+      log('ERROR', 'Fatal startup error:', err?.stack || err?.message || String(err));
       process.exit(1);
     });
-} else {
-  main().catch((err) => {
-    log('ERROR', 'Fatal startup error:', err?.stack || err?.message || String(err));
-    process.exit(1);
-  });
+  }
 }
