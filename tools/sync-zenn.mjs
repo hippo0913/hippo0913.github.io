@@ -162,6 +162,14 @@ export function buildZennTopics(fmTags, seriesKey) {
   return topics.slice(0, 5);
 }
 
+function sanitizeMarkdownLinkText(raw) {
+  return String(raw || '')
+    .trim()
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/\[/g, '\\[')
+    .replace(/\]/g, '\\]');
+}
+
 export function buildZennMarkdown(post, published) {
   let text = post.rawBody.replace(/\r\n/g, '\n');
 
@@ -192,7 +200,6 @@ export function buildZennMarkdown(post, published) {
 
   const campaign = post.rawSlug || deriveSlugFromUrl(post.canonicalUrl);
   const trackedUrl = buildTrackedUrl(post.canonicalUrl, { source: 'zenn', medium: 'syndication', campaign });
-  const trackedHomeUrl = buildTrackedUrl(`${JA_BASE}/`, { source: 'zenn', medium: 'syndication', campaign });
 
   const introLines = [
     ':::message',
@@ -213,11 +220,15 @@ export function buildZennMarkdown(post, published) {
     source: 'zenn',
     campaign,
   });
+  const safeTitle = sanitizeMarkdownLinkText(post.fullTitle || post.zennTitle);
+  const footerLink = safeTitle
+    ? `[${safeTitle}](${trackedUrl})`
+    : `[オリジナル記事を Hippo's Tech Blog で読む](${trackedUrl})`;
   const footerLines = [
     '',
     '---',
     '',
-    `元記事（最新版・設定早見表）：[Hippo's Tech Blog](${trackedUrl})（8 言語アーカイブ：[hippo0913.com/ja/](${trackedHomeUrl})）`,
+    `最新版の元記事（シリーズ目次・多言語版あり）：${footerLink}`,
   ];
   if (kitNote) footerLines.push('', kitNote);
   const footer = `\n${footerLines.join('\n')}\n`;

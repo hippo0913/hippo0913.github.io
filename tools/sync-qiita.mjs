@@ -144,6 +144,14 @@ export function buildQiitaTags(fmTags, seriesKey) {
   return tags.slice(0, 5);
 }
 
+function sanitizeMarkdownLinkText(raw) {
+  return String(raw || '')
+    .trim()
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/\[/g, '\\[')
+    .replace(/\]/g, '\\]');
+}
+
 export function convertBodyForQiita(rawBody, canonicalUrl, coverUrl, opts = {}) {
   let text = rawBody.replace(/\r\n/g, '\n');
 
@@ -175,7 +183,6 @@ export function convertBodyForQiita(rawBody, canonicalUrl, coverUrl, opts = {}) 
 
   const campaign = opts.slug || deriveSlugFromUrl(canonicalUrl);
   const trackedUrl = buildTrackedUrl(canonicalUrl, { source: 'qiita', medium: 'syndication', campaign });
-  const trackedHomeUrl = buildTrackedUrl(`${JA_BASE}/`, { source: 'qiita', medium: 'syndication', campaign });
 
   const headerLines = [
     `:::note info`,
@@ -193,11 +200,15 @@ export function convertBodyForQiita(rawBody, canonicalUrl, coverUrl, opts = {}) 
     source: 'qiita',
     campaign,
   });
+  const safeTitle = sanitizeMarkdownLinkText(opts.title);
+  const footerLink = safeTitle
+    ? `[${safeTitle}](${trackedUrl})`
+    : `[オリジナル記事を Hippo's Tech Blog で読む](${trackedUrl})`;
   const footerLines = [
     '',
     '---',
     '',
-    `元記事（最新版・設定早見表）：[Hippo's Tech Blog](${trackedUrl})（日本語・英語・中国語ほか 8 言語アーカイブ：[hippo0913.com/ja/](${trackedHomeUrl})）`,
+    `最新版の元記事（シリーズ目次・多言語版あり）：${footerLink}`,
   ];
   if (kitNote) footerLines.push('', kitNote);
   const footer = `\n${footerLines.join('\n')}\n`;
@@ -229,7 +240,7 @@ function loadAllPosts() {
     const title = String(fm.title || '').trim();
     const tags = buildQiitaTags(fm.tags, seriesKey);
     const slug = path.basename(relNoExt);
-    const bodyMarkdown = convertBodyForQiita(body, canonicalUrl, coverUrl, { slug, seriesKey, relPath });
+    const bodyMarkdown = convertBodyForQiita(body, canonicalUrl, coverUrl, { title, slug, seriesKey, relPath });
     const inlineImages = extractInlineImageUrls(bodyMarkdown);
 
     const flagshipIdx = FLAGSHIP_PRIORITY_SLUGS.indexOf(slug);

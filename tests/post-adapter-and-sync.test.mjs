@@ -216,6 +216,7 @@ test('post-adapter: UTM builder, Value-Ladder companion kit mapping, and flagshi
       rawSlug: '01-harness',
       seriesKey: 'harness-engineering',
       relPath: 'ai-tools/harness-engineering/01-harness.md',
+      fullTitle: 'Agent Harness 設計ガイド',
       zennTitle: 'テスト',
       emoji: '⚙️',
       topics: ['ai'],
@@ -225,9 +226,135 @@ test('post-adapter: UTM builder, Value-Ladder companion kit mapping, and flagshi
     },
     true
   );
-  assert.ok(zennMd.includes('8 言語アーカイブ'));
+  assert.ok(
+    zennMd.includes(
+      '[Agent Harness 設計ガイド](https://hippo0913.com/ja/2026/12/10/ai-tools/harness-engineering/01-harness/?utm_source=zenn&utm_medium=syndication&utm_campaign=01-harness)'
+    )
+  );
+  assert.ok(!zennMd.includes('[hippo0913.com/ja/]'));
+  assert.ok(!zennMd.includes('8 言語アーカイブ'));
   assert.ok(zennMd.includes('utm_source=zenn&utm_medium=syndication&utm_campaign=01-harness'));
   assert.ok(zennMd.includes('https://github.com/hippo0913/agent-harness-starter?utm_source=zenn&utm_medium=syndication&utm_campaign=01-harness'));
+});
+
+test('sync footers: use natural original article links without bare domain locale homepage templates', () => {
+  const bareLocaleAnchorRe = /\[hippo0913\.com\/(?:en|es|fr|ja|ko|ru|zh-tw)?\/?\]/i;
+
+  // 1. Dev.to across en / es / fr (with title, with brackets in title, and title-less fallback)
+  for (const [lang, sampleTitle] of [
+    ['en', 'Ubuntu GNOME [24.04] Visual Unification Guide'],
+    ['es', 'Guía de unificación visual en Ubuntu GNOME'],
+    ['fr', 'Guide complet pour Ubuntu GNOME'],
+  ]) {
+    const locale = LOCALE_CONFIG[lang];
+    const canonical = `${locale.baseUrl}/2026/12/03/linux-tools/05-vim9/`;
+    const tracked = `${canonical}?utm_source=devto&utm_medium=syndication&utm_campaign=05-vim9`;
+    const outWithTitle = convertBodyForDevto('Body text', canonical, locale, {
+      title: sampleTitle,
+      slug: '05-vim9',
+      seriesKey: 'ubuntu-gnome',
+      relPath: 'linux-tools/ubuntu-gnome/05-vim9.md',
+    });
+    const expectedAnchor = sampleTitle.replace(/\[/g, '\\[').replace(/\]/g, '\\]');
+    assert.ok(outWithTitle.includes(`[${expectedAnchor}](${tracked})`), `devto(${lang}) should link article title with UTM`);
+    assert.doesNotMatch(outWithTitle, bareLocaleAnchorRe, `devto(${lang}) must not include bare domain anchor`);
+    assert.ok(!outWithTitle.includes(`${locale.baseUrl}/?utm_source=devto`), `devto(${lang}) must not append locale homepage link`);
+    assert.deepEqual(
+      validateDevtoPost(
+        {
+          title: sampleTitle,
+          canonicalUrl: canonical,
+          coverUrl: 'https://hippo0913.com/img/demo.webp',
+          tags: locale.langTag ? [locale.langTag, 'ubuntu'] : ['ubuntu'],
+          bodyMarkdown: outWithTitle,
+        },
+        locale
+      ),
+      []
+    );
+
+    const outFallback = convertBodyForDevto('Body text', canonical, locale, { slug: '05-vim9' });
+    assert.ok(outFallback.includes(`(${tracked})`), `devto(${lang}) fallback should keep tracked original URL`);
+    assert.doesNotMatch(outFallback, bareLocaleAnchorRe);
+    assert.ok(!outFallback.includes(`${locale.baseUrl}/?utm_source=devto`));
+  }
+
+  // 2. Qiita (with title & fallback)
+  const jaCanonical = 'https://hippo0913.com/ja/2026/12/03/antigravity/adv-01/';
+  const qiitaTracked = `${jaCanonical}?utm_source=qiita&utm_medium=syndication&utm_campaign=adv-01`;
+  const qiitaWithTitle = convertBodyForQiita('本文', jaCanonical, '', {
+    title: 'Antigravity マルチセッション実践ガイド',
+    slug: 'adv-01',
+    seriesKey: 'antigravity-advanced',
+    relPath: 'antigravity/adv-01.md',
+  });
+  assert.ok(qiitaWithTitle.includes(`[Antigravity マルチセッション実践ガイド](${qiitaTracked})`));
+  assert.doesNotMatch(qiitaWithTitle, bareLocaleAnchorRe);
+  assert.ok(!qiitaWithTitle.includes('8 言語アーカイブ'));
+  assert.ok(!qiitaWithTitle.includes('https://hippo0913.com/ja/?utm_source=qiita'));
+
+  const qiitaFallback = convertBodyForQiita('本文', jaCanonical, '', { slug: 'adv-01' });
+  assert.ok(qiitaFallback.includes(`[オリジナル記事を Hippo's Tech Blog で読む](${qiitaTracked})`));
+  assert.doesNotMatch(qiitaFallback, bareLocaleAnchorRe);
+  assert.ok(!qiitaFallback.includes('https://hippo0913.com/ja/?utm_source=qiita'));
+
+  // 3. Zenn (fullTitle, zennTitle fallback, empty title fallback)
+  const zennTracked = `${jaCanonical}?utm_source=zenn&utm_medium=syndication&utm_campaign=adv-01`;
+  const zennFallbackTitle = buildZennMarkdown(
+    {
+      rawSlug: 'adv-01',
+      zennTitle: 'Zenn タイトル',
+      emoji: '🚀',
+      topics: ['ai'],
+      canonicalUrl: jaCanonical,
+      coverUrl: '',
+      rawBody: '本文',
+    },
+    true
+  );
+  assert.ok(zennFallbackTitle.includes(`[Zenn タイトル](${zennTracked})`));
+  assert.doesNotMatch(zennFallbackTitle, bareLocaleAnchorRe);
+  assert.ok(!zennFallbackTitle.includes('https://hippo0913.com/ja/?utm_source=zenn'));
+
+  const zennEmptyTitle = buildZennMarkdown(
+    {
+      rawSlug: 'adv-01',
+      zennTitle: '',
+      emoji: '🚀',
+      topics: ['ai'],
+      canonicalUrl: jaCanonical,
+      coverUrl: '',
+      rawBody: '本文',
+    },
+    true
+  );
+  assert.ok(zennEmptyTitle.includes(`[オリジナル記事を Hippo's Tech Blog で読む](${zennTracked})`));
+  assert.doesNotMatch(zennEmptyTitle, bareLocaleAnchorRe);
+
+  // 4. CNBlogs (with title & fallback, no redundant homepage link)
+  const zhCanonical = 'https://hippo0913.com/2026/12/16/ai-tools/demo/';
+  const cnblogsTracked = `${zhCanonical}?utm_source=cnblogs&utm_medium=syndication&utm_campaign=demo`;
+  const cnblogsWithTitle = convertMarkdownForCnblogs('正文内容', {
+    title: 'Agent Harness 工程化实践',
+    canonicalUrl: zhCanonical,
+    cover: '',
+    slug: 'demo',
+    seriesKey: 'harness-engineering',
+    relPath: 'ai-tools/harness-engineering/demo.md',
+  });
+  assert.ok(cnblogsWithTitle.bodyMarkdown.includes(`\n\n---\n\n> **原文链接**：[Agent Harness 工程化实践](${cnblogsTracked})`));
+  assert.doesNotMatch(cnblogsWithTitle.bodyMarkdown, bareLocaleAnchorRe);
+  assert.ok(!cnblogsWithTitle.bodyMarkdown.includes('专题导航'));
+  assert.ok(!cnblogsWithTitle.bodyMarkdown.includes('https://hippo0913.com/?utm_source=cnblogs'));
+
+  const cnblogsFallback = convertMarkdownForCnblogs('正文内容', {
+    title: '',
+    canonicalUrl: zhCanonical,
+    cover: '',
+    slug: 'demo',
+  });
+  assert.ok(cnblogsFallback.bodyMarkdown.includes(`[查看持续更新版原文](${cnblogsTracked})`));
+  assert.ok(!cnblogsFallback.bodyMarkdown.includes('https://hippo0913.com/?utm_source=cnblogs'));
 });
 
 test('sync-zenn: inspectBacklogState computes stuck duration without mutating files', () => {

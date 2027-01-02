@@ -38,6 +38,14 @@ const REPO_ROOT = path.resolve(__dirname, '..');
 const DEVTO_API = 'https://dev.to/api';
 const USER_AGENT = 'hippo-blog-devto-sync/1.1 (+https://hippo0913.com/)';
 
+function sanitizeMarkdownLinkText(raw) {
+  return String(raw || '')
+    .trim()
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/\[/g, '\\[')
+    .replace(/\]/g, '\\]');
+}
+
 const LOCALE_CONFIG = {
   en: {
     code: 'en',
@@ -56,8 +64,14 @@ const LOCALE_CONFIG = {
     },
     mermaidNotice: (url) =>
       `> **Architecture / Flow Diagram** — View the interactive rendered diagram in the [original post on hippo0913.com](${url}).`,
-    footer: (postUrl, homeUrl) =>
-      `\n\n---\n\n> **Full guide & companion assets**: Read the continuously updated original post on [Hippo's Tech Blog](${postUrl}) — includes full series navigation, troubleshooting cheatsheets, and 8-language editions (EN / ZH / JA / KO / ES / FR / RU) at [hippo0913.com/en/](${homeUrl}).\n`,
+    footer: (postUrl, title = '') => {
+      const safeTitle = sanitizeMarkdownLinkText(title);
+      const link = safeTitle
+        ? `[${safeTitle}](${postUrl}) on Hippo's Tech Blog`
+        : `[continuously updated original post on Hippo's Tech Blog](${postUrl})`;
+      const prefix = safeTitle ? 'Read the continuously updated original post:' : 'Read the';
+      return `\n\n---\n\n> ${prefix} ${link} (with full series navigation, troubleshooting cheatsheets, and multilingual editions).\n`;
+    },
     seriesTitles: {
       'harness-engineering': 'Agent Harness Engineering Handbook',
       'ubuntu-gnome': 'Ubuntu Workstation Setup & Visual Unification',
@@ -85,8 +99,14 @@ const LOCALE_CONFIG = {
     },
     mermaidNotice: (url) =>
       `> **Diagrama de arquitectura / flujo** — Consulta el diagrama interactivo renderizado en el [artículo original en hippo0913.com](${url}).`,
-    footer: (postUrl, homeUrl) =>
-      `\n\n---\n\n> **Guía completa y recursos**: Lee la versión original actualizada continuamente en [Hippo's Tech Blog (Español)](${postUrl}) — con navegación completa de la serie, guías de resolución de problemas y ediciones en 8 idiomas en [hippo0913.com/es/](${homeUrl}).\n`,
+    footer: (postUrl, title = '') => {
+      const safeTitle = sanitizeMarkdownLinkText(title);
+      const link = safeTitle
+        ? `[${safeTitle}](${postUrl}) en Hippo's Tech Blog`
+        : `[artículo original actualizado en Hippo's Tech Blog](${postUrl})`;
+      const prefix = safeTitle ? 'Lee el artículo original actualizado:' : 'Lee el';
+      return `\n\n---\n\n> ${prefix} ${link} (con navegación completa de la serie, guías de resolución de problemas y ediciones multilingües).\n`;
+    },
     seriesTitles: {
       'harness-engineering': 'Ingeniería de Agent Harness (Guía Práctica)',
       'ubuntu-gnome': 'Configuración y Unificación Visual de Ubuntu',
@@ -114,8 +134,14 @@ const LOCALE_CONFIG = {
     },
     mermaidNotice: (url) =>
       `> **Schéma d'architecture / flux** — Consultez le diagramme interactif rendu dans [l'article original sur hippo0913.com](${url}).`,
-    footer: (postUrl, homeUrl) =>
-      `\n\n---\n\n> **Guide complet et ressources** : Retrouvez la version originale mise à jour en continu sur [Hippo's Tech Blog (Français)](${postUrl}) — avec navigation complète de la série, fiches de dépannage et éditions en 8 langues sur [hippo0913.com/fr/](${homeUrl}).\n`,
+    footer: (postUrl, title = '') => {
+      const safeTitle = sanitizeMarkdownLinkText(title);
+      const link = safeTitle
+        ? `[${safeTitle}](${postUrl}) sur Hippo's Tech Blog`
+        : `[l'article original mis à jour sur Hippo's Tech Blog](${postUrl})`;
+      const prefix = safeTitle ? "Retrouvez l'article original mis à jour :" : 'Retrouvez';
+      return `\n\n---\n\n> ${prefix} ${link} (avec navigation complète de la série, fiches de dépannage et éditions multilingües).\n`;
+    },
     seriesTitles: {
       'harness-engineering': "Ingénierie d'Agent Harness (Guide Pratique)",
       'ubuntu-gnome': 'Configuration et Unification Visuelle Ubuntu',
@@ -282,7 +308,6 @@ export function convertBodyForDevto(rawBody, canonicalUrl, locale, opts = {}) {
 
   const campaign = opts.slug || deriveSlugFromUrl(canonicalUrl);
   const trackedUrl = buildTrackedUrl(canonicalUrl, { source: 'devto', medium: 'syndication', campaign });
-  const trackedHomeUrl = buildTrackedUrl(`${locale.baseUrl}/`, { source: 'devto', medium: 'syndication', campaign });
 
   // 3. Convert {% mermaid %}...{% endmermaid %} to fenced mermaid + interactive link
   text = text.replace(/\{%\s*mermaid[^%]*%\}([\s\S]*?)\{%\s*endmermaid\s*%\}/g, (_m, inner) => {
@@ -319,7 +344,7 @@ export function convertBodyForDevto(rawBody, canonicalUrl, locale, opts = {}) {
     source: 'devto',
     campaign,
   });
-  const baseFooter = locale.footer(trackedUrl, trackedHomeUrl);
+  const baseFooter = locale.footer(trackedUrl, opts.title || '');
   const footer = kitNote ? `${baseFooter.trimEnd()}\n>\n> ${kitNote}\n` : baseFooter;
   return text + footer;
 }
@@ -347,11 +372,17 @@ function loadAllPosts(locale) {
 
     const { seriesKey, order } = classifyPost(relPath);
     const seriesTitle = locale.seriesTitles[seriesKey] ?? null;
-    const title = fitDevtoTitle(fm.title, 128);
+    const rawTitle = String(fm.title || '').trim();
+    const title = fitDevtoTitle(rawTitle, 128);
     const description = String(fm.description || '').trim().slice(0, 160);
     const tags = buildDevtoTags(fm.tags, seriesKey, locale);
     const slug = path.basename(relNoExt);
-    const bodyMarkdown = convertBodyForDevto(body, canonicalUrl, locale, { slug, seriesKey, relPath });
+    const bodyMarkdown = convertBodyForDevto(body, canonicalUrl, locale, {
+      title: rawTitle || title,
+      slug,
+      seriesKey,
+      relPath,
+    });
     const inlineImages = extractInlineImageUrls(bodyMarkdown);
 
     const flagshipIdx = FLAGSHIP_PRIORITY_SLUGS.indexOf(slug);

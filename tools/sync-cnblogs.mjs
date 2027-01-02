@@ -142,6 +142,14 @@ function transformLineOutsideInlineCode(line, fn) {
   return parts.join('');
 }
 
+function sanitizeMarkdownLinkText(raw) {
+  return String(raw || '')
+    .trim()
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/\[/g, '\\[')
+    .replace(/\]/g, '\\]');
+}
+
 export function convertMarkdownForCnblogs(rawBody, { title, canonicalUrl, cover, slug = '', seriesKey = '', relPath = '' }) {
   const lines = rawBody.replace(/\r\n/g, '\n').split('\n');
   const out = [];
@@ -237,7 +245,6 @@ export function convertMarkdownForCnblogs(rawBody, { title, canonicalUrl, cover,
   }
   const campaign = slug || deriveSlugFromUrl(canonicalUrl);
   const trackedUrl = buildTrackedUrl(canonicalUrl, { source: 'cnblogs', medium: 'syndication', campaign });
-  const trackedHomeUrl = buildTrackedUrl(`${SITE_ORIGIN}/`, { source: 'cnblogs', medium: 'syndication', campaign });
 
   headerLines.push(
     `> 本文首发于 [小河马的博客](${trackedUrl})，完整系列目录与 8 语种版本请访问主站。`,
@@ -251,16 +258,19 @@ export function convertMarkdownForCnblogs(rawBody, { title, canonicalUrl, cover,
     source: 'cnblogs',
     campaign,
   });
+  const safeTitle = sanitizeMarkdownLinkText(title);
+  const footerLink = safeTitle
+    ? `[${safeTitle}](${trackedUrl})`
+    : `[查看持续更新版原文](${trackedUrl})`;
   const footerLines = [
     '',
     '---',
     '',
-    `> **持续更新版原文与完整目录**：[${title}](${trackedUrl})`,
-    `> 主站持续维护本系列完整脚本配置、高频排坑速查与 8 语种对照，直达入口：[小河马的博客 · 专题导航](${trackedHomeUrl})。`,
+    `> **原文链接**：${footerLink}（持续更新修订，附完整系列目录与多语种版本）`,
   ];
   if (kitNote) footerLines.push(`> ${kitNote}`);
   footerLines.push('');
-  const footer = footerLines.join('\n');
+  const footer = `\n${footerLines.join('\n')}`;
 
   const finalBody = `${headerLines.join('\n')}${bodyCore}${footer}`;
 
