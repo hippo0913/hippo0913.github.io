@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import {
+  isNonFastForwardPushError,
   pullStatsFromBranch,
   pushStatsToBranch,
   validateStatsPayloads,
@@ -105,6 +106,227 @@ test('pullStatsFromBranch supports optional mode when remote branch does not exi
     const res = pullStatsFromBranch(work, { optional: true });
     assert.equal(res.pulled, false);
     assert.equal(res.tip, null);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+function installConcurrentPushHook({ root, bare, work, conflictsToInject, concurrentViewsBase = 9000 }) {
+  const peer = path.join(root, 'peer');
+  execFileSync('git', ['clone', bare, peer], { stdio: 'ignore' });
+  execFileSync('git', ['config', 'user.name', 'Peer'], { cwd: peer, stdio: 'ignore' });
+  execFileSync('git', ['config', 'user.email', 'peer@example.com'], { cwd: peer, stdio: 'ignore' });
+
+  const hooksDir = path.join(root, 'hooks');
+  fs.mkdirSync(hooksDir, { recursive: true });
+  const counterFile = path.join(root, 'push-attempts.txt');
+  const injectedTipsFile = path.join(root, 'injected-tips.txt');
+  const hookPath = path.join(hooksDir, 'pre-push');
+
+  // Inside pre-push (after client computed old/new refs, before receive-pack locks ref),
+  // have a peer repo push a newer commit to stats-data to trigger a genuine non-fast-forward rejection.
+  const hookScript = `#!/usr/bin/env bash
+set -euo pipefail
+COUNT=0
+if [ -f "${counterFile}" ]; then
+  COUNT=$(cat "${counterFile}")
+fi
+COUNT=$((COUNT + 1))
+echo "$COUNT" > "${counterFile}"
+if [ "$COUNT" -le "${conflictsToInject}" ]; then
+  VIEWS=$(( ${concurrentViewsBase} + COUNT ))
+  mkdir -p "${peer}/source/stats" "${peer}/tools"
+  cat > "${peer}/source/stats/data.json" <<EOF
+{"updatedAt":"2026-12-16 18:45 CST","overview":{"totalViews":\${VIEWS}},"sampleUrl":"https://juejin.cn/post/123"}
+EOF
+  cat > "${peer}/tools/analytics-snapshot.json" <<EOF
+{"capturedAt":"2026-12-16T18:45:00+08:00"}
+EOF
+  cat > "${peer}/tools/analytics-history.json" <<EOF
+{"entries":[{"date":"2026-12-16","totalViews":\${VIEWS}}]}
+EOF
+  cd "${peer}"
+  git fetch --no-tags origin refs/heads/stats-data:refs/remotes/origin/stats-data >/dev/null 2>&1 || true
+  PARENT=$(git rev-parse --verify refs/remotes/origin/stats-data 2>/dev/null || true)
+  B1=$(git hash-object -w "${peer}/source/stats/data.json")
+  B2=$(git hash-object -w "${peer}/tools/analytics-snapshot.json")
+  B3=$(git hash-object -w "${peer}/tools/analytics-history.json")
+  TREE=$(printf "100644 blob %s\\tdata.json\\n100644 blob %s\\tanalytics-snapshot.json\\n100644 blob %s\\tanalytics-history.json\\n" "$B1" "$B2" "$B3" | git mktree)
+  if [ -n "$PARENT" ]; then
+    COMMIT=$(git commit-tree "$TREE" -p "$PARENT" -m "peer concurrent push $COUNT")
+  else
+    COMMIT=$(git commit-tree "$TREE" -m "peer concurrent push $COUNT")
+  fi
+  git push origin "$COMMIT:refs/heads/stats-data" >/dev/null 2>&1
+  echo "$COMMIT" >> "${injectedTipsFile}"
+fi
+`;
+  fs.writeFileSync(hookPath, hookScript, { mode: 0o755 });
+  execFileSync('git', ['config', 'core.hooksPath', hooksDir], { cwd: work, stdio: 'ignore' });
+  return { counterFile, injectedTipsFile };
+}
+
+test('pushStatsToBranch retries up to 2 times on non-fast-forward rejection by re-fetching tip and rebuilding commit', () => {
+  const { root, bare, work } = makeTempGitPair();
+  try {
+    writeSampleStats(work, 2500);
+    const init = pushStatsToBranch(work, { message: 'init stats' });
+    assert.equal(init.pushed, true);
+
+    const { counterFile, injectedTipsFile } = installConcurrentPushHook({
+      root,
+      bare,
+      work,
+      conflictsToInject: 2,
+    });
+
+    writeSampleStats(work, 2700);
+    const res = pushStatsToBranch(work, { message: 'update after 2 conflicts' });
+    assert.equal(res.pushed, true);
+    assert.equal(res.retries, 2);
+
+    const attempts = Number(fs.readFileSync(counterFile, 'utf8').trim());
+    assert.equal(attempts, 3);
+
+    const injectedTips = fs.readFileSync(injectedTipsFile, 'utf8').trim().split('\n');
+    assert.equal(injectedTips.length, 2);
+    // Final commit must chain directly onto the latest concurrent remote tip
+    assert.equal(res.parentTip, injectedTips[1]);
+
+    const remoteTip = execFileSync('git', ['rev-parse', 'refs/heads/stats-data'], {
+      cwd: bare,
+      encoding: 'utf8',
+    }).trim();
+    assert.equal(remoteTip, res.commitSha);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('pushStatsToBranch fails after exhausting max 2 retries on persistent non-fast-forward conflicts', () => {
+  const { root, bare, work } = makeTempGitPair();
+  try {
+    writeSampleStats(work, 2500);
+    pushStatsToBranch(work, { message: 'init stats' });
+
+    const { counterFile } = installConcurrentPushHook({
+      root,
+      bare,
+      work,
+      conflictsToInject: 5,
+    });
+
+    writeSampleStats(work, 2800);
+    assert.throws(
+      () => pushStatsToBranch(work, { message: 'persistent conflict' }),
+      /non-fast-forward|fetch first|rejected/i,
+    );
+
+    // 1 initial attempt + 2 retries = 3 total push attempts
+    const attempts = Number(fs.readFileSync(counterFile, 'utf8').trim());
+    assert.equal(attempts, 3);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('pushStatsToBranch does not retry on non-fast-forward-unrelated push errors', () => {
+  const { root, work } = makeTempGitPair();
+  try {
+    writeSampleStats(work, 2500);
+    const counterFile = path.join(root, 'non-nff-attempts.txt');
+    const hooksDir = path.join(root, 'hooks-err');
+    fs.mkdirSync(hooksDir, { recursive: true });
+    const hookPath = path.join(hooksDir, 'pre-push');
+    fs.writeFileSync(
+      hookPath,
+      `#!/usr/bin/env bash
+COUNT=0
+if [ -f "${counterFile}" ]; then COUNT=$(cat "${counterFile}"); fi
+echo $((COUNT + 1)) > "${counterFile}"
+exit 0
+`,
+      { mode: 0o755 },
+    );
+    execFileSync('git', ['config', 'core.hooksPath', hooksDir], { cwd: work, stdio: 'ignore' });
+    execFileSync('git', ['remote', 'set-url', 'origin', path.join(root, 'missing-remote.git')], {
+      cwd: work,
+      stdio: 'ignore',
+    });
+
+    assert.throws(() => pushStatsToBranch(work, { message: 'broken remote' }));
+    assert.equal(fs.existsSync(counterFile), false);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});
+
+test('isNonFastForwardPushError classifies classic non-fast-forward and CAS rejections accurately', () => {
+  assert.equal(
+    isNonFastForwardPushError(new Error('! [rejected] abc -> stats-data (non-fast-forward)')),
+    true,
+  );
+  assert.equal(
+    isNonFastForwardPushError(new Error('! [rejected] abc -> stats-data (fetch first)')),
+    true,
+  );
+  assert.equal(
+    isNonFastForwardPushError(
+      new Error('Updates were rejected because the tip of your current branch is behind'),
+    ),
+    true,
+  );
+  assert.equal(
+    isNonFastForwardPushError(
+      new Error("remote: error: cannot lock ref 'refs/heads/stats-data': is at aaa but expected bbb\n! [remote rejected] ccc -> stats-data (failed to update ref)"),
+    ),
+    true,
+  );
+  assert.equal(
+    isNonFastForwardPushError(new Error('! [remote rejected] abc -> stats-data (pre-receive hook declined)')),
+    false,
+  );
+  assert.equal(
+    isNonFastForwardPushError(new Error('fatal: Could not read from remote repository.')),
+    false,
+  );
+});
+
+test('pushStatsToBranch skips redundant commit when re-fetch after conflict sees identical remote tree', () => {
+  const { root, bare, work } = makeTempGitPair();
+  try {
+    writeSampleStats(work, 2500);
+    pushStatsToBranch(work, { message: 'init stats' });
+
+    // Peer pushes the exact same payload (totalViews = 2900) during our first push
+    const { counterFile } = installConcurrentPushHook({
+      root,
+      bare,
+      work,
+      conflictsToInject: 1,
+      concurrentViewsBase: 2899, // + COUNT(1) === 2900
+    });
+
+    // Write identical minified JSON content matching the hook's peer payload
+    fs.writeFileSync(
+      path.join(work, 'source/stats/data.json'),
+      '{"updatedAt":"2026-12-16 18:45 CST","overview":{"totalViews":2900},"sampleUrl":"https://juejin.cn/post/123"}\n',
+    );
+    fs.writeFileSync(
+      path.join(work, 'tools/analytics-snapshot.json'),
+      '{"capturedAt":"2026-12-16T18:45:00+08:00"}\n',
+    );
+    fs.writeFileSync(
+      path.join(work, 'tools/analytics-history.json'),
+      '{"entries":[{"date":"2026-12-16","totalViews":2900}]}\n',
+    );
+
+    const res = pushStatsToBranch(work, { message: 'identical concurrent update' });
+    assert.equal(res.skipped, true);
+    assert.equal(res.reason, 'no-changes');
+    assert.equal(res.pushed, false);
+    assert.equal(res.retries, 1);
+    assert.equal(Number(fs.readFileSync(counterFile, 'utf8').trim()), 1);
   } finally {
     fs.rmSync(root, { recursive: true, force: true });
   }

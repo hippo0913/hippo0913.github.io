@@ -4,6 +4,7 @@ import path from 'node:path';
 
 export const DEFAULT_STATS_BRANCH = 'stats-data';
 export const DEFAULT_REMOTE = 'origin';
+export const DEFAULT_PUSH_MAX_RETRIES = 2;
 
 export const STATS_FILES = [
   { branchPath: 'data.json', localRelPath: 'source/stats/data.json', required: true },
@@ -23,7 +24,7 @@ function git(repoRoot, args, { input, env, allowFailure = false } = {}) {
       input,
       encoding: 'utf8',
       stdio: ['pipe', 'pipe', 'pipe'],
-      env: { ...process.env, ...env },
+      env: { ...process.env, LANGUAGE: 'C', LC_MESSAGES: 'C', ...env },
     });
   } catch (err) {
     if (allowFailure) return null;
@@ -31,6 +32,19 @@ function git(repoRoot, args, { input, env, allowFailure = false } = {}) {
     const stdout = (err.stdout || '').toString().trim();
     throw new Error(`git ${args.join(' ')} failed: ${stderr || stdout || err.message}`);
   }
+}
+
+export function isNonFastForwardPushError(err) {
+  const msg = String(err?.message || err || '');
+  if (
+    /\[remote rejected\]/i.test(msg) &&
+    !/non-fast-forward|fetch first|cannot lock ref|failed to update ref/i.test(msg)
+  ) {
+    return false;
+  }
+  return /non-fast-forward|fetch first|\[rejected\]|updates were rejected|cannot lock ref|failed to update ref/i.test(
+    msg,
+  );
 }
 
 export function validateStatsPayloads(repoRoot, files = STATS_FILES) {
@@ -112,10 +126,11 @@ export function pushStatsToBranch(
     authorName = process.env.GIT_AUTHOR_NAME || 'hippo0913',
     authorEmail = process.env.GIT_AUTHOR_EMAIL || 'hippo0913@users.noreply.github.com',
     files = STATS_FILES,
+    maxRetries = DEFAULT_PUSH_MAX_RETRIES,
   } = {},
 ) {
   const checked = validateStatsPayloads(repoRoot, files);
-  const parentTip = fetchRemoteStatsTip(repoRoot, { remote, branch });
+  const retries = Number.isInteger(maxRetries) && maxRetries >= 0 ? maxRetries : DEFAULT_PUSH_MAX_RETRIES;
 
   const treeLines = [];
   for (const entry of checked) {
@@ -124,46 +139,67 @@ export function pushStatsToBranch(
   }
   const treeSha = git(repoRoot, ['mktree'], { input: `${treeLines.join('\n')}\n` }).trim();
 
-  if (parentTip) {
-    const parentTree = git(repoRoot, ['rev-parse', `${parentTip}^{tree}`], { allowFailure: true })?.trim();
-    if (parentTree && parentTree === treeSha) {
-      return { committed: false, pushed: false, skipped: true, reason: 'no-changes', tip: parentTip, treeSha };
-    }
-  }
+  for (let attempt = 0; attempt <= retries; attempt += 1) {
+    const parentTip = fetchRemoteStatsTip(repoRoot, { remote, branch });
 
-  if (dryRun) {
+    if (parentTip) {
+      const parentTree = git(repoRoot, ['rev-parse', `${parentTip}^{tree}`], { allowFailure: true })?.trim();
+      if (parentTree && parentTree === treeSha) {
+        return {
+          committed: false,
+          pushed: false,
+          skipped: true,
+          reason: 'no-changes',
+          tip: parentTip,
+          treeSha,
+          ...(attempt > 0 ? { retries: attempt } : {}),
+        };
+      }
+    }
+
+    if (dryRun) {
+      return {
+        committed: false,
+        pushed: false,
+        dryRun: true,
+        parentTip,
+        treeSha,
+        files: checked.map((c) => c.branchPath),
+      };
+    }
+
+    const commitArgs = ['commit-tree', treeSha, '-m', message];
+    if (parentTip) {
+      commitArgs.splice(2, 0, '-p', parentTip);
+    }
+    const commitSha = git(repoRoot, commitArgs, {
+      env: {
+        GIT_AUTHOR_NAME: authorName,
+        GIT_AUTHOR_EMAIL: authorEmail,
+        GIT_COMMITTER_NAME: authorName,
+        GIT_COMMITTER_EMAIL: authorEmail,
+      },
+    }).trim();
+
+    try {
+      git(repoRoot, ['push', remote, `${commitSha}:refs/heads/${branch}`]);
+    } catch (err) {
+      if (attempt < retries && isNonFastForwardPushError(err)) {
+        continue;
+      }
+      throw err;
+    }
+
+    git(repoRoot, ['update-ref', `refs/remotes/${remote}/${branch}`, commitSha], { allowFailure: true });
+
     return {
-      committed: false,
-      pushed: false,
-      dryRun: true,
+      committed: true,
+      pushed: true,
+      commitSha,
       parentTip,
       treeSha,
+      retries: attempt,
       files: checked.map((c) => c.branchPath),
     };
   }
-
-  const commitArgs = ['commit-tree', treeSha, '-m', message];
-  if (parentTip) {
-    commitArgs.splice(2, 0, '-p', parentTip);
-  }
-  const commitSha = git(repoRoot, commitArgs, {
-    env: {
-      GIT_AUTHOR_NAME: authorName,
-      GIT_AUTHOR_EMAIL: authorEmail,
-      GIT_COMMITTER_NAME: authorName,
-      GIT_COMMITTER_EMAIL: authorEmail,
-    },
-  }).trim();
-
-  git(repoRoot, ['push', remote, `${commitSha}:refs/heads/${branch}`]);
-  git(repoRoot, ['update-ref', `refs/remotes/${remote}/${branch}`, commitSha], { allowFailure: true });
-
-  return {
-    committed: true,
-    pushed: true,
-    commitSha,
-    parentTip,
-    treeSha,
-    files: checked.map((c) => c.branchPath),
-  };
 }
