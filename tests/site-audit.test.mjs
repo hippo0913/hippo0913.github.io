@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { auditSite } from '../tools/lib/site-audit.mjs';
@@ -10,6 +11,9 @@ import {
   auditStealthRedirects,
   runSiteAudit,
 } from '../tools/audit-site.mjs';
+
+const require = createRequire(import.meta.url);
+const { validateInlineScripts } = require('../tools/build-all.js');
 
 const AUDIT_CLI_PATH = path.resolve(import.meta.dirname, '..', 'tools', 'audit-site.mjs');
 
@@ -323,4 +327,54 @@ test('tools/audit-site.mjs CLI exits 0 on clean site and exits 1 with structured
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test('validateInlineScripts validates application/json and application/ld+json via JSON.parse while keeping JS validation intact', () => {
+  const validHtml = `<!doctype html><html><head>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"hippo0913"}</script>
+    <script type='APPLICATION/LD+JSON; charset=utf-8'>{"@context":"https://schema.org","@type":"BreadcrumbList"}</script>
+    <script src="/js/main.js">not-executed-inline {</script>
+    <script></script>
+    <script>const ok = 1 + 2; (() => ok)();</script>
+    <script type="text/javascript">function greet(name) { return 'hi ' + name; }</script>
+  </head><body>
+    <script id="hippo-lang-targets" type="application/json">{"en":"/en/","ja":"/ja/","note":"<\\/script>"}</script>
+    <script type=application/json>["a", 1, true]</script>
+  </body></html>`;
+
+  assert.doesNotThrow(() => validateInlineScripts(validHtml, 'index.html'));
+});
+
+test('validateInlineScripts rejects invalid JSON in application/json and application/ld+json script blocks', () => {
+  const badJsonHtml = `<html><body><script id="hippo-lang-targets" type="application/json">{"en": "/en/",}</script></body></html>`;
+  assert.throws(
+    () => validateInlineScripts(badJsonHtml, 'public/index.html'),
+    (err) => err instanceof Error && /Invalid inline JSON \(application\/json\) in public\/index\.html/.test(err.message)
+  );
+
+  const badLdJsonHtml = `<html><head><script type="application/ld+json">{invalid json-ld</script></head></html>`;
+  assert.throws(
+    () => validateInlineScripts(badLdJsonHtml, 'public/2026/12/01/demo/index.html'),
+    (err) => err instanceof Error && /Invalid inline JSON \(application\/ld\+json\) in public\/2026\/12\/01\/demo\/index\.html/.test(err.message)
+  );
+});
+
+test('validateInlineScripts rejects invalid inline JS and is not bypassed by data-type or data-src attributes', () => {
+  const badJsHtml = `<html><body><script>const x = 'unterminated;</script></body></html>`;
+  assert.throws(
+    () => validateInlineScripts(badJsHtml, 'public/en/index.html'),
+    (err) => err instanceof Error && /Invalid inline JS in public\/en\/index\.html/.test(err.message)
+  );
+
+  const fakeTypeHtml = `<html><body><script data-type="application/json">{"en":"/en/"}</script></body></html>`;
+  assert.throws(
+    () => validateInlineScripts(fakeTypeHtml, 'public/fake-type.html'),
+    (err) => err instanceof Error && /Invalid inline JS in public\/fake-type\.html/.test(err.message)
+  );
+
+  const fakeSrcHtml = `<html><body><script data-src="/js/app.js">const broken = (;</script></body></html>`;
+  assert.throws(
+    () => validateInlineScripts(fakeSrcHtml, 'public/fake-src.html'),
+    (err) => err instanceof Error && /Invalid inline JS in public\/fake-src\.html/.test(err.message)
+  );
 });

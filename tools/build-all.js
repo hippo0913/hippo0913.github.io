@@ -78,6 +78,50 @@ function walkFiles(dir, out = []) {
   return out
 }
 
+const JSON_SCRIPT_TYPES = new Set(['application/json', 'application/ld+json'])
+
+function parseScriptAttrs(attrs) {
+  let hasSrc = false
+  let scriptType = ''
+  const attrRe = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+)))?/g
+  let m
+  while ((m = attrRe.exec(attrs || '')) !== null) {
+    const name = m[1].toLowerCase()
+    const hasValue = m[2] !== undefined || m[3] !== undefined || m[4] !== undefined
+    const value = m[2] ?? m[3] ?? m[4] ?? ''
+    if (name === 'src' && hasValue) {
+      hasSrc = true
+    } else if (name === 'type' && hasValue) {
+      scriptType = value.split(';')[0].trim().toLowerCase()
+    }
+  }
+  return { hasSrc, scriptType }
+}
+
+function validateInlineScripts(html, fileLabel = '<inline>') {
+  const inlineScriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi
+  let sm
+  while ((sm = inlineScriptRe.exec(html)) !== null) {
+    const code = sm[2].trim()
+    if (!code) continue
+    const { hasSrc, scriptType } = parseScriptAttrs(sm[1])
+    if (hasSrc) continue
+    if (JSON_SCRIPT_TYPES.has(scriptType)) {
+      try {
+        JSON.parse(code)
+      } catch (err) {
+        throw new Error(`Invalid inline JSON (${scriptType}) in ${fileLabel}: ${err.message}`)
+      }
+      continue
+    }
+    try {
+      new vm.Script(code)
+    } catch (err) {
+      throw new Error(`Invalid inline JS in ${fileLabel}: ${err.message}`)
+    }
+  }
+}
+
 function optimizePublicOutput(targets) {
   const publicRoot = path.join(REPO_ROOT, 'public')
   const hasRootAssets = fs.existsSync(path.join(publicRoot, 'css', 'index.css')) &&
@@ -161,18 +205,7 @@ function optimizePublicOutput(targets) {
       }
 
       // 校验每个 HTML 的内联 <script> 语法，避免 i18n 单引号等转义问题导致整站 JS 崩溃
-      const inlineScriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi
-      let sm
-      while ((sm = inlineScriptRe.exec(html)) !== null) {
-        const attrs = sm[1]
-        const code = sm[2].trim()
-        if (!code || /\bsrc=/i.test(attrs) || /application\/ld\+json/i.test(attrs)) continue
-        try {
-          new vm.Script(code)
-        } catch (err) {
-          throw new Error(`Invalid inline JS in ${path.relative(REPO_ROOT, f)}: ${err.message}`)
-        }
-      }
+      validateInlineScripts(html, path.relative(REPO_ROOT, f))
     }
 
     // 2. 删除 6 个外语子站重复拷贝的 css/ js/ img/ 目录（复用根路径共享资源以提升跨语种 HTTP 缓存）
@@ -335,4 +368,8 @@ function main() {
   console.log(`\n[build-all] ${targets.length} locale(s) ${cleanOnly ? 'cleaned' : 'built'} in ${totalSec}s.`)
 }
 
-main()
+if (require.main === module) {
+  main()
+}
+
+module.exports = { validateInlineScripts }
