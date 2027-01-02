@@ -47,6 +47,9 @@
     --teal: #2dd4bf;
     --teal-soft: rgba(45, 212, 191, 0.12);
     --teal-border: rgba(45, 212, 191, 0.28);
+    --rose: #fb7185;
+    --rose-soft: rgba(244, 63, 94, 0.13);
+    --rose-border: rgba(244, 63, 94, 0.34);
     --radius: 14px;
   }
 
@@ -91,6 +94,9 @@
     --teal: #0f766e;
     --teal-soft: rgba(15, 118, 110, 0.1);
     --teal-border: rgba(15, 118, 110, 0.26);
+    --rose: #be123c;
+    --rose-soft: rgba(225, 29, 72, 0.09);
+    --rose-border: rgba(225, 29, 72, 0.28);
   }
 
   @media (prefers-color-scheme: light) {
@@ -135,6 +141,9 @@
       --teal: #0f766e;
       --teal-soft: rgba(15, 118, 110, 0.1);
       --teal-border: rgba(15, 118, 110, 0.26);
+      --rose: #be123c;
+      --rose-soft: rgba(225, 29, 72, 0.09);
+      --rose-border: rgba(225, 29, 72, 0.28);
     }
   }
 
@@ -209,6 +218,7 @@
   .tag.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
   .tag.violet { background: var(--violet-soft); color: var(--violet); border-color: var(--violet-border); }
   .tag.teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
+  .tag.rose { background: var(--rose-soft); color: var(--rose); border-color: var(--rose-border); }
   .tag.neutral { background: var(--surface-hover); color: var(--muted); border-color: var(--border); }
   .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
 
@@ -413,6 +423,88 @@
   .health-foot {
     margin-top: 10px; font-size: 12px; color: var(--muted); text-align: right;
   }
+  .health-subsection-head {
+    font-size: 13px; font-weight: 650; color: var(--text-strong);
+    margin: 16px 0 10px;
+  }
+
+  /* Online Outbound Link Check Subsection */
+  .link-check-section {
+    background: var(--surface-subtle); border: 1px solid var(--border);
+    border-radius: 12px; padding: 15px 16px; margin-bottom: 16px;
+  }
+  .link-check-head {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+  }
+  .link-check-title { font-size: 14px; font-weight: 650; color: var(--text-strong); }
+  .link-check-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .link-check-kpis {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+    margin-bottom: 12px;
+  }
+  .link-check-kpi {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 11px 13px; min-width: 0;
+  }
+  .link-check-kpi-k { font-size: 11.5px; color: var(--muted); }
+  .link-check-kpi-v { font-size: 18px; font-weight: 750; color: var(--text-strong); margin-top: 3px; line-height: 1.25; }
+  .link-check-kpi-v.time { font-size: 14px; font-weight: 700; padding-top: 3px; }
+  .link-check-kpi-v.ok { color: var(--green); }
+  .link-check-kpi-v.danger { color: var(--rose); }
+  .link-check-kpi-v.warn { color: var(--amber); }
+  .link-check-kpi-v.muted { color: var(--dim); }
+  .link-check-kpi-s { font-size: 11px; color: var(--dim); margin-top: 2px; line-height: 1.45; }
+  .link-status-banner {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 14px; border-radius: 10px; font-size: 12.5px; line-height: 1.55;
+  }
+  .link-status-banner.healthy {
+    background: var(--green-soft); border: 1px solid var(--green-border); color: var(--green);
+  }
+  .link-status-banner.healthy .dot { margin-top: 6px; }
+  .link-status-banner.pending {
+    background: var(--surface); border: 1px dashed var(--border-strong); color: var(--muted);
+    flex-direction: column; gap: 4px;
+  }
+  .link-status-banner.pending strong { color: var(--text-strong); font-size: 13px; }
+  .link-status-desc { font-size: 12px; color: var(--text-2); margin-top: 2px; }
+  .broken-link-list { display: flex; flex-direction: column; gap: 8px; }
+  .broken-link-row {
+    background: var(--surface); border: 1px solid var(--rose-border);
+    border-radius: 10px; padding: 12px 14px;
+    display: flex; flex-direction: column; gap: 7px; min-width: 0;
+  }
+  .broken-link-top {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  }
+  .broken-link-idx { font-size: 12px; font-weight: 700; color: var(--dim); }
+  .broken-link-error { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+  .broken-link-url {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px; color: var(--sky);
+    overflow-wrap: anywhere; word-break: break-word; display: inline-block;
+  }
+  .broken-link-url:hover { text-decoration: underline; }
+  .broken-link-url.plain { color: var(--text-2); text-decoration: none; }
+  .broken-sources {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+    padding-top: 6px; border-top: 1px solid var(--divider);
+  }
+  .broken-sources-lbl { font-size: 11.5px; color: var(--dim); }
+  .broken-source-link {
+    display: inline-flex; align-items: center; gap: 4px; max-width: 100%;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px; color: var(--text-2);
+    background: var(--pill-bg); border: 1px solid var(--border);
+    border-radius: 7px; padding: 3px 8px;
+    overflow-wrap: anywhere; word-break: break-word;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  a.broken-source-link:hover {
+    color: var(--sky); border-color: var(--sky-border); background: var(--sky-soft);
+  }
+  .broken-source-link.plain { color: var(--muted); }
 
   /* Social Snippets Draft Box */
   .snippet-toolbar {
@@ -566,7 +658,7 @@
 
   @media (max-width: 980px) {
     .hero-checkup, .grid-2 { grid-template-columns: minmax(0, 1fr); }
-    .funnel-grid, .grid-4, .roi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .funnel-grid, .grid-4, .roi-kpis, .link-check-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .actions-grid, .grid-3, .grid-5, .conv-stages, .conv-summary-strip, .health-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 720px) {
@@ -580,10 +672,12 @@
     #snippet-platform-tabs .seg-btn { flex: 1; text-align: center; padding: 6px 6px; }
   }
   @media (max-width: 640px) {
-    .hero-stats, .funnel-grid, .actions-grid, .grid-3, .grid-4, .grid-5, .exp-diff, .conv-stages, .conv-summary-strip, .roi-kpis, .health-kpis { grid-template-columns: minmax(0, 1fr); }
+    .hero-stats, .funnel-grid, .actions-grid, .grid-3, .grid-4, .grid-5, .exp-diff, .conv-stages, .conv-summary-strip, .roi-kpis, .health-kpis, .link-check-kpis { grid-template-columns: minmax(0, 1fr); }
     .tabs { width: 100%; }
     .tab-btn { flex: 1; justify-content: center; padding: 7px 6px; font-size: 12px; }
     .card { padding: 16px 15px; }
+    .link-check-section { padding: 13px 12px; }
+    .broken-link-row { padding: 11px 12px; }
     .health-row { flex-direction: column; align-items: flex-start; }
     .health-row-title { white-space: normal; }
     .health-row-actions { width: 100%; justify-content: space-between; }
@@ -850,6 +944,18 @@
           <span class="tag neutral num" id="content-health-badge">加载中</span>
         </div>
         <div class="health-kpis num" id="content-health-kpis"></div>
+        <div class="link-check-section" id="link-check-section">
+          <div class="link-check-head">
+            <div>
+              <div class="link-check-title">外部死链在线巡检</div>
+              <div class="link-check-sub num" id="link-check-sub">追踪站内文章引用的外部链接真实可用性</div>
+            </div>
+            <span class="tag neutral num" id="link-check-badge">待首次在线巡检</span>
+          </div>
+          <div class="link-check-kpis num" id="link-check-kpis"></div>
+          <div id="link-check-body"></div>
+        </div>
+        <div class="health-subsection-head" id="stale-posts-head">超 90 天高时效文章刷新清单</div>
         <div class="health-list" id="content-health-list"></div>
         <div class="health-foot num" id="content-health-foot" style="display:none"></div>
       </div>
@@ -1023,10 +1129,195 @@
   }
   function safeHref(rawUrl) {
     const s = String(rawUrl || '').trim();
-    if (!s) return '';
+    if (!s || /[\u0000-\u001f\u007f]/.test(s)) return '';
     if (/^https?:\/\//i.test(s)) return s;
     if (s.startsWith('/') && !s.startsWith('//')) return s;
     return '';
+  }
+  const REPO_BLOB_BASE = 'https://github.com/hippo0913/hippo0913.github.io/blob/master/';
+  function safeExternalHref(rawUrl) {
+    const s = String(rawUrl || '').trim();
+    if (!s || /[\u0000-\u001f\u007f]/.test(s)) return '';
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
+  function formatCheckTimestamp(raw) {
+    if (typeof raw !== 'string') return '';
+    const trimmed = raw.trim();
+    if (!trimmed) return '';
+    const norm = trimmed.replace(' CST', '+08:00');
+    const ms = Date.parse(norm);
+    if (!Number.isFinite(ms)) return '';
+    const cst = new Date(ms + 8 * 3600 * 1000);
+    const y = cst.getUTCFullYear();
+    const mo = String(cst.getUTCMonth() + 1).padStart(2, '0');
+    const d = String(cst.getUTCDate()).padStart(2, '0');
+    const h = String(cst.getUTCHours()).padStart(2, '0');
+    const mi = String(cst.getUTCMinutes()).padStart(2, '0');
+    return `${y}-${mo}-${d} ${h}:${mi} CST`;
+  }
+  function isSafeRepoPostPath(filePath) {
+    if (!filePath || /[\u0000-\u001f\u007f]/.test(filePath)) return false;
+    if (/^[a-z][a-z0-9+.-]*:/i.test(filePath)) return false;
+    if (filePath.startsWith('/') || filePath.includes('\\')) return false;
+    const segments = filePath.split('/');
+    if (segments.some(seg => !seg || seg === '.' || seg === '..')) return false;
+    return /^source(?:-[a-z]{2}(?:-[a-z]{2})?)?\/_posts\/.+\.md$/i.test(filePath);
+  }
+  function buildPostUrlIndex() {
+    const bySlug = new Map();
+    const register = (rawSlug, rawUrl, rawTitle) => {
+      const slug = typeof rawSlug === 'string' ? rawSlug.trim() : '';
+      const url = safeHref(rawUrl);
+      if (!slug || !url || bySlug.has(slug)) return;
+      const title = typeof rawTitle === 'string' ? rawTitle.trim() : '';
+      bySlug.set(slug, { url, title });
+    };
+    for (const a of (Array.isArray(DATA?.articles) ? DATA.articles : [])) {
+      if (a && typeof a === 'object') {
+        register(
+          hasOwn(a, 'slug') ? a.slug : '',
+          hasOwn(a, 'blogUrl') ? a.blogUrl : '',
+          hasOwn(a, 'title') ? a.title : ''
+        );
+      }
+    }
+    for (const p of (Array.isArray(DATA?.contentHealth?.stalePosts) ? DATA.contentHealth.stalePosts : [])) {
+      if (p && typeof p === 'object') {
+        register(
+          hasOwn(p, 'slug') ? p.slug : '',
+          hasOwn(p, 'url') ? p.url : '',
+          hasOwn(p, 'title') ? p.title : ''
+        );
+      }
+    }
+    for (const s of (Array.isArray(DATA?.socialSnippets) ? DATA.socialSnippets : [])) {
+      if (s && typeof s === 'object') {
+        register(
+          hasOwn(s, 'slug') ? s.slug : '',
+          hasOwn(s, 'url') ? s.url : '',
+          hasOwn(s, 'title') ? s.title : ''
+        );
+      }
+    }
+    for (const op of (Array.isArray(DATA?.gsc?.opportunities) ? DATA.gsc.opportunities : [])) {
+      if (op && typeof op === 'object') {
+        register(
+          hasOwn(op, 'slug') ? op.slug : '',
+          hasOwn(op, 'url') ? op.url : '',
+          hasOwn(op, 'title') ? op.title : ''
+        );
+      }
+    }
+    return bySlug;
+  }
+  function resolveBrokenSourceLink(rawRef, postUrlIndex) {
+    const cleaned = String(rawRef || '').replace(/\\/g, '/').trim();
+    if (!cleaned) return null;
+    const m = cleaned.match(/^(.*?)(?::(\d+))?$/);
+    const filePath = m ? m[1].trim() : cleaned;
+    const lineNum = m && m[2] ? Number(m[2]) : null;
+    const line = Number.isSafeInteger(lineNum) && lineNum > 0 ? lineNum : null;
+    const label = line ? `${filePath}:${line}` : filePath;
+
+    if (!isSafeRepoPostPath(filePath)) {
+      return { label, href: '', title: '', line };
+    }
+    if (filePath.startsWith('source/_posts/')) {
+      const baseName = filePath.slice(filePath.lastIndexOf('/') + 1);
+      const slug = baseName.replace(/\.md$/i, '');
+      const matched = postUrlIndex && slug ? postUrlIndex.get(slug) : null;
+      if (matched && matched.url) {
+        return {
+          label,
+          href: matched.url,
+          title: matched.title ? `${matched.title}${line ? `（第 ${line} 行）` : ''}` : label,
+          line,
+        };
+      }
+    }
+    const encodedPath = filePath.split('/').map(seg => encodeURIComponent(seg)).join('/');
+    return {
+      label,
+      href: `${REPO_BLOB_BASE}${encodedPath}${line ? `#L${line}` : ''}`,
+      title: `打开对应文章源文件${line ? `第 ${line} 行` : ''}`,
+      line,
+    };
+  }
+  function formatBrokenErrorMeta(status, rawError) {
+    const errTxt = typeof rawError === 'string' ? rawError.trim() : '';
+    const hasHttpStatus = Number.isSafeInteger(status) && status > 0;
+    const statusBadge = hasHttpStatus ? `HTTP ${status}` : '访问异常';
+    if (hasHttpStatus) {
+      if (!errTxt || errTxt.toLowerCase() === `http_${status}`) {
+        if (status === 404) return { statusBadge, errorDetail: '目标页面不存在 (404)' };
+        if (status === 410) return { statusBadge, errorDetail: '目标资源已下线 (410)' };
+        return { statusBadge, errorDetail: `HTTP 状态码 ${status}` };
+      }
+      return { statusBadge, errorDetail: errTxt };
+    }
+    if (!errTxt) return { statusBadge, errorDetail: '链接不可达' };
+    if (/dns_not_found|enotfound/i.test(errTxt)) {
+      return { statusBadge: '域名不可达', errorDetail: errTxt };
+    }
+    return { statusBadge, errorDetail: errTxt };
+  }
+  function normalizeLinkCheck(rawLinkCheck) {
+    if (!rawLinkCheck || typeof rawLinkCheck !== 'object' || Array.isArray(rawLinkCheck)) return null;
+    const summaryObj = hasOwn(rawLinkCheck, 'summary') && rawLinkCheck.summary && typeof rawLinkCheck.summary === 'object' && !Array.isArray(rawLinkCheck.summary)
+      ? rawLinkCheck.summary
+      : null;
+    if (!summaryObj) return null;
+
+    const checkedAtRaw = hasOwn(rawLinkCheck, 'checkedAt') && typeof rawLinkCheck.checkedAt === 'string'
+      ? rawLinkCheck.checkedAt.trim()
+      : '';
+    const checkedLabel = formatCheckTimestamp(checkedAtRaw);
+    const total = readNonNegInt(summaryObj, 'total');
+    const ok = readNonNegInt(summaryObj, 'ok');
+    const brokenFromSummary = readNonNegInt(summaryObj, 'broken');
+    const blocked = readNonNegInt(summaryObj, 'blocked');
+    const warn = readNonNegInt(summaryObj, 'warn');
+
+    const rawBroken = hasOwn(rawLinkCheck, 'broken') && Array.isArray(rawLinkCheck.broken)
+      ? rawLinkCheck.broken
+      : null;
+    const brokenItems = [];
+    if (rawBroken) {
+      for (const item of rawBroken) {
+        if (!item || typeof item !== 'object' || Array.isArray(item)) continue;
+        const url = hasOwn(item, 'url') && typeof item.url === 'string' ? item.url.trim() : '';
+        if (!url) continue;
+        const statusRaw = hasOwn(item, 'status') ? item.status : null;
+        const statusNum = statusRaw !== null && statusRaw !== undefined && statusRaw !== '' ? Number(statusRaw) : null;
+        const status = Number.isSafeInteger(statusNum) && statusNum > 0 ? statusNum : null;
+        const error = hasOwn(item, 'error') && typeof item.error === 'string' ? item.error.trim() : '';
+        const rawSources = hasOwn(item, 'sources') && Array.isArray(item.sources) ? item.sources : [];
+        const seen = new Set();
+        const sources = [];
+        for (const s of rawSources) {
+          if (typeof s !== 'string') continue;
+          const clean = s.trim();
+          if (!clean || seen.has(clean)) continue;
+          seen.add(clean);
+          sources.push(clean);
+        }
+        brokenItems.push({ url, status, error, sources });
+      }
+    }
+
+    const brokenCount = brokenFromSummary !== null
+      ? brokenFromSummary
+      : (rawBroken !== null ? brokenItems.length : null);
+
+    const hasSignal = Boolean(checkedLabel) || ok !== null || brokenCount !== null || blocked !== null;
+    if (!hasSignal) return null;
+
+    return {
+      checkedAt: checkedAtRaw,
+      checkedLabel,
+      summary: { total, ok, broken: brokenCount, blocked, warn },
+      broken: brokenItems,
+    };
   }
   function classifyGa4SourceFallback(sourceStr) {
     const raw = String(sourceStr || '').trim();
@@ -2278,21 +2569,183 @@
   document.querySelectorAll('#posts-mode-switch .seg-btn').forEach(b => b.addEventListener('click', () => { postMode = b.dataset.pmode; syncPostModeUI(); }));
   document.getElementById('post-search').addEventListener('input', e => { postQuery = e.target.value.trim(); renderPostsView(); });
 
+  function renderLinkCheck(rawLinkCheck) {
+    const subEl = document.getElementById('link-check-sub');
+    const badgeEl = document.getElementById('link-check-badge');
+    const kpiEl = document.getElementById('link-check-kpis');
+    const bodyEl = document.getElementById('link-check-body');
+    if (!kpiEl || !bodyEl) return null;
+
+    const lc = normalizeLinkCheck(rawLinkCheck);
+    if (!lc) {
+      if (subEl) subEl.textContent = '尚未执行在线外链探测，完成首次巡检后自动更新';
+      if (badgeEl) {
+        badgeEl.className = 'tag neutral num';
+        badgeEl.textContent = '待首次在线巡检';
+      }
+      kpiEl.innerHTML = `
+        <div class="link-check-kpi" data-link-kpi="checkedAt">
+          <div class="link-check-kpi-k">最近在线巡检</div>
+          <div class="link-check-kpi-v time muted">--</div>
+          <div class="link-check-kpi-s">待首次在线巡检</div>
+        </div>
+        <div class="link-check-kpi" data-link-kpi="ok">
+          <div class="link-check-kpi-k">有效外链数</div>
+          <div class="link-check-kpi-v muted">--</div>
+          <div class="link-check-kpi-s">2xx / 3xx 正常可达</div>
+        </div>
+        <div class="link-check-kpi" data-link-kpi="broken">
+          <div class="link-check-kpi-k">真实死链数</div>
+          <div class="link-check-kpi-v muted">--</div>
+          <div class="link-check-kpi-s">404 / 410 / 域名不可达</div>
+        </div>
+        <div class="link-check-kpi" data-link-kpi="blocked">
+          <div class="link-check-kpi-k">反爬受限数</div>
+          <div class="link-check-kpi-v muted">--</div>
+          <div class="link-check-kpi-s">401 / 403 / 429 单独归类</div>
+        </div>`;
+      bodyEl.innerHTML = `
+        <div class="link-status-banner pending" data-link-state="pending">
+          <strong>待首次在线巡检</strong>
+          <span>当前尚无在线外链巡检结果，完成首次在线巡检后将自动展示有效外链数、真实死链明细与反爬受限统计。</span>
+        </div>`;
+      return null;
+    }
+
+    const { ok, broken: brokenCount, blocked, warn, total } = lc.summary;
+    const checkedDisplay = lc.checkedLabel || '--';
+    const isHealthy = brokenCount === 0;
+    const hasBroken = brokenCount !== null && brokenCount > 0;
+
+    if (subEl) {
+      subEl.textContent = lc.checkedLabel
+        ? `最近巡检：${lc.checkedLabel} · 反爬受限（401 / 403 / 429）单独归类，不计入真实死链`
+        : '反爬受限（401 / 403 / 429）单独归类，不计入真实死链';
+    }
+    if (badgeEl) {
+      if (hasBroken) {
+        badgeEl.className = 'tag rose num';
+        badgeEl.innerHTML = `<span class="dot" style="background:var(--rose)"></span>发现 ${fmt(brokenCount)} 条死链`;
+      } else if (isHealthy) {
+        badgeEl.className = 'tag green num';
+        badgeEl.innerHTML = '<span class="dot" style="background:var(--green)"></span>0 死链';
+      } else {
+        badgeEl.className = 'tag neutral num';
+        badgeEl.textContent = '待首次在线巡检';
+      }
+    }
+
+    const okSub = total !== null ? `共探测 ${fmt(total)} 条去重外链` : '2xx / 3xx 正常可达';
+    const brokenValCls = hasBroken ? 'danger' : (isHealthy ? 'ok' : 'muted');
+    const blockedSub = warn !== null && warn > 0
+      ? `另有 ${fmt(warn)} 条超时或临时告警`
+      : '401 / 403 / 429 单独归类';
+
+    kpiEl.innerHTML = `
+      <div class="link-check-kpi" data-link-kpi="checkedAt">
+        <div class="link-check-kpi-k">最近在线巡检</div>
+        <div class="link-check-kpi-v time ${lc.checkedLabel ? '' : 'muted'}">${esc(checkedDisplay)}</div>
+        <div class="link-check-kpi-s">${total !== null ? `共覆盖 ${fmt(total)} 条外链` : '在线外链探测记录'}</div>
+      </div>
+      <div class="link-check-kpi" data-link-kpi="ok">
+        <div class="link-check-kpi-k">有效外链数</div>
+        <div class="link-check-kpi-v ${ok !== null ? 'ok' : 'muted'}">${fmtOrDash(ok)}</div>
+        <div class="link-check-kpi-s">${esc(okSub)}</div>
+      </div>
+      <div class="link-check-kpi" data-link-kpi="broken">
+        <div class="link-check-kpi-k">真实死链数</div>
+        <div class="link-check-kpi-v ${brokenValCls}">${fmtOrDash(brokenCount)}</div>
+        <div class="link-check-kpi-s">404 / 410 / 域名不可达</div>
+      </div>
+      <div class="link-check-kpi" data-link-kpi="blocked">
+        <div class="link-check-kpi-k">反爬受限数</div>
+        <div class="link-check-kpi-v ${blocked !== null && blocked > 0 ? 'warn' : (blocked === null ? 'muted' : '')}">${fmtOrDash(blocked)}</div>
+        <div class="link-check-kpi-s">${esc(blockedSub)}</div>
+      </div>`;
+
+    if (isHealthy) {
+      const warnSuffix = warn !== null && warn > 0 ? `，另有 ${fmt(warn)} 条超时或临时告警待观察` : '';
+      bodyEl.innerHTML = `
+        <div class="link-status-banner healthy" data-link-state="healthy">
+          <span class="dot" style="background:var(--green)"></span>
+          <div>
+            <strong>0 死链 · 全站外部链接在线巡检健康</strong>
+            <div class="link-status-desc num">已验证 ${fmtOrDash(ok)} 条有效外链，${fmtOrDash(blocked)} 条反爬受限已单独归类${esc(warnSuffix)}。</div>
+          </div>
+        </div>`;
+      return lc;
+    }
+
+    if (hasBroken) {
+      if (!lc.broken.length) {
+        bodyEl.innerHTML = `
+          <div class="link-status-banner pending" data-link-state="broken-empty">
+            <strong>检测到 ${fmt(brokenCount)} 条真实死链</strong>
+            <span>本次巡检记录暂缺逐条死链明细，请等待下一次完整巡检更新。</span>
+          </div>`;
+        return lc;
+      }
+
+      const postUrlIndex = buildPostUrlIndex();
+      bodyEl.innerHTML = `<div class="broken-link-list" data-link-state="broken">${lc.broken.map((item, idx) => {
+        const errMeta = formatBrokenErrorMeta(item.status, item.error);
+        const targetHref = safeExternalHref(item.url);
+        const urlHtml = targetHref
+          ? `<a class="broken-link-url" href="${esc(targetHref)}" target="_blank" rel="noopener noreferrer">${esc(item.url)} ↗</a>`
+          : `<span class="broken-link-url plain">${esc(item.url)}</span>`;
+        const resolvedSources = item.sources
+          .map(ref => resolveBrokenSourceLink(ref, postUrlIndex))
+          .filter(Boolean);
+        const sourcesHtml = resolvedSources.length
+          ? resolvedSources.map(src => (
+              src.href
+                ? `<a class="broken-source-link" href="${esc(src.href)}" target="_blank" rel="noopener noreferrer" title="${esc(src.title)}">${esc(src.label)} ↗</a>`
+                : `<span class="broken-source-link plain">${esc(src.label)}</span>`
+            )).join('')
+          : '<span class="broken-source-link plain">未记录来源文章</span>';
+        return `
+          <div class="broken-link-row" data-broken-idx="${idx}">
+            <div class="broken-link-top">
+              <span class="broken-link-idx num">#${idx + 1}</span>
+              <span class="tag rose num">${esc(errMeta.statusBadge)}</span>
+              <span class="broken-link-error">${esc(errMeta.errorDetail)}</span>
+            </div>
+            <div>${urlHtml}</div>
+            <div class="broken-sources">
+              <span class="broken-sources-lbl">所在文章：</span>
+              ${sourcesHtml}
+            </div>
+          </div>`;
+      }).join('')}</div>`;
+      return lc;
+    }
+
+    bodyEl.innerHTML = `
+      <div class="link-status-banner pending" data-link-state="pending">
+        <strong>待首次在线巡检</strong>
+        <span>当前尚无完整死链状态汇总，待下一次在线巡检完成后自动更新。</span>
+      </div>`;
+    return lc;
+  }
+
   function renderContentHealth() {
     const subEl = document.getElementById('content-health-sub');
     const badgeEl = document.getElementById('content-health-badge');
     const kpiEl = document.getElementById('content-health-kpis');
+    const staleHeadEl = document.getElementById('stale-posts-head');
     const listEl = document.getElementById('content-health-list');
     const footEl = document.getElementById('content-health-foot');
     if (!kpiEl || !listEl) return;
 
     const raw = DATA?.contentHealth && typeof DATA.contentHealth === 'object' ? DATA.contentHealth : null;
+    const linkState = renderLinkCheck(raw && hasOwn(raw, 'linkCheck') ? raw.linkCheck : null);
     if (!raw) {
       if (subEl) subEl.textContent = '定期复核含命令行、版本号或配置片段的高时效文章，保持教程与外部链接长期有效';
       if (badgeEl) {
         badgeEl.className = 'tag neutral num';
         badgeEl.textContent = '暂无巡检记录';
       }
+      if (staleHeadEl) staleHeadEl.textContent = '超 90 天高时效文章刷新清单';
       kpiEl.innerHTML = `
         <div class="health-kpi" data-health-kpi="staleCount"><div class="health-kpi-k">超 90 天待刷新</div><div class="health-kpi-v">--</div><div class="health-kpi-s">等待下一次巡检同步</div></div>
         <div class="health-kpi" data-health-kpi="uniqueExternalUrls"><div class="health-kpi-k">去重外部链接</div><div class="health-kpi-v">--</div><div class="health-kpi-s">已排除站内与示例占位链接</div></div>
@@ -2313,14 +2766,23 @@
     if (subEl) {
       subEl.textContent = `针对含命令行、版本号或配置片段的高时效文章，超 ${fmt(staleDays)} 天未更新将按滞后时长优先列入刷新清单`;
     }
+    if (staleHeadEl) {
+      staleHeadEl.textContent = `超 ${fmt(staleDays)} 天高时效文章刷新清单`;
+    }
 
+    const brokenLinksCount = linkState?.summary?.broken ?? null;
     if (badgeEl) {
-      if (staleCount === null) {
+      if (brokenLinksCount !== null && brokenLinksCount > 0) {
+        badgeEl.className = 'tag rose num';
+        badgeEl.textContent = staleCount !== null && staleCount > 0
+          ? `待刷新 ${fmt(staleCount)} 篇 · ${fmt(brokenLinksCount)} 条死链`
+          : `发现 ${fmt(brokenLinksCount)} 条死链`;
+      } else if (staleCount === null) {
         badgeEl.className = 'tag neutral num';
         badgeEl.textContent = '巡检中';
       } else if (staleCount === 0) {
         badgeEl.className = 'tag green num';
-        badgeEl.textContent = '全部保持新鲜';
+        badgeEl.textContent = brokenLinksCount === 0 ? '全部新鲜 · 0 死链' : '全部保持新鲜';
       } else {
         badgeEl.className = 'tag amber num';
         badgeEl.textContent = `待刷新 ${fmt(staleCount)} 篇`;

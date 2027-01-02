@@ -82,6 +82,16 @@ function extractHealthKpiValue(kpiHtml, kpiKey) {
   return m[1].trim();
 }
 
+function extractLinkKpiValue(kpiHtml, kpiKey) {
+  const re = new RegExp(
+    `data-link-kpi="${kpiKey}"[\\s\\S]*?<div class="link-check-kpi-v[^"]*">([\\s\\S]*?)<\\/div>`,
+    'i'
+  );
+  const m = String(kpiHtml || '').match(re);
+  assert.ok(m, `missing rendered link-check-kpi "${kpiKey}"`);
+  return m[1].trim();
+}
+
 function createBaseSnapshot(overrides = {}) {
   return {
     updatedAt: '2027-01-02 18:30 CST',
@@ -1013,4 +1023,308 @@ test('stats dashboard runtime: falls back to merging ga4.sources by platform whe
   assert.equal(extractRoiKpiValue(kpi2, 'engagementRate'), '70%');
   assert.equal(extractRoiKpiValue(kpi2, 'avgDuration'), '1分30秒');
   assert.ok(stripTags(extractRoiRow(list2, 'juejin')).includes('合并 2 路'));
+});
+
+test('stats dashboard template: defines linkCheck containers, light/dark rose theme tokens, and responsive breakpoints', () => {
+  const html = readStatsHtml();
+  assert.doesNotThrow(() => validateInlineScripts(html, 'source/stats/index.html'));
+
+  for (const id of [
+    'link-check-section',
+    'link-check-sub',
+    'link-check-badge',
+    'link-check-kpis',
+    'link-check-body',
+    'stale-posts-head',
+  ]) {
+    assert.ok(html.includes(`id="${id}"`), `missing link-check container id="${id}"`);
+  }
+
+  // Rose danger tokens must exist across dark :root, explicit light theme, and system light media query
+  const roseOccurrences = html.match(/--rose:/g) || [];
+  assert.equal(roseOccurrences.length, 3, 'expected --rose CSS variable defined in dark, explicit light, and prefers-color-scheme light');
+  assert.ok(html.includes('.tag.rose'), 'missing .tag.rose badge style');
+  assert.ok(html.includes('.link-check-kpis'), 'missing .link-check-kpis responsive grid style');
+});
+
+test('stats dashboard runtime: renders contentHealth.linkCheck broken details, 0-broken healthy state, and missing pending state', async () => {
+  // 1. broken > 0: renders timestamp, counts, broken rows, and clickable article links (blog URL + GitHub fallback)
+  const brokenSnap = createBaseSnapshot({
+    articles: [
+      {
+        slug: 'claude-code-mcp',
+        title: 'Claude Code MCP 实战排坑',
+        blogUrl: 'https://hippo0913.com/2026/09/12/ai-tools/claude-code-mcp/',
+        series: 'Claude Code',
+        pillarId: 'claude-code',
+        totalViews: 1000,
+        totalCollects: 50,
+        collectRate: 5,
+        zhihu: { views: 500 },
+        juejin: { views: 300 },
+        ga4: { views: 200 },
+        gsc: { impressions: 100, bestPosition: 8 },
+      },
+    ],
+    contentHealth: {
+      totalPosts: 89,
+      staleDays: 90,
+      staleCount: 1,
+      uniqueExternalUrls: 215,
+      stalePosts: [
+        {
+          slug: 'stale-alpha',
+          title: 'Ubuntu 终端配置实战',
+          url: 'https://hippo0913.com/2026/05/01/ubuntu-gnome/stale-alpha/',
+          effectiveDate: '2026-05-01',
+          ageDays: 246,
+          signals: ['cli'],
+        },
+      ],
+      linkCheck: {
+        checkedAt: '2027-01-02T04:15:00.000Z',
+        summary: { total: 215, ok: 200, broken: 2, blocked: 12, warn: 1 },
+        broken: [
+          {
+            url: 'https://dead.example.org/removed-guide',
+            status: 404,
+            error: 'http_404',
+            sources: [
+              'source/_posts/ubuntu-gnome/stale-alpha.md:42',
+              'source/_posts/ai-tools/claude-code-mcp.md:108',
+            ],
+          },
+          {
+            url: 'https://nxdomain.invalid-host.org/docs',
+            status: null,
+            error: 'dns_not_found',
+            sources: [
+              'source/_posts/ai-tools/unindexed-post.md:88',
+              'source-en/_posts/ai-tools/claude-code-mcp.md:15',
+            ],
+          },
+        ],
+      },
+    },
+  });
+
+  const brokenRun = await runDashboardInSandbox(brokenSnap);
+  const brokenKpiHtml = brokenRun.elementsById.get('link-check-kpis').innerHTML;
+  const brokenBodyHtml = brokenRun.elementsById.get('link-check-body').innerHTML;
+  const brokenBadge = brokenRun.elementsById.get('link-check-badge');
+  const cardBadge = brokenRun.elementsById.get('content-health-badge');
+
+  assert.equal(extractLinkKpiValue(brokenKpiHtml, 'checkedAt'), '2027-01-02 12:15 CST');
+  assert.equal(extractLinkKpiValue(brokenKpiHtml, 'ok'), '200');
+  assert.equal(extractLinkKpiValue(brokenKpiHtml, 'broken'), '2');
+  assert.equal(extractLinkKpiValue(brokenKpiHtml, 'blocked'), '12');
+  assert.ok(brokenBadge.className.includes('rose'));
+  assert.ok(stripTags(brokenBadge.innerHTML).includes('发现 2 条死链'));
+  assert.ok(cardBadge.className.includes('rose'));
+  assert.ok(cardBadge.textContent.includes('2 条死链'));
+
+  // Verify broken link details: HTTP status, error reason, target URL, and clickable source links
+  assert.ok(brokenBodyHtml.includes('data-link-state="broken"'));
+  assert.ok(brokenBodyHtml.includes('HTTP 404'));
+  assert.ok(brokenBodyHtml.includes('目标页面不存在 (404)'));
+  assert.ok(brokenBodyHtml.includes('域名不可达'));
+  assert.ok(brokenBodyHtml.includes('dns_not_found'));
+  assert.ok(brokenBodyHtml.includes('href="https://dead.example.org/removed-guide"'));
+  assert.ok(brokenBodyHtml.includes('href="https://nxdomain.invalid-host.org/docs"'));
+  // Matches stalePosts URL for stale-alpha
+  assert.ok(
+    brokenBodyHtml.includes(
+      'href="https://hippo0913.com/2026/05/01/ubuntu-gnome/stale-alpha/"'
+    ) && brokenBodyHtml.includes('source/_posts/ubuntu-gnome/stale-alpha.md:42')
+  );
+  // Matches articles blogUrl for claude-code-mcp
+  assert.ok(
+    brokenBodyHtml.includes(
+      'href="https://hippo0913.com/2026/09/12/ai-tools/claude-code-mcp/"'
+    ) && brokenBodyHtml.includes('source/_posts/ai-tools/claude-code-mcp.md:108')
+  );
+  // Falls back to GitHub source blob with line anchor for posts not in articles/stalePosts
+  assert.ok(
+    brokenBodyHtml.includes(
+      'href="https://github.com/hippo0913/hippo0913.github.io/blob/master/source/_posts/ai-tools/unindexed-post.md#L88"'
+    )
+  );
+  // Non-ZH locale post does NOT mismatch ZH blogUrl; links to GitHub locale file #L15
+  assert.ok(
+    brokenBodyHtml.includes(
+      'href="https://github.com/hippo0913/hippo0913.github.io/blob/master/source-en/_posts/ai-tools/claude-code-mcp.md#L15"'
+    )
+  );
+
+  // Visible text must not leak raw internal object keys
+  const visibleBrokenText = `${stripTags(brokenKpiHtml)} ${stripTags(brokenBodyHtml)}`;
+  for (const leak of ['linkCheck', 'contentHealth', 'checkedAt', 'data.json']) {
+    assert.ok(!visibleBrokenText.includes(leak), `internal key "${leak}" leaked into visible linkCheck UI`);
+  }
+
+  // 2. broken === 0: renders green "0 死链" healthy banner & accurate counts
+  const healthySnap = createBaseSnapshot({
+    contentHealth: {
+      totalPosts: 89,
+      staleDays: 90,
+      staleCount: 0,
+      uniqueExternalUrls: 215,
+      stalePosts: [],
+      linkCheck: {
+        checkedAt: '2027-01-02T06:00:00.000Z',
+        summary: { total: 215, ok: 205, broken: 0, blocked: 8, warn: 2 },
+        broken: [],
+      },
+    },
+  });
+  const healthyRun = await runDashboardInSandbox(healthySnap);
+  const healthyKpiHtml = healthyRun.elementsById.get('link-check-kpis').innerHTML;
+  const healthyBodyHtml = healthyRun.elementsById.get('link-check-body').innerHTML;
+  const healthyBadge = healthyRun.elementsById.get('link-check-badge');
+
+  assert.equal(extractLinkKpiValue(healthyKpiHtml, 'checkedAt'), '2027-01-02 14:00 CST');
+  assert.equal(extractLinkKpiValue(healthyKpiHtml, 'ok'), '205');
+  assert.equal(extractLinkKpiValue(healthyKpiHtml, 'broken'), '0');
+  assert.equal(extractLinkKpiValue(healthyKpiHtml, 'blocked'), '8');
+  assert.ok(healthyBadge.className.includes('green'));
+  assert.ok(stripTags(healthyBadge.innerHTML).includes('0 死链'));
+  assert.ok(healthyBodyHtml.includes('data-link-state="healthy"'));
+  assert.ok(healthyBodyHtml.includes('link-status-banner healthy'));
+  assert.ok(stripTags(healthyBodyHtml).includes('0 死链'));
+  assert.ok(stripTags(healthyBodyHtml).includes('另有 2 条超时或临时告警'));
+  assert.ok(!healthyBodyHtml.includes('broken-link-list'));
+
+  // 3. linkCheck === null (missing / before first online check): honest "待首次在线巡检" without fabricating 0
+  const pendingSnap = createBaseSnapshot({
+    contentHealth: {
+      totalPosts: 89,
+      staleDays: 90,
+      staleCount: 0,
+      uniqueExternalUrls: 215,
+      stalePosts: [],
+      linkCheck: null,
+    },
+  });
+  const pendingRun = await runDashboardInSandbox(pendingSnap);
+  const pendingKpiHtml = pendingRun.elementsById.get('link-check-kpis').innerHTML;
+  const pendingBodyHtml = pendingRun.elementsById.get('link-check-body').innerHTML;
+  const pendingBadge = pendingRun.elementsById.get('link-check-badge');
+
+  assert.equal(extractLinkKpiValue(pendingKpiHtml, 'checkedAt'), '--');
+  assert.equal(extractLinkKpiValue(pendingKpiHtml, 'ok'), '--');
+  assert.equal(extractLinkKpiValue(pendingKpiHtml, 'broken'), '--');
+  assert.equal(extractLinkKpiValue(pendingKpiHtml, 'blocked'), '--');
+  assert.equal(pendingBadge.textContent, '待首次在线巡检');
+  assert.ok(pendingBodyHtml.includes('data-link-state="pending"'));
+  assert.ok(stripTags(pendingBodyHtml).includes('待首次在线巡检'));
+
+  // Also works when entire contentHealth is absent (legacy snapshot)
+  const noHealthRun = await runDashboardInSandbox(createBaseSnapshot());
+  assert.equal(noHealthRun.elementsById.get('link-check-badge').textContent, '待首次在线巡检');
+  assert.equal(extractLinkKpiValue(noHealthRun.elementsById.get('link-check-kpis').innerHTML, 'broken'), '--');
+});
+
+test('stats dashboard security: sanitizes linkCheck XSS, blocks unsafe URLs/path traversal, and rejects prototype pollution', async () => {
+  // 1. Prototype-inherited linkCheck / summary must be rejected as missing
+  const protoLinkCheck = Object.create({
+    checkedAt: '2027-01-02T04:00:00.000Z',
+    summary: { total: 50, ok: 49, broken: 1, blocked: 0, warn: 0 },
+    broken: [],
+  });
+  const protoRun = await runDashboardInSandbox(
+    createBaseSnapshot({
+      contentHealth: {
+        totalPosts: 10,
+        staleDays: 90,
+        staleCount: 0,
+        uniqueExternalUrls: 10,
+        stalePosts: [],
+        linkCheck: protoLinkCheck,
+      },
+    })
+  );
+  assert.equal(protoRun.elementsById.get('link-check-badge').textContent, '待首次在线巡检');
+  assert.equal(extractLinkKpiValue(protoRun.elementsById.get('link-check-kpis').innerHTML, 'broken'), '--');
+
+  // 2. Untrusted broken link payloads: XSS tags, javascript:/data: URLs, path traversal in sources, bad numbers
+  const evilLinkSnap = createBaseSnapshot({
+    contentHealth: {
+      totalPosts: 10,
+      staleDays: 90,
+      staleCount: 0,
+      uniqueExternalUrls: 10,
+      stalePosts: [],
+      linkCheck: {
+        checkedAt: 'not-a-valid-date',
+        summary: { total: 10, ok: 8, broken: 2, blocked: -3, warn: 'NaN' },
+        broken: [
+          {
+            url: 'javascript:alert(1)',
+            status: 404,
+            error: '<img src=x onerror=alert(2)>',
+            sources: [
+              '../../../etc/passwd:1',
+              'source/_posts/../.env:2',
+              'javascript:alert(3):4',
+              'https://evil.example.com/phish.md:5',
+            ],
+          },
+          {
+            url: 'https://broken.example.org/q="><script>alert(4)</script>',
+            status: 410,
+            error: 'http_410',
+            sources: ['source/_posts/ai-tools/safe-post.md:12'],
+          },
+        ],
+      },
+    },
+  });
+
+  const evilRun = await runDashboardInSandbox(evilLinkSnap);
+  const evilKpiHtml = evilRun.elementsById.get('link-check-kpis').innerHTML;
+  const evilBodyHtml = evilRun.elementsById.get('link-check-body').innerHTML;
+
+  // Invalid date & negative/NaN numbers must degrade to -- without NaN/Invalid Date
+  assert.equal(extractLinkKpiValue(evilKpiHtml, 'checkedAt'), '--');
+  assert.equal(extractLinkKpiValue(evilKpiHtml, 'ok'), '8');
+  assert.equal(extractLinkKpiValue(evilKpiHtml, 'broken'), '2');
+  assert.equal(extractLinkKpiValue(evilKpiHtml, 'blocked'), '--');
+  assert.ok(!evilKpiHtml.includes('NaN') && !evilKpiHtml.includes('Invalid Date'));
+
+  // XSS payloads escaped; dangerous protocols and path traversal sources must NOT become href links
+  assert.ok(!evilBodyHtml.includes('<img '), 'raw <img> must be escaped in broken link error');
+  assert.ok(!evilBodyHtml.includes('<script>'), 'raw <script> must be escaped in broken link URL');
+  assert.ok(!evilBodyHtml.includes('href="javascript:'), 'javascript: URL must not render as href');
+  assert.ok(!evilBodyHtml.includes('etc/passwd"'), 'path traversal must not become href');
+  assert.ok(!evilBodyHtml.includes('.env"'), 'parent traversal inside source/_posts must not become href');
+  assert.ok(!evilBodyHtml.includes('href="https://evil.example.com/phish.md'), 'external URL in sources must not become article href');
+  assert.ok(evilBodyHtml.includes('&lt;img src=x onerror=alert(2)&gt;'));
+  assert.ok(evilBodyHtml.includes('&lt;script&gt;alert(4)&lt;/script&gt;'));
+  // Valid source path still produces safe GitHub blob link
+  assert.ok(
+    evilBodyHtml.includes(
+      'href="https://github.com/hippo0913/hippo0913.github.io/blob/master/source/_posts/ai-tools/safe-post.md#L12"'
+    )
+  );
+
+  // 3. summary.broken > 0 with empty broken array degrades honestly without crashing
+  const summaryOnlyBrokenRun = await runDashboardInSandbox(
+    createBaseSnapshot({
+      contentHealth: {
+        totalPosts: 10,
+        staleDays: 90,
+        staleCount: 0,
+        uniqueExternalUrls: 10,
+        stalePosts: [],
+        linkCheck: {
+          checkedAt: '2027-01-02T05:00:00.000Z',
+          summary: { total: 10, ok: 9, broken: 1, blocked: 0, warn: 0 },
+          broken: [],
+        },
+      },
+    })
+  );
+  const summaryOnlyBody = summaryOnlyBrokenRun.elementsById.get('link-check-body').innerHTML;
+  assert.ok(summaryOnlyBody.includes('data-link-state="broken-empty"'));
+  assert.ok(stripTags(summaryOnlyBody).includes('检测到 1 条真实死链'));
 });
