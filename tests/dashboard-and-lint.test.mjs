@@ -20,7 +20,10 @@ import {
   parseIthomeArticlesHtml,
 } from '../tools/lib/dashboard-fetchers.mjs';
 import { lintZhPost } from '../tools/lint-content.mjs';
-import { resolveIthomePlatform } from '../tools/update-dashboard-data.mjs';
+import {
+  resolveIthomePlatform,
+  resolveVelogPlatform,
+} from '../tools/update-dashboard-data.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -340,6 +343,230 @@ test('update-dashboard-data: falls back to republish/ithome-queue.json done reco
     assert.equal(missingQueueRes.platform.latestUrl, 'https://ithelp.ithome.com.tw/users/20185431/articles');
   } finally {
     globalThis.fetch = origFetch;
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('dashboard-fetchers: fetchVelogPostsSafe degrades to public RSS on GraphQL 410/non-2xx and parses title/url/publishedAt', async () => {
+  const sampleRss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title><![CDATA[hippo0913.log]]></title>
+    <link>https://velog.io/@hippo0913</link>
+    <item>
+      <title><![CDATA[Agent Harness 실전 가이드 <v2> & 팁]]></title>
+      <link>https://velog.io/@hippo0913/agent-harness-guide</link>
+      <pubDate>Fri, 01 Jan 2027 12:34:56 GMT</pubDate>
+    </item>
+    <item>
+      <title>Claude Code &amp; MCP 워크플로우</title>
+      <guid isPermaLink="true">https://velog.io/@hippo0913/claude-code-mcp</guid>
+      <pubDate>Thu, 31 Dec 2026 08:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>`;
+
+  // 1. GraphQL 410 Gone -> falls back to https://v2.velog.io/rss/{username}
+  const calledUrls410 = [];
+  const rssPosts = await fetchVelogPostsSafe('hippo0913', async (url) => {
+    calledUrls410.push(url);
+    if (url === 'https://v2.velog.io/graphql') {
+      return { ok: false, status: 410, json: async () => ({ error: 'Gone' }) };
+    }
+    if (url === 'https://v2.velog.io/rss/hippo0913') {
+      return { ok: true, status: 200, text: async () => sampleRss };
+    }
+    throw new Error(`Unexpected URL: ${url}`);
+  });
+
+  assert.deepEqual(calledUrls410, [
+    'https://v2.velog.io/graphql',
+    'https://v2.velog.io/rss/hippo0913',
+  ]);
+  assert.equal(rssPosts?.length, 2);
+  assert.equal(rssPosts.source, 'rss');
+  assert.equal(rssPosts[0].title, 'Agent Harness 실전 가이드 <v2> & 팁');
+  assert.equal(rssPosts[0].url, 'https://velog.io/@hippo0913/agent-harness-guide');
+  assert.equal(rssPosts[0].publishedAt, '2027-01-01');
+  assert.equal(rssPosts[0].likes, 0);
+  assert.equal(rssPosts[0].comments, 0);
+  assert.equal(rssPosts[1].title, 'Claude Code & MCP 워크플로우');
+  assert.equal(rssPosts[1].url, 'https://velog.io/@hippo0913/claude-code-mcp');
+  assert.equal(rssPosts[1].publishedAt, '2026-12-31');
+
+  // 2. GraphQL 503 (non-2xx) -> also degrades to public RSS
+  const rssFrom503 = await fetchVelogPostsSafe('hippo0913', async (url) => {
+    if (url === 'https://v2.velog.io/graphql') {
+      return { ok: false, status: 503, json: async () => ({}) };
+    }
+    return { ok: true, status: 200, text: async () => sampleRss };
+  });
+  assert.equal(rssFrom503?.length, 2);
+  assert.equal(rssFrom503[0].url, 'https://velog.io/@hippo0913/agent-harness-guide');
+
+  // 3. Both GraphQL 410 and RSS failure/invalid HTML -> returns null cleanly
+  const bothFailed = await fetchVelogPostsSafe('hippo0913', async (url) => {
+    if (url === 'https://v2.velog.io/graphql') {
+      return { ok: false, status: 410, json: async () => ({}) };
+    }
+    return { ok: false, status: 502, text: async () => 'Bad Gateway' };
+  });
+  assert.equal(bothFailed, null);
+
+  const nonRssHtml = await fetchVelogPostsSafe('hippo0913', async (url) => {
+    if (url === 'https://v2.velog.io/graphql') {
+      return { ok: false, status: 410, json: async () => ({}) };
+    }
+    return { ok: true, status: 200, text: async () => '<html><body>Maintenance</body></html>' };
+  });
+  assert.equal(nonRssHtml, null);
+});
+
+test('update-dashboard-data: resolveVelogPlatform supplements truncated RSS and fetch failure with republish/velog-queue.json without fabricating likes or comments', async () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'hippo-velog-queue-test-'));
+  const queuePath = path.join(tmpDir, 'velog-queue.json');
+  const queueItems = [
+    ...Array.from({ length: 23 }, (_, i) => ({
+      seq: i + 1,
+      slug: `post-${i + 1}-ko`,
+      title: `Velog 포스트 ${i + 1}`,
+      status: 'done',
+      post_url: `https://velog.io/@hippo0913/post-${i + 1}`,
+      published_at: `2026-12-${String((i % 20) + 1).padStart(2, '0')}`,
+    })),
+    {
+      seq: 24,
+      slug: 'post-24-ko',
+      title: 'Velog 포스트 24',
+      status: 'done',
+      post_url: 'https://velog.io/@hippo0913/post-24',
+      published_at: '2027-01-01',
+    },
+    {
+      seq: 25,
+      slug: 'post-25-ko',
+      title: 'Velog 최신 포스트 25',
+      status: 'done',
+      post_url: 'https://velog.io/@hippo0913/post-25',
+      published_at: '2027-01-01',
+    },
+    {
+      seq: 26,
+      slug: 'post-26-pending',
+      title: '대기 중인 초안 26',
+      status: 'pending',
+      post_url: '',
+      published_at: '',
+    },
+  ];
+  fs.writeFileSync(queuePath, JSON.stringify({ items: queueItems }), 'utf8');
+
+  const smallQueuePath = path.join(tmpDir, 'velog-queue-small.json');
+  fs.writeFileSync(
+    smallQueuePath,
+    JSON.stringify({ items: queueItems.slice(0, 12) }),
+    'utf8'
+  );
+
+  try {
+    // Generate 20-item RSS payload via fetchVelogPostsSafe (GraphQL 410 -> RSS)
+    const rssXml20 = `<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel>${
+      Array.from({ length: 20 }, (_, i) => {
+        const n = 25 - i;
+        return `<item><title><![CDATA[RSS 포스트 ${n}]]></title><link>https://velog.io/@hippo0913/rss-post-${n}</link><pubDate>Fri, 01 Jan 2027 10:00:00 GMT</pubDate></item>`;
+      }).join('')
+    }</channel></rss>`;
+
+    const rssLive20 = await fetchVelogPostsSafe('hippo0913', async (url) => {
+      if (url === 'https://v2.velog.io/graphql') return { ok: false, status: 410, json: async () => ({}) };
+      return { ok: true, status: 200, text: async () => rssXml20 };
+    });
+
+    // 1. RSS truncated at 20 + queue has 25 done -> Math.max(20, 25) = 25, keeps RSS latest, zero fabricated likes/comments
+    const rssWithLargerQueue = resolveVelogPlatform({
+      livePosts: rssLive20,
+      prevVelog: null,
+      queuePath,
+      totalPosts: 89,
+    });
+    assert.equal(rssWithLargerQueue.platform.published, 25);
+    assert.equal(rssWithLargerQueue.platform.latestTitle, 'RSS 포스트 25');
+    assert.equal(rssWithLargerQueue.platform.latestUrl, 'https://velog.io/@hippo0913/rss-post-25');
+    assert.equal(rssWithLargerQueue.likes, 0);
+    assert.equal(rssWithLargerQueue.comments, 0);
+    assert.equal(rssWithLargerQueue.platform.likes, 0);
+    assert.equal(rssWithLargerQueue.platform.comments, 0);
+
+    // 2. RSS has 20 + queue only has 12 done -> Math.max(20, 12) = 20
+    const rssWithSmallerQueue = resolveVelogPlatform({
+      livePosts: rssLive20,
+      prevVelog: null,
+      queuePath: smallQueuePath,
+      totalPosts: 89,
+    });
+    assert.equal(rssWithSmallerQueue.platform.published, 20);
+    assert.equal(rssWithSmallerQueue.platform.latestTitle, 'RSS 포스트 25');
+    assert.equal(rssWithSmallerQueue.platform.likes, 0);
+    assert.equal(rssWithSmallerQueue.platform.comments, 0);
+
+    // 3. Complete fetch failure (livePosts = null) + queue has 25 done -> uses queue done count & latest done record, no fabricated likes/comments
+    const failedWithQueue = resolveVelogPlatform({
+      livePosts: null,
+      prevVelog: null,
+      queuePath,
+      totalPosts: 89,
+    });
+    assert.equal(failedWithQueue.source, 'queue');
+    assert.equal(failedWithQueue.platform.published, 25);
+    assert.equal(failedWithQueue.platform.latestTitle, 'Velog 최신 포스트 25');
+    assert.equal(failedWithQueue.platform.latestUrl, 'https://velog.io/@hippo0913/post-25');
+    assert.equal(failedWithQueue.likes, 0);
+    assert.equal(failedWithQueue.comments, 0);
+    assert.equal(failedWithQueue.platform.likes, 0);
+    assert.equal(failedWithQueue.platform.comments, 0);
+
+    // 4. RSS returned empty list (missing latest article) + queue has 25 done -> falls back to queue latest done record
+    const emptyRss = [];
+    Object.defineProperty(emptyRss, 'source', { value: 'rss', enumerable: false });
+    const emptyRssWithQueue = resolveVelogPlatform({
+      livePosts: emptyRss,
+      prevVelog: null,
+      queuePath,
+      totalPosts: 89,
+    });
+    assert.equal(emptyRssWithQueue.platform.published, 25);
+    assert.equal(emptyRssWithQueue.platform.latestTitle, 'Velog 최신 포스트 25');
+    assert.equal(emptyRssWithQueue.platform.latestUrl, 'https://velog.io/@hippo0913/post-25');
+    assert.equal(emptyRssWithQueue.platform.likes, 0);
+    assert.equal(emptyRssWithQueue.platform.comments, 0);
+
+    // 5. RSS truncated at 20 + prevVelog has real prior likes/comments -> preserves real prior likes/comments without fabricating
+    const rssWithPrev = resolveVelogPlatform({
+      livePosts: rssLive20,
+      prevVelog: { published: 22, likes: 7, comments: 3, latestTitle: 'Old', latestUrl: 'https://velog.io/@hippo0913/old' },
+      queuePath,
+      totalPosts: 89,
+    });
+    assert.equal(rssWithPrev.platform.published, 25);
+    assert.equal(rssWithPrev.platform.latestTitle, 'RSS 포스트 25');
+    assert.equal(rssWithPrev.likes, 7);
+    assert.equal(rssWithPrev.comments, 3);
+    assert.equal(rssWithPrev.platform.likes, 7);
+    assert.equal(rssWithPrev.platform.comments, 3);
+
+    // 6. Complete fetch failure + missing queue + no prevVelog -> honest empty state
+    const missingQueue = resolveVelogPlatform({
+      livePosts: null,
+      prevVelog: null,
+      queuePath: path.join(tmpDir, 'nonexistent-velog-queue.json'),
+      totalPosts: 89,
+    });
+    assert.equal(missingQueue.platform.published, 0);
+    assert.equal(missingQueue.platform.likes, 0);
+    assert.equal(missingQueue.platform.comments, 0);
+    assert.equal(missingQueue.platform.latestTitle, '');
+    assert.equal(missingQueue.platform.latestUrl, 'https://velog.io/@hippo0913/posts');
+  } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 });

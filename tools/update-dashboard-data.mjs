@@ -46,6 +46,8 @@ import {
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const QUEUE_PATH = path.join(REPO_ROOT, 'republish', 'publish-queue.json');
+const VELOG_QUEUE_PATH = path.join(REPO_ROOT, 'republish', 'velog-queue.json');
+const DEFAULT_VELOG_PROFILE_URL = 'https://velog.io/@hippo0913/posts';
 const ITHOME_QUEUE_PATH = path.join(REPO_ROOT, 'republish', 'ithome-queue.json');
 const DEFAULT_ITHOME_PROFILE_URL = 'https://ithelp.ithome.com.tw/users/20185431/articles';
 const SNAPSHOT_PATH = path.join(REPO_ROOT, 'tools', 'analytics-snapshot.json');
@@ -287,6 +289,137 @@ export function resolveIthomePlatform({
     source: ithomeSource,
     views,
     likes,
+    platform,
+  };
+}
+
+export function loadVelogQueueDoneItems(queuePath = VELOG_QUEUE_PATH) {
+  if (!queuePath || !fs.existsSync(queuePath)) return [];
+  let parsed;
+  try {
+    parsed = JSON.parse(fs.readFileSync(queuePath, 'utf8'));
+  } catch (_) {
+    return [];
+  }
+  const items = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.items) ? parsed.items : []);
+  return items
+    .map((item, idx) => ({ item, idx }))
+    .filter(({ item }) => item && item.status === 'done')
+    .map(({ item, idx }) => ({
+      title: String(item.title || '').trim(),
+      url: String(item.post_url || item.url || item.velog_url || '').trim(),
+      publishedAt: String(item.published_at || item.publishedAt || '').trim(),
+      seq: Number(item.seq || 0),
+      slug: String(item.slug || '').trim(),
+      _idx: idx,
+    }))
+    .sort((a, b) => {
+      if (b.publishedAt !== a.publishedAt) return b.publishedAt > a.publishedAt ? 1 : -1;
+      if (b.seq !== a.seq) return b.seq - a.seq;
+      return b._idx - a._idx;
+    })
+    .map(({ _idx, ...rest }) => rest);
+}
+
+export function resolveVelogPlatform({
+  livePosts = null,
+  liveSource = null,
+  prevVelog = null,
+  queuePath = VELOG_QUEUE_PATH,
+  totalPosts = 0,
+} = {}) {
+  const hasLiveArray = Array.isArray(livePosts);
+  const isRss =
+    liveSource === 'rss' ||
+    livePosts?.source === 'rss' ||
+    (hasLiveArray &&
+      livePosts.length > 0 &&
+      livePosts.every(p => p?.source === 'rss' || (p?.likes == null && p?.comments == null)));
+
+  const prevPublished = Number(prevVelog?.published || 0);
+  const prevLikes = Number(prevVelog?.likes || 0);
+  const prevComments = Number(prevVelog?.comments || 0);
+
+  let source;
+  let published;
+  let likes;
+  let comments;
+  let latestTitle;
+  let latestUrl;
+  let schedule;
+
+  if (hasLiveArray && !isRss) {
+    source = 'graphql';
+    published = livePosts.length;
+    likes = livePosts.reduce((s, x) => s + Number(x.likes || 0), 0);
+    comments = livePosts.reduce((s, x) => s + Number(x.comments || 0), 0);
+    latestTitle = livePosts[0]?.title || '';
+    latestUrl = livePosts[0]?.url || DEFAULT_VELOG_PROFILE_URL;
+    schedule = '每日 2 篇独立队列（云端 GraphQL 实采）';
+  } else {
+    const queueDone = loadVelogQueueDoneItems(queuePath);
+    const queueLatest = queueDone.find(x => x.url) || queueDone[0] || null;
+    likes = prevLikes;
+    comments = prevComments;
+
+    if (hasLiveArray && isRss) {
+      published = Math.max(livePosts.length, queueDone.length, prevPublished);
+      const rssTitle = livePosts[0]?.title || '';
+      const rssUrl = livePosts[0]?.url || '';
+      latestTitle = rssTitle || queueLatest?.title || prevVelog?.latestTitle || '';
+      latestUrl = rssUrl || queueLatest?.url || prevVelog?.latestUrl || DEFAULT_VELOG_PROFILE_URL;
+      const usedQueue = queueDone.length > livePosts.length || ((!rssTitle || !rssUrl) && Boolean(queueLatest));
+      source = usedQueue ? 'rss+queue' : 'rss';
+      schedule = usedQueue
+        ? '每日 2 篇独立队列（公开 RSS + 本地队列兜底）'
+        : '每日 2 篇独立队列（公开 RSS 实采）';
+    } else {
+      published = Math.max(0, queueDone.length, prevPublished);
+      const useQueueLatest =
+        queueDone.length > 0 &&
+        (!prevVelog?.latestTitle || !prevVelog?.latestUrl || queueDone.length >= prevPublished);
+      latestTitle = useQueueLatest
+        ? (queueLatest?.title || prevVelog?.latestTitle || '')
+        : (prevVelog?.latestTitle || '');
+      latestUrl = useQueueLatest
+        ? (queueLatest?.url || prevVelog?.latestUrl || DEFAULT_VELOG_PROFILE_URL)
+        : (prevVelog?.latestUrl || DEFAULT_VELOG_PROFILE_URL);
+      if (queueDone.length > 0 && (queueDone.length >= prevPublished || useQueueLatest)) {
+        source = 'queue';
+        schedule = '每日 2 篇独立队列（本地队列兜底）';
+      } else if (prevVelog) {
+        source = 'prev';
+        schedule = prevVelog.schedule || '每日 2 篇独立队列（公开 RSS 实采）';
+      } else {
+        source = 'empty';
+        schedule = '每日 2 篇独立队列（公开 RSS 实采）';
+      }
+    }
+  }
+
+  const platform = {
+    id: 'velog',
+    name: 'Velog',
+    lang: '한국어',
+    published,
+    total: totalPosts,
+    views: null,
+    viewsSupported: false,
+    impressions: null,
+    likes,
+    collects: 0,
+    comments,
+    collectRate: 0,
+    schedule,
+    latestTitle,
+    latestUrl,
+    highlight: '韩国主流开发者博客，已建立 Agent Harness 与 Google Antigravity 两大韩语系列',
+  };
+
+  return {
+    source,
+    likes,
+    comments,
     platform,
   };
 }
@@ -689,14 +822,19 @@ function normalizeJuejinUrl(url) {
   const zennCollects = zennLive ? zennLive.reduce((s, x) => s + Number(x.collects || 0), 0) : Number(prevZenn?.collects || 0);
   const zennComments = zennLive ? zennLive.reduce((s, x) => s + Number(x.comments || 0), 0) : Number(prevZenn?.comments || 0);
 
-  const velogPublished = velogLive ? velogLive.length : Number(prevVelog?.published || 0);
-  const velogLikes = velogLive ? velogLive.reduce((s, x) => s + Number(x.likes || 0), 0) : Number(prevVelog?.likes || 0);
-  const velogComments = velogLive ? velogLive.reduce((s, x) => s + Number(x.comments || 0), 0) : Number(prevVelog?.comments || 0);
-
   const habrPublished = habrLive ? habrLive.length : Number(prevHabr?.published || 0);
   const cnblogsComments = cnblogsList.reduce((s, x) => s + Number(x.comments || 0), 0);
 
   const totalPosts = queueItems.length;
+  const velogResolved = resolveVelogPlatform({
+    livePosts: velogLive,
+    prevVelog,
+    queuePath: VELOG_QUEUE_PATH,
+    totalPosts,
+  });
+  const velogLikes = velogResolved.likes;
+  const velogComments = velogResolved.comments;
+
   const ithomeResolved = resolveIthomePlatform({
     livePosts: ithomeRawLive,
     snapshotIthome: snapshot.ithome,
@@ -833,24 +971,7 @@ function normalizeJuejinUrl(url) {
       latestUrl: cnblogsList[0]?.url || 'https://www.cnblogs.com/hippo0913/',
       highlight: '中文百度/必应高权重入口，稳步收录中',
     },
-    {
-      id: 'velog',
-      name: 'Velog',
-      lang: '한국어',
-      published: velogPublished,
-      total: totalPosts,
-      views: null,
-      viewsSupported: false,
-      impressions: null,
-      likes: velogLikes,
-      collects: 0,
-      comments: velogComments,
-      collectRate: 0,
-      schedule: '每日 2 篇独立队列（云端 GraphQL 实采）',
-      latestTitle: velogLive ? (velogLive[0]?.title || '') : (prevVelog?.latestTitle || ''),
-      latestUrl: velogLive ? (velogLive[0]?.url || 'https://velog.io/@hippo0913/posts') : (prevVelog?.latestUrl || 'https://velog.io/@hippo0913/posts'),
-      highlight: '韩国主流开发者博客，已建立 Agent Harness 与 Google Antigravity 两大韩语系列',
-    },
+    velogResolved.platform,
     {
       id: 'habr',
       name: 'Habr',

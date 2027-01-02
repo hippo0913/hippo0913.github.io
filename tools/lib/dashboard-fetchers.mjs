@@ -238,10 +238,76 @@ export function parseIthomeArticlesHtml(html) {
   return items.length > 0 ? items : null;
 }
 
+function extractRssXmlText(raw) {
+  const str = String(raw || '').trim();
+  if (!str) return '';
+  const cdataM = str.match(/^<!\[CDATA\[([\s\S]*?)\]\]>$/);
+  if (cdataM) return cdataM[1].replace(/\s+/g, ' ').trim();
+  return decodeHtmlEntitiesSimple(str.replace(/&apos;/g, "'"));
+}
+
+export function parseVelogRssXml(xml) {
+  if (!xml || typeof xml !== 'string' || !/<(?:rss|channel|item)\b/i.test(xml)) {
+    return null;
+  }
+  const items = [];
+  const seenUrls = new Set();
+  for (const m of xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)) {
+    const block = m[1];
+    const titleM = block.match(/<title>([\s\S]*?)<\/title>/i);
+    const linkM = block.match(/<link>([\s\S]*?)<\/link>/i);
+    const guidM = block.match(/<guid\b[^>]*>([\s\S]*?)<\/guid>/i);
+    const pubM =
+      block.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) ||
+      block.match(/<dc:date>([\s\S]*?)<\/dc:date>/i);
+
+    const title = extractRssXmlText(titleM?.[1] || '');
+    let url = extractRssXmlText(linkM?.[1] || '');
+    if (!url) {
+      const guidVal = extractRssXmlText(guidM?.[1] || '');
+      if (/^https?:\/\//i.test(guidVal)) url = guidVal;
+    }
+    if (!title || !url || seenUrls.has(url)) continue;
+    seenUrls.add(url);
+
+    let publishedAt = '';
+    const rawDate = extractRssXmlText(pubM?.[1] || '');
+    if (rawDate) {
+      const dt = new Date(rawDate);
+      if (Number.isFinite(dt.getTime())) publishedAt = dt.toISOString().slice(0, 10);
+    }
+    items.push({ title, url, publishedAt, likes: 0, comments: 0, source: 'rss' });
+  }
+  Object.defineProperty(items, 'source', { value: 'rss', enumerable: false });
+  return items;
+}
+
+export async function fetchVelogRssSafe(username, fetchImpl = fetch) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 9000);
+  try {
+    const res = await fetchImpl(`https://v2.velog.io/rss/${encodeURIComponent(username)}`, {
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'hippo0913-dashboard/1.0',
+        Accept: 'application/rss+xml, application/xml, text/xml, */*',
+      },
+    });
+    if (!res.ok) return null;
+    const xml = await res.text();
+    return parseVelogRssXml(xml);
+  } catch (_) {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function fetchVelogPostsSafe(username, fetchImpl = fetch) {
   const all = [];
   const seenIds = new Set();
   let cursor = null;
+  let graphqlFailedOnFirstPage = false;
   try {
     for (let page = 0; page < 50; page += 1) {
       const controller = new AbortController();
@@ -260,13 +326,27 @@ export async function fetchVelogPostsSafe(username, fetchImpl = fetch) {
             variables: { username, cursor },
           }),
         });
-        if (!res.ok) return page > 0 ? all : null;
+        if (!res.ok) {
+          if (page > 0) {
+            Object.defineProperty(all, 'source', { value: 'graphql', enumerable: false });
+            return all;
+          }
+          graphqlFailedOnFirstPage = true;
+          break;
+        }
         const json = await res.json();
         posts = json?.data?.posts;
       } finally {
         clearTimeout(timer);
       }
-      if (!Array.isArray(posts)) return page > 0 ? all : null;
+      if (!Array.isArray(posts)) {
+        if (page > 0) {
+          Object.defineProperty(all, 'source', { value: 'graphql', enumerable: false });
+          return all;
+        }
+        graphqlFailedOnFirstPage = true;
+        break;
+      }
       if (posts.length === 0) break;
 
       const lastId = posts[posts.length - 1]?.id != null ? String(posts[posts.length - 1].id).trim() : '';
@@ -293,10 +373,18 @@ export async function fetchVelogPostsSafe(username, fetchImpl = fetch) {
       if (added === 0 || sawDuplicateId || !lastId || lastId === cursor) break;
       cursor = lastId;
     }
-    return all;
   } catch (_) {
-    return all.length > 0 ? all : null;
+    if (all.length > 0) {
+      Object.defineProperty(all, 'source', { value: 'graphql', enumerable: false });
+      return all;
+    }
+    graphqlFailedOnFirstPage = true;
   }
+  if (graphqlFailedOnFirstPage) {
+    return fetchVelogRssSafe(username, fetchImpl);
+  }
+  Object.defineProperty(all, 'source', { value: 'graphql', enumerable: false });
+  return all;
 }
 
 export async function fetchHabrRssSafe(username) {
