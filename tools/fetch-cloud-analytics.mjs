@@ -457,7 +457,18 @@ export async function collectGsc(accessToken, siteUrl, prevGsc, options = {}) {
   };
 }
 
-async function collectGa4(accessToken, propertyId) {
+export const GA4_CUSTOM_EVENT_NAMES = [
+  'github_cta_click',
+  'rss_click',
+  'newsletter_subscribe',
+  'code_copy',
+  'read_depth',
+  'read_depth_50',
+  'read_depth_90',
+  'site_search',
+];
+
+export async function collectGa4(accessToken, propertyId) {
   const endpoint = `https://analyticsdata.googleapis.com/v1beta/properties/${encodeURIComponent(propertyId)}:runReport`;
   const headers = {
     Authorization: `Bearer ${accessToken}`,
@@ -511,7 +522,7 @@ async function collectGa4(accessToken, propertyId) {
         filter: {
           fieldName: 'eventName',
           inListFilter: {
-            values: ['code_copy', 'read_depth', 'read_depth_50', 'read_depth_90', 'site_search'],
+            values: GA4_CUSTOM_EVENT_NAMES,
           },
         },
       },
@@ -519,18 +530,23 @@ async function collectGa4(accessToken, propertyId) {
     }),
   ]);
 
-  const mVal = (row, idx) => Number(row?.metricValues?.[idx]?.value || 0);
+  const mVal = (row, idx) => {
+    const n = Number(row?.metricValues?.[idx]?.value || 0);
+    return Number.isFinite(n) ? n : 0;
+  };
   const sumRow = (summaryRes?.rows || [])[0];
 
   const sources = (sourcesRes?.rows || []).map(r => {
     const sourceMedium = r.dimensionValues?.[0]?.value || '(direct) / (none)';
+    const avgDurationSec = Math.max(0, Math.round(mVal(r, 3)));
     return {
       channel: classifyGa4Channel(sourceMedium),
       sourceMedium,
       sessions: mVal(r, 0),
       engagedSessions: mVal(r, 1),
       engagementRate: Number((mVal(r, 2) * 100).toFixed(2)),
-      avgDuration: formatDurationZh(mVal(r, 3)),
+      avgDuration: formatDurationZh(avgDurationSec),
+      avgDurationSec,
       events: mVal(r, 4),
     };
   });
@@ -550,17 +566,11 @@ async function collectGa4(accessToken, propertyId) {
     };
   });
 
-  const customEvents = {
-    code_copy: 0,
-    read_depth: 0,
-    read_depth_50: 0,
-    read_depth_90: 0,
-    site_search: 0,
-  };
+  const customEvents = Object.fromEntries(GA4_CUSTOM_EVENT_NAMES.map(name => [name, 0]));
   for (const r of (eventsRes?.rows || [])) {
     const name = r.dimensionValues?.[0]?.value;
     if (name && Object.prototype.hasOwnProperty.call(customEvents, name)) {
-      customEvents[name] = mVal(r, 0);
+      customEvents[name] += Math.max(0, Math.round(mVal(r, 0)));
     }
   }
 

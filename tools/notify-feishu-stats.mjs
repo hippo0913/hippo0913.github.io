@@ -147,6 +147,79 @@ function buildGscAnomalyBanner(anomaly) {
   return lines.join('\n');
 }
 
+function selectHighValueChannels(channelsMerged, limit = 3) {
+  if (!Array.isArray(channelsMerged) || channelsMerged.length === 0) return [];
+  const valid = channelsMerged.filter(ch => ch && Number(ch.sessions || 0) > 0);
+  if (valid.length === 0) return [];
+  const external = valid.filter(ch => ch.category !== 'direct' && ch.platform !== 'direct');
+  const pool = external.length > 0 ? external : valid;
+  return [...pool]
+    .sort((a, b) => {
+      const aEngaged = Number(
+        a.engagedSessions ?? ((Number(a.sessions || 0) * Number(a.engagementRatePct || 0)) / 100)
+      );
+      const bEngaged = Number(
+        b.engagedSessions ?? ((Number(b.sessions || 0) * Number(b.engagementRatePct || 0)) / 100)
+      );
+      if (bEngaged !== aEngaged) return bEngaged - aEngaged;
+      const aDur = Number(a.avgDurationSec || 0);
+      const bDur = Number(b.avgDurationSec || 0);
+      if (bDur !== aDur) return bDur - aDur;
+      return Number(b.sessions || 0) - Number(a.sessions || 0);
+    })
+    .slice(0, limit);
+}
+
+function buildFunnelAndChannelsBlock(ga4) {
+  if (!ga4 || typeof ga4 !== 'object') return null;
+  const hasEvents = Boolean(ga4.events && typeof ga4.events === 'object');
+  const topChannels = selectHighValueChannels(ga4.channelsMerged, 3);
+  if (!hasEvents && topChannels.length === 0) return null;
+
+  const lines = ['**转化漏斗与高价值渠道（近 28 天）**'];
+
+  if (hasEvents) {
+    const ev = ga4.events;
+    const read50 = Number(ev.read_depth_50 || 0);
+    const read90 = Number(ev.read_depth_90 || 0);
+    const readTotal = Number(ev.read_depth || 0);
+    const codeCopy = Number(ev.code_copy || 0);
+    const siteSearch = Number(ev.site_search || 0);
+    const ghClick = Number(ev.github_cta_click || 0);
+    const rssClick = Number(ev.rss_click || 0);
+    const newsletter = Number(ev.newsletter_subscribe || 0);
+
+    let readNote = '';
+    if (read50 > 0) {
+      const completionPct = Math.min(100, Number(((read90 / read50) * 100).toFixed(1)));
+      readNote = `（深读留存 ${completionPct}%）`;
+    } else if (readTotal > 0) {
+      readNote = `（完读累计 ${fmtNum(readTotal)} 次）`;
+    }
+
+    lines.push(
+      `• **阅读深度**：50% 完读 **${fmtNum(read50)}** 次 ｜ 90% 完读 **${fmtNum(read90)}** 次${readNote}`,
+      `• **互动与转化**：代码复制 **${fmtNum(codeCopy)}** ｜ 站内搜索 **${fmtNum(siteSearch)}** ｜ GitHub 入口 **${fmtNum(ghClick)}** ｜ RSS 订阅 **${fmtNum(rssClick)}** ｜ 邮件订阅 **${fmtNum(newsletter)}**`
+    );
+  }
+
+  if (topChannels.length > 0) {
+    lines.push('• **高价值渠道（同平台合并）**：');
+    topChannels.forEach((ch, idx) => {
+      const name = escapeMd(truncate(String(ch.channel || ch.platform || '未知渠道').replace(/[\r\n]+/g, ' '), 28));
+      const rateStr = ch.engagementRate != null
+        ? String(ch.engagementRate)
+        : `${Number(ch.engagementRatePct || 0)}%`;
+      const durStr = ch.avgDuration || '0秒';
+      lines.push(
+        `  ${idx + 1}. **${name}** — ${fmtNum(Number(ch.sessions || 0))} 会话 · 参与率 ${escapeMd(rateStr)} · 均停 ${escapeMd(durStr)}`
+      );
+    });
+  }
+
+  return lines.join('\n');
+}
+
 export function buildCard(data, cloudSummary) {
   const ov = data?.overview || {};
   const daily = data?.deltas?.daily || {};
@@ -334,6 +407,16 @@ export function buildCard(data, cloudSummary) {
     tag: 'markdown',
     content: searchLines.join('\n'),
   });
+
+  // Conversion funnel & high-value merged channels summary
+  const funnelBlock = buildFunnelAndChannelsBlock(data?.ga4);
+  if (funnelBlock) {
+    elements.push({ tag: 'hr' });
+    elements.push({
+      tag: 'markdown',
+      content: funnelBlock,
+    });
+  }
 
   // Top 3 articles
   if (top3.length > 0) {

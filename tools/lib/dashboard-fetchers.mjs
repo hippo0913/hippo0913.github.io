@@ -174,10 +174,161 @@ export function classifyGa4Source(sourceStr) {
   }
   if (s.includes('organic')) return { channel: '搜索引擎自然流量', category: 'organic', platform: 'search' };
   if (s.includes('syndication') || s.includes('referral')) {
-    return { channel: raw.replace(/\s*\/\s*referral/i, ' 外链引流'), category: 'referral', platform: 'other' };
+    return { channel: raw.replace(/\s*\/\s*(?:referral|syndication)/i, ' 外链引流'), category: 'referral', platform: 'other' };
   }
   if (s.includes('(direct)')) return { channel: '直接访问 / 书签', category: 'direct', platform: 'direct' };
   return { channel: raw || '其他来源', category: 'other', platform: 'other' };
+}
+
+export const GA4_CUSTOM_EVENT_NAMES = [
+  'github_cta_click',
+  'rss_click',
+  'newsletter_subscribe',
+  'code_copy',
+  'read_depth',
+  'read_depth_50',
+  'read_depth_90',
+  'site_search',
+];
+
+export function formatDurationZh(seconds) {
+  const sec = Math.max(0, Math.round(Number(seconds || 0)));
+  if (sec < 60) return `${sec}秒`;
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}分${String(s).padStart(2, '0')}秒`;
+}
+
+export function parseDurationZhToSeconds(val) {
+  if (typeof val === 'number') {
+    return Number.isFinite(val) && val > 0 ? val : 0;
+  }
+  const str = String(val || '').trim();
+  if (!str) return 0;
+  if (/^\d+(?:\.\d+)?$/.test(str)) {
+    const n = Number(str);
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  }
+  const zhMatch = str.match(/^(?:(\d+)\s*(?:小时|小時|时|時))?\s*(?:(\d+)\s*分)?\s*(?:(\d+(?:\.\d+)?)\s*秒)?$/);
+  if (zhMatch && (zhMatch[1] || zhMatch[2] || zhMatch[3])) {
+    const h = Number(zhMatch[1] || 0);
+    const m = Number(zhMatch[2] || 0);
+    const s = Number(zhMatch[3] || 0);
+    return Math.max(0, h * 3600 + m * 60 + s);
+  }
+  const colonMatch = str.match(/^(\d+):(\d{2})(?::(\d{2}))?$/);
+  if (colonMatch) {
+    if (colonMatch[3] !== undefined) {
+      return Number(colonMatch[1]) * 3600 + Number(colonMatch[2]) * 60 + Number(colonMatch[3]);
+    }
+    return Number(colonMatch[1]) * 60 + Number(colonMatch[2]);
+  }
+  return 0;
+}
+
+function parsePercentNumber(val) {
+  if (typeof val === 'number') {
+    return Number.isFinite(val) && val > 0 ? Math.min(100, val) : 0;
+  }
+  const cleaned = String(val || '').trim().replace(/%$/, '').trim();
+  const n = Number(cleaned);
+  return Number.isFinite(n) && n > 0 ? Math.min(100, n) : 0;
+}
+
+export function normalizeGa4Events(rawEvents) {
+  const src = rawEvents && typeof rawEvents === 'object' ? rawEvents : {};
+  const result = {};
+  for (const name of GA4_CUSTOM_EVENT_NAMES) {
+    const n = Number(src[name] || 0);
+    result[name] = Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+  }
+  return result;
+}
+
+export function mergeGa4Channels(sources) {
+  if (!Array.isArray(sources) || sources.length === 0) return [];
+  const groups = new Map();
+
+  for (const row of sources) {
+    if (!row || typeof row !== 'object') continue;
+    const sourceLabel = String(row.source || row.sourceMedium || '').trim();
+    const cls = classifyGa4Source(sourceLabel);
+    const platform = row.platform || cls.platform;
+    const channel = row.channel || cls.channel;
+    const category = row.category || cls.category;
+
+    const groupKey =
+      platform === 'other' || platform === 'ai' || platform === 'search'
+        ? `${platform}:${String(channel || sourceLabel).toLowerCase()}`
+        : `platform:${platform}`;
+
+    const rawSessions = Number(row.sessions || 0);
+    const sessions = Number.isFinite(rawSessions) && rawSessions > 0 ? rawSessions : 0;
+    const ratePct = parsePercentNumber(row.engagementRate);
+    const rawEngaged = row.engagedSessions != null ? Number(row.engagedSessions) : NaN;
+    const effectiveEngaged = Number.isFinite(rawEngaged) && (rawEngaged > 0 || ratePct === 0)
+      ? Math.min(sessions, Math.max(0, rawEngaged))
+      : (sessions * ratePct) / 100;
+    const durSec =
+      typeof row.avgDurationSec === 'number' && Number.isFinite(row.avgDurationSec) && row.avgDurationSec >= 0
+        ? row.avgDurationSec
+        : parseDurationZhToSeconds(row.avgDuration);
+    const rawEvents = Number(row.events || 0);
+    const events = Number.isFinite(rawEvents) && rawEvents > 0 ? rawEvents : 0;
+
+    let acc = groups.get(groupKey);
+    if (!acc) {
+      acc = {
+        platform,
+        channel,
+        category,
+        sessions: 0,
+        engagedSessions: 0,
+        weightedDurationSum: 0,
+        events: 0,
+        sources: [],
+      };
+      groups.set(groupKey, acc);
+    }
+
+    acc.sessions += sessions;
+    acc.engagedSessions += effectiveEngaged;
+    acc.weightedDurationSum += durSec * sessions;
+    acc.events += events;
+    if (sourceLabel && !acc.sources.includes(sourceLabel)) {
+      acc.sources.push(sourceLabel);
+    }
+  }
+
+  return Array.from(groups.values())
+    .map(g => {
+      const engagementRatePct = g.sessions > 0
+        ? Number(Math.min(100, (g.engagedSessions / g.sessions) * 100).toFixed(1))
+        : 0;
+      const avgDurationSec = g.sessions > 0
+        ? Math.round(g.weightedDurationSum / g.sessions)
+        : 0;
+      return {
+        platform: g.platform,
+        channel: g.channel,
+        category: g.category,
+        sessions: g.sessions,
+        engagedSessions: Math.round(g.engagedSessions),
+        engagementRatePct,
+        engagementRate: `${engagementRatePct}%`,
+        avgDurationSec,
+        avgDuration: formatDurationZh(avgDurationSec),
+        events: g.events,
+        sources: g.sources,
+        sourceCount: g.sources.length,
+      };
+    })
+    .sort((a, b) => (
+      b.sessions - a.sessions ||
+      b.engagementRatePct - a.engagementRatePct ||
+      b.avgDurationSec - a.avgDurationSec ||
+      a.channel.localeCompare(b.channel)
+    ));
 }
 
 export function decodeHtmlEntitiesSimple(str) {

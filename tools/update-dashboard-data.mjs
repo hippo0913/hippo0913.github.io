@@ -39,9 +39,13 @@ import {
   fetchZennArticlesSafe,
   humanizeGa4Page,
   localeShortLabel,
+  mergeGa4Channels,
+  normalizeGa4Events,
   pillarIdForSeries,
   seriesLabel,
 } from './lib/dashboard-fetchers.mjs';
+
+export { mergeGa4Channels, normalizeGa4Events };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -748,22 +752,20 @@ function normalizeJuejinUrl(url) {
       engagedSessions: Number(s.engagedSessions || 0),
       engagementRate,
       avgDuration: s.avgDuration || '0秒',
+      ...(typeof s.avgDurationSec === 'number' && Number.isFinite(s.avgDurationSec)
+        ? { avgDurationSec: s.avgDurationSec }
+        : {}),
       events: Number(s.events || 0),
     };
   });
+  const ga4ChannelsMerged = mergeGa4Channels(ga4Sources);
   const totalSessions = Number(snapshot.ga4?.sessions || totalSessionsFromSources || 0);
   const externalSessions = organicSessions + referralSessions + aiSessions;
   const externalShare = totalSessions > 0 ? Number(((externalSessions / totalSessions) * 100).toFixed(1)) : 0;
   const referralShare = totalSessions > 0 ? Number(((referralSessions / totalSessions) * 100).toFixed(1)) : 0;
 
-  // Custom GA4 technical engagement events
-  const customEvents = {
-    code_copy: Number(snapshot.ga4?.customEvents?.code_copy || 0),
-    read_depth: Number(snapshot.ga4?.customEvents?.read_depth || 0),
-    read_depth_50: Number(snapshot.ga4?.customEvents?.read_depth_50 || 0),
-    read_depth_90: Number(snapshot.ga4?.customEvents?.read_depth_90 || 0),
-    site_search: Number(snapshot.ga4?.customEvents?.site_search || 0),
-  };
+  // Custom GA4 technical engagement & conversion events
+  const customEvents = normalizeGa4Events(snapshot.ga4?.customEvents);
 
   // Merge GSC pages + compute 7-locale GSC rollup
   const localeRollup = new Map();
@@ -1445,6 +1447,7 @@ function countLocalizedMarkdownPages() {
     ga4: {
       period: snapshot.ga4?.period || '',
       sources: ga4Sources,
+      channelsMerged: ga4ChannelsMerged,
       pagesHuman: ga4PagesHuman,
       events: customEvents,
     },

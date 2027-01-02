@@ -66,10 +66,18 @@
         percent_scrolled: 50,
         post_path: window.location.pathname,
       });
+      sendEvent('read_depth_50', {
+        percent_scrolled: 50,
+        post_path: window.location.pathname,
+      });
     }
     if (!sent90 && progress >= 90) {
       sent90 = true;
       sendEvent('read_depth', {
+        percent_scrolled: 90,
+        post_path: window.location.pathname,
+      });
+      sendEvent('read_depth_90', {
         percent_scrolled: 90,
         post_path: window.location.pathname,
       });
