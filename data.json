@@ -1,36 +1,36 @@
 {
-  "updatedAt": "2027-01-02 13:29 CST",
+  "updatedAt": "2027-01-02 17:06 CST",
   "capturedAt": "2027-01-01T23:13:43+08:00",
   "periodLabel": "2026-12-04 ~ 2026-12-31",
   "overview": {
-    "basePosts": 88,
-    "localizedPages": 698,
+    "basePosts": 89,
+    "localizedPages": 706,
     "localePostCounts": {
-      "zh-CN": 88,
-      "en": 87,
-      "ja": 87,
-      "ko": 87,
-      "zh-tw": 88,
-      "es": 87,
-      "fr": 87,
-      "ru": 87
+      "zh-CN": 89,
+      "en": 88,
+      "ja": 88,
+      "ko": 88,
+      "zh-tw": 89,
+      "es": 88,
+      "fr": 88,
+      "ru": 88
     },
-    "totalViews": 19044,
+    "totalViews": 19099,
     "breakdownViews": {
       "blog": 1092,
-      "zhihu": 5826,
-      "juejin": 10928,
+      "zhihu": 5832,
+      "juejin": 10977,
       "cnblogs": 0,
       "ithome": 1198
     },
-    "totalImpressions": 39008,
+    "totalImpressions": 39045,
     "breakdownImpressions": {
       "gsc": 1109,
-      "juejin": 37899
+      "juejin": 37936
     },
-    "totalInteractions": 411,
+    "totalInteractions": 412,
     "breakdownInteractions": {
-      "likes": 129,
+      "likes": 130,
       "collects": 204,
       "comments": 77,
       "codeCopies": 1
@@ -41,7 +41,7 @@
     "gscAvgPosition": 17.7,
     "bingHomepageIndexed": true,
     "bingSiteExplorerIndexed": 26,
-    "totalPublishedAcrossPlatforms": 419,
+    "totalPublishedAcrossPlatforms": 432,
     "activeUsers": 591,
     "sessions": 757,
     "externalSessions": 334,
@@ -57,8 +57,8 @@
       "baseDate": "2027-01-01",
       "label": "较 2027-01-01",
       "totalViews": {
-        "diff": 1004,
-        "pct": 5.6
+        "diff": 1059,
+        "pct": 5.9
       },
       "blogViews": {
         "diff": 0,
@@ -81,24 +81,24 @@
         "pct": 0
       },
       "totalImpressions": {
-        "diff": 818,
-        "pct": 2.1
+        "diff": 855,
+        "pct": 2.2
       },
       "totalInteractions": {
-        "diff": 3,
-        "pct": 0.7
+        "diff": 4,
+        "pct": 1
       },
       "totalPublished": {
-        "diff": 5,
-        "pct": 1.2
+        "diff": 18,
+        "pct": 4.3
       }
     },
     "weekly": {
       "baseDate": "2026-12-27",
       "label": "较 2026-12-27",
       "totalViews": {
-        "diff": 4952,
-        "pct": 35.1
+        "diff": 5007,
+        "pct": 35.5
       },
       "blogViews": {
         "diff": 442,
@@ -121,16 +121,16 @@
         "pct": 0
       },
       "totalImpressions": {
-        "diff": 3403,
-        "pct": 9.6
+        "diff": 3440,
+        "pct": 9.7
       },
       "totalInteractions": {
-        "diff": 41,
-        "pct": 11.1
+        "diff": 42,
+        "pct": 11.4
       },
       "totalPublished": {
-        "diff": 50,
-        "pct": 13.6
+        "diff": 63,
+        "pct": 17.1
       }
     },
     "historyDays": 19
@@ -599,10 +599,10 @@
     {
       "date": "2027-01-02",
       "capturedAt": "2027-01-01T23:13:43+08:00",
-      "totalViews": 19044,
+      "totalViews": 19099,
       "blogViews": 1092,
-      "zhihuViews": 5826,
-      "juejinViews": 10928,
+      "zhihuViews": 5832,
+      "juejinViews": 10977,
       "cnblogsViews": 0,
       "ithomeViews": 1198,
       "activeUsers": 591,
@@ -612,21 +612,21 @@
       "gscImpressions": 1109,
       "gscClicks": 9,
       "gscAvgPosition": 17.7,
-      "totalImpressions": 39008,
-      "juejinImpressions": 37899,
-      "totalInteractions": 411,
+      "totalImpressions": 39045,
+      "juejinImpressions": 37936,
+      "totalInteractions": 412,
       "collects": 204,
-      "likes": 129,
+      "likes": 130,
       "comments": 77,
       "codeCopies": 1,
-      "totalPublished": 419,
+      "totalPublished": 432,
       "githubStars": 0
     }
   ],
   "insights": [
-    "全网阅读冠军是《不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器》，累计 1,668 次阅读（知乎 1597 读 / 34 收藏），说明“零侵入工程改造”题材收藏率最高。",
-    "掘金最吃香的是硬核工程实战：《多会话并行控 Chrome 不打架：标签归属隔离、桌面输入互斥与第六色状态灯实战》拿到 5,427 次推荐曝光、406 次阅读，且掘金已率先向主站产生外链回流。",
-    "5 大专栏中「Ubuntu 开发工作站」领跑全网阅读（3,824 读，收藏率 1.8%），篇均表现最优。",
+    "全网阅读冠军是《不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器》，累计 1,669 次阅读（知乎 1598 读 / 34 收藏），说明“零侵入工程改造”题材收藏率最高。",
+    "掘金最吃香的是硬核工程实战：《多会话并行控 Chrome 不打架：标签归属隔离、桌面输入互斥与第六色状态灯实战》拿到 5,429 次推荐曝光、406 次阅读，且掘金已率先向主站产生外链回流。",
+    "5 大专栏中「Ubuntu 开发工作站」领跑全网阅读（3,831 读，收藏率 1.7%），篇均表现最优。",
     "Google 搜索当前最值得优化的是《Antigravity IDE、浏览器扩展与主流编辑器插件指南（agy acp 与 /browser）》（EN）：已有 110 次曝光、平均第 36 位但点击为 0，改写标题与前 80 字摘要最易转化。"
   ],
   "series": [
@@ -636,19 +636,19 @@
       "desc": "暗色毛玻璃美化与全栈工具对齐",
       "postCount": 11,
       "publishedCount": 11,
-      "totalViews": 3824,
-      "zhihuViews": 2827,
-      "juejinViews": 945,
+      "totalViews": 3831,
+      "zhihuViews": 2828,
+      "juejinViews": 951,
       "blogViews": 52,
-      "juejinImpressions": 3581,
+      "juejinImpressions": 3585,
       "gscImpressions": 219,
       "gscClicks": 2,
       "collects": 67,
       "likes": 14,
       "topArticleTitle": "不迁 Neovim：零侵入把经典 Vim 9 + vimplus 改造成现代暗色毛玻璃编辑器",
-      "topArticleViews": 1668,
+      "topArticleViews": 1669,
       "avgViewsPerPublished": 348,
-      "collectRate": 1.8
+      "collectRate": 1.7
     },
     {
       "id": "antigravity",
@@ -656,17 +656,17 @@
       "desc": "15 篇手册 + FAQ + 对比目录",
       "postCount": 18,
       "publishedCount": 18,
-      "totalViews": 3635,
-      "zhihuViews": 1396,
-      "juejinViews": 2054,
+      "totalViews": 3643,
+      "zhihuViews": 1398,
+      "juejinViews": 2060,
       "blogViews": 185,
-      "juejinImpressions": 5270,
+      "juejinImpressions": 5272,
       "gscImpressions": 659,
       "gscClicks": 5,
       "collects": 27,
       "likes": 18,
       "topArticleTitle": "模型选择、Thinking Levels 与上下文 Token 管理",
-      "topArticleViews": 508,
+      "topArticleViews": 510,
       "avgViewsPerPublished": 202,
       "collectRate": 0.7
     },
@@ -674,20 +674,20 @@
       "id": "claude-code",
       "name": "Claude Code 与 AI 工具",
       "desc": "入门实践、进阶避坑与官方精读",
-      "postCount": 47,
-      "publishedCount": 47,
-      "totalViews": 3140,
-      "zhihuViews": 560,
-      "juejinViews": 2422,
+      "postCount": 48,
+      "publishedCount": 48,
+      "totalViews": 3155,
+      "zhihuViews": 561,
+      "juejinViews": 2436,
       "blogViews": 158,
-      "juejinImpressions": 1144,
+      "juejinImpressions": 1155,
       "gscImpressions": 165,
       "gscClicks": 1,
       "collects": 48,
       "likes": 20,
       "topArticleTitle": "如何用好 Claude Code：我的最优实践总结",
       "topArticleViews": 265,
-      "avgViewsPerPublished": 67,
+      "avgViewsPerPublished": 66,
       "collectRate": 1.5
     },
     {
@@ -700,7 +700,7 @@
       "zhihuViews": 188,
       "juejinViews": 2182,
       "blogViews": 46,
-      "juejinImpressions": 26568,
+      "juejinImpressions": 26581,
       "gscImpressions": 89,
       "gscClicks": 1,
       "collects": 6,
@@ -720,7 +720,7 @@
       "zhihuViews": 107,
       "juejinViews": 448,
       "blogViews": 93,
-      "juejinImpressions": 198,
+      "juejinImpressions": 199,
       "gscImpressions": 9,
       "gscClicks": 0,
       "collects": 4,
@@ -3327,9 +3327,9 @@
       "id": "zhihu",
       "name": "知乎专栏",
       "lang": "中文",
-      "published": 90,
-      "total": 88,
-      "views": 5826,
+      "published": 91,
+      "total": 89,
+      "views": 5832,
       "viewsSupported": true,
       "impressions": null,
       "likes": 76,
@@ -3337,26 +3337,26 @@
       "comments": 10,
       "collectRate": 3.2,
       "schedule": "每日 5 篇（09:30 / 12:30 / 15:30 / 18:30 / 21:30）",
-      "latestTitle": "Claude Code Scheduled Tasks 实战全解：/loop 定时轮询、CronCreate 工具、抖动机制与 7 天过期避坑",
-      "latestUrl": "https://zhuanlan.zhihu.com/p/2119501368645902958",
-      "highlight": "深度收藏最高（单篇最高 1597 阅读 / 34 收藏）"
+      "latestTitle": "MCP Inspector v2：CLI 门禁与压测实战（--strict 校验、--load 压测与 mcpdo 边界）",
+      "latestUrl": "https://zhuanlan.zhihu.com/p/2122717435186959250",
+      "highlight": "深度收藏最高（单篇最高 1598 阅读 / 34 收藏）"
     },
     {
       "id": "juejin",
       "name": "掘金社区",
       "lang": "中文",
-      "published": 90,
-      "total": 88,
-      "views": 10928,
+      "published": 91,
+      "total": 89,
+      "views": 10977,
       "viewsSupported": true,
-      "impressions": 37899,
+      "impressions": 37936,
       "likes": 4,
       "collects": 2,
       "comments": 2,
       "collectRate": 0,
       "schedule": "每日 5 篇（与知乎同批发布）",
-      "latestTitle": "Claude Code /loop 定时任务全解：CronCreate、7天过期与抖动避坑速查",
-      "latestUrl": "https://juejin.cn/post/7722734561427701769",
+      "latestTitle": "MCP Inspector v2 --cli 实战：--strict 校验与 --load 压测门禁",
+      "latestUrl": "https://juejin.cn/post/7725686370308210703",
       "highlight": "推荐曝光最高（3.79 万次），已开始向主站回流"
     },
     {
@@ -3364,7 +3364,7 @@
       "name": "Dev.to",
       "lang": "EN / ES / FR",
       "published": 96,
-      "total": 88,
+      "total": 89,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
@@ -3381,18 +3381,18 @@
       "id": "qiita",
       "name": "Qiita",
       "lang": "日本語",
-      "published": 57,
-      "total": 88,
+      "published": 58,
+      "total": 89,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
-      "likes": 43,
+      "likes": 44,
       "collects": 16,
       "comments": 30,
       "collectRate": 0,
       "schedule": "每日 2 篇自动同步",
-      "latestTitle": "Claude Code の日常 SOP：私の標準作業フロー",
-      "latestUrl": "https://qiita.com/ohe009528/items/a04439474bc11aaa7c4d",
+      "latestTitle": "Claude Code でブログを執筆・運用する完全ワークフロー：30 本以上の記事を管理する仕組み",
+      "latestUrl": "https://qiita.com/ohe009528/items/5933f1c2187c86db7cdd",
       "highlight": "日文技术圈稳定同步中，持续积累日文外链"
     },
     {
@@ -3400,7 +3400,7 @@
       "name": "Zenn",
       "lang": "日本語",
       "published": 8,
-      "total": 88,
+      "total": 89,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
@@ -3418,7 +3418,7 @@
       "name": "博客园",
       "lang": "中文",
       "published": 56,
-      "total": 88,
+      "total": 89,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
@@ -3435,8 +3435,8 @@
       "id": "velog",
       "name": "Velog",
       "lang": "한국어",
-      "published": 19,
-      "total": 88,
+      "published": 24,
+      "total": 89,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
@@ -3444,9 +3444,9 @@
       "collects": 0,
       "comments": 2,
       "collectRate": 0,
-      "schedule": "每日 2 篇独立队列（云端 GraphQL 实采）",
-      "latestTitle": "하나의 규칙으로 듀얼 도구 구동: AGENTS.md, Skills, MCP 크로스 도구 재사용 아키텍처",
-      "latestUrl": "https://velog.io/@hippo0913/%ED%95%98%EB%82%98%EC%9D%98-%EA%B7%9C%EC%B9%99%EC%9C%BC%EB%A1%9C-%EB%93%80%EC%96%BC-%EB%8F%84%EA%B5%AC-%EA%B5%AC%EB%8F%99-AGENTS.md-Skills-MCP-%ED%81%AC%EB%A1%9C%EC%8A%A4-%EB%8F%84%EA%B5%AC-%EC%9E%AC%EC%82%AC%EC%9A%A9-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98",
+      "schedule": "每日 2 篇独立队列（公开 RSS + 本地队列兜底）",
+      "latestTitle": "단일 머신 설정에서 멀티 머신 엔지니어링으로: 프로젝트 단위 초고속 품질 게이트, 3-플러그인 분리 및 온디맨드 제어 실전",
+      "latestUrl": "https://velog.io/@hippo0913/%EB%8B%A8%EC%9D%BC-%EB%A8%B8%EC%8B%A0-%EC%84%A4%EC%A0%95%EC%97%90%EC%84%9C-%EB%A9%80%ED%8B%B0-%EB%A8%B8%EC%8B%A0-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4%EB%A7%81%EC%9C%BC%EB%A1%9C-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%8B%A8%EC%9C%84-%EC%B4%88%EA%B3%A0%EC%86%8D-%ED%92%88%EC%A7%88-%EA%B2%8C%EC%9D%B4%ED%8A%B8-3-%ED%94%8C%EB%9F%AC%EA%B7%B8%EC%9D%B8-%EB%B6%84%EB%A6%AC-%EB%B0%8F-%EC%98%A8%EB%94%94%EB%A7%A8%EB%93%9C-%EC%A0%9C%EC%96%B4-%EC%8B%A4%EC%A0%84",
       "highlight": "韩国主流开发者博客，已建立 Agent Harness 与 Google Antigravity 两大韩语系列"
     },
     {
@@ -3454,7 +3454,7 @@
       "name": "Habr",
       "lang": "Русский",
       "published": 0,
-      "total": 88,
+      "total": 89,
       "views": null,
       "viewsSupported": false,
       "impressions": null,
@@ -3473,8 +3473,8 @@
       "id": "ithome",
       "name": "iT邦幫忙",
       "lang": "繁體中文",
-      "published": 3,
-      "total": 88,
+      "published": 8,
+      "total": 89,
       "views": 1198,
       "viewsSupported": true,
       "impressions": null,
@@ -3482,16 +3482,16 @@
       "collects": 0,
       "comments": 0,
       "collectRate": 0,
-      "schedule": "每日 2 篇独立队列（自动同步实采）",
+      "schedule": "每日 2 篇独立队列（本地队列兜底）",
       "statusNote": "",
-      "latestTitle": "Agent Harness 優化：Evals 與防作弊",
-      "latestUrl": "https://ithelp.ithome.com.tw/articles/10425870",
+      "latestTitle": "Claude Code 的超能力引擎：深入理解 Agent Harness",
+      "latestUrl": "https://ithelp.ithome.com.tw/articles/10426060",
       "latestLabel": "最新文章 ↗",
       "highlight": "台湾技术社区繁中外链入口"
     }
   ],
   "github": {
-    "updatedAt": "2027-01-02 13:29 CST",
+    "updatedAt": "2027-01-02 17:06 CST",
     "totals": {
       "repos": 4,
       "kitRepos": 3,
@@ -3517,7 +3517,7 @@
         "trafficUrl": "https://github.com/hippo0913/hippo0913.github.io/graphs/traffic",
         "stars": 0,
         "forks": 0,
-        "openIssues": 2,
+        "openIssues": 0,
         "views14d": 0,
         "uniqueVisitors14d": 0,
         "clones14d": 710,
@@ -3635,8 +3635,8 @@
     "habrSandboxUrl": "https://habr.com/ru/sandbox/320162/"
   },
   "freshness": {
-    "zhihuCapturedAt": "2027-01-02T13:29:24+08:00",
-    "juejinCapturedAt": "2027-01-02T13:29:24+08:00",
+    "zhihuCapturedAt": "2027-01-02T17:06:15+08:00",
+    "juejinCapturedAt": "2027-01-02T17:06:15+08:00",
     "ithomeCapturedAt": "2026-12-16T10:38:06+08:00",
     "baiduCapturedAt": "2026-12-16T10:38:06+08:00",
     "naverCapturedAt": null,
@@ -3658,7 +3658,7 @@
       "status": "done",
       "publishedAt": "2026-12-04",
       "zhihu": {
-        "views": 1597,
+        "views": 1598,
         "likes": 4,
         "collects": 34,
         "comments": 6,
@@ -3687,7 +3687,7 @@
           "ja"
         ]
       },
-      "totalViews": 1668,
+      "totalViews": 1669,
       "totalCollects": 34,
       "totalLikes": 4,
       "totalComments": 6,
@@ -3711,7 +3711,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2112254182111690880"
       },
       "juejin": {
-        "impressions": 3266,
+        "impressions": 3269,
         "views": 329,
         "likes": 1,
         "collects": 0,
@@ -3737,7 +3737,7 @@
       "totalLikes": 3,
       "totalComments": 0,
       "totalInteractions": 12,
-      "totalImpressions": 3272,
+      "totalImpressions": 3275,
       "collectRate": 1.4
     },
     {
@@ -3749,14 +3749,14 @@
       "status": "done",
       "publishedAt": "2026-12-06",
       "zhihu": {
-        "views": 257,
+        "views": 259,
         "likes": 0,
         "collects": 0,
         "comments": 0,
         "url": "https://zhuanlan.zhihu.com/p/2112978073574496143"
       },
       "juejin": {
-        "impressions": 4095,
+        "impressions": 4096,
         "views": 241,
         "likes": 0,
         "collects": 0,
@@ -3782,12 +3782,12 @@
           "ko"
         ]
       },
-      "totalViews": 508,
+      "totalViews": 510,
       "totalCollects": 0,
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 0,
-      "totalImpressions": 4110,
+      "totalImpressions": 4111,
       "collectRate": 0
     },
     {
@@ -3806,7 +3806,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2112299338105873109"
       },
       "juejin": {
-        "impressions": 2085,
+        "impressions": 2088,
         "views": 340,
         "likes": 0,
         "collects": 0,
@@ -3833,7 +3833,7 @@
       "totalLikes": 3,
       "totalComments": 3,
       "totalInteractions": 9,
-      "totalImpressions": 2099,
+      "totalImpressions": 2102,
       "collectRate": 0.6
     },
     {
@@ -3852,7 +3852,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2112660929888495156"
       },
       "juejin": {
-        "impressions": 5427,
+        "impressions": 5429,
         "views": 406,
         "likes": 0,
         "collects": 0,
@@ -3882,7 +3882,7 @@
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 1,
-      "totalImpressions": 5445,
+      "totalImpressions": 5447,
       "collectRate": 0.2
     },
     {
@@ -3948,7 +3948,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2112615853942481544"
       },
       "juejin": {
-        "impressions": 4670,
+        "impressions": 4672,
         "views": 356,
         "likes": 0,
         "collects": 1,
@@ -3977,7 +3977,7 @@
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 1,
-      "totalImpressions": 4678,
+      "totalImpressions": 4680,
       "collectRate": 0.3
     },
     {
@@ -3996,7 +3996,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2112842366486836176"
       },
       "juejin": {
-        "impressions": 6129,
+        "impressions": 6131,
         "views": 351,
         "likes": 0,
         "collects": 1,
@@ -4024,7 +4024,7 @@
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 6137,
+      "totalImpressions": 6139,
       "collectRate": 0.3
     },
     {
@@ -4043,7 +4043,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2112570484797727697"
       },
       "juejin": {
-        "impressions": 4532,
+        "impressions": 4534,
         "views": 342,
         "likes": 1,
         "collects": 0,
@@ -4068,7 +4068,7 @@
       "totalLikes": 2,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 4533,
+      "totalImpressions": 4535,
       "collectRate": 0
     },
     {
@@ -4087,7 +4087,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2112479781833004361"
       },
       "juejin": {
-        "impressions": 3639,
+        "impressions": 3640,
         "views": 326,
         "likes": 1,
         "collects": 0,
@@ -4113,7 +4113,7 @@
       "totalLikes": 2,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 3641,
+      "totalImpressions": 3642,
       "collectRate": 0
     },
     {
@@ -4175,7 +4175,7 @@
       },
       "juejin": {
         "impressions": 129,
-        "views": 224,
+        "views": 225,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -4196,7 +4196,7 @@
           "zh-TW"
         ]
       },
-      "totalViews": 310,
+      "totalViews": 311,
       "totalCollects": 0,
       "totalLikes": 0,
       "totalComments": 0,
@@ -4220,8 +4220,8 @@
         "url": "https://zhuanlan.zhihu.com/p/2112162997208604912"
       },
       "juejin": {
-        "impressions": 57,
-        "views": 61,
+        "impressions": 58,
+        "views": 62,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -4244,12 +4244,12 @@
           "zh-TW"
         ]
       },
-      "totalViews": 302,
+      "totalViews": 303,
       "totalCollects": 1,
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 1,
-      "totalImpressions": 80,
+      "totalImpressions": 81,
       "collectRate": 0.3
     },
     {
@@ -4317,7 +4317,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2113204974121399499"
       },
       "juejin": {
-        "impressions": 137,
+        "impressions": 138,
         "views": 103,
         "likes": 0,
         "collects": 0,
@@ -4343,7 +4343,7 @@
       "totalLikes": 3,
       "totalComments": 0,
       "totalInteractions": 13,
-      "totalImpressions": 141,
+      "totalImpressions": 142,
       "collectRate": 3.4
     },
     {
@@ -4363,7 +4363,7 @@
       },
       "juejin": {
         "impressions": 168,
-        "views": 189,
+        "views": 192,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -4387,7 +4387,7 @@
           "zh-TW"
         ]
       },
-      "totalViews": 281,
+      "totalViews": 284,
       "totalCollects": 0,
       "totalLikes": 0,
       "totalComments": 0,
@@ -4459,7 +4459,7 @@
       },
       "juejin": {
         "impressions": 37,
-        "views": 229,
+        "views": 231,
         "likes": 1,
         "collects": 0,
         "comments": 0,
@@ -4478,7 +4478,7 @@
           "zh-CN"
         ]
       },
-      "totalViews": 275,
+      "totalViews": 277,
       "totalCollects": 1,
       "totalLikes": 1,
       "totalComments": 0,
@@ -4502,7 +4502,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2116239866933555781"
       },
       "juejin": {
-        "impressions": 60,
+        "impressions": 61,
         "views": 147,
         "likes": 0,
         "collects": 0,
@@ -4525,7 +4525,7 @@
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 19,
-      "totalImpressions": 60,
+      "totalImpressions": 61,
       "collectRate": 6.8
     },
     {
@@ -4642,7 +4642,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2112121950201962590"
       },
       "juejin": {
-        "impressions": 118,
+        "impressions": 119,
         "views": 157,
         "likes": 0,
         "collects": 0,
@@ -4667,7 +4667,7 @@
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 119,
+      "totalImpressions": 120,
       "collectRate": 0.5
     },
     {
@@ -4686,8 +4686,8 @@
         "url": "https://zhuanlan.zhihu.com/p/2114427788908303750"
       },
       "juejin": {
-        "impressions": 76,
-        "views": 180,
+        "impressions": 77,
+        "views": 182,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -4707,12 +4707,12 @@
           "ko"
         ]
       },
-      "totalViews": 198,
+      "totalViews": 200,
       "totalCollects": 1,
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 89,
+      "totalImpressions": 90,
       "collectRate": 0.5
     },
     {
@@ -4732,7 +4732,7 @@
       },
       "juejin": {
         "impressions": 82,
-        "views": 159,
+        "views": 160,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -4749,7 +4749,7 @@
         "bestPosition": null,
         "locales": []
       },
-      "totalViews": 184,
+      "totalViews": 185,
       "totalCollects": 1,
       "totalLikes": 0,
       "totalComments": 0,
@@ -4774,7 +4774,7 @@
       },
       "juejin": {
         "impressions": 31,
-        "views": 167,
+        "views": 168,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -4796,7 +4796,7 @@
           "zh-TW"
         ]
       },
-      "totalViews": 180,
+      "totalViews": 181,
       "totalCollects": 2,
       "totalLikes": 0,
       "totalComments": 0,
@@ -4820,7 +4820,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2116468406560080952"
       },
       "juejin": {
-        "impressions": 42,
+        "impressions": 43,
         "views": 92,
         "likes": 0,
         "collects": 0,
@@ -4845,8 +4845,52 @@
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 3,
-      "totalImpressions": 43,
+      "totalImpressions": 44,
       "collectRate": 1.8
+    },
+    {
+      "slug": "claude-overview",
+      "title": "精读官方文档：Claude Code 概述",
+      "series": "Claude Code 入门",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/03/29/ai-tools/official-docs/claude-overview/",
+      "status": "done",
+      "publishedAt": "2026-12-18",
+      "zhihu": {
+        "views": 24,
+        "likes": 1,
+        "collects": 1,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2117237386719642889"
+      },
+      "juejin": {
+        "impressions": 70,
+        "views": 137,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7720188244269531136"
+      },
+      "ga4": {
+        "views": 4,
+        "users": 5,
+        "avgDuration": "1分10秒"
+      },
+      "gsc": {
+        "impressions": 1,
+        "clicks": 0,
+        "bestPosition": 80,
+        "locales": [
+          "zh-TW"
+        ]
+      },
+      "totalViews": 165,
+      "totalCollects": 1,
+      "totalLikes": 1,
+      "totalComments": 0,
+      "totalInteractions": 2,
+      "totalImpressions": 71,
+      "collectRate": 0.6
     },
     {
       "slug": "antigravity-series-index",
@@ -4899,48 +4943,48 @@
       "collectRate": 1.2
     },
     {
-      "slug": "claude-overview",
-      "title": "精读官方文档：Claude Code 概述",
-      "series": "Claude Code 入门",
-      "pillarId": "claude-code",
-      "blogUrl": "https://hippo0913.com/2026/03/29/ai-tools/official-docs/claude-overview/",
+      "slug": "07-vim9-vimplus-troubleshooting-cheatsheet",
+      "title": "Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解",
+      "series": "Ubuntu 工作站",
+      "pillarId": "ubuntu-gnome",
+      "blogUrl": "https://hippo0913.com/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/",
       "status": "done",
-      "publishedAt": "2026-12-18",
+      "publishedAt": "2026-12-09",
       "zhihu": {
-        "views": 24,
+        "views": 113,
         "likes": 1,
-        "collects": 1,
+        "collects": 4,
         "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2117237386719642889"
+        "url": "https://zhuanlan.zhihu.com/p/2114034308977578504"
       },
       "juejin": {
-        "impressions": 69,
-        "views": 134,
+        "impressions": 29,
+        "views": 43,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": "https://juejin.cn/post/7720188244269531136"
+        "url": "https://juejin.cn/post/7717137027950624768"
       },
       "ga4": {
         "views": 4,
-        "users": 5,
-        "avgDuration": "1分10秒"
+        "users": 4,
+        "avgDuration": "13秒"
       },
       "gsc": {
-        "impressions": 1,
+        "impressions": 2,
         "clicks": 0,
-        "bestPosition": 80,
+        "bestPosition": 7.5,
         "locales": [
-          "zh-TW"
+          "en"
         ]
       },
-      "totalViews": 162,
-      "totalCollects": 1,
+      "totalViews": 160,
+      "totalCollects": 4,
       "totalLikes": 1,
       "totalComments": 0,
-      "totalInteractions": 2,
-      "totalImpressions": 70,
-      "collectRate": 0.6
+      "totalInteractions": 5,
+      "totalImpressions": 31,
+      "collectRate": 2.5
     },
     {
       "slug": "08-fcitx5-chinese-ime-troubleshooting-cheatsheet",
@@ -4991,48 +5035,53 @@
       "collectRate": 0.6
     },
     {
-      "slug": "07-vim9-vimplus-troubleshooting-cheatsheet",
-      "title": "Vim 9 + vimplus 升级与排坑速查：真彩失真、启动卡顿、CoC 与毛玻璃透明问题全解",
+      "slug": "04-grub-plymouth-gdm-and-lockscreen-loop",
+      "title": "从电源键到锁屏全链路闭环：GRUB、Plymouth、GDM 无损美化与一键回滚",
       "series": "Ubuntu 工作站",
       "pillarId": "ubuntu-gnome",
-      "blogUrl": "https://hippo0913.com/2026/12/09/linux-tools/ubuntu-gnome/07-vim9-vimplus-troubleshooting-cheatsheet/",
+      "blogUrl": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/",
       "status": "done",
-      "publishedAt": "2026-12-09",
+      "publishedAt": "2026-12-10",
       "zhihu": {
-        "views": 113,
-        "likes": 1,
-        "collects": 4,
+        "views": 84,
+        "likes": 0,
+        "collects": 7,
         "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2114034308977578504"
+        "url": "https://zhuanlan.zhihu.com/p/2114336588046114970"
       },
       "juejin": {
-        "impressions": 29,
-        "views": 42,
+        "impressions": 36,
+        "views": 69,
         "likes": 0,
         "collects": 0,
         "comments": 0,
-        "url": "https://juejin.cn/post/7717137027950624768"
+        "url": "https://juejin.cn/post/7717231439486648335"
       },
       "ga4": {
-        "views": 4,
-        "users": 4,
-        "avgDuration": "13秒"
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
       },
       "gsc": {
-        "impressions": 2,
+        "impressions": 11,
         "clicks": 0,
-        "bestPosition": 7.5,
+        "bestPosition": 1,
         "locales": [
-          "en"
+          "zh-CN",
+          "en",
+          "es",
+          "fr",
+          "ko",
+          "zh-TW"
         ]
       },
-      "totalViews": 159,
-      "totalCollects": 4,
-      "totalLikes": 1,
+      "totalViews": 153,
+      "totalCollects": 7,
+      "totalLikes": 0,
       "totalComments": 0,
-      "totalInteractions": 5,
-      "totalImpressions": 31,
-      "collectRate": 2.5
+      "totalInteractions": 7,
+      "totalImpressions": 47,
+      "collectRate": 4.6
     },
     {
       "slug": "06-skills-progressive-disclosure-and-runbooks",
@@ -5080,55 +5129,6 @@
       "totalInteractions": 3,
       "totalImpressions": 57,
       "collectRate": 0.7
-    },
-    {
-      "slug": "04-grub-plymouth-gdm-and-lockscreen-loop",
-      "title": "从电源键到锁屏全链路闭环：GRUB、Plymouth、GDM 无损美化与一键回滚",
-      "series": "Ubuntu 工作站",
-      "pillarId": "ubuntu-gnome",
-      "blogUrl": "https://hippo0913.com/2026/12/03/linux-tools/ubuntu-gnome/04-grub-plymouth-gdm-and-lockscreen-loop/",
-      "status": "done",
-      "publishedAt": "2026-12-10",
-      "zhihu": {
-        "views": 84,
-        "likes": 0,
-        "collects": 7,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2114336588046114970"
-      },
-      "juejin": {
-        "impressions": 36,
-        "views": 67,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7717231439486648335"
-      },
-      "ga4": {
-        "views": 0,
-        "users": 0,
-        "avgDuration": ""
-      },
-      "gsc": {
-        "impressions": 11,
-        "clicks": 0,
-        "bestPosition": 1,
-        "locales": [
-          "zh-CN",
-          "en",
-          "es",
-          "fr",
-          "ko",
-          "zh-TW"
-        ]
-      },
-      "totalViews": 151,
-      "totalCollects": 7,
-      "totalLikes": 0,
-      "totalComments": 0,
-      "totalInteractions": 7,
-      "totalImpressions": 47,
-      "collectRate": 4.6
     },
     {
       "slug": "claude-code-advanced-series-index",
@@ -5238,7 +5238,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2113748510856291619"
       },
       "juejin": {
-        "impressions": 162,
+        "impressions": 163,
         "views": 134,
         "likes": 0,
         "collects": 0,
@@ -5263,7 +5263,7 @@
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 163,
+      "totalImpressions": 164,
       "collectRate": 0.7
     },
     {
@@ -5508,7 +5508,7 @@
       },
       "juejin": {
         "impressions": 31,
-        "views": 64,
+        "views": 65,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -5531,7 +5531,7 @@
           "zh-TW"
         ]
       },
-      "totalViews": 123,
+      "totalViews": 124,
       "totalCollects": 0,
       "totalLikes": 0,
       "totalComments": 0,
@@ -5606,7 +5606,7 @@
       },
       "juejin": {
         "impressions": 44,
-        "views": 98,
+        "views": 99,
         "likes": 0,
         "collects": 0,
         "comments": 0,
@@ -5625,7 +5625,7 @@
           "zh-TW"
         ]
       },
-      "totalViews": 114,
+      "totalViews": 115,
       "totalCollects": 1,
       "totalLikes": 0,
       "totalComments": 0,
@@ -5693,7 +5693,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2115786866356241159"
       },
       "juejin": {
-        "impressions": 29,
+        "impressions": 30,
         "views": 92,
         "likes": 0,
         "collects": 0,
@@ -5716,7 +5716,7 @@
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 29,
+      "totalImpressions": 30,
       "collectRate": 0.9
     },
     {
@@ -5874,7 +5874,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2118776407232980039"
       },
       "juejin": {
-        "impressions": 37,
+        "impressions": 38,
         "views": 91,
         "likes": 0,
         "collects": 0,
@@ -5900,7 +5900,7 @@
       "totalLikes": 1,
       "totalComments": 0,
       "totalInteractions": 3,
-      "totalImpressions": 42,
+      "totalImpressions": 43,
       "collectRate": 2
     },
     {
@@ -5919,7 +5919,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2115922875945373759"
       },
       "juejin": {
-        "impressions": 28,
+        "impressions": 29,
         "views": 84,
         "likes": 0,
         "collects": 0,
@@ -5942,7 +5942,7 @@
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 28,
+      "totalImpressions": 29,
       "collectRate": 2
     },
     {
@@ -5961,7 +5961,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2111399138659193660"
       },
       "juejin": {
-        "impressions": 86,
+        "impressions": 87,
         "views": 61,
         "likes": 0,
         "collects": 0,
@@ -5992,7 +5992,7 @@
       "totalLikes": 3,
       "totalComments": 0,
       "totalInteractions": 3,
-      "totalImpressions": 124,
+      "totalImpressions": 125,
       "collectRate": 0
     },
     {
@@ -6011,7 +6011,7 @@
         "url": "https://zhuanlan.zhihu.com/p/2115746495211357627"
       },
       "juejin": {
-        "impressions": 49,
+        "impressions": 50,
         "views": 64,
         "likes": 0,
         "collects": 0,
@@ -6034,7 +6034,7 @@
       "totalLikes": 0,
       "totalComments": 0,
       "totalInteractions": 2,
-      "totalImpressions": 49,
+      "totalImpressions": 50,
       "collectRate": 2.1
     },
     {
@@ -6127,6 +6127,52 @@
       "collectRate": 1.1
     },
     {
+      "slug": "vimplus-setup",
+      "title": "Ubuntu vimplus 安装配置指南",
+      "series": "Ubuntu 工作站",
+      "pillarId": "ubuntu-gnome",
+      "blogUrl": "https://hippo0913.com/2026/04/01/linux-tools/vimplus-setup/",
+      "status": "done",
+      "publishedAt": "2026-12-10",
+      "zhihu": {
+        "views": 23,
+        "likes": 1,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2114382345813876998"
+      },
+      "juejin": {
+        "impressions": 22,
+        "views": 54,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7717300967260749859"
+      },
+      "ga4": {
+        "views": 8,
+        "users": 8,
+        "avgDuration": "25秒"
+      },
+      "gsc": {
+        "impressions": 11,
+        "clicks": 0,
+        "bestPosition": 5.7,
+        "locales": [
+          "en",
+          "es",
+          "ja"
+        ]
+      },
+      "totalViews": 85,
+      "totalCollects": 0,
+      "totalLikes": 1,
+      "totalComments": 0,
+      "totalInteractions": 1,
+      "totalImpressions": 33,
+      "collectRate": 0
+    },
+    {
       "slug": "what-is-rag",
       "title": "一文搞懂 RAG：让 AI 拥有\"记忆外挂\"的技术原理",
       "series": "Claude Code 进阶",
@@ -6168,52 +6214,6 @@
       "totalComments": 0,
       "totalInteractions": 0,
       "totalImpressions": 73,
-      "collectRate": 0
-    },
-    {
-      "slug": "vimplus-setup",
-      "title": "Ubuntu vimplus 安装配置指南",
-      "series": "Ubuntu 工作站",
-      "pillarId": "ubuntu-gnome",
-      "blogUrl": "https://hippo0913.com/2026/04/01/linux-tools/vimplus-setup/",
-      "status": "done",
-      "publishedAt": "2026-12-10",
-      "zhihu": {
-        "views": 23,
-        "likes": 1,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://zhuanlan.zhihu.com/p/2114382345813876998"
-      },
-      "juejin": {
-        "impressions": 22,
-        "views": 53,
-        "likes": 0,
-        "collects": 0,
-        "comments": 0,
-        "url": "https://juejin.cn/post/7717300967260749859"
-      },
-      "ga4": {
-        "views": 8,
-        "users": 8,
-        "avgDuration": "25秒"
-      },
-      "gsc": {
-        "impressions": 11,
-        "clicks": 0,
-        "bestPosition": 5.7,
-        "locales": [
-          "en",
-          "es",
-          "ja"
-        ]
-      },
-      "totalViews": 84,
-      "totalCollects": 0,
-      "totalLikes": 1,
-      "totalComments": 0,
-      "totalInteractions": 1,
-      "totalImpressions": 33,
       "collectRate": 0
     },
     {
@@ -6698,6 +6698,48 @@
           "en",
           "fr"
         ]
+      },
+      "totalViews": 7,
+      "totalCollects": 0,
+      "totalLikes": 0,
+      "totalComments": 0,
+      "totalInteractions": 0,
+      "totalImpressions": 2,
+      "collectRate": 0
+    },
+    {
+      "slug": "mcp-inspector-v2-cli-ci-testing-guide",
+      "title": "MCP Inspector v2：CLI 门禁与压测实战",
+      "series": "AI 工具与架构",
+      "pillarId": "claude-code",
+      "blogUrl": "https://hippo0913.com/2026/12/27/ai-tools/mcp-inspector-v2-cli-ci-testing-guide/",
+      "status": "done",
+      "publishedAt": "2027-01-02",
+      "zhihu": {
+        "views": 1,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://zhuanlan.zhihu.com/p/2122717435186959250"
+      },
+      "juejin": {
+        "impressions": 2,
+        "views": 6,
+        "likes": 0,
+        "collects": 0,
+        "comments": 0,
+        "url": "https://juejin.cn/post/7725686370308210703"
+      },
+      "ga4": {
+        "views": 0,
+        "users": 0,
+        "avgDuration": ""
+      },
+      "gsc": {
+        "impressions": 0,
+        "clicks": 0,
+        "bestPosition": null,
+        "locales": []
       },
       "totalViews": 7,
       "totalCollects": 0,
@@ -7609,7 +7651,7 @@
   ],
   "ops": {
     "version": 1,
-    "updatedAt": "2026-12-14T14:15:00+08:00",
+    "updatedAt": "2026-12-27T23:35:00+08:00",
     "schedule": {
       "cron": "每周日 23:10",
       "cooldownDays": 21,
@@ -7617,6 +7659,20 @@
       "maxNewPostsPerWeek": 1
     },
     "weeklyRuns": [
+      {
+        "id": "run-2026-12-27",
+        "date": "2026-12-27",
+        "label": "12 月第 4 周（冷静期巡检 + 轨道 B 实测新文 8 语种）",
+        "status": "ok",
+        "gatesPassed": true,
+        "optimizedIds": [],
+        "reviewedIds": [],
+        "newPostIds": [
+          "post-20261227-mcp-inspector-v2"
+        ],
+        "newPostNote": "轨道 A：16 篇历史实验仍在 21 天观察期内（最早 2026-12-30 解封 11 篇），按宁缺毋滥规则跳过存量精调；轨道 B：围绕 2026-12-26 发布的 @modelcontextprotocol/inspector@2.21.0（v1 将于 2027-01-01 EOL）完成本机双传输与压测实测，独立审稿 96/100（0 blocker）放行并补齐 8 语种译文。",
+        "issues": []
+      },
       {
         "id": "run-2026-12-14-w4",
         "date": "2026-12-14",
@@ -8187,6 +8243,19 @@
       }
     ],
     "autoPosts": [
+      {
+        "id": "post-20261227-mcp-inspector-v2",
+        "slug": "mcp-inspector-v2-cli-ci-testing-guide",
+        "title": "MCP Inspector v2：CLI 门禁与压测实战",
+        "url": "https://hippo0913.com/2026/12/27/ai-tools/mcp-inspector-v2-cli-ci-testing-guide/",
+        "date": "2026-12-27",
+        "publishedAt": "2026-12-27T23:25:00+08:00",
+        "topic": "MCP Inspector v2.21.0 CLI 冒烟、--strict 契约门禁、--load 并发压测与 mcpdo 连接复用",
+        "localesSynced": 8,
+        "reviewScore": 96,
+        "humanSummary": "基于 Ubuntu + Node v22.24.0 本机实测 @modelcontextprotocol/inspector@2.21.0（v1 将于 2027-01-01 EOL），覆盖 stdio/Streamable HTTP 冒烟、--strict Schema 可移植性门禁、--load 延迟压测与回归基线、CI 退出码速查及 mcpdo 守护进程 4 项实测边界，并同步完成全 8 语种译文",
+        "humanReason": "紧扣 2026-12-26 刚发布的 MCP Inspector v2.21.0 与 v1 停服窗口，填补站内 MCP 服务端自动化测试与压测空白，全篇命令、退出码与延迟指标均由本机实测核验。"
+      },
       {
         "id": "post-20261209-vim9-faq",
         "date": "2026-12-09",
