@@ -10,9 +10,24 @@
     --bg: #09090b;
     --surface: #111114;
     --surface-2: rgba(24, 24, 27, 0.85);
+    --surface-subtle: rgba(255, 255, 255, 0.025);
+    --surface-hover: rgba(255, 255, 255, 0.055);
     --border: rgba(255, 255, 255, 0.085);
     --border-strong: rgba(255, 255, 255, 0.16);
+    --divider: rgba(255, 255, 255, 0.06);
+    --track-bg: rgba(255, 255, 255, 0.08);
+    --pill-bg: rgba(255, 255, 255, 0.035);
+    --tab-active-bg: rgba(255, 255, 255, 0.11);
+    --hero-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(24, 24, 27, 0.92) 55%, rgba(167, 139, 250, 0.08));
+    --hs-bg: rgba(9, 9, 11, 0.65);
+    --body-glow: radial-gradient(ellipse 75% 38% at 50% -10%, rgba(56, 189, 248, 0.11), transparent 70%);
+    --tooltip-bg: rgba(9, 9, 11, 0.96);
+    --diff-bg: rgba(0, 0, 0, 0.28);
+    --btn-primary-bg: #fafafa;
+    --btn-primary-text: #09090b;
+    --btn-primary-hover: #e4e4e7;
     --text: #fafafa;
+    --text-strong: #ffffff;
     --text-2: #d4d4d8;
     --muted: #a1a1aa;
     --dim: #71717a;
@@ -34,11 +49,99 @@
     --radius: 14px;
   }
 
+  :root[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-2: rgba(255, 255, 255, 0.94);
+    --surface-subtle: rgba(15, 23, 42, 0.028);
+    --surface-hover: rgba(15, 23, 42, 0.055);
+    --border: rgba(15, 23, 42, 0.09);
+    --border-strong: rgba(15, 23, 42, 0.18);
+    --divider: rgba(15, 23, 42, 0.07);
+    --track-bg: rgba(15, 23, 42, 0.09);
+    --pill-bg: rgba(15, 23, 42, 0.04);
+    --tab-active-bg: rgba(2, 132, 199, 0.12);
+    --hero-bg: linear-gradient(135deg, rgba(2, 132, 199, 0.08), rgba(255, 255, 255, 0.96) 55%, rgba(109, 40, 217, 0.06));
+    --hs-bg: rgba(248, 250, 252, 0.92);
+    --body-glow: radial-gradient(ellipse 75% 38% at 50% -10%, rgba(2, 132, 199, 0.09), transparent 70%);
+    --tooltip-bg: rgba(15, 23, 42, 0.94);
+    --diff-bg: rgba(15, 23, 42, 0.04);
+    --btn-primary-bg: #0f172a;
+    --btn-primary-text: #ffffff;
+    --btn-primary-hover: #1e293b;
+    --text: #0f172a;
+    --text-strong: #0f172a;
+    --text-2: #334155;
+    --muted: #64748b;
+    --dim: #94a3b8;
+    --sky: #0284c7;
+    --sky-soft: rgba(2, 132, 199, 0.1);
+    --sky-border: rgba(2, 132, 199, 0.26);
+    --green: #15803d;
+    --green-soft: rgba(22, 163, 74, 0.1);
+    --green-border: rgba(22, 163, 74, 0.26);
+    --amber: #b45309;
+    --amber-soft: rgba(217, 119, 6, 0.1);
+    --amber-border: rgba(217, 119, 6, 0.28);
+    --violet: #6d28d9;
+    --violet-soft: rgba(109, 40, 217, 0.1);
+    --violet-border: rgba(109, 40, 217, 0.25);
+    --teal: #0f766e;
+    --teal-soft: rgba(15, 118, 110, 0.1);
+    --teal-border: rgba(15, 118, 110, 0.26);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: rgba(255, 255, 255, 0.94);
+      --surface-subtle: rgba(15, 23, 42, 0.028);
+      --surface-hover: rgba(15, 23, 42, 0.055);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --divider: rgba(15, 23, 42, 0.07);
+      --track-bg: rgba(15, 23, 42, 0.09);
+      --pill-bg: rgba(15, 23, 42, 0.04);
+      --tab-active-bg: rgba(2, 132, 199, 0.12);
+      --hero-bg: linear-gradient(135deg, rgba(2, 132, 199, 0.08), rgba(255, 255, 255, 0.96) 55%, rgba(109, 40, 217, 0.06));
+      --hs-bg: rgba(248, 250, 252, 0.92);
+      --body-glow: radial-gradient(ellipse 75% 38% at 50% -10%, rgba(2, 132, 199, 0.09), transparent 70%);
+      --tooltip-bg: rgba(15, 23, 42, 0.94);
+      --diff-bg: rgba(15, 23, 42, 0.04);
+      --btn-primary-bg: #0f172a;
+      --btn-primary-text: #ffffff;
+      --btn-primary-hover: #1e293b;
+      --text: #0f172a;
+      --text-strong: #0f172a;
+      --text-2: #334155;
+      --muted: #64748b;
+      --dim: #94a3b8;
+      --sky: #0284c7;
+      --sky-soft: rgba(2, 132, 199, 0.1);
+      --sky-border: rgba(2, 132, 199, 0.26);
+      --green: #15803d;
+      --green-soft: rgba(22, 163, 74, 0.1);
+      --green-border: rgba(22, 163, 74, 0.26);
+      --amber: #b45309;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --amber-border: rgba(217, 119, 6, 0.28);
+      --violet: #6d28d9;
+      --violet-soft: rgba(109, 40, 217, 0.1);
+      --violet-border: rgba(109, 40, 217, 0.25);
+      --teal: #0f766e;
+      --teal-soft: rgba(15, 118, 110, 0.1);
+      --teal-border: rgba(15, 118, 110, 0.26);
+    }
+  }
+
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   html { color-scheme: dark; }
   body {
     background: var(--bg);
-    background-image: radial-gradient(ellipse 75% 38% at 50% -10%, rgba(56, 189, 248, 0.11), transparent 70%);
+    background-image: var(--body-glow);
     background-attachment: fixed;
     color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
@@ -67,11 +170,12 @@
   .top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .pill {
     font-size: 12px; color: var(--muted);
-    background: rgba(255, 255, 255, 0.035); border: 1px solid var(--border);
+    background: var(--pill-bg); border: 1px solid var(--border);
     border-radius: 999px; padding: 5px 12px;
   }
   .pill.warn { color: var(--amber); background: var(--amber-soft); border-color: var(--amber-border); }
-  .pill-link:hover { color: #fff; border-color: var(--border-strong); }
+  .pill-link:hover { color: var(--text-strong); border-color: var(--border-strong); }
+  .pill-btn { cursor: pointer; transition: all 0.15s; }
 
   /* 5-Tab Nav */
   .nav-bar {
@@ -87,9 +191,9 @@
     font-size: 13.5px; font-weight: 500; padding: 8px 15px; border-radius: 8px;
     cursor: pointer; transition: all 0.15s; display: inline-flex; align-items: center; gap: 7px;
   }
-  .tab-btn:hover { color: #fff; }
-  .tab-btn.active { background: rgba(255, 255, 255, 0.11); color: #fff; font-weight: 650; }
-  .tab-badge { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); color: var(--muted); }
+  .tab-btn:hover { color: var(--text-strong); }
+  .tab-btn.active { background: var(--tab-active-bg); color: var(--text-strong); font-weight: 650; }
+  .tab-badge { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--track-bg); color: var(--muted); }
   .tab-btn.active .tab-badge { background: var(--sky-soft); color: var(--sky); }
   .nav-hint { font-size: 12px; color: var(--dim); }
 
@@ -104,7 +208,7 @@
   .tag.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber-border); }
   .tag.violet { background: var(--violet-soft); color: var(--violet); border-color: var(--violet-border); }
   .tag.teal { background: var(--teal-soft); color: var(--teal); border-color: var(--teal-border); }
-  .tag.neutral { background: rgba(255, 255, 255, 0.05); color: var(--muted); border-color: var(--border); }
+  .tag.neutral { background: var(--surface-hover); color: var(--muted); border-color: var(--border); }
   .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; display: inline-block; }
 
   /* Card Base */
@@ -117,51 +221,135 @@
     display: flex; align-items: flex-start; justify-content: space-between;
     gap: 12px; margin-bottom: 16px; flex-wrap: wrap;
   }
-  .card-title { font-size: 15.5px; font-weight: 650; color: #fff; letter-spacing: -0.01em; }
+  .card-title { font-size: 15.5px; font-weight: 650; color: var(--text-strong); letter-spacing: -0.01em; }
   .card-sub { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
 
   /* Hero Executive Summary Banner */
   .hero-checkup {
-    background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(24, 24, 27, 0.92) 55%, rgba(167, 139, 250, 0.08));
-    border: 1px solid rgba(56, 189, 248, 0.25);
+    background: var(--hero-bg);
+    border: 1px solid var(--sky-border);
     border-radius: 16px; padding: 22px 24px; margin-bottom: 18px;
     display: grid; grid-template-columns: minmax(0, 1.52fr) minmax(0, 1fr); gap: 22px; align-items: center;
   }
   .hero-eyebrow { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-  .hero-headline { font-size: 18.5px; font-weight: 700; color: #fff; line-height: 1.4; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .hero-headline { font-size: 18.5px; font-weight: 700; color: var(--text-strong); line-height: 1.4; margin-bottom: 8px; letter-spacing: -0.01em; }
   .hero-summary { font-size: 13.5px; color: var(--text-2); line-height: 1.7; }
-  .hero-summary strong { color: #fff; }
+  .hero-summary strong { color: var(--text-strong); }
   .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .hs-box {
-    background: rgba(9, 9, 11, 0.65); border: 1px solid rgba(255, 255, 255, 0.08);
+    background: var(--hs-bg); border: 1px solid var(--border);
     border-radius: 12px; padding: 14px 13px; text-align: left;
   }
   .hs-k { font-size: 11.5px; color: var(--muted); }
-  .hs-v { font-size: 24px; font-weight: 750; color: #fff; margin: 4px 0 2px; line-height: 1.15; }
+  .hs-v { font-size: 24px; font-weight: 750; color: var(--text-strong); margin: 4px 0 2px; line-height: 1.15; }
   .hs-s { font-size: 11px; color: var(--dim); line-height: 1.4; }
 
   /* 4-Stage Growth Funnel */
   .funnel-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
   .funnel-step {
-    background: rgba(255, 255, 255, 0.022); border: 1px solid var(--border);
+    background: var(--surface-subtle); border: 1px solid var(--border);
     border-radius: 12px; padding: 16px; cursor: pointer;
     display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
     transition: all 0.16s; text-align: left;
   }
-  .funnel-step:hover { border-color: var(--border-strong); background: rgba(255, 255, 255, 0.04); transform: translateY(-1px); }
+  .funnel-step:hover { border-color: var(--border-strong); background: var(--surface-hover); transform: translateY(-1px); }
   .funnel-step.bottleneck {
     border-color: var(--amber-border);
-    background: linear-gradient(180deg, rgba(251, 191, 36, 0.075), rgba(24, 24, 27, 0.72));
+    background: linear-gradient(180deg, var(--amber-soft), var(--surface));
   }
   .fs-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .fs-num { font-size: 11.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
-  .fs-val { font-size: 21px; font-weight: 750; color: #fff; line-height: 1.25; }
+  .fs-val { font-size: 21px; font-weight: 750; color: var(--text-strong); line-height: 1.25; }
   .fs-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
   .fs-human {
     font-size: 12px; color: var(--text-2); line-height: 1.55;
-    padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 10px; border-top: 1px solid var(--divider);
   }
   .fs-foot { font-size: 11.5px; color: var(--sky); font-weight: 550; }
+
+  /* Reading & Conversion Funnel (GA4 Events) */
+  .conv-summary-strip {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    margin-bottom: 14px;
+  }
+  .conv-sum-box {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 12px 14px; min-width: 0;
+  }
+  .conv-sum-k { font-size: 11.5px; color: var(--muted); }
+  .conv-sum-v { font-size: 20px; font-weight: 750; color: var(--text-strong); line-height: 1.25; margin: 3px 0 2px; }
+  .conv-sum-s { font-size: 11.5px; color: var(--dim); line-height: 1.45; }
+  .conv-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .conv-stage {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 15px 16px;
+    display: flex; flex-direction: column; gap: 11px; min-width: 0;
+  }
+  .conv-stage-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .conv-stage-name { font-size: 13px; font-weight: 650; color: var(--text-strong); }
+  .conv-metrics { display: flex; flex-direction: column; gap: 10px; }
+  .conv-row { display: flex; flex-direction: column; gap: 5px; }
+  .conv-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .conv-lbl { font-size: 12.5px; font-weight: 550; color: var(--text-2); }
+  .conv-hint { font-size: 11px; color: var(--dim); margin-left: 5px; font-weight: 400; }
+  .conv-val { font-size: 15px; font-weight: 750; color: var(--text-strong); flex-shrink: 0; }
+  .conv-val.muted { color: var(--dim); font-weight: 600; }
+  .conv-track { width: 100%; height: 5px; border-radius: 99px; background: var(--track-bg); overflow: hidden; }
+  .conv-bar { height: 100%; border-radius: 99px; background: var(--sky); transition: width 0.25s ease; }
+  .conv-bar.violet { background: var(--violet); }
+  .conv-bar.green { background: var(--green); }
+  .conv-note {
+    margin-top: auto; padding-top: 8px; border-top: 1px solid var(--divider);
+    font-size: 11.5px; color: var(--muted); line-height: 1.5;
+  }
+
+  /* Merged Platform Deep Referral ROI */
+  .roi-kpis {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+    margin-bottom: 14px;
+  }
+  .roi-kpi {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 12px 14px; min-width: 0;
+  }
+  .roi-kpi-k { font-size: 11.5px; color: var(--muted); }
+  .roi-kpi-v { font-size: 19px; font-weight: 750; color: var(--text-strong); margin-top: 3px; line-height: 1.25; }
+  .roi-kpi-s { font-size: 11px; color: var(--dim); margin-top: 2px; }
+  .roi-list { display: flex; flex-direction: column; gap: 8px; }
+  .roi-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) repeat(3, minmax(108px, 0.72fr));
+    gap: 12px; align-items: center;
+    padding: 12px 15px; border-radius: 11px;
+    background: var(--surface); border: 1px solid var(--border);
+    transition: border-color 0.15s;
+  }
+  .roi-row:hover { border-color: var(--border-strong); }
+  .roi-ch { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .roi-ch-top { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; min-width: 0; }
+  .roi-ch-name {
+    font-size: 13.5px; font-weight: 650; color: var(--text-strong);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+  }
+  .roi-share-track { width: 100%; max-width: 240px; height: 4px; border-radius: 99px; background: var(--track-bg); overflow: hidden; }
+  .roi-share-fill { height: 100%; border-radius: 99px; background: var(--sky); }
+  .roi-share-fill.green { background: var(--green); }
+  .roi-share-fill.violet { background: var(--violet); }
+  .roi-share-fill.teal { background: var(--teal); }
+  .roi-metric { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 0; }
+  .roi-m-k { font-size: 11px; color: var(--dim); }
+  .roi-m-v { font-size: 14px; font-weight: 700; color: var(--text-strong); }
+  .roi-m-v.good { color: var(--green); }
+  .roi-m-v.mid { color: var(--sky); }
+  .roi-m-v.muted { color: var(--dim); font-weight: 600; }
+  .roi-m-s { font-size: 11px; color: var(--muted); }
+  .roi-mini-track { width: 64px; height: 4px; border-radius: 99px; background: var(--track-bg); overflow: hidden; margin-top: 2px; }
+  .roi-mini-fill { height: 100%; border-radius: 99px; background: var(--green); }
+  .roi-empty {
+    text-align: center; padding: 26px 16px; border-radius: 11px;
+    background: var(--surface-subtle); border: 1px dashed var(--border);
+    color: var(--muted); font-size: 12.5px;
+  }
 
   /* Priority Actions */
   .actions-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -170,48 +358,48 @@
     border-radius: 12px; padding: 17px 18px;
     display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
   }
-  .act-card.priority { border-color: rgba(251, 191, 36, 0.34); background: linear-gradient(180deg, rgba(251, 191, 36, 0.05), var(--surface)); }
-  .act-title { font-size: 14.5px; font-weight: 650; color: #fff; line-height: 1.45; margin-top: 8px; }
+  .act-card.priority { border-color: var(--amber-border); background: linear-gradient(180deg, var(--amber-soft), var(--surface)); }
+  .act-title { font-size: 14.5px; font-weight: 650; color: var(--text-strong); line-height: 1.45; margin-top: 8px; }
   .act-why { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-top: 6px; }
   .act-why strong { color: var(--text-2); }
-  .act-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.06); flex-wrap: wrap; }
+  .act-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--divider); flex-wrap: wrap; }
 
   .btn {
     display: inline-flex; align-items: center; gap: 5px;
     font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px;
-    border: 1px solid var(--border-strong); background: rgba(255, 255, 255, 0.06);
-    color: #fff; cursor: pointer; transition: all 0.15s;
+    border: 1px solid var(--border-strong); background: var(--surface-hover);
+    color: var(--text-strong); cursor: pointer; transition: all 0.15s;
   }
   .btn:hover { border-color: var(--sky-border); background: var(--sky-soft); color: var(--sky); }
-  .btn.primary { background: #fafafa; color: #09090b; border-color: #fafafa; }
-  .btn.primary:hover { background: #e4e4e7; color: #09090b; }
+  .btn.primary { background: var(--btn-primary-bg); color: var(--btn-primary-text); border-color: var(--btn-primary-bg); }
+  .btn.primary:hover { background: var(--btn-primary-hover); color: var(--btn-primary-text); }
   .btn.ok { background: var(--green-soft); color: var(--green); border-color: var(--green-border); }
 
   /* Segmented Control */
   .seg-group {
     display: inline-flex; gap: 3px; padding: 3px;
-    border-radius: 9px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--border);
+    border-radius: 9px; background: var(--pill-bg); border: 1px solid var(--border);
   }
   .seg-btn {
     border: none; background: transparent; color: var(--muted);
     font-size: 12px; font-weight: 500; padding: 5px 11px; border-radius: 6px;
     cursor: pointer; transition: all 0.15s;
   }
-  .seg-btn:hover { color: #fff; }
-  .seg-btn.active { background: rgba(56, 189, 248, 0.18); color: var(--sky); font-weight: 650; }
+  .seg-btn:hover { color: var(--text-strong); }
+  .seg-btn.active { background: var(--sky-soft); color: var(--sky); font-weight: 650; }
 
   /* Trend Chart */
   .chart-box { position: relative; width: 100%; }
   .chart-box svg { width: 100%; height: auto; display: block; }
   .chart-tip {
     position: absolute; pointer-events: none; display: none;
-    background: rgba(9, 9, 11, 0.96); border: 1px solid var(--border-strong);
+    background: var(--tooltip-bg); border: 1px solid var(--border-strong);
     border-radius: 10px; padding: 10px 12px; font-size: 12px; color: #fff;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); z-index: 20; min-width: 175px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35); z-index: 20; min-width: 175px;
   }
   .chart-takeaway {
     margin-top: 10px; padding: 10px 14px; border-radius: 9px;
-    background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--surface-subtle); border: 1px solid var(--divider);
     font-size: 12.5px; color: var(--text-2);
   }
 
@@ -226,10 +414,10 @@
     padding: 16px 17px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
   }
   .se-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .se-name { font-size: 15px; font-weight: 650; color: #fff; display: flex; align-items: center; gap: 8px; }
-  .se-big { font-size: 20px; font-weight: 750; color: #fff; line-height: 1.25; }
+  .se-name { font-size: 15px; font-weight: 650; color: var(--text-strong); display: flex; align-items: center; gap: 8px; }
+  .se-big { font-size: 20px; font-weight: 750; color: var(--text-strong); line-height: 1.25; }
   .se-sub { font-size: 12px; color: var(--muted); }
-  .se-plain { font-size: 12px; color: var(--text-2); line-height: 1.55; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+  .se-plain { font-size: 12px; color: var(--text-2); line-height: 1.55; padding-top: 8px; border-top: 1px solid var(--divider); }
   .se-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--dim); }
   .se-foot a { color: var(--sky); }
   .se-foot a:hover { text-decoration: underline; }
@@ -239,34 +427,35 @@
   .bar-row {
     position: relative; display: flex; align-items: center; justify-content: space-between;
     gap: 12px; padding: 10px 13px; border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.06); background: rgba(255, 255, 255, 0.02);
+    border: 1px solid var(--divider); background: var(--surface-subtle);
     overflow: hidden; min-width: 0;
   }
   .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(56, 189, 248, 0.02)); pointer-events: none; }
   .bar-fill.green { background: linear-gradient(90deg, rgba(74, 222, 128, 0.16), rgba(74, 222, 128, 0.02)); }
   .bar-fill.violet { background: linear-gradient(90deg, rgba(167, 139, 250, 0.16), rgba(167, 139, 250, 0.02)); }
+  .bar-fill.teal { background: linear-gradient(90deg, rgba(45, 212, 191, 0.16), rgba(45, 212, 191, 0.02)); }
   .bar-left { position: relative; z-index: 1; min-width: 0; flex: 1; }
-  .bar-title { font-size: 13.5px; font-weight: 550; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .bar-title { font-size: 13.5px; font-weight: 550; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
   .bar-title:hover { color: var(--sky); }
   .bar-meta { font-size: 11.5px; color: var(--muted); margin-top: 3px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .bar-right { position: relative; z-index: 1; text-align: right; flex-shrink: 0; }
-  .bar-val { font-size: 13.5px; font-weight: 700; color: #fff; }
+  .bar-val { font-size: 13.5px; font-weight: 700; color: var(--text-strong); }
   .bar-sub { font-size: 11.5px; color: var(--muted); }
 
-  .prog-track { width: 100%; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
+  .prog-track { width: 100%; height: 6px; border-radius: 99px; background: var(--track-bg); overflow: hidden; }
   .prog-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #38bdf8, #818cf8); }
 
   .series-pill {
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
     padding: 12px 13px; cursor: pointer; transition: all 0.15s; text-align: left;
   }
-  .series-pill:hover, .series-pill.active { border-color: var(--sky-border); background: rgba(56, 189, 248, 0.08); }
-  .sp-name { font-size: 12.5px; font-weight: 650; color: #fff; display: flex; align-items: center; gap: 6px; }
-  .sp-val { font-size: 17px; font-weight: 750; color: #fff; margin-top: 5px; }
+  .series-pill:hover, .series-pill.active { border-color: var(--sky-border); background: var(--sky-soft); }
+  .sp-name { font-size: 12.5px; font-weight: 650; color: var(--text-strong); display: flex; align-items: center; gap: 6px; }
+  .sp-val { font-size: 17px; font-weight: 750; color: var(--text-strong); margin-top: 5px; }
   .sp-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
 
   .input-dark {
-    background: #111114; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
     color: var(--text); font-size: 12.5px; padding: 6px 11px; outline: none; width: 220px;
   }
   .input-dark:focus { border-color: var(--sky-border); }
@@ -274,21 +463,21 @@
   table.dt { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 680px; }
   table.dt th { text-align: left; font-size: 11.5px; font-weight: 600; color: var(--muted); padding: 9px 10px; border-bottom: 1px solid var(--border); }
   table.dt th.r, table.dt td.r { text-align: right; }
-  table.dt td { padding: 11px 10px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); color: var(--text-2); vertical-align: middle; }
-  table.dt tr:hover td { background: rgba(255, 255, 255, 0.025); }
+  table.dt td { padding: 11px 10px; border-bottom: 1px solid var(--divider); color: var(--text-2); vertical-align: middle; }
+  table.dt tr:hover td { background: var(--surface-subtle); }
 
   .exp-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
     padding: 15px 17px; display: flex; flex-direction: column; gap: 10px;
   }
   .exp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-  .exp-title { font-size: 14px; font-weight: 650; color: #fff; }
+  .exp-title { font-size: 14px; font-weight: 650; color: var(--text-strong); }
   .exp-title:hover { color: var(--sky); }
   .exp-diff {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
-    padding: 10px 12px; border-radius: 9px; background: rgba(0, 0, 0, 0.28); font-size: 12px; color: var(--muted);
+    padding: 10px 12px; border-radius: 9px; background: var(--diff-bg); font-size: 12px; color: var(--muted);
   }
-  .exp-diff b { color: #fff; }
+  .exp-diff b { color: var(--text-strong); }
 
   .panel { display: none; }
   .panel.active { display: block; }
@@ -299,13 +488,19 @@
 
   @media (max-width: 980px) {
     .hero-checkup, .grid-2 { grid-template-columns: minmax(0, 1fr); }
-    .funnel-grid, .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .actions-grid, .grid-3, .grid-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .funnel-grid, .grid-4, .roi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .actions-grid, .grid-3, .grid-5, .conv-stages, .conv-summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 720px) {
+    .roi-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .roi-ch { grid-column: 1 / -1; }
+    .roi-metric { align-items: flex-start; }
   }
   @media (max-width: 640px) {
-    .hero-stats, .funnel-grid, .actions-grid, .grid-3, .grid-4, .grid-5, .exp-diff { grid-template-columns: minmax(0, 1fr); }
+    .hero-stats, .funnel-grid, .actions-grid, .grid-3, .grid-4, .grid-5, .exp-diff, .conv-stages, .conv-summary-strip, .roi-kpis { grid-template-columns: minmax(0, 1fr); }
     .tabs { width: 100%; }
     .tab-btn { flex: 1; justify-content: center; padding: 7px 6px; font-size: 12px; }
+    .card { padding: 16px 15px; }
   }
 </style>
 </head>
@@ -319,6 +514,7 @@
     <div class="top-actions">
       <span class="pill warn num" id="freshness-pill" style="display:none"></span>
       <span class="pill num" id="updated-pill">加载中...</span>
+      <button type="button" class="pill pill-link pill-btn" id="theme-toggle" aria-label="切换明暗主题">☀ 浅色</button>
       <a class="pill pill-link" href="/" target="_blank" rel="noopener">博客主站 ↗</a>
     </div>
   </header>
@@ -347,6 +543,21 @@
           </div>
         </div>
         <div class="funnel-grid" id="funnel-grid"></div>
+      </div>
+
+      <div class="card section-gap" id="conversion-funnel-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">阅读与转化漏斗</div>
+            <div class="card-sub" id="conv-funnel-sub">基于站内真实交互事件，按完读深度、技术互动与高意向转化逐层追踪</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="tag teal num" id="conv-funnel-badge">近 28 天</span>
+            <button type="button" class="btn" id="jump-channels-roi">分渠道 ROI →</button>
+          </div>
+        </div>
+        <div class="conv-summary-strip num" id="conv-summary-strip"></div>
+        <div class="conv-stages" id="conv-funnel-grid"></div>
       </div>
 
       <div class="card section-gap">
@@ -440,6 +651,22 @@
         <div class="grid-2" id="gh-grid"></div>
       </div>
 
+      <div class="card section-gap" id="channels-roi-card">
+        <div class="card-head">
+          <div>
+            <div class="card-title">分渠道深度回流 ROI（同平台合并）</div>
+            <div class="card-sub" id="roi-sub">合并同平台自然外链与分发回流，按总会话、加权参与率与平均停留时长评估引流质量</div>
+          </div>
+          <div class="seg-group" id="roi-filter-switch" role="group" aria-label="渠道筛选">
+            <button type="button" class="seg-btn active" data-roifilter="all">全部渠道</button>
+            <button type="button" class="seg-btn" data-roifilter="external">外部回流</button>
+            <button type="button" class="seg-btn" data-roifilter="referral">社区外链</button>
+          </div>
+        </div>
+        <div class="roi-kpis num" id="roi-kpi-strip"></div>
+        <div class="roi-list" id="channels-merged-roi"></div>
+      </div>
+
       <div class="grid-2">
         <div class="card">
           <div class="card-head">
@@ -524,7 +751,40 @@
 <script>
 (() => {
   const OWNER_KEY = 'hippo_owner_ignore';
+  const THEME_KEY = 'hippo_stats_theme';
   try { if (localStorage.getItem(OWNER_KEY) === null) localStorage.setItem(OWNER_KEY, '1'); } catch (_) {}
+
+  function resolveInitialTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'light' || saved === 'dark') return saved;
+    } catch (_) {}
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
+    } catch (_) {}
+    return 'dark';
+  }
+  function applyTheme(theme, persist = false) {
+    const mode = theme === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = mode;
+    const btn = document.getElementById('theme-toggle');
+    if (btn) {
+      btn.textContent = mode === 'light' ? '☾ 深色' : '☀ 浅色';
+      btn.setAttribute('aria-pressed', String(mode === 'light'));
+    }
+    if (persist) {
+      try { localStorage.setItem(THEME_KEY, mode); } catch (_) {}
+    }
+  }
+  applyTheme(resolveInitialTheme(), false);
+  const themeBtn = document.getElementById('theme-toggle');
+  if (themeBtn) {
+    themeBtn.addEventListener('click', () => {
+      const cur = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
+      applyTheme(cur === 'light' ? 'dark' : 'light', true);
+    });
+  }
+
   const PILLAR_COLORS = {
     'ubuntu-gnome': '#38bdf8',
     'antigravity-advanced': '#a78bfa',
@@ -538,13 +798,81 @@
   let activeTab = 'today';
   let trendMode = 'gsc';
   let geoMode = 'locales';
+  let roiFilter = 'all';
   let postMode = 'winners';
   let selectedSeries = 'all';
   let postQuery = '';
   let opsMode = 'exp';
 
-  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   const fmt = n => Number(n || 0).toLocaleString('zh-CN');
+  const clampPct = n => {
+    const num = Number(n);
+    if (!Number.isFinite(num) || num <= 0) return 0;
+    return Math.min(100, num);
+  };
+  const hasOwn = (obj, key) => Boolean(obj && typeof obj === 'object' && Object.prototype.hasOwnProperty.call(obj, key));
+  function readNonNegInt(obj, key) {
+    if (!hasOwn(obj, key)) return null;
+    const raw = obj[key];
+    if (raw === null || raw === undefined || raw === '') return null;
+    const n = Number(raw);
+    if (!Number.isFinite(n) || n < 0) return null;
+    return Math.round(n);
+  }
+  const fmtOrDash = v => (v === null || v === undefined || !Number.isFinite(v) ? '--' : fmt(v));
+  function parseRatePct(ch) {
+    if (!ch || typeof ch !== 'object') return null;
+    if (hasOwn(ch, 'engagementRatePct') && ch.engagementRatePct !== null && ch.engagementRatePct !== undefined && ch.engagementRatePct !== '') {
+      const n = Number(ch.engagementRatePct);
+      if (Number.isFinite(n) && n >= 0) return Number(Math.min(100, n).toFixed(1));
+    }
+    if (hasOwn(ch, 'engagementRate') && ch.engagementRate !== null && ch.engagementRate !== undefined && ch.engagementRate !== '') {
+      const cleaned = String(ch.engagementRate).trim().replace(/%$/, '').trim();
+      if (cleaned !== '') {
+        const n = Number(cleaned);
+        if (Number.isFinite(n) && n >= 0) return Number(Math.min(100, n).toFixed(1));
+      }
+    }
+    return null;
+  }
+  function parseDurationSec(ch) {
+    if (!ch || typeof ch !== 'object') return null;
+    if (hasOwn(ch, 'avgDurationSec') && ch.avgDurationSec !== null && ch.avgDurationSec !== undefined && ch.avgDurationSec !== '') {
+      const n = Number(ch.avgDurationSec);
+      if (Number.isFinite(n) && n >= 0) return Math.round(n);
+    }
+    if (hasOwn(ch, 'avgDuration') && typeof ch.avgDuration === 'string') {
+      const str = ch.avgDuration.trim();
+      if (!str) return null;
+      const zh = str.match(/^(?:(\d+)\s*(?:小时|小時|时|時))?\s*(?:(\d+)\s*分)?\s*(?:(\d+(?:\.\d+)?)\s*秒)?$/);
+      if (zh && (zh[1] || zh[2] || zh[3])) {
+        return Math.max(0, Math.round(Number(zh[1] || 0) * 3600 + Number(zh[2] || 0) * 60 + Number(zh[3] || 0)));
+      }
+      const colon = str.match(/^(\d+):(\d{2})(?::(\d{2}))?$/);
+      if (colon) {
+        return colon[3] !== undefined
+          ? Number(colon[1]) * 3600 + Number(colon[2]) * 60 + Number(colon[3])
+          : Number(colon[1]) * 60 + Number(colon[2]);
+      }
+    }
+    return null;
+  }
+  function formatDurationSec(sec) {
+    if (sec === null || sec === undefined || !Number.isFinite(sec) || sec < 0) return '--';
+    const s = Math.round(sec);
+    if (s < 60) return `${s}秒`;
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m}分${String(rem).padStart(2, '0')}秒`;
+  }
+  function ga4CategoryMeta(category) {
+    if (category === 'referral') return { label: '社区外链', cls: 'green' };
+    if (category === 'organic') return { label: '自然搜索', cls: 'violet' };
+    if (category === 'ai') return { label: 'AI 搜索', cls: 'teal' };
+    if (category === 'direct') return { label: '直接访问', cls: 'neutral' };
+    return { label: '其他来源', cls: 'neutral' };
+  }
   const shortDate = raw => { const m = String(raw || '').match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/); return m ? `${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}` : String(raw || '').slice(-5); };
   const rankPage = pos => {
     const p = Number(pos || 0);
@@ -745,7 +1073,162 @@
       });
     });
 
+    renderConversionFunnel();
     renderSimpleTrend();
+  }
+
+  function renderConversionFunnel() {
+    const subEl = document.getElementById('conv-funnel-sub');
+    const badgeEl = document.getElementById('conv-funnel-badge');
+    const sumEl = document.getElementById('conv-summary-strip');
+    const gridEl = document.getElementById('conv-funnel-grid');
+    if (!sumEl || !gridEl) return;
+
+    const rawEvents = DATA?.ga4?.events && typeof DATA.ga4.events === 'object' ? DATA.ga4.events : null;
+    const read50 = readNonNegInt(rawEvents, 'read_depth_50');
+    const read90 = readNonNegInt(rawEvents, 'read_depth_90');
+    const readLegacy = readNonNegInt(rawEvents, 'read_depth');
+    const codeCopy = readNonNegInt(rawEvents, 'code_copy');
+    const siteSearch = readNonNegInt(rawEvents, 'site_search');
+    const ghClick = readNonNegInt(rawEvents, 'github_cta_click');
+    const rssClick = readNonNegInt(rawEvents, 'rss_click');
+    const newsletter = readNonNegInt(rawEvents, 'newsletter_subscribe');
+
+    const periodTxt = DATA?.ga4?.period || DATA?.periodLabel || '近 28 天';
+    if (subEl) subEl.textContent = `统计周期：${periodTxt} · 追踪完读深度、技术互动与高意向转化，零值与缺失字段均如实展示`;
+
+    const allSeven = [read50, read90, codeCopy, siteSearch, ghClick, rssClick, newsletter];
+    const hasAnyField = allSeven.some(v => v !== null);
+    const hasAnyPositive = allSeven.some(v => v !== null && v > 0);
+    const retentionPct = read50 !== null && read50 > 0 && read90 !== null
+      ? Number(clampPct((read90 / read50) * 100).toFixed(1))
+      : null;
+
+    if (badgeEl) {
+      if (!hasAnyField) {
+        badgeEl.className = 'tag neutral num';
+        badgeEl.textContent = '等待新快照字段';
+      } else if (!hasAnyPositive) {
+        badgeEl.className = 'tag neutral num';
+        badgeEl.textContent = '当前周期暂无触发';
+      } else if (retentionPct !== null) {
+        badgeEl.className = 'tag teal num';
+        badgeEl.textContent = `深读留存 ${retentionPct}%`;
+      } else {
+        badgeEl.className = 'tag teal num';
+        badgeEl.textContent = '事件追踪已接入';
+      }
+    }
+
+    const sumPresent = vals => {
+      const present = vals.filter(v => v !== null);
+      return present.length ? present.reduce((a, b) => a + b, 0) : null;
+    };
+    const interactTotal = sumPresent([codeCopy, siteSearch]);
+    const convertTotal = sumPresent([ghClick, rssClick, newsletter]);
+
+    const readSubNote = read50 !== null && read50 > 0 && read90 !== null
+      ? `90% 完读 ${fmt(read90)} / 50% 完读 ${fmt(read50)}`
+      : (readLegacy !== null && readLegacy > 0
+        ? `完读累计 ${fmt(readLegacy)} 次（分段埋点生效后将拆分展示）`
+        : (read50 === 0 && read90 === 0 ? '当前周期暂无完读里程碑' : '当前快照未包含完读分段字段'));
+
+    sumEl.innerHTML = `
+      <div class="conv-sum-box" data-conv-summary="retention">
+        <div class="conv-sum-k">深读留存率（90% / 50%）</div>
+        <div class="conv-sum-v">${retentionPct !== null ? `${retentionPct}%` : '--'}</div>
+        <div class="conv-sum-s">${esc(readSubNote)}</div>
+      </div>
+      <div class="conv-sum-box" data-conv-summary="engagement">
+        <div class="conv-sum-k">技术互动总计</div>
+        <div class="conv-sum-v">${fmtOrDash(interactTotal)}</div>
+        <div class="conv-sum-s">代码复制 ${fmtOrDash(codeCopy)} · 站内搜索 ${fmtOrDash(siteSearch)}</div>
+      </div>
+      <div class="conv-sum-box" data-conv-summary="conversion">
+        <div class="conv-sum-k">高意向转化总计</div>
+        <div class="conv-sum-v">${fmtOrDash(convertTotal)}</div>
+        <div class="conv-sum-s">GitHub ${fmtOrDash(ghClick)} · RSS ${fmtOrDash(rssClick)} · 邮件 ${fmtOrDash(newsletter)}</div>
+      </div>`;
+
+    const stages = [
+      {
+        step: '01 · 阅读深度',
+        tag: '完读漏斗',
+        tagCls: '',
+        barCls: '',
+        note: retentionPct !== null
+          ? `进入半程阅读的读者中，${retentionPct}% 继续读到正文 90% 处。`
+          : (readLegacy !== null && readLegacy > 0
+            ? `旧口径完读累计 ${fmt(readLegacy)} 次，新里程碑持续沉淀中。`
+            : '统计到达正文 50% 与 90% 的读者次数，用于评估长文完读留存。'),
+        items: [
+          { key: 'read_depth_50', label: '50% 完读', hint: '读过正文半程', value: read50 },
+          { key: 'read_depth_90', label: '90% 完读', hint: '读完全文主体', value: read90 },
+        ],
+      },
+      {
+        step: '02 · 技术互动',
+        tag: '实操参与',
+        tagCls: 'violet',
+        barCls: 'violet',
+        note: '反映读者是否带走命令/代码并在站内继续检索关联方案。',
+        items: [
+          { key: 'code_copy', label: '代码复制', hint: '复制代码块实操', value: codeCopy },
+          { key: 'site_search', label: '站内搜索', hint: '主动检索文章', value: siteSearch },
+        ],
+      },
+      {
+        step: '03 · 高意向转化',
+        tag: '订阅与开源',
+        tagCls: 'green',
+        barCls: 'green',
+        note: '衡量文章转化为开源仓库访问、RSS 订阅与邮件订阅的实际产出。',
+        items: [
+          { key: 'github_cta_click', label: 'GitHub 入口点击', hint: '配套开源仓库', value: ghClick },
+          { key: 'rss_click', label: 'RSS 订阅点击', hint: 'Feed 长期追踪', value: rssClick },
+          { key: 'newsletter_subscribe', label: '邮件订阅', hint: '新文推送订阅', value: newsletter },
+        ],
+      },
+    ];
+
+    gridEl.innerHTML = stages.map(st => {
+      const maxVal = Math.max(...st.items.map(it => (it.value !== null ? it.value : 0)), 0);
+      const rowsHtml = st.items.map(it => {
+        const pct = maxVal > 0 && it.value !== null && it.value > 0
+          ? Math.max(6, clampPct((it.value / maxVal) * 100))
+          : 0;
+        const valText = fmtOrDash(it.value);
+        const isMuted = it.value === null || it.value === 0;
+        return `
+          <div class="conv-row" data-event="${esc(it.key)}">
+            <div class="conv-row-top">
+              <div class="conv-lbl">${esc(it.label)}<span class="conv-hint">${esc(it.hint)}</span></div>
+              <div class="conv-val num ${isMuted ? 'muted' : ''}">${esc(valText)}</div>
+            </div>
+            <div class="conv-track"><div class="conv-bar ${st.barCls}" style="width:${pct.toFixed(1)}%"></div></div>
+          </div>`;
+      }).join('');
+      return `
+        <div class="conv-stage">
+          <div class="conv-stage-head">
+            <div class="conv-stage-name">${esc(st.step)}</div>
+            <span class="tag ${st.tagCls}" style="font-size:10.5px;padding:1px 7px">${esc(st.tag)}</span>
+          </div>
+          <div class="conv-metrics">${rowsHtml}</div>
+          <div class="conv-note">${esc(st.note)}</div>
+        </div>`;
+    }).join('');
+  }
+
+  const jumpRoiBtn = document.getElementById('jump-channels-roi');
+  if (jumpRoiBtn) {
+    jumpRoiBtn.addEventListener('click', () => {
+      switchTab('channels');
+      const card = document.getElementById('channels-roi-card');
+      if (card && typeof card.scrollIntoView === 'function') {
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
   }
 
   function renderSimpleTrend() {
@@ -801,8 +1284,8 @@
     let grid = '';
     for (let g = 0; g <= 3; g++) {
       const y = padT + plotH - (plotH * g) / 3;
-      grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.06)" stroke-dasharray="3 4"/>`;
-      grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="#71717a" font-size="11" text-anchor="end">${fmt(Math.round((yMax * g) / 3))}</text>`;
+      grid += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="var(--divider)" stroke-dasharray="3 4"/>`;
+      grid += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" fill="var(--dim)" font-size="11" text-anchor="end">${fmt(Math.round((yMax * g) / 3))}</text>`;
     }
     const bars = items.map((it, i) => {
       const cx = padL + slotW * i + slotW / 2;
@@ -810,9 +1293,9 @@
       const y = padT + plotH - h;
       return `<g class="sbar" data-idx="${i}" style="cursor:pointer">
         <rect x="${(cx - barW / 2).toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="6" fill="${color}" fill-opacity="0.7" stroke="${color}" stroke-width="1"/>
-        <text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" fill="#e4e4e7" font-size="11" font-weight="650" text-anchor="middle">${fmt(it.value)}</text>
+        <text x="${cx.toFixed(1)}" y="${(y - 6).toFixed(1)}" fill="var(--text-strong)" font-size="11" font-weight="650" text-anchor="middle">${fmt(it.value)}</text>
         ${it.extra > 0 ? `<circle cx="${cx.toFixed(1)}" cy="${(y - 20).toFixed(1)}" r="4" fill="#4ade80"/><text x="${(cx + 8).toFixed(1)}" y="${(y - 16.5).toFixed(1)}" fill="#4ade80" font-size="10" font-weight="700">${it.extra}击</text>` : ''}
-        <text x="${cx.toFixed(1)}" y="${H - 11}" fill="#a1a1aa" font-size="11" text-anchor="middle">${esc(it.label)}</text>
+        <text x="${cx.toFixed(1)}" y="${H - 11}" fill="var(--muted)" font-size="11" text-anchor="middle">${esc(it.label)}</text>
       </g>`;
     }).join('');
     box.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${grid}${bars}</svg><div class="chart-tip" id="sbar-tip"></div>`;
@@ -1014,22 +1497,24 @@
       </div>`;
     }).join('');
 
+    renderMergedChannelsRoi();
+
     document.getElementById('sources-sub').textContent = `统计周期：${DATA.ga4?.period || DATA.periodLabel}`;
     document.getElementById('ext-share-badge').textContent = `外部来源 ${DATA.overview.externalShare}%`;
     const srcs = (DATA.ga4?.sources || []).slice(0, 8);
-    const maxS = Math.max(...srcs.map(s => s.sessions), 1);
+    const maxS = Math.max(...srcs.map(s => Number(s.sessions || 0)), 1);
     document.getElementById('sources-human').innerHTML = srcs.map(s => {
-      const cls = s.category === 'referral' ? 'green' : (s.category === 'organic' ? 'violet' : '');
-      const lbl = s.category === 'referral' ? '社区外链' : (s.category === 'organic' ? '自然搜索' : '直接访问');
+      const cat = ga4CategoryMeta(s.category);
+      const fillCls = cat.cls === 'neutral' ? '' : cat.cls;
       return `<div class="bar-row">
-        <div class="bar-fill ${cls}" style="width:${Math.max(8, (s.sessions / maxS) * 100).toFixed(1)}%"></div>
+        <div class="bar-fill ${fillCls}" style="width:${Math.max(8, clampPct((Number(s.sessions || 0) / maxS) * 100)).toFixed(1)}%"></div>
         <div class="bar-left">
           <div class="bar-title">${esc(s.channel)}</div>
-          <div class="bar-meta num"><span class="tag ${cls || 'neutral'}" style="padding:0 6px;font-size:10.5px">${lbl}</span><span>均停 ${esc(s.avgDuration)}</span><span>互动率 ${esc(s.engagementRate)}</span></div>
+          <div class="bar-meta num"><span class="tag ${cat.cls}" style="padding:0 6px;font-size:10.5px">${esc(cat.label)}</span><span>均停 ${esc(s.avgDuration)}</span><span>互动率 ${esc(s.engagementRate)}</span></div>
         </div>
         <div class="bar-right num"><div class="bar-val">${fmt(s.sessions)} 会话</div></div>
       </div>`;
-    }).join('');
+    }).join('') || '<div style="color:var(--dim);text-align:center;padding:24px">暂无来源明细数据</div>';
 
     const pages = (DATA.ga4?.pagesHuman || []).slice(0, 8);
     const maxP = Math.max(...pages.map(p => p.views), 1);
@@ -1043,6 +1528,169 @@
         <div class="bar-right num"><div class="bar-val">${fmt(p.views)} 浏览</div></div>
       </div>`).join('') || '<div style="color:var(--dim);text-align:center;padding:24px">暂无落地页数据</div>';
   }
+
+  function renderMergedChannelsRoi() {
+    const subEl = document.getElementById('roi-sub');
+    const kpiEl = document.getElementById('roi-kpi-strip');
+    const listEl = document.getElementById('channels-merged-roi');
+    if (!kpiEl || !listEl) return;
+
+    const periodTxt = DATA?.ga4?.period || DATA?.periodLabel || '近 28 天';
+    if (subEl) subEl.textContent = `统计周期：${periodTxt} · 合并同平台自然外链与分发回流，按总会话、加权参与率与平均停留时长评估引流质量`;
+
+    const rawList = Array.isArray(DATA?.ga4?.channelsMerged)
+      ? DATA.ga4.channelsMerged.filter(item => item && typeof item === 'object')
+      : [];
+
+    const filtered = rawList.filter(ch => {
+      if (roiFilter === 'external') return ch.category !== 'direct' && ch.platform !== 'direct';
+      if (roiFilter === 'referral') return ch.category === 'referral';
+      return true;
+    });
+
+    if (!filtered.length) {
+      const emptyMsg = rawList.length === 0
+        ? '当前快照暂无同平台合并渠道数据，等待新快照同步后自动呈现。'
+        : '当前筛选条件下暂无匹配渠道，可切换至“全部渠道”查看。';
+      kpiEl.innerHTML = `
+        <div class="roi-kpi"><div class="roi-kpi-k">合并渠道数</div><div class="roi-kpi-v">--</div><div class="roi-kpi-s">按平台归并</div></div>
+        <div class="roi-kpi"><div class="roi-kpi-k">总会话</div><div class="roi-kpi-v">--</div><div class="roi-kpi-s">当前筛选汇总</div></div>
+        <div class="roi-kpi"><div class="roi-kpi-k">加权参与率</div><div class="roi-kpi-v">--</div><div class="roi-kpi-s">按会话加权</div></div>
+        <div class="roi-kpi"><div class="roi-kpi-k">平均停留时长</div><div class="roi-kpi-v">--</div><div class="roi-kpi-s">按会话加权</div></div>`;
+      listEl.innerHTML = `<div class="roi-empty">${esc(emptyMsg)}</div>`;
+      return;
+    }
+
+    let totalSessions = 0;
+    let sessionsForRate = 0;
+    let weightedEngaged = 0;
+    let sessionsForDur = 0;
+    let weightedDurSum = 0;
+    let mergedMultiCount = 0;
+
+    const normalized = filtered.map(ch => {
+      const sessions = readNonNegInt(ch, 'sessions');
+      const engagedRaw = readNonNegInt(ch, 'engagedSessions');
+      const ratePct = parseRatePct(ch);
+      const durSec = parseDurationSec(ch);
+      const sources = Array.isArray(ch.sources) ? ch.sources.map(x => String(x || '').trim()).filter(Boolean) : [];
+      const sourceCount = readNonNegInt(ch, 'sourceCount') ?? sources.length;
+      if (sourceCount > 1) mergedMultiCount += 1;
+
+      const sVal = sessions ?? 0;
+      totalSessions += sVal;
+      if (sVal > 0) {
+        if (engagedRaw !== null && (engagedRaw > 0 || ratePct === 0 || ratePct === null)) {
+          weightedEngaged += Math.min(sVal, engagedRaw);
+          sessionsForRate += sVal;
+        } else if (ratePct !== null) {
+          weightedEngaged += (sVal * ratePct) / 100;
+          sessionsForRate += sVal;
+        }
+        if (durSec !== null) {
+          weightedDurSum += durSec * sVal;
+          sessionsForDur += sVal;
+        }
+      }
+
+      const rawRateStr = typeof ch.engagementRate === 'string' && /^\d+(?:\.\d+)?%$/.test(ch.engagementRate.trim())
+        ? ch.engagementRate.trim()
+        : null;
+      const rateDisplay = ratePct !== null ? (rawRateStr || `${ratePct}%`) : '--';
+      const durDisplay = typeof ch.avgDuration === 'string' && ch.avgDuration.trim()
+        ? ch.avgDuration.trim()
+        : formatDurationSec(durSec);
+
+      return {
+        platform: String(ch.platform || 'other'),
+        channel: String(ch.channel || ch.platform || '未知渠道').replace(/[\r\n]+/g, ' ').trim() || '未知渠道',
+        category: String(ch.category || 'other'),
+        sessions,
+        engaged: engagedRaw !== null && sessions !== null ? Math.min(sessions, engagedRaw) : engagedRaw,
+        ratePct,
+        rateDisplay,
+        durSec,
+        durDisplay,
+        sources,
+        sourceCount,
+      };
+    });
+
+    const overallRatePct = sessionsForRate > 0
+      ? Number(clampPct((weightedEngaged / sessionsForRate) * 100).toFixed(1))
+      : null;
+    const overallDurSec = sessionsForDur > 0
+      ? Math.round(weightedDurSum / sessionsForDur)
+      : null;
+
+    kpiEl.innerHTML = `
+      <div class="roi-kpi" data-roi-kpi="channels">
+        <div class="roi-kpi-k">合并渠道数</div>
+        <div class="roi-kpi-v">${fmt(normalized.length)}</div>
+        <div class="roi-kpi-s">${mergedMultiCount > 0 ? `${mergedMultiCount} 个平台跨源合并` : '按平台维度去重'}</div>
+      </div>
+      <div class="roi-kpi" data-roi-kpi="sessions">
+        <div class="roi-kpi-k">总会话</div>
+        <div class="roi-kpi-v">${fmt(totalSessions)}</div>
+        <div class="roi-kpi-s">当前视图累计回流</div>
+      </div>
+      <div class="roi-kpi" data-roi-kpi="engagementRate">
+        <div class="roi-kpi-k">加权参与率</div>
+        <div class="roi-kpi-v">${overallRatePct !== null ? `${overallRatePct}%` : '--'}</div>
+        <div class="roi-kpi-s">按渠道会话数加权</div>
+      </div>
+      <div class="roi-kpi" data-roi-kpi="avgDuration">
+        <div class="roi-kpi-k">平均停留时长</div>
+        <div class="roi-kpi-v">${formatDurationSec(overallDurSec)}</div>
+        <div class="roi-kpi-s">按渠道会话数加权</div>
+      </div>`;
+
+    const maxSess = Math.max(...normalized.map(c => c.sessions ?? 0), 0);
+    listEl.innerHTML = normalized.map(ch => {
+      const cat = ga4CategoryMeta(ch.category);
+      const fillCls = cat.cls === 'neutral' ? '' : cat.cls;
+      const sessSharePct = maxSess > 0 && ch.sessions !== null && ch.sessions > 0
+        ? Math.max(6, clampPct((ch.sessions / maxSess) * 100))
+        : 0;
+      const rateMeterPct = ch.ratePct !== null ? clampPct(ch.ratePct) : 0;
+      const rateCls = ch.ratePct === null ? 'muted' : (ch.ratePct >= 65 ? 'good' : (ch.ratePct >= 40 ? 'mid' : ''));
+      const sourceBadge = ch.sourceCount > 1
+        ? `<span class="tag neutral" style="padding:0 6px;font-size:10.5px" title="${esc(ch.sources.join(' + '))}">合并 ${fmt(ch.sourceCount)} 路</span>`
+        : '';
+      const engagedSub = ch.engaged !== null ? `有效 ${fmt(ch.engaged)}` : '';
+      return `
+        <div class="roi-row" data-platform="${esc(ch.platform)}" data-category="${esc(ch.category)}">
+          <div class="roi-ch">
+            <div class="roi-ch-top">
+              <span class="roi-ch-name">${esc(ch.channel)}</span>
+              <span class="tag ${cat.cls}" style="padding:0 6px;font-size:10.5px">${esc(cat.label)}</span>
+              ${sourceBadge}
+            </div>
+            <div class="roi-share-track"><div class="roi-share-fill ${fillCls}" style="width:${sessSharePct.toFixed(1)}%"></div></div>
+          </div>
+          <div class="roi-metric num" data-roi-field="sessions">
+            <span class="roi-m-k">总会话</span>
+            <span class="roi-m-v ${ch.sessions === null || ch.sessions === 0 ? 'muted' : ''}">${fmtOrDash(ch.sessions)}</span>
+            ${engagedSub ? `<span class="roi-m-s">${esc(engagedSub)}</span>` : ''}
+          </div>
+          <div class="roi-metric num" data-roi-field="engagementRate">
+            <span class="roi-m-k">加权参与率</span>
+            <span class="roi-m-v ${rateCls}">${esc(ch.rateDisplay)}</span>
+            <div class="roi-mini-track"><div class="roi-mini-fill" style="width:${rateMeterPct.toFixed(1)}%"></div></div>
+          </div>
+          <div class="roi-metric num" data-roi-field="avgDuration">
+            <span class="roi-m-k">平均停留时长</span>
+            <span class="roi-m-v ${ch.durDisplay === '--' ? 'muted' : ''}">${esc(ch.durDisplay)}</span>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  document.querySelectorAll('#roi-filter-switch .seg-btn').forEach(b => b.addEventListener('click', () => {
+    roiFilter = b.dataset.roifilter || 'all';
+    document.querySelectorAll('#roi-filter-switch .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderMergedChannelsRoi();
+  }));
 
   /* ===== TAB 4: 内容与专栏 ===== */
   function syncPostModeUI() {
@@ -1145,8 +1793,8 @@
       <thead><tr><th>#</th><th>文章标题</th><th class="r">全网阅读</th><th class="r">知乎</th><th class="r">掘金</th><th class="r">主站</th><th class="r">Google 曝光</th></tr></thead>
       <tbody>${pool.map((a, i) => `<tr>
         <td class="num" style="color:var(--dim)">${i + 1}</td>
-        <td><a style="font-weight:550;color:#fff" href="${esc(a.blogUrl)}" target="_blank" rel="noopener">${esc(a.title)}</a><div style="font-size:11px;color:var(--dim)">${esc(a.series)}${a.totalCollects ? ` · ${a.totalCollects} 收藏 (${a.collectRate}%)` : ''}</div></td>
-        <td class="r num" style="font-weight:700;color:#fff">${fmt(a.totalViews)}</td>
+        <td><a style="font-weight:550;color:var(--text-strong)" href="${esc(a.blogUrl)}" target="_blank" rel="noopener">${esc(a.title)}</a><div style="font-size:11px;color:var(--dim)">${esc(a.series)}${a.totalCollects ? ` · ${a.totalCollects} 收藏 (${a.collectRate}%)` : ''}</div></td>
+        <td class="r num" style="font-weight:700;color:var(--text-strong)">${fmt(a.totalViews)}</td>
         <td class="r num">${a.zhihu.views ? fmt(a.zhihu.views) : '—'}</td>
         <td class="r num">${a.juejin.views ? fmt(a.juejin.views) : '—'}</td>
         <td class="r num">${a.ga4.views ? fmt(a.ga4.views) : '—'}</td>
