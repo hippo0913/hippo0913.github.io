@@ -433,9 +433,9 @@
       "synced_at": "2026-12-10T11:36:54Z"
     },
     "ai-tools/harness-engineering/harness-engineering-series-index.md": {
-      "source_sha256": "14f9305cef0f94ee887bec6ce552a9e5f159289a6315dd4e781ad7025ce6d1ff",
-      "target_sha256": "8fade5d797ae43f27e2b87ee2ffda8c8723c1709a88fac75c70c15d712fca75b",
-      "synced_at": "2026-12-10T12:21:03Z"
+      "source_sha256": "959961864d593e8bba2f9d7fec58e77903f6efdeed7dc55a590d4fb6f96349bf",
+      "target_sha256": "6d61b6dfa0b4006399e597484f972357caa7f57433524fdd689d4fcfc4989833",
+      "synced_at": "2027-01-02T13:04:03Z"
     },
     "ai-tools/mcp-inspector-v2-cli-ci-testing-guide.md": {
       "source_sha256": "704c52e72ad11c264bfe04f94c76d09d08d68b18137363beacb23673e52e6558",
